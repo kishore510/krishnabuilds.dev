@@ -49,6 +49,7 @@ describe('content/help', () => {
       'budget',
       'mortgage',
       'next-pound',
+      'bmi',
       'scenarios-and-saving',
       'tax-data-and-last-verified',
       'troubleshooting',

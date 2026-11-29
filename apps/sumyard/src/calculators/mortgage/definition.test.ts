@@ -65,7 +65,7 @@ describe('registration', () => {
     expect(mortgageCalculator.inputsVersion).toBe(1)
     expect(mortgageCalculator.taxRules).toBe('none')
     expect(mortgageCalculator.name).toBe('Mortgage overpayment')
-    expect(CALCULATORS.list().at(-2)).toBe(mortgageCalculator)
+    expect(CALCULATORS.list().at(-3)).toBe(mortgageCalculator)
   })
 
   it('a scenario carries no tax year and round-trips its inputs', () => {

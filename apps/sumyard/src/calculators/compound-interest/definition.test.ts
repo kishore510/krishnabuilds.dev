@@ -63,6 +63,7 @@ describe('registration', () => {
       'budget',
       'mortgage',
       'next-pound',
+      'bmi',
     ])
   })
 })

@@ -4,6 +4,9 @@ All notable changes to Sumyard are listed here, newest first. The format follows
 
 ## [Unreleased]
 
+### Added
+- **BMI calculator**, in a new Health group on the home page. Enter your height and weight (cm and kg, or feet and stone) to see your BMI on a coloured scale, its category and the healthy weight range for your height. Add your age, sex, family background and waist for more: the lower thresholds NICE uses for some family backgrounds, your waist-to-height ratio and waist size risk, a daily energy estimate for how active you are, and advice cards for your result, age and sex. Under the adult age or in pregnancy it says why BMI doesn't apply and where to go instead. Save and compare scenarios as on other pages; nothing leaves your device.
+
 ## [0.38.0] - 2026-11-24
 
 ### Added

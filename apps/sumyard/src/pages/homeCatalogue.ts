@@ -1,4 +1,4 @@
-import { Banknote, Car, ChartPie, House, Split, TrendingUp } from 'lucide-react'
+import { Banknote, Car, ChartPie, HeartPulse, House, Split, TrendingUp } from 'lucide-react'
 import type { Swatch } from '@/components/IconTile'
 
 /*
@@ -67,6 +67,17 @@ export const HOME_GROUPS: readonly HomeGroup[] = [
         id: 'car-decision',
         line: 'Keep, buy, loan, HP or PCP: cost per month, side by side.',
         swatch: swatch(Car, 'text-group-transport', 'bg-group-transport/15'),
+      },
+    ],
+  },
+  {
+    id: 'health',
+    title: 'Health',
+    entries: [
+      {
+        id: 'bmi',
+        line: 'BMI, healthy weight and waist, with advice for you.',
+        swatch: swatch(HeartPulse, 'text-group-debt', 'bg-group-debt/15'),
       },
     ],
   },

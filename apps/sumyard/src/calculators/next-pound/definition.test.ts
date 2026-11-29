@@ -90,11 +90,11 @@ const ok = (inputs: NextPoundPageInputs = example) => {
 }
 
 describe('registration', () => {
-  it('is registered as next-pound, inputs version 2, a tax calculator, last on the home page', () => {
+  it('is registered as next-pound, inputs version 2, a tax calculator, before the BMI on the home page', () => {
     expect(CALCULATORS.get('next-pound')).toBe(nextPoundCalculator)
     expect(nextPoundCalculator.inputsVersion).toBe(2)
     expect(nextPoundCalculator.taxRules).toBeUndefined()
-    expect(CALCULATORS.list().at(-1)).toBe(nextPoundCalculator)
+    expect(CALCULATORS.list().at(-2)).toBe(nextPoundCalculator)
   })
 
   it('a scenario carries the tax year and round-trips its inputs', () => {
