@@ -1,3 +1,4 @@
+import { bmiCalculator } from './bmi/definition'
 import { budgetCalculator } from './budget/definition'
 import { carDecisionCalculator } from './car-decision/definition'
 import { compoundCalculator } from './compound-interest/definition'
@@ -19,4 +20,5 @@ export const CALCULATORS = createCalculatorRegistry([
   budgetCalculator,
   mortgageCalculator,
   nextPoundCalculator,
+  bmiCalculator,
 ])

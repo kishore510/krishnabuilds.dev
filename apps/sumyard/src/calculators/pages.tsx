@@ -8,4 +8,5 @@ export const CALCULATOR_PAGES: Readonly<Record<string, ComponentType>> = {
   budget: lazy(() => import('./budget/BudgetPage')),
   mortgage: lazy(() => import('./mortgage/MortgagePage')),
   'next-pound': lazy(() => import('./next-pound/NextPoundPage')),
+  bmi: lazy(() => import('./bmi/BmiPage')),
 }

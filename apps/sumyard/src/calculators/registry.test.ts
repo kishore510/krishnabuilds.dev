@@ -88,6 +88,7 @@ describe('the app registry', () => {
       'budget',
       'mortgage',
       'next-pound',
+      'bmi',
     ])
     expect(CALCULATORS.get('optimiser')?.placeholder).toBeUndefined()
     expect(CALCULATORS.get('hello')).toBeUndefined()
