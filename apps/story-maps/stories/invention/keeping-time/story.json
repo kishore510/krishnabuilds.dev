@@ -1,0 +1,589 @@
+{
+    "id": "keeping-time",
+    "title": "Keeping Time",
+    "description": "How people measured the hours and counted the years: Babylon’s sixties, Egypt’s 24 hours, the zero line through Ujjain, clock towers and sea clocks, and how the world agreed on Greenwich, Indian Standard Time and the atomic second.",
+    "canvas": "geo",
+    "basemap": "world",
+    "source": "History",
+    "nativeLang": "sa",
+    "routes": "chapter",
+    "mapLabel": "From Ujjain to Greenwich",
+    "note": "Ujjain appears in several chapters. Places in north India and in north-west Europe sit close together on this world map, so no route joins them. Dotted lines are an idea or a clock travelling.",
+    "places": {
+        "babylon": {
+            "name": "Babylon",
+            "at": [
+                44.42,
+                32.54
+            ],
+            "glyph": "ziggurat",
+            "label": "left"
+        },
+        "thebes": {
+            "name": "Thebes (Karnak)",
+            "at": [
+                32.66,
+                25.72
+            ],
+            "glyph": "pylon",
+            "label": "bottom"
+        },
+        "alexandria": {
+            "name": "Alexandria",
+            "at": [
+                29.92,
+                31.2
+            ],
+            "glyph": "lighthouse",
+            "label": "top"
+        },
+        "ujjain": {
+            "name": "Ujjain",
+            "at": [
+                75.78,
+                23.18
+            ],
+            "glyph": "sun-disc",
+            "label": "bottom"
+        },
+        "bhinmal": {
+            "name": "Bhillamala (Bhinmal)",
+            "at": [
+                72.27,
+                25
+            ],
+            "glyph": "palm-leaf",
+            "label": "left"
+        },
+        "kaifeng": {
+            "name": "Kaifeng",
+            "at": [
+                114.31,
+                34.8
+            ],
+            "glyph": "pillar",
+            "label": "bottom"
+        },
+        "milan": {
+            "name": "Milan",
+            "at": [
+                9.19,
+                45.46
+            ],
+            "glyph": "pillar",
+            "label": "right"
+        },
+        "jaipur": {
+            "name": "Jaipur",
+            "at": [
+                75.82,
+                26.92
+            ],
+            "glyph": "telescope",
+            "label": "top"
+        },
+        "greenwich": {
+            "name": "Greenwich",
+            "at": [
+                0,
+                51.48
+            ],
+            "glyph": "telescope",
+            "label": "top"
+        },
+        "jamaica": {
+            "name": "Jamaica",
+            "at": [
+                -76.79,
+                17.97
+            ],
+            "glyph": "anchor",
+            "label": "bottom"
+        },
+        "chicago": {
+            "name": "Chicago",
+            "at": [
+                -87.63,
+                41.88
+            ],
+            "glyph": "pillar",
+            "label": "left"
+        },
+        "washington": {
+            "name": "Washington",
+            "at": [
+                -77.04,
+                38.9
+            ],
+            "glyph": "treaty",
+            "label": "right"
+        },
+        "mirzapur": {
+            "name": "Mirzapur",
+            "at": [
+                82.57,
+                25.15
+            ],
+            "glyph": "flag",
+            "label": "right"
+        },
+        "sevres": {
+            "name": "Sèvres",
+            "at": [
+                2.22,
+                48.83
+            ],
+            "glyph": "atom",
+            "label": "bottom"
+        }
+    },
+    "travellers": {
+        "time": {
+            "name": "The reckoning of time",
+            "icon": "scroll"
+        },
+        "ship": {
+            "name": "Harrison’s watch H4",
+            "icon": "east-indiaman"
+        }
+    },
+    "phases": {
+        "shadows": {
+            "name": "Shadows and stars",
+            "color": "#e0b04a"
+        },
+        "ujjain": {
+            "name": "The line through Ujjain",
+            "color": "#e0573a"
+        },
+        "clocks": {
+            "name": "Clocks and sea clocks",
+            "color": "#4fc3b0"
+        },
+        "one-world": {
+            "name": "One clock for the world",
+            "color": "#2b7fb4"
+        }
+    },
+    "routeStyles": {
+        "sea": {
+            "color": "#2b7fb4",
+            "width": 3.2,
+            "dash": "9 5",
+            "cap": "butt"
+        }
+    },
+    "timeline": {
+        "track": [
+            {
+                "until": 20,
+                "color": "rgba(224,176,74,.35)"
+            },
+            {
+                "until": 42,
+                "color": "rgba(224,87,58,.35)"
+            },
+            {
+                "until": 70,
+                "color": "rgba(79,195,176,.35)"
+            },
+            {
+                "until": 100,
+                "color": "rgba(43,127,180,.35)"
+            }
+        ],
+        "ticks": [
+            {
+                "at": 4,
+                "text": "1800 BCE"
+            },
+            {
+                "at": 16,
+                "text": "150 CE"
+            },
+            {
+                "at": 39,
+                "text": "628"
+            },
+            {
+                "at": 47,
+                "text": "1088"
+            },
+            {
+                "at": 54,
+                "text": "1336"
+            },
+            {
+                "at": 61,
+                "text": "1724"
+            },
+            {
+                "at": 80,
+                "text": "1884"
+            },
+            {
+                "at": 92,
+                "text": "1967"
+            }
+        ]
+    },
+    "steps": [
+        {
+            "place": "babylon",
+            "phase": "shadows",
+            "title": "Counting in sixties",
+            "when": "c. 1800 BCE onward",
+            "camera": {
+                "at": [
+                    44.4,
+                    32.5
+                ],
+                "width": 40
+            },
+            "legs": [],
+            "text": "Babylonian scribes counted in sixties, a base that divides neatly by 2, 3, 4, 5 and 6. Their astronomers split the day into twelve double hours and tracked the sky in sixtieths. Greek astronomers took over these fractions, and through them the circle of 360 degrees, the minute and the second still carry Babylon’s sixties.",
+            "today": "Today: ruins near Hillah, Iraq, a UNESCO World Heritage Site.",
+            "at": 4
+        },
+        {
+            "place": "thebes",
+            "phase": "shadows",
+            "title": "Twelve hours of night",
+            "when": "c. 2100 to 1400 BCE",
+            "source": "Archaeology",
+            "camera": {
+                "at": [
+                    32.7,
+                    27
+                ],
+                "width": 40
+            },
+            "legs": [],
+            "text": "Egyptians told the night’s hours by stars rising in turn, drawn as tables on coffin lids, and split the night into twelve hours. With twelve for the day this gave 24, but the hours stretched and shrank with the seasons. A stone water clock from Karnak, made under Amenhotep III, measured night hours by dripping water.",
+            "today": "Today: Luxor, Egypt. The Karnak water clock is in the Egyptian Museum, Cairo.",
+            "at": 9
+        },
+        {
+            "place": "alexandria",
+            "phase": "shadows",
+            "title": "A zero line in the ocean",
+            "when": "c. 150 CE",
+            "camera": {
+                "at": [
+                    30,
+                    30
+                ],
+                "width": 40
+            },
+            "legs": [],
+            "text": "In Alexandria, Ptolemy drew a grid of longitude and latitude over the known world. He put his zero line at the Fortunate Isles, today’s Canaries, at its western edge, and used 24 equal hours for astronomy while daily life kept seasonal ones. For centuries after, each tradition chose its own zero line.",
+            "today": "Today: Alexandria, Egypt.",
+            "at": 16
+        },
+        {
+            "place": "ujjain",
+            "phase": "ujjain",
+            "title": "The line through Ujjain",
+            "native": "उज्जयिनी",
+            "when": "c. 400 to 1100 CE",
+            "camera": {
+                "at": [
+                    75.8,
+                    24
+                ],
+                "width": 40
+            },
+            "legs": [],
+            "text": "Indian astronomers drew their zero line through Ujjain. The Surya Siddhanta runs it from Lanka, an imagined point on the equator, through Ujjain to Mount Meru at the pole, and corrects sunrise and eclipse times for distance east or west of it. Ujjain also lies close to the Tropic of Cancer, where the midsummer noon sun stands almost overhead.",
+            "today": "Today: Ujjain, Madhya Pradesh. Many traditional panchangas still calculate from its meridian.",
+            "at": 24
+        },
+        {
+            "place": "ujjain",
+            "phase": "ujjain",
+            "title": "Counting the years",
+            "native": "विक्रम संवत्",
+            "when": "57 BCE and 78 CE",
+            "camera": {
+                "at": [
+                    75.8,
+                    24
+                ],
+                "width": 40
+            },
+            "legs": [],
+            "text": "Many kings dated records by years of their own reign. India also kept long eras that never restarted. The Vikram Samvat counts from 57 BCE, and tradition ties it to King Vikramaditya of Ujjain, though it was first called the Krita and Malava era. The Shaka era counts from 78 CE and is the base of India’s national calendar.",
+            "today": "Today: the Vikram Samvat is still used for festivals across north and west India.",
+            "at": 29
+        },
+        {
+            "place": "ujjain",
+            "phase": "ujjain",
+            "title": "Varahamihira’s five systems",
+            "native": "पञ्चसिद्धान्तिका",
+            "when": "c. 505 to 587 CE",
+            "camera": {
+                "at": [
+                    75.8,
+                    24
+                ],
+                "width": 40
+            },
+            "legs": [],
+            "text": "Varahamihira worked at Ujjain in the 6th century. His Pancha-siddhantika summarised five astronomical systems, Greek-influenced ones among them, for calculating the calendar, planets and eclipses, and his Brihat Samhita ranged from omens to building. Tradition makes him one of the nine gems at Vikramaditya’s court, a legend historians cannot match to any king.",
+            "today": "Today: Ujjain. His works survive in later manuscripts.",
+            "at": 34
+        },
+        {
+            "place": "bhinmal",
+            "phase": "ujjain",
+            "title": "Brahmagupta’s tables",
+            "native": "ब्रह्मस्फुटसिद्धान्त",
+            "when": "628 and 665 CE",
+            "camera": {
+                "at": [
+                    72.3,
+                    25
+                ],
+                "width": 40
+            },
+            "legs": [],
+            "text": "At Bhillamala in 628 Brahmagupta wrote the Brahmasphutasiddhanta, reckoning from the Ujjain meridian; it gave rules for zero and methods for eclipses and the planets. His handbook of 665 served calendar makers for centuries, and both reached Baghdad in Arabic. Later tradition calls him head of the Ujjain observatory, but he worked at Bhillamala.",
+            "today": "Today: Bhinmal, Rajasthan.",
+            "at": 39
+        },
+        {
+            "place": "kaifeng",
+            "phase": "clocks",
+            "title": "Su Song’s clock tower",
+            "native": "水運儀象臺",
+            "lang": "zh-Hant",
+            "when": "1088 to 1092 CE",
+            "camera": {
+                "at": [
+                    114.3,
+                    34.8
+                ],
+                "width": 40
+            },
+            "legs": [],
+            "text": "At the Song capital, Su Song and his team built a water-driven astronomical clock tower about 12 metres high. A waterwheel, checked in steps by an escapement, turned a bronze armillary sphere on the roof and a star globe, while figures rang bells and drums for the hours. When the Jurchen took Kaifeng in 1127, they carried it north.",
+            "today": "Today: Kaifeng, Henan, China. Su Song’s book on the clock survives.",
+            "at": 47
+        },
+        {
+            "place": "milan",
+            "phase": "clocks",
+            "title": "Hours of equal length",
+            "native": "orologio",
+            "lang": "it",
+            "when": "c. 1280 to 1400",
+            "camera": {
+                "at": [
+                    9.2,
+                    45.5
+                ],
+                "width": 36
+            },
+            "legs": [],
+            "text": "Around 1280 European craftsmen invented the mechanical clock, driven by a falling weight and checked by a verge escapement. A chronicle says Milan’s clock at San Gottardo struck every hour by 1336. As striking clocks spread across European towns, the seasonal hours gave way to hours of equal length.",
+            "today": "Today: the bell tower of San Gottardo in Corte still stands beside the Royal Palace of Milan.",
+            "at": 54
+        },
+        {
+            "place": "jaipur",
+            "phase": "clocks",
+            "title": "Sundials as big as a house",
+            "native": "जन्तर मन्तर",
+            "lang": "hi",
+            "when": "c. 1724 to 1734",
+            "camera": {
+                "at": [
+                    75.8,
+                    26
+                ],
+                "width": 40
+            },
+            "legs": [],
+            "text": "Sawai Jai Singh II, Raja of Amber, built stone observatories at Delhi, Jaipur, Ujjain, Varanasi and Mathura, trusting large masonry over small brass instruments. At Jaipur the Samrat Yantra, a sundial with a gnomon about 27 metres high, reads local time to within seconds. Ujjain’s smaller observatory, built when he governed Malwa, still tells time today.",
+            "today": "Today: Jantar Mantar, Jaipur, a UNESCO World Heritage Site. Ujjain’s observatory was restored in the 1920s.",
+            "at": 61
+        },
+        {
+            "place": "greenwich",
+            "phase": "clocks",
+            "title": "A clock for longitude",
+            "when": "1675 to 1762",
+            "camera": {
+                "at": [
+                    -38,
+                    35
+                ],
+                "width": 100
+            },
+            "legs": [
+                {
+                    "from": "greenwich",
+                    "to": "jamaica",
+                    "traveller": "ship",
+                    "style": "sea",
+                    "bend": 0.12
+                }
+            ],
+            "text": "Charles II founded the Royal Observatory at Greenwich in 1675 to help ships find their longitude. In 1714 Parliament offered a prize of £20,000. The carpenter John Harrison answered with sea clocks, and his watch H4, carried on a voyage to Jamaica in 1761 and 1762, lost only about five seconds in 81 days.",
+            "today": "Today: the Royal Observatory, Greenwich, where H4 is on display.",
+            "at": 67
+        },
+        {
+            "place": "chicago",
+            "phase": "one-world",
+            "title": "Railway time",
+            "when": "1840 to 1883",
+            "camera": {
+                "at": [
+                    -87.6,
+                    41.9
+                ],
+                "width": 40
+            },
+            "legs": [],
+            "text": "Every town once kept its own sun time, and Bristol ran about ten minutes behind London. In 1840 the Great Western Railway set its clocks to London time, and Britain soon followed. American railways juggled dozens of local times until noon on 18 November 1883, the ‘day of two noons’, when they adopted four time zones.",
+            "today": "Today: Chicago, Illinois, then the hub of American railways.",
+            "at": 74
+        },
+        {
+            "place": "washington",
+            "phase": "one-world",
+            "title": "Greenwich chosen",
+            "when": "October 1884",
+            "camera": {
+                "at": [
+                    -77,
+                    38.9
+                ],
+                "width": 40
+            },
+            "legs": [],
+            "text": "In 1884 delegates from 25 nations met in Washington and voted 22 to 1 to make the meridian through Greenwich the world’s zero line, with France and Brazil abstaining. Most of the world’s shipping already used Greenwich charts. France kept the Paris meridian on its maps until 1911, and its clocks then followed Greenwich.",
+            "today": "Today: Washington, DC. The world’s longitudes are still counted from near Greenwich.",
+            "at": 80
+        },
+        {
+            "place": "mirzapur",
+            "phase": "one-world",
+            "title": "Indian Standard Time",
+            "native": "भारतीय मानक समय",
+            "lang": "hi",
+            "when": "1906 to 1955",
+            "camera": {
+                "at": [
+                    82.5,
+                    25.2
+                ],
+                "width": 40
+            },
+            "legs": [],
+            "text": "Under British rule Bombay, Calcutta and Madras each kept their own time, and the railways ran on Madras time. From 1906 Indian Standard Time was set five and a half hours ahead of Greenwich, on the 82.5° east line near Mirzapur. Calcutta kept its own clocks until 1948, and Bombay until 1955.",
+            "today": "Today: Mirzapur, Uttar Pradesh. India’s reference clocks are kept by the National Physical Laboratory, New Delhi.",
+            "at": 86
+        },
+        {
+            "place": "sevres",
+            "phase": "one-world",
+            "title": "The atomic second",
+            "when": "1955 to 1972",
+            "source": "Science",
+            "camera": {
+                "at": [
+                    2.2,
+                    48.8
+                ],
+                "width": 30
+            },
+            "legs": [],
+            "text": "In 1955 Louis Essen and Jack Parry built the first practical caesium atomic clock in England. In 1967 the General Conference on Weights and Measures at Sèvres redefined the second as 9,192,631,770 vibrations of the caesium atom, not a fraction of the Earth’s turning day. From 1972 world time, UTC, has been kept by atomic clocks.",
+            "today": "Today: the International Bureau of Weights and Measures, Sèvres, still computes world time.",
+            "at": 92
+        },
+        {
+            "place": "ujjain",
+            "phase": "ujjain",
+            "title": "The lord of time",
+            "native": "महाकाल",
+            "when": "Every dawn",
+            "source": "Tradition",
+            "camera": {
+                "at": [
+                    75.8,
+                    24
+                ],
+                "width": 40
+            },
+            "legs": [],
+            "text": "A few kilometres from Ujjain’s observatory stands the Mahakaleshwar temple, one of the twelve Jyotirlingas. In Sanskrit kala means both time and death, and Mahakala, ‘great time’, is the one beyond both. Tradition says this is the only Jyotirlinga facing south, the direction of death, and before dawn each day the linga is offered sacred ash.",
+            "today": "Today: the bhasma aarti is held at the Mahakaleshwar temple, Ujjain, before dawn every day.",
+            "at": 97
+        }
+    ],
+    "people": {
+        "heading": "People",
+        "items": [
+            {
+                "id": "varahamihira",
+                "name": "Varahamihira",
+                "native": "वराहमिहिर",
+                "life": "c. 505 to 587",
+                "role": "Astronomer of Ujjain",
+                "steps": [
+                    5
+                ],
+                "text": "An astronomer and astrologer who worked at Ujjain in the 6th century. His Pancha-siddhantika preserves five older astronomical systems that would otherwise be lost, and his Brihat Samhita is an encyclopedia of omens, weather, gems and building. Later tradition places him at King Vikramaditya’s court, a story no historian has been able to date."
+            },
+            {
+                "id": "brahmagupta",
+                "name": "Brahmagupta",
+                "native": "ब्रह्मगुप्त",
+                "life": "598 to c. 668",
+                "role": "Astronomer of Bhillamala",
+                "steps": [
+                    6
+                ],
+                "text": "An astronomer and mathematician of Bhillamala, now Bhinmal in Rajasthan. He wrote the Brahmasphutasiddhanta in 628, at the age of 30, and the handbook Khandakhadyaka in 665. He gave the first known rules for calculating with zero and negative numbers, and his methods for the calendar and eclipses were used in India and Baghdad for centuries."
+            },
+            {
+                "id": "su-song",
+                "name": "Su Song",
+                "native": "蘇頌",
+                "lang": "zh-Hant",
+                "life": "1020 to 1101",
+                "role": "Song official and engineer",
+                "steps": [
+                    7
+                ],
+                "text": "A scholar-official of the Song dynasty who rose to chief minister. Asked to build a new armillary sphere, he led a team that made the water-driven clock tower at Kaifeng, and his illustrated book on it, the Xin Yixiang Fayao, is the reason we know how it worked. He also compiled a large illustrated book of medicinal plants."
+            },
+            {
+                "id": "jai-singh",
+                "name": "Sawai Jai Singh II",
+                "native": "सवाई जयसिंह",
+                "lang": "hi",
+                "life": "1688 to 1743",
+                "role": "Raja of Amber, founder of Jaipur",
+                "steps": [
+                    9
+                ],
+                "text": "A Kachhwaha Rajput ruler who served the Mughal emperors and founded the planned city of Jaipur in 1727. A keen astronomer, he gathered Indian, Persian and European works, built five stone observatories and compiled star tables dedicated to the emperor Muhammad Shah. The masonry instruments he trusted were soon outdone by telescopes."
+            },
+            {
+                "id": "harrison",
+                "name": "John Harrison",
+                "life": "1693 to 1776",
+                "role": "Clockmaker",
+                "steps": [
+                    10
+                ],
+                "text": "A self-taught carpenter and clockmaker from Yorkshire and Lincolnshire who spent over forty years on the longitude problem. He built three large sea clocks and then the small watch H4, which kept time at sea well enough to find longitude. The Board of Longitude paid him in instalments, and Parliament granted him a further reward in 1773."
+            }
+        ]
+    }
+}

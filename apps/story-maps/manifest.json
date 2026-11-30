@@ -619,7 +619,7 @@
       "status": "built",
       "added": "2026-11-14T14:52",
       "era": "c. 300 BCE to 1202 CE",
-      "next": ["caliphates", "sun-at-centre"]
+      "next": ["caliphates", "keeping-time"]
     },
     {
       "id": "sun-at-centre",
@@ -912,6 +912,15 @@
       "status": "built",
       "added": "2026-11-23T06:27",
       "era": "Early 19th century"
+    },
+    {
+      "id": "keeping-time",
+      "section": "invention",
+      "title": "Keeping Time",
+      "status": "built",
+      "added": "2026-11-30T14:48",
+      "era": "Ancient to modern",
+      "next": ["zero", "sun-at-centre"]
     }
   ]
 }

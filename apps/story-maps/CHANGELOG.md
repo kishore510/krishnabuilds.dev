@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.122.0
+
+- New story map in Invention, the first in that subject: Keeping Time. How people measured the hours and counted the years, from Babylon’s sixties and Egypt’s 24 hours through the zero line at Ujjain, Su Song’s clock tower, the first town clocks, Jai Singh’s observatories and Harrison’s sea clocks, to Greenwich in 1884, Indian Standard Time and the atomic second. 16 chapters on the `world` basemap, 5 people cards, no new glyphs.
+- Catalogue: a new Keeping time entry opens the story; new Varahamihira, Su Song, Sawai Jai Singh II, John Harrison, International Meridian Conference and Indian Standard Time entries open it at chapters 6, 8, 10, 11, 13 and 14.
+- The Journey of Zero's end card now offers Keeping Time in place of The Sun at the Centre, which Keeping Time offers instead.
+- Backlog: Invention now has a story; Keeping Time moves to Built.
+
 ## 0.121.0
 
 - End card: "Follow another story" now also counts stories that name each other in their cards: 3 mentions or more, including short names such as "Chola" or "Mughal" on the same shelf. So The Maurya Empire now leads to Ashoka, and The Spanish Empire to the Aztec Empire. The ranking moved to `scripts/next.mjs`. The same picks are the first Related links on each story page and `/read/` page.

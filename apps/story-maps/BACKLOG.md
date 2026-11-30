@@ -8,7 +8,7 @@ To change the plan, edit **Next**: the order is the order to build in.
 
 The Indian Chronicles are complete.
 
-One subject is still without a story: Invention. Lives to add: Einstein (`europe`).
+Every subject now has a story. Lives to add: Einstein (`europe`).
 
 Biology and Medicine now has The Gene and fits the `world` map; Smallpox, from variolation to eradication, is the remaining biology story.
 
@@ -70,6 +70,7 @@ Uranus and Neptune have had one visitor, Voyager 2, so they stay in The Voyager 
 
 ## Built
 
+- Keeping Time (`keeping-time`), 2026-11-30
 - Missions to the Sun (`sun-missions`), 2026-11-24
 Newest first.
 
