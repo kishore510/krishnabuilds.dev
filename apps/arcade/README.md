@@ -30,7 +30,7 @@ array is the source of truth. As of 1.79.0, by category, oldest first:
 - **Star Salvo** (`games/star-salvo/`, 2026-07-11): Waves of divers sweep in from the stars. Easy or Hard.
 - **Fuseblock** (`games/fuseblock/`, 2026-07-15): Plant bombs, crack the arena open, dodge your own blast, find the door.
 - **Chomp Alley** (`games/chomp-alley/`, 2026-07-15): Gobble every pellet while Ember hunts you through the maze.
-- **Drumfront** (`games/drumfront/`, 2026-07-17): Tap two drums in rhythm to command your squad's Attack.
+- **Drumfront** (`games/drumfront/`, 2026-07-17): Drum four-beat commands and your tribe chants them back. March, strike and guard to the music across five missions.
 - **Slice Master** (`games/slice-master/`, 2026-09-13): Tap to keep the knife airborne, slice fruit, then gamble it on the multiplier tower.
 - **Dojo Duel** (`games/dojo-duel/`, 2026-11-05): Beat REN in a best-of-3 dojo duel: punch, kick, block and throw fireballs.
 - **Nightrunner** (`games/nightrunner/`, 2026-11-27): Run the dark wood in 3D while your spells fire on their own. Pick your upgrades and outlast the Horned King.
