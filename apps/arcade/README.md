@@ -21,7 +21,7 @@ array is the source of truth. As of 1.79.0, by category, oldest first:
 
 - **Fin Dash** (`games/fin-dash/`, 2026-07-06): Swim a fish through coral, rock, and kelp. Easy or Hard.
 - **Burrow Bash** (`games/burrow-bash/`, 2026-07-06): Whack the moles before they duck back down. Easy or Hard.
-- **Jungle Runner** (`games/jungle-runner/`, 2026-07-06): Jump logs, gaps, and vines as the pace ramps up. Easy or Hard.
+- **Jungle Runner** (`games/jungle-runner/`, 2026-07-06): Run, jump, slide and swing through five jungles: ten trails to three-star, plus endless and daily runs.
 - **Koala Climb** (`games/koala-climb/`, 2026-07-06): Auto-climbing koala — dodge branches, grab acorns for bonus points. Easy or Hard.
 - **Brick Breaker** (`games/brick-breaker/`, 2026-07-06): Clear every brick with a paddle and ball. 3 lives. Easy or Hard.
 - **Safari Rescue** (`games/safari-rescue/`, 2026-07-06): Switch lanes to dodge rocks and rescue 10 stranded animals in time. Easy or Hard.
