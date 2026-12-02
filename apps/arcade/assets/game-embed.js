@@ -33,6 +33,8 @@
 //     fullscreen on `el` and tries to lock landscape orientation. Both are
 //     feature-detected and silently no-op where unsupported (iOS Safari
 //     has no Fullscreen API at all - the game just runs as normal there).
+//     Returns a promise of whether landscape got locked (the lock waits
+//     for fullscreen to be granted, which browsers require).
 //   window.kbExitFullscreen() - reverses both; call before navigating back
 //     to the games list. Also runs automatically on 'fullscreenchange' if
 //     the player exits some other way (Android back gesture, Esc), so
@@ -50,9 +52,18 @@
   const coffeeUrl = (script && script.dataset.coffeeUrl) || 'https://kishorecraft88.gumroad.com/l/abuoox';
   const fullscreenMode = !!(script && script.dataset.fullscreen === 'landscape');
 
+  // The landscape lock is only allowed once fullscreen is actually on, so it
+  // waits for the fullscreen request. Returns a promise of whether it locked
+  // (always false on iOS Safari, which has neither).
   window.kbEnterFullscreen = function (el) {
-    try { (el || document.documentElement).requestFullscreen?.(); } catch (e) {}
-    try { screen.orientation?.lock?.('landscape').catch(() => {}); } catch (e) {}
+    const lock = () => {
+      try { return screen.orientation?.lock?.('landscape').then(() => true, () => false) || Promise.resolve(false); } catch (e) { return Promise.resolve(false); }
+    };
+    try {
+      if (document.fullscreenElement) return lock();
+      const p = (el || document.documentElement).requestFullscreen?.();
+      return p && p.then ? p.then(lock, lock) : lock();
+    } catch (e) { return lock(); }
   };
   window.kbExitFullscreen = function () {
     try { document.exitFullscreen?.(); } catch (e) {}

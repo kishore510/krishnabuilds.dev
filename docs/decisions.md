@@ -445,3 +445,14 @@ The raw downloads were up to 80 MB per model, so they were reduced with gltf-tra
 The owner wanted a daylight 3D forest adventure that looks as real as Coral Drift. Mock-ups were made first: an all low-poly version, then a realistic one. The realistic hero was the problem: freely licensed realistic people on Sketchfab either have no animations or one, and the one model with run and jump ("Girl explorer") falls apart in three.js. The owner chose realistic scenery (Poly Haven CC0 scans and textures, Sketchfab CC-BY trees and elk) with Quaternius's stylised, fully animated hero and animals.
 
 It follows the 3D games' exception to the single-file rule (three.js 0.170.0 from jsDelivr, models beside the page in `games/forest-explorer/models/`, credits in its `LICENSE.txt`). At about 8 MB it is the heaviest game; the owner said the target is the best experience on broadband and good phones, so assets were only stripped of what isn't seen (unused animations, the packs' extra meshes, quantized geometry, smaller texture files) and the game protects frame rate instead, with a Medium graphics setting it falls back to by itself.
+
+## 2026-12-02 — Arcade: Drumfront rebuilt, split into modules
+
+Drumfront was rebuilt as a full rhythm-command game (call-and-response
+drumming, five commands, nine missions, hunts, a forge, two bosses and an
+endless trial). The owner asked for a big overhaul and said it may break
+the one-file rule, so it is `index.html` + `style.css` + plain ES modules in
+`games/drumfront/js/`, still with no build step. The rhythm rules live in a
+pure module tested by `scripts/drumfront.test.mjs`. Everything (art, music,
+names, rhythms) stays original rather than copying the game that inspired
+the genre.
