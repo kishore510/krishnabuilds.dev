@@ -199,4 +199,4 @@ Or name a game to jump the queue. The long form, if you want to spell it out
 | Game | Session | PR | Version |
 | --- | --- | --- | --- |
 | Drumfront | 2026-12-02 | #208 | 1.87.0 |
-| Jungle Runner | 2026-12-02 | #PR | 1.88.0 |
+| Jungle Runner | 2026-12-02 | #210 | 1.88.0 |
