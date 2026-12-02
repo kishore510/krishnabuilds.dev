@@ -172,7 +172,14 @@ Forest Explorer.
 
 ## Session starter
 
-Paste this to start a session for one game (replace the name):
+**"Refresh the next game"** means: take the first game in the wave tables,
+top to bottom, that has no row in the Progress table below. Before starting,
+tell the owner which game that is. When it ships, add its row (date, PR,
+version) to the Progress table in the same PR, so the next session picks
+the one after.
+
+Or name a game to jump the queue. The long form, if you want to spell it out
+(replace the name):
 
 > Rebuild **<Game>** (`apps/arcade/games/<slug>/`) following
 > `docs/arcade-refresh.md`. Start with the diagnosis step: play it headless at
