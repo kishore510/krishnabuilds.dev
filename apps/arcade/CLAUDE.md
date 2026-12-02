@@ -10,6 +10,7 @@ page is a single self-contained HTML file with inline `<style>`/`<script>`
 (one exception: a game whose logic needs headless tests may split it into a
 pure, DOM-free script next to its `index.html`; Tennis's and Wildcard's
 `engine.js` are the two so far, see `docs/decisions.md`, 2026-11-08).
+Drumfront is split into ES modules at the owner's request (see "Drumfront notes").
 A second exception: the 3D games (Nightrunner, Coral Drift, Forest Explorer) load three.js
 from jsDelivr (pinned) and their models from `games/<slug>/models/`; see
 "Nightrunner notes", "Coral Drift notes" and `docs/decisions.md`, 2026-11-27.
@@ -72,7 +73,7 @@ games/coral-drift/index.html  — Coral Drift (three.js 3D scuba dive; see "Cora
 games/coral-drift/models/     — its reduced CC0 / CC-BY models and scans, a sand texture, and LICENSE.txt (credits)
 games/forest-explorer/index.html — Forest Explorer (three.js third-person 3D adventure level; see "Forest Explorer notes")
 games/forest-explorer/models/ — its reduced CC0 / CC-BY models, Poly Haven textures and sky, and LICENSE.txt (credits)
-games/drumfront/index.html    — Drumfront (canvas rhythm-command march, landscape fullscreen; see "Drumfront notes")
+games/drumfront/              — Drumfront (canvas rhythm-command march, landscape fullscreen; index.html, style.css and ES modules in js/; see "Drumfront notes")
 src/worker.js                 — the Worker: static assets, play counts, Wildcard table routes
 src/wildcard-room.js          — Wildcard online room rules (seats, host, bots, who is sent what), tested by scripts/wildcard-room.test.mjs
 src/wildcard-table.js         — the WildcardTable Durable Object around wildcard-room.js (WebSockets, storage, alarms)
@@ -899,60 +900,74 @@ A rhythm-command march (`games/drumfront/`, rebuilt in 1.87.0; the July
 version was a dark two-drum prototype). Inspired by the rhythm-army genre,
 but everything is our own: names, drums, rhythms, characters and look. Keep
 it that way (no Pata/Pon drums, no black one-eyed creatures, no lollipop
-trees).
+trees). It is the arcade's first multi-file 2D game (owner's call,
+`docs/decisions.md` 2026-12-02): `index.html` + `style.css` + ES modules in
+`js/`, no build step.
 
-- **Loop:** you drum a 4-beat command (`CMDS`: MARCH dum-tak-dum-tak,
-  STRIKE tak-tak-dum-dum, GUARD ring-dum-ring-dum, RALLY tak-ring-tak-ring),
-  then the tribe chants it back for 4 beats while acting it out
-  (`ACTIONS[cmd](k)`, k = beat 0-3), then you drum again. Starting the next
-  command on the first beat after the chant keeps the combo; a break,
-  a miss or drumming over the chant drops it. `FRENZY_AT` (6, minus the Big
-  drum upgrade) or 3 commands in a row with 3+ PERFECTs lights FRENZY (x1.5
-  damage, extra throws, the full music).
-- **Timing:** one clock. `heard()` maps `performance.now()` (or an event's
-  `timeStamp`) to the audio time reaching the ear, via
-  `getOutputTimestamp`, so output latency is already allowed for; Tune
-  timing measures the rest into `drumfrontOffset` (ms). Windows:
-  `WIN_PERFECT` 70 ms, `WIN_GOOD` 140 ms. `R` holds the rhythm state
-  (`idle` / `call` / `resp`, `callStart`, `respStart` in beat numbers);
-  `updateRhythm` times out missed beats and runs `R.queue` actions when
-  their beat is heard. Enemies act in `enemyBeat(b)`, once per beat.
-- **Fair hits:** every enemy attack is telegraphed (red "!" and one pip per
-  beat left, `tele` in `ETYPES` / `BOSS_ATTACKS`). Heavy attacks during a
-  combo only start on the tribe's first chant beat, so they land in the
-  middle of your next drumming turn, and shields brace on the first RING
-  of a GUARD (`brace`), so there is always time to answer. A hit that
-  breaks the pattern starts a fresh command, so RING always braces at once.
-- **Music:** all Web Audio, scheduled 160 ms ahead per 16th (`playStep`).
-  One 4-bar loop in D minor; `musicLevel()` adds bass and claps at combo 1,
-  log drums and marimba at 3, lead and hats in FRENZY. The kick on every
-  beat is the metronome and is always on. The chant is formant synthesis
-  (`voice`: four detuned saws through three vowel band-passes); the music
-  ducks under it. Levels were balanced with an OfflineAudioContext render
-  (peaks: drums ~0.5, chant ~0.7, music 0.5-0.7 by layer).
-- **Look:** canvas, logical height 450, width follows the screen (640-1000)
-  so wide phones are filled, not letterboxed. The world layer is zoomed by
-  `Z` (up to 1.45, `zoomed()`) so the tribe reads on a phone. Each mission
-  has a `THEMES` palette (saturated sky, dark ground strip); everything
-  bobs on the beat (`pulse`). The command list is drawn in the ground strip
-  between the drum pads; the pads (DUM left, RING and TAK right) are DOM
-  buttons.
-- **Content:** `MISSIONS` (entities as `[type, worldX]`, `goal` x or a
-  `boss`), `ETYPES`, `CLASSES` (tribe hp / damage / range), `UPGRADES`
-  (amber costs). Stars: clear, lose nobody, reach FRENZY. Missions unlock
-  in order (`highestOpen`).
-- **Storage** (`localStorage`): `drumfrontSave` (`{amber, stars[5], up,
-  bestCombo}`, validated by `loadSave`), `drumfrontOffset`,
-  `drumfrontMuted`.
+- **Files (`js/`):** `data.js` (every tuning table, pure), `rhythm.js` (the
+  call-and-response rules, pure, tested by `scripts/drumfront.test.mjs`),
+  `audio.js` (synth, drums, voices, effects, song scheduler), `songs.js`
+  (region songs), `gfx.js` (canvas helpers, `V` = ctx / width / zoom),
+  `rig.js` (the tribe's pose rig), `foes.js` (enemies, prey, bosses,
+  telegraphs), `scenery.js` (sky, cached parallax layers, ground, weather,
+  world map), `fx.js` (particles), `save.js` (progress + `app` screen state),
+  `world.js` (simulation, combat, missions, Drum Trial, scene and HUD drawing),
+  `ui.js` (DOM screens), `main.js` (layout, loop, input, test handle).
+- **Loop:** drum a 4-beat command (`CMDS`: MARCH dum-tak-dum-tak, STRIKE
+  tak-tak-dum-dum, GUARD ring-dum-ring-dum, RETREAT dum-dum-ring-ring,
+  RALLY tak-ring-tak-ring; unique by their first two drums), the tribe
+  chants it back for 4 beats while acting it out (`ACTIONS[cmd](k)` in
+  `world.js`, k = beat 0-3), then drum again on the next beat to keep the
+  combo. FRENZY at `FRENZY_AT` (6, minus the War drum perk) or three commands
+  in a row with 3+ PERFECTs: x1.5 damage, extra attacks, the full song.
+- **Answering attacks:** every enemy attack is telegraphed (red "!" and one
+  pip per beat left). Heavy attacks during a combo only start on the tribe's
+  first chant beat, so they land in the middle of your next drumming turn.
+  Shields brace on GUARD's first RING (`brace`), and the tribe leaps back on
+  RETREAT's second DUM (`leap`, dodge window to the end of its chant), so
+  either answer is in time. `crush` attacks (purple "!!": rockslides, the
+  Stormmaw's belly-flop) only halve under GUARD; RETREAT dodges them.
+- **Timing:** `heard()` maps `performance.now()` (or an event's `timeStamp`)
+  to the audio time reaching the ear via `getOutputTimestamp`; Tune timing
+  stores the rest in the save (`offset`, ms). Windows: `WIN_PERFECT` 70 ms,
+  `WIN_GOOD` 140 ms. Enemies act in `enemyBeat(b)` once per heard beat.
+- **Content (`data.js`):** `MISSIONS` (9: march, hunt and boss types, with
+  `ents` as `[type, worldX]`, `goal`, `wind`, `unlockClass`), `TRIAL` (the
+  endless Drum Trial, waves in `world.js` `WAVES`), `ETYPES` (enemies:
+  burrling, spitter, thornback, hornshell with `armor`, tower, glider (air:
+  only spears, arrows and orbs reach it), slide (hidden rockslide trigger);
+  prey: tuskhog, longneck; bosses: bramble, stormmaw with `BOSS_MOVES`),
+  `CLASSES` (shield, brute, spear, archer, mender; gear tiers), `GEAR_COST`,
+  `PERKS`, `THEMES` (palette, tree style, weather), `VETERAN` (replay
+  multipliers). Classes unlock by clearing missions; the forge opens after
+  the first hunt; the Drum Trial after the Bramblehorn.
+- **Look:** canvas, logical height 450, width 640-1000 to fill wide phones;
+  the world layer is zoomed by `V.Z` (up to 1.45). Parallax layers are
+  pre-rendered per theme into 1600 px tiles (`scenery.js`), everything bobs
+  on the beat (`pulse`). The rig: `poseFor` builds a pose from a base loop
+  (idle, march, retreat leap, chant, brace, victory) blended with an action
+  (throw, swing, shoot, cheer, cast, hurt); `springStep` lags feathers and
+  horns. Calm effects (settings, or `prefers-reduced-motion`) drops shake,
+  confetti and most weather.
+- **Music:** all synthesised, 120 BPM for every song (the rhythm windows
+  assume it). `songs.js`: key, chords, bass, percussion style (shaker,
+  clave, taiko), arpeggio and lead voices, and a melody string per region.
+  Layers by combo: kick + shaker + sparse bass (the metronome, always),
+  then bass, claps and pad, then arpeggio and log drums, then the lead and a
+  crowd shout in FRENZY. The chant is formant synthesis (`voice`); in FRENZY
+  a second part sings a third above.
+- **Storage** (`localStorage`): `drumfrontSave2` (amber, materials, stars,
+  veteran clears, gear, perks, squad, trial best, settings, hints seen;
+  validated in `save.js`, which also carries progress over from the old
+  `drumfrontSave` once).
 - **Chrome:** `data-fullscreen="landscape"`; while playing,
   `kbSetChromeHidden(true)` and `body.playing` hide the guide link, pill and
-  back button (they used to cover the right-hand drum). Pause, results and
-  menus show them again.
-- **Testing:** `window.drumfront` (`R`, `startMission`, `onDrum(drum,
-  stamp)`, `heard`, `beatPos`, `songStart`, `BEAT`, `squad`, `enemies`).
-  A headless bot that calls `onDrum` with stamps on the beat clears every
-  mission in 55-90 s of play; launch Chromium with
-  `--autoplay-policy=no-user-gesture-required`.
+  back button.
+- **Testing:** `node --test scripts/drumfront.test.mjs` (in the package's
+  test script). `window.drumfront` exposes `app`, `S`, `R`, `SAVE`,
+  `begin(i, vet)`, `onDrum(drum, stamp)`, `heard`, `songTime`. A headless
+  bot that calls `onDrum` with stamps on the beat plays whole missions;
+  launch Chromium with `--autoplay-policy=no-user-gesture-required`.
 
 ## Mobile-first constraints learned the hard way
 
