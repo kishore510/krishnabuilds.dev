@@ -25,7 +25,10 @@ function fit() {
   stage.style.width = V.W * SCALE + 'px'; stage.style.height = 450 * SCALE + 'px';
   stage.style.setProperty('--s', SCALE);
   const portrait = window.innerWidth < window.innerHeight;
+  if (!portrait && pendingStart) { const go = pendingStart; pendingStart = null; setTimeout(() => (go === 'resume' ? resumeGame() : app.screen === 'title' && $('playBtn').click()), 50); }
   $('rotateHint').style.display = portrait ? 'flex' : 'none';
+  window.kbSetChromeHidden?.(portrait || document.body.classList.contains('playing'));
+  if (portrait) { $('portraitGo').textContent = app.paused ? 'Resume' : 'Start'; $('portraitGo').style.display = ''; $('portraitMsg').textContent = app.paused ? 'Paused. The game turns sideways when you resume.' : 'The game turns sideways when you start.'; }
   if (portrait) pauseGame();
 }
 window.addEventListener('resize', fit);
@@ -34,6 +37,28 @@ window.addEventListener('kb-navbar-ready', fit);
 document.addEventListener('fullscreenchange', () => setTimeout(fit, 100));
 document.addEventListener('visibilitychange', () => { if (document.hidden) pauseGame(); });
 window.addEventListener('pagehide', () => pauseGame());
+
+// Holding the phone upright: Start goes fullscreen and locks landscape where
+// the browser allows it (Android); otherwise it asks you to turn the phone.
+let pendingStart = null;
+$('portraitGo').addEventListener('click', () => {
+  A.initAudio();
+  const p = window.kbEnterFullscreen ? window.kbEnterFullscreen(document.documentElement) : null;
+  const wasPaused = app.paused;
+  Promise.resolve(p).then((locked) => {
+    setTimeout(() => {
+      if (window.innerWidth >= window.innerHeight) { // turned: carry straight on
+        if (wasPaused) resumeGame(); else if (app.screen === 'title') $('playBtn').click();
+        return;
+      }
+      if (window.innerWidth < window.innerHeight && !locked) {
+        pendingStart = wasPaused ? 'resume' : 'play';
+        $('portraitMsg').textContent = 'Now turn your phone sideways.';
+        $('portraitGo').style.display = 'none';
+      }
+    }, 400);
+  });
+});
 
 // ---------- input ----------
 const pads = { dum: $('padDum'), tak: $('padTak'), ring: $('padRing') };

@@ -960,6 +960,10 @@ trees). It is the arcade's first multi-file 2D game (owner's call,
   veteran clears, gear, perks, squad, trial best, settings, hints seen;
   validated in `save.js`, which also carries progress over from the old
   `drumfrontSave` once).
+- **Held upright:** `#rotateHint` is a start screen whose Start (Resume when
+  paused) calls `kbEnterFullscreen`, which now waits for fullscreen before
+  locking landscape and returns whether it locked. If it didn't (iOS), it
+  asks you to turn the phone and carries on to the map once you do.
 - **Chrome:** `data-fullscreen="landscape"`; while playing,
   `kbSetChromeHidden(true)` and `body.playing` hide the guide link, pill and
   back button.
