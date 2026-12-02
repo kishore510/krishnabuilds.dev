@@ -1,0 +1,196 @@
+# Arcade refresh plan
+
+A plan to rebuild the arcade's older games to the standard Drumfront reached
+in 1.87.0 (PR #208). One game per session. Each session reads this file, the
+root `CLAUDE.md`, `apps/arcade/CLAUDE.md` and that game's own notes, then
+follows the playbook below.
+
+The game ideas in the table are starting points, written without opening
+each game. Every session begins by playing and diagnosing its game, and
+should change the plan where the diagnosis says otherwise.
+
+## The playbook (what made Drumfront work)
+
+### 1. Diagnose before building
+- Play it in headless Chromium at a phone landscape size (915x412) and
+  portrait (390x844), and take screenshots. Read the code end to end.
+- Write down, plainly, why someone would not come back: dull palette,
+  stick-figure art, no music, no feedback when something lands, nothing to
+  unlock, chrome covering controls, letterboxing on wide phones.
+- If the owner has named an inspiration, list what its *feel* comes from
+  (colour, rhythm, feedback, progression), not its assets.
+
+### 2. Keep it original
+- Genre mechanics are fine; names, characters, art, music, level layouts and
+  signature looks of the game that inspired it are not. Drumfront uses its own
+  drums (DUM, TAK, RING), its own rhythms, colourful masked warriors and no
+  lollipop trees. Do the same for every rebuild, especially games close to a
+  famous one (see the flags in the table).
+
+### 3. Visual bar
+- Saturated palettes per level or region, bold dark outlines (`#2a0f2c`), a
+  dark ground or frame strip that HUD text sits on, cream UI cards with hard
+  drop shadows.
+- Parallax scenery pre-rendered once into wide offscreen tiles, then blitted
+  (cheap on phones). Weather or ambient particles per level.
+- Everything reacts to the game's pulse (a beat, a step, a tick): bobbing,
+  squash and stretch, swaying plants, a throbbing sun.
+- Feedback for every action: particles, floating numbers, comic hit words,
+  short screen shake, flashes. A "Calm effects" setting, plus
+  `prefers-reduced-motion`, turns shake, flashes and most particles down.
+- Fill the screen: logical height fixed, logical width follows the screen's
+  shape (Drumfront: 450 tall, 640-1000 wide), and zoom the world so
+  characters read at phone size.
+
+### 4. Characters and animation
+- A small pose rig (see `games/drumfront/js/rig.js`): a looping base pose
+  (idle, walk, run, jump) blended with one-shot actions (attack, hit, cheer,
+  hurt), springs on loose parts (hair, feathers, tails), blinking, mouths and
+  eye expressions. Enemies get wind-up, attack, hurt and death states.
+- Every enemy attack is telegraphed long enough to answer, and the answer is
+  taught on screen the first time it matters.
+
+### 5. Sound and music
+- Synthesised with Web Audio unless the game already ships real audio.
+  Music that layers up with how well you are playing (combo, speed, streak),
+  a distinct song or variation per level, punchy effects for every action.
+- Balance levels by rendering through an `OfflineAudioContext` in headless
+  Chromium and comparing peaks: player actions loud, music under them.
+- Time-critical input is judged on the event's `timeStamp` (see
+  `heard()` in `games/drumfront/js/audio.js`).
+
+### 6. A reason to come back
+- Progression: levels on a map, three stars per level with three different
+  criteria, a currency plus upgrades or unlocks, saved and validated in
+  `localStorage` (with a migration from the old save key).
+- Replay: an endless or daily mode with a best score, harder replays of
+  cleared levels for better rewards.
+- Teach in play: one-line hints the first time something new appears, and
+  a briefing card per level.
+
+### 7. Mobile and the shared chrome
+- Landscape games: `data-fullscreen="landscape"`, an upright start screen
+  whose Start calls `kbEnterFullscreen` (it locks landscape on Android and
+  returns whether it did), and `kbSetChromeHidden(true)` plus
+  `body.playing` during play so the guide link, pill and back button never
+  cover controls.
+- Portrait games: follow the nav-bar space contract in
+  `apps/arcade/CLAUDE.md`.
+- On-screen controls sit where nothing important is drawn; tap targets 44 px
+  or more; nothing relies on hover.
+
+### 8. Structure
+- A rebuild may split into `index.html` + `style.css` + ES modules in
+  `games/<slug>/js/` with no build step (Drumfront precedent,
+  `docs/decisions.md` 2026-12-02). Log a short decision when you do.
+- Put the rules in a pure, DOM-free module and test them with `node:test` in
+  `apps/arcade/scripts/<slug>.test.mjs`, added to the package's `test` script.
+- Keep a `window.<game>` test handle so a headless bot can play.
+
+### 9. Verify like a player
+- Write a headless bot that plays every level through the test handle,
+  including a sloppy bot (worse timing, ignores warnings) to check difficulty.
+  Tune until a good bot wins comfortably and a careless one loses the hard
+  parts.
+- Screenshot every screen (title, map, menus, play, results) at landscape and
+  portrait phone sizes, look at each one, and fix what overlaps or reads badly.
+
+### 10. Ship
+- Update the game's notes in `apps/arcade/CLAUDE.md`, `changelog.html`,
+  the `GAMES` entry and `README.md` tagline, the card art
+  (`assets/art/<slug>.svg`, checked by `scripts/card-art-check.mjs`), and
+  bump `assets/version.js`.
+- Strip the game page's old head tags and re-run `node scripts/seo.mjs --inject`
+  if the tagline changed.
+- Run the package tests, then branch, PR, wait for CI, squash merge, and watch
+  the deploy finish.
+
+## The games
+
+Sizes: **S** a polish pass (a session), **M** a rebuild of art, sound and
+feel with light progression, **L** a full rebuild with new content. Flags
+mark games that sit close to a well-known game, where originality needs
+extra care.
+
+### Wave 1: action games with the most to gain
+
+| Game | Now | Refresh direction | Size |
+| --- | --- | --- | --- |
+| Jungle Runner (`jungle-runner`) | Jump logs, gaps and vines | Animated runner rig, layered jungle per biome, music that speeds up with the run, coins and unlockable outfits, daily run | M |
+| Fin Dash (`fin-dash`) | Flap a fish through coral | Rich reef parallax and light shafts, squash and stretch fish, near-miss sparkle and combo, unlockable fish, zones that change colour as you go | M |
+| Star Salvo (`star-salvo`) | Waves of divers from the stars | Flag: fixed-shooter classics. Own ship and alien designs, weapon power-ups, boss waves, layered synth music, a sector map | L |
+| Chomp Alley (`chomp-alley`) | Pellets and a hunter in a maze | Flag: maze-chase classics. Own hero and hunters with distinct behaviours, themed mazes, power-up variety, maze progression with stars | L |
+| Fuseblock (`fuseblock`) | Bombs, arena, door | Flag: bomb-arena classics. Character rig, juicy blasts, themed arenas, boss arenas, power-up economy across runs | M |
+| Castle Hold (`castle-hold`) | Archers on the walls | Siege set pieces, enemy roster with telegraphs, upgrade tree between nights, campaign map | L |
+| Plot Defender (`plot-defender`) | Defend the veg patch, 10 waves | Garden tower defence with animated pests and towers, level map, three-star waves, an endless garden | L |
+| Trebuchet (`trebuchet`) | Build the right defence per threat | Merge with Castle Hold's direction or make it the physics siege game: aim and fire with satisfying arcs and collapsing structures | M |
+| Safari Rescue (`safari-rescue`) | Lane dodge, rescue animals | Animated animals and jeep, biomes, rescue collection book, music per biome | M |
+| Koala Climb (`koala-climb`) | Auto-climber | Animated koala, tree biomes and weather, acorn shop with skins, height milestones | M |
+
+### Wave 2: arcade and sports
+
+| Game | Now | Refresh direction | Size |
+| --- | --- | --- | --- |
+| Lane Racer (`lane-racer`) | Traffic, fuel, oil | Track themes, car rig with lean and smoke, music that builds with speed, cups with stars, garage upgrades | M |
+| Regatta (`regatta`) | Buoy course, 3 courses | Water shader-style waves on canvas, wind you can read, more courses on a map, ghost of your best run | M |
+| Brick Breaker (`brick-breaker`) | Classic breakout | Flag: brick-breaker classics. Themed level packs, power-ups, impact juice, level map with stars | M |
+| Burrow Bash (`burrow-bash`) | Whack the moles | Animated critters with personalities, combo and rhythm feel, garden themes, unlockable mallets | S |
+| Crate Stack (`crate-stack`) | Time the drop | Juicy drops and wobble physics feel, themed towers, height milestones and skins | S |
+| Garden Snake (`garden-snake`) | Caterpillar munching leaves | Flag: snake classics. Animated caterpillar that grows into a butterfly, garden levels, music layers with length | M |
+| Slice Master (`slice-master`) | Keep the knife airborne, slice fruit | Fruit splatter juice, knife skins, stages, sound design | S |
+| Air Hockey (`air-hockey`) | Best of 7 vs CPU | Table themes, puck trails and goal celebrations, CPU personalities, a tournament ladder | S |
+| Hoops (`hoops`) | Flick to shoot | Court themes, crowd and swish sounds, challenges with stars, trick shots | S |
+| Salvo (`salvo`) | Fleet battle vs CPU | Flag: grid-battle classics. Animated sea and ships, shot effects, CPU personalities, campaign of admirals | M |
+
+### Wave 3: puzzles and word games
+
+These need warmth more than spectacle: tactile pieces, satisfying sound,
+gentle music, themes to unlock and daily challenges with streaks.
+
+| Game | Now | Refresh direction | Size |
+| --- | --- | --- | --- |
+| Veg Merge (`veg-merge`) | Merge veg to a pumpkin | Characterful veg, merge pops and sounds, garden themes, daily board | S |
+| Shard Rush (`shard-rush`) | Match shards, cascades | Flag: match-3 classics. Gem shine and cascade juice, level map with goals, boosters | M |
+| Mosaica (`mosaica`) | Stack and clear tiles | Flag: falling-block classics (keep its ceramic look, never their look or name). Kiln themes, effects, music that layers with lines | M |
+| Slide (`slide`) | Sliding tile puzzle | Picture packs, slide sounds, move-count stars | S |
+| Comet Watch (`comet-watch`) | Clear the sky patch by patch | Night-sky art and twinkle, satisfying reveals, daily board, streaks | S |
+| Solitaire (`solitaire`) | Klondike | Card backs and tables to unlock, smooth card flights, daily deal, win animation | S |
+| Sudoku (`sudoku`) | Number logic | Calm themes, pencil marks polish, daily puzzle and streak | S |
+| Inkgrid (`inkgrid`) | Fill the grid, reveal a picture | Picture packs and reveal animation, daily puzzle | S |
+| Word Search (`word-search`) | Find every word | Themed packs, swipe juice, daily puzzle | S |
+| Lexigrid (`lexigrid`) | A word a day | Flag: daily-word classics (it already avoids their tile colours). Keyboard feel, streak and stats, share card | S |
+| Word Circle (`word-circle`) | Swipe the circle | Themed levels on a map, hints economy, gentle music | S |
+| Globe Quiz (`globe-quiz`) | Capitals or flags | Animated globe, more categories, map progression, streaks | S |
+| Losing the Plot (`losing-the-plot`) | Farm economy | Animated farm that grows, seasons, music by season, goals and stars | M |
+
+### Wave 4: recent games, polish only
+
+Built in November to a newer bar. Give each an S polish pass using the
+playbook's checklists (chrome, upright start, calm effects, feedback, music
+layers), not a rebuild: Dojo Duel, Tennis, Wildcard, Nightrunner, Coral Drift,
+Forest Explorer.
+
+## Session starter
+
+**"Refresh the next game"** means: take the first game in the wave tables,
+top to bottom, that has no row in the Progress table below. Before starting,
+tell the owner which game that is. When it ships, add its row (date, PR,
+version) to the Progress table in the same PR, so the next session picks
+the one after.
+
+Or name a game to jump the queue. The long form, if you want to spell it out
+(replace the name):
+
+> Rebuild **<Game>** (`apps/arcade/games/<slug>/`) following
+> `docs/arcade-refresh.md`. Start with the diagnosis step: play it headless at
+> phone landscape and portrait, screenshot it, and tell me in a few lines why
+> it doesn't make someone come back. Then rebuild visuals, gameplay,
+> characters and animation, and sound, keeping everything original. Use
+> multiple files if it helps. Verify with a headless bot and screenshots, then
+> update the docs, open a PR, and merge and deploy once CI passes.
+
+## Progress
+
+| Game | Session | PR | Version |
+| --- | --- | --- | --- |
+| Drumfront | 2026-12-02 | #208 | 1.87.0 |
