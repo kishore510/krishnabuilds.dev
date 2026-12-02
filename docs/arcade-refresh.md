@@ -78,6 +78,10 @@ should change the plan where the diagnosis says otherwise.
   `apps/arcade/CLAUDE.md`.
 - On-screen controls sit where nothing important is drawn; tap targets 44 px
   or more; nothing relies on hover.
+- **No guide link in the game.** The "Want to build your own? Get the guide"
+  link lives on the arcade landing page only. Every refreshed game loads
+  `game-embed.js` with `data-guide="off"` and without `data-coffee-url`.
+  Do this in every refresh, whatever its size.
 
 ### 8. Structure
 - A rebuild may split into `index.html` + `style.css` + ES modules in
@@ -100,6 +104,7 @@ should change the plan where the diagnosis says otherwise.
   the `GAMES` entry and `README.md` tagline, the card art
   (`assets/art/<slug>.svg`, checked by `scripts/card-art-check.mjs`), and
   bump `assets/version.js`.
+- Check the embed tag has `data-guide="off"` and no `data-coffee-url`.
 - Strip the game page's old head tags and re-run `node scripts/seo.mjs --inject`
   if the tagline changed.
 - Run the package tests, then branch, PR, wait for CI, squash merge, and watch
@@ -194,3 +199,4 @@ Or name a game to jump the queue. The long form, if you want to spell it out
 | Game | Session | PR | Version |
 | --- | --- | --- | --- |
 | Drumfront | 2026-12-02 | #208 | 1.87.0 |
+| Jungle Runner | 2026-12-02 | #PR | 1.88.0 |

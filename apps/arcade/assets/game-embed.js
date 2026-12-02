@@ -9,6 +9,9 @@
 //   data-games-url  - where "All games" points (default: ../../)
 //   data-coffee-url - the "get the guide" link (see CLAUDE.md "Adding a new
 //     game" - copy the URL above verbatim, don't invent a new one per game)
+//   data-guide      - set to "off" to leave the guide link out entirely (the
+//     landing page already has it). Refreshed and new games use this and
+//     drop data-coffee-url; see docs/arcade-refresh.md.
 //   data-fullscreen - set to "landscape" to opt a game into fullscreen mode:
 //     no navbar at all (replaced by a small floating circular back button,
 //     top-left), and kbNavbarHeight/kbBottomReserve both report ~0. Pair
@@ -51,6 +54,7 @@
   const gamesUrl = (script && script.dataset.gamesUrl) || '../../';
   const coffeeUrl = (script && script.dataset.coffeeUrl) || 'https://kishorecraft88.gumroad.com/l/abuoox';
   const fullscreenMode = !!(script && script.dataset.fullscreen === 'landscape');
+  const guideOff = !!(script && script.dataset.guide === 'off');
 
   // The landscape lock is only allowed once fullscreen is actually on, so it
   // waits for the fullscreen request. Returns a promise of whether it locked
@@ -222,18 +226,21 @@
     document.body.appendChild(navbar);
   }
 
-  const coffee = document.createElement('a');
-  coffee.href = coffeeUrl;
-  coffee.target = '_blank';
-  coffee.rel = 'noopener';
-  coffee.className = 'kb-coffee';
-  coffee.textContent = 'Want to build your own? Get the guide';
-  document.body.appendChild(coffee);
+  let coffee = null;
+  if (!guideOff) {
+    coffee = document.createElement('a');
+    coffee.href = coffeeUrl;
+    coffee.target = '_blank';
+    coffee.rel = 'noopener';
+    coffee.className = 'kb-coffee';
+    coffee.textContent = 'Want to build your own? Get the guide';
+    document.body.appendChild(coffee);
+  }
 
   let chromeHidden = false;
   window.kbSetChromeHidden = function (hidden) {
     chromeHidden = !!hidden;
-    coffee.style.visibility = chromeHidden ? 'hidden' : '';
+    if (coffee) coffee.style.visibility = chromeHidden ? 'hidden' : '';
     window.kbSiteLinks?.setHidden?.(chromeHidden);
   };
 
@@ -289,7 +296,7 @@
     // plus its offset plus a little breathing room, so it gets real space
     // below the game instead of overlapping whatever renders there. In
     // landscape it just floats over the game as a small corner badge.
-    const bottomReserve = isLandscape ? 0 : (coffee.offsetHeight + 24);
+    const bottomReserve = isLandscape || !coffee ? 0 : (coffee.offsetHeight + 24);
     window.kbNavbarHeight = navH;
     window.kbBottomReserve = bottomReserve;
     document.documentElement.style.setProperty('--kb-navbar-h', navH + 'px');

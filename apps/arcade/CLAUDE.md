@@ -54,7 +54,7 @@ assets/art/<slug>.svg         — optional card pictures for the landing page (s
 games/fin-dash/index.html     — Fin Dash (canvas, single-tap flap physics)
 games/burrow-bash/index.html  — Burrow Bash (DOM/CSS game, no canvas)
 games/air-hockey/index.html   — Air Hockey (canvas, drag-controlled mallet vs. tunable-difficulty AI)
-games/jungle-runner/index.html — Jungle Runner (canvas, single-tap grounded-jump endless runner)
+games/jungle-runner/         — Jungle Runner (canvas side-scrolling runner, landscape fullscreen; index.html, style.css and ES modules in js/; see "Jungle Runner notes")
 games/koala-climb/index.html  — Koala Climb (canvas, drag-steered vertical bounce climber)
 games/brick-breaker/index.html — Brick Breaker (canvas, drag-steered paddle, classic 3-lives breakout)
 games/safari-rescue/index.html — Safari Rescue (canvas, discrete lane-switch dodge-and-collect vs. a timer)
@@ -90,21 +90,16 @@ of truth, and `README.md` lists all 40 with their folders and taglines.
 2. Before `</body>`, include the shared chrome:
    ```html
    <script src="../../assets/version.js"></script>
-   <script src="../../assets/game-embed.js" data-coffee-url="https://kishorecraft88.gumroad.com/l/abuoox"></script>
+   <script src="../../assets/game-embed.js" data-guide="off"></script>
    ```
-   This injects a top nav bar ("← All games" + brand/version text) and a
-   floating "Want to build your own? Get the guide" link — no per-game
-   CSS/markup needed. **Always copy the `data-coffee-url` value verbatim
-   from an existing game (e.g. `games/sudoku/index.html`) — do not use
-   `https://buymeacoffee.com/Krishnabuilds`.** That URL is stale (an early
-   placeholder from before the support link became "get the guide"); five
-   games (Comet Watch, Inkgrid, Lexigrid, Shard Rush, Word Search) got
-   built with it copied from an outdated version of this instruction
-   before the mismatch was caught and fixed. Every current game uses the
-   gumroad URL above — `grep -rh data-coffee-url games/*/index.html | sort
-   -u` should show exactly one URL (aside from the unrelated
-   `data-fullscreen` attribute some games also carry) before you commit a
-   new game.
+   This injects a top nav bar ("← All games" + brand/version text) with no
+   per-game CSS/markup needed. **Games carry no "Get the guide" link**
+   (owner's rule, 2026-12-02): the landing page already has it, so new and
+   refreshed games pass `data-guide="off"` and leave out `data-coffee-url`.
+   Older games still show it until they are refreshed (see
+   `docs/arcade-refresh.md`). For those, the one valid `data-coffee-url` is
+   `https://kishorecraft88.gumroad.com/l/abuoox`; never the stale
+   `https://buymeacoffee.com/Krishnabuilds`.
 3. Add one entry to the `GAMES` array near the bottom of `index.html`'s
    inline script (name, tagline, emoji, gradient `color`, `tags`, `path`).
    The card on the landing page is generated entirely from this array.
@@ -972,6 +967,59 @@ trees). It is the arcade's first multi-file 2D game (owner's call,
   `begin(i, vet)`, `onDrum(drum, stamp)`, `heard`, `songTime`. A headless
   bot that calls `onDrum` with stamps on the beat plays whole missions;
   launch Chromium with `--autoplay-policy=no-user-gesture-required`.
+
+## Jungle Runner notes
+
+A landscape side-scrolling runner (`games/jungle-runner/`, rebuilt in 1.88.0;
+the July version was a portrait one-hit runner). Same layout as Drumfront:
+`index.html` + `style.css` + ES modules in `js/`, no build step. Original
+characters, names, art and music.
+
+- **Files (`js/`):** `data.js` (every tuning table, pure), `course.js` (run
+  rules: seeded course generator, physics, collisions, pickups, stars; pure,
+  tested by `scripts/jungle-runner.test.mjs`), `audio.js` (synth, sfx, song
+  scheduler), `songs.js` (a song per biome plus the title), `gfx.js`,
+  `rig.js` (the monkey's pose rig, springs, outfits), `scenery.js` (cached
+  parallax layers per biome, ground with pits, weather, map), `fx.js`,
+  `save.js`, `world.js` (runs a course, turns its events into sound and
+  pictures, HUD), `ui.js` (DOM screens), `main.js` (layout, loop, input,
+  test handle).
+- **Rules (`course.js`):** a fixed 1/120 s step. `newRun(spec, opts)`,
+  `press` / `release(run, 'jump' | 'slide')`, `step(run, dt)`; read
+  `run.events` for what happened. Jump: tap hops (~90 px, `cutV`), hold rises
+  to ~156 px, one double jump, coyote time and a jump buffer. Slide ducks
+  under `low` hazards (branch, dart-bird). Vines catch you when you jump into
+  them and release on a tap or at `VINE.release`. Three hearts (four with the
+  upgrade), `invuln` after a hit; a fall into a pit costs a heart and
+  respawns you. Magnet, glider leaf and dash are power-ups.
+- **Fairness:** `makeCourse` spaces hazards by `speed * (PHYS.air + react)`,
+  so each can be answered after the last; speed has a hard cap
+  (`ENDLESS.speedMax`). The tests check the spacing, every gap's
+  clearability and vine landings, and bots: a careful bot clears all ten
+  trails (most at three stars), a 0.75 bot finishes trails 1-4, a 0.55 bot
+  loses late trails.
+- **Content (`data.js`):** `HAZ` (log, thorns, stump, gap, branch, bird,
+  boulder, vine), `HINTS` (shown once per hazard type, with slow-mo),
+  `BIOMES` (palette, trees, weather, song), `TRAILS` (10: length, speed
+  range, `react`, hazard `mix`, power-ups, seed), `FRUIT_GOAL` and stars
+  (finish, 75% of starfruit, no hits), `WILD` replays, `ENDLESS` /
+  `DAILY` (date-seeded course, streak bonus), `POWERS`, `UPGRADES`,
+  `OUTFITS`.
+- **Music:** each biome's song speeds up with the run (`setTempo`) and adds
+  layers with flow (0-3, built by running without a hit).
+- **Input:** touch: the left 40% of the screen slides, the rest jumps
+  (hold for height); keyboard Space / Up / W / X jump, Down / S / Z slide,
+  P / Escape pause, M mute.
+- **Chrome:** `data-fullscreen="landscape"` and `data-guide="off"`, with
+  Drumfront's upright `#rotateHint` start screen; while playing,
+  `kbSetChromeHidden(true)` and `body.playing`.
+- **Storage:** `localStorage` `jungleRunnerSave` (starfruit, stars per
+  trail, wild clears, endless best, daily streak, outfits, upgrades,
+  settings, hints seen; validated in `save.js`, which carries over the old
+  `jungleRunnerBest_*` and `jungleRunnerMuted` keys once).
+- **Testing:** `node --test scripts/jungle-runner.test.mjs` (in the
+  package's test script). `window.jungleRunner` exposes `app`, `S`, `SAVE`,
+  `begin(mode, i, wild)`, `press`, `release`, `openMap`, `openBrief`.
 
 ## Mobile-first constraints learned the hard way
 

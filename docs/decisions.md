@@ -456,3 +456,18 @@ the one-file rule, so it is `index.html` + `style.css` + plain ES modules in
 pure module tested by `scripts/drumfront.test.mjs`. Everything (art, music,
 names, rhythms) stays original rather than copying the game that inspired
 the genre.
+
+## 2026-12-02 — Arcade: Jungle Runner rebuilt as modules; no guide link in games
+
+Jungle Runner was rebuilt from a portrait one-hit runner into a landscape
+side-scroller with trails, stars, endless and daily runs, outfits and
+upgrades. It follows Drumfront's layout (`index.html` + `style.css` + ES
+modules in `games/jungle-runner/js/`, no build step), with the run rules in
+a pure `course.js` tested by `scripts/jungle-runner.test.mjs` (fair hazard
+spacing from the jump arc, and bots that must clear or fail set trails).
+
+The owner asked that games stop showing the "Get the guide" link, since the
+landing page already carries it. `game-embed.js` takes `data-guide="off"`
+to leave it out; Drumfront and Jungle Runner use it now, and every refresh
+adds it (rule in `docs/arcade-refresh.md`). Games not yet refreshed keep the
+link until their turn.
