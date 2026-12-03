@@ -1,6 +1,6 @@
 // The park's tile grid: terrain, scenery, what you have built, the placement
 // rules, undo, and which tiles make up each fenced habitat. Pure: no DOM.
-import { TILE, MAP_W, MAP_H, T, SC, B, TOOLS, REMOVE_REFUND, START_MONEY, isFenceCode, FENCE_KIND } from './data.js';
+import { TILE, MAP_W, MAP_H, T, SC, B, TOOLS, REMOVE_REFUND, START_MONEY, isFenceCode, isTrailCode, FENCE_KIND } from './data.js';
 
 const LINE_CODES = [B.PATH, B.FENCE, B.STRONG, B.TALL];
 const CODE_TOOL = { [B.PATH]: 'path', [B.FENCE]: 'fence', [B.STRONG]: 'strong', [B.TALL]: 'tall' };
@@ -39,6 +39,7 @@ export const START = {
   waterhole: { cx: 15.5, cy: 9.5, rx: 3.1, ry: 2.0 },
   trough: { x: 5, y: 17 },
   shadeTrees: [[18, 16], [6, 8], [20, 7]],
+  lodge: { x: 3, y: 31 }, // 3 x 2, its front on the trail by the gate
 };
 
 export const idx = (park, x, y) => y * park.w + x;
@@ -52,6 +53,7 @@ export function makePark(seed = 1) {
     terrain: new Uint8Array(n), scen: new Uint8Array(n), build: new Uint8Array(n), obj: new Int32Array(n).fill(-1),
     variant: new Uint8Array(n), // per-tile random for drawing
     objects: new Map(), nextId: 1,
+    wear: new Float32Array(n), // fence tiles wear down (rangers mend them)
     money: START_MONEY, undo: [], rev: 0, time: 0,
     riverP: [r() * 6.28, r() * 6.28],
     regions: null,
@@ -116,9 +118,22 @@ export function makePark(seed = 1) {
     if (park.scen[i] === SC.ROCK || (park.scen[i] === SC.BUSH && park.variant[i] % 3)) park.scen[i] = SC.NONE;
     if (park.scen[i] === SC.TREE && !START.shadeTrees.some(([a, b]) => a === x && b === y)) park.scen[i] = SC.NONE;
   }
+  // the lodge by the gate (after the scenery, so older parks keep theirs)
+  placeLodge(park);
   park.regions = computeRegions(park);
   return park;
 }
+
+function placeLodge(park) {
+  const L = START.lodge, t = TOOLS.lodge;
+  for (let y = L.y; y < L.y + t.h; y++) for (let x = L.x; x < L.x + t.w; x++) {
+    const i = idx(park, x, y);
+    if (park.build[i] || park.terrain[i] === T.WATER) return null;
+  }
+  for (let y = L.y; y < L.y + t.h; y++) for (let x = L.x; x < L.x + t.w; x++) park.scen[idx(park, x, y)] = SC.NONE;
+  return addObject(park, 'lodge', L.x, L.y);
+}
+export const lodgeOf = (park) => { for (const o of park.objects.values()) if (o.kind === 'lodge') return o; return null; };
 
 function addObject(park, kind, x, y, id, extra) {
   const t = TOOLS[kind];
@@ -137,9 +152,22 @@ function dropObject(park, o) {
 }
 
 // ---------- the placement rules ----------
-export function canPlace(park, toolId, x, y, money = park.money) {
+// Tiles round a footprint: straight neighbours (`diag` adds the corners).
+function around(park, x, y, w, h, diag, test) {
+  for (let yy = y - 1; yy <= y + h; yy++) for (let xx = x - 1; xx <= x + w; xx++) {
+    const inside = xx >= x && xx < x + w && yy >= y && yy < y + h;
+    if (inside || !inMap(park, xx, yy)) continue;
+    const corner = (xx < x || xx >= x + w) && (yy < y || yy >= y + h);
+    if (corner && !diag) continue;
+    if (test(idx(park, xx, yy))) return true;
+  }
+  return false;
+}
+export const touchesTrail = (park, x, y, w, h) => around(park, x, y, w, h, false, (i) => isTrailCode(park.build[i]));
+// `rules` false skips what only matters when building by hand (a save being restored)
+export function canPlace(park, toolId, x, y, money = park.money, rules = true) {
   const t = TOOLS[toolId];
-  if (!t) return { ok: false, why: 'Unknown' };
+  if (!t || (t.fixed && rules)) return { ok: false, why: 'Unknown' };
   for (let yy = y; yy < y + t.h; yy++) for (let xx = x; xx < x + t.w; xx++) {
     if (!inMap(park, xx, yy)) return { ok: false, why: 'Off the map' };
     const i = idx(park, xx, yy);
@@ -149,6 +177,8 @@ export function canPlace(park, toolId, x, y, money = park.money) {
     if (park.scen[i] === SC.ROCK) return { ok: false, why: 'A boulder' };
     if (park.scen[i] === SC.BUSH) return { ok: false, why: 'A bush' };
   }
+  if (rules && t.trail && !touchesTrail(park, x, y, t.w, t.h)) return { ok: false, why: 'Must touch a trail' };
+  if (rules && t.fence && !around(park, x, y, t.w, t.h, true, (i) => isFenceCode(park.build[i]))) return { ok: false, why: 'Must touch a fence' };
   if (money < t.cost) return { ok: false, why: 'Not enough money' };
   return { ok: true, why: '' };
 }
@@ -221,11 +251,12 @@ function letsOut(park, apply, revert, animalTiles) {
 export function remove(park, x, y, animalTiles = []) {
   const th = thingAt(park, x, y);
   if (!th || !TOOLS[th.kind] || (TOOLS[th.kind].obj && !th.obj)) return { ok: false, why: th?.kind === 'bridge' ? 'The bridge stays' : 'Nothing to remove' };
+  if (TOOLS[th.kind].fixed) return { ok: false, why: `The ${TOOLS[th.kind].name.toLowerCase()} stays` };
   const t = TOOLS[th.kind], i = idx(park, x, y);
   if (isFenceCode(t.code)) { const code = park.build[i]; if (letsOut(park, () => { park.build[i] = B.NONE; }, () => { park.build[i] = code; }, animalTiles)) return { ok: false, why: 'The animals would get out' }; }
   const refund = Math.round(t.cost * REMOVE_REFUND);
   const keep = th.obj ? { fill: th.obj.fill, born: th.obj.born } : null;
-  if (th.obj) dropObject(park, th.obj); else park.build[i] = B.NONE;
+  if (th.obj) dropObject(park, th.obj); else { park.build[i] = B.NONE; park.wear[i] = 0; }
   park.money += refund;
   park.undo.push({ type: 'remove', tool: th.kind, cells: [{ x: th.x, y: th.y, id: th.obj?.id, keep }], refund });
   changed(park);
@@ -241,7 +272,7 @@ export function undo(park, animalTiles = []) {
       if (letsOut(park, () => cells.forEach((i) => { park.build[i] = B.NONE; }), () => cells.forEach((i) => { park.build[i] = code; }), animalTiles)) return { ok: false, why: 'The animals would get out' };
     }
     for (const c of a.cells) {
-      if (c.id) dropObject(park, park.objects.get(c.id)); else park.build[idx(park, c.x, c.y)] = B.NONE;
+      if (c.id) dropObject(park, park.objects.get(c.id)); else { park.build[idx(park, c.x, c.y)] = B.NONE; park.wear[idx(park, c.x, c.y)] = 0; }
     }
     park.money += a.cost;
   } else {
@@ -309,7 +340,7 @@ export const tileOf = (wx, wy) => ({ x: Math.floor(wx / TILE), y: Math.floor(wy 
 //   grass:  how many grassy tiles it has; fence: count of each fence kind on its edge
 export function habitatInfo(park, region) {
   const tiles = [], drink = [], shade = [], browse = [], feeder = [], wallow = [], pool = [], rub = [];
-  const fence = { standard: 0, strong: 0, tall: 0 };
+  const fence = { standard: 0, strong: 0, tall: 0 }, fenceTiles = [];
   const seenFence = new Set();
   let grass = 0;
   const { w, h } = park;
@@ -325,7 +356,7 @@ export function habitatInfo(park, region) {
       const nx = x + dx, ny = y + dy;
       if (!inMap(park, nx, ny)) continue;
       const j = idx(park, nx, ny), nb = park.build[j];
-      if (isFenceCode(nb) && !seenFence.has(j)) { seenFence.add(j); fence[FENCE_KIND[nb]]++; }
+      if (isFenceCode(nb) && !seenFence.has(j)) { seenFence.add(j); fence[FENCE_KIND[nb]]++; fenceTiles.push(j); }
       if (dx && dy) continue; // the rest only count straight neighbours
       if (park.terrain[j] === T.WATER && nb !== B.BRIDGE && !nb) drink.push({ i, dx, dy, src: 'water' });
       else if (nb === B.TROUGH) drink.push({ i, dx, dy, src: 'trough', id: park.obj[j] });
@@ -337,7 +368,7 @@ export function habitatInfo(park, region) {
       if (nb === B.ROCKS || park.scen[j] === SC.ROCK) rub.push({ i, dx, dy });
     }
   }
-  return { region, tiles, drink, shade, browse, feeder, wallow, pool, rub, grass, fence };
+  return { region, tiles, drink, shade, browse, feeder, wallow, pool, rub, grass, fence, fenceTiles };
 }
 
 // A planted tree's growth, 0..1 over two game days.
@@ -347,8 +378,10 @@ export const growth = (o, time, daySeconds) => (o && o.kind === 'tree' ? Math.ma
 export function parkToSave(park) {
   const builds = [];
   for (let i = 0; i < park.build.length; i++) if (LINE_CODES.includes(park.build[i])) builds.push(i, park.build[i]);
+  const wear = [];
+  for (let i = 0; i < park.wear.length; i++) if (park.wear[i] > 0.005 && isFenceCode(park.build[i])) wear.push(i, Math.round(park.wear[i] * 100));
   return {
-    seed: park.seed, money: park.money, builds,
+    seed: park.seed, money: park.money, builds, wear,
     objects: [...park.objects.values()].map((o) => {
       const s = { id: o.id, kind: o.kind, x: o.x, y: o.y };
       if (o.fill != null) s.fill = +o.fill.toFixed(3);
@@ -368,7 +401,7 @@ export function parkFromSave(s) {
   }
   for (const o of s.objects || []) {
     if (!TOOLS[o.kind]) continue;
-    const ok = canPlace(park, o.kind, o.x, o.y, Infinity);
+    const ok = canPlace(park, o.kind, o.x, o.y, Infinity, false);
     if (ok.ok) {
       const extra = {};
       if (TOOLS[o.kind].fill) extra.fill = Number.isFinite(o.fill) ? Math.max(0, Math.min(1, o.fill)) : 1;
@@ -376,7 +409,10 @@ export function parkFromSave(s) {
       addObject(park, o.kind, o.x, o.y, o.id, extra);
     }
   }
-  if (Number.isFinite(s.money)) park.money = Math.max(0, Math.round(s.money));
+  if (!lodgeOf(park)) placeLodge(park); // saves from before phase 3 had none
+  const w = Array.isArray(s.wear) ? s.wear : [];
+  for (let k = 0; k + 1 < w.length; k += 2) { const i = w[k]; if (Number.isInteger(i) && i >= 0 && i < park.wear.length && isFenceCode(park.build[i])) park.wear[i] = Math.max(0, Math.min(1, w[k + 1] / 100)); }
+  if (Number.isFinite(s.money)) park.money = Math.round(s.money);
   changed(park);
   park.rev = 0;
   return park;
