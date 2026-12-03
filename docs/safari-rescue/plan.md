@@ -322,4 +322,4 @@ giving the owner the URL to try.
 | --- | --- | --- | --- | --- |
 | Plan | 2026-12-03 | #216 | (none) | (no build) |
 | 1. Design and phone prototype | 2026-12-03 | #217 | (preview) | [/games/safari-rescue/next/](https://arcade.krishnabuilds.dev/games/safari-rescue/next/) |
-| 2. The animals come alive | 2026-12-03 | #PRNUM | (preview) | [/games/safari-rescue/next/](https://arcade.krishnabuilds.dev/games/safari-rescue/next/) |
+| 2. The animals come alive | 2026-12-03 | #218 | (preview) | [/games/safari-rescue/next/](https://arcade.krishnabuilds.dev/games/safari-rescue/next/) |
