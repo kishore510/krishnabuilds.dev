@@ -27,6 +27,22 @@ should change the plan where the diagnosis says otherwise.
   lollipop trees. Do the same for every rebuild, especially games close to a
   famous one (see the flags in the table).
 
+### 2a. Fit the game, and keep the arcade varied
+- **Landscape only where it helps the play.** Not every game needs it.
+  Decide per game whether a wide screen improves the play (a runner sees
+  further ahead, a fighter needs room) or hurts it (a vertical shooter or
+  a stacker needs height, a one-thumb game wants the phone upright). Go
+  landscape only when it helps, and write down why in the game's notes.
+- **Levels and a level map only where they help the play.** A run-based
+  arcade game can be better as one continuous run with a score to beat.
+  Choose the structure that suits the game, not the last refresh's.
+- **No two games alike.** Before choosing progression, meta and signature
+  mechanics, look at the games already refreshed (the Progress table) and
+  pick something different: a different structure (map of levels, one long
+  run, a tournament, a collection), a different reason to come back
+  (stars, medals, a logbook, a daily board) and a mechanic of the game's
+  own. Copying the previous refresh's shape is a smell.
+
 ### 3. Visual bar
 - Saturated palettes per level or region, bold dark outlines (`#2a0f2c`), a
   dark ground or frame strip that HUD text sits on, cream UI cards with hard
@@ -40,7 +56,8 @@ should change the plan where the diagnosis says otherwise.
   `prefers-reduced-motion`, turns shake, flashes and most particles down.
 - Fill the screen: logical height fixed, logical width follows the screen's
   shape (Drumfront: 450 tall, 640-1000 wide), and zoom the world so
-  characters read at phone size.
+  characters read at phone size. Portrait games flip it: logical width
+  fixed, height follows the screen (Star Salvo: 360 wide, 560-760 tall).
 
 ### 4. Characters and animation
 - A small pose rig (see `games/drumfront/js/rig.js`): a looping base pose
@@ -123,7 +140,7 @@ extra care.
 | --- | --- | --- | --- |
 | Jungle Runner (`jungle-runner`) | Jump logs, gaps and vines | Animated runner rig, layered jungle per biome, music that speeds up with the run, coins and unlockable outfits, daily run | M |
 | Fin Dash (`fin-dash`) | Flap a fish through coral | Rich reef parallax and light shafts, squash and stretch fish, near-miss sparkle and combo, unlockable fish, zones that change colour as you go | M |
-| Star Salvo (`star-salvo`) | Waves of divers from the stars | Flag: fixed-shooter classics. Own ship and alien designs, weapon power-ups, boss waves, layered synth music, a sector map | L |
+| Star Salvo (`star-salvo`) | Waves of divers from the stars | Flag: fixed-shooter classics. Own ship and alien designs, weapon power-ups, boss waves, layered synth music. Rebuilt as portrait and one continuous run (see 2a) | L |
 | Chomp Alley (`chomp-alley`) | Pellets and a hunter in a maze | Flag: maze-chase classics. Own hero and hunters with distinct behaviours, themed mazes, power-up variety, maze progression with stars | L |
 | Fuseblock (`fuseblock`) | Bombs, arena, door | Flag: bomb-arena classics. Character rig, juicy blasts, themed arenas, boss arenas, power-up economy across runs | M |
 | Castle Hold (`castle-hold`) | Archers on the walls | Siege set pieces, enemy roster with telegraphs, upgrade tree between nights, campaign map | L |
@@ -201,3 +218,4 @@ Or name a game to jump the queue. The long form, if you want to spell it out
 | Drumfront | 2026-12-02 | #208 | 1.87.0 |
 | Jungle Runner | 2026-12-02 | #210 | 1.88.0 |
 | Fin Dash | 2026-12-03 | #211 | 1.89.0 |
+| Star Salvo | 2026-12-03 | #212 | 1.90.0 |

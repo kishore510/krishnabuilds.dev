@@ -27,7 +27,7 @@ array is the source of truth. As of 1.79.0, by category, oldest first:
 - **Safari Rescue** (`games/safari-rescue/`, 2026-07-06): Switch lanes to dodge rocks and rescue 10 stranded animals in time. Easy or Hard.
 - **Garden Snake** (`games/garden-snake/`, 2026-07-08): Glide a caterpillar around the allotment, munching leaves. Easy or Hard.
 - **Crate Stack** (`games/crate-stack/`, 2026-07-08): Time each drop to keep the tower aligned as it climbs. Easy or Hard.
-- **Star Salvo** (`games/star-salvo/`, 2026-07-11): Waves of divers sweep in from the stars. Easy or Hard.
+- **Star Salvo** (`games/star-salvo/`, 2026-07-11): Brush past their shots to charge the salvo: four sectors, four bosses, one run.
 - **Fuseblock** (`games/fuseblock/`, 2026-07-15): Plant bombs, crack the arena open, dodge your own blast, find the door.
 - **Chomp Alley** (`games/chomp-alley/`, 2026-07-15): Gobble every pellet while Ember hunts you through the maze.
 - **Drumfront** (`games/drumfront/`, 2026-07-17): Drum four-beat commands and your tribe sings them back. March, hunt and battle to the music across nine missions.

@@ -51,6 +51,7 @@ assets/site-links.js          — link home + app switcher (bar on the landing p
 assets/version.js             — single source of truth for the displayed version string
 _redirects                    — 301s so each page has one address for search engines (`/games/<slug>/index.html` → `/games/<slug>/`, `/index.html` → `/`); link to folders, never to `index.html`
 assets/art/<slug>.svg         — optional card pictures for the landing page (see "Card art")
+games/star-salvo/            — Star Salvo (canvas vertical shooter, held upright; index.html, style.css and ES modules in js/; see "Star Salvo notes")
 games/fin-dash/              — Fin Dash (canvas one-tap swimmer through five reefs, landscape fullscreen; index.html, style.css and ES modules in js/; see "Fin Dash notes")
 games/burrow-bash/index.html  — Burrow Bash (DOM/CSS game, no canvas)
 games/air-hockey/index.html   — Air Hockey (canvas, drag-controlled mallet vs. tunable-difficulty AI)
@@ -1078,6 +1079,82 @@ fish, names, art and music.
   test script). `window.finDash` exposes `app`, `S`, `SAVE`, `R`, `A`,
   `DIVES`, `ZONES`, `begin(mode, i, riptide)`, `openBrief`, `openMap`,
   `openShop`, `tap`. Nothing in the game uses it.
+
+## Star Salvo notes
+
+A vertical shooter held upright (`games/star-salvo/`, rebuilt in 1.90.0; the
+July version was a small Easy/Hard wave shooter). Same file layout as Fin
+Dash, but deliberately not the same shape of game (`docs/arcade-refresh.md`,
+2a): **portrait, not landscape** (a vertical shooter needs height and one
+thumb), and **one continuous run, not a level map** (an arcade score chase
+suits it; Jungle Runner and Fin Dash already have maps, stars and dailies).
+Its own hooks are grazing, the salvo, chains and medals with perks.
+Original ship, creatures, bosses, names, art and music; nothing from the
+fixed-shooter classics (no insect aliens, no capture beam, no dual fighter).
+
+- **Files (`js/`):** `data.js` (every tuning table, pure), `sim.js` (the
+  whole game's rules: phases, waves, enemies, bosses, shots, grazing, salvo,
+  chain, pods; pure, tested by `scripts/star-salvo.test.mjs`), `audio.js`
+  (synth, sfx, song scheduler), `songs.js` (a song per sector, a boss song
+  and the title), `gfx.js`, `art.js` (the Kestrel's rig and pilot, the
+  creatures, bosses, bullet sprites, beams, pods), `scenery.js` (cached
+  nebula and planet tiles per sector, star streaks, warp), `fx.js`,
+  `save.js`, `world.js` (runs the rules, turns events into sound, pictures,
+  banners and medals, draws the HUD), `ui.js` (DOM screens), `main.js`
+  (layout, loop, input, test handle).
+- **Rules (`sim.js`):** fixed 1/120 s step. `newRun({H, seed, diff, perk,
+  sector})`, set `run.input` (`tx`/`ty` a target point, or `dx`/`dy` with
+  `focus`, and `salvo`), `step(run)` or `advance(run, s)`; read
+  `run.events`. Phases: `intro` > `wave` x3 > `between` > `warning` >
+  `boss` > `clear` > next sector; after the fourth sector the run loops as
+  Deep Sky with `heat` (faster, denser fire, capped by `DEEP.maxHeat` and
+  `ATTACK.maxShotV`). Lives end in `dying` then `over`.
+- **The ship:** only the core dot in the cockpit (`SHIP.coreR`) can be hit;
+  a shot passing within `grazeR` is a graze (+score, fills the salvo meter,
+  `SALVO.need`). A full meter fires the salvo (⚡ button, a second finger,
+  Space/X/Enter): every enemy shot becomes stardust (score), beams cancel,
+  everything on screen takes `SALVO.damage`, and you get brief invulnerability.
+  A hit costs a ship and a weapon level, resets the chain and clears shots
+  near you. Kills within `CHAIN.window` build the chain (x1-x8); hits on a
+  boss keep it alive.
+- **Fairness:** every attack winds up: drops, dive fans and rings glow first
+  (`ATTACK.charge`), beams mark their column for `ATTACK.beam.charge` s,
+  Hullmaw's lunge marks a lane wider than its jaw until it is back up.
+  `ATTACK.maxShotV` and `maxShots` cap fire whatever the heat. The tests
+  check the caps and the beam marking, plus bots: a good pilot clears all
+  four sectors on Cadet and Ace (also on the shortest screen), a sloppy one
+  ends in sector 1-2, a mid one clears Cinder Reach. The bot
+  (`scripts/star-salvo-bot.mjs`) also runs in the page for screenshots.
+- **Content (`data.js`):** `ETYPES` (Bloop, Swoop, Shellnut, Spindle,
+  Splitter, Lancer, gold Carrier with a pod), `SECTORS` (Cinder Reach,
+  Glasswater, Violet Shoals, Corona Gate: waves as rows of `type:count`,
+  `act` seconds between attacks, `max` at once, `carrier` count, `pods`),
+  `BOSSES` (Hullmaw, the Orrery with shielding moons, the Lantern Twins,
+  Corona: phases of moves `fan`/`ring`/`spiral`/`beam`/`rain`/`summon`/
+  `lunge`/`rest`), `WEAPONS` (Pulse, Fan, Lance, three levels), `PODS`,
+  `DIFF` (Cadet, Ace), `EXTEND` (score extends), `MEDALS` and `PERKS`
+  (each medal unlocks one perk; one perk per run), `WARP` (starting at a
+  reached sector gives a stronger gun; best scores only count from sector 1).
+- **Layout:** logical width 360, height 560-760 following the screen
+  (fixed for the length of a run), scaled to fit under the nav bar. The page
+  hides the nav bar's dark fade (`.kb-navbar::after`) so the HUD strip
+  reads. A phone held sideways gets a "turn it upright" card and pauses.
+  During play `kbSetChromeHidden(true)` hides the app pill.
+- **Input:** relative drag anywhere (the ship moves by your finger's offset
+  x1.2, so your thumb never covers it); keyboard arrows / WASD, Shift to
+  fly slowly, Space / X / Enter salvo, P / Escape pause, M mute.
+- **Music:** each sector's song adds layers with the chain (x2 snare, bass
+  and pad; x4 arpeggio; x6 lead); the boss song always plays at x4 or more.
+  Levels were balanced by measuring peaks: music about 0.3-0.4, actions
+  0.45-0.65, the guns a quiet tick.
+- **Storage:** `localStorage` `starSalvoSave` (best score and furthest
+  sector per pilot, furthest sector reached, medals, chosen pilot / start /
+  perk, settings, hints seen; validated in `save.js`, which carries over the
+  old `starSalvoBest` and `starSalvoMuted` session keys once).
+- **Testing:** `node --test scripts/star-salvo.test.mjs` (in the package's
+  test script). `window.starSalvo` exposes `app`, `S` (`S.run` is the
+  rules' run), `SAVE`, `R`, `A`, `begin`, `openLaunch`, `openHangar`,
+  `openTitle`, `pauseGame`, `resumeGame`, `salvo`. Nothing in the game uses it.
 
 ## Mobile-first constraints learned the hard way
 
