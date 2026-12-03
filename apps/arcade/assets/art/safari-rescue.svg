@@ -6,47 +6,53 @@
       <stop offset="1" stop-color="#e8b96b"/>
     </linearGradient>
     <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" stop-color="#ffd76a" stop-opacity="0.65"/>
+      <stop offset="0" stop-color="#ffd76a" stop-opacity="0.7"/>
       <stop offset="1" stop-color="#ffd76a" stop-opacity="0"/>
     </radialGradient>
-    <pattern id="grit" width="10" height="10" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="3" r="0.8" fill="#8a6238" fill-opacity="0.2"/><circle cx="7" cy="8" r="0.6" fill="#f2f0ea" fill-opacity="0.15"/>
+    <pattern id="grass" width="16" height="12" patternUnits="userSpaceOnUse">
+      <path d="M3 10 L2 6 M5 10 V5 M7 10 L8 6" stroke="#6b4a2b" stroke-opacity="0.14" stroke-width="1" stroke-linecap="round"/>
     </pattern>
   </defs>
   <rect width="240" height="92" fill="url(#bg)"/>
-  <rect width="240" height="92" fill="url(#grit)"/>
-  <!-- dirt track with two lane lines -->
-  <rect x="66" y="0" width="80" height="92" fill="#8a6238" fill-opacity="0.35"/>
-  <path d="M92.5 0V92M119.5 0V92" stroke="#f2f0ea" stroke-opacity="0.45" stroke-width="1.6" stroke-dasharray="7 7"/>
-  <!-- acacia -->
-  <path d="M188 80 V52" stroke="#6b4a2b" stroke-width="3"/>
-  <ellipse cx="188" cy="50" rx="22" ry="5" fill="#4a6b3a"/>
-  <ellipse cx="34" cy="44" rx="18" ry="4.5" fill="#4a6b3a" fill-opacity="0.7"/><path d="M34 44 V70" stroke="#6b4a2b" stroke-opacity="0.7" stroke-width="2.4"/>
-  <!-- rock in the left lane -->
-  <path d="M72 40 Q74 32 82 32 Q90 32 90 40 Q90 45 81 45 Q72 45 72 40Z" fill="#7d7368"/>
-  <path d="M75 37 Q78 34 83 34" fill="none" stroke="#bcb3a8" stroke-width="1.2" stroke-linecap="round"/>
-  <!-- stranded elephant calf waiting at the roadside -->
-  <circle cx="162" cy="52" r="14" fill="url(#glow)"/>
-  <g transform="translate(160 56)">
-    <ellipse cx="2" cy="2" rx="9" ry="6.5" fill="#7d7368"/>
-    <path d="M-4 6 V11 M0 7 V11 M5 7 V11 M9 5 V10" stroke="#6b6258" stroke-width="2.6" stroke-linecap="round"/>
-    <circle cx="-7" cy="-3" r="5.5" fill="#7d7368"/>
-    <ellipse cx="-4" cy="-3" rx="3.6" ry="4.6" fill="#6b6258"/>
-    <path d="M-11 -1 Q-14 5 -11 9" fill="none" stroke="#7d7368" stroke-width="2.4" stroke-linecap="round"/>
-    <circle cx="-8.5" cy="-4.5" r="0.9" fill="#2a2a2a"/>
+  <rect width="240" height="92" fill="url(#grass)"/>
+  <!-- far hills and acacias at the edges -->
+  <path d="M0 64 Q40 54 80 62 T160 60 T240 58 V92 H0Z" fill="#b97a34" fill-opacity="0.35"/>
+  <path d="M28 70 V48" stroke="#2a0f2c" stroke-width="2.6"/><ellipse cx="28" cy="46" rx="20" ry="5" fill="#4f7a2a" stroke="#2a0f2c" stroke-width="1.6"/>
+  <path d="M212 70 V52" stroke="#2a0f2c" stroke-width="2.4"/><ellipse cx="212" cy="50" rx="17" ry="4.5" fill="#4f7a2a" stroke="#2a0f2c" stroke-width="1.6"/>
+  <circle cx="150" cy="54" r="30" fill="url(#glow)"/>
+  <!-- shadows -->
+  <ellipse cx="96" cy="84" rx="29" ry="3.4" fill="#2a0f2c" fill-opacity="0.22"/>
+  <ellipse cx="153" cy="83" rx="17" ry="2.8" fill="#2a0f2c" fill-opacity="0.22"/>
+  <!-- dust from the wheels -->
+  <g fill="#f6e2b0" fill-opacity="0.7"><circle cx="64" cy="80" r="4"/><circle cx="58" cy="76" r="3"/><circle cx="66" cy="74" r="2.4"/></g>
+  <!-- the rescue jeep, side-on, heading right -->
+  <g stroke="#2a0f2c" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M73 54 L73 39 L84 39 L85 31 L96 31 L96 39 L101 39 L104 43 L119 44 Q123 45 122 51 L122 58 L73 58Z" fill="#e8b93a" stroke-width="2"/>
+    <path d="M74 49 H121" stroke="#2f9e6b" stroke-width="3"/>
+    <path d="M100 41 L104 28 L106 28 L103 41" fill="#bfe3f0" stroke-width="1.3"/>
+    <rect x="88" y="24" width="7" height="9" rx="2.5" fill="#5f6f3a" stroke-width="1.2"/>
+    <circle cx="92" cy="21" r="3.4" fill="#8a5a3a" stroke-width="1.2"/>
+    <path d="M86 18 H98" stroke-width="2.2"/><rect x="89" y="14.5" width="6" height="3.6" rx="1.4" fill="#7a6a3a" stroke-width="1.1"/>
+    <path d="M76 39 L77 27 L86 27" fill="none" stroke-width="2.6"/>
+    <rect x="75" y="31" width="10" height="7" rx="1.6" fill="#c9935a" stroke-width="1.2"/>
+    <ellipse cx="80" cy="30" rx="4.4" ry="2.6" fill="#e85fa0" stroke-width="1.1"/>
+    <circle cx="83" cy="59" r="7" fill="#33232f" stroke-width="1.6"/><circle cx="83" cy="59" r="3" fill="#c9bcae" stroke-width="1"/>
+    <circle cx="111" cy="59" r="7" fill="#33232f" stroke-width="1.6"/><circle cx="111" cy="59" r="3" fill="#c9bcae" stroke-width="1"/>
+    <ellipse cx="121" cy="47" rx="1.4" ry="1.8" fill="#fff6c8" stroke-width="0.9"/>
   </g>
-  <g transform="translate(150 38)">
-    <path d="M-7 -6 H7 Q9 -6 9 -4 V4 Q9 6 7 6 H2 L-1 10 L-1 6 H-7 Q-9 6 -9 4 V-4 Q-9 -6 -7 -6Z" fill="#f2f0ea"/>
-    <rect x="-1" y="-3.5" width="2" height="5" rx="1" fill="#c9853a"/><circle cy="3.4" r="1.1" fill="#c9853a"/>
+  <!-- the zebra running ahead to safety -->
+  <g stroke="#2a0f2c" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M140 63 L133 77 M145 64 L146 80 M160 63 L167 76 M164 62 L159 79" stroke-width="3.4"/>
+    <path d="M140 63 L133 77 M145 64 L146 80 M160 63 L167 76 M164 62 L159 79" stroke="#fbf7ee" stroke-width="1.6"/>
+    <path d="M138 52 Q150 47 164 52 Q170 56 167 63 Q152 68 140 64 Q134 60 138 52Z" fill="#fbf7ee" stroke-width="1.8"/>
+    <path d="M145 50 Q144 57 147 65 M151 49 Q150 57 152 66 M157 50 Q157 57 158 65" fill="none" stroke-width="1.6"/>
+    <path d="M136 55 Q128 52 128 58" fill="none" stroke-width="1.6"/>
+    <path d="M162 53 L170 40 Q172 36 176 37 L182 44 Q183 47 179 47 L174 46 L168 56Z" fill="#fbf7ee" stroke-width="1.8"/>
+    <path d="M166 45 L172 47 M168 41 L174 44" stroke-width="1.4"/>
+    <path d="M166 50 L171 38 Q172 35 175 36" fill="none" stroke-width="2.4"/>
+    <path d="M174 36 L173 32 L176 35" fill="#fbf7ee" stroke-width="1.2"/>
   </g>
-  <!-- jeep driving up the middle lane, dust behind -->
-  <g fill="#f2f0ea" fill-opacity="0.35"><circle cx="100" cy="86" r="4"/><circle cx="112" cy="88" r="3"/><circle cx="106" cy="91" r="3.6"/></g>
-  <g transform="translate(106 64)">
-    <rect x="-12" y="-14" width="4" height="7" rx="1.5" fill="#2a2a2a"/><rect x="8" y="-14" width="4" height="7" rx="1.5" fill="#2a2a2a"/>
-    <rect x="-12" y="6" width="4" height="7" rx="1.5" fill="#2a2a2a"/><rect x="8" y="6" width="4" height="7" rx="1.5" fill="#2a2a2a"/>
-    <rect x="-9" y="-17" width="18" height="33" rx="4" fill="#4a6b3a"/>
-    <rect x="-7" y="-11" width="14" height="6" rx="1.5" fill="#bcd9e8"/>
-    <rect x="-7" y="-2" width="14" height="12" rx="2" fill="#3a5a2c"/>
-    <rect x="-6" y="-17" width="4" height="2" rx="1" fill="#ffd76a"/><rect x="2" y="-17" width="4" height="2" rx="1" fill="#ffd76a"/>
-  </g>
+  <circle cx="176.5" cy="41" r="0.9" fill="#2a0f2c"/>
+  <!-- a heart: safe -->
+  <path d="M152 39 C146 34 148 28 152 31 C156 28 158 34 152 39Z" fill="#e85fa0" stroke="#2a0f2c" stroke-width="1.4" stroke-linejoin="round"/>
 </svg>

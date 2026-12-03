@@ -295,6 +295,19 @@ function rock(v) {
     if (v % 2) { c.beginPath(); c.moveTo(14, 0); c.quadraticCurveTo(22, -6, 24, 0); c.closePath(); c.fillStyle = PAL.rockDark; c.fill(); c.lineWidth = 1.6; c.strokeStyle = OUT; c.stroke(); }
   });
 }
+// a dry thorn bush (the rescue missions' fire break)
+function thorn(v) {
+  return spr('thorn' + (v % 3), 48, 38, 24, 32, (c) => {
+    const s = 0.95 + (v % 3) * 0.08; c.scale(s, s);
+    for (const [x, y, r, col] of [[-9, -8, 9, '#6b6a3a'], [8, -9, 10, '#7d7a42'], [0, -16, 8, '#8f8a4a']]) { c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fillStyle = col; c.fill(); c.lineWidth = 1.8; c.strokeStyle = OUT; c.stroke(); }
+    c.strokeStyle = OUT; c.lineWidth = 1.2; c.beginPath();
+    for (let k = 0; k < 14; k++) { const a = (k / 14) * Math.PI * 2, r = 12 + (k % 3) * 2; c.moveTo(Math.cos(a) * r * 0.8, -10 + Math.sin(a) * r * 0.7); c.lineTo(Math.cos(a) * (r + 4), -10 + Math.sin(a) * (r + 3)); }
+    c.stroke();
+    c.fillStyle = '#f3e3b0'; for (const [x, y] of [[-12, -10], [3, -20], [12, -6], [-2, -4]]) { c.beginPath(); c.arc(x, y, 1.1, 0, Math.PI * 2); c.fill(); }
+  });
+}
+// the scenery sprites, for the rescue missions
+export const sceneSprite = (kind, v) => (kind === 'tree' ? acacia(v) : kind === 'rock' ? rock(v) : kind === 'thorn' ? thorn(v) : bush(v));
 export function drawScenery(c, park, x, y, t, calm) {
   const i = idx(park, x, y), v = park.variant[i], s = park.scen[i];
   const bx = (x + 0.5) * TILE, by = (y + 0.75) * TILE;
@@ -532,4 +545,72 @@ export function drawDeck(c, o, t) {
   c.fillStyle = PAL.woodDark;
   for (let k = 0; k < 5; k++) { const px = x + 4 + (w - 10) * k / 4; rrect(c, px, y - 6, 3, 10, 0.8); c.fill(); c.lineWidth = 1.1; c.strokeStyle = OUT; c.stroke(); }
   rrect(c, x + 2, y - 8, w - 4, 3.6, 1.2); c.fillStyle = PAL.wood; c.fill(); c.lineWidth = 1.4; c.strokeStyle = OUT; c.stroke();
+}
+
+// ---------- the phase-4 builds: for rescues ----------
+// The vet hut: a white clinic with a green tin roof and a heart on its board,
+// and a straw-floored recovery yard on its right where patients rest.
+// `part`: 'back' draws the yard floor, the clinic and the back rails;
+// 'front' the yard's front rail (drawn after the patients).
+export const VET_YARD = { x0: 46, x1: 94, y0: 18, y1: 62 }; // the yard, in world units from the hut's corner
+export function drawVet(c, o, t, part = 'back') {
+  const x = o.x * TILE, y = o.y * TILE, w = o.w * TILE, h = o.h * TILE, Y = VET_YARD;
+  if (part === 'front') {
+    const fy = y + Y.y1 - 2;
+    for (const px of [x + Y.x0, x + (Y.x0 + Y.x1) / 2, x + Y.x1 - 3]) { rrect(c, px, fy - 12, 3.4, 13, 1); c.fillStyle = PAL.woodDark; c.fill(); c.lineWidth = 1.2; c.strokeStyle = OUT; c.stroke(); }
+    rrect(c, x + Y.x0 - 1, fy - 10, Y.x1 - Y.x0 + 1, 3, 1); c.fillStyle = PAL.woodLight; c.fill(); c.lineWidth = 1.3; c.strokeStyle = OUT; c.stroke();
+    return;
+  }
+  const by = y + h - 6, cx = x + 22;
+  const sh = sunShadow(1.2);
+  c.fillStyle = shade(sh.a); rrect(c, x + 2 + sh.dx, by - 10, 44, 14, 7); c.fill();
+  // the yard: straw on the ground, rails at the back and sides
+  rrect(c, x + Y.x0, y + Y.y0, Y.x1 - Y.x0, Y.y1 - Y.y0, 4); c.fillStyle = '#ead08c'; c.fill(); c.lineWidth = 1.6; c.strokeStyle = '#c9a85a'; c.stroke();
+  c.strokeStyle = '#d4b46a'; c.lineWidth = 1; c.beginPath();
+  for (let k = 0; k < 16; k++) { const sx = x + Y.x0 + 4 + ((k * 37) % (Y.x1 - Y.x0 - 8)), sy = y + Y.y0 + 6 + ((k * 23) % (Y.y1 - Y.y0 - 10)); c.moveTo(sx, sy); c.lineTo(sx + 5, sy - 1.5); } c.stroke();
+  for (const px of [x + Y.x0, x + (Y.x0 + Y.x1) / 2, x + Y.x1 - 3]) { rrect(c, px, y + Y.y0 - 10, 3.4, 12, 1); c.fillStyle = PAL.woodDark; c.fill(); c.lineWidth = 1.2; c.strokeStyle = OUT; c.stroke(); }
+  rrect(c, x + Y.x0 - 1, y + Y.y0 - 8, Y.x1 - Y.x0 + 1, 3, 1); c.fillStyle = PAL.woodLight; c.fill(); c.lineWidth = 1.3; c.strokeStyle = OUT; c.stroke();
+  for (const sx of [x + Y.x0, x + Y.x1 - 3]) { c.fillStyle = PAL.woodLight; c.fillRect(sx, y + Y.y0 - 6, 3, Y.y1 - Y.y0); c.lineWidth = 1; c.strokeStyle = OUT; c.strokeRect(sx, y + Y.y0 - 6, 3, Y.y1 - Y.y0); }
+  // the clinic
+  rrect(c, x + 4, by - 32, 38, 32, 2); c.fillStyle = '#f4efe2'; c.fill(); c.lineWidth = 2; c.strokeStyle = OUT; c.stroke();
+  c.strokeStyle = '#d9d2c0'; c.lineWidth = 1; c.beginPath(); for (let k = 1; k < 4; k++) { c.moveTo(x + 6, by - 32 + k * 8); c.lineTo(x + 40, by - 32 + k * 8); } c.stroke();
+  rrect(c, x + 8, by - 21, 11, 21, 1.5); c.fillStyle = '#2f9e6b'; c.fill(); c.lineWidth = 1.5; c.strokeStyle = OUT; c.stroke();
+  c.fillStyle = PAL.gold; c.beginPath(); c.arc(x + 16.5, by - 10, 1.1, 0, Math.PI * 2); c.fill();
+  rrect(c, x + 24, by - 25, 13, 10, 1.5); c.fillStyle = '#bfe3f0'; c.fill(); c.lineWidth = 1.4; c.strokeStyle = OUT; c.stroke();
+  c.beginPath(); c.moveTo(x + 30.5, by - 25); c.lineTo(x + 30.5, by - 15); c.stroke();
+  // a green tin roof, ridged
+  c.beginPath(); c.moveTo(x - 2, by - 30); c.lineTo(x + 6, by - 46); c.lineTo(x + 40, by - 46); c.lineTo(x + 48, by - 30); c.closePath();
+  c.fillStyle = '#3fa77a'; c.fill(); c.lineWidth = 2.2; c.strokeStyle = OUT; c.stroke();
+  c.strokeStyle = '#2b7f5a'; c.lineWidth = 1.2; c.beginPath(); for (let k = 1; k < 7; k++) { const px = x + 6 + k * 34 / 7; c.moveTo(px, by - 45); c.lineTo(px + (px - x - 23) * 0.24, by - 31); } c.stroke();
+  // the board: a heart over a little cross of green
+  rrect(c, cx - 11, by - 58, 22, 14, 3); c.fillStyle = '#fff6df'; c.fill(); c.lineWidth = 1.6; c.strokeStyle = OUT; c.stroke();
+  c.save(); c.translate(cx, by - 51); c.scale(0.62, 0.62); c.beginPath(); c.moveTo(0, 5); c.bezierCurveTo(-9, -1, -6, -9, 0, -4.5); c.bezierCurveTo(6, -9, 9, -1, 0, 5); c.fillStyle = PAL.pink; c.fill(); c.lineWidth = 1.6; c.strokeStyle = OUT; c.stroke(); c.restore();
+  c.fillStyle = PAL.woodDark; c.fillRect(cx - 1, by - 45, 2, 2);
+}
+// The ranger post: a lookout on stilts with a thatched top, a ladder and a
+// radio mast with a flag.
+export function drawRanger(c, o, t) {
+  const x = o.x * TILE, y = o.y * TILE, w = o.w * TILE, h = o.h * TILE, by = y + h - 6, cx = x + w / 2;
+  const sh = sunShadow(1.8);
+  c.fillStyle = shade(sh.a * 0.9); rrect(c, x + 6 + sh.dx, by - 8, w - 12, 12, 6); c.fill();
+  // stilts and cross-braces
+  const top = by - 40;
+  for (const px of [x + 12, x + w - 16]) { rrect(c, px, top, 4, by - top, 1.2); c.fillStyle = PAL.woodDark; c.fill(); c.lineWidth = 1.4; c.strokeStyle = OUT; c.stroke(); }
+  c.lineWidth = 2.6; c.strokeStyle = OUT; c.beginPath(); c.moveTo(x + 14, by - 4); c.lineTo(x + w - 14, top + 6); c.moveTo(x + w - 14, by - 4); c.lineTo(x + 14, top + 6); c.stroke();
+  c.lineWidth = 1.4; c.strokeStyle = PAL.wood; c.stroke();
+  // the ladder
+  c.lineWidth = 1.6; c.strokeStyle = OUT; c.beginPath(); c.moveTo(cx - 4, by); c.lineTo(cx - 2, top + 4); c.moveTo(cx + 4, by); c.lineTo(cx + 4, top + 4); for (let k = 1; k < 6; k++) { const yy = by - k * 6.5; c.moveTo(cx - 3.6, yy); c.lineTo(cx + 4, yy); } c.stroke();
+  // the hut on top
+  rrect(c, x + 6, top - 18, w - 12, 20, 2); c.fillStyle = PAL.woodLight; c.fill(); c.lineWidth = 2; c.strokeStyle = OUT; c.stroke();
+  rrect(c, x + 12, top - 13, w - 24, 8, 1.5); c.fillStyle = '#3a2a30'; c.fill();
+  c.fillStyle = '#5f6f3a'; c.beginPath(); c.arc(cx + 4, top - 9, 3, 0, Math.PI * 2); c.fill(); // a ranger looking out
+  rrect(c, x + 3, top - 2, w - 6, 4, 1.4); c.fillStyle = PAL.wood; c.fill(); c.lineWidth = 1.5; c.strokeStyle = OUT; c.stroke();
+  c.beginPath(); c.moveTo(x, top - 16); c.lineTo(cx, top - 34); c.lineTo(x + w, top - 16); c.quadraticCurveTo(cx, top - 20, x, top - 16); c.closePath();
+  c.fillStyle = PAL.thatch; c.fill(); c.lineWidth = 2.2; c.strokeStyle = OUT; c.stroke();
+  c.strokeStyle = PAL.thatchDark; c.lineWidth = 1; c.beginPath(); for (let k = 1; k < 3; k++) { const f = k / 3; c.moveTo(cx - (cx - x) * f + 3, top - 34 + 16 * f); c.lineTo(cx + (cx - x) * f - 3, top - 34 + 16 * f); } c.stroke();
+  // the radio mast and its flag
+  c.lineWidth = 1.8; c.strokeStyle = OUT; c.beginPath(); c.moveTo(x + w - 8, top - 20); c.lineTo(x + w - 8, top - 56); c.stroke();
+  const fl = Math.sin(t * 3) * 2;
+  c.beginPath(); c.moveTo(x + w - 8, top - 56); c.quadraticCurveTo(x + w + 2, top - 54 + fl, x + w + 10, top - 52); c.lineTo(x + w - 8, top - 46); c.closePath();
+  c.fillStyle = '#2f9e6b'; c.fill(); c.lineWidth = 1.4; c.strokeStyle = OUT; c.stroke();
 }

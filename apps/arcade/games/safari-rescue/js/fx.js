@@ -68,3 +68,4 @@ export function drawFx(c, z) {
     }
   }
 }
+export function clearFx() { list.length = 0; }

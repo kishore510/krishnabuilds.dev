@@ -16,12 +16,18 @@ import { warmSprites } from './beasts.js';
 import { resetChunks } from './scenery.js';
 import * as FX from './fx.js';
 import * as A from './audio.js';
+import * as RS from './rescues.js';
+import { makeMission, stepMission, abandon, JEEP } from './mission.js';
+import { MV, setupMission, followCam, missionInput, bindMissionInput, releaseInput, missionEvents, drawMission, missionHud } from './missionview.js';
+import { RU, showBanner, openBrief, closeBrief, openResult, openBook, openSendoff, curtain, isOpen } from './rescueui.js';
+import { trailNet, field, downhill, tileCentre } from './trails.js';
+import { MISSIONS } from './data.js';
 
 const $ = (id) => document.getElementById(id);
 const cv = $('cv');
 V.ctx = cv.getContext('2d');
 const MW = MAP_W * TILE, MH = MAP_H * TILE;
-const app = { mode: 'park', coinT: 0, playing: false, settings: { ...SV.DEFAULT_SETTINGS }, hints: {}, prevSpeed: 1, saveT: 0, pinT: 0, simDt: 0, waterT: 0, near: { water: 0 } };
+const app = { scene: 'park', banner: null, mres: null, mAcc: 0, mHudT: 0, mode: 'park', coinT: 0, playing: false, settings: { ...SV.DEFAULT_SETTINGS }, hints: {}, prevSpeed: 1, saveT: 0, pinT: 0, simDt: 0, waterT: 0, near: { water: 0 } };
 const prefReduced = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 
 // ---------- the park: from the save, or a fresh one ----------
@@ -32,15 +38,17 @@ function newPark(seed = 1 + ((Math.random() * 9999) | 0)) {
   Z.startHerd(S.park, S.zoo, habitatRegion(S.park), 6);
   S.crew = St.makeCrew(seed + 21); S.econ = E.makeEcon(); S.crowd = V3.makeCrowd(seed + 31); app.mode = 'park';
   freshStart();
+  S.rescue = RS.makeRescue(seed + 41, 0);
 }
 // a ready-made park with every species, visitor buildings and staff
 function newSandbox(seed = 1 + ((Math.random() * 9999) | 0)) {
   const b = makeSandbox(seed);
   S.park = b.park; S.zoo = b.zoo; S.crew = b.crew; S.econ = b.econ; S.crowd = b.crowd; app.mode = 'sandbox';
   freshStart();
+  S.rescue = RS.makeRescue(seed + 41, 0);
 }
 function freshStart() {
-  S.time = 0; S.sel = null; S.follow = null; S.tool = null; S.ghost = null; S.placing = null;
+  S.time = 0; S.sel = null; S.follow = null; S.tool = null; S.ghost = null; S.placing = null; S.home = null;
   setSky();
   S.cam = homeCam();
   resetChunks();
@@ -65,6 +73,8 @@ function loadOrNew() {
       if (!s.econ) { S.econ.dayNo = S.sky.day; S.econ.seasonNo = S.sky.season; S.econ.closed = S.sky.tod >= 0.8 ? S.sky.day : 0; }
       S.crew = St.crewFromSave(s.staff, S.park, s.park.seed + 21);
       S.crowd = V3.makeCrowd(s.park.seed + 31 + ((s.time * 10) | 0));
+      S.rescue = RS.rescueFromSave(s.rescue || { seed: s.park.seed + 41, next: RS.makeRescue(1, S.time).next }, S.zoo, S.time);
+      RS.tidyBook(S.rescue, S.zoo);
       app.mode = s.mode;
       app.settings = s.settings; app.hints = s.hints;
       S.cam = s.cam || homeCam();
@@ -75,7 +85,7 @@ function loadOrNew() {
   return false;
 }
 function save() {
-  SV.store(localStorage, { park: G.parkToSave(S.park), animals: Z.zooToSave(S.zoo), time: S.time, cam: S.cam, settings: app.settings, hints: app.hints, econ: E.econToSave(S.econ), staff: St.crewToSave(S.crew), mode: app.mode });
+  SV.store(localStorage, { park: G.parkToSave(S.park), animals: Z.zooToSave(S.zoo), time: S.time, cam: S.cam, settings: app.settings, hints: app.hints, econ: E.econToSave(S.econ), staff: St.crewToSave(S.crew), rescue: RS.rescueToSave(S.rescue), mode: app.mode });
 }
 // the sim: one fixed step of everything that lives
 function setSky() { S.park.time = S.time; S.sky = skyAt(S.time, S.park.seed); }
@@ -83,6 +93,7 @@ function tick(dt) {
   Z.stepZoo(S.park, S.zoo, dt, S.sky);
   St.stepCrew(S.park, S.zoo, S.crew, S.econ, dt, S.sky);
   V3.stepCrowd(S.park, S.zoo, S.crowd, S.crew, S.econ, dt, S.sky);
+  RS.stepRescue(S.rescue, S.park, S.zoo, S.crew, S.econ, dt, S.time);
   S.time += dt; app.simDt += dt; setSky();
   const out = E.stepEcon(S.park, S.zoo, S.crew, S.econ, S.sky);
   if (out.day && app.playing) dayClosed(out.day);
@@ -108,6 +119,17 @@ function drainEvents(dt) {
     else if (e.kind === 'mend') { FX.puff(e.x, e.y + 10, 8, '#c9a97a'); if (near(e)) A.sfx.fence(); }
     else if (e.kind === 'company') FX.heart(e.x, e.y);
   }
+  for (const e of S.rescue.events.splice(0)) {
+    if (e.kind === 'call') { A.radio(); toast(`📻 A rescue call from ${e.call.place}`, false, 2600); if (!app.hints.call) { app.hints.call = 1; setTimeout(() => toast('Tap the purple banner to hear the call', false, 3200), 2700); } }
+    else if (e.kind === 'expired') toast(`Another team took the call at ${e.call.place}`, false, 2600);
+    else if (e.kind === 'ready') { A.sfx.coin(); toast(`${e.a.name} is well again: give ${e.a.calf ? 'it' : e.a.sex === 'm' ? 'him' : 'her'} a home or a send-off from the vet hut`, false, 3600); }
+    else if (e.kind === 'admit') { if (S.sel && S.sel.a === e.a) select(null); if (S.follow === e.a) S.follow = null; toast(`${e.a.name} was very unwell: taken in to the vet hut`, true, 3200); afterChange(); }
+  }
+  syncBanner();
+}
+function syncBanner() {
+  const c = app.playing && app.scene === 'park' ? S.rescue.call : null;
+  if (c !== app.banner) { app.banner = c; showBanner(c); }
 }
 const near = (e) => { const v = viewRect(); return e.x > v.x0 && e.x < v.x1 && e.y > v.y0 && e.y < v.y1; };
 const animalTiles = () => S.zoo.animals.map((a) => { const t = G.tileOf(a.x, a.y); return G.idx(S.park, t.x, t.y); });
@@ -164,6 +186,8 @@ function askNew(btn, sandbox) {
     newArmed = Date.now(); armedBtn = btn; btn.textContent = 'Tap again'; setTimeout(() => (btn.textContent = label), 2500); return false;
   }
   newArmed = 0; armedBtn = null; btn.textContent = label;
+  if (app.scene === 'mission') { app.scene = 'park'; MV.m = null; A.engine(null); releaseInput(); document.body.classList.remove('mission'); $('mintro').classList.remove('show'); }
+  for (const id of ['brief', 'mresult', 'book', 'sendoff']) $(id).classList.remove('show');
   if (sandbox) newSandbox(); else newPark();
   save(); refreshPins(0); closeCard(); if (UI.tab) setTab(UI.tab, true);
   return true;
@@ -212,6 +236,7 @@ UI.onFollow = (a) => { S.follow = S.follow === a ? null : a; toast(S.follow ? `F
 // buttons in the Visitors and Money tabs and the cards
 UI.onAct = (act, arg, sel) => {
   const e = S.econ, step = +arg;
+  if (rescueAct(act, arg)) return;
   if (act === 'ticket') { e.ticket = Math.max(TICKET.min, Math.min(TICKET.max, e.ticket + step)); A.sfx.tap(); }
   else if (act === 'price') { const [k, d] = arg.split(':'), sh = SHOP[k]; e.prices[k] = Math.max(sh.min, Math.min(sh.max, e.prices[k] + +d)); A.sfx.tap(); }
   else if (act === 'hire') {
@@ -239,6 +264,7 @@ UI.onAct = (act, arg, sel) => {
   refreshPanel();
 };
 UI.onRemove = (sel) => {
+  if (sel.kind === 'vet' && S.rescue.ward.length) { A.sfx.no(); toast('Patients are recovering in it: move or release them first', true, 2600); return; }
   const r = G.remove(S.park, sel.x, sel.y, animalTiles());
   if (!r.ok) { A.sfx.no(); toast(r.why, true); return; }
   E.note(S.econ, 'build', r.refund);
@@ -284,7 +310,14 @@ function placeTap(p) {
   if (reg < 0 || R.open[reg]) { A.sfx.no(); toast('That ground is open: tap inside a closed ring of fence', true, 2200); return; }
   S.placing = null;
   const at = G.idx(S.park, t.x, t.y);
-  if (pl.kind === 'arrive') {
+  if (pl.kind === 'patient') {
+    const g = RS.placePatient(S.rescue, S.zoo, S.park, pl.a, reg, S.time);
+    if (!g) { A.sfx.no(); return; }
+    for (const a of g) { FX.puff(a.x, a.y, 6); FX.heart(a.x, a.y - 16); }
+    A.call(pl.a.species);
+    toast(`${pl.a.name} moves into ${habitatName(reg)}`, false, 2400);
+    select({ kind: 'animal', a: pl.a });
+  } else if (pl.kind === 'arrive') {
     const fee = E.transferFee(pl.species);
     if (S.park.money < fee) { A.sfx.no(); toast('Not enough money for the transfer', true); return; }
     const made = Z.arrive(S.park, S.zoo, pl.species, reg, { at, origin: 'arrival' });
@@ -304,6 +337,153 @@ function placeTap(p) {
   afterChange();
 }
 function afterChange() { updateHud(); refreshTray(); refreshPins(0); save(); }
+
+// ---------- rescues ----------
+// buttons in the cards and the Animals tab that are about rescues
+function rescueAct(act, arg) {
+  const R = S.rescue;
+  if (act === 'book') { A.sfx.open(); openBook(R, S.zoo, habitatName); return true; }
+  if (act === 'story') { A.sfx.open(); openBook(R, S.zoo, habitatName, +arg); return true; }
+  if (act === 'pmove') {
+    const a = R.ward.find((b) => b.id === +arg); if (!a) return true;
+    select(null); setTab(null);
+    S.placing = { kind: 'patient', a }; A.sfx.open();
+    toast(`Tap a closed habitat for ${a.name} · Esc to cancel`, false, 4000);
+    return true;
+  }
+  if (act === 'release') {
+    const a = R.ward.find((b) => b.id === +arg) || S.zoo.animals.find((b) => b.id === +arg); if (!a) return true;
+    const why = RS.cannotRelease(a, R);
+    if (why) { A.sfx.no(); toast(why, true, 2600); return true; }
+    const page = RS.pageOf(R, a);
+    const g = RS.release(R, S.zoo, S.econ, a, S.sky.day);
+    if (!g) return true;
+    if (S.sel && g.includes(S.sel.a)) select(null);
+    if (g.includes(S.follow)) S.follow = null;
+    if (!g[0].ward) for (const b of g) { FX.puff(b.x, b.y, 8); FX.heart(b.x, b.y - 18); }
+    A.fanfare();
+    openSendoff(g, page && page.place);
+    afterChange(); redrawPanel(); if (UI.tab === 'animals') setTab('animals', true);
+    return true;
+  }
+  return false;
+}
+// the call: open its briefing (the park pauses while you read it)
+function openCall() {
+  const R = S.rescue, c = R.call; if (!c || app.scene !== 'park') return;
+  A.sfx.open();
+  app.briefSpeed = S.speed || app.briefSpeed || 1; S.speed = 0; updateHud();
+  openBrief(c, RS.blocked(R, S.park, S.zoo, c));
+}
+RU.onBrief = openCall;
+RU.onNo = () => { RS.decline(S.rescue, S.time); S.speed = app.briefSpeed || 1; updateHud(); syncBanner(); };
+RU.onBuild = () => {
+  const why = RS.blocked(S.rescue, S.park, S.zoo, S.rescue.call);
+  S.speed = app.briefSpeed || 1;
+  UI.page = 'rescue'; setTab('build', true); UI.onTool(why === 'ranger' ? 'ranger' : 'vet');
+  toast(`${why === 'ranger' ? 'Ranger post' : 'Vet hut'}: drag it onto the map beside a trail`, false, 3200);
+};
+RU.onGo = () => {
+  const c = RS.accept(S.rescue, S.park, S.zoo, S.econ);
+  if (!c) { A.sfx.no(); return; }
+  closeBrief(); A.sfx.coin(); syncBanner();
+  startMission(c);
+};
+function startMission(call) {
+  select(null); setTab(null); S.tool = null; S.ghost = null; S.placing = null; S.follow = null;
+  curtain(`Heading out to ${call.place}…`, () => {
+    const m = makeMission(call);
+    app.scene = 'mission'; app.mres = null; app.mAcc = 0; app.mHudT = 0;
+    FX.clearFx();
+    setupMission(m);
+    document.body.classList.add('mission');
+    $('mintroT').textContent = MISSIONS[call.type].verb.toUpperCase();
+    $('mintroS').textContent = MISSIONS[call.type].hint;
+    $('mintro').classList.add('show');
+    missionHud(); syncBanner(); save();
+  });
+}
+// one frame of a mission: the rules at 60 a second, the camera, the sound
+const MSTEP = 1 / 60;
+function missionFrame(dt) {
+  const m = MV.m;
+  if ($('menu').classList.contains('show')) { A.engine(null); return; }
+  if (MV.intro > 0) {
+    MV.intro -= dt;
+    if (MV.intro <= 0) { $('mintro').classList.remove('show'); if (!app.hints.drive) { app.hints.drive = 1; toast('Drag on the left to drive · the button on the right acts', false, 3200); } }
+  } else if (!m.done) {
+    const inp = missionInput();
+    app.mAcc += dt; let n = 0;
+    while (app.mAcc >= MSTEP && n < 6) { stepMission(m, inp, MSTEP); inp.press = false; app.mAcc -= MSTEP; n++; }
+    if (n >= 6) app.mAcc = 0;
+    A.engine(0.25 + Math.min(1, m.jeep.speed / JEEP.max) * 0.75);
+  } else {
+    A.engine(null);
+    MV.endT += dt;
+    if (MV.endT > 1.4 && !app.mres) endMission(m);
+  }
+  missionEvents(m);
+  FX.updateFx(dt);
+  followCam(dt);
+  app.mHudT -= dt; if (app.mHudT <= 0) { app.mHudT = 0.1; missionHud(); }
+}
+function endMission(m) {
+  releaseInput();
+  const res = RS.finish(S.rescue, S.zoo, S.econ, S.park, m.out, S.time);
+  app.mres = { out: m.out, res };
+  openResult(m.out, res);
+  save();
+}
+RU.onHome = () => {
+  const { res } = app.mres || { res: { patients: [] } };
+  curtain(res.patients.length ? 'Home to the sanctuary' : 'Back at the sanctuary', () => {
+    app.scene = 'park'; MV.m = null; FX.clearFx();
+    document.body.classList.remove('mission');
+    if (res.patients.length) driveHome(res.patients);
+    S.speed = app.briefSpeed || 1;
+    afterChange(); syncBanner();
+  });
+};
+$('mquit').addEventListener('click', () => {
+  const m = MV.m; if (!m || m.done) return;
+  const b = $('mquit');
+  if (b.dataset.armed && Date.now() - +b.dataset.armed < 2500) { delete b.dataset.armed; abandon(m); return; }
+  b.dataset.armed = Date.now(); A.sfx.tap(); toast('Tap ✕ again to give up and head home', false, 2400);
+});
+bindMissionInput();
+
+// The jeep brings the patients home: in at the gate, along the trail to
+// the vet hut. They are hidden from the yard until it arrives.
+function driveHome(patients) {
+  const net = trailNet(S.park), f = field(net, 'vet'), vet = RS.vetHut(S.park);
+  const done = () => { S.home = null; if (S.follow && S.follow.jeep) S.follow = null; arrived(patients, vet); };
+  if (!vet || net.gate < 0 || f[net.gate] < 0) { done(); return; }
+  const c = tileCentre(net, net.gate);
+  S.home = { jeep: true, x: c.x - 40, y: c.y + 6, face: 1, wheel: 0, speed: 120, bump: 0, tn: net.gate, f, net, ids: new Set(patients.map((a) => a.id)), done, t: 0 };
+  S.follow = S.home;
+}
+function stepHome(dt) {
+  const h = S.home; if (!h) return;
+  h.t += dt;
+  if (h.net !== trailNet(S.park) || h.t > 40) { h.done(); return; } // the trail changed under it, or something is in the way
+  const c = tileCentre(h.net, h.tn), tx = c.x, ty = c.y + 6, dx = tx - h.x, dy = ty - h.y, d = Math.hypot(dx, dy), step = h.speed * dt;
+  if (Math.abs(dx) > 2) h.face = dx > 0 ? 1 : -1;
+  h.wheel += (step / 7) * h.face;
+  if (Math.random() < dt * 3 && !V.calm) FX.dust(h.x - h.face * 16, h.y, h.face);
+  if (d > step) { h.x += (dx / d) * step; h.y += (dy / d) * step; return; }
+  h.x = tx; h.y = ty;
+  const nx = downhill(h.net, h.f, h.tn, Math.random);
+  if (nx < 0) { h.done(); return; }
+  h.tn = nx;
+}
+function arrived(patients, vet) {
+  if (vet) { const p = G.center(vet.x + 2, vet.y + 1); FX.heart(p.x, p.y - 20); FX.sparkle(p.x, p.y - 10, 8); FX.pop(p.x, p.y - 40, 'Home!', '#7fc24a'); }
+  A.sfx.coin(); A.call(patients[0].species);
+  const names = patients.map((a) => a.name);
+  toast(`${names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)} are` : `${names[0]} is`} settling into the vet hut`, false, 3000);
+  if (vet) select({ kind: 'vet', obj: vet, x: vet.x, y: vet.y, w: vet.w, h: vet.h });
+  refreshPins(0);
+}
 
 // ---------- placing ----------
 function commit(tool, cells) {
@@ -416,6 +596,7 @@ function tap(p) {
     if (G.inMap(S.park, t.x, t.y)) { const reg = R.id[G.idx(S.park, t.x, t.y)]; if (reg >= 0 && !R.open[reg]) select({ kind: 'habitat', region: reg }); }
     return;
   }
+  if (h.kind === 'pin' && h.pin.id === 'call') { openCall(); return; }
   if (h.kind === 'pin') { if (h.pin.a) { select({ kind: 'animal', a: h.pin.a }); S.follow = h.pin.a; } else if (h.pin.obj) { const o = h.pin.obj; select({ kind: o.kind, obj: o, x: o.x, y: o.y, w: o.w, h: o.h }); } return; }
   if (h.kind === 'animal') { if (S.sel && S.sel.a === h.a) { FX.heart(h.a.x, h.a.y - 10); return; } select({ kind: 'animal', a: h.a }); return; }
   select(h);
@@ -457,6 +638,8 @@ $('tray').addEventListener('pointercancel', (e) => endTray(e, true));
 
 window.addEventListener('keydown', (e) => {
   if (!app.playing) return;
+  if (app.scene === 'mission') { if (e.code === 'Escape' || e.code === 'KeyP') { if ($('menu').classList.contains('show')) resume(); else pause(); } return; }
+  if (isOpen('brief') || isOpen('book') || isOpen('sendoff') || isOpen('mresult')) return;
   if (e.code === 'Escape') { if (S.placing) { S.placing = null; toast('Cancelled'); } else if (S.tool) UI.onTool(null); else if (S.sel) select(null); else pause(); }
   else if (e.code === 'Space') { e.preventDefault(); S.speed = S.speed ? 0 : app.prevSpeed || 1; if (S.speed) app.prevSpeed = S.speed; updateHud(); }
   else if (e.key >= '1' && e.key <= '3') { S.speed = +e.key; updateHud(); }
@@ -480,6 +663,12 @@ let last = performance.now(), acc = 0, hudT = 0;
 function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
   V.t += dt;
+  if (app.playing && app.scene === 'mission' && MV.m) {
+    missionFrame(dt);
+    drawMission(dt);
+    requestAnimationFrame(frame);
+    return;
+  }
   if (app.playing) {
     acc += dt * S.speed;
     let n = 0;
@@ -494,6 +683,7 @@ function frame(now) {
       const dx = fp.x < m ? -sp : fp.x > V.w - m ? sp : 0, dy = fp.y < m + 40 ? -sp : fp.y > V.h - m ? sp : 0;
       if ((dx || dy) && gest.type === 'paint') { S.cam.x += dx; S.cam.y += dy; clampCam(S.cam, V.w, V.h, MW, MH); const b = tileAtScreen(fp); gest.b = b; ghostPlan(S.tool, toolCells(S.tool, gest.a, b), fp); }
     }
+    if (S.home && S.speed) stepHome(dt * Math.min(2, S.speed));
     drainEvents(dt);
     FX.updateFx(dt);
     app.pinT -= dt; if (app.pinT <= 0) { app.pinT = 0.5; refreshPins(app.simDt); app.simDt = 0; }
@@ -504,7 +694,7 @@ function frame(now) {
   } else {
     // behind the title: the herd carries on, the camera drifts
     acc += dt; while (acc >= STEP) { tick(STEP); acc -= STEP; }
-    S.crowd.events.length = 0; S.crew.events.length = 0;
+    S.crowd.events.length = 0; S.crew.events.length = 0; S.rescue.events.length = 0;
     if (!prefReduced) S.cam.x += Math.sin(V.t * 0.1) * dt * 6;
     clampCam(S.cam, V.w, V.h, MW, MH);
   }
@@ -541,4 +731,16 @@ window.safari = {
   refill: (o) => UI.onRefill(o),
   placing: () => S.placing,
   minZoom: () => minZoom(V.w, V.h, MW, MH), ZOOM_MAX,
+  RS, MV, openCall, startMission, rescueAct, driveHome,
+  // bring the next call in now (moving the clock to open hours if need be)
+  call: () => {
+    const R = S.rescue;
+    if (!R.call && !R.active) {
+      const tod = S.sky.tod;
+      if (tod < 0.33 || tod > 0.65) { S.time = RS.timeAt(S.sky.day + (tod > 0.65 ? 1 : 0), 0.4); setSky(); }
+      R.next = 0; RS.stepRescue(R, S.park, S.zoo, S.crew, S.econ, 0, S.time);
+    }
+    syncBanner(); refreshPins(0); return R.call;
+  },
+  mission: () => MV.m,
 };

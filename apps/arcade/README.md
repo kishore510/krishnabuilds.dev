@@ -17,14 +17,13 @@ History lives in [`BACKLOG.md`](BACKLOG.md) and [`changelog.html`](changelog.htm
 The landing page is generated from the `GAMES` array in `index.html`; that
 array is the source of truth. As of 1.79.0, by category, oldest first:
 
-**Arcade** (17)
+**Arcade** (16)
 
 - **Fin Dash** (`games/fin-dash/`, 2026-07-06): Tap to swim down through five reefs: ten dives to three-star, plus open water and a daily dive.
 - **Burrow Bash** (`games/burrow-bash/`, 2026-07-06): Whack the moles before they duck back down. Easy or Hard.
 - **Jungle Runner** (`games/jungle-runner/`, 2026-07-06): Run, jump, slide and swing through five jungles: ten trails to three-star, plus endless and daily runs.
 - **Koala Climb** (`games/koala-climb/`, 2026-07-06): Auto-climbing koala — dodge branches, grab acorns for bonus points. Easy or Hard.
 - **Brick Breaker** (`games/brick-breaker/`, 2026-07-06): Clear every brick with a paddle and ball. 3 lives. Easy or Hard.
-- **Safari Rescue** (`games/safari-rescue/`, 2026-07-06): Switch lanes to dodge rocks and rescue 10 stranded animals in time. Easy or Hard.
 - **Garden Snake** (`games/garden-snake/`, 2026-07-08): Glide a caterpillar around the allotment, munching leaves. Easy or Hard.
 - **Crate Stack** (`games/crate-stack/`, 2026-07-08): Time each drop to keep the tower aligned as it climbs. Easy or Hard.
 - **Star Salvo** (`games/star-salvo/`, 2026-07-11): Brush past their shots to charge the salvo: four sectors, four bosses, one run.
@@ -56,13 +55,14 @@ array is the source of truth. As of 1.79.0, by category, oldest first:
 - **Lexigrid** (`games/lexigrid/`, 2026-08-03): One word a day. Six guesses to find it.
 - **Word Circle** (`games/word-circle/`, 2026-08-04): Swipe the circle, spell every word.
 
-**Strategy** (6)
+**Strategy** (7)
 
 - **Plot Defender** (`games/plot-defender/`, 2026-07-09): Place, match, and upgrade defences to hold the veg patch through 10 waves. Easy or Hard.
 - **Losing the Plot** (`games/losing-the-plot/`, 2026-07-11): Grow it, sell it, restock — run a real farm economy. Easy or Hard.
 - **Trebuchet** (`games/trebuchet/`, 2026-07-11, rebuilt 2026-12-03): Read the host's plan, give your orders and hold the keep till dawn, one turn at a time.
 - **Salvo** (`games/salvo/`, 2026-07-11): Freely rearrange your fleet, then the enemy board takes over the screen. A CPU that actually targets back.
 - **Castle Hold** (`games/castle-hold/`, 2026-07-12): Seven nights under siege: man the walls, shove the ladders, rain volleys, build the keep. Rebuilt 2026-12-03.
+- **Safari Rescue** (`games/safari-rescue/`, 2026-07-06, rebuilt 2026-12-03): Run a wildlife sanctuary: answer rescue calls, nurse the animals back to health, and give them a home or a send-off.
 - **Wildcard** (`games/wildcard/`, 2026-11-23): Match the colour or the number, then empty your hand first. Play 1, 2 or 3 bots, or friends online.
 
 **Sports** (3)

@@ -96,3 +96,34 @@ export function ambience(sky, near, dt) {
   }
   if (now > nextNight && sky.night > 0.6) { cricket(0); if (near.water > 0.2 && Math.random() < 0.5) frog(0.3); nextNight = now + 0.4 + Math.random() * 1.4; }
 }
+
+// ---------- rescues (phase 4) ----------
+export function horn() { tone(392, 392, 0.22, 'square', 0.07); tone(494, 494, 0.22, 'square', 0.06); tone(392, 392, 0.3, 'square', 0.07, 0.26); tone(494, 494, 0.3, 'square', 0.06, 0.26); }
+export function slip() { noise(0.25, 1800, 0.25); tone(500, 120, 0.3, 'sawtooth', 0.08); }
+export function dart() { noise(0.08, 3000, 0.2); tone(1200, 600, 0.12, 'triangle', 0.08); }
+export function bump() { noise(0.12, 260, 0.3); tone(110, 70, 0.12, 'sine', 0.2); }
+// the radio crackles and two tones sound: a rescue call
+export function radio() { noise(0.35, 2600, 0.12); tone(880, 880, 0.12, 'square', 0.06, 0.3); tone(660, 660, 0.18, 'square', 0.06, 0.45); }
+// a rescue lands: a bright little fanfare
+export function fanfare() {
+  const notes = [523, 659, 784, 1047, 784, 1047];
+  notes.forEach((f, i) => { tone(f, f, i === notes.length - 1 ? 0.5 : 0.16, 'triangle', 0.13, i * 0.13); tone(f / 2, f / 2, 0.16, 'sine', 0.08, i * 0.13); });
+}
+export function sad() { [392, 349, 311].forEach((f, i) => tone(f, f * 0.98, 0.32, 'triangle', 0.1, i * 0.28)); }
+// the jeep's engine: a low growl whose pitch follows the speed (0..1); off with null
+let eng = null;
+export function engine(level) {
+  if (!ac || muted) { if (eng) { eng.g.gain.setTargetAtTime(0, ac.currentTime, 0.05); } return; }
+  if (level == null) { if (eng) eng.g.gain.setTargetAtTime(0, ac.currentTime, 0.08); return; }
+  if (!eng) {
+    const o = ac.createOscillator(), o2 = ac.createOscillator(), f = ac.createBiquadFilter(), g = ac.createGain();
+    o.type = 'sawtooth'; o2.type = 'square'; o.frequency.value = 50; o2.frequency.value = 25;
+    f.type = 'lowpass'; f.frequency.value = 420; g.gain.value = 0;
+    o.connect(f); o2.connect(f); f.connect(g); g.connect(out); o.start(); o2.start();
+    eng = { o, o2, f, g };
+  }
+  const t = ac.currentTime;
+  eng.o.frequency.setTargetAtTime(48 + level * 70, t, 0.1); eng.o2.frequency.setTargetAtTime(24 + level * 35, t, 0.1);
+  eng.f.frequency.setTargetAtTime(300 + level * 700, t, 0.1);
+  eng.g.gain.setTargetAtTime(0.05 + level * 0.05, t, 0.1);
+}

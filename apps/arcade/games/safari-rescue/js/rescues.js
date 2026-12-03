@@ -221,9 +221,11 @@ const n3 = (v) => +(+v).toFixed(3);
 function animalToSave(a) {
   return { id: a.id, species: a.species, name: a.name, calf: a.calf, sex: a.sex, age: a.age, mum: a.mum, origin: a.origin, orphan: !!a.orphan, health: n3(a.health), ward: { heal: n3(a.ward.heal), need: a.ward.need, page: a.ward.page, since: Math.round(a.ward.since) } };
 }
+const callToSave = (c) => (c ? { ...c, expires: Number.isFinite(c.expires) ? Math.round(c.expires) : -1 } : null);
 export function rescueToSave(R) {
   return {
-    seed: R.seed, next: Math.round(R.next), call: R.call ? { ...R.call, expires: Number.isFinite(R.call.expires) ? Math.round(R.call.expires) : -1 } : null,
+    // a call out on a mission when the page closed comes back as a waiting call
+    seed: R.seed, next: Math.round(R.next), call: callToSave(R.call || R.active),
     ward: R.ward.map(animalToSave), book: R.book.map((p) => ({ ...p })), seq: R.seq, calls: R.calls, saved: R.saved, released: R.released,
   };
 }
@@ -234,7 +236,8 @@ export function rescueFromSave(s, zoo, time = 0) {
   const R = makeRescue(num(s.seed, 7) | 0, time);
   R.next = num(s.next, R.next);
   R.seq = num(s.seq, 0, 0, 1e9) | 0; R.calls = num(s.calls, 0, 0, 1e6) | 0;
-  R.r = rng(R.seed + R.calls * 7919 + 1); // carry on with fresh calls R.saved = num(s.saved, 0, 0, 1e6) | 0; R.released = num(s.released, 0, 0, 1e6) | 0;
+  R.r = rng(R.seed + R.calls * 7919 + 1); // carry on with fresh calls
+  R.saved = num(s.saved, 0, 0, 1e6) | 0; R.released = num(s.released, 0, 0, 1e6) | 0;
   const c = s.call;
   if (c && MISSIONS[c.type] && SPECIES[c.species] && typeof c.place === 'string') {
     R.call = { id: num(c.id, ++R.seq) | 0, type: c.type, species: c.species, place: c.place.slice(0, 30), far: !!c.far, story: !!c.story, name: typeof c.name === 'string' ? c.name.slice(0, 20) : undefined, text: String(c.text || '').slice(0, 200), cost: num(c.cost, 200, 0, 5000), made: num(c.made, time), expires: c.expires === -1 || c.story ? Infinity : num(c.expires, time + DAY / 2), seed: num(c.seed, 1) | 0 };

@@ -419,7 +419,7 @@ function bolt(m, a) {
 }
 function trackOut(m) {
   const used = TRACK.darts - m.darts, sp = SPECIES[m.species];
-  return { home: [{ species: m.species, calf: false, sex: m.call.story ? 'f' : undefined }], line: `Tracked the injured ${sp.name.split(' ').pop().toLowerCase()} ${Math.round(m.pathLen / 10) * 10} m through the scrub at ${m.call.place} and darted it ${used === 1 ? 'with the first dart' : `with dart ${used}`}.`, quality: clamp(1 - (used - 1) * 0.25 - (m.bolts || 0) * 0.1, 0.2, 1) };
+  return { home: [{ species: m.species, calf: false, sex: m.call.story ? 'f' : undefined }], line: `Tracked the injured ${sp.name.split(' ').pop().toLowerCase()} ${Math.round(m.pathLen / 100) * 10} m through the scrub at ${m.call.place} and darted it ${used === 1 ? 'with the first dart' : `with dart ${used}`}.`, quality: clamp(1 - (used - 1) * 0.25 - (m.bolts || 0) * 0.1, 0.2, 1) };
 }
 
 // =================== all of them ===================

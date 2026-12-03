@@ -1,6 +1,8 @@
-// Safari Rescue (the sanctuary rebuild in games/safari-rescue/next/): the
-// park grid and placement rules, habitats, undo, the animals' needs and
-// behaviour, the sky, the camera, the save, and the care bot's runs.
+// Safari Rescue (the sanctuary sim in games/safari-rescue/): the park grid
+// and placement rules, habitats, undo, the animals' needs and behaviour, the
+// sky, the camera, the save, the care bot's runs, visitors, staff and money,
+// and rescues: calls, the three missions (played by the autopilot), the vet
+// hut, release and the story book.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as G from '../games/safari-rescue/js/grid.js';
@@ -534,13 +536,13 @@ test('reviews set the stars, and caring for the animals lifts them', () => {
   assert.ok(E.fairTicket(e) > E.fairTicket({ ...e, rep: -0.5 }));
 });
 
-test('save v3 round-trips the books and staff; a v2 save migrates', () => {
+test('the save round-trips the books and staff; a v2 save migrates', () => {
   const b = makeSandbox(2);
   simWorld(b, DAY_SECONDS * 0.5);
   const mem = new Map(), storage = { getItem: (k) => mem.get(k) ?? null, setItem: (k, v) => mem.set(k, v) };
   S.store(storage, { park: G.parkToSave(b.park), animals: Z.zooToSave(b.zoo), time: 75, econ: E.econToSave(b.econ), staff: St.crewToSave(b.crew), mode: 'sandbox' });
   const s = S.load(storage);
-  assert.equal(s.v, 3); assert.equal(s.mode, 'sandbox');
+  assert.equal(s.v, S.SAVE_VERSION); assert.equal(s.mode, 'sandbox');
   const e2 = E.econFromSave(s.econ);
   assert.equal(e2.visitorsToday, b.econ.visitorsToday);
   assert.equal(e2.day.tickets, Math.round(b.econ.day.tickets));
@@ -554,8 +556,196 @@ test('save v3 round-trips the books and staff; a v2 save migrates', () => {
   // a v2 (phase 2) save opens with fresh books and no staff
   mem.set(S.SAVE_KEY, JSON.stringify({ v: 2, park: { seed: 7, money: 1234, builds: [], objects: [] }, animals: [], time: 30 }));
   const old = S.load(storage);
-  assert.equal(old.v, 3); assert.equal(old.econ, null); assert.deepEqual(old.staff, []); assert.equal(old.mode, 'park');
+  assert.equal(old.v, S.SAVE_VERSION); assert.equal(old.rescue, null); assert.equal(old.econ, null); assert.deepEqual(old.staff, []); assert.equal(old.mode, 'park');
   const op = G.parkFromSave(old.park);
   assert.equal(op.money, 1234);
   assert.ok(G.lodgeOf(op), 'an old park gets its lodge');
+});
+
+// ---------- rescues (phase 4) ----------
+import * as RS from '../games/safari-rescue/js/rescues.js';
+import * as M from '../games/safari-rescue/js/mission.js';
+import { autopilot, idle } from './safari-rescue-pilot.mjs';
+import { RESCUE, MISSIONS, STORY_CALLS } from '../games/safari-rescue/js/data.js';
+
+// run the park's rescue clock until a call comes in (or give up)
+function waitCall(R, park, zoo, crew, econ, from = 0, days = 4) {
+  for (let t = from; t < from + days * DAY_SECONDS; t += 1) { RS.stepRescue(R, park, zoo, crew, econ, 1, t); if (R.call) return t; }
+  return -1;
+}
+function playMission(call, pilot, max = 200) {
+  const m = M.makeMission(call);
+  for (let k = 0; k < max * 60 && !m.done; k++) M.stepMission(m, pilot(m), 1 / 60);
+  return m;
+}
+const anyCall = (type, seed, extra = {}) => ({ id: 1, type, species: MISSIONS[type].species[0], place: 'Test Flats', far: false, text: '', cost: 200, seed, ...extra });
+
+test('rescue buildings must touch a trail; the sandbox has both', () => {
+  const park = G.makePark(3);
+  const far = freeTile(park);
+  assert.equal(G.canPlace(park, 'vet', far.x, far.y + 3).ok, false);
+  const b = makeSandbox(3);
+  assert.ok(RS.vetHut(b.park), 'a vet hut'); assert.ok(RS.rangerPost(b.park), 'a ranger post');
+  const net = trailNet(b.park);
+  assert.ok(net.access.get(RS.vetHut(b.park).id), 'the vet hut is reached from the trail');
+});
+
+test('the first calls come on day 1 in open hours, in story order, and wait', () => {
+  const b = makeSandbox(4), R = RS.makeRescue(5, 0);
+  const t = waitCall(R, b.park, b.zoo, b.crew, b.econ);
+  assert.ok(t >= 0, 'a call came');
+  const sky = skyAt(t, 1);
+  assert.equal(sky.day, 1);
+  assert.ok(sky.tod >= RESCUE.hours[0] && sky.tod <= RESCUE.hours[1]);
+  assert.equal(R.call.type, STORY_CALLS[0].type); assert.equal(R.call.species, STORY_CALLS[0].species);
+  assert.equal(R.events[0].kind, 'call');
+  // a story call does not expire
+  RS.stepRescue(R, b.park, b.zoo, b.crew, b.econ, 1, t + DAY_SECONDS * 3);
+  assert.ok(R.call, 'the story call is still waiting');
+});
+
+test('a call needs a vet hut, a far one a ranger post; accepting pays for it; random calls expire', () => {
+  const { park, zoo } = startPark(6), econ = E.makeEcon(), R = RS.makeRescue(6, 0);
+  waitCall(R, park, zoo, null, econ);
+  assert.equal(RS.blocked(R, park, zoo, R.call), 'vet');
+  assert.equal(RS.accept(R, park, zoo, econ), null);
+  const b = makeSandbox(6), R2 = RS.makeRescue(6, 0);
+  waitCall(R2, b.park, b.zoo, b.crew, b.econ);
+  assert.equal(RS.blocked(R2, b.park, b.zoo, { ...R2.call, far: true }), '');
+  b.park.objects.delete(RS.rangerPost(b.park).id);
+  assert.equal(RS.blocked(R2, b.park, b.zoo, { ...R2.call, far: true }), 'ranger');
+  const before = b.park.money, cost = R2.call.cost;
+  const c = RS.accept(R2, b.park, b.zoo, b.econ);
+  assert.ok(c && R2.active === c && !R2.call);
+  assert.equal(b.park.money, before - cost);
+  // past the story calls, a call left waiting goes to another team
+  R2.active = null; R2.calls = STORY_CALLS.length; R2.next = 0;
+  const t = waitCall(R2, b.park, b.zoo, b.crew, b.econ, DAY_SECONDS * 2);
+  assert.ok(t > 0 && !R2.call.story);
+  RS.stepRescue(R2, b.park, b.zoo, b.crew, b.econ, 1, t + RESCUE.expires * DAY_SECONDS + 1);
+  assert.equal(R2.call, null);
+  assert.ok(R2.events.some((e) => e.kind === 'expired'));
+});
+
+for (const type of ['fire', 'mud', 'track']) {
+  test(`${type} mission: the autopilot wins it, doing nothing loses it`, () => {
+    for (const seed of [11, 12, 13]) {
+      const won = playMission(anyCall(type, seed), autopilot);
+      assert.ok(won.done && won.out.ok, `autopilot ${type} seed ${seed}`);
+      assert.ok(won.out.home.length >= 1 && won.out.line);
+      assert.ok(won.t <= MISSIONS[type].limit);
+      const lost = playMission(anyCall(type, seed), idle);
+      assert.ok(lost.done && !lost.out.ok, `idle ${type} seed ${seed}`);
+      assert.equal(lost.out.home.length, 0);
+    }
+  });
+}
+
+test('the jeep burns fuel, crawls on fumes, and stays out of the river and solids', () => {
+  const m = M.makeMission(anyCall('fire', 3));
+  const full = () => ({ x: 1, y: 0, act: false, press: false });
+  for (let k = 0; k < 60 * 30; k++) M.stepMission(m, full(), 1 / 60);
+  assert.ok(m.jeep.fuel < M.JEEP.fuel, 'fuel was used');
+  assert.ok(m.jeep.x < M.riverX(m, m.jeep.y), 'not in the river');
+  for (const s of m.solids) assert.ok(Math.hypot(m.jeep.x - s.x, m.jeep.y - s.y) >= s.r + M.JEEP.r - 1, 'not inside a solid');
+  m.jeep.fuel = 0; m.done = false;
+  const t = M.makeMission(anyCall('track', 3)); t.jeep.fuel = 0;
+  for (let k = 0; k < 60 * 3; k++) M.stepMission(t, full(), 1 / 60);
+  assert.ok(t.jeep.speed > 0 && t.jeep.speed <= M.JEEP.max * M.JEEP.fumes + 1, 'on fumes it still crawls');
+  // giving up ends it with nothing
+  const g = M.makeMission(anyCall('mud', 3)); M.abandon(g);
+  assert.ok(g.done && !g.out.ok && g.out.abandoned);
+});
+
+test('a rescue brings patients to the vet hut, writes a page, books donations and fame', () => {
+  const b = makeSandbox(7), R = RS.makeRescue(7, 0);
+  waitCall(R, b.park, b.zoo, b.crew, b.econ);
+  const call = RS.accept(R, b.park, b.zoo, b.econ);
+  const m = playMission(call, autopilot);
+  const money = b.park.money, st = E.stars(b.econ);
+  const res = RS.finish(R, b.zoo, b.econ, b.park, m.out, 100);
+  assert.ok(res.patients.length >= 1 && res.patients.length <= RS.homeSize(call));
+  assert.equal(R.ward.length, res.patients.length);
+  assert.ok(res.patients.every((a) => a.origin === 'rescue' && a.ward && a.ward.heal === 0));
+  assert.equal(R.book.length, 1); assert.equal(R.book[0].status, 'ward'); assert.deepEqual(R.book[0].ids, res.patients.map((a) => a.id));
+  assert.ok(res.donation >= RESCUE.donation[0] && b.park.money === money + res.donation);
+  assert.ok(E.stars(b.econ) > st, 'the rescue lifts the rating');
+  assert.equal(new Set([...b.zoo.animals, ...R.ward].map((a) => a.id)).size, b.zoo.animals.length + R.ward.length, 'ids are unique');
+  // a failed mission brings nothing home
+  const R2 = RS.makeRescue(8, 0); waitCall(R2, b.park, b.zoo, b.crew, b.econ); const c2 = RS.accept(R2, b.park, b.zoo, b.econ);
+  const r2 = RS.finish(R2, b.zoo, b.econ, b.park, playMission(c2, idle).out, 100);
+  assert.equal(r2.patients.length, 0); assert.equal(R2.book.length, 0);
+});
+
+test('patients recover, twice as fast with a vet on staff; then they move in or go free', () => {
+  const b = makeSandbox(9), R = RS.makeRescue(9, 0);
+  const out = { ok: true, call: anyCall('track', 1, { species: 'zebra' }), home: [{ species: 'zebra', calf: false }], line: 'x', quality: 1 };
+  R.active = out.call;
+  const [a] = RS.finish(R, b.zoo, b.econ, b.park, out, 0).patients;
+  const noVet = { list: [] };
+  for (let t = 0; t < DAY_SECONDS; t++) RS.stepRescue(R, b.park, b.zoo, noVet, b.econ, 1, 1e9);
+  const slow = a.ward.heal;
+  a.ward.heal = 0;
+  for (let t = 0; t < DAY_SECONDS; t++) RS.stepRescue(R, b.park, b.zoo, b.crew, b.econ, 1, 1e9);
+  assert.ok(Math.abs(a.ward.heal - slow * 2) < 0.02, 'a vet doubles the pace');
+  assert.ok(RS.cannotRelease(a, R), 'still recovering');
+  for (let t = 0; t < DAY_SECONDS * 4; t++) RS.stepRescue(R, b.park, b.zoo, b.crew, b.econ, 1, 1e9);
+  assert.equal(a.ward.heal, 1);
+  assert.ok(R.events.some((e) => e.kind === 'ready' && e.a === a));
+  assert.equal(RS.cannotRelease(a, R), '');
+  // into a habitat...
+  const reg = habitatRegion(b.park), n = b.zoo.animals.length;
+  RS.placePatient(R, b.zoo, b.park, a, reg, 10);
+  assert.equal(b.zoo.animals.length, n + 1); assert.equal(a.region, reg); assert.equal(a.ward, undefined);
+  assert.equal(RS.pageOf(R, a).status, 'home');
+  // ...and from there back to the wild
+  const fame = b.econ.fame;
+  assert.ok(RS.release(R, b.zoo, b.econ, a, 3));
+  assert.ok(!b.zoo.animals.includes(a)); assert.equal(RS.pageOf(R, a).status, 'released'); assert.equal(R.released, 1);
+  assert.ok(b.econ.fame > fame);
+});
+
+test('orphan calves and rhinos cannot be released; a very sick animal is taken in', () => {
+  const b = makeSandbox(10), R = RS.makeRescue(10, 0);
+  const out = (type, species, calf) => ({ ok: true, call: anyCall(type, 1, { species }), home: [{ species, calf }], line: 'x', quality: 1 });
+  R.active = out('mud', 'elephant', true).call;
+  const [calf] = RS.finish(R, b.zoo, b.econ, b.park, out('mud', 'elephant', true), 0).patients;
+  R.active = out('track', 'rhino', false).call;
+  const [rhino] = RS.finish(R, b.zoo, b.econ, b.park, out('track', 'rhino', false), 0).patients;
+  calf.ward.heal = 1; rhino.ward.heal = 1;
+  assert.ok(calf.orphan);
+  assert.match(RS.cannotRelease(calf, R), /orphan/);
+  assert.match(RS.cannotRelease(rhino, R), /Rhinos/);
+  assert.equal(RS.release(R, b.zoo, b.econ, rhino, 2), null);
+  // a park animal at the end of its strength goes to the vet hut
+  const sick = b.zoo.animals.find((x) => !x.calf);
+  sick.health = 0.02;
+  RS.stepRescue(R, b.park, b.zoo, b.crew, b.econ, 1, 1e9);
+  assert.ok(R.ward.includes(sick) && !b.zoo.animals.includes(sick));
+  assert.ok(R.events.some((e) => e.kind === 'admit'));
+});
+
+test('save v4 round-trips the rescue state; a waiting call survives a reload', () => {
+  const b = makeSandbox(12), R = RS.makeRescue(12, 0);
+  waitCall(R, b.park, b.zoo, b.crew, b.econ);
+  const out = { ok: true, call: R.call, home: [{ species: 'warthog', calf: false }, { species: 'warthog', calf: true }], line: 'Herded', quality: 0.8 };
+  R.active = R.call; R.call = null;
+  RS.finish(R, b.zoo, b.econ, b.park, out, 50);
+  R.call = { ...R.active || out.call, id: 9, story: false, expires: 900 };
+  const saved = JSON.parse(JSON.stringify(RS.rescueToSave(R)));
+  const zoo2 = Z.zooFromSave(Z.zooToSave(b.zoo), 1);
+  const R2 = RS.rescueFromSave(saved, zoo2, 60);
+  assert.deepEqual(R2.ward.map((a) => [a.id, a.name, a.calf, a.mum]), R.ward.map((a) => [a.id, a.name, a.calf, a.mum]));
+  assert.deepEqual(R2.book, R.book);
+  assert.equal(R2.call.place, R.call.place); assert.equal(R2.call.expires, 900);
+  assert.equal(R2.saved, R.saved);
+  assert.ok(zoo2.nextId > Math.max(...R2.ward.map((a) => a.id)), 'new animals will not reuse a patient id');
+  // junk is dropped
+  const R3 = RS.rescueFromSave({ seed: 'x', ward: [{ species: 'dragon' }, 5], book: [{ type: 'flood' }], call: { type: 'fire', species: 'zebra' } }, Z.makeZoo(1), 0);
+  assert.equal(R3.ward.length, 0); assert.equal(R3.book.length, 0); assert.equal(R3.call, null);
+  // a v3 save loads with no rescue state
+  const mem = new Map(), storage = { getItem: (k) => mem.get(k) ?? null, setItem: (k, v) => mem.set(k, v) };
+  mem.set(S.SAVE_KEY, JSON.stringify({ v: 3, park: G.parkToSave(b.park), animals: [], time: 30, econ: null, staff: [], mode: 'park' }));
+  const s = S.load(storage);
+  assert.equal(s.v, 4); assert.equal(s.rescue, null);
 });

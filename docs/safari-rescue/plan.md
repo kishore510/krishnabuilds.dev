@@ -61,6 +61,8 @@ These are the owner's rules for this project. Every phase follows them.
   `games/safari-rescue/` (all paths relative, so the folder moves whole),
   the old page is deleted, and `next/` redirects to the game. The `GAMES`
   entry, README tagline, card art, SEO tags and changelog all change then.
+  Done in phase 4 (1.93.0): the game is at `/games/safari-rescue/` and
+  `next/` and `next/*` redirect there (`apps/arcade/_redirects`).
 - **Saves:** `localStorage` key `safariSanctuarySave`, versioned, with a
   migration function from the first release on. Old `safariRescueBest_*`
   keys are ignored.
@@ -340,6 +342,40 @@ giving the owner the URL to try.
     0.1 ms a step headless. People are drawn as vector figures each frame;
     bubbles are capped (14, or 6 in calm mode) and only drawn zoomed in.
 
+- **From phase 4, for phase 5.**
+  - The game is public now: at `/games/safari-rescue/`, in `GAMES` under
+    Strategy (it was Arcade), with new card art. Every change ships to
+    players, so keep saves migrating (`SAVE_VERSION` is 4).
+  - Rescues are in `rescues.js` (calls, the vet hut's ward, recovery,
+    placing, release, the story book; pure) and `mission.js` (the three
+    missions and the jeep; pure). Drawing is in `missionview.js` and
+    `jeep.js`, the screens in `rescueui.js`, the wiring in `main.js`
+    (`app.scene` is `park` or `mission`). See design.md's "Phase 4 build
+    notes".
+  - The first three calls are `STORY_CALLS` in `data.js` (Red Ridge fire,
+    Thorn Gully tracking, Tembo at Kito Pan). They never expire, and a
+    call out on a mission when the page closes comes back as a waiting
+    call. Chapters 1-2 should take these over: chapter goals, briefings and
+    characters, and calls that only come once a goal is met.
+  - The daily rescue call (phase 5) can reuse `makeCall()` with a
+    date-seeded rng and a fixed type per weekday.
+  - New species now only come by rescue. Transfers stay, but only for a
+    species you already keep (company for a lonely group). The second
+    region's species will need their own rescue types or `MISSIONS` rows.
+  - Fame (`econ.fame`) lifts the stars for rescues and releases and fades a
+    little each evening; it is capped at `RESCUE.fame.max`. Phase 6 should
+    tune it with the donation range against the park bot.
+  - Mission balance: `scripts/safari-rescue-pilot.mjs` has an autopilot and
+    an idle pilot; the tests check the autopilot wins each type on three
+    seeds and idle loses. The autopilot wins with time to spare (fire
+    12-26 s of 70, mud about 36 s of 75, track about 17 s of 120), so a
+    person has room; phase 6 might add harder calls further out.
+  - Music is still to do (phase 5): missions only have the engine, the
+    horn, the winch and the animals' calls.
+  - Loose ends: the giraffe's head is cropped at the top of portraits (the
+    briefing, book and cards); the homecoming jeep follows the trail from
+    the gate and can take a while on a big park (it gives up after 40 s).
+
 ## Progress
 
 | Phase | Session | PR | Version | Try it |
@@ -348,3 +384,4 @@ giving the owner the URL to try.
 | 1. Design and phone prototype | 2026-12-03 | #217 | (preview) | [/games/safari-rescue/next/](https://arcade.krishnabuilds.dev/games/safari-rescue/next/) |
 | 2. The animals come alive | 2026-12-03 | #218 | (preview) | [/games/safari-rescue/next/](https://arcade.krishnabuilds.dev/games/safari-rescue/next/) |
 | 3. Visitors and money | 2026-12-03 | #219 | (preview) | [/games/safari-rescue/next/](https://arcade.krishnabuilds.dev/games/safari-rescue/next/) |
+| 4. Rescue missions, and the swap | 2026-12-03 | #220 | 1.93.0 | [/games/safari-rescue/](https://arcade.krishnabuilds.dev/games/safari-rescue/) |

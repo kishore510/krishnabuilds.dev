@@ -3,14 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex">
-<title>Safari Rescue (sanctuary preview) · Arcade · krishnabuilds</title>
+<title>Safari Rescue · Arcade · krishnabuilds</title>
+<meta name="description" content="Play Safari Rescue free in your browser. Run a wildlife sanctuary: answer rescue calls, nurse the animals back to health, and give them a home or a send-off.">
+<link rel="canonical" href="https://arcade.krishnabuilds.dev/games/safari-rescue/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="krishnabuilds">
+<meta property="og:title" content="Safari Rescue · Arcade · krishnabuilds">
+<meta property="og:description" content="Play Safari Rescue free in your browser. Run a wildlife sanctuary: answer rescue calls, nurse the animals back to health, and give them a home or a send-off.">
+<meta property="og:url" content="https://arcade.krishnabuilds.dev/games/safari-rescue/">
+<meta property="og:image" content="https://krishnabuilds.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Safari Rescue","description":"Play Safari Rescue free in your browser. Run a wildlife sanctuary: answer rescue calls, nurse the animals back to health, and give them a home or a send-off.","url":"https://arcade.krishnabuilds.dev/games/safari-rescue/","gamePlatform":"Web browser","playMode":"SinglePlayer","isAccessibleForFree":true,"isPartOf":{"@type":"WebSite","name":"Arcade","url":"https://arcade.krishnabuilds.dev/"}}</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div id="rotateHint">
   <div class="plogo">SAFARI<br>RESCUE</div>
-  <div class="ptag">The sanctuary · preview 🦓</div>
+  <div class="ptag">Run the sanctuary · rescue the wild 🦓</div>
   <button class="btn go" id="portraitGo" type="button">Start</button>
   <p id="portraitMsg">The game turns sideways when you start.</p>
   <div class="icon">📱</div>
@@ -52,17 +61,82 @@
 <aside id="card" class="card" aria-live="polite"></aside>
 <div id="toast" role="status"></div>
 <div id="dragGhost"></div>
+<button type="button" id="callBanner" aria-live="polite"></button>
+
+<!-- a rescue: the mission screen over the canvas -->
+<div id="mission">
+  <div id="mhud">
+    <b id="mtitle"></b>
+    <div id="mprog"></div>
+    <span id="mtime"></span>
+    <span id="mfuel"></span>
+    <button type="button" id="mquit" aria-label="Give up">✕</button>
+  </div>
+  <div id="mhint" class="card"></div>
+  <div id="stick"><div id="knob"></div></div>
+  <button type="button" id="mact"><span id="mactl">HORN</span></button>
+  <div id="mintro"><b id="mintroT"></b><small id="mintroS"></small></div>
+</div>
+
+<div class="screen dim" id="brief">
+  <div class="tcard wide">
+    <div class="bhead"><canvas id="briefPic" width="176" height="140"></canvas><div>
+      <span class="calltag" id="briefTag"></span>
+      <h2 id="briefTitle"></h2>
+      <p id="briefText"></p>
+    </div></div>
+    <div class="kv" id="briefKv"></div>
+    <p class="block" id="briefBlock"></p>
+    <div class="row">
+      <button class="btn alt sm" id="briefNo" type="button">Not now</button>
+      <button class="btn alt sm" id="briefBuild" type="button">Build it</button>
+      <button class="btn go" id="briefGo" type="button">Go</button>
+    </div>
+  </div>
+</div>
+
+<div class="screen dim" id="mresult">
+  <div class="tcard wide">
+    <div class="bhead"><canvas id="resPic" width="176" height="140"></canvas><div>
+      <span class="calltag" id="resTag"></span>
+      <h2 id="resTitle"></h2>
+      <p id="resText"></p>
+    </div></div>
+    <div class="kv" id="resKv"></div>
+    <div class="row"><button class="btn go" id="resGo" type="button">Head home</button></div>
+  </div>
+</div>
+
+<div class="screen dim" id="book">
+  <div class="tcard wide bookcard">
+    <button class="cx" type="button" id="bookX" aria-label="Close">✕</button>
+    <div class="bookhead"><b>Rescue story book</b><small id="bookNo"></small></div>
+    <div id="bookPage"></div>
+    <div class="row"><button class="btn alt sm" id="bookPrev" type="button">‹ Back</button><button class="btn alt sm" id="bookNext" type="button">Next ›</button></div>
+  </div>
+</div>
+
+<div class="screen dim" id="sendoff">
+  <div class="tcard wide">
+    <canvas id="sendCv" width="640" height="230"></canvas>
+    <h2 id="sendTitle"></h2>
+    <p id="sendText"></p>
+    <div class="row"><button class="btn go" id="sendGo" type="button">Go well</button></div>
+  </div>
+</div>
+
+<div id="curtain"><b id="curtainT"></b></div>
 
 <div class="screen" id="title">
   <div class="tcard">
     <h1 class="logo">SAFARI<br>RESCUE</h1>
-    <div class="tag">The sanctuary · preview</div>
-    <p class="small">An early build of the new game. Care for five species, open the gate to visitors and keep the books balanced.</p>
+    <div class="tag">Run the sanctuary · rescue the wild</div>
+    <p class="small">Answer rescue calls, nurse the animals back to health and give them a home, while visitors' tickets keep the lights on.</p>
     <div class="row">
       <button class="btn go" id="startBtn" type="button" data-kb-play>Start</button>
     </div>
     <div class="row"><button class="btn alt sm" id="newBtn" type="button">New park</button><button class="btn alt sm" id="sandboxBtn" type="button">Sandbox</button></div>
-    <p class="small" id="newNote">New park: a small zebra herd and $8,000. Sandbox: a full park with every species, visitors' buildings and staff.</p>
+    <p class="small" id="newNote">New park: a small zebra herd, a lodge and $8,000. Sandbox: a full park with every species, a vet hut and staff.</p>
   </div>
 </div>
 
@@ -76,12 +150,12 @@
       <button class="btn alt sm" id="resetSandBtn" type="button">Sandbox</button>
       <button class="btn go" id="resumeBtn" type="button">Resume</button>
     </div>
-    <p class="small">Preview build · phase 3 of 6</p>
+    <p class="small">Drive with the left thumb on a rescue. Space and the arrow keys work too.</p>
   </div>
 </div>
 
 <script type="module" src="js/main.js"></script>
-<script src="../../../assets/version.js"></script>
-<script src="../../../assets/game-embed.js" data-games-url="../../../" data-guide="off" data-fullscreen="landscape"></script>
+<script src="../../assets/version.js"></script>
+<script src="../../assets/game-embed.js" data-guide="off" data-fullscreen="landscape"></script>
 </body>
 </html>
