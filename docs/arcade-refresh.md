@@ -220,4 +220,4 @@ Or name a game to jump the queue. The long form, if you want to spell it out
 | Jungle Runner | 2026-12-02 | #210 | 1.88.0 |
 | Fin Dash | 2026-12-03 | #211 | 1.89.0 |
 | Star Salvo | 2026-12-03 | #212 | 1.90.0 |
-| Castle Hold | 2026-12-03 | #PR | 1.91.0 |
+| Castle Hold | 2026-12-03 | #214 | 1.91.0 |
