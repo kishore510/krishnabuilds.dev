@@ -18,6 +18,19 @@ Live at `arcade.krishnabuilds.dev`. Arcade now lives in the krishnabuilds.dev
 monorepo and follows the root `CLAUDE.md`: work on a branch, open a PR,
 squash merge; deploys run from GitHub Actions on merge to `main`.
 
+## Every game: fit it, and keep the arcade varied
+
+A standing rule from the owner for every game, new or refreshed (details in
+`docs/arcade-refresh.md`, 2a):
+
+- **Landscape only where a wide screen helps the play.** Otherwise keep the
+  phone upright. Write down why in the game's notes.
+- **Levels and a level map only where they suit the game.** A single run
+  with a score to beat is often better.
+- **No two games alike.** Before picking structure, the reason to come back
+  and the signature mechanic, check what the other games already do and
+  choose something different.
+
 ## Commands
 
 There's no build step — it's plain HTML/CSS/JS. The test suites are

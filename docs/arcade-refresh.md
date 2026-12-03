@@ -28,6 +28,7 @@ should change the plan where the diagnosis says otherwise.
   famous one (see the flags in the table).
 
 ### 2a. Fit the game, and keep the arcade varied
+This applies to every arcade game, new or refreshed, not only this list.
 - **Landscape only where it helps the play.** Not every game needs it.
   Decide per game whether a wide screen improves the play (a runner sees
   further ahead, a fighter needs room) or hurts it (a vertical shooter or
