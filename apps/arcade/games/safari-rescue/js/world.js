@@ -5,7 +5,8 @@ import { idx, inMap, tileOf, plan, thingAt, growth } from './grid.js';
 import { problems } from './animals.js';
 import { toWorld, toScreen } from './camera.js';
 import { V, OUT, rrect, text, canvas, clamp, hash } from './gfx.js';
-import { drawGround, groundLevel, drawWaterGlints, drawTallGrass, drawHabitats, drawTrails, drawFence, drawTrough, drawScenery, drawPool, drawWallow, drawHay, drawBrowse, drawPlanted, drawShelter, drawRocks, drawLodge, drawGate, drawKiosk, drawToilets, drawBench, drawSign, drawDeck, TALLEST } from './scenery.js';
+import { drawGround, groundLevel, drawWaterGlints, drawTallGrass, drawHabitats, drawTrails, drawFence, drawTrough, drawScenery, drawPool, drawWallow, drawHay, drawBrowse, drawPlanted, drawShelter, drawRocks, drawLodge, drawGate, drawKiosk, drawToilets, drawBench, drawSign, drawDeck, drawVet, drawRanger, VET_YARD, TALLEST } from './scenery.js';
+import { drawJeep } from './jeep.js';
 import { drawPerson, drawBubbles } from './people.js';
 import { START } from './grid.js';
 import { moodSummary } from './visitors.js';
@@ -17,6 +18,8 @@ export const S = {
   time: 0, speed: 1, sel: null, follow: null, pins: [],
   tool: null, ghost: null, // ghost: { tool, cells: plan cells, cost, finger: {x, y} screen }
   placing: null,           // { kind: 'arrive', species } or { kind: 'move', a }: the next tap on a habitat
+  rescue: null,            // rescues.js: the call, the vet hut's patients, the book
+  home: null,              // the jeep driving a rescue home: { x, y, face, wheel, speed, ids }
 };
 
 export function viewRect() {
@@ -30,12 +33,12 @@ export function viewRect() {
 
 // ---------- objects ----------
 const FLAT = { pool: drawPool, wallow: drawWallow, deck: drawDeck };
-const STAND = { trough: drawTrough, hay: drawHay, browse: drawBrowse, shelter: drawShelter, rocks: drawRocks, lodge: drawLodge, kiosk: drawKiosk, toilets: drawToilets, bench: drawBench, sign: drawSign };
+const STAND = { trough: drawTrough, hay: drawHay, browse: drawBrowse, shelter: drawShelter, rocks: drawRocks, lodge: drawLodge, kiosk: drawKiosk, toilets: drawToilets, bench: drawBench, sign: drawSign, vet: drawVet, ranger: drawRanger };
 function drawObject(c, o, t) {
   if (o.kind === 'tree') drawPlanted(c, o, growth(o, S.time, DAY_SECONDS), t);
   else (STAND[o.kind] || FLAT[o.kind])?.(c, o, t);
 }
-const objFront = (o) => (o.kind === 'shelter' ? (o.y + o.h) * TILE - 6 : o.kind === 'lodge' ? (o.y + o.h) * TILE - 5 : (o.y + o.h - 0.25) * TILE);
+const objFront = (o) => (o.kind === 'vet' ? o.y * TILE + 4 : o.kind === 'ranger' ? (o.y + o.h) * TILE - 6 : o.kind === 'shelter' ? (o.y + o.h) * TILE - 6 : o.kind === 'lodge' ? (o.y + o.h) * TILE - 5 : (o.y + o.h - 0.25) * TILE);
 const inView = (o, v) => o.x + o.w >= v.tx0 - 1 && o.x <= v.tx1 + 1 && o.y + o.h >= v.ty0 && o.y <= v.ty1 + 1;
 
 // what to tint and preview while building
@@ -234,6 +237,12 @@ export function drawScene(dt) {
       list.push({ y: ey, draw: (k) => egret(k, ex, ey, zt, a.seed) });
     }
   }
+  // the vet hut's patients in its yard, and its front rail
+  for (const o of park.objects.values()) if (o.kind === 'vet' && inView(o, view)) {
+    patientsIn(o).forEach(({ a, x, y, k }) => list.push({ y: o.y * TILE + 5 + y / 100, draw: (c2) => drawPatient(c2, a, x, y, k, zt, sdt) }));
+    list.push({ y: (o.y + o.h) * TILE - 1, draw: (c2) => drawVet(c2, o, V.t, 'front') });
+  }
+  if (S.home) list.push({ y: S.home.y, draw: (c2) => drawJeep(c2, S.home, V.t, { scale: 0.72, cargo: true }) });
   // the gate, visitors and staff
   if (START.gate.x >= view.tx0 - 1 && START.gate.y >= view.ty0 && START.gate.y <= view.ty1 + 2) list.push({ y: (START.gate.y + 0.5) * TILE + 16.5, draw: (k) => drawGate(k, START.gate.x, START.gate.y) });
   const inV = (p) => p.x > view.x0 - 20 && p.x < view.x1 + 20 && p.y > view.y0 - 4 && p.y < view.y1 + 40;
@@ -256,6 +265,27 @@ export function drawScene(dt) {
   if (S.ghost && S.ghost.finger) drawLoupe(c);
 }
 
+// ---------- the vet hut's yard ----------
+// Where each patient rests (up to four in view; the card lists them all).
+export function patientsIn(o) {
+  const R = S.rescue; if (!R || !R.ward.length) return [];
+  const hide = S.home ? S.home.ids : null, Y = VET_YARD;
+  const list = R.ward.filter((a) => !hide || !hide.has(a.id)).slice(0, 4);
+  const slots = [[0.3, 0.42], [0.76, 0.52], [0.36, 0.86], [0.8, 0.94]];
+  return list.map((a, i) => ({ a, x: o.x * TILE + Y.x0 + (Y.x1 - Y.x0) * slots[i][0], y: o.y * TILE + Y.y0 + (Y.y1 - Y.y0) * slots[i][1], k: a.calf ? 0.62 : a.species === 'elephant' || a.species === 'rhino' || a.species === 'giraffe' ? 0.46 : 0.58 }));
+}
+function drawPatient(c, a, x, y, k, t, dt) {
+  // they rest and blink; the sickest lie down
+  a.blink = (a.blink ?? 2) - dt; if (a.blink < -0.14) a.blink = 1.5 + Math.random() * 3;
+  a.state = a.ward.heal < 0.5 && !a.calf ? 'rest' : 'idle'; a.lie = a.state === 'rest'; a.speed = 0;
+  a.x = x; a.y = y; // for tapping and pins
+  c.save(); c.translate(x, y); c.scale(k, k);
+  const ox = a.x, oy = a.y; a.x = 0; a.y = 0;
+  drawAnimal(c, a, t, dt);
+  a.x = ox; a.y = oy;
+  c.restore();
+}
+
 // ---------- thought bubbles ----------
 function bubbles(c) {
   const out = [], z = S.cam.z;
@@ -273,8 +303,18 @@ function bubbles(c) {
 }
 
 // ---------- problem pins ----------
-const PIN_COL = { water: PAL.water, food: PAL.ok, heat: '#f0a030', social: PAL.pink, bad: PAL.bad, story: PAL.purple, gold: '#d9a520' };
-export function refreshPins(simDt) { S.pins = problems(S.park, S.zoo, simDt, S.sky).concat(visitorPins()); }
+const PIN_COL = { vet: PAL.purple, water: PAL.water, food: PAL.ok, heat: '#f0a030', social: PAL.pink, bad: PAL.bad, story: PAL.purple, gold: '#d9a520' };
+export function refreshPins(simDt) { S.pins = problems(S.park, S.zoo, simDt, S.sky).concat(visitorPins(), rescuePins()); }
+// a rescue call waiting (at the lodge) and patients ready to leave the vet hut
+function rescuePins() {
+  const R = S.rescue, out = []; if (!R) return out;
+  let lodge = null, vet = null;
+  for (const o of S.park.objects.values()) { if (o.kind === 'lodge') lodge = o; if (o.kind === 'vet') vet = o; }
+  if (R.call && lodge) out.push({ id: 'call', obj: lodge, col: 'story', glyph: 'radio', label: 'Rescue call!', key: 'call', call: R.call });
+  const ready = R.ward.filter((a) => a.ward.heal >= 1).length;
+  if (ready && vet) out.push({ id: 'ready', obj: vet, col: 'story', glyph: 'heart', label: ready > 1 ? `${ready} ready to go` : 'Ready to go', key: 'ready' });
+  return out;
+}
 // visitors' problems, pinned on the building they are about (or the lodge)
 function visitorPins() {
   const out = [], park = S.park;
@@ -294,7 +334,7 @@ function visitorPins() {
 }
 function pinWorld(p) {
   if (p.a) return { x: p.a.x, y: p.a.y - animalBox(p.a).h + 2 };
-  const o = p.obj; return { x: (o.x + o.w / 2) * TILE, y: o.y * TILE - (o.kind === 'browse' ? 70 : o.kind === 'lodge' ? 40 : 24) };
+  const o = p.obj; return { x: (o.x + o.w / 2) * TILE, y: o.y * TILE - (o.kind === 'browse' ? 70 : o.kind === 'lodge' ? 40 : o.kind === 'vet' ? 30 : 24) };
 }
 function pinPos(p) { const w = pinWorld(p); return toScreen(S.cam, V.w, V.h, w.x, w.y); }
 function glyph(c, g) {
@@ -306,6 +346,7 @@ function glyph(c, g) {
   else if (g === 'fence') { c.moveTo(-5, 6); c.lineTo(-5, -5); c.moveTo(5, 6); c.lineTo(5, -5); c.moveTo(-7, -2); c.lineTo(7, -2); c.moveTo(-7, 2.5); c.lineTo(7, 2.5); c.stroke(); }
   else if (g === 'heart') { c.moveTo(0, 5); c.bezierCurveTo(-8, -1, -5, -8, 0, -4); c.bezierCurveTo(5, -8, 8, -1, 0, 5); c.fill(); }
   else if (g === 'cross') { c.fillRect(-1.8, -6, 3.6, 12); c.fillRect(-6, -1.8, 12, 3.6); }
+  else if (g === 'radio') { c.fillRect(-5, -2, 10, 7); c.lineWidth = 1.8; c.beginPath(); c.moveTo(2, -2); c.lineTo(5, -8); c.stroke(); c.beginPath(); c.arc(5, -8, 3.2, -0.9, 0.9); c.stroke(); }
   else if (g === 'coin') { c.lineWidth = 2; c.beginPath(); c.arc(0, 0, 5.5, 0, Math.PI * 2); c.stroke(); text(c, '$', 0, 0.5, 9, '#fff'); }
   else text(c, '!', 0, 0, 14, '#fff');
 }

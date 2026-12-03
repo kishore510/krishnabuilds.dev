@@ -13,7 +13,7 @@ export const SC = { NONE: 0, TREE: 1, BUSH: 2, ROCK: 3 };
 export const B = {
   NONE: 0, PATH: 1, FENCE: 2, TROUGH: 3, BRIDGE: 4, STRONG: 5, TALL: 6,
   POOL: 7, WALLOW: 8, HAY: 9, BROWSE: 10, TREE: 11, SHELTER: 12, ROCKS: 13,
-  BENCH: 14, SIGN: 15, DECK: 16, KIOSK: 17, TOILETS: 18, LODGE: 19,
+  BENCH: 14, SIGN: 15, DECK: 16, KIOSK: 17, TOILETS: 18, LODGE: 19, VET: 20, RANGER: 21,
 };
 // what visitors and staff can walk on
 export const isTrailCode = (b) => b === B.PATH || b === B.BRIDGE || b === B.DECK;
@@ -44,6 +44,9 @@ export const TOOLS = {
   deck:    { id: 'deck',    code: B.DECK,    name: 'Viewing deck',  cost: 500, w: 2, h: 1, obj: true,   group: 'visit', trail: true, fence: true, blurb: 'A raised deck by a fence. Visitors on it see further and love what they see.' },
   kiosk:   { id: 'kiosk',   code: B.KIOSK,   name: 'Kiosk',         cost: 900, w: 2, h: 1, obj: true,   group: 'visit', trail: true, blurb: 'Snacks and cold drinks. You set the prices.' },
   toilets: { id: 'toilets', code: B.TOILETS, name: 'Toilets',       cost: 700, w: 2, h: 1, obj: true,   group: 'visit', trail: true, blurb: 'Visitors stay longer and happier with a loo nearby.' },
+  // for rescues (phase 4): both touch a trail, so the jeep can reach them
+  vet:     { id: 'vet',     code: B.VET,     name: 'Vet hut',       cost: 1500, w: 3, h: 2, obj: true,  group: 'rescue', trail: true, blurb: 'A clinic with a recovery yard. Needed before you can take a rescue call: rescued animals recover here.' },
+  ranger:  { id: 'ranger',  code: B.RANGER,  name: 'Ranger post',   cost: 1200, w: 2, h: 2, obj: true,  group: 'rescue', trail: true, blurb: 'A lookout and radio. Lets you take rescue calls from further out.' },
   // the lodge starts built (the gate and ticket office) and cannot be moved
   lodge:   { id: 'lodge',   code: B.LODGE,   name: 'Lodge',         cost: 0,   w: 3, h: 2, obj: true,   fixed: true, blurb: 'The gate and ticket office. Set the ticket price here.' },
 };
@@ -52,6 +55,7 @@ export const TOOL_GROUPS = [
   { id: 'water', name: 'Water & food', tools: ['trough', 'pool', 'wallow', 'hay', 'browse'] },
   { id: 'shade', name: 'Shade & play', tools: ['tree', 'shelter', 'rocks'] },
   { id: 'visit', name: 'Visitors', tools: ['bench', 'sign', 'deck', 'kiosk', 'toilets'] },
+  { id: 'rescue', name: 'Rescue', tools: ['vet', 'ranger'] },
 ];
 export const REMOVE_REFUND = 0.5; // share of the cost back when you remove something (undo gives it all back)
 export const FEEDER = { refillCost: { hay: 40, browse: 60 }, portion: 0.05 }; // a full feeder holds 1; one animal eats `portion` a game day... per meal (see animals.js)
@@ -96,13 +100,44 @@ export const ECON = {
   upkeep: 0.01,          // of what is built, a day
   care: { zebra: 4, warthog: 2, giraffe: 8, rhino: 10, elephant: 16 }, // food and care a day per animal (calves half)
   loan: { size: 5000, rate: 0.08, max: 2 }, // interest a season, charged daily
-  // a transfer from another sanctuary (until rescues arrive in phase 4)
+  // a transfer from another sanctuary: company for a lonely group (new animals come from rescues)
   transfer: { zebra: 1200, warthog: 600, giraffe: 3000, rhino: 4000, elephant: 5000 },
   repair: 4,             // a fence tile, by hand
   reviews: 100,          // the star rating averages the last this many
 };
 // fence wear a day: every fence of a lived-in habitat, more with heavy or stressed animals
 export const WEAR = { base: 0.02, heavy: 0.11, stress: 0.06, worn: 0.75, fix: 0.4 };
+
+// ---------- rescues (phase 4) ----------
+// A call comes in during open hours; you pay to go (fuel and supplies) and
+// play the mission. Rescued animals recover in the vet hut, then go to a
+// habitat or back to the wild. Days are game days.
+export const RESCUE = {
+  first: 0.38,            // the first call: day 1 at about 9am (a time of day)
+  gap: [1.2, 2.6],        // days between calls
+  hours: [0.32, 0.66],    // calls come in between these times of day
+  expires: 0.5,           // days a call waits before another team takes it (story calls wait)
+  cost: { near: [150, 250], far: [300, 400] },
+  donation: [200, 1500],  // after a rescue, by the star rating
+  fame: { rescue: 0.1, release: 0.18, max: 0.6, decay: 0.97, admit: -0.05 }, // star-rating lift, decays a little each evening
+  heal: { fire: 2, track: 3, mud: 3, sick: 2 }, // days in the vet hut (half speed with no vet on staff)
+  admit: 0.05,            // an animal this unwell in the park is taken to the vet hut
+  release: { orphan: false, rhino: false }, // orphan calves and rhinos stay (too young; too precious)
+  ward: 6,                // the vet hut's yard holds this many
+};
+// The three missions. `limit` is seconds; every other number lives in mission.js.
+export const MISSIONS = {
+  fire:  { id: 'fire',  name: 'Grass fire', verb: 'Herd them to safety', limit: 70, species: ['zebra', 'warthog'], hint: 'Animals flee from the jeep. Drive behind them, not at them, and push them through the gap to safe ground.', act: 'HORN' },
+  mud:   { id: 'mud',   name: 'Stuck in the mud', verb: 'Winch the calf out', limit: 75, species: ['elephant', 'rhino'], hint: 'Park on the ring, then hold WINCH. Keep the line in the green, and ease off when the calf thrashes.', act: 'WINCH' },
+  track: { id: 'track', name: 'Injured animal', verb: 'Track it and dart it', limit: 120, species: ['zebra', 'giraffe', 'warthog', 'rhino'], hint: 'Follow the prints and broken grass before they fade. Dart it from the green ring: not too close.', act: 'DART' },
+};
+export const PLACES = ['Red Ridge', 'Thorn Gully', 'Kito Pan', 'Sand River', 'Baobab Flats', 'Lion Rock', 'Dry Wash', 'Twin Kopjes', 'Long Vlei', 'Euphorbia Hill', 'Mbuni Plain', 'Hornbill Drift'];
+// the first three calls tell the start of the story (chapter 1, more in phase 5)
+export const STORY_CALLS = [
+  { type: 'fire', species: 'warthog', place: 'Red Ridge', far: false, text: 'A grass fire is sweeping Red Ridge, and a sounder of warthogs is caught in front of it.' },
+  { type: 'track', species: 'zebra', place: 'Thorn Gully', far: false, text: 'A herder saw a limping zebra mare near Thorn Gully. She has gone into the thorn scrub alone.' },
+  { type: 'mud', species: 'elephant', place: 'Kito Pan', far: false, name: 'Tembo', text: 'The pan at Kito is drying fast, and an elephant calf is stuck in the mud with no herd in sight.' },
+];
 
 export const SPEEDS = [0, 1, 2, 3];
 export const DAY_SECONDS = 150; // sim seconds per in-game day

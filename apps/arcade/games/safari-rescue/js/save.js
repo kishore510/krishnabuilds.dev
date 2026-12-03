@@ -1,7 +1,7 @@
 // The save: one versioned object in localStorage, checked and migrated on
 // load. Pure apart from the storage passed in.
 export const SAVE_KEY = 'safariSanctuarySave';
-export const SAVE_VERSION = 3;
+export const SAVE_VERSION = 4;
 
 export const DEFAULT_SETTINGS = { calm: false, muted: false };
 
@@ -25,7 +25,10 @@ export function migrate(raw) {
     if (s.park && typeof s.park === 'object') s.park = { ...s.park, wear: [] };
     s.v = 3;
   }
-  // (the next format change goes here: if (s.v === 3) { ...; s.v = 4; })
+  // v3 -> v4 (phase 4): rescues (calls, the vet hut's patients, the story
+  // book). A v3 park starts with none, and its first call comes soon.
+  if (s.v === 3) { s.rescue = null; s.v = 4; }
+  // (the next format change goes here: if (s.v === 4) { ...; s.v = 5; })
   if (s.v !== SAVE_VERSION) return null;
   return s;
 }
@@ -47,6 +50,7 @@ export function validate(s) {
     econ: s.econ && typeof s.econ === 'object' ? s.econ : null, // econFromSave checks every field
     staff: Array.isArray(s.staff) ? s.staff.filter((p) => p && typeof p.kind === 'string').map((p) => ({ kind: p.kind, name: String(p.name || '') })) : [],
     mode: s.mode === 'sandbox' ? 'sandbox' : 'park',
+    rescue: s.rescue && typeof s.rescue === 'object' ? s.rescue : null, // rescueFromSave checks every field
   };
 }
 

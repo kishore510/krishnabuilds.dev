@@ -73,8 +73,7 @@ games/air-hockey/index.html   — Air Hockey (canvas, drag-controlled mallet vs.
 games/jungle-runner/         — Jungle Runner (canvas side-scrolling runner, landscape fullscreen; index.html, style.css and ES modules in js/; see "Jungle Runner notes")
 games/koala-climb/index.html  — Koala Climb (canvas, drag-steered vertical bounce climber)
 games/brick-breaker/index.html — Brick Breaker (canvas, drag-steered paddle, classic 3-lives breakout)
-games/safari-rescue/index.html — Safari Rescue (canvas, discrete lane-switch dodge-and-collect vs. a timer; being replaced, see below)
-games/safari-rescue/next/     — the sanctuary rebuild's unlisted, noindex preview (see "Safari Rescue sanctuary notes")
+games/safari-rescue/          — Safari Rescue (canvas wildlife sanctuary sim with rescue missions, landscape fullscreen; index.html, style.css and ES modules in js/; see "Safari Rescue sanctuary notes")
 games/lane-racer/index.html   — Lane Racer (canvas, lane-changing traffic/potholes/roadblocks dodge with fuel management)
 games/globe-quiz/index.html   — Globe Quiz (DOM, timed multiple-choice trivia: capitals/flags, no Easy/Hard — see note below)
 games/fuseblock/index.html    — Fuseblock (canvas, bomb-placement grid arena: 5 bot tiers, roguelike level progression, power-ups)
@@ -237,7 +236,7 @@ the game fair:
   the game never becomes physically unreactable, no matter how long a
   run goes on.
 - Procedurally-placed hazards (Jungle Runner's obstacles, Koala Climb's
-  branches, Safari Rescue's rocks/mounds) are spaced using a minimum
+  branches) are spaced using a minimum
   pixel/height gap derived from the player's actual jump arc or lane
   count, so a hazard is never unreachable-fair or unavoidable-unfair by
   construction, not by luck.
@@ -1311,14 +1310,16 @@ be.
 
 ## Safari Rescue sanctuary notes
 
-The sanctuary sim that will replace Safari Rescue, built in six phases from
-`docs/safari-rescue/plan.md` (design in `docs/safari-rescue/design.md`).
-Until phase 4 it lives at `games/safari-rescue/next/`: `noindex`, no GAMES
-entry, no card, not in the sitemap (only top-level game folders are), and
-its asset paths go up three levels (`../../../assets/`, `data-games-url`).
+Safari Rescue (`games/safari-rescue/`) is a wildlife sanctuary sim, built
+in six phases from `docs/safari-rescue/plan.md` (design and per-phase build
+notes in `docs/safari-rescue/design.md`). Phases 1-3 were an unlisted
+preview at `next/`; phase 4 (1.93.0) swapped it in for the old lane-dodge
+game, and `_redirects` sends `next/` to it. It is in GAMES under Strategy.
 
 - **Landscape** because it is a map you pan across; **no levels**: one park
-  that grows, with chapters and rescues (from phase 4-5) as the reason back.
+  that grows, with rescues (phase 4) and chapters (phase 5) as the reason
+  back. Missions are driven with a floating thumb stick on the left and one
+  action button on the right, which needs the wide screen too.
 - **Files (`js/`):** `data.js` (tables, `SPECIES`, `NEEDS`), `grid.js`
   (tiles, placement, undo, habitats; pure), `animals.js` (the five
   species' needs and behaviour; pure), `sky.js` (clock, seasons, weather,
@@ -1328,8 +1329,11 @@ its asset paths go up three levels (`../../../assets/`, `data-games-url`).
   `beasts.js` (picks the rig to draw), `trails.js` (the trail network and
   walking it; pure), `visitors.js`, `staff.js`, `economy.js` (the crowd,
   the crew and the books; pure), `sandbox.js` (ready-made habitats and the
-  sandbox park; pure), `people.js` (drawing visitors and staff),
-  `scenery.js`, `world.js`, `fx.js`,
+  sandbox park; pure), `rescues.js` (calls, the vet hut's patients,
+  recovery, release, the story book; pure), `mission.js` (the jeep and the
+  three rescue missions; pure), `people.js` (drawing visitors and staff),
+  `jeep.js`, `missionview.js` (the mission screen), `rescueui.js` (banner,
+  briefing, result, story book, send-off), `scenery.js`, `world.js`, `fx.js`,
   `audio.js` (incl. ambience), `ui.js`, `main.js`. Same no-build ES
   module layout as Drumfront. Build notes per phase in
   `docs/safari-rescue/design.md`.
@@ -1340,11 +1344,15 @@ its asset paths go up three levels (`../../../assets/`, `data-games-url`).
   builds habitats for every species and runs them for game days, cared for
   or neglected (`node --no-warnings scripts/safari-rescue-bot.mjs [days]
   [seed]`; the tests use its `run()`, and its `runPark()` runs a whole
-  park with visitors, staff and money). `window.safari` exposes `S`, `G`,
+  park with visitors, staff and money). `scripts/safari-rescue-pilot.mjs`
+  plays missions (`autopilot`, `idle`) for the tests, and loads in the page
+  for screenshots. `window.safari` exposes `S`, `G`,
   `Z` (animals.js), `skyAt`, `start`, `place`, `undo`, `remove`, `setTool`,
   `ghost`, `select`, `setTab`, `lookAt`, `step`, `setTime`, `arrive`,
   `move`, `refill`, `newSandbox`, `hire`, `act`, `V3` (visitors.js), `St`
-  (staff.js), `E` (economy.js) and more. Nothing in the game uses it.
+  (staff.js), `E` (economy.js), `RS` (rescues.js), `MV` (the mission
+  view), `call()` (bring the next call in now), `openCall`, `rescueAct`
+  and more. Nothing in the game uses it.
 - **Chrome:** `data-fullscreen="landscape"`, `data-guide="off"`, an upright
   `#rotateHint` start screen; `body.playing` and `kbSetChromeHidden(true)`
   once started.

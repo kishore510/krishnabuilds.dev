@@ -164,7 +164,7 @@ it about; fuel is a soft limit.
    jeep, run the winch, keep the line tension in the green while the calf
    struggles. Elephants and rhinos.
 3. **Tracking:** an injured animal left a trail (prints, broken grass,
-   blood spots) that fades; follow it, find the animal, dart it from close
+   tufts of fur; no blood, so it stays gentle) that fades; follow it, find the animal, dart it from close
    enough but not too close. Any species.
 
 Later types if they earn it: snare removal, flood island, bottle-feeding an
@@ -402,3 +402,60 @@ missions are this game's own mechanic.
   for days. A well-run sandbox earns about $700-1,300 a day at 4.1-4.2
   stars with 75-120 visitors; a careless one ($28 ticket, no kiosk, loos or
   benches) falls below 3 stars and loses money as visitors stop coming.
+
+## Phase 4 build notes
+
+- **The swap:** the game moved up from `next/` to `games/safari-rescue/`
+  (asset paths `../../assets/`, no `noindex`); the old lane game was
+  deleted, and `_redirects` sends `next/` and `next/*` to the game. Its
+  GAMES entry is now Strategy, with new card art, tagline and SEO tags.
+- **Files:** `rescues.js` (pure: calls, blocking reasons, accepting,
+  recovery, admitting sick park animals, finishing a mission, placing,
+  release, the story book, save), `mission.js` (pure: the jeep and the
+  three missions), `jeep.js` (drawing the jeep), `missionview.js` (the
+  mission screen: ground, fire, mud, signs, the overlay, input and HUD),
+  `rescueui.js` (banner, briefing, result, story book, send-off, curtain);
+  `scripts/safari-rescue-pilot.mjs` plays missions for the tests.
+- **Buildings:** the Rescue page of the Build tray has the vet hut ($1,500,
+  3 x 2, a clinic and a straw yard where up to four patients rest in view)
+  and the ranger post ($1,200, 2 x 2). Both must touch a trail. The vet hut
+  is needed before any call can be taken; far calls (40% of random ones)
+  need a ranger post. The sandbox has both.
+- **Calls** (`RESCUE`): the first comes on day 1 at about 9am, then one
+  every 1.2-2.6 days, only in open hours. A call waits half a day (story
+  calls wait for ever), shows as a purple banner and a radio pin on the
+  lodge, and costs $150-250 to go ($300-400 far out). The park pauses while
+  you read the briefing; "Build it" opens the tray on the missing building.
+- **Missions** (`mission.js`, its own tables at the top): a 1,200-1,500 x
+  700 region seen from above, the camera following the jeep. The jeep
+  turns towards the stick, slows in tall grass and badly in mud, bumps on
+  termite mounds, and uses fuel; on an empty tank it crawls on fumes.
+  - *Grass fire* (70 s): the herd flees the jeep and the flames; push it
+    through the gap in the thorn line to the safe ground by the river.
+    HORN scares everything near into a run. A calf can freeze in the smoke
+    until the jeep sits still beside it. 60% must reach safety; up to three
+    come home.
+  - *Stuck in the mud* (75 s): park on the firm ring, then hold WINCH. The
+    line's tension must stay in the green; the calf thrashes (it warns
+    first) and the line slips if held in the red. The calf comes home.
+  - *Injured animal* (120 s): prints, broken grass and fur fade from the
+    oldest end; LOOK scans further. Once spotted, DART it from the green
+    ring while stopped: too close and it bolts. Three darts.
+- **After:** the result card names who is safe and books donations
+  ($200-1,500 by stars and how cleanly it went) and fame. The jeep then
+  drives in at the gate and along the trail to the vet hut with the
+  patients hidden until it arrives. Recovery takes 2-3 days, half speed
+  with no vet on staff. Then from the vet hut card: "To a habitat" (tap a
+  closed habitat) or "Release" (a sundown send-off, fame, the page reads
+  released). Orphan calves and rhinos cannot be released; a park animal
+  can be released only if it was rescued.
+- **Sick animals:** with a vet hut, a park animal at health 0.05 or below
+  is taken in (a small fame loss) and recovers like a patient.
+- **Story book:** a page per rescue (who, where, the day, a line about how
+  it went, and where they are now), from the Animals tab, the vet hut card
+  or an animal's Story button.
+- **Transfers** are now only for a species you already keep; new species
+  come by rescue.
+- **Save** is `v: 4`: `rescue` (seed, next call time, the waiting call,
+  the ward with each patient's recovery, the book, counts). A `v: 3` save
+  gets a fresh rescue state.

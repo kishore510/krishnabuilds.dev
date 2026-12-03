@@ -109,7 +109,7 @@ export function besideTrail(park, tool, x, y, money = 1e9) {
 
 // A sandbox park: the starting herd plus a habitat for each other species,
 // trails to them, a deck and a sign at each, a kiosk, toilets and benches by
-// the lodge, and a team of staff. For playing a full park before rescues.
+// the lodge, a vet hut and a ranger post, and a team of staff.
 export function makeSandbox(seed = 1) {
   const park = G.makePark(seed);
   park.money = 1e9;
@@ -136,6 +136,9 @@ export function makeSandbox(seed = 1) {
   besideTrail(park, 'kiosk', L.x + 6, L.y);
   besideTrail(park, 'toilets', L.x + 9, L.y);
   for (const [x, y] of [[20, 26], [30, 24], [44, 26], [52, 30]]) besideTrail(park, 'bench', x, y);
+  // rescues: a vet hut and a ranger post along the trail from the gate
+  besideTrail(park, 'vet', L.x + 13, L.y);
+  besideTrail(park, 'ranger', L.x + 18, L.y - 3);
   park.undo = [];
   park.money = SANDBOX_MONEY;
   const crew = makeCrew(seed + 21);

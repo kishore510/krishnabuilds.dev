@@ -2,22 +2,22 @@
 // bills paid when the park closes each evening, loans, reviews and the star
 // rating. The balance itself is park.money (building spends it directly).
 // Pure: no DOM.
-import { TOOLS, ECON, TICKET, SHOP, STAFF, VISITORS, HOURS, NEEDS, isFenceCode } from './data.js';
+import { TOOLS, ECON, TICKET, SHOP, STAFF, VISITORS, HOURS, NEEDS, RESCUE, isFenceCode } from './data.js';
 import { moodScore } from './animals.js';
 
 // ledger lines, in the order the Money tab lists them
 export const LINES = {
-  tickets: 'Tickets', kiosk: 'Kiosk sales',
-  build: 'Building', stock: 'Kiosk stock', wages: 'Wages', care: 'Animal care', feed: 'Feed', upkeep: 'Upkeep', repair: 'Repairs', transfer: 'Transfers', interest: 'Loan interest', loan: 'Loans',
+  tickets: 'Tickets', kiosk: 'Kiosk sales', donations: 'Donations',
+  build: 'Building', stock: 'Kiosk stock', wages: 'Wages', care: 'Animal care', feed: 'Feed', upkeep: 'Upkeep', repair: 'Repairs', rescue: 'Rescues', transfer: 'Transfers', interest: 'Loan interest', loan: 'Loans',
 };
-export const INCOME = ['tickets', 'kiosk'];
+export const INCOME = ['tickets', 'kiosk', 'donations'];
 const blank = () => Object.fromEntries(Object.keys(LINES).map((k) => [k, 0]));
 
 export function makeEcon() {
   return {
     ticket: TICKET.price, prices: { snack: SHOP.snack.price, drink: SHOP.drink.price },
     day: blank(), season: blank(), seasons: [], // seasons: the last four closed, newest first
-    loans: 0, rep: 0, reviews: [3, 3, 3, 4, 3, 3, 2, 4, 3, 3], log: [],
+    loans: 0, rep: 0, fame: 0, reviews: [3, 3, 3, 4, 3, 3, 2, 4, 3, 3], log: [],
     dayNo: 1, seasonNo: 0, closed: 0, visitorsToday: 0, turnedToday: 0, visitorsTotal: 0, lastDay: null,
   };
 }
@@ -32,8 +32,10 @@ export const net = (lines) => Object.entries(lines).reduce((s, [k, v]) => (k ===
 export function stars(econ) {
   const r = econ.reviews;
   const avg = r.length ? r.reduce((s, v) => s + v, 0) / r.length : 3;
-  return Math.max(1, Math.min(5, avg + econ.rep));
+  return Math.max(1, Math.min(5, avg + econ.rep + (econ.fame || 0)));
 }
+// rescues and releases lift the rating (fame), and it fades a little each evening
+export function addFame(econ, k) { econ.fame = Math.max(-0.3, Math.min(RESCUE.fame.max, (econ.fame || 0) + k)); }
 export function review(econ, starsGiven, text, name) {
   econ.reviews.push(starsGiven);
   if (econ.reviews.length > ECON.reviews) econ.reviews.shift();
@@ -98,6 +100,7 @@ export function stepEcon(park, zoo, crew, econ, sky) {
     const sick = as.filter((a) => a.health < NEEDS.sick).length;
     const target = Math.max(-0.8, Math.min(0.5, (welfare - 0.6) * 1.6 - sick * 0.08));
     econ.rep += (target - econ.rep) * 0.35;
+    econ.fame = (econ.fame || 0) * RESCUE.fame.decay;
     out.day = { no: sky.day, lines: { ...econ.day }, net: net(econ.day), visitors: econ.visitorsToday };
   }
   return out;
@@ -109,7 +112,7 @@ export function econToSave(econ) {
   return {
     ticket: econ.ticket, prices: { ...econ.prices }, day: cleanLines(econ.day), season: cleanLines(econ.season),
     seasons: econ.seasons.map((s) => ({ no: s.no, wet: s.wet, lines: cleanLines(s.lines), net: Math.round(s.net) })),
-    loans: econ.loans, rep: +econ.rep.toFixed(3), reviews: econ.reviews.slice(), log: econ.log.slice(0, 12),
+    loans: econ.loans, rep: +econ.rep.toFixed(3), fame: +(econ.fame || 0).toFixed(3), reviews: econ.reviews.slice(), log: econ.log.slice(0, 12),
     dayNo: econ.dayNo, seasonNo: econ.seasonNo, closed: econ.closed, visitorsToday: econ.visitorsToday, turnedToday: econ.turnedToday, visitorsTotal: econ.visitorsTotal,
   };
 }
@@ -123,6 +126,7 @@ export function econFromSave(s) {
   e.seasons = Array.isArray(s.seasons) ? s.seasons.slice(0, 4).map((x) => ({ no: n(x?.no, 0, 0, 1e6), wet: !!x?.wet, lines: cleanLines(x?.lines), net: n(x?.net, 0, -1e9, 1e9) })) : [];
   e.loans = Math.round(n(s.loans, 0, 0, ECON.loan.max));
   e.rep = n(s.rep, 0, -0.8, 0.5);
+  e.fame = n(s.fame, 0, -0.3, RESCUE.fame.max);
   if (Array.isArray(s.reviews) && s.reviews.length) e.reviews = s.reviews.filter((v) => Number.isInteger(v) && v >= 1 && v <= 5).slice(-ECON.reviews);
   if (!e.reviews.length) e.reviews = makeEcon().reviews;
   e.log = Array.isArray(s.log) ? s.log.filter((x) => x && typeof x.text === 'string').slice(0, 12).map((x) => ({ stars: n(x.stars, 3, 1, 5), text: x.text.slice(0, 80), name: String(x.name || '').slice(0, 20) })) : [];

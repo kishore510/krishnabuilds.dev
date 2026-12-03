@@ -515,3 +515,13 @@ multi-file layout as Drumfront (no build step), with the simulation in pure
 modules tested with `node:test`. The owner also moved Safari Rescue, Koala
 Climb and Plot Defender to the front of the arcade refresh queue as the
 weakest games.
+
+## 2026-12-03 — Arcade: Safari Rescue's sanctuary replaces the old game
+
+Phase 4 of the rebuild swapped the sanctuary in at `/games/safari-rescue/`
+(1.93.0). The old lane-dodge page is gone and the preview address redirects
+to the game, so there is one address for search engines. The game moved from
+the Arcade category to Strategy, next to Losing the Plot's farm economy,
+because it is a management sim rather than a reflex game. Rescue tracking
+follows prints, broken grass and fur, not blood, to keep it gentle for
+younger players.

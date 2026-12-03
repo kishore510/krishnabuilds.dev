@@ -1,5 +1,6 @@
 // DOM screens: the HUD strip, the four tabs and their panel, the Build tray
-// (three pages), the inspect cards (animal, build, feeder, habitat) and toasts.
+// (five pages), the inspect cards (animal, build, feeder, habitat, the vet
+// hut and its patients) and toasts.
 import { TOOLS, TOOL_GROUPS, PAL, TILE, SPECIES, SPECIES_ORDER, FEEDER, DAY_SECONDS, MAX_ANIMALS, B, STAFF, STAFF_ORDER, SHOP, TICKET, ECON, MAX_STAFF, WEAR, VISITORS, isFenceCode } from './data.js';
 import { growth, habitatInfo, START, idx, touchesTrail } from './grid.js';
 import { LINES, INCOME, stars, fairTicket, dailyCosts, net as netOf } from './economy.js';
@@ -9,7 +10,8 @@ import { trailNet } from './trails.js';
 import { mood, advice, sync, fenceOk } from './animals.js';
 import { timeLabel } from './sky.js';
 import { drawPortrait } from './beasts.js';
-import { drawFence, drawTrough, drawTrails, drawPool, drawWallow, drawHay, drawBrowse, drawPlanted, drawShelter, drawRocks, drawLodge, drawKiosk, drawToilets, drawBench, drawSign, drawDeck } from './scenery.js';
+import { drawFence, drawTrough, drawTrails, drawPool, drawWallow, drawHay, drawBrowse, drawPlanted, drawShelter, drawRocks, drawLodge, drawKiosk, drawToilets, drawBench, drawSign, drawDeck, drawVet, drawRanger } from './scenery.js';
+import { pageOf, cannotRelease } from './rescues.js';
 import { S } from './world.js';
 
 const $ = (id) => document.getElementById(id);
@@ -125,12 +127,15 @@ function panelHtml(tab) {
       return `<h4>${name} <small>${countWords(as)}${bad ? ` · <b class="bad">${bad}</b>` : ''}</small></h4>
       <div class="alist">${as.map((a) => `<button type="button" data-aid="${a.id}"><canvas width="96" height="80" data-pic="${a.id}"></canvas><span>${a.name}<small>${cap(a.calf ? SPECIES[a.species].young : SPECIES[a.species].name.split(' ').pop())} · <span data-mood="${a.id}"></span></small></span><span class="mini"><span style="--c:${PAL.ok}" data-h="${a.id}"></span><span style="--c:${PAL.water}" data-t="${a.id}"></span><span style="--c:${PAL.bad}" data-l="${a.id}"></span></span></button>`).join('')}</div>`;
     }).join('');
-    const full = total >= MAX_ANIMALS;
-    const arrive = `<h4>New arrivals <small>a transfer from another sanctuary, until rescues arrive</small></h4>
+    const full = total >= MAX_ANIMALS, R = S.rescue;
+    const kept = SPECIES_ORDER.filter((id) => S.zoo.animals.some((a) => a.species === id));
+    const ward = R && R.ward.length ? `<p class="small">In the vet hut: ${R.ward.map((a) => a.name).join(', ')}.</p>` : '';
+    const bookBtn = R ? `<button class="pill purple bookbtn" type="button" data-act="book">📖 Rescue story book · ${R.book.length} page${R.book.length === 1 ? '' : 's'}</button>${ward}` : '';
+    const arrive = `<h4>Transfers <small>company from another sanctuary, for a group that is short of friends. New species come by rescue.</small></h4>
       <p class="small">Pick a species, then tap a closed habitat. Check its fence, water and food first.</p>
-      <div class="arrive">${SPECIES_ORDER.map((id) => { const sp = SPECIES[id], fee = ECON.transfer[id]; return `<button type="button" data-arrive="${id}" ${full || S.park.money < fee ? 'disabled' : ''}><canvas width="96" height="80" data-spic="${id}"></canvas><span>${sp.name}<small>${sp.arrive[0]} + ${sp.arrive[1]} ${sp.young} · ${sp.fence} fence</small><b class="fee">${money(fee)}</b></span></button>`; }).join('')}</div>
+      <div class="arrive">${kept.map((id) => { const sp = SPECIES[id], fee = ECON.transfer[id]; return `<button type="button" data-arrive="${id}" ${full || S.park.money < fee ? 'disabled' : ''}><canvas width="96" height="80" data-spic="${id}"></canvas><span>${sp.name}<small>${sp.arrive[0]} + ${sp.arrive[1]} ${sp.young} · ${sp.fence} fence</small><b class="fee">${money(fee)}</b></span></button>`; }).join('')}</div>
       ${full ? `<p class="small">The park holds ${MAX_ANIMALS} animals for now.</p>` : ''}`;
-    return `<h3>Animals · ${total}</h3>${groups || '<p>No animals yet.</p>'}${arrive}`;
+    return `<h3>Animals · ${total}</h3>${bookBtn}${groups || '<p>No animals yet.</p>'}${arrive}`;
   }
   if (tab === 'visitors') return visitorsHtml();
   if (tab === 'money') return moneyHtml();
@@ -250,6 +255,8 @@ function drawPiece(c, id, W, H) {
   else if (id === 'kiosk') fit(68, 44, 2, 12, () => drawKiosk(c, o, 0));
   else if (id === 'toilets') fit(68, 46, 2, 14, () => drawToilets(c, o, 0));
   else if (id === 'lodge') fit(124, 116, 14, 64, () => drawLodge(c, o, 0));
+  else if (id === 'vet') fit(100, 72, 3, 6, () => { drawVet(c, o, 0, 'back'); drawVet(c, o, 0, 'front'); });
+  else if (id === 'ranger') fit(72, 100, 4, 34, () => drawRanger(c, o, 0));
 }
 function toolIcon(k, id) { const c = k.getContext('2d'); c.clearRect(0, 0, k.width, k.height); drawPiece(c, id, k.width, k.height); }
 function buildTray() {
@@ -311,13 +318,14 @@ function cardHtml(sel) {
     const a = sel.a, sp = SPECIES[a.species];
     const age = a.calf ? `${Math.max(1, Math.round(a.age * 12))} months` : `${a.age} yrs`;
     const role = a.calf ? sp.young : a.sex === 'm' ? sp.male : sp.female;
-    const badge = a.origin === 'founder' ? 'Founding herd' : a.origin === 'born' ? 'Born at the sanctuary' : 'New arrival';
+    const badge = a.origin === 'founder' ? 'Founding herd' : a.origin === 'born' ? 'Born at the sanctuary' : a.origin === 'rescue' ? 'Rescued' : 'New arrival';
+    const R = S.rescue, page = R && pageOf(R, a), free = R && a.origin === 'rescue' && !cannotRelease(a, R);
     return `${close}
       <div class="chead"><canvas class="pic" width="132" height="112"></canvas><div><h3>${a.name}</h3><div class="sub">${sp.name} · ${role} · ${age}</div><span class="badge">${badge}</span></div></div>
       <div class="bars">${bar('hunger', 'Hunger', PAL.ok)}${bar('thirst', 'Thirst', PAL.water)}${bar('shade', 'Shade', PAL.gold)}${bar('space', 'Space', PAL.brown)}${bar('company', 'Herd', PAL.pink)}${bar('health', 'Health', PAL.bad)}</div>
       <div class="moodline">Mood: <b data-mood-word></b> · <span data-doing></span></div>
       <div class="advice" data-advice></div>
-      <div class="cbtns"><button class="pill" data-act="follow" type="button">Follow</button><button class="pill cream" data-act="move" type="button">Move</button><button class="pill purple" type="button" disabled>Story</button></div>`;
+      <div class="cbtns"><button class="pill" data-act="follow" type="button">Follow</button><button class="pill cream" data-act="move" type="button">Move</button><button class="pill purple" type="button" ${page ? `data-act="story:${page.id}"` : 'disabled'}>Story</button>${free ? `<button class="pill green" type="button" data-act="release:${a.id}">Release</button>` : ''}</div>`;
   }
   if (sel.kind === 'habitat') {
     return `${close}<div class="chead"><div><h3 data-hname></h3><div class="sub" data-hsub></div></div></div><div class="hlist" data-hinfo></div>`;
@@ -339,6 +347,10 @@ function cardHtml(sel) {
   const isFeeder = sel.obj && (sel.kind === 'hay' || sel.kind === 'browse');
   const isTree = sel.obj && sel.kind === 'tree';
   const fenceTile = isFenceCode(TOOLS[sel.kind]?.code) && !sel.obj;
+  if (sel.kind === 'vet' && sel.obj) return `${close}<div class="chead"><canvas class="pic" width="132" height="112"></canvas><div><h3>Vet hut</h3><div class="sub" data-wsub></div></div></div>
+    <div class="ward" data-ward></div>
+    <button class="pill purple bookbtn" type="button" data-act="book">📖 Rescue story book</button>
+    <div class="cbtns"><button class="pill red" data-act="remove" type="button">Remove</button></div>`;
   if (sel.kind === 'lodge') return `${close}<div class="chead"><canvas class="pic" width="132" height="112"></canvas><div><h3>Lodge</h3><div class="sub">The gate and ticket office</div></div></div>
     ${stepper('ticket', 'Ticket', money(S.econ.ticket))}<p class="moodline" data-lodge></p>`;
   if (sel.kind === 'kiosk' && sel.obj) return `${close}<div class="chead"><canvas class="pic" width="132" height="112"></canvas><div><h3>Kiosk</h3><div class="sub">Cost $${t.cost} · removing gives back $${Math.round(t.cost / 2)}</div></div></div>
@@ -372,6 +384,7 @@ export function refreshCard() {
     return;
   }
   if (sel.kind === 'habitat') { habitatCard(c, sel.region); return; }
+  if (sel.kind === 'vet' && sel.obj) { wardCard(c); return; }
   if (sel.kind === 'visitor') { visitorCard(c, sel.p, setBar); return; }
   if (sel.kind === 'staff') { staffCard(c, sel.p); return; }
   if (sel.kind === 'lodge') {
@@ -390,6 +403,28 @@ export function refreshCard() {
   if (sel.obj) {
     setBar('fill', sel.obj.fill ?? 1);
     setBar('grow', growth(sel.obj, S.time, DAY_SECONDS));
+  }
+}
+// the vet hut's patients: how far each has come, and where it goes next
+let wardKey = '';
+function wardCard(c) {
+  const R = S.rescue, list = R ? R.ward : [], vets = S.crew ? S.crew.list.filter((p) => p.kind === 'vet').length : 0;
+  const sub = c.querySelector('[data-wsub]');
+  if (sub) sub.textContent = `${list.length} of 6 patients · ${vets ? 'a vet on staff' : 'no vet on staff: slow recovery'}`;
+  const box = c.querySelector('[data-ward]'); if (!box) return;
+  const key = list.map((a) => `${a.id}:${a.ward.heal >= 1 ? 1 : 0}`).join(',');
+  if (key !== wardKey || !box.children.length) {
+    wardKey = key;
+    box.innerHTML = list.length ? list.map((a) => {
+      const sp = SPECIES[a.species], why = cannotRelease(a, R), well = a.ward.heal >= 1;
+      return `<div class="pat"><canvas width="92" height="76" data-wpic="${a.id}"></canvas><span><b>${a.name}</b><small>${cap(a.calf ? sp.young : sp.name.split(' ').pop())} · <span data-wtxt="${a.id}"></span></small><div class="bar"><b data-wbar="${a.id}" style="--c:${PAL.ok}"></b></div></span>
+        <span class="pbtns">${a.calf && a.mum && list.some((b) => b.id === a.mum) ? '<small>with mum</small>' : `<button class="pill" type="button" data-act="pmove:${a.id}" ${well ? '' : 'disabled'}>To a habitat</button>${!why || why === 'Still recovering.' ? `<button class="pill green" type="button" data-act="release:${a.id}" ${well ? '' : 'disabled'}>Release</button>` : ''}`}</span></div>`;
+    }).join('') : '<p class="moodline">No patients. Answer a rescue call, and the animals you bring home recover here.</p>';
+    box.querySelectorAll('canvas[data-wpic]').forEach((k) => { const a = list.find((b) => b.id === +k.dataset.wpic); if (a) drawPortrait(k.getContext('2d'), a, k.width, k.height); });
+  }
+  for (const a of list) {
+    const b = box.querySelector(`[data-wbar="${a.id}"]`); if (b) b.style.width = Math.round(a.ward.heal * 100) + '%';
+    const t = box.querySelector(`[data-wtxt="${a.id}"]`); if (t) t.textContent = a.ward.heal >= 1 ? (cannotRelease(a, R) && !a.calf ? 'well: needs a home here' : 'well again') : `recovering ${Math.round(a.ward.heal * 100)}%`;
   }
 }
 const VSTATE = { enter: 'Arriving', walk: 'Exploring', watch: 'Watching the animals', read: 'Reading a sign', queue: 'In the queue', go: 'Heading in', sit: 'Resting on a bench', use: 'At the loo', exit: 'Going home', balk: 'Turned back at the gate', wait: 'Waiting for the group' };

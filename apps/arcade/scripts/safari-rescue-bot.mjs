@@ -6,14 +6,14 @@
 // that cared-for animals stay healthy and neglected ones decline.
 //
 //   node --no-warnings scripts/safari-rescue-bot.mjs [days] [seed]
-import * as G from '../games/safari-rescue/next/js/grid.js';
-import * as Z from '../games/safari-rescue/next/js/animals.js';
-import { skyAt } from '../games/safari-rescue/next/js/sky.js';
-import { SPECIES_ORDER, DAY_SECONDS } from '../games/safari-rescue/next/js/data.js';
-import { settle, makeSandbox } from '../games/safari-rescue/next/js/sandbox.js';
-import { stepCrowd, inPark } from '../games/safari-rescue/next/js/visitors.js';
-import { stepCrew } from '../games/safari-rescue/next/js/staff.js';
-import { stepEcon, stars } from '../games/safari-rescue/next/js/economy.js';
+import * as G from '../games/safari-rescue/js/grid.js';
+import * as Z from '../games/safari-rescue/js/animals.js';
+import { skyAt } from '../games/safari-rescue/js/sky.js';
+import { SPECIES_ORDER, DAY_SECONDS } from '../games/safari-rescue/js/data.js';
+import { settle, makeSandbox } from '../games/safari-rescue/js/sandbox.js';
+import { stepCrowd, inPark } from '../games/safari-rescue/js/visitors.js';
+import { stepCrew } from '../games/safari-rescue/js/staff.js';
+import { stepEcon, stars } from '../games/safari-rescue/js/economy.js';
 export { settle };
 
 // Run a whole park with visitors, staff and money for `days` game days.
