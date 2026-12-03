@@ -20,6 +20,7 @@ The Android allotment app is a **separate repo** and does not live here.
 
 See `docs/plan.md` for the roadmap and `docs/decisions.md` for the decision log.
 To refresh an older arcade game, follow `docs/arcade-refresh.md` (one game per session).
+For every arcade game, new or refreshed: landscape and levels only where they help the play, and no two games alike (see `apps/arcade/CLAUDE.md`).
 
 ## Stack
 
