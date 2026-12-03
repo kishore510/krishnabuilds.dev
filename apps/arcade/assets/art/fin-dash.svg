@@ -1,39 +1,56 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 92" width="240" height="92">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0a3d62"/>
-      <stop offset="0.55" stop-color="#1e6091"/>
-      <stop offset="1" stop-color="#2a9d8f"/>
+      <stop offset="0" stop-color="#3fd0c9"/>
+      <stop offset="0.5" stop-color="#2b8fc0"/>
+      <stop offset="1" stop-color="#1d4f9e"/>
     </linearGradient>
     <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" stop-color="#ffb703" stop-opacity="0.45"/>
-      <stop offset="1" stop-color="#ffb703" stop-opacity="0"/>
+      <stop offset="0" stop-color="#ffd166" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#ffd166" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="ray" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffffff" stop-opacity="0.14"/>
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.18"/>
       <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
   </defs>
   <rect width="240" height="92" fill="url(#bg)"/>
-  <path d="M40 0 H56 L36 92 H20Z M120 0 H130 L112 92 H102Z M190 0 H204 L186 92 H172Z" fill="url(#ray)"/>
-  <!-- sand and kelp -->
-  <path d="M0 86 Q60 80 120 85 T240 83 V92 H0Z" fill="#d9c98a"/>
-  <path d="M30 86 Q26 74 31 64 Q36 56 31 48 M212 84 Q216 74 211 66 Q207 58 212 52" fill="none" stroke="#2f9e44" stroke-width="3" stroke-linecap="round"/>
-  <!-- rock from above, coral from below: the gap the fish threads -->
-  <path d="M138 0 H160 V18 Q158 26 149 28 Q140 26 138 18Z" fill="#7a7f8c"/>
-  <path d="M141 0 H149 V22 Q144 22 141 16Z" fill="#8f95a3"/>
-  <path d="M136 86 V66 Q136 60 141 60 Q146 60 146 66 V70 Q146 64 151 64 Q156 64 156 70 V86Z" fill="#ff8fa3"/>
-  <path d="M164 86 V74 Q164 70 168 70 Q172 70 172 74 V86Z" fill="#e0715a"/>
+  <!-- ripples and light shafts -->
+  <path d="M0 8 Q10 4 20 8 T40 8 T60 8 T80 8 T100 8 T120 8 T140 8 T160 8 T180 8 T200 8 T220 8 T240 8" fill="none" stroke="#ffffff" stroke-opacity="0.3" stroke-width="2"/>
+  <path d="M34 0 H50 L30 92 H14Z M150 0 H162 L140 92 H128Z M206 0 H220 L198 92 H184Z" fill="url(#ray)"/>
+  <!-- sand -->
+  <path d="M0 84 Q60 78 120 83 T240 81 V92 H0Z" fill="#f2dca6" stroke="#2a0f2c" stroke-width="2"/>
+  <path d="M22 83 Q18 72 23 62 M28 83 Q30 74 26 66 M218 82 Q222 72 217 64" fill="none" stroke="#3ddc97" stroke-width="3" stroke-linecap="round"/>
+  <!-- coral gate: one from the surface, one from the sand -->
+  <rect x="140" y="-4" width="22" height="30" rx="3" fill="#ff7a6b" stroke="#2a0f2c" stroke-width="2.5"/>
+  <rect x="136" y="22" width="30" height="7" rx="3" fill="#ff9e8f" stroke="#2a0f2c" stroke-width="2.5"/>
+  <rect x="140" y="66" width="22" height="22" rx="3" fill="#ff7a6b" stroke="#2a0f2c" stroke-width="2.5"/>
+  <rect x="136" y="62" width="30" height="7" rx="3" fill="#ff9e8f" stroke="#2a0f2c" stroke-width="2.5"/>
+  <g fill="#ffd166"><circle cx="147" cy="10" r="2.2"/><circle cx="155" cy="17" r="1.8"/><circle cx="148" cy="76" r="2"/><circle cx="156" cy="81" r="1.6"/></g>
+  <!-- jelly beyond the gate -->
+  <g stroke="#2a0f2c" stroke-width="2">
+    <path d="M190 44 Q190 30 202 30 Q214 30 214 44 Z" fill="#9be7ff"/>
+    <path d="M195 45 Q193 52 196 58 M202 45 Q204 53 201 61 M209 45 Q207 52 210 57" fill="none" stroke="#9be7ff" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+  <circle cx="198" cy="37" r="2" fill="#ffffff" fill-opacity="0.8"/>
+  <!-- pearl trail through the gap -->
+  <g fill="#fff4f0" stroke="#2a0f2c" stroke-width="1.5">
+    <circle cx="124" cy="43" r="3.4"/><circle cx="137" cy="45" r="3.4"/><circle cx="151" cy="46" r="3.4"/><circle cx="165" cy="45" r="3.4"/>
+  </g>
+  <circle cx="178" cy="42" r="4.2" fill="#ffd166" stroke="#2a0f2c" stroke-width="1.5"/>
   <!-- bubbles -->
-  <g fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1"><circle cx="89" cy="44" r="2.5"/><circle cx="80" cy="36" r="1.6"/><circle cx="84" cy="54" r="1.2"/></g>
-  <!-- fish -->
-  <ellipse cx="112" cy="50" rx="24" ry="18" fill="url(#glow)"/>
-  <g transform="rotate(-12 112 50)">
-    <path d="M96 50 L86 42 L88 50 L86 58Z" fill="#e08e00"/>
-    <ellipse cx="110" cy="50" rx="15" ry="10" fill="#ffb703"/>
-    <path d="M104 41 Q110 36 116 41Z" fill="#f4a300"/>
-    <path d="M100 50 Q110 46 120 50 Q110 58 100 50Z" fill="#f4a300" fill-opacity="0.6"/>
-    <circle cx="118" cy="47.5" r="3" fill="#ffffff"/><circle cx="118.8" cy="47.5" r="1.6" fill="#222"/>
-    <path d="M124 52 Q122 54 120 53" fill="none" stroke="#e8590c" stroke-width="1.2" stroke-linecap="round"/>
+  <g fill="none" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1.2"><circle cx="72" cy="56" r="2.6"/><circle cx="66" cy="47" r="1.7"/><circle cx="70" cy="66" r="1.3"/></g>
+  <!-- Sunfin, mid swim-stroke -->
+  <ellipse cx="100" cy="52" rx="28" ry="20" fill="url(#glow)"/>
+  <g transform="rotate(-14 100 52)" stroke="#2a0f2c" stroke-width="2.2" stroke-linejoin="round">
+    <path d="M84 52 L71 41 Q74 52 71 63Z" fill="#ff7a1a"/>
+    <path d="M94 42 Q100 31 108 40Z" fill="#ff7a1a"/>
+    <ellipse cx="100" cy="52" rx="17" ry="12" fill="#ffb703"/>
+    <path d="M86 56 Q100 66 114 56 Q100 61 86 56Z" fill="#fff1c1" stroke="none"/>
+    <path d="M95 55 Q99 62 103 55" fill="#ff7a1a"/>
+    <circle cx="108" cy="48" r="5.2" fill="#ffffff"/>
+    <circle cx="109.5" cy="48" r="2.6" fill="#2a0f2c" stroke="none"/>
+    <circle cx="110.5" cy="46.8" r="0.9" fill="#ffffff" stroke="none"/>
+    <path d="M113 55 Q115.5 56 116.5 54" fill="none" stroke-width="1.6" stroke-linecap="round"/>
   </g>
 </svg>

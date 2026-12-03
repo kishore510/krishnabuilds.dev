@@ -19,7 +19,7 @@ array is the source of truth. As of 1.79.0, by category, oldest first:
 
 **Arcade** (17)
 
-- **Fin Dash** (`games/fin-dash/`, 2026-07-06): Swim a fish through coral, rock, and kelp. Easy or Hard.
+- **Fin Dash** (`games/fin-dash/`, 2026-07-06): Tap to swim down through five reefs: ten dives to three-star, plus open water and a daily dive.
 - **Burrow Bash** (`games/burrow-bash/`, 2026-07-06): Whack the moles before they duck back down. Easy or Hard.
 - **Jungle Runner** (`games/jungle-runner/`, 2026-07-06): Run, jump, slide and swing through five jungles: ten trails to three-star, plus endless and daily runs.
 - **Koala Climb** (`games/koala-climb/`, 2026-07-06): Auto-climbing koala — dodge branches, grab acorns for bonus points. Easy or Hard.
