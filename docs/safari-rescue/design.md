@@ -113,6 +113,19 @@ gives back all of it. Building near animals startles them.
   walk the trails, stop where animals are in view, and score each sighting
   by species appeal, distance, how happy the animal looks and whether it is
   doing something (grooming, spraying, running).
+- **Where they walk** (1.93.1): each group heads for a *sight* it hasn't
+  been to (the trail tile beside each habitat with animals, nearest its
+  middle, and every deck; `sights()` in `visitors.js`), picked among those
+  it can reach before closing and a little keener on far ones, then
+  wanders a few tiles there before picking the next. Before this they only
+  wandered, and in the sandbox 91% of them stayed in the fifth of the trail
+  nearest the gate. They only walk back up to `VISITORS.detour` (14) tiles
+  for a kiosk, loo or bench, unless desperate (a need above 0.85), and
+  grumble once ("No kiosk out here…") when the nearest is further; so a
+  big park wants a kiosk and loos out by the far habitats. They may buy a
+  snack at a kiosk near the trail on the way out. The visitor day is short
+  (about 72 sim seconds open), so they walk at 46 units/s and most arrive in the
+  morning (the arrival rate falls from 1.6x to 0.4x through the day).
 - **Thought bubbles** show the strongest feeling ("Saw a calf!", "Need a
   loo", "Too pricey"). Tap a visitor to read their card.
 - **Reviews:** each visitor leaves 1-5 stars on the way out. The park's

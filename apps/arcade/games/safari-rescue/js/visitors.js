@@ -47,7 +47,7 @@ function makeVisitor(crowd, o) {
     money: VISITORS.money[0] + r() * (VISITORS.money[1] - VISITORS.money[0]), spent: 0, paid: false,
     hunger: r() * 0.35, thirst: r() * 0.35, bladder: r() * 0.3, energy: 0.85 + r() * 0.15,
     happy: 0.6, fun: 0, sightings: 0, seen: new Map(), species: new Set(), best: null, wishes: [], lack: {}, notes: {},
-    visits: new Map(), scanT: r() * 0.7, seekCd: 0, thought: null, pose: null, poseT: 0, watch: 0, hidden: false, guided: false, learned: false, read: new Set(), deck: false,
+    visits: new Map(), aim: -1, roam: 0, been: new Set(), scanT: r() * 0.7, seekCd: 0, thought: null, pose: null, poseT: 0, watch: 0, hidden: false, guided: false, learned: false, read: new Set(), deck: false,
     look: { shirt: SHIRTS[(r() * SHIRTS.length) | 0], skin: SKINS[(r() * SKINS.length) | 0], hair: HAIR[(r() * HAIR.length) | 0], hat: HATS[(r() * HATS.length) | 0], bag: r() < 0.35, camera: r() < 0.45, shorts: r() < 0.5, legs: r() < 0.5 ? '#3a4a6a' : '#c9a66b' },
   };
   return v;
@@ -162,7 +162,8 @@ function wander(crowd, v, net) {
   for (let i = 0; i < list.length; i++) { k -= w[i]; if (k < 0) return list[i]; }
   return list[list.length - 1];
 }
-const reach = (net, kind, i) => i >= 0 && field(net, kind)[i] >= 0;
+// a building of this kind they can get to; `far` lets them walk any distance
+const reach = (net, kind, i, far = false) => { const d = i >= 0 ? field(net, kind)[i] : -1; return d >= 0 && (far || d <= VISITORS.detour); };
 function nextTile(crowd, v, net, econ, sky) {
   const r = crowd.r;
   v.visits.set(v.ti, (v.visits.get(v.ti) || 0) + 1);
@@ -174,17 +175,27 @@ function nextTile(crowd, v, net, econ, sky) {
     v.seek = null;
     const want = VISITORS.want;
     if (v.seekCd <= 0) {
-      if (v.bladder > want) { if (reach(net, 'toilets', v.ti)) v.seek = 'toilets'; else if (v.bladder > 0.85) { v.lack.loo = 1; if (!v.notes.noloo) { v.notes.noloo = 1; think(v, 'Need a loo!', false); } } }
+      if (v.bladder > want) { if (reach(net, 'toilets', v.ti, v.bladder > 0.85)) v.seek = 'toilets'; else if (v.bladder <= 0.85 && reach(net, 'toilets', v.ti, true)) farOff(v, net, 'toilets'); else { v.lack.loo = 1; if (!v.notes.noloo) { v.notes.noloo = 1; v.happy = clamp(v.happy - 0.08, 0, 1); think(v, 'Need a loo!', false); } } }
       if (!v.seek && (v.hunger > want || v.thirst > want)) {
         const cheapest = Math.min(econ.prices.snack, econ.prices.drink);
-        if (reach(net, 'kiosk', v.ti) && v.money >= cheapest) v.seek = 'kiosk';
-        else if (v.hunger > 0.85 || v.thirst > 0.85) { v.lack.food = 1; if (!v.notes.nofood) { v.notes.nofood = 1; think(v, v.thirst > v.hunger ? 'So thirsty…' : 'I\'m starving', false); } }
+        if (reach(net, 'kiosk', v.ti, v.hunger > 0.85 || v.thirst > 0.85) && v.money >= cheapest) v.seek = 'kiosk';
+        else if (v.hunger <= 0.85 && v.thirst <= 0.85 && reach(net, 'kiosk', v.ti, true)) farOff(v, net, 'kiosk');
+        else { v.lack.food = 1; if (!v.notes.nofood) { v.notes.nofood = 1; v.happy = clamp(v.happy - 0.08, 0, 1); think(v, v.thirst > v.hunger ? 'So thirsty…' : 'I\'m starving', false); } }
       }
-      if (!v.seek && v.energy < 0.4) { if (reach(net, 'bench', v.ti)) v.seek = 'bench'; else if (v.energy < 0.25) { v.lack.seat = 1; if (!v.notes.noseat) { v.notes.noseat = 1; think(v, 'My feet hurt', false); } } }
+      if (!v.seek && v.energy < 0.4) { if (reach(net, 'bench', v.ti, v.energy < 0.25)) v.seek = 'bench'; else if (v.energy < 0.25) { v.lack.seat = 1; if (!v.notes.noseat) { v.notes.noseat = 1; think(v, 'My feet hurt', false); } } }
     }
     if (v.bladder >= 1 && !v.seek) { v.leaving = true; v.happy = clamp(v.happy - 0.1, 0, 1); }
   }
   if (v.leaving) {
+    // a snack or a drink on the way out, from a kiosk close by
+    if (!v.notes.outBuy && v.paid && !v.seek && (v.hunger > 0.3 || v.thirst > 0.3) && v.money >= Math.min(econ.prices.snack, econ.prices.drink) && field(net, 'kiosk')[v.ti] >= 0 && field(net, 'kiosk')[v.ti] <= 6) { v.notes.outBuy = 1; v.seek = 'kiosk'; }
+    if (v.seek === 'kiosk') {
+      const fk = field(net, 'kiosk');
+      if (fk[v.ti] === 0) { arrive(crowd, v, net, econ); return; }
+      const n = downhill(net, fk, v.ti, r);
+      if (n >= 0) { v.prev = v.ti; v.tn = n; return; }
+      v.seek = null;
+    }
     const f = field(net, 'gate');
     if (v.ti === net.gate) { v.state = 'exit'; v.goal = { x: -TILE * 0.8, y: v.y }; return; }
     const n = downhill(net, f, v.ti, r);
@@ -203,7 +214,78 @@ function nextTile(crowd, v, net, econ, sky) {
     const a = net.access.get(id);
     if (a && a.tile === v.ti) { v.read.add(id); v.learned = true; v.happy = clamp(v.happy + 0.02, 0, 1); v.state = 'read'; v.st = 0; v.dur = 1.6; v.lookAt = null; return; }
   }
+  // head for a sight: a habitat or a deck they haven't been to yet
+  if (v.aim >= 0 && (v.ti === v.aim || !net.ok[v.aim])) { if (v.ti === v.aim) { v.been.add(v.aim); v.roam = 2 + ((r() * 4) | 0); } v.aim = -1; }
+  if (v.roam > 0) v.roam--;
+  else {
+    if (v.aim < 0) v.aim = pickAim(crowd, v, net, sky);
+    if (v.aim >= 0) {
+      const n = downhill(net, field(net, `tile:${v.aim}`), v.ti, r);
+      if (n >= 0) { v.prev = v.ti; v.tn = n; return; }
+      v.aim = -1;
+    }
+  }
   v.prev = v.ti; v.tn = wander(crowd, v, net);
+}
+// The places worth walking to: the trail beside each habitat with animals
+// (nearest its middle, within sight of it) and every deck. Cached on the
+// trail network until the animals move house.
+export function sights(park, zoo, net) {
+  const held = [...new Set(zoo.animals.filter((a) => a.region >= 0 && !park.regions.open[a.region]).map((a) => a.region))].sort((a, b) => a - b);
+  const key = held.join(',');
+  if (net.sights && net.sights.key === key) return net.sights.list;
+  const list = [], id = park.regions.id, w = net.w;
+  for (const g of held) {
+    let sx = 0, sy = 0, n = 0;
+    for (let i = 0; i < id.length; i++) if (id[i] === g) { sx += i % w; sy += (i / w) | 0; n++; }
+    if (!n) continue;
+    const cx = sx / n, cy = sy / n;
+    let best = -1, bd = 1e9;
+    for (const t of net.tiles) {
+      const x = t % w, y = (t / w) | 0;
+      let near = 1e9; // distance to the habitat's nearest tile
+      for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++) {
+        const nx = x + dx, ny = y + dy;
+        if (nx < 0 || ny < 0 || nx >= w || ny >= net.h || id[ny * w + nx] !== g) continue;
+        near = Math.min(near, Math.hypot(dx, dy));
+      }
+      if (near > 4) continue;
+      const d = Math.hypot(x - cx, y - cy) + near * 2 - (net.ok[t] === 2 ? 3 : 0);
+      if (d < bd) { bd = d; best = t; }
+    }
+    if (best >= 0) list.push({ tile: best, region: g });
+  }
+  for (const did of net.byKind.deck || []) {
+    const t = net.access.get(did)?.tile;
+    if (t >= 0 && net.ok[t] && !list.some((s) => Math.abs((s.tile % w) - (t % w)) + Math.abs(((s.tile / w) | 0) - ((t / w) | 0)) < 3)) list.push({ tile: t, region: -1, deck: true });
+  }
+  net.sights = { key, list };
+  return list;
+}
+// pick the next sight: one not yet visited that they can reach before closing,
+// a little keener on the far ones so the crowd spreads out
+function pickAim(crowd, v, net, sky) {
+  const list = net.sights?.list || [];
+  const left = Math.max(0, (HOURS.closing - sky.tod) * DAY_SECONDS);
+  const reach = (left * VISITORS.walk * 0.8) / TILE; // tiles, leaving a little time to stop and look
+  const opts = [], w = [];
+  for (const s of list) {
+    if (v.been.has(s.tile) || s.tile === v.ti) continue;
+    const d = field(net, `tile:${s.tile}`)[v.ti];
+    if (d < 0 || d > reach) continue;
+    opts.push(s.tile);
+    w.push((0.5 + Math.min(1, d / 25)) * (s.deck ? 1.2 : 1));
+  }
+  if (!opts.length) { if (list.length && v.been.size >= list.length) v.done = true; return -1; }
+  let k = crowd.r() * w.reduce((a, b) => a + b, 0);
+  for (let i = 0; i < opts.length; i++) { k -= w[i]; if (k < 0) return opts[i]; }
+  return opts[opts.length - 1];
+}
+// wanted one, but the nearest is a long walk back: a small grumble, once
+function farOff(v, net, kind) {
+  if (v.notes.far || field(net, kind)[v.ti] < 0) return;
+  v.notes.far = 1; v.lack.far = 1; v.happy = clamp(v.happy - 0.03, 0, 1);
+  think(v, kind === 'kiosk' ? 'No kiosk out here…' : 'No loo out here…', false);
 }
 // reached the trail tile a building is used from
 function arrive(crowd, v, net, econ) {
@@ -258,7 +340,7 @@ function reviewText(v) {
   const complaints = [
     [v.lack.loo, 'Couldn\'t find a loo anywhere!'], [v.lack.food, 'Nothing to eat or drink.'], [v.lack.ticket, 'Tickets cost far too much.'],
     [v.lack.pricey, 'The kiosk prices are a rip-off.'], [v.lack.queue, 'We queued for ages.'], [v.lack.sad, 'Some of the animals looked unhappy.'],
-    [v.sightings < 2, 'We hardly saw any animals.'], [v.lack.seat, 'Nowhere to sit down.'], [missed, missed ? `No ${SPECIES[missed.id].plural} to see!` : ''],
+    [v.sightings < 2, 'We hardly saw any animals.'], [v.lack.far, 'The kiosk and loos are all back by the gate.'], [v.lack.seat, 'Nowhere to sit down.'], [missed, missed ? `No ${SPECIES[missed.id].plural} to see!` : ''],
   ];
   const praise = [[v.guided, 'Our guide was brilliant!'], [v.notes.deckSeen, 'The viewing deck was amazing!'], [v.best, v.best?.text]];
   return { bad: complaints.find(([c]) => c)?.[1], good: praise.find(([c]) => c)?.[1] };
@@ -275,6 +357,7 @@ function leaveReview(crowd, v, econ, lead) {
 // ---------- the step ----------
 export function stepCrowd(park, zoo, crowd, crew, econ, dt, sky) {
   const net = trailNet(park), r = crowd.r;
+  sights(park, zoo, net);
   crowd.t += dt;
   if (crowd.rev !== park.rev) {
     crowd.rev = park.rev;
@@ -293,7 +376,9 @@ export function stepCrowd(park, zoo, crowd, crew, econ, dt, sky) {
   }
   // arrivals
   if (net.gate >= 0 && sky.tod >= HOURS.open && sky.tod < HOURS.lastIn && inPark(crowd) < capacity(park)) {
-    const perSec = dailyArrivals(park, zoo, econ, sky) / ((HOURS.lastIn - HOURS.open) * DAY_SECONDS);
+    // most come in the morning: the rate falls from 1.6x to 0.4x of the mean through the day
+    const frac = (sky.tod - HOURS.open) / (HOURS.lastIn - HOURS.open);
+    const perSec = (dailyArrivals(park, zoo, econ, sky) * (1.6 - 1.2 * frac)) / ((HOURS.lastIn - HOURS.open) * DAY_SECONDS);
     crowd.carry += perSec * dt / 2.1; // groups average 2.1 people
     if (crowd.carry >= 1) { crowd.carry -= 1 + (r() - 0.5) * 0.6; spawnGroup(crowd, park, zoo); }
   }
@@ -325,8 +410,8 @@ export function stepCrowd(park, zoo, crowd, crew, econ, dt, sky) {
       v.hunger = clamp(v.hunger + R.hunger * dt, 0, 1); v.thirst = clamp(v.thirst + R.thirst * dt * (1 + sky.heat * 0.4), 0, 1);
       v.bladder = clamp(v.bladder + R.bladder * dt, 0, 1);
       if (v.state !== 'sit') v.energy = clamp(v.energy - R.energy * dt * (v.kid ? 0.8 : 1), 0, 1);
-      if (v.lack.food && (v.hunger > 0.9 || v.thirst > 0.9)) v.happy -= 0.003 * dt;
-      if (v.lack.loo && v.bladder > 0.9) v.happy -= 0.005 * dt;
+      if (v.lack.food && (v.hunger > 0.85 || v.thirst > 0.85)) v.happy -= 0.006 * dt;
+      if (v.lack.loo && v.bladder > 0.85) v.happy -= 0.008 * dt;
       if (sky.rain > 0.4 && !v.notes.rain) { v.notes.rain = 1; think(v, 'It\'s pouring!', false, 2); v.happy -= 0.03; }
       v.happy = clamp(v.happy, 0, 1);
       v.seekCd -= dt;
@@ -450,7 +535,7 @@ function follow(v, lead, dt) {
 
 // what visitors are thinking, most common first (for the Visitors tab)
 export function moodSummary(crowd) {
-  const n = { food: 0, loo: 0, seat: 0, pricey: 0, queue: 0, sad: 0, ticket: 0 };
+  const n = { food: 0, loo: 0, seat: 0, pricey: 0, queue: 0, sad: 0, ticket: 0, far: 0 };
   let happy = 0, cnt = 0;
   for (const v of crowd.list) {
     if (v.lead || !v.paid || v.state === 'gone') continue;

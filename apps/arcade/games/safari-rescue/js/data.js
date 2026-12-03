@@ -65,20 +65,21 @@ export const SANDBOX_MONEY = 20000;
 
 // ---------- visitors, staff and money (phase 3) ----------
 // Hours are times of day as fractions (0.3 is 7:12am).
-export const HOURS = { open: 0.3, lastIn: 0.64, closing: 0.72, close: 0.8 };
+export const HOURS = { open: 0.28, lastIn: 0.62, closing: 0.76, close: 0.8 };
 export const VISITORS = {
   base: 40,               // a day, at three stars, before the animals and the season
   stars: [0.5, 1.6],      // arrivals factor at 1 and 5 stars
   season: { dry: 1, wet: 0.7 },
   perTrail: 1.3,          // most visitors in the park at once per trail tile
   max: 160,
-  walk: 24, kidWalk: 27,  // world units a second
+  walk: 46, kidWalk: 50,  // world units a second
   money: [20, 80],
   view: 5.5,              // tiles: how far they can pick out an animal
   fair: [12, 3],          // a fair ticket: fair[0] + fair[1] x stars
   grumble: 25,            // above this ticket price they grumble anyway
-  rates: { hunger: 0.012, thirst: 0.016, bladder: 0.011, energy: 0.008 }, // per sim second
+  rates: { hunger: 0.007, thirst: 0.009, bladder: 0.007, energy: 0.006 }, // per sim second
   want: 0.6,              // a need above this sends them looking
+  detour: 14,             // tiles of trail they'll walk back for it (any distance once desperate, above 0.85)
 };
 export const APPEAL = { medium: 1, high: 1.5, 'very high': 2 };
 export const SHOP = {

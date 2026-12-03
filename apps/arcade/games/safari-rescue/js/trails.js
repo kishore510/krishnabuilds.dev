@@ -63,7 +63,7 @@ export function field(net, key) {
   else if (key.startsWith('tile:')) src = [+key.slice(5)];
   else src = (net.byKind[key] || []).flatMap((id) => net.access.get(id)?.tiles || []);
   f = bfs(net, src);
-  if (net.fields.size > 40) for (const k of net.fields.keys()) if (k.startsWith('tile:')) { net.fields.delete(k); break; }
+  if (net.fields.size > 64) for (const k of net.fields.keys()) if (k.startsWith('tile:')) { net.fields.delete(k); break; }
   net.fields.set(key, f);
   return f;
 }

@@ -195,7 +195,7 @@ export function refreshPanel() {
     set('ticket', money(e.ticket));
     set('fair', trailNet(S.park).gate < 0 ? 'The gate has no trail: lay one to it to let visitors in.' : `Visitors think about ${money(fair)} is fair at ${st.toFixed(1)} stars. Above that, some turn back at the gate.`);
     const L = m.lack, n = Math.max(1, m.count);
-    const wants = [[L.loo, 'need a loo'], [L.food, 'are hungry or thirsty'], [L.seat, 'want somewhere to sit'], [L.queue, 'queued too long'], [L.pricey, 'think the kiosk is pricey'], [L.ticket, 'thought the ticket was steep'], [L.sad, 'saw an unhappy animal']].filter(([k]) => k);
+    const wants = [[L.loo, 'need a loo'], [L.food, 'are hungry or thirsty'], [L.far, 'wish the kiosk or loos were nearer'], [L.seat, 'want somewhere to sit'], [L.queue, 'queued too long'], [L.pricey, 'think the kiosk is pricey'], [L.ticket, 'thought the ticket was steep'], [L.sad, 'saw an unhappy animal']].filter(([k]) => k);
     set('wants', wants.length ? wants.map(([k, t]) => `<span class="want">${Math.round((k / n) * 100)}% ${t}</span>`).join('') : `<span class="want good">${m.count ? 'Nothing to grumble about' : 'No one in the park'}</span>`, true);
     if (lastLog !== e.log.length + e.reviews.length * 1000 + (e.log[0]?.name?.length || 0)) {
       lastLog = e.log.length + e.reviews.length * 1000 + (e.log[0]?.name?.length || 0);

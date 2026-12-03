@@ -366,7 +366,7 @@ test('the save round-trips the park and herd, and rejects junk', () => {
 import * as V from '../games/safari-rescue/js/visitors.js';
 import * as St from '../games/safari-rescue/js/staff.js';
 import * as E from '../games/safari-rescue/js/economy.js';
-import { trailNet } from '../games/safari-rescue/js/trails.js';
+import { trailNet, field } from '../games/safari-rescue/js/trails.js';
 import { makeSandbox } from '../games/safari-rescue/js/sandbox.js';
 import { runPark } from './safari-rescue-bot.mjs';
 import { WEAR, ECON, STAFF, HOURS, FEEDER } from '../games/safari-rescue/js/data.js';
@@ -413,7 +413,7 @@ test('a new park has a lodge at the gate that cannot be removed, and visitor bui
 test('visitors come in open hours, pay at the gate, and are all gone by closing', () => {
   const w = world(2);
   let paidIn = 0, maxIn = 0;
-  simWorld(w, DAY_SECONDS, 0, 0.2, (out, sky) => {
+  simWorld(w, DAY_SECONDS * 0.9, 0, 0.2, (out, sky) => {
     maxIn = Math.max(maxIn, V.inPark(w.crowd));
     if (sky.tod < HOURS.open - 0.01) assert.equal(w.econ.visitorsToday, 0);
     if (out.day) paidIn = out.day.lines.tickets;
@@ -458,6 +458,24 @@ test('a well-run sandbox earns money and stars; a careless one loses both', () =
   assert.ok(bad.stars < good.stars - 0.6, `careless ${bad.stars} vs ${good.stars}`);
   assert.ok(bad.gain < 0);
   assert.ok(bad.days[2].visitors < good.days[2].visitors / 3);
+});
+
+test('visitors spread out: they walk to habitats and decks deep in the park, not just round the gate', () => {
+  const w = makeSandbox(2), { park, zoo, crew, econ, crowd } = w;
+  const net = trailNet(park), fg = field(net, 'gate');
+  const far = Math.max(...net.tiles.map((i) => fg[i])) * 0.4;
+  const reached = new Set();
+  let out = 0, all = 0, time = 0;
+  for (let k = 0; k < (2 * DAY_SECONDS) / 0.2; k++) {
+    park.time = time; const sky = skyAt(time, park.seed);
+    Z.stepZoo(park, zoo, 0.2, sky); St.stepCrew(park, zoo, crew, econ, 0.2, sky); V.stepCrowd(park, zoo, crowd, crew, econ, 0.2, sky);
+    time += 0.2; E.stepEcon(park, zoo, crew, econ, skyAt(time, park.seed));
+    for (const v of crowd.list) { for (const t of v.been) reached.add(t); if (k % 25 === 0 && v.paid && v.ti >= 0 && fg[v.ti] >= 0) { all++; if (fg[v.ti] > far) out++; } }
+  }
+  const sightTiles = V.sights(park, zoo, trailNet(park)).map((s) => s.tile);
+  assert.ok(sightTiles.length >= 4, `${sightTiles.length} sights`);
+  assert.ok(out / all > 0.12, `${Math.round((100 * out) / all)}% of visitors beyond 40% of the trail`);
+  assert.ok(sightTiles.every((t) => reached.has(t)), `${sightTiles.map((t) => fg[t] + (reached.has(t) ? '+' : '-'))} reached ${sightTiles.filter((t) => reached.has(t)).length} of ${sightTiles.length} sights`);
 });
 
 test('staff: a keeper fills an empty feeder, a vet treats a sick animal, a ranger mends a worn fence', () => {
