@@ -1,27 +1,39 @@
 // The live scene: camera, drawing order, the build ghost and the loupe,
-// selection, problem pins and hit testing.
-import { TILE, B, SC, TOOLS, ZEBRA, PAL } from './data.js';
-import { idx, inMap, tileOf, plan, thingAt } from './grid.js';
+// the sky's light and weather, selection, problem pins and hit testing.
+import { TILE, B, SC, TOOLS, PAL, SPECIES, DAY_SECONDS, isFenceCode } from './data.js';
+import { idx, inMap, tileOf, plan, thingAt, growth } from './grid.js';
+import { problems } from './animals.js';
 import { toWorld, toScreen } from './camera.js';
-import { V, OUT, rrect, text, canvas, clamp } from './gfx.js';
-import { drawGround, groundLevel, drawWaterGlints, drawTallGrass, drawHabitats, drawTrails, drawFence, drawTrough, drawScenery, TALLEST } from './scenery.js';
-import { drawZebra } from './zebra.js';
-import { drawFx, dust } from './fx.js';
+import { V, OUT, rrect, text, canvas, clamp, hash } from './gfx.js';
+import { drawGround, groundLevel, drawWaterGlints, drawTallGrass, drawHabitats, drawTrails, drawFence, drawTrough, drawScenery, drawPool, drawWallow, drawHay, drawBrowse, drawPlanted, drawShelter, drawRocks, TALLEST } from './scenery.js';
+import { drawAnimal } from './beasts.js';
+import { drawFx, dust, splash, puff } from './fx.js';
 
 export const S = {
-  park: null, herd: null, cam: { x: 0, y: 0, z: 1 },
+  park: null, zoo: null, cam: { x: 0, y: 0, z: 1 }, sky: null,
   time: 0, speed: 1, sel: null, follow: null, pins: [],
   tool: null, ghost: null, // ghost: { tool, cells: plan cells, cost, finger: {x, y} screen }
+  placing: null,           // { kind: 'arrive', species } or { kind: 'move', a }: the next tap on a habitat
 };
 
 export function viewRect() {
   const { cam } = S, a = toWorld(cam, V.w, V.h, 0, 0), b = toWorld(cam, V.w, V.h, V.w, V.h), p = S.park;
   return {
     x0: a.x, y0: a.y, x1: b.x, y1: b.y,
-    tx0: Math.max(0, Math.floor(a.x / TILE) - 1), ty0: Math.max(0, Math.floor(a.y / TILE) - 1),
+    tx0: Math.max(0, Math.floor(a.x / TILE) - 2), ty0: Math.max(0, Math.floor(a.y / TILE) - 1),
     tx1: Math.min(p.w - 1, Math.floor(b.x / TILE) + 1), ty1: Math.min(p.h - 1, Math.floor((b.y + TALLEST) / TILE) + 1),
   };
 }
+
+// ---------- objects ----------
+const FLAT = { pool: drawPool, wallow: drawWallow };
+const STAND = { trough: drawTrough, hay: drawHay, browse: drawBrowse, shelter: drawShelter, rocks: drawRocks };
+function drawObject(c, o, t) {
+  if (o.kind === 'tree') drawPlanted(c, o, growth(o, S.time, DAY_SECONDS), t);
+  else (STAND[o.kind] || FLAT[o.kind])?.(c, o, t);
+}
+const objFront = (o) => (o.kind === 'shelter' ? (o.y + o.h) * TILE - 6 : (o.y + o.h - 0.25) * TILE);
+const inView = (o, v) => o.x + o.w >= v.tx0 - 1 && o.x <= v.tx1 + 1 && o.y + o.h >= v.ty0 && o.y <= v.ty1 + 1;
 
 // what to tint and preview while building
 function drawGhostTiles(c) {
@@ -36,43 +48,162 @@ function drawGhostTiles(c) {
     c.strokeStyle = cell.ok ? '#3f7a1e' : '#a8261a';
     c.lineWidth = 2;
     rrect(c, cell.x * TILE + 1.5, cell.y * TILE + 1.5, t.w * TILE - 3, t.h * TILE - 3, 6); c.fill(); c.stroke();
+    if (cell.ok && FLAT[g.tool]) { c.globalAlpha = 0.8; FLAT[g.tool](c, { x: cell.x, y: cell.y, w: t.w, h: t.h, id: 1 }, V.t); c.globalAlpha = 1; }
   }
 }
 function ghostStanders(list) {
   const g = S.ghost; if (!g) return;
-  const okSet = new Set(g.cells.filter((k) => k.ok).map((k) => k.y * S.park.w + k.x));
+  const t = TOOLS[g.tool], p = S.park;
+  const okSet = new Set(g.cells.filter((k) => k.ok).map((k) => k.y * p.w + k.x));
   for (const cell of g.cells) {
     if (!cell.ok) continue;
-    if (g.tool === 'fence') {
-      const p = S.park, isF = (x, y) => okSet.has(y * p.w + x) || (inMap(p, x, y) && p.build[idx(p, x, y)] === B.FENCE);
-      list.push({ y: (cell.y + 0.5) * TILE + 6.1, draw: (c) => { c.globalAlpha = 0.85; drawFence(c, p, cell.x, cell.y, { e: isF(cell.x + 1, cell.y), s: isF(cell.x, cell.y + 1) }); c.globalAlpha = 1; } });
-    } else if (g.tool === 'trough') {
-      list.push({ y: (cell.y + 0.75) * TILE + 0.1, draw: (c) => { c.globalAlpha = 0.85; drawTrough(c, { x: cell.x, y: cell.y, w: 2, h: 1 }, V.t); c.globalAlpha = 1; } });
+    if (t.line && g.tool !== 'path') {
+      const isF = (x, y) => okSet.has(y * p.w + x) || (inMap(p, x, y) && isFenceCode(p.build[idx(p, x, y)]));
+      list.push({ y: (cell.y + 0.5) * TILE + 6.1, draw: (c) => { c.globalAlpha = 0.85; drawFence(c, p, cell.x, cell.y, { e: isF(cell.x + 1, cell.y), s: isF(cell.x, cell.y + 1), code: t.code }); c.globalAlpha = 1; } });
+    } else if (t.obj && !FLAT[g.tool]) {
+      const o = { kind: g.tool, x: cell.x, y: cell.y, w: t.w, h: t.h, id: 1, fill: 1, born: S.time };
+      list.push({ y: objFront(o) + 0.1, draw: (c) => { c.globalAlpha = 0.85; drawObject(c, g.tool === 'tree' ? { ...o, born: S.time - DAY_SECONDS * 0.8 } : o, V.t); c.globalAlpha = 1; } });
     }
   }
 }
 
+// ---------- selection ----------
+function animalBox(a) {
+  const b = SPECIES[a.species].box, k = a.calf ? 0.62 : 1;
+  return { x: a.x - (b.w / 2) * k, y: a.y - b.h * k, w: b.w * k, h: b.h * k + 6 };
+}
 function selectionBox(c) {
   const s = S.sel; if (!s) return;
   let x, y, w, h;
-  if (s.kind === 'animal') { const a = s.a, sc = a.foal ? 0.72 : 1; x = a.x - 26 * sc; y = a.y - 44 * sc; w = 52 * sc; h = 50 * sc; }
-  else { x = s.x * TILE; y = s.y * TILE; w = s.w * TILE; h = s.h * TILE; if (s.kind === 'tree') { x -= 30; y -= 52; w += 60; h += 58; } }
+  if (s.kind === 'animal') ({ x, y, w, h } = animalBox(s.a));
+  else {
+    x = s.x * TILE; y = s.y * TILE; w = (s.w || 1) * TILE; h = (s.h || 1) * TILE;
+    if (s.kind === 'tree' || s.kind === 'browse') { x -= 30; y -= 52; w += 60; h += 58; }
+    if (s.kind === 'shelter') { y -= 30; h += 30; }
+  }
   const dash = (V.t * 18) % 10;
   c.save(); c.setLineDash([6, 4]); c.lineDashOffset = -dash; c.lineWidth = 2.5 / Math.min(1.5, S.cam.z) * 1.2; c.strokeStyle = '#fff6df';
   rrect(c, x, y, w, h, 8); c.stroke(); c.restore();
 }
+// while choosing a habitat for arrivals or a move: tint the closed ones
+function drawPlacing(c, view) {
+  if (!S.placing) return;
+  const reg = S.park.regions, pulse = 0.18 + Math.sin(V.t * 4) * 0.06;
+  c.fillStyle = `rgba(122,79,194,${pulse.toFixed(3)})`;
+  c.beginPath();
+  for (let y = view.ty0; y <= view.ty1; y++) for (let x = view.tx0; x <= view.tx1; x++) {
+    const r = reg.id[idx(S.park, x, y)];
+    if (r >= 0 && !reg.open[r]) c.rect(x * TILE, y * TILE, TILE + 0.3, TILE + 0.3);
+  }
+  c.fill();
+}
 
+// ---------- the sky: light, cloud shadows, rain, shimmer, fireflies, birds ----------
+function cloudShadows(c, view, sky) {
+  if (sky.cloud < 0.05 || V.calm && sky.cloud < 0.3) return;
+  const drift = S.time * (8 + sky.wind * 22);
+  c.fillStyle = `rgba(42,15,44,${(0.1 * sky.cloud * (1 - sky.night)).toFixed(3)})`;
+  c.beginPath();
+  const cell = 420;
+  const gx0 = Math.floor((view.x0 - drift) / cell) - 1, gx1 = Math.floor((view.x1 - drift) / cell) + 1;
+  const gy0 = Math.floor(view.y0 / cell) - 1, gy1 = Math.floor(view.y1 / cell) + 1;
+  for (let gy = gy0; gy <= gy1; gy++) for (let gx = gx0; gx <= gx1; gx++) {
+    const h = hash(gx * 91 + gy * 37);
+    if (h > 0.35 + sky.cloud * 0.6) continue;
+    const cx = gx * cell + drift + hash(gx + gy * 7) * cell, cy = gy * cell + hash(gx * 3 + gy) * cell, r = 90 + h * 120;
+    c.moveTo(cx + r, cy); c.ellipse(cx, cy, r, r * 0.55, 0, 0, Math.PI * 2);
+    c.moveTo(cx + r * 0.9 + 60, cy + 20); c.ellipse(cx + 60, cy + 20, r * 0.7, r * 0.4, 0, 0, Math.PI * 2);
+  }
+  c.fill();
+}
+// the light over everything, multiplied in
+function drawLight(c, sky) {
+  const [r, g, b] = sky.light;
+  if (r > 250 && g > 250 && b > 250) return;
+  c.save(); c.globalCompositeOperation = 'multiply';
+  c.fillStyle = `rgb(${r},${g},${b})`; c.fillRect(0, 0, V.w, V.h);
+  c.restore();
+  if (sky.night > 0.3) {
+    // a soft vignette darkens the corners at night
+    const gr = c.createRadialGradient(V.w / 2, V.h / 2, V.h * 0.3, V.w / 2, V.h / 2, V.w * 0.7);
+    gr.addColorStop(0, 'rgba(20,10,40,0)'); gr.addColorStop(1, `rgba(20,10,40,${(0.35 * sky.night).toFixed(3)})`);
+    c.fillStyle = gr; c.fillRect(0, 0, V.w, V.h);
+  }
+}
+function drawRain(c, sky) {
+  if (sky.rain < 0.03) return;
+  const n = Math.round((V.calm ? 40 : 160) * sky.rain), slant = 0.25 + sky.wind * 0.3;
+  c.strokeStyle = 'rgba(220,235,255,0.5)'; c.lineWidth = 1.2; c.lineCap = 'round';
+  c.beginPath();
+  for (let i = 0; i < n; i++) {
+    const h = hash(i * 13.1), sp = 520 + h * 260, len = 10 + h * 8;
+    const y = ((hash(i * 7.7) * V.h + V.t * sp) % (V.h + 40)) - 20, x = (hash(i * 3.3) * (V.w + 80) + y * slant) % (V.w + 80) - 40;
+    c.moveTo(x, y); c.lineTo(x - len * slant, y - len);
+  }
+  c.stroke();
+  c.fillStyle = `rgba(200,215,240,${(0.08 * sky.rain).toFixed(3)})`; c.fillRect(0, 0, V.w, V.h);
+}
+function drawShimmer(c, sky) {
+  if (!sky.shimmer || V.calm) return;
+  c.fillStyle = 'rgba(255,240,200,0.05)';
+  for (let k = 0; k < 4; k++) { const y = ((V.t * 18 + k * V.h / 4) % V.h); c.fillRect(0, y, V.w, 6 + Math.sin(V.t * 3 + k) * 3); }
+}
+function drawFireflies(c, sky) {
+  if (sky.night < 0.5 || sky.rain > 0.2) return;
+  const n = V.calm ? 8 : 26, a = (sky.night - 0.5) * 2;
+  for (let i = 0; i < n; i++) {
+    const h = hash(i * 5.1), x = (hash(i * 2.3) * V.w + Math.sin(V.t * 0.4 + i) * 30), y = V.h * 0.25 + hash(i * 9.7) * V.h * 0.7 + Math.cos(V.t * 0.5 + i * 2) * 14;
+    const glow = Math.max(0, Math.sin(V.t * (1.2 + h) + i * 3));
+    if (glow < 0.2) continue;
+    c.fillStyle = `rgba(255,240,140,${(glow * a * 0.25).toFixed(3)})`; c.beginPath(); c.arc(x, y, 6, 0, Math.PI * 2); c.fill();
+    c.fillStyle = `rgba(255,250,200,${(glow * a).toFixed(3)})`; c.beginPath(); c.arc(x, y, 1.6, 0, Math.PI * 2); c.fill();
+  }
+}
+// a skein of birds crossing the sky now and then, in daylight
+function drawFlock(c, sky) {
+  if (sky.night > 0.5 || sky.rain > 0.3) return;
+  const period = 38, k = (V.t % period) / period, id = Math.floor(V.t / period);
+  if (hash(id) < 0.45) return;
+  const dir = hash(id + 3) < 0.5 ? 1 : -1, y0 = V.h * (0.12 + hash(id + 5) * 0.35);
+  const x0 = dir > 0 ? -60 + k * (V.w + 160) : V.w + 60 - k * (V.w + 160);
+  c.strokeStyle = 'rgba(42,15,44,0.7)'; c.lineWidth = 1.6; c.lineCap = 'round';
+  c.beginPath();
+  for (let i = 0; i < 7; i++) {
+    const bx = x0 - dir * Math.abs(i - 3) * 14 - dir * i * 2, by = y0 + Math.abs(i - 3) * 8 + i * 2, f = Math.sin(V.t * 9 + i) * 3;
+    c.moveTo(bx - 5, by - f); c.quadraticCurveTo(bx - 2, by - 3, bx, by); c.quadraticCurveTo(bx + 2, by - 3, bx + 5, by - f);
+  }
+  c.stroke();
+}
+// cattle egrets pick at the grass round grazing animals
+function egret(c, x, y, t, seed) {
+  const peck = Math.max(0, Math.sin(t * 3 + seed)) ** 4, face = seed % 2 ? 1 : -1;
+  c.save(); c.translate(x, y); c.scale(face, 1);
+  c.fillStyle = 'rgba(42,15,44,0.18)'; c.beginPath(); c.ellipse(0, 0.5, 3.5, 1.2, 0, 0, Math.PI * 2); c.fill();
+  c.strokeStyle = '#3a2a2e'; c.lineWidth = 0.7; c.beginPath(); c.moveTo(-0.5, 0); c.lineTo(-0.2, -3.5); c.moveTo(0.8, 0); c.lineTo(0.6, -3.5); c.stroke();
+  c.beginPath(); c.ellipse(0, -5.4, 3.2, 2.2, -0.2, 0, Math.PI * 2); c.fillStyle = '#fbf7ee'; c.fill(); c.lineWidth = 0.9; c.strokeStyle = OUT; c.stroke();
+  const hx = 2.6 + peck * 1.5, hy = -7.4 + peck * 5;
+  c.beginPath(); c.moveTo(1.8, -6); c.lineTo(hx, hy); c.lineWidth = 1.6; c.strokeStyle = OUT; c.stroke(); c.lineWidth = 0.8; c.strokeStyle = '#fbf7ee'; c.stroke();
+  c.fillStyle = '#e9b54a'; c.beginPath(); c.moveTo(hx, hy - 0.6); c.lineTo(hx + 2.4, hy + 0.6); c.lineTo(hx, hy + 0.6); c.closePath(); c.fill();
+  c.restore();
+}
+
+// ---------- the scene ----------
 export function drawScene(dt) {
-  const c = V.ctx, { cam, park } = S;
+  const c = V.ctx, { cam, park } = S, sky = S.sky;
+  V.sun = sky.sun;
   c.setTransform(V.dpr, 0, 0, V.dpr, 0, 0);
   c.fillStyle = '#c99a55'; c.fillRect(0, 0, V.w, V.h);
   const view = viewRect();
   c.save();
   c.translate(V.w / 2, V.h / 2); c.scale(cam.z, cam.z); c.translate(-cam.x, -cam.y);
   drawGround(c, park, view, groundLevel(cam.z, V.dpr));
+  // the wet season greens the grass up
+  if (sky.green > 0.01) { c.fillStyle = `rgba(120,170,60,${(sky.green * 0.2).toFixed(3)})`; c.fillRect(view.x0, view.y0, view.x1 - view.x0, view.y1 - view.y0); }
   drawHabitats(c, park, view);
   drawWaterGlints(c, park, view, V.t);
   drawTrails(c, park, view);
+  for (const o of park.objects.values()) if (FLAT[o.kind] && inView(o, view)) FLAT[o.kind](c, o, V.t);
+  drawPlacing(c, view);
   drawGhostTiles(c);
   drawTallGrass(c, park, view, V.t, V.calm);
   // everything that stands up, back to front
@@ -80,44 +211,67 @@ export function drawScene(dt) {
   for (let y = view.ty0; y <= view.ty1; y++) for (let x = view.tx0; x <= view.tx1; x++) {
     const i = idx(park, x, y);
     if (park.scen[i]) list.push({ y: (y + 0.75) * TILE, draw: (k) => drawScenery(k, park, x, y, V.t, V.calm) });
-    if (park.build[i] === B.FENCE) list.push({ y: (y + 0.5) * TILE + 6, draw: (k) => drawFence(k, park, x, y) });
+    if (isFenceCode(park.build[i])) list.push({ y: (y + 0.5) * TILE + 6, draw: (k) => drawFence(k, park, x, y) });
   }
-  for (const o of park.objects.values()) if (o.kind === 'trough' && o.x + o.w >= view.tx0 && o.x <= view.tx1 && o.y >= view.ty0 && o.y <= view.ty1) list.push({ y: (o.y + 0.75) * TILE, draw: (k) => drawTrough(k, o, V.t) });
-  const zt = S.time;
-  for (const a of S.herd.animals) {
-    if (a.x < view.x0 - 40 || a.x > view.x1 + 40 || a.y < view.y0 - 10 || a.y > view.y1 + 60) continue;
-    list.push({ y: a.y, draw: (k) => drawZebra(k, a, zt, dt * S.speed, ZEBRA.walk, ZEBRA.run) });
-    if (a.speed > 45 && Math.random() < dt * 14) dust(a.x - a.face * 8, a.y, a.face);
+  for (const o of park.objects.values()) if (STAND[o.kind] || o.kind === 'tree') if (inView(o, view)) list.push({ y: objFront(o), draw: (k) => drawObject(k, o, V.t) });
+  const zt = S.time, sdt = dt * S.speed;
+  for (const a of S.zoo.animals) {
+    if (a.x < view.x0 - 60 || a.x > view.x1 + 60 || a.y < view.y0 - 10 || a.y > view.y1 + 110) continue;
+    list.push({ y: a.y, draw: (k) => drawAnimal(k, a, zt, sdt) });
+    if (!sdt) continue;
+    if (a.speed > SPECIES[a.species].walk * 2 && Math.random() < sdt * 14) dust(a.x - a.face * 8, a.y, a.face);
+    if (a.state === 'spray' && a.tip && Math.random() < sdt * 22) splash(a.tip.x, a.tip.y, a.face);
+    if (a.state === 'dust' && a.tip && Math.random() < sdt * 10) puff(a.tip.x, a.tip.y - 4, 3, '#e3c38a');
+    if (a.state === 'wallow' && Math.random() < sdt * 1.5) puff(a.x + (Math.random() - 0.5) * 20, a.y, 2, '#a8743f');
+    if (a.state === 'graze' && !a.calf && (a.species === 'zebra' || a.species === 'elephant' || a.species === 'rhino') && a.seed % 3 === 0 && sky.night < 0.5) {
+      const ex = a.x + a.face * (a.species === 'zebra' ? 22 : 38), ey = a.y + 4 + (a.seed % 5);
+      list.push({ y: ey, draw: (k) => egret(k, ex, ey, zt, a.seed) });
+    }
   }
   ghostStanders(list);
   list.sort((p, q) => p.y - q.y);
   for (const e of list) e.draw(c);
+  cloudShadows(c, view, sky);
   selectionBox(c);
   drawFx(c, cam.z);
   c.restore();
+  drawLight(c, sky);
+  drawFireflies(c, sky);
+  drawShimmer(c, sky);
+  drawFlock(c, sky);
+  drawRain(c, sky);
   drawPins(c);
   if (S.ghost && S.ghost.finger) drawLoupe(c);
 }
 
 // ---------- problem pins ----------
-export function refreshPins() {
-  const pins = [], as = S.herd.animals;
-  const avg = (k) => as.reduce((s, a) => s + a[k], 0) / Math.max(1, as.length);
-  const worst = (k) => as.reduce((m, a) => (a[k] < m[k] ? a : m), as[0]);
-  if (as.length && avg('thirst') < 0.38) pins.push({ id: 'thirst', a: worst('thirst'), col: PAL.water, icon: '!', label: 'Zebras thirsty' });
-  else if (as.length && avg('hunger') < 0.35) pins.push({ id: 'hunger', a: worst('hunger'), col: PAL.ok, icon: '!', label: 'Zebras hungry' });
-  if (as.length && !S.herd.info.drink.length) pins.push({ id: 'nowater', a: as[0], col: PAL.bad, icon: '!', label: 'No water!' });
-  S.pins = pins;
+const PIN_COL = { water: PAL.water, food: PAL.ok, heat: '#f0a030', social: PAL.pink, bad: PAL.bad, story: PAL.purple };
+export function refreshPins(simDt) { S.pins = problems(S.park, S.zoo, simDt, S.sky); }
+function pinWorld(p) {
+  if (p.a) return { x: p.a.x, y: p.a.y - animalBox(p.a).h + 2 };
+  const o = p.obj; return { x: (o.x + o.w / 2) * TILE, y: o.y * TILE - (o.kind === 'browse' ? 70 : 24) };
 }
-function pinPos(p) { return toScreen(S.cam, V.w, V.h, p.a.x, p.a.y - 40); }
+function pinPos(p) { const w = pinWorld(p); return toScreen(S.cam, V.w, V.h, w.x, w.y); }
+function glyph(c, g) {
+  c.fillStyle = '#fff'; c.strokeStyle = '#fff'; c.lineWidth = 2; c.lineCap = 'round'; c.lineJoin = 'round';
+  c.beginPath();
+  if (g === 'drop') { c.moveTo(0, -6.5); c.quadraticCurveTo(5.5, 0, 0, 5); c.quadraticCurveTo(-5.5, 0, 0, -6.5); c.fill(); }
+  else if (g === 'leaf') { c.moveTo(-5, 5); c.quadraticCurveTo(-5, -5, 5.5, -5.5); c.quadraticCurveTo(5, 5, -5, 5); c.fill(); c.strokeStyle = PIN_COL.food; c.lineWidth = 1.2; c.beginPath(); c.moveTo(-4, 4); c.lineTo(3, -3); c.stroke(); }
+  else if (g === 'sun') { c.arc(0, 0, 3.2, 0, Math.PI * 2); c.fill(); c.beginPath(); for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4; c.moveTo(Math.cos(a) * 5, Math.sin(a) * 5); c.lineTo(Math.cos(a) * 7, Math.sin(a) * 7); } c.stroke(); }
+  else if (g === 'fence') { c.moveTo(-5, 6); c.lineTo(-5, -5); c.moveTo(5, 6); c.lineTo(5, -5); c.moveTo(-7, -2); c.lineTo(7, -2); c.moveTo(-7, 2.5); c.lineTo(7, 2.5); c.stroke(); }
+  else if (g === 'heart') { c.moveTo(0, 5); c.bezierCurveTo(-8, -1, -5, -8, 0, -4); c.bezierCurveTo(5, -8, 8, -1, 0, 5); c.fill(); }
+  else if (g === 'cross') { c.fillRect(-1.8, -6, 3.6, 12); c.fillRect(-6, -1.8, 12, 3.6); }
+  else text(c, '!', 0, 0, 14, '#fff');
+}
 function drawPins(c) {
   for (const p of S.pins) {
-    const s = pinPos(p), bob = V.calm ? 0 : Math.sin(V.t * 4) * 2;
+    const s = pinPos(p), bob = V.calm ? 0 : Math.sin(V.t * 4 + (p.a ? p.a.id : 0)) * 2;
     const x = s.x, y = s.y + bob;
+    if (x < -40 || x > V.w + 40 || y < -10 || y > V.h + 60) continue;
     c.save(); c.translate(x, y);
     c.beginPath(); c.moveTo(0, 0); c.lineTo(-7, -12); c.arc(0, -18, 12, Math.PI * 0.8, Math.PI * 0.2); c.closePath();
-    c.fillStyle = p.col; c.fill(); c.lineWidth = 2.4; c.strokeStyle = OUT; c.stroke();
-    text(c, p.icon, 0, -18, 14, '#fff');
+    c.fillStyle = PIN_COL[p.col] || PAL.bad; c.fill(); c.lineWidth = 2.4; c.strokeStyle = OUT; c.stroke();
+    c.save(); c.translate(0, -18); glyph(c, p.glyph); c.restore();
     c.font = '800 11.5px system-ui, sans-serif';
     const w = c.measureText(p.label).width + 16;
     rrect(c, 15, -36, w, 20, 10); c.fillStyle = '#fff6df'; c.fill(); c.lineWidth = 1.8; c.strokeStyle = OUT; c.stroke();
@@ -134,7 +288,6 @@ function drawLoupe(c) {
   const px = Math.round(R * 2 * V.dpr);
   if (loupeK.width !== px) { loupeK.width = px; loupeK.height = px; }
   const lc = loupeK.getContext('2d');
-  // copy the area under the finger from the main canvas, magnified
   const src = R / mag;
   lc.clearRect(0, 0, px, px);
   lc.drawImage(c.canvas, (f.x - src) * V.dpr, (f.y - src) * V.dpr, src * 2 * V.dpr, src * 2 * V.dpr, 0, 0, px, px);
@@ -148,7 +301,6 @@ function drawLoupe(c) {
   c.restore();
   c.beginPath(); c.arc(lx, ly, R, 0, Math.PI * 2); c.lineWidth = 3; c.strokeStyle = OUT; c.stroke();
   c.beginPath(); c.arc(lx, ly, R - 3, 0, Math.PI * 2); c.lineWidth = 2; c.strokeStyle = '#fff6df'; c.stroke();
-  // crosshair and the cost
   c.strokeStyle = 'rgba(42,15,44,0.6)'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(lx - 7, ly); c.lineTo(lx + 7, ly); c.moveTo(lx, ly - 7); c.lineTo(lx, ly + 7); c.stroke();
   const g = S.ghost, ok = g.cells.some((k) => k.ok);
   const label = ok ? `$${g.cost.toLocaleString()}` : (g.cells.find((k) => !k.ok)?.why || '');
@@ -163,25 +315,27 @@ function drawLoupe(c) {
 
 // ---------- hit testing ----------
 export function hitTest(sx, sy) {
-  for (const p of S.pins) { const s = pinPos(p); if (Math.hypot(sx - s.x, sy - (s.y - 18)) < 24 || (sx > s.x + 12 && sx < s.x + 140 && Math.abs(sy - (s.y - 26)) < 16)) return { kind: 'pin', pin: p }; }
+  for (const p of S.pins) { const s = pinPos(p); if (Math.hypot(sx - s.x, sy - (s.y - 18)) < 24 || (sx > s.x + 12 && sx < s.x + 150 && Math.abs(sy - (s.y - 26)) < 16)) return { kind: 'pin', pin: p }; }
   const w = toWorld(S.cam, V.w, V.h, sx, sy), slack = 12 / S.cam.z;
   let best = null, bd = 1e9;
-  for (const a of S.herd.animals) {
-    const sc = a.foal ? 0.75 : 1;
-    if (Math.abs(w.x - a.x) < 22 * sc + slack && w.y > a.y - 42 * sc - slack && w.y < a.y + 6 + slack) {
-      const d = Math.hypot(w.x - a.x, (w.y - (a.y - 18)) * 0.8);
+  for (const a of S.zoo.animals) {
+    const b = animalBox(a);
+    if (w.x > b.x - slack && w.x < b.x + b.w + slack && w.y > b.y - slack && w.y < b.y + b.h + slack) {
+      const d = Math.hypot(w.x - a.x, (w.y - (b.y + b.h * 0.6)) * 0.8) - b.w * 0.1;
       if (d < bd) { bd = d; best = a; }
     }
   }
   if (best) return { kind: 'animal', a: best };
-  const t = tileOf(w.x, w.y);
-  // a tree's crown hangs over the tiles above it
-  for (let dy = 1; dy <= 2; dy++) if (inMap(S.park, t.x, t.y + dy) && S.park.scen[idx(S.park, t.x, t.y + dy)] === SC.TREE) {
-    const cx = (t.x + 0.5) * TILE, cy = (t.y + dy + 0.75) * TILE - 46;
-    if (Math.abs(w.x - cx) < 36 && Math.abs(w.y - cy) < 14) return { ...thingAt(S.park, t.x, t.y + dy) };
+  const t = tileOf(w.x, w.y), p = S.park;
+  // tall things hang over the tiles above them: tree crowns, the browse pole, the shelter roof
+  for (let dy = 1; dy <= 2; dy++) {
+    if (!inMap(p, t.x, t.y + dy)) continue;
+    const i = idx(p, t.x, t.y + dy);
+    const th = thingAt(p, t.x, t.y + dy);
+    const tall = p.scen[i] === SC.TREE || (th && (th.kind === 'tree' || th.kind === 'browse' || th.kind === 'shelter'));
+    if (tall && th) return th;
   }
-  const th = thingAt(S.park, t.x, t.y);
-  return th || null;
+  return thingAt(p, t.x, t.y) || null;
 }
 
 export function ghostPlan(tool, cells, finger) {

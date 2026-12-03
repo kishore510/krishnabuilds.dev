@@ -1,16 +1,33 @@
 // Safari Rescue (the sanctuary rebuild in games/safari-rescue/next/): the
-// park grid and placement rules, habitats, undo, the zebra herd's
-// behaviour, the camera and the save.
+// park grid and placement rules, habitats, undo, the animals' needs and
+// behaviour, the sky, the camera, the save, and the care bot's runs.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as G from '../games/safari-rescue/next/js/grid.js';
-import * as H from '../games/safari-rescue/next/js/herd.js';
+import * as Z from '../games/safari-rescue/next/js/animals.js';
+import { skyAt, clock } from '../games/safari-rescue/next/js/sky.js';
+import { run as botRun } from './safari-rescue-bot.mjs';
 import * as C from '../games/safari-rescue/next/js/camera.js';
 import * as S from '../games/safari-rescue/next/js/save.js';
-import { TILE, T, B, SC, TOOLS, START_MONEY, ZEBRA } from '../games/safari-rescue/next/js/data.js';
+import { TILE, T, B, SC, TOOLS, START_MONEY, SPECIES, SPECIES_ORDER, NEEDS, DAY_SECONDS, MAX_ANIMALS } from '../games/safari-rescue/next/js/data.js';
 
 const habitatRegion = (park) => park.regions.id[G.idx(park, G.START.habitat.x0 + 3, G.START.habitat.y1 - 3)];
-const tilesOf = (park, herd) => herd.animals.map((a) => { const t = G.tileOf(a.x, a.y); return G.idx(park, t.x, t.y); });
+const tilesOf = (park, zoo) => zoo.animals.map((a) => { const t = G.tileOf(a.x, a.y); return G.idx(park, t.x, t.y); });
+// a zoo with the starting herd in the starting habitat
+function startPark(seed = 1, count = 6) {
+  const park = G.makePark(seed), zoo = Z.makeZoo(seed + 2);
+  park.time = 0;
+  Z.startHerd(park, zoo, habitatRegion(park), count);
+  return { park, zoo };
+}
+// run the sim for `secs` sim seconds at 1/30 s a step
+function simFor(park, zoo, secs, each) {
+  for (let k = 0; k < secs * 30; k++) {
+    park.time += 1 / 30;
+    Z.stepZoo(park, zoo, 1 / 30, skyAt(park.time, park.seed));
+    each?.();
+  }
+}
 // a free grass tile outside the habitat, away from everything
 function freeTile(park, from = 30) {
   for (let y = 2; y < park.h - 2; y++) for (let x = from; x < park.w - 2; x++) if (G.canPlace(park, 'fence', x, y).ok && G.canPlace(park, 'fence', x + 1, y).ok && G.canPlace(park, 'fence', x + 2, y).ok) return { x, y };
@@ -124,7 +141,7 @@ test('a ring of fence makes a closed habitat; a corner gap does not', () => {
 });
 
 test('you cannot take down a fence (or undo one) if it would let the zebras out', () => {
-  const park = G.makePark(1), herd = H.makeHerd(park, habitatRegion(park), 4);
+  const { park, zoo: herd } = startPark(1, 4);
   const hb = G.START.habitat;
   const r = G.remove(park, hb.x0 + 5, hb.y1, tilesOf(park, herd));
   assert.equal(r.ok, false); assert.match(r.why, /get out/);
@@ -141,35 +158,163 @@ test('you cannot take down a fence (or undo one) if it would let the zebras out'
   assert.equal(G.remove(park, hb.x0 + 5, hb.y1, []).ok, true);
 });
 
+test('the species table: five species, each with what the sim and the rig need', () => {
+  assert.deepEqual(SPECIES_ORDER, ['zebra', 'elephant', 'giraffe', 'warthog', 'rhino']);
+  for (const id of SPECIES_ORDER) {
+    const sp = SPECIES[id];
+    assert.equal(sp.id, id);
+    for (const k of ['walk', 'run', 'calfRun', 'hunger', 'thirst', 'heat', 'eat', 'drink', 'space']) assert.ok(sp[k] > 0, `${id}.${k}`);
+    assert.ok(sp.run > sp.walk * 2, `${id} runs faster than it walks`);
+    assert.ok(['standard', 'strong', 'tall'].includes(sp.fence), `${id}.fence`);
+    assert.ok(sp.food.length && sp.cool.length && sp.names.length >= 8, id);
+    assert.ok(sp.arrive[0] >= 1 && sp.arrive[1] >= 1, `${id} arrives with a calf`);
+    assert.ok(sp.company[0] <= sp.company[1]);
+  }
+});
+
 test('zebras stay inside their habitat, drink when thirsty and graze when hungry', () => {
-  const park = G.makePark(1), reg = habitatRegion(park), herd = H.makeHerd(park, reg, 9);
-  assert.equal(herd.animals.length, 6);
-  assert.ok(herd.animals.some((a) => a.foal));
+  const { park, zoo } = startPark(1, 6), reg = habitatRegion(park);
+  assert.equal(zoo.animals.length, 6);
+  assert.ok(zoo.animals.some((a) => a.calf && a.mum));
   let drank = 0, grazed = 0;
-  for (let k = 0; k < 60 * 600; k++) { // ten minutes at 60 steps a second
-    H.stepHerd(park, herd, 1 / 60);
-    for (const a of herd.animals) {
+  simFor(park, zoo, DAY_SECONDS * 2, () => {
+    for (const a of zoo.animals) {
       const t = G.tileOf(a.x, a.y);
       assert.equal(park.regions.id[G.idx(park, t.x, t.y)], reg, `${a.name} left the habitat`);
       if (a.state === 'drink') drank++;
       if (a.state === 'graze') grazed++;
     }
-  }
+  });
   assert.ok(drank > 0 && grazed > 0);
-  for (const a of herd.animals) { assert.ok(a.thirst > 0.15, `${a.name} thirst ${a.thirst}`); assert.ok(a.hunger > 0.15, `${a.name} hunger ${a.hunger}`); }
+  for (const a of zoo.animals) for (const k of ['thirst', 'hunger', 'health']) assert.ok(a[k] > 0.25, `${a.name} ${k} ${a[k]}`);
 });
 
-test('the herd bolts together when startled, then settles', () => {
-  const park = G.makePark(1), herd = H.makeHerd(park, habitatRegion(park), 2);
-  for (let k = 0; k < 120; k++) H.stepHerd(park, herd, 1 / 60);
-  const c = herd.animals.reduce((s, a) => ({ x: s.x + a.x / 6, y: s.y + a.y / 6 }), { x: 0, y: 0 });
-  assert.ok(H.startle(park, herd, c.x, c.y));
-  let maxRun = 0;
-  for (let k = 0; k < 90; k++) { H.stepHerd(park, herd, 1 / 60); maxRun = Math.max(maxRun, herd.animals.filter((a) => a.state === 'run').length); }
+test('the herd bolts when startled, calls with its species, then settles', () => {
+  const { park, zoo } = startPark(1, 6);
+  simFor(park, zoo, 4);
+  const c = zoo.animals.reduce((s, a) => ({ x: s.x + a.x / 6, y: s.y + a.y / 6 }), { x: 0, y: 0 });
+  assert.equal(Z.startle(park, zoo, c.x, c.y), 'zebra');
+  let maxRun = 0, top = 0;
+  simFor(park, zoo, 3, () => { maxRun = Math.max(maxRun, zoo.animals.filter((a) => a.state === 'run').length); top = Math.max(top, ...zoo.animals.map((a) => a.speed)); });
   assert.ok(maxRun >= 4, `only ${maxRun} ran`);
-  assert.ok(Math.max(...herd.animals.map((a) => a.speed)) > ZEBRA.walk * 2);
-  for (let k = 0; k < 60 * 20; k++) H.stepHerd(park, herd, 1 / 60);
-  assert.equal(herd.animals.filter((a) => a.state === 'run').length, 0);
+  assert.ok(top > SPECIES.zebra.walk * 2);
+  simFor(park, zoo, 25);
+  // (a foal may still trot to catch up with its mother)
+  assert.equal(zoo.animals.filter((a) => !a.calf && a.state === 'run').length, 0);
+  // nothing to startle far away
+  assert.equal(Z.startle(park, zoo, -9999, -9999), false);
+});
+
+test('fences: elephants and rhinos need strong, giraffes tall, zebras and warthogs any', () => {
+  const f = (standard, strong, tall) => ({ fence: { standard, strong, tall } });
+  assert.ok(Z.fenceOk(f(10, 0, 0), 'zebra') && Z.fenceOk(f(10, 0, 0), 'warthog'));
+  assert.ok(!Z.fenceOk(f(1, 20, 0), 'elephant') && Z.fenceOk(f(0, 20, 0), 'elephant'));
+  assert.ok(!Z.fenceOk(f(0, 0, 9), 'rhino') && Z.fenceOk(f(0, 9, 0), 'rhino'));
+  assert.ok(!Z.fenceOk(f(3, 0, 9), 'giraffe') && Z.fenceOk(f(0, 2, 9), 'giraffe'));
+});
+
+test('a weak fence and no water raise problems; the advice names them', () => {
+  const park = G.makePark(1), zoo = Z.makeZoo(4);
+  const { x, y } = freeTile(park, 46); // east of the river
+  // a bare 6x6 ring of plain fence, nothing in it
+  const cells = [];
+  for (let k = 0; k < 6; k++) cells.push({ x: x + k, y }, { x: x + k, y: y + 5 }, { x, y: y + k }, { x: x + 5, y: y + k });
+  for (const c of cells) park.scen[G.idx(park, c.x, c.y)] = 0;
+  G.place(park, 'fence', cells);
+  const reg = park.regions.id[G.idx(park, x + 2, y + 2)];
+  assert.equal(park.regions.open[reg], false);
+  const [a] = Z.arrive(park, zoo, 'rhino', reg, { size: [1, 0] });
+  park.time = DAY_SECONDS * 0.2;
+  const sky = skyAt(park.time, park.seed);
+  let pins = [];
+  for (let k = 0; k < 12; k++) pins = Z.problems(park, zoo, 1, sky);
+  // one pin per group, the worst first: no water outranks the weak fence
+  assert.deepEqual(pins.map((p) => p.key), ['nowater']);
+  assert.ok(zoo.lowT[`${reg}:rhino:fence`] > 0, 'the weak fence is noticed too');
+  // give it a trough: now the fence is the worst
+  assert.ok(G.place(park, 'trough', [{ x: x + 1, y: y + 1 }]).placed.length);
+  const reg2 = park.regions.id[G.idx(park, x + 2, y + 3)];
+  a.region = reg2;
+  for (let k = 0; k < 12; k++) pins = Z.problems(park, zoo, 1, sky);
+  assert.deepEqual(pins.map((p) => p.key), ['fence']);
+  assert.match(pins[0].label, /^Strong fence/);
+  assert.ok(Z.advice(park, zoo, a, sky));
+});
+
+test('feeders empty as animals eat, and refilling tops them up', () => {
+  const { park, zoo } = startPark(3, 6), hb = G.START.habitat;
+  // a hay feeder in the starting habitat, and the grass eaten down to nothing
+  let at = null;
+  for (let y = hb.y0 + 1; y < hb.y1 - 1 && !at; y++) for (let x = hb.x0 + 1; x < hb.x1 - 2 && !at; x++) if (G.canPlace(park, 'hay', x, y).ok) at = { x, y };
+  assert.ok(at);
+  G.place(park, 'hay', [at]);
+  const o = G.thingAt(park, at.x, at.y).obj;
+  assert.equal(o.kind, 'hay'); assert.equal(o.fill, 1);
+  for (const a of zoo.animals) a.hunger = 0.2;
+  let fed = 0;
+  simFor(park, zoo, DAY_SECONDS, () => { fed += zoo.animals.filter((a) => a.state === 'feed').length; });
+  assert.ok(fed > 0, 'someone ate from the feeder');
+  assert.ok(o.fill < 1, `fill ${o.fill}`);
+  // an empty feeder raises a pin
+  o.fill = 0;
+  const sky = skyAt(park.time, park.seed);
+  let pins = [];
+  for (let k = 0; k < 12; k++) pins = Z.problems(park, zoo, 1, sky);
+  assert.ok(pins.some((p) => p.id === `feeder:${o.id}`), pins.map((p) => p.id).join());
+});
+
+test('a planted tree grows over two days and only then gives shade', () => {
+  const park = G.makePark(1), f = freeTile(park);
+  park.time = 1000;
+  G.place(park, 'tree', [f]);
+  const o = G.thingAt(park, f.x, f.y).obj;
+  assert.equal(o.kind, 'tree');
+  assert.equal(G.growth(o, 1000, DAY_SECONDS), 0);
+  assert.ok(Math.abs(G.growth(o, 1000 + DAY_SECONDS, DAY_SECONDS) - 0.5) < 1e-9);
+  assert.equal(G.growth(o, 1000 + DAY_SECONDS * 3, DAY_SECONDS), 1);
+});
+
+test('the sky is the same for the same time and seed; days turn and seasons change', () => {
+  assert.deepEqual(skyAt(1234, 5), skyAt(1234, 5));
+  const morning = skyAt(0, 1);
+  assert.ok(morning.hour > 6 && morning.hour < 8);
+  const noon = skyAt(DAY_SECONDS * 0.2, 1), midnight = skyAt(DAY_SECONDS * 0.7, 1);
+  assert.ok(noon.night < 0.05 && midnight.night > 0.95);
+  assert.equal(midnight.heat, 0);
+  assert.equal(clock(DAY_SECONDS).day, 2);
+  const kinds = new Set();
+  for (let d = 0; d < 24; d++) kinds.add(skyAt(d * DAY_SECONDS + 10, 1).kind);
+  assert.ok(kinds.size >= 3, [...kinds].join());
+  assert.equal(skyAt(0, 1).wet, false);
+  assert.equal(skyAt(DAY_SECONDS * 13, 1).wet, true);
+});
+
+test('arrivals respect the animal cap; moving an animal takes its calf along', () => {
+  const { park, zoo } = startPark(1, 6), reg = habitatRegion(park);
+  const mum = zoo.animals.find((a) => zoo.animals.some((b) => b.mum === a.id));
+  const g = Z.moveTo(park, zoo, mum, reg);
+  assert.ok(g.length >= 2 && g.every((a) => a.region === reg));
+  for (let k = 0; k < 20; k++) Z.arrive(park, zoo, 'warthog', reg);
+  assert.equal(zoo.animals.length, MAX_ANIMALS);
+});
+
+test('care bot: animals given what they need stay healthy for days', () => {
+  for (const seed of [1, 7]) {
+    const { out } = botRun({ cared: true, days: 5, seed });
+    for (const [sp, r] of Object.entries(out)) {
+      assert.ok(r.lowest > 0.85, `seed ${seed}: ${sp} health fell to ${r.lowest}`);
+      assert.ok(r.everLow > 0.6, `seed ${seed}: ${sp} health dipped to ${r.everLow}`);
+      assert.ok(r.mood > 0.45, `seed ${seed}: ${sp} mood ${r.mood}`);
+    }
+  }
+});
+
+test('care bot: neglected animals (cramped, no water, no shade) decline', () => {
+  const { out } = botRun({ cared: false, days: 4, seed: 1 });
+  for (const [sp, r] of Object.entries(out)) {
+    assert.ok(r.health < 0.5, `${sp} health ${r.health}`);
+    assert.ok(r.worst.space < 0.4, `${sp} space ${r.worst.space}`);
+  }
 });
 
 test('the camera clamps to the park and zooms about the finger', () => {
@@ -189,20 +334,28 @@ test('the save round-trips the park and herd, and rejects junk', () => {
   const park = G.makePark(7), f = freeTile(park);
   G.place(park, 'path', G.lineCells(f, { x: f.x + 2, y: f.y }));
   G.place(park, 'trough', [{ x: f.x, y: f.y + 2 }]);
-  const herd = H.makeHerd(park, habitatRegion(park), 1);
+  const zoo = Z.makeZoo(9);
+  park.time = 0;
+  Z.startHerd(park, zoo, habitatRegion(park), 6);
   const mem = new Map(), storage = { getItem: (k) => mem.get(k) ?? null, setItem: (k, v) => mem.set(k, v) };
-  S.store(storage, { park: G.parkToSave(park), herd: H.herdToSave(herd), time: 12, cam: { x: 1, y: 2, z: 1 }, settings: { calm: true } });
+  S.store(storage, { park: G.parkToSave(park), animals: Z.zooToSave(zoo), time: 12, cam: { x: 1, y: 2, z: 1 }, settings: { calm: true } });
   const s = S.load(storage);
   assert.equal(s.v, S.SAVE_VERSION);
   const p2 = G.parkFromSave(s.park);
   assert.deepEqual(p2.build, park.build);
   assert.equal(p2.money, park.money);
-  const h2 = H.herdFromSave(p2, s.herd);
-  assert.deepEqual(h2.animals.map((a) => a.name), herd.animals.map((a) => a.name));
+  const z2 = Z.zooFromSave(s.animals);
+  assert.deepEqual(z2.animals.map((a) => [a.name, a.species, a.mum]), zoo.animals.map((a) => [a.name, a.species, a.mum]));
   assert.equal(s.settings.calm, true);
   // an old save with no version migrates; junk is refused
   mem.set(S.SAVE_KEY, JSON.stringify({ park: { seed: 7, money: 5, builds: [] } }));
   assert.equal(S.load(storage).park.money, 5);
+  // a v1 (phase 1) save's zebra herd becomes animals with a species
+  mem.set(S.SAVE_KEY, JSON.stringify({ v: 1, park: { seed: 7, money: 5, builds: [] }, herd: [{ id: 1, name: 'Doti', x: 10, y: 10, thirst: 0.5 }, { id: 2, name: 'Kito', x: 12, y: 10, foal: true }] }));
+  const old = S.load(storage);
+  assert.equal(old.v, 2);
+  assert.deepEqual(old.animals.map((a) => [a.species, a.calf, a.thirst, a.health]), [['zebra', false, 0.5, 1], ['zebra', true, 1, 1]]);
+  assert.equal(Z.zooFromSave(old.animals).animals.length, 2);
   mem.set(S.SAVE_KEY, '{nope'); assert.equal(S.load(storage), null);
   mem.set(S.SAVE_KEY, JSON.stringify({ v: 99, park: { seed: 1, builds: [] } })); assert.equal(S.load(storage), null);
 });

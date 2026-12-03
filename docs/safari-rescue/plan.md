@@ -289,9 +289,37 @@ giving the owner the URL to try.
     terrain is cached in 8x8-tile chunks per zoom level (`scenery.js`);
     anything that changes (trails, fences, grass sway, glints) is drawn live.
 
+- **From phase 2, for phase 3.**
+  - Animals: `animals.js` and `SPECIES` in `data.js` (see design.md's
+    "Phase 2 build notes"). Everything about a species is in its row; a new
+    species needs a row, a rig module on `rig.js` and an entry in
+    `beasts.js`. `MAX_ANIMALS` is 40.
+  - Arrivals are a free button in the Animals tab for now ("New arrivals":
+    pick a species, then tap a closed habitat). Phase 3 should give them a
+    price, and phase 4 replaces most of them with rescues.
+  - Health never reaches zero (it stops at `NEEDS.floor`); design.md says
+    a very sick animal goes to the vet hut and the park loses reputation.
+    That needs the vet hut and reputation (phases 3-4).
+  - Feeders are refilled by hand from the feeder card. Keepers (phase 3)
+    should do the rounds; the bot refills them each morning.
+  - Visitor appeal per species is in `SPECIES[id].appeal`, unused so far.
+    Visitors should notice behaviour (a spraying elephant, necking
+    giraffes, a calf), not only species.
+  - The care bot (`scripts/safari-rescue-bot.mjs`) builds a good and a
+    cramped, bare habitat for each species and runs them for days; the
+    tests check cared-for animals stay above 0.85 health and neglected ones
+    fall below 0.5. Extend it with visitors and money in phase 3.
+  - Performance: 40 animals of all five species in view ran at the same
+    frame time as 18 in headless Chromium at 2x (software rendering, so
+    slower than a phone). Animal sprites are made once per species, age
+    and zoom (`warmSprites`).
+  - Loose ends: the warthog's portrait is cropped slightly on the right;
+    habitats have no names you can change yet ("Habitat 2", ...).
+
 ## Progress
 
 | Phase | Session | PR | Version | Try it |
 | --- | --- | --- | --- | --- |
 | Plan | 2026-12-03 | #216 | (none) | (no build) |
 | 1. Design and phone prototype | 2026-12-03 | #217 | (preview) | [/games/safari-rescue/next/](https://arcade.krishnabuilds.dev/games/safari-rescue/next/) |
+| 2. The animals come alive | 2026-12-03 | #218 | (preview) | [/games/safari-rescue/next/](https://arcade.krishnabuilds.dev/games/safari-rescue/next/) |

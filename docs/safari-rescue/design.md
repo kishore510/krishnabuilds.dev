@@ -283,3 +283,60 @@ missions are this game's own mechanic.
   Stances: stand, graze, drink, alert, groom; one-shot idles: tail flick,
   head toss, ear twitch, weight shift, body shake, look round; springs on
   tail and ears.
+
+## Phase 2 build notes
+
+- **Files:** `herd.js` is gone. `animals.js` is the species-driven animal
+  sim (pure): `makeZoo`, `arrive` (a group: adults, the first a mother, and
+  calves), `startHerd`, `moveTo` (an animal and its calves), `stepZoo(park,
+  zoo, dt, sky)`, `startle`, `problems` (pins), `advice`, `mood`, and the
+  save pair `zooToSave` / `zooFromSave`. `sky.js` is the clock and weather
+  (pure): `skyAt(time, seed)` gives the day, time of day, season, weather,
+  heat, rain, cloud, wind, the sun's shadow and the light to multiply over
+  the scene. `rig.js` is the shared rig (part sprites, two-bone IK legs,
+  gait tables: walk, pace, trot, gallop, rotary, amble; stance table;
+  springs; hooks for each species' own parts). `zebra.js`, `elephant.js`,
+  `giraffe.js`, `warthog.js`, `rhino.js` hold each species' proportions
+  (adult and calf), stances, gaits and extra parts (trunk, tusks, ossicones,
+  horns, warts and so on). `beasts.js` picks the right one for drawing and
+  portraits.
+- **Species table** (`SPECIES` in `data.js`): speeds, strides, need rates,
+  what each eats (`graze`, `browse`, `feeder`, `dig`) and how it cools
+  (`shade`, `pool`, `wallow`), space per animal, company range, fence,
+  arrival group, social habit (`groom`, `neck`, `dust`, `kneel`, `rub`),
+  names and hit box. The numbers follow the species table above.
+- **Needs** (`NEEDS`): hunger and thirst drain (thirst faster in the heat
+  and when running); shade drains in the sun and recovers in shade, mud, a
+  pool spray, at night and in rain; space and company drift towards what
+  the habitat gives (tiles against `space` per animal, the group's size
+  against `company`; a fence too weak for the species caps space). Health
+  falls while a need sits under `low` and recovers while the weakest two
+  average over `well`. Mood is the weakest two, capped by health. Health
+  stops at `floor` (0.02): the vet hut that takes sick animals comes later.
+- **Behaviour,** in order: very ill animals lie down (in shade if they can);
+  calves stay at their mother's heel and nurse while she eats or drinks (a
+  hungry or thirsty calf, or one that has lost her, fends for itself);
+  thirst; heat (each species' `cool` list in order); food; social habits;
+  wandering with the group. A startle makes everything near bolt, the
+  closest first.
+- **Habitats** now know their water, shade (trees, planted trees from half
+  grown, shelters), browse, feeders, wallows, pools, rubbing rocks, grass,
+  fence kinds and how much room their animals need (`habitatInfo`, kept in
+  `zoo.hab` for regions with animals). Pins come from `problems()`: one per
+  group, the worst first, shown only after a problem lasts `pinAfter`
+  seconds; empty feeders get their own.
+- **Builds:** strong and tall fences, pool, mud wallow, hay and browse
+  feeders (each holds 1 and empties as animals eat; Refill costs $40 / $60),
+  shade trees (grow over two days), shelter and rocks, at the costs in the
+  table above. The tray has three pages: Trails & fences, Water & food,
+  Shade & play.
+- **Sky:** a game day is 150 sim seconds; a park opens at 7am. Seasons of
+  12 days, dry then wet; each day's weather is drawn from the season's odds
+  by seed (clear, hazy, hot, cloudy, showers, storm). The scene gets a warm
+  dawn and dusk, a blue night with fireflies, cloud shadows, rain, heat
+  shimmer, birds; shadows follow the sun. Sound: wind, rain and water beds,
+  birds (a chorus at dawn), doves, cicadas in the heat, crickets and frogs
+  at night, and each species' call.
+- **Save** is `v: 2`: `animals` (species, calf, mother, the six needs)
+  replaces `herd`, and objects keep their feeder fill and planting time.
+  A `v: 1` save migrates its zebras.
