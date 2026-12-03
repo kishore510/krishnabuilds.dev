@@ -471,3 +471,14 @@ landing page already carries it. `game-embed.js` takes `data-guide="off"`
 to leave it out; Drumfront and Jungle Runner use it now, and every refresh
 adds it (rule in `docs/arcade-refresh.md`). Games not yet refreshed keep the
 link until their turn.
+
+## 2026-12-03 — Arcade: Fin Dash rebuilt as modules
+
+Fin Dash was rebuilt from a portrait flap game with Easy/Hard into a
+landscape one-tap swimmer: ten dives through five reef zones, stars,
+Riptide replays, open water and a daily dive, fish to unlock and upgrades.
+It follows the Drumfront / Jungle Runner layout (`index.html` + `style.css`
++ ES modules in `games/fin-dash/js/`, no build step), with the run rules in
+a pure `reef.js` tested by `scripts/fin-dash.test.mjs`. Fairness comes from
+a safe lane that every pattern is built around, moved only as far as the
+fish can climb or sink in the time available.

@@ -51,7 +51,7 @@ assets/site-links.js          — link home + app switcher (bar on the landing p
 assets/version.js             — single source of truth for the displayed version string
 _redirects                    — 301s so each page has one address for search engines (`/games/<slug>/index.html` → `/games/<slug>/`, `/index.html` → `/`); link to folders, never to `index.html`
 assets/art/<slug>.svg         — optional card pictures for the landing page (see "Card art")
-games/fin-dash/index.html     — Fin Dash (canvas, single-tap flap physics)
+games/fin-dash/              — Fin Dash (canvas one-tap swimmer through five reefs, landscape fullscreen; index.html, style.css and ES modules in js/; see "Fin Dash notes")
 games/burrow-bash/index.html  — Burrow Bash (DOM/CSS game, no canvas)
 games/air-hockey/index.html   — Air Hockey (canvas, drag-controlled mallet vs. tunable-difficulty AI)
 games/jungle-runner/         — Jungle Runner (canvas side-scrolling runner, landscape fullscreen; index.html, style.css and ES modules in js/; see "Jungle Runner notes")
@@ -111,7 +111,7 @@ of truth, and `README.md` lists all 40 with their folders and taglines.
 4. Add a bare `data-kb-play` attribute to whichever button actually begins
    a play — the button that's initially labelled "Start"/"Play" and gets
    relabelled "Play Again"/"Retry" for replays (every game follows this
-   reuse pattern; see e.g. `games/fin-dash/index.html`'s `easyBtn`/`hardBtn`
+   reuse pattern; see e.g. `games/fin-dash/index.html`'s `briefGo`/`resRetry`
    or `games/castle-hold/index.html`'s `startBtn`). `game-embed.js` listens
    for clicks on `[data-kb-play]` to ping the play-count API — without this
    attribute a game's plays silently never get counted (page-load alone
@@ -130,7 +130,7 @@ That's the whole process for a new game.
 `game-embed.js`'s nav bar (top) and support link (bottom) take real
 layout space rather than floating transparently over the game. Any game
 that sizes its play area against `window.innerHeight` — a `<canvas>` via
-`fitCanvas()` (Fin Dash) or a plain sized `<div>` via an equivalent
+`fitCanvas()` (Brick Breaker) or a plain sized `<div>` via an equivalent
 `fitField()` (Burrow Bash) — **must** reserve room for both or they'll
 encroach on the game on mobile. The embed script publishes both measured
 heights once it's actually in the DOM (it loads after the game's own
@@ -146,7 +146,7 @@ inline script, so the game can't assume these are known at first paint):
   set (and again on resize) — listen for it and re-run your fit function,
   since the real heights aren't known until after your first fit call.
 
-Both `games/fin-dash/index.html` (canvas) and `games/burrow-bash/index.html`
+Both `games/brick-breaker/index.html` (canvas) and `games/burrow-bash/index.html`
 (DOM) implement this the same way: a fixed logical size (e.g. 360x480),
 a fit function that computes `scale = min(innerWidth/W, availH/H)` and
 sets the play area's pixel width/height from it, and a shared
@@ -1020,6 +1020,64 @@ characters, names, art and music.
 - **Testing:** `node --test scripts/jungle-runner.test.mjs` (in the
   package's test script). `window.jungleRunner` exposes `app`, `S`, `SAVE`,
   `begin(mode, i, wild)`, `press`, `release`, `openMap`, `openBrief`.
+
+## Fin Dash notes
+
+A one-tap swimmer (`games/fin-dash/`, rebuilt in 1.89.0; the July version
+was a portrait flap game with Easy/Hard). Same layout as Jungle Runner:
+`index.html` + `style.css` + ES modules in `js/`, no build step. Original
+fish, names, art and music.
+
+- **Files (`js/`):** `data.js` (every tuning table, pure), `reef.js` (run
+  rules: seeded course generator, swim physics, hazards, pearls, stars;
+  pure, tested by `scripts/fin-dash.test.mjs`), `audio.js` (synth, sfx,
+  song scheduler, an under-water lowpass on the music), `songs.js` (a song
+  per zone plus the title), `gfx.js`, `rig.js` (the fish's spring rig,
+  patterns and faces), `scenery.js` (cached parallax layers per zone,
+  surface, seabed, weather, map), `foes.js` (gates, urchins, jellies,
+  puffers, eels, currents, pickups, finish line), `fx.js`, `save.js`,
+  `world.js` (runs a course, turns its events into sound and pictures, HUD),
+  `ui.js` (DOM screens), `main.js` (layout, loop, input, test handle).
+- **Rules (`reef.js`):** a fixed 1/120 s step. `newRun(spec, opts)`,
+  `press(run)` (a tap sets `vy` to `PHYS.swimV`), `step(run, dt)`; read
+  `run.events`. Gravity with linear drag gives a terminal sink speed; the
+  surface and seabed are soft walls (the seabed bounces, no damage). Three
+  hearts (four with the upgrade), `invuln` after a hit, a knock away from
+  the hazard. Magnet shell, Bubble (absorbs one hit) and Surge (faster,
+  smashes hazards) are power-ups.
+- **Fairness:** every pattern is built around a safe lane (`c.lanes`), and
+  each lane's height is picked within reach of the last: up to
+  `PHYS.climb` px/s higher, or `sinkIn(t)` lower (the sink from rest, times
+  `sinkSafe`). Patterns are spaced by `speed * react`, speed has a hard cap
+  (`ENDLESS.speedMax`), and hazards that move (jelly bob, puffer swell, eel
+  lunge) are checked at their worst case. The tests check the lane is
+  always open, its moves are reachable, and bots: a careful bot clears all
+  ten dives plus Riptide with at most one hit, a 0.75 bot finishes dives
+  1-4, a 0.5 bot loses most of dives 7-10.
+- **Content (`data.js`):** `HAZ` (gate, urchin, jelly, puffer, eel,
+  current), `HINTS` (once per hazard type, with slow-mo), `ZONES` (palette,
+  gate style, weather, song; the trench is dark), `DIVES` (10: length,
+  speed range, `gap` range, `react`, `squeeze` (how often a second hazard
+  narrows the lane from the other side), hazard `mix`, power-ups, seed),
+  `PEARL_GOAL` and stars (finish, 75% of pearls, no hits), `RIPTIDE`
+  replays, `ENDLESS` (open water through every zone) / `DAILY`
+  (date-seeded, streak bonus), `POWERS`, `UPGRADES`, `FISH` (7).
+- **Music:** each zone's song plays through a lowpass and reverb, speeds up
+  with the run (`setTempo`) and adds layers with flow (0-3, built by
+  clearing hazards without a hit; near misses count extra).
+- **Input:** tap anywhere (pointerdown on the stage), Space / Up / W / X /
+  Enter swim, P / Escape pause, M mute.
+- **Chrome:** `data-fullscreen="landscape"` and `data-guide="off"`, with
+  the upright `#rotateHint` start screen; while playing,
+  `kbSetChromeHidden(true)` and `body.playing`.
+- **Storage:** `localStorage` `finDashSave` (pearls, stars per dive,
+  Riptide clears, endless best, daily streak, fish, upgrades, settings,
+  hints seen; validated in `save.js`, which carries over the old
+  `finDashBest_easy|hard` and `finDashMuted` session keys once).
+- **Testing:** `node --test scripts/fin-dash.test.mjs` (in the package's
+  test script). `window.finDash` exposes `app`, `S`, `SAVE`, `R`, `A`,
+  `DIVES`, `ZONES`, `begin(mode, i, riptide)`, `openBrief`, `openMap`,
+  `openShop`, `tap`. Nothing in the game uses it.
 
 ## Mobile-first constraints learned the hard way
 
