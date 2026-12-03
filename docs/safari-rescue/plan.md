@@ -294,4 +294,4 @@ giving the owner the URL to try.
 | Phase | Session | PR | Version | Try it |
 | --- | --- | --- | --- | --- |
 | Plan | 2026-12-03 | #216 | (none) | (no build) |
-| 1. Design and phone prototype | 2026-12-03 | #PR | (preview) | [/games/safari-rescue/next/](https://arcade.krishnabuilds.dev/games/safari-rescue/next/) |
+| 1. Design and phone prototype | 2026-12-03 | #217 | (preview) | [/games/safari-rescue/next/](https://arcade.krishnabuilds.dev/games/safari-rescue/next/) |
