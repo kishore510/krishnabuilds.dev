@@ -1,56 +1,62 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 92" width="240" height="92">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#1a1710"/>
-      <stop offset="0.55" stop-color="#4a3320"/>
-      <stop offset="1" stop-color="#c9853a"/>
+      <stop offset="0" stop-color="#1f3318"/>
+      <stop offset="0.55" stop-color="#3f6a2c"/>
+      <stop offset="1" stop-color="#7cc45a"/>
     </linearGradient>
     <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" stop-color="#ffb703" stop-opacity="0.4"/>
-      <stop offset="1" stop-color="#ffb703" stop-opacity="0"/>
+      <stop offset="0" stop-color="#ffd166" stop-opacity="0.38"/>
+      <stop offset="1" stop-color="#ffd166" stop-opacity="0"/>
     </radialGradient>
-    <pattern id="brick" width="10" height="6" patternUnits="userSpaceOnUse">
-      <path d="M0 .5H10M5 .5V3.5M0 3.5H10M0 3.5V6.5" stroke="#2a2a30" stroke-opacity="0.55" stroke-width="0.8" fill="none"/>
+    <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">
+      <path d="M16 0H0V16" fill="none" stroke="#fff7e8" stroke-width="1"/>
     </pattern>
   </defs>
   <rect width="240" height="92" fill="url(#bg)"/>
-  <ellipse cx="148" cy="44" rx="50" ry="30" fill="url(#glow)"/>
-  <!-- ground and the dirt path -->
-  <rect y="78" width="240" height="14" fill="#241a10" fill-opacity="0.6"/>
-  <path d="M0 78.5H240" stroke="#f4e8d0" stroke-opacity="0.2"/>
-  <path d="M96 84 Q140 80 240 84" fill="none" stroke="#7a5a34" stroke-width="5" stroke-linecap="round"/>
-  <!-- the gate you hold -->
-  <g>
-    <rect x="62" y="40" width="13" height="40" fill="#4a4a52"/>
-    <rect x="84" y="40" width="13" height="40" fill="#4a4a52"/>
-    <rect x="62" y="40" width="35" height="40" fill="url(#brick)"/>
-    <path d="M62 40 V35 H65 V38 H68 V35 H71 V38 H75 V35 M84 35 V38 H87 V35 H90 V38 H93 V35 H97 V40" fill="none" stroke="#4a4a52" stroke-width="3" stroke-linejoin="miter"/>
-    <path d="M75 80 V56 Q79.5 50 84 56 V80Z" fill="#c9853a"/>
-    <path d="M77 60 V80 M80 54 V80 M82 60 V80" stroke="#7a4a1e" stroke-width="1"/>
-    <path d="M68.5 35 V22" stroke="#2a2018" stroke-width="1.4"/>
-    <path d="M69 22 L78 25 L69 28Z" fill="#e6543b"/>
+  <rect width="240" height="92" fill="url(#grid)" opacity="0.1"/>
+  <ellipse cx="120" cy="54" rx="64" ry="34" fill="url(#glow)"/>
+  <!-- the wall along the bottom, with a gate -->
+  <g stroke="#2a0f2c" stroke-width="2">
+    <rect x="40" y="70" width="160" height="22" fill="#d8cbb6"/>
+    <path d="M40 70V65H50V70M60 70V65H70V70M80 70V65H90V70M150 70V65H160V70M170 70V65H180V70M190 70V65H200V70" fill="#d8cbb6"/>
+    <path d="M110 92V78Q120 70 130 78V92Z" fill="#8a5a33"/>
   </g>
-  <!-- trebuchet, arm just let go -->
-  <g stroke-linecap="round" stroke-linejoin="round">
-    <path d="M104 78 L116 56 L128 78" fill="none" stroke="#6b4a2b" stroke-width="4"/>
-    <path d="M102 78 H130" stroke="#4a3320" stroke-width="4"/>
-    <path d="M108 70 H124" stroke="#4a3320" stroke-width="2.5"/>
-    <path d="M103 69 L134 34" stroke="#7a5a24" stroke-width="3.6"/>
-    <path d="M134 34 L141 33" stroke="#f4e8d0" stroke-opacity="0.6" stroke-width="1"/>
-    <rect x="97" y="65" width="11" height="10" rx="1.5" fill="#5a5a5a" stroke="#2a2a30" stroke-width="1"/>
-    <circle cx="116" cy="56" r="2.4" fill="#2a2018"/>
+  <path d="M40 80H110M130 80H200" stroke="#2a0f2c" stroke-opacity="0.25" stroke-width="1.5"/>
+  <!-- the host's plan: a dashed arrow ending in a strike mark on the gate -->
+  <path d="M150 34 Q142 50 128 62" fill="none" stroke="#ff4d6d" stroke-width="3" stroke-dasharray="5 4" stroke-linecap="round"/>
+  <path d="M124 66 L129 57 L133 64Z" fill="#ff4d6d" stroke="#2a0f2c" stroke-width="1.2"/>
+  <!-- a raider, horned helm, crimson -->
+  <ellipse cx="156" cy="40" rx="9" ry="3" fill="#000" opacity="0.25"/>
+  <g stroke="#2a0f2c" stroke-width="2" stroke-linejoin="round">
+    <rect x="149" y="24" width="14" height="15" rx="4" fill="#d62839"/>
+    <circle cx="156" cy="20" r="6.5" fill="#c98d6a"/>
+    <path d="M149.5 19Q156 11 162.5 19Z" fill="#3d2b3d"/>
+    <path d="M150 17Q145 13 146 9Q149 13 152 15M162 17Q167 13 166 9Q163 13 160 15" fill="#f4e3c1"/>
+    <path d="M165 34L172 22" stroke-width="2.5"/>
   </g>
-  <!-- stone in flight toward a soldier on the path -->
-  <path d="M136 32 Q156 18 168 52" fill="none" stroke="#f4e8d0" stroke-opacity="0.55" stroke-width="1.6" stroke-dasharray="2 4" stroke-linecap="round"/>
-  <circle cx="161" cy="30" r="4.5" fill="#5a5a5a" stroke="#2a2a30" stroke-width="1"/>
-  <circle cx="159.8" cy="28.8" r="1.4" fill="#f4e8d0" fill-opacity="0.5"/>
-  <g transform="translate(172 72)">
-    <ellipse cy="10" rx="7" ry="1.8" fill="#000" fill-opacity="0.3"/>
-    <path d="M-3 9 L-2 2 M3 9 L2 2" stroke="#4a1a12" stroke-width="2.4" stroke-linecap="round"/>
-    <rect x="-4.5" y="-6" width="9" height="9" rx="2" fill="#8a3a2a"/>
-    <circle cy="-9.5" r="3.6" fill="#e8c9a8"/>
-    <path d="M-4 -10.5 Q0 -15.5 4 -10.5Z" fill="#5a5a5a"/>
-    <path d="M-7 -14 V6" stroke="#6b4a2b" stroke-width="1.6" stroke-linecap="round"/>
-    <path d="M-7 -14 L-8.5 -18 L-5.5 -18Z" fill="#c9c9c9"/>
+  <!-- the stone in flight, landing on a reticle where the raider is going -->
+  <path d="M84 60 Q100 6 124 46" fill="none" stroke="#ffd166" stroke-width="2.5" stroke-dasharray="4 5" stroke-linecap="round"/>
+  <circle cx="108" cy="27" r="6" fill="#8d8a9c" stroke="#2a0f2c" stroke-width="2"/>
+  <circle cx="106" cy="25" r="1.8" fill="#fff7e8"/>
+  <g fill="none" stroke-width="2.5">
+    <circle cx="136" cy="50" r="9" stroke="#2a0f2c" stroke-width="5"/>
+    <circle cx="136" cy="50" r="9" stroke="#ffd166"/>
+    <path d="M136 37V43M136 57V63M123 50H129M143 50H149" stroke="#ffd166"/>
+  </g>
+  <!-- your trebuchet behind the wall -->
+  <ellipse cx="80" cy="66" rx="14" ry="3" fill="#000" opacity="0.25"/>
+  <g stroke="#2a0f2c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M70 65L80 44L90 65" fill="none" stroke="#8a5a33" stroke-width="4"/>
+    <path d="M70 65L80 44L90 65" fill="none" stroke-width="1"/>
+    <path d="M80 44L92 30" stroke="#b07a45" stroke-width="3.5"/>
+    <rect x="72" y="46" width="9" height="9" rx="1.5" fill="#5a5560" transform="rotate(-20 76 50)"/>
+    <circle cx="80" cy="44" r="2.5" fill="#ffd166"/>
+  </g>
+  <!-- a blue squad on the wall -->
+  <g stroke="#2a0f2c" stroke-width="2">
+    <rect x="171" y="52" width="11" height="12" rx="3" fill="#2f9fd8"/>
+    <circle cx="176.5" cy="48" r="5" fill="#f2c89b"/>
+    <path d="M171.5 47Q176.5 40 181.5 47Z" fill="#cfd8e3"/>
   </g>
 </svg>
