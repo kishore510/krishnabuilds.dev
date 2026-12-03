@@ -8,7 +8,7 @@
 // Behaviour is the readout: thirsty animals walk to water, hot ones rest in
 // shade or wallow, stressed ones pace the fence with their ears back and
 // bunch up, sick ones droop and lag, and at night most lie down.
-import { TILE, SPECIES, NEEDS, DAY_SECONDS, MAX_ANIMALS } from './data.js';
+import { TILE, SPECIES, NEEDS, DAY_SECONDS, MAX_ANIMALS, WEAR } from './data.js';
 import { rng, walkable, tileOf, habitatInfo, idx, center, growth, inMap, barrier } from './grid.js';
 
 export const ACT_LEN = { flick: 0.9, toss: 1.1, twitch: 0.5, shift: 3.5, shake: 0.9, look: 2.6, flap: 2.6, sniff: 1.8, groom: 4, neck: 5, dust: 4.5, rub: 4 };
@@ -126,6 +126,7 @@ export function sync(park, zoo) {
     if (sp.food.includes('browse')) h.browsers += sp.hunger * (sp.food.includes('graze') ? 0.4 : 1);
   }
   for (const h of zoo.hab.values()) {
+    h.worn = h.fenceTiles.filter((i) => park.wear[i] >= WEAR.worn).length;
     h.shadeSet = new Set(h.shade.map((s) => s.i));
     h.wallowSet = new Set(h.wallow.map((s) => s.i));
     h.edge = h.tiles.filter((i) => { const x = i % park.w, y = (i / park.w) | 0; return [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => inMap(park, x + dx, y + dy) && barrier(park, idx(park, x + dx, y + dy))); });
@@ -136,8 +137,9 @@ function nearestWalkable(park, x, y) {
   return null;
 }
 
-// Is a fence round this habitat too weak for the species?
+// Is a fence round this habitat too weak for the species (or worn)?
 export function fenceOk(h, species) {
+  if (h.worn) return false;
   const need = SPECIES[species].fence, f = h.fence;
   if (need === 'strong') return !f.standard && !f.tall;
   if (need === 'tall') return !f.standard;
@@ -471,6 +473,7 @@ export function stepZoo(park, zoo, dt, sky) {
     }
     if (a.state !== 'walk' && a.state !== 'run' && a.st > a.dur) choose(park, zoo, a, sky);
   }
+  wearFences(park, zoo, dt);
   // keep a little space between bodies
   const as = zoo.animals;
   for (let i = 0; i < as.length; i++) for (let j = i + 1; j < as.length; j++) {
@@ -486,6 +489,44 @@ export function stepZoo(park, zoo, dt, sky) {
       if (okAt(park, b, bx, by)) { b.x = bx; b.y = by; }
     }
   }
+}
+
+// Fences round lived-in habitats wear down: faster with elephants or rhinos
+// leaning on them, or stressed animals pacing. A worn fence feels unsafe
+// (fenceOk fails) until a ranger mends it, or you do from its card.
+function wearFences(park, zoo, dt) {
+  const d = dt / DAY_SECONDS;
+  for (const h of zoo.hab.values()) {
+    if (h.open || !h.fenceTiles.length) continue;
+    const as = zoo.animals.filter((a) => a.region === h.region);
+    if (!as.length) continue;
+    const heavy = as.some((a) => !a.calf && (a.species === 'elephant' || a.species === 'rhino'));
+    const stress = as.reduce((s, a) => s + Math.min(1, a.stress), 0) / as.length;
+    const rate = (WEAR.base + (heavy ? WEAR.heavy : 0) + WEAR.stress * stress) * d;
+    let worn = 0;
+    for (const i of h.fenceTiles) {
+      const k = 0.5 + ((Math.imul(i, 2654435761) >>> 0) % 1000) / 1000; // some stretches wear first
+      park.wear[i] = Math.min(1, park.wear[i] + rate * k);
+      if (park.wear[i] >= WEAR.worn) worn++;
+    }
+    h.worn = worn;
+  }
+}
+// Mend the fence at tile i and the worn stretch joined to it; returns tiles mended.
+export function mend(park, i, min = 0.2) {
+  const q = [i], seen = new Set(q);
+  let n = 0;
+  while (q.length) {
+    const j = q.pop(), x = j % park.w, y = (j / park.w) | 0;
+    if (park.wear[j] > 0) { park.wear[j] = 0; n++; }
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+      const k = idx(park, x + dx, y + dy);
+      if (!inMap(park, x + dx, y + dy) || seen.has(k)) continue;
+      seen.add(k);
+      if (park.wear[k] >= min && barrier(park, k) && park.terrain[k] !== 3) q.push(k);
+    }
+  }
+  return n;
 }
 
 // ---------- reading the animals ----------
@@ -507,6 +548,7 @@ export function advice(park, zoo, a, sky) {
   const h = zoo.hab.get(a.region), sp = SPECIES[a.species];
   if (!h) return '';
   if (h.open) return 'This ground is open: close the fence ring.';
+  if (h.worn) return 'A fence here is worn: a ranger mends it, or tap the fence to repair it.';
   if (!fenceOk(h, a.species)) return `${cap(sp.plural)} need ${sp.fence === 'strong' ? 'strong' : 'tall'} fence all round.`;
   if (!h.drink.length) return 'No water here: build a trough or pool.';
   if (sp.food.includes('browse') && !sp.food.includes('graze') && !h.browse.some((s) => browseLive(park, s))) return 'Nothing to browse: plant trees or a browse feeder.';
@@ -543,7 +585,7 @@ export function problems(park, zoo, dt, sky) {
       const worstOf = (k) => group.reduce((m, a) => (a[k] < m[k] ? a : m), group[0]);
       const avg = (k) => group.reduce((s, a) => s + a[k], 0) / group.length;
       raise('nowater', !h.drink.length, { a: group[0], col: 'bad', glyph: 'drop', label: 'No water!' });
-      raise('fence', !fenceOk(h, species), { a: group[0], col: 'story', glyph: 'fence', label: `${sp.fence === 'tall' ? 'Tall' : 'Strong'} fence needed` });
+      raise('fence', !fenceOk(h, species), h.worn ? { a: group[0], col: 'bad', glyph: 'fence', label: 'Fence worn' } : { a: group[0], col: 'story', glyph: 'fence', label: `${sp.fence === 'tall' ? 'Tall' : 'Strong'} fence needed` });
       const health = worstOf('health');
       raise('health', health.health < NEEDS.sick, { a: health, ...PIN.health, label: `${health.name} unwell` });
       for (const k of ['thirst', 'hunger', 'shade', 'space', 'company']) {

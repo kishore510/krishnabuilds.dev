@@ -1,7 +1,7 @@
 // The save: one versioned object in localStorage, checked and migrated on
 // load. Pure apart from the storage passed in.
 export const SAVE_KEY = 'safariSanctuarySave';
-export const SAVE_VERSION = 2;
+export const SAVE_VERSION = 3;
 
 export const DEFAULT_SETTINGS = { calm: false, muted: false };
 
@@ -17,7 +17,15 @@ export function migrate(raw) {
     delete s.herd;
     s.v = 2;
   }
-  // (the next format change goes here: if (s.v === 2) { ...; s.v = 3; })
+  // v2 -> v3 (phase 3): the books (`econ`), the staff and which start it
+  // was (`mode`); fences get wear. A v2 park opens with fresh books, no
+  // staff, and its money as it was.
+  if (s.v === 2) {
+    s.econ = null; s.staff = []; s.mode = 'park';
+    if (s.park && typeof s.park === 'object') s.park = { ...s.park, wear: [] };
+    s.v = 3;
+  }
+  // (the next format change goes here: if (s.v === 3) { ...; s.v = 4; })
   if (s.v !== SAVE_VERSION) return null;
   return s;
 }
@@ -29,13 +37,16 @@ export function validate(s) {
   if (!park || !Number.isInteger(park.seed) || !Array.isArray(park.builds)) return null;
   return {
     v: SAVE_VERSION,
-    park: { seed: park.seed, money: num(park.money, 0), builds: park.builds.filter(Number.isInteger), objects: Array.isArray(park.objects) ? park.objects.filter((o) => o && Number.isInteger(o.x) && Number.isInteger(o.y) && typeof o.kind === 'string') : [] },
+    park: { seed: park.seed, money: num(park.money, 0), builds: park.builds.filter(Number.isInteger), wear: Array.isArray(park.wear) ? park.wear.filter(Number.isInteger) : [], objects: Array.isArray(park.objects) ? park.objects.filter((o) => o && Number.isInteger(o.x) && Number.isInteger(o.y) && typeof o.kind === 'string') : [] },
     animals: Array.isArray(s.animals) ? s.animals.filter((a) => a && Number.isFinite(a.x) && Number.isFinite(a.y) && typeof a.name === 'string' && typeof a.species === 'string' && Number.isInteger(a.id))
       .map((a) => ({ ...a, ...Object.fromEntries(['hunger', 'thirst', 'shade', 'space', 'company', 'health'].map((k) => [k, Math.min(1, Math.max(0, num(a[k], 1)))])) })) : [],
     time: Math.max(0, num(s.time, 0)),
     cam: s.cam && Number.isFinite(s.cam.x) && Number.isFinite(s.cam.y) && Number.isFinite(s.cam.z) ? { x: s.cam.x, y: s.cam.y, z: s.cam.z } : null,
     settings: { ...DEFAULT_SETTINGS, ...(s.settings && typeof s.settings === 'object' ? { calm: !!s.settings.calm, muted: !!s.settings.muted } : {}) },
     hints: s.hints && typeof s.hints === 'object' ? { ...s.hints } : {},
+    econ: s.econ && typeof s.econ === 'object' ? s.econ : null, // econFromSave checks every field
+    staff: Array.isArray(s.staff) ? s.staff.filter((p) => p && typeof p.kind === 'string').map((p) => ({ kind: p.kind, name: String(p.name || '') })) : [],
+    mode: s.mode === 'sandbox' ? 'sandbox' : 'park',
   };
 }
 

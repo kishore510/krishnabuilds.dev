@@ -9,57 +9,10 @@
 import * as G from '../games/safari-rescue/next/js/grid.js';
 import * as Z from '../games/safari-rescue/next/js/animals.js';
 import { skyAt } from '../games/safari-rescue/next/js/sky.js';
-import { SPECIES, SPECIES_ORDER, DAY_SECONDS, TOOLS } from '../games/safari-rescue/next/js/data.js';
+import { SPECIES_ORDER, DAY_SECONDS } from '../games/safari-rescue/next/js/data.js';
 
-// a w x h rectangle of dry land with no path or building on it, clear of
-// other habitats; scenery on its edge is cleared for the fence, scenery
-// inside stays (shade)
-const free = (park, x, y) => G.inMap(park, x, y) && park.terrain[G.idx(park, x, y)] !== 3 && !park.build[G.idx(park, x, y)];
-function findRect(park, w, h, taken) {
-  for (let y = 1; y + h < park.h - 1; y++) for (let x = 1; x + w < park.w - 1; x++) {
-    let ok = true;
-    for (let yy = y - 1; yy <= y + h && ok; yy++) for (let xx = x - 1; xx <= x + w && ok; xx++) if (taken.has(G.idx(park, xx, yy))) ok = false;
-    for (let yy = y; ok && yy < y + h; yy++) for (let xx = x; ok && xx < x + w; xx++) if (!free(park, xx, yy)) ok = false;
-    if (ok) { for (let yy = y - 1; yy <= y + h; yy++) for (let xx = x - 1; xx <= x + w; xx++) taken.add(G.idx(park, xx, yy)); return { x, y, w, h }; }
-  }
-  return null;
-}
-function ring(park, tool, r) {
-  const cells = [];
-  for (let k = 0; k < r.w; k++) cells.push({ x: r.x + k, y: r.y }, { x: r.x + k, y: r.y + r.h - 1 });
-  for (let k = 1; k < r.h - 1; k++) cells.push({ x: r.x, y: r.y + k }, { x: r.x + r.w - 1, y: r.y + k });
-  for (const c of cells) park.scen[G.idx(park, c.x, c.y)] = 0;
-  G.place(park, tool, cells);
-}
-// put an object at the first free spot inside the rectangle, scanning from a corner
-function put(park, tool, r, from = 'tl') {
-  const t = TOOLS[tool];
-  const xs = [...Array(r.w - 2 - t.w + 1)].map((_, k) => r.x + 1 + k), ys = [...Array(r.h - 2 - t.h + 1)].map((_, k) => r.y + 1 + k);
-  if (from.includes('r')) xs.reverse();
-  if (from.includes('b')) ys.reverse();
-  for (const y of ys) for (const x of xs) if (G.canPlace(park, tool, x, y, 1e9).ok) { G.place(park, tool, [{ x, y }]); return true; }
-  return false;
-}
-
-// Build one habitat for a species and bring a group in. Returns the group.
-export function settle(park, zoo, species, cared, taken) {
-  const sp = SPECIES[species], [na, nc] = sp.arrive, n = na + nc;
-  const area = cared ? Math.ceil(sp.space * (na + nc * 0.4) * 1.3) : Math.max(6, Math.ceil(sp.space * n * 0.25));
-  const side = Math.ceil(Math.sqrt(area)) + 2;
-  const r = findRect(park, side + (cared ? 1 : 0), side, taken);
-  if (!r) throw new Error(`no room for ${species}`);
-  ring(park, cared ? { standard: 'fence', strong: 'strong', tall: 'tall' }[sp.fence] : 'fence', r);
-  if (cared) {
-    put(park, sp.cool.includes('pool') ? 'pool' : 'trough', r, 'tl');
-    put(park, 'shelter', r, 'br');
-    if (sp.cool.includes('wallow')) put(park, 'wallow', r, 'bl');
-    if (sp.food.includes('feeder')) put(park, 'hay', r, 'tr');
-    if (sp.food.includes('browse')) { put(park, 'browse', r, 'tr'); put(park, 'browse', r, 'bl'); }
-    if (species === 'rhino') put(park, 'rocks', r, 'br');
-  }
-  const reg = park.regions.id[G.idx(park, r.x + 1, r.y + 1)];
-  return Z.arrive(park, zoo, species, reg, { origin: 'arrival' });
-}
+import { settle } from '../games/safari-rescue/next/js/sandbox.js';
+export { settle };
 
 // Run a park for `days` game days. Returns per-species health and mood.
 export function run({ cared = true, days = 4, seed = 1, species = SPECIES_ORDER, dt = 0.25 } = {}) {
