@@ -1,0 +1,285 @@
+# Safari Rescue: design
+
+The design for the sanctuary rebuild, written in phase 1. Every later phase
+reads this before building. Numbers are first guesses; phase 6 tunes them
+with bots. Where a phase finds something better, it changes this file in
+the same PR and says why.
+
+## The pitch
+
+You run a small wildlife sanctuary on the savanna. Animals arrive because you
+went out and rescued them, so every animal in the park has a story. The park
+is a tycoon-style sim (habitats, visitors, money) seen from above, with the
+animals drawn side-on and animated with care. The thing to come back for:
+your own animals living well, the next rescue call, and the next chapter.
+
+### Pillars
+
+1. **Animals first.** The best-looking, best-moving thing on screen is
+   always an animal. Behaviour tells you how it feels before any number does.
+2. **Every animal was rescued.** No shop full of animals to buy. New animals
+   come from rescues, births in the herd and, rarely, transfers in the story.
+3. **Short sessions on a phone.** A useful thing to do in two minutes, a
+   satisfying hour on a tablet. Nothing happens while the game is closed.
+4. **Kind, not grim.** Animals in trouble get better. A neglected park
+   struggles (animals droop, visitors leave, money runs short) but nothing
+   dies on screen, and it can always recover.
+
+## The loops
+
+- **Seconds:** pan, look, tap an animal, place a trough, watch the herd
+  react. Every action answers with a puff, a pop or a sound.
+- **Minutes (a day, 150 s at 1x):** needs rise and fall, keepers make
+  rounds, visitors come and go, money ticks in. Pins point at problems.
+- **A season (12 days, about 30 min at 1x):** dry then wet. The ledger
+  closes, reviews settle the star rating, the season brings its event
+  (drought, rains and green-up, a migration passing through).
+- **A rescue (2-4 min):** a call comes in, you choose to go, you play the
+  mission, the animal comes home to the vet hut, recovers, joins a habitat
+  or is released to the wild.
+- **A chapter (3-5 seasons):** goals, a briefing, a few rescues that tell
+  its story, new land or a new region at the end.
+
+## Species for the first release
+
+Five species. Each one changes how you build, not only how it looks.
+Needs are 0-1 meters; "per day" is a game day.
+
+| | Plains zebra | African bush elephant | Masai giraffe | Common warthog | Southern white rhino |
+| --- | --- | --- | --- | --- | --- |
+| Arrives | Chapter 1 (start herd) | Chapter 1 rescue (orphan calf) | Chapter 2 | Chapter 1 rescue | Chapter 2 rescue (orphan) |
+| Food | Grass (grazes tiles), hay | Grass, browse (trees), hay | Browse only (tall trees, feeder on a pole) | Grass, roots (digs), pellets | Grass (short), hay |
+| Water | Daily, trough or shore | Lots, likes a pool to spray | Daily, splays to drink, slow at it | Little, loves a mud wallow | Daily, wallows |
+| Shade | Some | Lots (overheats) | Some | Burrow or shelter | Lots, mud for sun |
+| Space per animal | 10 tiles | 30 tiles | 20 tiles, tall trees | 6 tiles | 24 tiles |
+| Company | Herd of 4+ (stressed alone) | Family of 3+ (an orphan needs a keeper at first) | Group of 3+ | Sounder of 2+ | 1-3, calm alone |
+| Fence | Standard | Strong (breaks standard) | Tall | Standard, low gaps matter (they dig under) | Strong |
+| Signature behaviours | Grooming pairs, herd startle and gallop, dust roll | Trunk spray and dust bath, calves under mum, ear flapping in heat | Splay-legged drinking, browsing high, necking (playful) | Kneeling to graze, tail up when running, mud wallow | Wallow, horn rub on rocks, calf in front of mum |
+| Visitor appeal | Medium | Very high | High | Medium (funny) | Very high |
+| Release to the wild | After 4+ healthy days | After the calf grows (story) | After 4+ healthy days | After 3+ healthy days | Rarely (protected; story) |
+
+Calves are drawn with baby proportions: big heads, long legs, short bodies,
+fluffy manes or ears, and follow their mothers (or a keeper, for orphans).
+
+### Needs and mood (phase 2 builds these)
+
+- **Hunger, thirst, shade, space, company, health.** Each falls or rises
+  over time and with what is in the habitat. Mood is the weakest two.
+- **Behaviour is the readout.** Thirsty animals walk to water; hot ones rest
+  in shade; stressed ones pace the fence, hold their ears back and bunch up;
+  sick ones droop and lag behind. A pin appears only when a need stays low.
+- **Health** falls slowly when other needs stay low and recovers with care
+  and the vet. At zero an animal is moved to the vet hut automatically (it
+  does not die), and the park takes a reputation hit.
+
+## Habitats and buildings
+
+A habitat is any area closed by fence (or by fence and water). It is
+recognised automatically: close the ring and the ground inside gets a warm
+wash and a name you can change. Animals can only be put in a closed habitat.
+
+| Build | Cost | Footprint | Notes |
+| --- | --- | --- | --- |
+| Trail | $10 | 1x1 | Visitors and staff walk trails. |
+| Fence | $15 | 1x1 | Standard. Strong fence $30 (elephant, rhino); tall $25 (giraffe). |
+| Water trough | $250 | 2x1 | Refilled by keepers. |
+| Pool | $600 | 3x2 | Elephants spray; others drink at its edge. |
+| Mud wallow | $350 | 2x2 | Warthogs and rhinos. |
+| Hay feeder | $300 | 1x1 | Grazers; keepers fill it. |
+| Browse feeder | $400 | 1x1 | A tall pole feeder for giraffes and elephants. |
+| Shade tree | $120 | 1x1 | Grows over two days. |
+| Shelter | $700 | 2x2 | Shade and rest; sick animals go here. |
+| Rocks | $80 | 1x1 | Rubbing post; enrichment. |
+| Bench | $60 | 1x1 | Visitors rest. |
+| Sign | $40 | 1x1 | Lifts the mood of visitors who read it. |
+| Viewing deck | $500 | 2x1 | On a fence line; big appeal bonus. |
+| Kiosk | $900 | 2x1 | Food and drink; you set prices. |
+| Toilets | $700 | 2x1 | |
+| Keeper hut | $800 | 2x2 | Keepers start their rounds here. |
+| Vet hut | $1,500 | 3x2 | Recovery pens; needed before the first rescue. |
+| Ranger post | $1,200 | 2x2 | Needed for rescues further out. |
+| Lodge | starts built | 3x2 | The gate and ticket office. |
+
+Removing something gives back half its cost; undo (the last 60 actions)
+gives back all of it. Building near animals startles them.
+
+## Visitors
+
+- **Arrivals** at the gate every few seconds: `base 40 a day × star rating
+  factor (0.5 at 1 star, 1.6 at 5) × season (dry 1.0, wet 0.7, migration
+  1.4) × chapter factor`, capped by trail length.
+- **Each visitor** has money ($20-80), energy, hunger, thirst, bladder and
+  a wish list (see a particular species, see a calf, see a feeding). They
+  walk the trails, stop where animals are in view, and score each sighting
+  by species appeal, distance, how happy the animal looks and whether it is
+  doing something (grooming, spraying, running).
+- **Thought bubbles** show the strongest feeling ("Saw a calf!", "Need a
+  loo", "Too pricey"). Tap a visitor to read their card.
+- **Reviews:** each visitor leaves 1-5 stars on the way out. The park's
+  star rating is the average of the last 100, nudged by reputation (rescues
+  and releases raise it; neglect lowers it).
+
+## Money: the first numbers
+
+| | |
+| --- | --- |
+| Start money | $8,000 (sandbox and chapter 1) |
+| Ticket | $18 default, $5-40; above $25 visitors start to grumble |
+| Kiosk | snack $4, drink $3 (margin 60%) |
+| Upkeep | 1% of build cost a day |
+| Food | zebra $4/day, warthog $2, giraffe $8, rhino $10, elephant $16 |
+| Wages (a day) | keeper $60, vet $110, ranger $80, guide $70 |
+| Loan | $5,000 at 8% a season, up to two |
+| Rescue | $150-400 in fuel and supplies; donations after a rescue ($200-1,500 by rating) |
+| Release | no money, a big reputation boost |
+
+A small park with 6 zebras, 2 keepers and 60 visitors a day should make
+about $400 a day before building. The ledger shows income and costs per
+season by line.
+
+## Staff
+
+- **Keepers** fill feeders and troughs, clean, and calm stressed animals.
+  Each covers a few habitats from the keeper hut.
+- **Vets** treat sick and rescued animals in the vet hut, and decide when an
+  animal is ready to release.
+- **Rangers** patrol and unlock rescues further out (one ranger post per
+  distance ring). They also fix fences.
+- **Guides** walk with visitor groups along a trail: a big boost to
+  sightings and reviews on their route.
+
+Staff are hired from the Money tab, walk the trails and can be tapped.
+
+## Rescues
+
+A banner announces a call. The briefing card shows the animal, the place,
+the time limit and the cost to go. Accept, and the map gives way to the
+mission screen (a side region of savanna seen from the same top-down
+camera). The jeep drives with a thumb stick; dust trails it and bumps throw
+it about; fuel is a soft limit.
+
+1. **Fire line (herding):** a grass fire is moving across; drive behind the
+   herd to push them through a gap toward the river. Zebras and warthogs.
+2. **Mud flats (winching):** a calf is stuck in drying mud; position the
+   jeep, run the winch, keep the line tension in the green while the calf
+   struggles. Elephants and rhinos.
+3. **Tracking:** an injured animal left a trail (prints, broken grass,
+   blood spots) that fades; follow it, find the animal, dart it from close
+   enough but not too close. Any species.
+
+Later types if they earn it: snare removal, flood island, bottle-feeding an
+orphan through its first nights.
+
+After a rescue: the jeep comes home with the animal, a fanfare, the vet
+hut. Recovery takes a few days. Then you choose: a habitat in the park, or
+release to the wild with a send-off (visitors gather, reputation rises, a
+page in the rescue story book).
+
+## Story: chapters 1-2
+
+Characters (our own): **Neema**, head ranger, practical and funny; **Dr.
+Amani Otieno**, the vet, gentle and stubborn; **Old Joseph**, who ran the
+place before you and leaves notes in the lodge.
+
+**Chapter 1: The Dry Year.** You take over Kopje Springs, a run-down
+sanctuary with a small zebra herd, one waterhole and a lodge that leaks.
+Goals: build a second trough before the waterhole shrinks, open the gate
+to visitors, build the vet hut, then the first rescue (a warthog litter
+caught by a grass fire). The drought deepens; the chapter's climax is an
+orphaned elephant calf found by the drying river, who becomes the park's
+heart ("Tembo"). Ends with the first rains.
+
+**Chapter 2: After the Rains.** Green-up brings visitors and a migration
+passing the park's edge. Neema finds snares on the boundary: rangers and the
+ranger post matter now. New land to buy across the river (riverine woodland)
+opens giraffes. The climax: a rhino calf whose mother was lost to poachers
+(told gently, off screen), the hardest rescue yet, and the question of
+whether Tembo is ready to go back to the wild.
+
+Each chapter has a briefing card, three to five goals, and two or three
+story rescues among the random calls.
+
+## Style guide
+
+- **Look.** Top-down map, side-on animals and people, bold dark outlines,
+  warm savanna palette, cream cards with hard shadows. Never isometric.
+- **Ink** `#2a0f2c` for every outline, the HUD strip and card shadows.
+- **Palette:** grass `#e8b955`, darker grass `#d9a548`, dry earth `#e9c88a`,
+  tall grass `#d6a63f` with blades `#a8892a` and tips `#f3d27a`; water
+  `#3fa7c9`, deep `#2b86ab`, light `#7fd3e6`, mud bank `#c99a55`; trail
+  `#efd9a4`; wood `#a8743f` / `#7a4f28` / `#c9935a`; leaves `#4f7a2a` /
+  `#6f9a36` / `#8fbf4a`; rock `#a99a8c`. UI: cream `#fff6df`, plum chip
+  `#43213f`, money green `#7fc24a`, star gold `#f6cf6a`, visitor pink
+  `#e85fa0`, animal brown `#c98a5a`, alert red `#e0533d`, water blue
+  `#3fa7c9`, story purple `#7a4fc2`, good green `#2f9e6b`.
+- **Zebra:** coat `#fbf7ee`, stripes `#231425`; foals `#f5ead6` with brown
+  stripes `#6e4a33`.
+- **Outline weights** (world units, before zoom): animals 1.1-1.5, fences
+  and trails 2.6 (trails get an ink pass 2.6 wider than the fill), trees
+  2-2.4, buildings 2. UI: 2-3 CSS px at phone scale.
+- **Type:** the system font stack at 800-900 weight. HUD chips 13 px,
+  card titles 16-17 px, body 11-12 px, never under 10 px at phone scale.
+- **Cards:** cream, 2.5 px ink border, 12 px radius, a 4 px hard ink shadow
+  down and right. Bars are 10 px pills with an ink edge. Buttons are pills
+  with a 3 px ink shadow under them.
+- **Pins:** a coloured teardrop with a white "!" and a cream label pill;
+  blue for water, green for food, red for danger, gold for money, purple
+  for story. Phase 6 checks them for colour-blind safety (icon shapes
+  differ, not only colour).
+- **Motion:** grass sways, water glints, trees breathe, animals blink and
+  flick their tails; feedback pops are short and springy. Calm effects
+  (setting, or `prefers-reduced-motion`) cuts sway, puffs and pin bobbing.
+
+## Screen layouts
+
+**Phone landscape (915 x 412, also 844 x 390).** The map fills the screen.
+A 42 px ink HUD strip on top: money, stars, visitors, animals (chips drop
+their words, then the stars and visitors, as the screen narrows), the
+season and day in the middle, the speed buttons and the menu on the right.
+Four tabs as cream cards in the bottom-left corner. The Build tray sits to
+the right of the tabs. The inspect card is on the right (240 px wide),
+over the map; the zoom buttons move left of it. Pins and toasts sit over
+the map.
+
+**Narrow (under 640 px wide).** The inspect card becomes a bottom sheet
+above the tabs.
+
+**Tablet (1180 x 820).** The same layout scaled by up to 1.35, the map
+zoomed in to match, with much more map in view.
+
+**Upright phone.** A start screen asks you to start, goes fullscreen and
+locks landscape where the browser allows (Android), or asks you to turn the
+phone (iOS). Turning the phone upright during play pauses.
+
+## Originality
+
+The genre (park building, visitor management, a money sim) is fair game.
+We do not use the famous zoo and park tycoon games' names, characters,
+isometric look, UI layout, guest-thought icons, music or signature
+features. Our animals, people, places and story are our own. The rescue
+missions are this game's own mechanic.
+
+## Phase 1 build notes
+
+- **Files (`games/safari-rescue/next/`):** `index.html`, `style.css`, and
+  ES modules in `js/`: `data.js` (tables, palette), `grid.js` (the tile
+  grid, terrain, placement rules, undo, habitats; pure), `herd.js` (zebra
+  behaviour; pure), `camera.js` (pure), `save.js` (versioned save and
+  migration; pure), `gfx.js`, `zebra.js` (the rig and its part sprites),
+  `scenery.js` (cached terrain chunks, trails, fences, trees, troughs),
+  `world.js` (draw order, ghost, loupe, pins, hit tests), `fx.js`,
+  `audio.js`, `ui.js` (DOM: HUD, tabs, tray, card), `main.js` (loop, input,
+  test handle `window.safari`).
+- **Map:** 64 x 40 tiles of 32 world units. The river and waterhole are
+  smooth shapes; a tile is water when its centre falls inside them.
+- **Habitats:** ground joined eight ways (so a corner-only join is a gap),
+  with fence and water as walls; a region that reaches the map's edge is
+  open, any other is a closed habitat. You cannot remove (or undo) a fence
+  that would let animals out.
+- **The zebra rig:** part sprites (torso, neck with mane, head, ears, two
+  leg segments; near and far shades) on a skeleton. The walk is a four-beat
+  lateral sequence, the gallop gathers hinds then fores; feet are placed by
+  two-bone IK so hooves stay planted (gait phase advances with distance).
+  Stances: stand, graze, drink, alert, groom; one-shot idles: tail flick,
+  head toss, ear twitch, weight shift, body shake, look round; springs on
+  tail and ears.

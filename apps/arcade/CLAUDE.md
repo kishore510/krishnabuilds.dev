@@ -73,7 +73,8 @@ games/air-hockey/index.html   — Air Hockey (canvas, drag-controlled mallet vs.
 games/jungle-runner/         — Jungle Runner (canvas side-scrolling runner, landscape fullscreen; index.html, style.css and ES modules in js/; see "Jungle Runner notes")
 games/koala-climb/index.html  — Koala Climb (canvas, drag-steered vertical bounce climber)
 games/brick-breaker/index.html — Brick Breaker (canvas, drag-steered paddle, classic 3-lives breakout)
-games/safari-rescue/index.html — Safari Rescue (canvas, discrete lane-switch dodge-and-collect vs. a timer)
+games/safari-rescue/index.html — Safari Rescue (canvas, discrete lane-switch dodge-and-collect vs. a timer; being replaced, see below)
+games/safari-rescue/next/     — the sanctuary rebuild's unlisted, noindex preview (see "Safari Rescue sanctuary notes")
 games/lane-racer/index.html   — Lane Racer (canvas, lane-changing traffic/potholes/roadblocks dodge with fuel management)
 games/globe-quiz/index.html   — Globe Quiz (DOM, timed multiple-choice trivia: capitals/flags, no Easy/Hard — see note below)
 games/fuseblock/index.html    — Fuseblock (canvas, bomb-placement grid arena: 5 bot tiers, roguelike level progression, power-ups)
@@ -1307,6 +1308,31 @@ be.
   `W`, `begin(id)`, `openChronicle`, `openBrief`, `openWorks` and more;
   the bot module also loads in the page for screenshots. Nothing in the game
   uses it.
+
+## Safari Rescue sanctuary notes
+
+The sanctuary sim that will replace Safari Rescue, built in six phases from
+`docs/safari-rescue/plan.md` (design in `docs/safari-rescue/design.md`).
+Until phase 4 it lives at `games/safari-rescue/next/`: `noindex`, no GAMES
+entry, no card, not in the sitemap (only top-level game folders are), and
+its asset paths go up three levels (`../../../assets/`, `data-games-url`).
+
+- **Landscape** because it is a map you pan across; **no levels**: one park
+  that grows, with chapters and rescues (from phase 4-5) as the reason back.
+- **Files (`js/`):** `data.js`, `grid.js` (tiles, placement, undo, habitats;
+  pure), `herd.js` (zebra behaviour; pure), `camera.js` (pure), `save.js`
+  (pure), `gfx.js`, `zebra.js` (rig + part sprites), `scenery.js`,
+  `world.js`, `fx.js`, `audio.js`, `ui.js`, `main.js`. Same no-build ES
+  module layout as Drumfront.
+- **Storage:** `localStorage` `safariSanctuarySave`, versioned (`v`), with
+  `migrate()` in `save.js`; old `safariRescueBest_*` keys are ignored.
+- **Testing:** `node --test scripts/safari-rescue.test.mjs` (in the
+  package's test script). `window.safari` exposes `S`, `G`, `H`, `start`,
+  `place`, `undo`, `remove`, `setTool`, `ghost`, `select`, `setTab`,
+  `lookAt`, `step` and more. Nothing in the game uses it.
+- **Chrome:** `data-fullscreen="landscape"`, `data-guide="off"`, an upright
+  `#rotateHint` start screen; `body.playing` and `kbSetChromeHidden(true)`
+  once started.
 
 ## Mobile-first constraints learned the hard way
 

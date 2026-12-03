@@ -1,0 +1,374 @@
+// Boot, layout, the frame loop, input and the test handle.
+import { TILE, TOOLS, ZEBRA, MAP_W, MAP_H } from './data.js';
+import * as G from './grid.js';
+import * as H from './herd.js';
+import * as SV from './save.js';
+import { clampCam, zoomAt, toWorld, ZOOM_MAX, minZoom } from './camera.js';
+import { V } from './gfx.js';
+import { S, drawScene, refreshPins, hitTest, ghostPlan } from './world.js';
+import { UI, updateHud, toast, setTab, openCard, closeCard, refreshTray } from './ui.js';
+import { warmSprites } from './zebra.js';
+import { resetChunks } from './scenery.js';
+import * as FX from './fx.js';
+import * as A from './audio.js';
+
+const $ = (id) => document.getElementById(id);
+const cv = $('cv');
+V.ctx = cv.getContext('2d');
+const MW = MAP_W * TILE, MH = MAP_H * TILE;
+const app = { playing: false, settings: { ...SV.DEFAULT_SETTINGS }, hints: {}, prevSpeed: 1, saveT: 0, pinT: 0 };
+const prefReduced = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+// ---------- the park: from the save, or a fresh one ----------
+function habitatRegion(park) { const hb = G.START.habitat; return park.regions.id[G.idx(park, hb.x0 + 3, hb.y1 - 3)]; }
+function newPark(seed = 1 + ((Math.random() * 9999) | 0)) {
+  S.park = G.makePark(seed);
+  S.herd = H.makeHerd(S.park, habitatRegion(S.park), seed + 11, 6);
+  S.time = 0; S.sel = null; S.follow = null; S.tool = null; S.ghost = null;
+  S.cam = homeCam();
+  resetChunks();
+}
+// start looking at the herd, with the trail in view below
+function homeCam() {
+  const as = S.herd.animals, n = Math.max(1, as.length);
+  const x = as.reduce((t, a) => t + a.x, 0) / n, y = as.reduce((t, a) => t + a.y, 0) / n;
+  const k = Math.max(1, Math.min(window.innerWidth / 915, window.innerHeight / 412));
+  return { x: x + 120, y: y + 60, z: 1.05 * k };
+}
+function loadOrNew() {
+  const s = SV.load(localStorage);
+  if (s) {
+    try {
+      S.park = G.parkFromSave(s.park);
+      S.herd = H.herdFromSave(S.park, s.herd, s.park.seed + 11);
+      if (!S.herd.animals.length) S.herd = H.makeHerd(S.park, habitatRegion(S.park), s.park.seed + 11, 6);
+      S.time = s.time;
+      app.settings = s.settings; app.hints = s.hints;
+      S.cam = s.cam || homeCam();
+      return true;
+    } catch { /* a broken save starts afresh */ }
+  }
+  newPark();
+  return false;
+}
+function save() {
+  SV.store(localStorage, { park: G.parkToSave(S.park), herd: H.herdToSave(S.herd), time: S.time, cam: S.cam, settings: app.settings, hints: app.hints });
+}
+const animalTiles = () => S.herd.animals.map((a) => { const t = G.tileOf(a.x, a.y); return G.idx(S.park, t.x, t.y); });
+
+// ---------- layout ----------
+function fit() {
+  V.w = window.innerWidth; V.h = window.innerHeight;
+  V.dpr = Math.min(2, window.devicePixelRatio || 1);
+  cv.width = Math.round(V.w * V.dpr); cv.height = Math.round(V.h * V.dpr);
+  cv.style.width = V.w + 'px'; cv.style.height = V.h + 'px';
+  const s = Math.max(0.85, Math.min(1.35, Math.min(V.w / 915, V.h / 412)));
+  document.documentElement.style.setProperty('--s', s.toFixed(3));
+  document.body.classList.toggle('sheet', V.w < 640);
+  clampCam(S.cam, V.w, V.h, MW, MH);
+  const portrait = V.w < V.h && matchMedia('(pointer: coarse)').matches;
+  $('rotateHint').style.display = portrait ? 'flex' : 'none';
+  if (portrait && app.playing) { pause(); $('portraitGo').textContent = 'Resume'; }
+  window.kbSetChromeHidden?.(portrait || document.body.classList.contains('playing'));
+}
+window.addEventListener('resize', fit);
+window.addEventListener('orientationchange', () => setTimeout(fit, 150));
+window.addEventListener('kb-navbar-ready', fit);
+document.addEventListener('fullscreenchange', () => setTimeout(fit, 100));
+document.addEventListener('visibilitychange', () => { if (document.hidden && app.playing) save(); });
+window.addEventListener('pagehide', () => { if (app.playing) save(); });
+
+function applySettings() {
+  V.calm = app.settings.calm || prefReduced;
+  A.setMuted(app.settings.muted);
+  $('calmTog').checked = app.settings.calm; $('soundTog').checked = !app.settings.muted;
+}
+
+// ---------- screens ----------
+function start() {
+  A.initAudio();
+  $('title').classList.remove('show');
+  document.body.classList.add('playing');
+  window.kbSetChromeHidden?.(true);
+  app.playing = true;
+  if (!S.speed) S.speed = 1;
+  updateHud(); refreshPins();
+  if (!app.hints.move) { app.hints.move = 1; setTimeout(() => toast('Drag to look round · pinch or +/− to zoom · tap a zebra', false, 3800), 400); }
+}
+function pause() { if (!app.playing) return; app.prevSpeed = S.speed || app.prevSpeed || 1; S.speed = 0; $('menu').classList.add('show'); save(); }
+function resume() { $('menu').classList.remove('show'); S.speed = app.prevSpeed || 1; }
+const coarse = () => matchMedia('(pointer: coarse)').matches;
+$('startBtn').addEventListener('click', () => { if (coarse()) window.kbEnterFullscreen?.(document.documentElement); start(); });
+let newArmed = 0;
+function askNew(btn) {
+  if (Date.now() - newArmed > 2500) { newArmed = Date.now(); btn.textContent = 'Tap again'; setTimeout(() => (btn.textContent = 'New park'), 2500); return false; }
+  newArmed = 0; btn.textContent = 'New park';
+  newPark(); save(); refreshPins(); closeCard(); if (UI.tab) setTab(UI.tab);
+  return true;
+}
+$('newBtn').addEventListener('click', (e) => { if (askNew(e.currentTarget)) start(); });
+$('resetBtn').addEventListener('click', (e) => { if (askNew(e.currentTarget)) resume(); });
+$('resumeBtn').addEventListener('click', resume);
+$('menuBtn').addEventListener('click', () => { A.sfx.tap(); pause(); });
+$('calmTog').addEventListener('change', (e) => { app.settings.calm = e.target.checked; applySettings(); save(); });
+$('soundTog').addEventListener('change', (e) => { app.settings.muted = !e.target.checked; applySettings(); save(); });
+$('portraitGo').addEventListener('click', () => {
+  A.initAudio();
+  const p = window.kbEnterFullscreen ? window.kbEnterFullscreen(document.documentElement) : null;
+  Promise.resolve(p).then((locked) => setTimeout(() => {
+    if (window.innerWidth >= window.innerHeight) { fit(); if (!app.playing) start(); return; }
+    if (!locked) { $('portraitMsg').textContent = 'Now turn your phone sideways.'; pendingStart = true; }
+  }, 400));
+});
+let pendingStart = false;
+window.addEventListener('resize', () => { if (pendingStart && window.innerWidth >= window.innerHeight) { pendingStart = false; if (!app.playing) start(); } });
+
+document.querySelectorAll('.speeds [data-speed]').forEach((b) => b.addEventListener('click', () => { A.sfx.tap(); S.speed = +b.dataset.speed; updateHud(); }));
+document.querySelectorAll('#tabs button').forEach((b) => b.addEventListener('click', () => { A.sfx.open(); setTab(b.dataset.tab); if (UI.tab === 'build' && !app.hints.build) { app.hints.build = 1; toast('Drag a piece onto the map · keep dragging for a row', false, 3200); } }));
+$('zoomIn').addEventListener('click', () => { A.sfx.tap(); zoomBy(1.35); });
+$('zoomOut').addEventListener('click', () => { A.sfx.tap(); zoomBy(1 / 1.35); });
+function zoomBy(k) { zoomAt(S.cam, V.w, V.h, MW, MH, S.cam.z * k, V.w / 2, V.h / 2); }
+
+// ---------- selecting ----------
+function select(sel) {
+  S.sel = sel;
+  if (!sel) { closeCard(); S.follow = null; return; }
+  if (sel.kind === 'animal') {
+    FX.heart(sel.a.x, sel.a.y - 10 * (sel.a.foal ? 0.7 : 1));
+    if (Math.random() < 0.35) A.sfx.whinny(); else A.sfx.tap();
+  } else A.sfx.tap();
+  openCard(sel);
+}
+UI.onSelect = (a) => {
+  if (!a) { select(null); return; }
+  if (UI.tab === 'animals') setTab('animals');
+  select({ kind: 'animal', a }); S.follow = a;
+};
+UI.onFollow = (a) => { S.follow = S.follow === a ? null : a; toast(S.follow ? `Following ${a.name}` : 'Stopped following'); };
+UI.onRemove = (sel) => {
+  const r = G.remove(S.park, sel.x, sel.y, animalTiles());
+  if (!r.ok) { A.sfx.no(); toast(r.why, true); return; }
+  const c = G.center(sel.x + (sel.w - 1) / 2, sel.y + (sel.h - 1) / 2);
+  FX.puff(c.x, c.y + 6, 10); FX.pop(c.x, c.y, `+$${r.refund}`, '#7fc24a'); A.sfx.thud();
+  select(null); afterChange();
+};
+UI.onUndo = () => {
+  const r = G.undo(S.park, animalTiles());
+  if (!r.ok) { A.sfx.no(); toast(r.why, true); return; }
+  A.sfx.undo();
+  const c0 = r.action.cells[0]; if (c0) { const c = G.center(c0.x, c0.y); FX.puff(c.x, c.y + 6, 6, '#fff6df'); }
+  if (S.sel && S.sel.kind !== 'animal') select(null);
+  afterChange();
+};
+UI.onTool = (id) => { S.tool = id; S.ghost = null; refreshTray(); };
+function afterChange() { updateHud(); refreshTray(); refreshPins(); save(); }
+
+// ---------- placing ----------
+function commit(tool, cells) {
+  const r = G.place(S.park, tool, cells, animalTiles());
+  S.ghost = null;
+  if (!r.placed.length) { A.sfx.no(); toast(r.why || 'Can\'t build there', true); return; }
+  const t = TOOLS[tool];
+  for (const c of r.placed) { const p = G.center(c.x + (t.w - 1) / 2, c.y); FX.puff(p.x, p.y + 8, tool === 'trough' ? 12 : 5); }
+  const last = r.placed[r.placed.length - 1], lp = G.center(last.x + (t.w - 1) / 2, last.y);
+  FX.pop(lp.x, lp.y, `−$${r.cost}`, '#ffb4a6');
+  if (tool === 'trough') { FX.sparkle(lp.x, lp.y, 8); A.sfx.splash(); } else if (tool === 'fence') A.sfx.fence(); else A.sfx.place();
+  // building close by startles the herd
+  const mid = G.center(r.placed[0].x, r.placed[0].y);
+  if (H.startle(S.park, S.herd, mid.x, mid.y, ZEBRA.startleRadius * 0.7)) setTimeout(() => A.sfx.whinny(), 200);
+  if (tool === 'fence' && !app.hints.ring) { app.hints.ring = 1; toast('Close a ring of fence to make a new habitat', false, 2800); }
+  afterChange();
+}
+
+// ---------- input ----------
+const ptrs = new Map();
+let gest = null, vel = { x: 0, y: 0 };
+const screenPt = (e) => ({ x: e.clientX, y: e.clientY });
+const tileAtScreen = (p) => { const w = toWorld(S.cam, V.w, V.h, p.x, p.y); return G.tileOf(w.x, w.y); };
+function toolCells(tool, a, b) {
+  const t = TOOLS[tool];
+  if (t.line) return G.lineCells(a, b);
+  return [{ x: b.x - Math.floor((t.w - 1) / 2), y: b.y }];
+}
+function startPinch() {
+  const [p, q] = [...ptrs.values()];
+  gest = { type: 'pinch', d0: Math.hypot(p.x - q.x, p.y - q.y) || 1, z0: S.cam.z, m: { x: (p.x + q.x) / 2, y: (p.y + q.y) / 2 } };
+  S.ghost = null; S.follow = null;
+}
+
+cv.addEventListener('pointerdown', (e) => {
+  if (!app.playing) return;
+  A.initAudio();
+  cv.setPointerCapture(e.pointerId);
+  ptrs.set(e.pointerId, screenPt(e));
+  vel = { x: 0, y: 0 };
+  if (ptrs.size === 2) { startPinch(); return; }
+  if (ptrs.size > 2) return;
+  const p = screenPt(e);
+  if (S.tool) {
+    const t0 = tileAtScreen(p);
+    gest = { type: 'paint', id: e.pointerId, a: t0, b: t0, p };
+    ghostPlan(S.tool, toolCells(S.tool, t0, t0), p);
+  } else gest = { type: 'pan', id: e.pointerId, last: p, start: p, moved: false, t: performance.now() };
+});
+cv.addEventListener('pointermove', (e) => {
+  if (!ptrs.has(e.pointerId)) return;
+  const p = screenPt(e);
+  ptrs.set(e.pointerId, p);
+  if (!gest) return;
+  if (gest.type === 'pinch' && ptrs.size >= 2) {
+    const [a, b] = [...ptrs.values()];
+    const d = Math.hypot(a.x - b.x, a.y - b.y), m = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+    zoomAt(S.cam, V.w, V.h, MW, MH, gest.z0 * (d / gest.d0), m.x, m.y);
+    S.cam.x -= (m.x - gest.m.x) / S.cam.z; S.cam.y -= (m.y - gest.m.y) / S.cam.z; gest.m = m;
+    clampCam(S.cam, V.w, V.h, MW, MH);
+  } else if (gest.type === 'pan' && e.pointerId === gest.id) {
+    if (!gest.moved && Math.hypot(p.x - gest.start.x, p.y - gest.start.y) > 8) { gest.moved = true; S.follow = null; }
+    if (gest.moved) {
+      const now = performance.now(), dt = Math.max(1, now - gest.t) / 1000;
+      const dx = (p.x - gest.last.x) / S.cam.z, dy = (p.y - gest.last.y) / S.cam.z;
+      S.cam.x -= dx; S.cam.y -= dy; clampCam(S.cam, V.w, V.h, MW, MH);
+      vel = { x: lerpV(vel.x, -dx / dt, 0.4), y: lerpV(vel.y, -dy / dt, 0.4) };
+      gest.last = p; gest.t = now;
+    }
+  } else if (gest.type === 'paint' && e.pointerId === gest.id) {
+    gest.p = p;
+    const b = tileAtScreen(p);
+    if (b.x !== gest.b.x || b.y !== gest.b.y || !S.ghost) { gest.b = b; ghostPlan(S.tool, toolCells(S.tool, gest.a, b), p); }
+    else S.ghost.finger = p;
+  }
+});
+const lerpV = (a, b, t) => a + (b - a) * t;
+function endPointer(e, cancelled) {
+  if (!ptrs.has(e.pointerId)) return;
+  ptrs.delete(e.pointerId);
+  if (!gest) return;
+  if (gest.type === 'pinch') {
+    if (ptrs.size === 1) { const [id, p] = [...ptrs.entries()][0]; gest = { type: 'pan', id, last: p, start: p, moved: true, t: performance.now() }; }
+    else if (!ptrs.size) gest = null;
+    vel = { x: 0, y: 0 };
+    return;
+  }
+  if (gest.type === 'pan' && e.pointerId === gest.id) {
+    if (!gest.moved && !cancelled) tap(gest.start);
+    if (performance.now() - gest.t > 80) vel = { x: 0, y: 0 };
+    gest = null;
+  } else if (gest.type === 'paint' && e.pointerId === gest.id) {
+    if (!cancelled) commit(S.tool, toolCells(S.tool, gest.a, gest.b));
+    S.ghost = null; gest = null;
+  }
+}
+cv.addEventListener('pointerup', (e) => endPointer(e, false));
+cv.addEventListener('pointercancel', (e) => endPointer(e, true));
+cv.addEventListener('wheel', (e) => { e.preventDefault(); if (!app.playing) return; zoomAt(S.cam, V.w, V.h, MW, MH, S.cam.z * Math.exp(-e.deltaY * 0.0015), e.clientX, e.clientY); }, { passive: false });
+
+function tap(p) {
+  const h = hitTest(p.x, p.y);
+  if (!h) { if (S.sel) select(null); return; }
+  if (h.kind === 'pin') { select({ kind: 'animal', a: h.pin.a }); S.follow = h.pin.a; return; }
+  if (h.kind === 'animal') { if (S.sel && S.sel.a === h.a) { FX.heart(h.a.x, h.a.y - 10); return; } select({ kind: 'animal', a: h.a }); return; }
+  select(h);
+}
+
+// dragging a piece from the tray onto the map
+$('tray').addEventListener('pointerdown', (e) => {
+  const b = e.target.closest('.tool'); if (!b) return;
+  A.initAudio();
+  e.preventDefault();
+  b.setPointerCapture(e.pointerId);
+  gest = { type: 'tray', id: e.pointerId, tool: b.dataset.tool, start: screenPt(e), moved: false, btn: b };
+});
+$('tray').addEventListener('pointermove', (e) => {
+  if (!gest || gest.type !== 'tray' || e.pointerId !== gest.id) return;
+  const p = screenPt(e);
+  if (!gest.moved && Math.hypot(p.x - gest.start.x, p.y - gest.start.y) > 10) { gest.moved = true; S.tool = gest.tool; refreshTray(); A.sfx.tap(); }
+  if (!gest.moved) return;
+  gest.p = p;
+  const over = document.elementFromPoint(p.x, p.y);
+  if (over === cv) { const t = tileAtScreen(p); ghostPlan(gest.tool, toolCells(gest.tool, t, t), p); }
+  else S.ghost = null;
+});
+function endTray(e, cancelled) {
+  if (!gest || gest.type !== 'tray' || e.pointerId !== gest.id) return;
+  const g = gest; gest = null;
+  if (!g.moved) {
+    // a tap on a piece arms it (or puts it away)
+    S.tool = S.tool === g.tool ? null : g.tool; S.ghost = null; refreshTray(); A.sfx.tap();
+    if (S.tool) toast(`${TOOLS[S.tool].name}: drag on the map to build · two fingers to move`, false, 2400);
+    return;
+  }
+  const over = !cancelled && g.p && document.elementFromPoint(g.p.x, g.p.y) === cv;
+  if (over && S.ghost) commit(g.tool, S.ghost.cells.map((c) => ({ x: c.x, y: c.y })));
+  S.ghost = null;
+}
+$('tray').addEventListener('pointerup', (e) => endTray(e, false));
+$('tray').addEventListener('pointercancel', (e) => endTray(e, true));
+
+window.addEventListener('keydown', (e) => {
+  if (!app.playing) return;
+  if (e.code === 'Escape') { if (S.tool) UI.onTool(null); else if (S.sel) select(null); else pause(); }
+  else if (e.code === 'Space') { e.preventDefault(); S.speed = S.speed ? 0 : app.prevSpeed || 1; if (S.speed) app.prevSpeed = S.speed; updateHud(); }
+  else if (e.key >= '1' && e.key <= '3') { S.speed = +e.key; updateHud(); }
+  else if ((e.ctrlKey || e.metaKey) && e.code === 'KeyZ') UI.onUndo();
+  else if (e.key === '+' || e.key === '=') zoomBy(1.25);
+  else if (e.key === '-') zoomBy(0.8);
+});
+
+// ---------- loop ----------
+const STEP = 1 / 30;
+let last = performance.now(), acc = 0, hudT = 0;
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  V.t += dt;
+  if (app.playing) {
+    acc += dt * S.speed;
+    let n = 0;
+    while (acc >= STEP && n < 8) { H.stepHerd(S.park, S.herd, STEP); S.time += STEP; acc -= STEP; n++; }
+    if (n >= 8) acc = 0;
+    // camera: glide, follow, and nudge along while building near an edge
+    if (!gest && (Math.abs(vel.x) > 1 || Math.abs(vel.y) > 1)) { S.cam.x += vel.x * dt; S.cam.y += vel.y * dt; vel.x *= Math.pow(0.04, dt); vel.y *= Math.pow(0.04, dt); clampCam(S.cam, V.w, V.h, MW, MH); }
+    if (S.follow) { S.cam.x += (S.follow.x - S.cam.x) * Math.min(1, dt * 3); S.cam.y += (S.follow.y - 20 - S.cam.y) * Math.min(1, dt * 3); clampCam(S.cam, V.w, V.h, MW, MH); }
+    const fp = gest && (gest.type === 'paint' || gest.type === 'tray') && gest.p;
+    if (fp) {
+      const m = 44, sp = 320 / S.cam.z * dt;
+      const dx = fp.x < m ? -sp : fp.x > V.w - m ? sp : 0, dy = fp.y < m + 40 ? -sp : fp.y > V.h - m ? sp : 0;
+      if ((dx || dy) && gest.type === 'paint') { S.cam.x += dx; S.cam.y += dy; clampCam(S.cam, V.w, V.h, MW, MH); const b = tileAtScreen(fp); gest.b = b; ghostPlan(S.tool, toolCells(S.tool, gest.a, b), fp); }
+    }
+    FX.updateFx(dt);
+    app.pinT -= dt; if (app.pinT <= 0) { app.pinT = 0.5; refreshPins(); }
+    hudT -= dt; if (hudT <= 0) { hudT = 0.25; updateHud(); }
+    app.saveT += dt; if (app.saveT > 20) { app.saveT = 0; save(); }
+  } else {
+    // behind the title: the herd carries on, the camera drifts
+    acc += dt; while (acc >= STEP) { H.stepHerd(S.park, S.herd, STEP); S.time += STEP; acc -= STEP; }
+    if (!prefReduced) S.cam.x += Math.sin(V.t * 0.1) * dt * 6;
+    clampCam(S.cam, V.w, V.h, MW, MH);
+  }
+  drawScene(dt);
+  requestAnimationFrame(frame);
+}
+
+// ---------- boot ----------
+const hadSave = loadOrNew();
+applySettings();
+warmSprites();
+fit();
+$('startBtn').textContent = hadSave ? 'Continue' : 'Start';
+$('title').classList.add('show');
+updateHud();
+requestAnimationFrame(frame);
+
+// Test handle for headless checks and bots; nothing in the game uses it.
+window.safari = {
+  S, G, H, app, V, TILE, MW, MH,
+  start, pause, resume, save, newPark, select, setTab, commit, fit, refreshPins,
+  place: (tool, cells) => commit(tool, cells),
+  undo: () => UI.onUndo(),
+  remove: (x, y) => UI.onRemove({ ...G.thingAt(S.park, x, y) }),
+  setTool: (id) => UI.onTool(id),
+  ghost: (tool, a, b, finger) => ghostPlan(tool, toolCells(tool, a, b), finger),
+  clearGhost: () => { S.ghost = null; },
+  lookAt: (x, y, z) => { S.cam.x = x; S.cam.y = y; if (z) S.cam.z = z; clampCam(S.cam, V.w, V.h, MW, MH); },
+  step: (sec) => { for (let t = 0; t < sec; t += STEP) { H.stepHerd(S.park, S.herd, STEP); S.time += STEP; } },
+  minZoom: () => minZoom(V.w, V.h, MW, MH), ZOOM_MAX,
+};

@@ -260,9 +260,38 @@ giving the owner the URL to try.
 - Phase 1: the mock-ups' palette and helper shapes in `mockups/lib.js` are
   a starting point for the style guide, not production art. The animals in
   them are rough; the zebra built in phase 1 must be far better.
+- **From phase 1, for phase 2.**
+  - Species chosen (design doc): plains zebra, African bush elephant, Masai
+    giraffe, common warthog and southern white rhino. Phase 2 builds the
+    four new rigs on `js/zebra.js`'s pattern: a `BODY` proportions table
+    per age, part sprites made once, `poseFor` (gait blended by speed, IK
+    feet, stances, one-shot idles), springs. Elephants and zebras walk the
+    four-beat sequence in `WALK`; the giraffe needs a pace (same-side legs
+    together), so give `footOffset` a pace table.
+  - `herd.js` is zebra-only and its needs are simple (hunger and thirst
+    drain, grazing and drinking refill; shade, herd and health bars on the
+    card are placeholders). Phase 2 generalises it into a species-driven
+    animal sim with the full needs list and moves the placeholders to real
+    values. Keep it pure and keep the tests' "stays inside its habitat"
+    check for every species.
+  - Habitats are any closed region (`computeRegions` in `grid.js`). The
+    first habitat, its waterhole, trough and shade trees come from `START`.
+    Animals cannot be placed yet; phase 2 needs a way to move animals
+    between habitats (or phase 3's sandbox start does).
+  - The save already holds the park, the herd, time, camera and settings
+    (`v: 1`). Any change to its shape bumps `SAVE_VERSION` and adds a step
+    to `migrate()`, with a test.
+  - Day/night, weather and ambient sound are all still to do; `audio.js`
+    only has interface sounds. Shadows are a fixed offset (sun up and left).
+  - The Visitors and Money tabs show a short "arrives later" note; the HUD's
+    stars and visitor count are static.
+  - Performance: 40 zebras on screen held 60 fps in headless Chromium. The
+    terrain is cached in 8x8-tile chunks per zoom level (`scenery.js`);
+    anything that changes (trails, fences, grass sway, glints) is drawn live.
 
 ## Progress
 
 | Phase | Session | PR | Version | Try it |
 | --- | --- | --- | --- | --- |
 | Plan | 2026-12-03 | #216 | (none) | (no build) |
+| 1. Design and phone prototype | 2026-12-03 | #217 | (preview) | [/games/safari-rescue/next/](https://arcade.krishnabuilds.dev/games/safari-rescue/next/) |
