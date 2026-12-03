@@ -1,0 +1,268 @@
+# Safari Rescue: the sanctuary rebuild
+
+Safari Rescue is being rebuilt from scratch, in six phases, into a wildlife
+sanctuary management game with a rescue story. It is meant to be the
+arcade's flagship: the game people come back to.
+
+Every phase session reads this file first, then the root `CLAUDE.md`,
+`apps/arcade/CLAUDE.md` and `docs/arcade-refresh.md` (its playbook and
+visual bar apply here too). From phase 2 on, it also reads the design doc
+that phase 1 writes (`docs/safari-rescue/design.md`).
+
+## Why a rebuild, not a refresh
+
+The old game (2026-07-06, one 500-line page) was Lane Racer with less in
+it: the same three-lane portrait dodge, one animal drawn as a striped oval,
+no lives, a 42-second run and a best score kept only for the tab. Nobody
+played it. The owner kept the idea of rescuing animals and chose to grow it
+into a park-management sim in the spirit of the classic zoo and theme-park
+tycoon games: animal management, visitor management and finance, tied
+together by a story of rescues.
+
+## Principles
+
+These are the owner's rules for this project. Every phase follows them.
+
+1. **One phase per session.** Each phase starts in a new session. That
+   session reads this plan, does only its phase, and leaves the next phase
+   for the next session.
+2. **Merge and release after every phase.** Each phase ends with a PR that
+   passes CI, is squash merged, and is deployed, so the owner can try it on
+   their own phone and tablet. A phase is not done until the deploy has
+   finished.
+3. **Update this plan in the same PR.** Add the phase's row to the Progress
+   table, and write down anything the next phase needs to know (decisions,
+   changes to the plan, loose ends) under "Notes for the next phase".
+4. **The detail the game deserves.** Animals must look like their species
+   and move like them. See "Art and animation bar" below. Nothing ships as
+   placeholder art except in the phase 1 prototype, and even there the
+   zebra is finished.
+5. **Phone first.** It is designed for a landscape phone (915 x 412) and
+   grows to a tablet, never the other way round. See "Phone rules".
+6. **Original.** The genre is fine. The names, characters, isometric look,
+   UI and signature features of the famous zoo and park tycoon games are
+   not. Our look is the arcade's: top-down map, side-on animals, bold dark
+   outlines, warm savanna palette, cream cards with hard shadows (see the
+   mock-ups).
+7. **Boring tech.** Plain `index.html` + `style.css` + ES modules in `js/`,
+   no build step, canvas rendering (the Drumfront layout). The simulation
+   lives in pure, DOM-free modules tested with `node:test`.
+
+## Where it lives and how it goes live
+
+- **Phases 1-3: preview.** The new game is built in
+  `apps/arcade/games/safari-rescue/next/` and served at
+  `https://arcade.krishnabuilds.dev/games/safari-rescue/next/`. That page
+  has `<meta name="robots" content="noindex">`, no entry in the `GAMES`
+  list and no card. The sitemap only lists top-level game folders, so it
+  stays out of search. The old game keeps running at
+  `/games/safari-rescue/` until the swap.
+- **Phase 4: the swap.** When rescues land, the new game moves up into
+  `games/safari-rescue/` (all paths relative, so the folder moves whole),
+  the old page is deleted, and `next/` redirects to the game. The `GAMES`
+  entry, README tagline, card art, SEO tags and changelog all change then.
+- **Saves:** `localStorage` key `safariSanctuarySave`, versioned, with a
+  migration function from the first release on. Old `safariRescueBest_*`
+  keys are ignored.
+- **Tests:** `apps/arcade/scripts/safari-rescue.test.mjs`, added to the
+  package's `test` script in phase 1. A headless bot
+  (`scripts/safari-rescue-bot.mjs`) arrives in phase 2 and grows with each
+  phase.
+- **Test handle:** `window.safari` from phase 1, so bots can drive it.
+
+## The game in one paragraph
+
+You run a wildlife sanctuary on the savanna. Rescue calls come in: a calf
+stuck in a drying waterhole, a herd cut off by a grass fire, an injured
+animal to track. You drive out and handle the rescue yourself in a short,
+hands-on mission. Rescued animals come home to the sanctuary, where you
+build habitats, water, food and shade for them, and trails, a lodge, a
+kiosk and viewing decks for the visitors whose tickets pay for it all. You
+hire keepers, vets, rangers and guides, set prices and keep the books
+balanced through the seasons. Healed animals can be released back to the
+wild, which is bittersweet and good for your reputation. A story in
+chapters opens new land, regions and species.
+
+## Mock-ups
+
+Phone landscape, 915 x 412. The style the game should hit.
+
+![The sanctuary](mockups/sanctuary-phone.png)
+
+![A rescue mission](mockups/rescue-phone.png)
+
+The SVG source is in `mockups/` (`park.html`, `rescue.html`, `lib.js`).
+Render with `node render.cjs park.html out.png 915 412 2` from that folder.
+
+## Art and animation bar
+
+- **Resemblance.** Each species reads as itself at phone size: zebra
+  stripes that follow the body (vertical on the trunk, horizontal on the
+  legs, chevrons on the rump) and an upright mane; the African elephant's
+  big ears, dipped back and tusks; giraffe patches, ossicones and sloping
+  back; babies with baby proportions (big heads, long legs), not shrunken
+  adults.
+- **A rig per species.** Built on the Drumfront pose-rig approach
+  (`games/drumfront/js/rig.js`): body parts on a skeleton, a looping base
+  pose blended with one-shot actions, springs on loose parts (tails,
+  manes, ears, trunks).
+- **Gaits.** A walk and a run with the right leg order for the animal
+  (giraffes pace, both legs on one side together; zebras and elephants
+  walk diagonally), plus idles: tail flicks, ear twitches, head tosses,
+  weight shifts, blinking.
+- **Behaviours.** Grazing and browsing, drinking (giraffes splay their
+  front legs), elephants spraying water and dust-bathing, zebras grooming
+  each other, calves following their mothers, a herd startling together,
+  lying down to rest in shade.
+- **Mood in posture.** Relaxed animals graze and wander; stressed ones
+  pace, hold ears back and bunch up; sick ones droop and lag.
+- **A living world.** Swaying grass, shadows that turn with the sun, a
+  day/night cycle with warm dawns and dusks, heat shimmer in the dry
+  season, rain and green-up in the wet, birds lifting off the water, dust
+  behind the jeep, visitors who point, take photos and cheer.
+- **Feedback.** Every action gets a response: placement puffs, coin pops,
+  happy hearts, review stars, a fanfare when a rescue lands. A "Calm
+  effects" setting plus `prefers-reduced-motion` tones it down.
+- **Performance.** Static scenery pre-rendered into tiles and blitted;
+  animals drawn from cached part sprites; a steady frame rate on a
+  mid-range phone with 40 animals and 150 visitors on screen.
+
+## Phone rules
+
+- Landscape, `data-fullscreen="landscape"`, an upright start screen whose
+  Start calls `kbEnterFullscreen`, `kbSetChromeHidden(true)` and
+  `body.playing` during play (see `apps/arcade/CLAUDE.md`).
+  `game-embed.js` with `data-guide="off"` and no `data-coffee-url`.
+- The map fills the screen: drag to pan, pinch to zoom (with zoom buttons
+  as well), clamped to the park's edges.
+- Tap to inspect, never hover. A cream card for the thing tapped, on the
+  right in landscape, as a bottom sheet if the screen is narrow.
+- Build by dragging from a tray onto snapping tiles, with a magnified
+  preview above the thumb, a clear valid/invalid tint and one-tap undo.
+- One panel at a time; four tabs: Animals, Visitors, Money, Build.
+- Problems surface as tappable pins on the map, never buried in menus.
+- Tap targets 44 px or more; text no smaller than the mock-ups.
+- Time runs only while playing (pause, 1x, 2x, 3x) and stops when the
+  page is hidden. Nothing happens while you are away, so nothing dies.
+- Saves on every important change and on `visibilitychange`.
+
+## The phases
+
+Each phase lists what it builds and what "done" means. The phase session
+may adjust its own scope where it finds a better way, and must write the
+change down in this file.
+
+### Phase 1: design and phone prototype
+
+Build:
+- `docs/safari-rescue/design.md`: the core loop; species list (five for
+  the first release, with their needs and behaviours); buildings and their
+  costs; the visitor model; the economy's first numbers; staff; rescue
+  types; story outline for chapters 1-2; the style guide (palette,
+  outline weights, type, UI cards); screen layouts for phone and tablet.
+- The preview page at `games/safari-rescue/next/` with the module layout.
+- The map: a tiled savanna park with river, terrain and scenery,
+  pan, pinch-zoom and zoom buttons, clamped to the edges.
+- Building placement from a tray: paths, fences and a water trough, with
+  snapping, valid/invalid tint, magnified preview and undo.
+- Tap to inspect anything placed.
+- **The zebra, finished:** rig, walk, run, graze, drink, idles, and a
+  small herd wandering inside a fence. This sets the art bar for every
+  other animal.
+- The HUD strip and tabs as in the mock-up (numbers can be static).
+- Pure modules for the map grid and placement rules, with tests.
+
+Done when: it feels good to pan, zoom, build and watch the zebras on a
+phone and a tablet; screenshots at 915 x 412, 844 x 390 and 1180 x 820
+look right; tests pass; merged and deployed to the preview URL.
+
+### Phase 2: the animals come alive
+
+- Five species with full rigs and behaviours (the zebra plus four from the
+  design doc, likely elephant, giraffe, a small one such as meerkats or
+  warthogs, and one more), calves included.
+- Needs: hunger, thirst, shade, space, company of their own kind, health.
+  Habitats, feeders, water, shade trees and shelters to build.
+- Animal behaviour driven by needs (seek water when thirsty, rest in
+  shade, herd up when stressed).
+- Day/night cycle, weather, and savanna ambient sound (birds, insects,
+  wind, water).
+- The Animals tab and the full animal card (as in the mock-up).
+- A headless bot that runs the sim for days and checks animals stay
+  healthy when cared for and decline when not.
+
+### Phase 3: visitors and money
+
+- Visitors arrive at the gate, walk the trails, stop at viewpoints, and
+  have mood, money and wants (see animals, eat, drink, rest, toilets,
+  shade). Thought bubbles and reviews.
+- Lodge, kiosk, toilets, benches, viewing decks, signs.
+- Ticket price, shop prices, staff (keepers, vets, rangers, guides) with
+  wages and jobs, upkeep, a season ledger, loans, star rating.
+- The Visitors and Money tabs.
+- Saving and loading, versioned, with a migration path.
+- A sandbox start so the owner can play a full park before rescues exist.
+
+### Phase 4: rescue missions, and the swap
+
+- The rescue call flow: banner, briefing card, the mission, the return
+  home with the animal.
+- The jeep: driving with a thumb stick, dust, bumps, fuel.
+- Three rescue types: herding a herd away from a grass fire, winching a
+  calf out of mud, tracking an injured animal by its trail.
+- The vet hut, recovery, and release to the wild with a send-off.
+- The rescue story book: one page per animal you have rescued.
+- **The swap** (see "Where it lives"): the new game replaces the old one
+  at `/games/safari-rescue/`, with new card art, tagline, SEO tags,
+  changelog entry and version bump. The first public release.
+
+### Phase 5: story and progression
+
+- Chapters 1-2 with goals, a briefing per chapter and a story told
+  through the rescues and a few characters of our own.
+- Land to buy, a second region with its own look and species.
+- Seasonal events: drought, rains and green-up, a migration passing
+  through.
+- Music: a synthesised savanna score that changes with time of day and
+  season, layered by how well the sanctuary is doing.
+- A tutorial taught in play, one hint at a time.
+- A daily rescue call as a reason to open the game each day.
+
+### Phase 6: balance and polish
+
+- A headless bot that plays whole seasons (good and careless players) to
+  tune the economy until choices matter: a well-run park thrives, a
+  careless one struggles but can recover.
+- Performance pass on a mid-range phone; Calm effects; accessibility
+  pass (text sizes, colour-blind-safe pins).
+- Screenshots of every screen at phone and tablet sizes, fixed until each
+  reads well.
+- Docs: notes in `apps/arcade/CLAUDE.md`, the arcade-refresh Progress row,
+  changelog.
+
+Later, only if it earns it: more chapters and regions, predators (needs
+care in a sanctuary), visitor events, a photo mode.
+
+## Session starter
+
+To start a phase, open a new session and say:
+
+> Do the next phase of the Safari Rescue rebuild, following
+> `docs/safari-rescue/plan.md`.
+
+The session takes the first phase with no row in the Progress table,
+tells the owner which one it is, builds it, then branches, opens a PR,
+waits for CI, squash merges and watches the deploy finish. It ends by
+giving the owner the URL to try.
+
+## Notes for the next phase
+
+- Phase 1: the mock-ups' palette and helper shapes in `mockups/lib.js` are
+  a starting point for the style guide, not production art. The animals in
+  them are rough; the zebra built in phase 1 must be far better.
+
+## Progress
+
+| Phase | Session | PR | Version | Try it |
+| --- | --- | --- | --- | --- |
+| Plan | 2026-12-03 | #216 | (none) | (no build) |

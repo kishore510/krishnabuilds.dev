@@ -1,0 +1,64 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;background:#000}svg{display:block}text{font-family:'Segoe UI',Arial,sans-serif}
+</style></head><body><div id="root"></div>
+<script src="lib.js"></script>
+<script>
+const W = innerWidth, H = innerHeight;
+let s = `<defs>
+<linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#d9783a"/><stop offset="0.35" stop-color="#e8a24a"/><stop offset="1" stop-color="#f0c766"/></linearGradient>
+<radialGradient id="glow" cx="0" cy="0.5" r="0.5"><stop offset="0" stop-color="#ff7a2a" stop-opacity=".75"/><stop offset="1" stop-color="#ff7a2a" stop-opacity="0"/></radialGradient>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="4" cy="6" r="1.4" fill="#c98f36"/><circle cx="15" cy="17" r="1.1" fill="#d9a548"/></pattern>
+</defs>`;
+s += `<rect width="${W}" height="${H}" fill="url(#g)"/><rect width="${W}" height="${H}" fill="url(#dots)" opacity=".7"/>`;
+// burnt ground at left
+s += `<path d="M0 0 H150 C 190 80, 120 150, 175 220 S 140 340, 190 ${H} H0 Z" fill="#5a3a30"/>`;
+s += `<path d="M0 0 H150 C 190 80, 120 150, 175 220 S 140 340, 190 ${H} H0 Z" fill="none" stroke="${OL}" stroke-width="2.5"/>`;
+s += `<rect x="0" y="0" width="460" height="${H}" fill="url(#glow)"/>`;
+// fire front flames along the edge
+function flame(x,y,sc){return `<g transform="translate(${x} ${y}) scale(${sc})"><path d="M0 0 C -14 -8, -10 -26, 0 -40 C 4 -28, 14 -26, 12 -14 C 18 -18, 18 -8, 14 0 Z" fill="#e0533d" ${st(2)}/><path d="M2 -2 C -6 -8, -4 -20, 2 -28 C 4 -20, 10 -16, 8 -6 Z" fill="#f6cf6a"/></g>`;}
+const edge=[[150,30],[160,70],[150,110],[140,150],[168,190],[175,230],[160,270],[150,310],[170,350],[185,395]];
+edge.forEach(([x,y],i)=>s+=flame(x,y,0.8+(i%3)*0.18));
+// smoke puffs
+for(let i=0;i<9;i++){const x=40+rnd()*170,y=20+rnd()*380,r=18+rnd()*22;s+=`<circle cx="${x}" cy="${y}" r="${r}" fill="#7a6a6e" opacity=".45"/>`;}
+// embers
+for(let i=0;i<30;i++){const x=170+rnd()*180,y=rnd()*H;s+=`<circle cx="${x}" cy="${y}" r="${1+rnd()*1.8}" fill="#ffb347"/>`;}
+for(let i=0;i<60;i++){const x=230+rnd()*(W-230),y=50+rnd()*(H-60);s+=grass(x,y);}
+// safe zone: river crossing at right
+s += `<path d="M${W-150} 0 C ${W-110} 100, ${W-170} 200, ${W-120} 300 S ${W-140} 380, ${W-130} ${H} H${W} V0 Z" fill="#7fae3e" ${st(2.5)}/>`;
+s += `<path d="M${W-150} 0 C ${W-110} 100, ${W-170} 200, ${W-120} 300 S ${W-140} 380, ${W-130} ${H}" stroke="#3fa7c9" stroke-width="16" fill="none"/>`;
+s += `<ellipse cx="${W-60}" cy="230" rx="60" ry="70" fill="rgba(255,246,223,0.18)" stroke="#fff6df" stroke-width="3" stroke-dasharray="8 6"/>`;
+s += `<g transform="translate(${W-104} 286)"><rect x="3" y="3" width="90" height="20" rx="10" fill="${OL}"/><rect width="90" height="20" rx="10" fill="#fff6df" ${st(1.6)}/><text x="45" y="14" font-size="10.5" font-weight="900" text-anchor="middle" fill="#2f9e6b">SAFE GROUND</text></g>`;
+s += acacia(W-60, 150, 0.8) + bush(W-40, 380) + acacia(420, 90, 0.7) + bush(520, 360);
+// rescued zebras already safe
+s += zebra(W-80, 230, 1, 0.75) + zebra(W-45, 248, -1, 0.7);
+// the herd being driven (moving right)
+s += zebra(470, 200, 1, 1, 0) + zebra(505, 228, 1, 0.95) + zebra(520, 180, 1, 0.9) + zebra(555, 212, 1, 0.95);
+// motion dust
+[[452,198],[488,226],[503,178],[538,210]].forEach(([x,y])=>s+=`<g opacity=".7"><circle cx="${x-18}" cy="${y-2}" r="5" fill="#f3dca4"/><circle cx="${x-28}" cy="${y-4}" r="3.5" fill="#f3dca4"/></g>`);
+// straggler foal panicking near the fire
+s += zebra(285, 300, -1, 0.62);
+s += pin(286, 268, '#e0533d', '!', 'Foal panicking!');
+// jeep behind the herd
+s += jeep(390, 240, 1.05);
+// push arc (jeep's "scare radius")
+s += `<path d="M 425 175 A 75 75 0 0 1 425 300" stroke="#fff6df" stroke-width="3" fill="none" stroke-dasharray="6 6" opacity=".9"/>`;
+// herd direction arrows
+function arrow(x,y){return `<path d="M${x} ${y} h22 l-6 -6 M${x+22} ${y} l-6 6" stroke="#fff6df" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;}
+s += arrow(590, 188) + arrow(600, 222);
+// "Nice herding" pop
+s += `<text x="600" y="155" font-size="16" font-weight="900" fill="#fff6df" stroke="${OL}" stroke-width="4" paint-order="stroke" transform="rotate(-6 600 155)">STEADY! +40</text>`;
+// HUD
+s += `<rect x="0" y="0" width="${W}" height="38" fill="${OL}"/>`;
+s += `<text x="14" y="24" font-size="13" font-weight="900" fill="#f6cf6a">RESCUE · GRASS FIRE AT RED RIDGE</text>`;
+s += `<g transform="translate(${W/2-30} 7)"><rect width="150" height="24" rx="12" fill="#43213f"/>${[0,1,2,3,4,5].map(i=>`<circle cx="${16+i*16}" cy="12" r="6" fill="${i<2?'#7fc24a':'#5a3a55'}" stroke="#fff6df" stroke-width="1.2"/>`).join('')}<text x="113" y="16.5" font-size="12" font-weight="800" fill="#fff6df">2 / 7</text></g>`;
+s += `<g transform="translate(${W-160} 7)"><rect width="70" height="24" rx="12" fill="#e0533d"/><text x="35" y="16.5" font-size="12.5" font-weight="900" text-anchor="middle" fill="#fff6df">⏱ 0:48</text></g>`;
+s += `<g transform="translate(${W-82} 7)"><rect width="72" height="24" rx="12" fill="#43213f"/><text x="36" y="16.5" font-size="11" font-weight="800" text-anchor="middle" fill="#fff6df">Fuel ▮▮▮▯</text></g>`;
+// tip card
+s += card(14, 50, 210, 44, `<text x="12" y="19" font-size="10.5" font-weight="900" fill="${OL}">Zebras flee from the jeep.</text><text x="12" y="34" font-size="10" font-weight="700" fill="#8a6a4a">Drive behind them, not at them.</text>`);
+// joystick
+s += `<g transform="translate(90 ${H-82})"><circle r="52" fill="rgba(42,15,44,0.35)" stroke="#fff6df" stroke-width="3"/><circle cx="16" cy="-6" r="22" fill="#fff6df" ${st(2.5)}/></g>`;
+// action buttons
+s += `<g transform="translate(${W-205} ${H-74})"><circle cx="3" cy="4" r="30" fill="${OL}"/><circle r="30" fill="#f6cf6a" ${st(2.5)}/><text y="5" font-size="11.5" font-weight="900" text-anchor="middle" fill="${OL}">HORN</text></g>`;
+s += `<g transform="translate(${W-55} ${H-58})"><circle cx="3" cy="4" r="38" fill="${OL}"/><circle r="38" fill="#3fa7c9" ${st(2.5)}/><text y="-2" font-size="11" font-weight="900" text-anchor="middle" fill="#fff6df">CALL</text><text y="12" font-size="9" font-weight="800" text-anchor="middle" fill="#fff6df">the foal</text></g>`;
+document.getElementById('root').innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${s}</svg>`;
+</script></body></html>

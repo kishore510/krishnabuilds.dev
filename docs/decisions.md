@@ -500,3 +500,18 @@ the reason to return. Same multi-file layout (`index.html`, `style.css`, ES
 modules in `js/`, no build step), with the rules in a pure `rules.js` tested
 by `scripts/trebuchet.test.mjs` and played by bots in
 `scripts/trebuchet-bot.mjs`.
+
+## 2026-12-03 — Arcade: Safari Rescue becomes a sanctuary sim, built in phases
+
+Safari Rescue was a copy of Lane Racer's three-lane dodge that nobody played.
+Rather than retire it, the owner chose to grow its idea (rescuing animals)
+into a wildlife sanctuary management game: animals, visitors and finance,
+with hands-on rescue missions and a story. It is too big for one session, so
+it is built in six phases (`docs/safari-rescue/plan.md`), one session each,
+every phase merged and deployed so the owner can try it on their devices.
+Phases 1-3 ship to an unlisted, noindex preview at
+`/games/safari-rescue/next/`; phase 4 swaps it in for the old game. Same
+multi-file layout as Drumfront (no build step), with the simulation in pure
+modules tested with `node:test`. The owner also moved Safari Rescue, Koala
+Climb and Plot Defender to the front of the arcade refresh queue as the
+weakest games.

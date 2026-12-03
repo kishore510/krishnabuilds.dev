@@ -20,6 +20,7 @@ The Android allotment app is a **separate repo** and does not live here.
 
 See `docs/plan.md` for the roadmap and `docs/decisions.md` for the decision log.
 To refresh an older arcade game, follow `docs/arcade-refresh.md` (one game per session).
+Safari Rescue is being rebuilt as a sanctuary sim in phases: follow `docs/safari-rescue/plan.md` (one phase per session, each merged and released).
 For every arcade game, new or refreshed: landscape and levels only where they help the play, and no two games alike (see `apps/arcade/CLAUDE.md`).
 
 ## Stack
