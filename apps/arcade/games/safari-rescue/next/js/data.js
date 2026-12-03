@@ -13,7 +13,10 @@ export const SC = { NONE: 0, TREE: 1, BUSH: 2, ROCK: 3 };
 export const B = {
   NONE: 0, PATH: 1, FENCE: 2, TROUGH: 3, BRIDGE: 4, STRONG: 5, TALL: 6,
   POOL: 7, WALLOW: 8, HAY: 9, BROWSE: 10, TREE: 11, SHELTER: 12, ROCKS: 13,
+  BENCH: 14, SIGN: 15, DECK: 16, KIOSK: 17, TOILETS: 18, LODGE: 19,
 };
+// what visitors and staff can walk on
+export const isTrailCode = (b) => b === B.PATH || b === B.BRIDGE || b === B.DECK;
 export const FENCES = [B.FENCE, B.STRONG, B.TALL];
 export const isFenceCode = (b) => b === B.FENCE || b === B.STRONG || b === B.TALL;
 // fence strength, for what each species needs
@@ -35,16 +38,71 @@ export const TOOLS = {
   tree:    { id: 'tree',    code: B.TREE,    name: 'Shade tree',    cost: 120, w: 1, h: 1, obj: true,   group: 'shade', blurb: 'A young acacia. It grows over two days into shade and browse.' },
   shelter: { id: 'shelter', code: B.SHELTER, name: 'Shelter',       cost: 700, w: 2, h: 2, obj: true,   group: 'shade', blurb: 'A thatched shade roof. Animals rest under it, sick ones most of all.' },
   rocks:   { id: 'rocks',   code: B.ROCKS,   name: 'Rocks',         cost: 80,  w: 1, h: 1, obj: true,   group: 'shade', blurb: 'A rubbing post. Rhinos rub their horns on it.' },
+  // for visitors: each must touch a trail; a deck must also touch a fence
+  bench:   { id: 'bench',   code: B.BENCH,   name: 'Bench',         cost: 60,  w: 1, h: 1, obj: true,   group: 'visit', trail: true, blurb: 'A seat by the trail. Tired visitors rest here, best in shade.' },
+  sign:    { id: 'sign',    code: B.SIGN,    name: 'Sign',          cost: 40,  w: 1, h: 1, obj: true,   group: 'visit', trail: true, blurb: 'A painted board about the animals. Visitors who read it enjoy their sightings more.' },
+  deck:    { id: 'deck',    code: B.DECK,    name: 'Viewing deck',  cost: 500, w: 2, h: 1, obj: true,   group: 'visit', trail: true, fence: true, blurb: 'A raised deck by a fence. Visitors on it see further and love what they see.' },
+  kiosk:   { id: 'kiosk',   code: B.KIOSK,   name: 'Kiosk',         cost: 900, w: 2, h: 1, obj: true,   group: 'visit', trail: true, blurb: 'Snacks and cold drinks. You set the prices.' },
+  toilets: { id: 'toilets', code: B.TOILETS, name: 'Toilets',       cost: 700, w: 2, h: 1, obj: true,   group: 'visit', trail: true, blurb: 'Visitors stay longer and happier with a loo nearby.' },
+  // the lodge starts built (the gate and ticket office) and cannot be moved
+  lodge:   { id: 'lodge',   code: B.LODGE,   name: 'Lodge',         cost: 0,   w: 3, h: 2, obj: true,   fixed: true, blurb: 'The gate and ticket office. Set the ticket price here.' },
 };
 export const TOOL_GROUPS = [
   { id: 'lay', name: 'Trails & fences', tools: ['path', 'fence', 'strong', 'tall'] },
   { id: 'water', name: 'Water & food', tools: ['trough', 'pool', 'wallow', 'hay', 'browse'] },
   { id: 'shade', name: 'Shade & play', tools: ['tree', 'shelter', 'rocks'] },
+  { id: 'visit', name: 'Visitors', tools: ['bench', 'sign', 'deck', 'kiosk', 'toilets'] },
 ];
 export const REMOVE_REFUND = 0.5; // share of the cost back when you remove something (undo gives it all back)
 export const FEEDER = { refillCost: { hay: 40, browse: 60 }, portion: 0.05 }; // a full feeder holds 1; one animal eats `portion` a game day... per meal (see animals.js)
 
 export const START_MONEY = 8000;
+export const SANDBOX_MONEY = 20000;
+
+// ---------- visitors, staff and money (phase 3) ----------
+// Hours are times of day as fractions (0.3 is 7:12am).
+export const HOURS = { open: 0.3, lastIn: 0.64, closing: 0.72, close: 0.8 };
+export const VISITORS = {
+  base: 40,               // a day, at three stars, before the animals and the season
+  stars: [0.5, 1.6],      // arrivals factor at 1 and 5 stars
+  season: { dry: 1, wet: 0.7 },
+  perTrail: 1.3,          // most visitors in the park at once per trail tile
+  max: 160,
+  walk: 24, kidWalk: 27,  // world units a second
+  money: [20, 80],
+  view: 5.5,              // tiles: how far they can pick out an animal
+  fair: [12, 3],          // a fair ticket: fair[0] + fair[1] x stars
+  grumble: 25,            // above this ticket price they grumble anyway
+  rates: { hunger: 0.012, thirst: 0.016, bladder: 0.011, energy: 0.008 }, // per sim second
+  want: 0.6,              // a need above this sends them looking
+};
+export const APPEAL = { medium: 1, high: 1.5, 'very high': 2 };
+export const SHOP = {
+  snack: { name: 'Snack', price: 4, min: 1, max: 12, cost: 0.4 },  // cost: share of the default price it costs you
+  drink: { name: 'Drink', price: 3, min: 1, max: 10, cost: 0.4 },
+};
+export const TICKET = { price: 18, min: 5, max: 40 };
+// wages a day; `job` says what they do
+export const STAFF = {
+  keeper: { id: 'keeper', name: 'Keeper', plural: 'Keepers', wage: 60, job: 'Fills the feeders and keeps the animals company.' },
+  vet:    { id: 'vet',    name: 'Vet',    plural: 'Vets',    wage: 110, job: 'Treats animals that are unwell.' },
+  ranger: { id: 'ranger', name: 'Ranger', plural: 'Rangers', wage: 80, job: 'Patrols the trails and mends worn fences.' },
+  guide:  { id: 'guide',  name: 'Guide',  plural: 'Guides',  wage: 70, job: 'Walks the trails with visitors: better sightings, better reviews.' },
+};
+export const STAFF_ORDER = ['keeper', 'vet', 'ranger', 'guide'];
+export const STAFF_NAMES = ['Asha', 'Baraka', 'Chiku', 'Daudi', 'Eshe', 'Faraji', 'Gathoni', 'Hamisi', 'Imara', 'Jelani', 'Kamaria', 'Lemayian', 'Makena', 'Njeri', 'Otieno', 'Pendo', 'Rehema', 'Saitoti', 'Wanjiru', 'Zawadi'];
+export const MAX_STAFF = 12;
+export const ECON = {
+  upkeep: 0.01,          // of what is built, a day
+  care: { zebra: 4, warthog: 2, giraffe: 8, rhino: 10, elephant: 16 }, // food and care a day per animal (calves half)
+  loan: { size: 5000, rate: 0.08, max: 2 }, // interest a season, charged daily
+  // a transfer from another sanctuary (until rescues arrive in phase 4)
+  transfer: { zebra: 1200, warthog: 600, giraffe: 3000, rhino: 4000, elephant: 5000 },
+  repair: 4,             // a fence tile, by hand
+  reviews: 100,          // the star rating averages the last this many
+};
+// fence wear a day: every fence of a lived-in habitat, more with heavy or stressed animals
+export const WEAR = { base: 0.02, heavy: 0.11, stress: 0.06, worn: 0.75, fix: 0.4 };
 
 export const SPEEDS = [0, 1, 2, 3];
 export const DAY_SECONDS = 150; // sim seconds per in-game day
@@ -120,6 +178,8 @@ export const NEEDS = {
   browseYield: 0.9,       // food a grown tree gives a day
   feederMeal: 0.012,      // feeder fill used a second of eating
   pinAfter: 8,            // sim seconds a problem must last before its pin shows
+  vetCure: 0.3,           // health a vet's visit gives back
+  keeperCompany: 0.25,    // company a keeper's visit lifts towards
 };
 
 // The style guide's palette (see docs/safari-rescue/design.md).

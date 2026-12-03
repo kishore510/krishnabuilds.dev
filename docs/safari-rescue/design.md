@@ -340,3 +340,65 @@ missions are this game's own mechanic.
 - **Save** is `v: 2`: `animals` (species, calf, mother, the six needs)
   replaces `herd`, and objects keep their feeder fill and planting time.
   A `v: 1` save migrates its zebras.
+
+## Phase 3 build notes
+
+- **Files:** `trails.js` (the trail network, pure: `trailNet(park)` cached by
+  `park.rev`, distance fields to the gate, each building kind or a tile,
+  where each building is used from, `stepWalk` for anyone walking it),
+  `visitors.js` (the crowd, pure), `staff.js` (the crew, pure),
+  `economy.js` (the books, pure), `sandbox.js` (ready-made habitats and the
+  sandbox park; the care bot uses its `settle`), `people.js` (drawing
+  visitors and staff, thought bubbles).
+- **The day:** the gate opens at 7am (`HOURS.open`, tod 0.3), the last
+  visitors come in at about 3:30pm (`lastIn`), everyone heads for the gate
+  from 5pm (`closing`) and the park shuts at 7pm (`close`), when the
+  evening's bills are paid (wages, animal care, upkeep, loan interest).
+- **Visitors** come in groups (a leader and followers who stay with them).
+  How many a day: `VISITORS.base`, times the star rating, the season and
+  the animals' appeal (`APPEAL`, calves count extra), capped by the trail
+  length (`perTrail`, `max`). At the gate each group weighs the ticket
+  against a fair price (`fair`: 12 + 3 per star); above it some turn back,
+  and above `grumble` those who pay grumble. Children pay half. Inside they
+  walk the trail network, preferring tiles they have not seen and decks,
+  and stop when an animal is in view: what they see scores by the
+  species' appeal, distance, the animal's mood and what it is doing
+  (a calf, a dust bath, necking); a deck adds range and a guide nearby adds
+  a third. Wishes (see the giraffes, a baby, a feeding) tick off as they
+  happen. Needs (hunger, thirst, loo, energy) drain while they walk; they
+  look for a kiosk (queue, prices against `SHOP`), toilets (two at a time)
+  or a bench (shade helps). Leaving, they write a review (1-5) from their
+  happiness, what they saw and what they lacked; the last
+  `ECON.reviews` set the stars, nudged by how well the animals are kept
+  (`econ.rep`). Thought bubbles show what they feel.
+- **Staff** (`STAFF`, up to `MAX_STAFF`): keepers refill feeders under half
+  full (paying for the feed) and keep lonely or stressed animals company;
+  vets treat animals under `NEEDS.sick` (+`vetCure`); rangers mend worn
+  fences; guides walk the trails, and visitors near them see more. They
+  start at the lodge (no keeper hut yet), walk the trail to the tile nearest
+  their job, then step off it to work.
+- **Fence wear** (`WEAR`): every fence of a lived-in habitat wears each
+  day, faster with elephants or rhinos and with stressed animals. Past
+  `worn` the habitat's fence counts as unsafe (`fenceOk` fails, a red pin,
+  stress) until a ranger mends it or you repair it from its card
+  (`ECON.repair` a tile). Rangers go out from `fix`.
+- **Money:** the balance is still `park.money`; building spends it
+  directly and `note()` books it on the ledger, everything else goes through
+  `book()`. Lines: tickets, kiosk sales, building, kiosk stock, wages,
+  animal care, feed, upkeep (1% of what is built, a day), repairs,
+  transfers, loan interest. The day's and the season's ledgers are kept;
+  closed seasons (the last four) show in the Money tab. Loans of $5,000 at
+  8% a season, up to two. New arrivals are paid transfers from another
+  sanctuary (`ECON.transfer`) until rescues arrive.
+- **Sandbox:** the starting herd plus a habitat for each other species
+  (the right fence, water, shade, food, mud or pool), trails to each with
+  a deck and a sign, a kiosk, toilets, benches and five staff, with $20,000.
+  Chosen from the title screen or the menu (tap twice if a park is saved).
+- **Save** is `v: 3`: `econ` (prices, ledgers, loans, reviews, the day),
+  `staff` (role and name), `mode`, and `park.wear`. A `v: 2` save opens
+  with fresh books and no staff; the lodge is added to an old park. The
+  crowd is not saved: a reload starts the day's visitors afresh.
+- **Bot:** `runPark()` in `scripts/safari-rescue-bot.mjs` runs a whole park
+  for days. A well-run sandbox earns about $700-1,300 a day at 4.1-4.2
+  stars with 75-120 visitors; a careless one ($28 ticket, no kiosk, loos or
+  benches) falls below 3 stars and loses money as visitors stop coming.

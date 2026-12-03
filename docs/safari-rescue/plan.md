@@ -316,6 +316,30 @@ giving the owner the URL to try.
   - Loose ends: the warthog's portrait is cropped slightly on the right;
     habitats have no names you can change yet ("Habitat 2", ...).
 
+- **From phase 3, for phase 4.**
+  - Visitors, staff and money are in `visitors.js`, `staff.js` and
+    `economy.js` (design.md's "Phase 3 build notes"). Every number is in
+    `VISITORS`, `SHOP`, `TICKET`, `STAFF`, `ECON` and `WEAR` in `data.js`;
+    phase 6 tunes them with `runPark()` in the bot.
+  - There is no keeper hut, vet hut or ranger post yet: staff start at the
+    lodge, vets treat animals where they stand, and rangers' only job is
+    fence wear. Phase 4's rescues need the vet hut (a very sick animal
+    should go there, and a rescue recovers there) and ranger posts (they
+    unlock rescues further out).
+  - New arrivals are paid transfers (`ECON.transfer`) from the Animals tab.
+    Phase 4 replaces most of them with rescues; keep a transfer for a
+    lonely animal that needs company.
+  - Reputation (`econ.rep`) follows the animals' average mood and the
+    number of sick ones; reviews and stars come from visitors. Rescues
+    should add to reputation too.
+  - The crowd is not saved (a reload starts the day's visitors afresh);
+    staff are saved by role and name only and start again at the lodge.
+  - The tray's piece pictures overlap their names on short phone screens
+    (all pages, from phase 2); worth a look in phase 6.
+  - Performance: the sim with 110-120 visitors and 18 animals takes about
+    0.1 ms a step headless. People are drawn as vector figures each frame;
+    bubbles are capped (14, or 6 in calm mode) and only drawn zoomed in.
+
 ## Progress
 
 | Phase | Session | PR | Version | Try it |
@@ -323,3 +347,4 @@ giving the owner the URL to try.
 | Plan | 2026-12-03 | #216 | (none) | (no build) |
 | 1. Design and phone prototype | 2026-12-03 | #217 | (preview) | [/games/safari-rescue/next/](https://arcade.krishnabuilds.dev/games/safari-rescue/next/) |
 | 2. The animals come alive | 2026-12-03 | #218 | (preview) | [/games/safari-rescue/next/](https://arcade.krishnabuilds.dev/games/safari-rescue/next/) |
+| 3. Visitors and money | 2026-12-03 | #219 | (preview) | [/games/safari-rescue/next/](https://arcade.krishnabuilds.dev/games/safari-rescue/next/) |

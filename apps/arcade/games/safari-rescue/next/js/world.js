@@ -5,12 +5,15 @@ import { idx, inMap, tileOf, plan, thingAt, growth } from './grid.js';
 import { problems } from './animals.js';
 import { toWorld, toScreen } from './camera.js';
 import { V, OUT, rrect, text, canvas, clamp, hash } from './gfx.js';
-import { drawGround, groundLevel, drawWaterGlints, drawTallGrass, drawHabitats, drawTrails, drawFence, drawTrough, drawScenery, drawPool, drawWallow, drawHay, drawBrowse, drawPlanted, drawShelter, drawRocks, TALLEST } from './scenery.js';
+import { drawGround, groundLevel, drawWaterGlints, drawTallGrass, drawHabitats, drawTrails, drawFence, drawTrough, drawScenery, drawPool, drawWallow, drawHay, drawBrowse, drawPlanted, drawShelter, drawRocks, drawLodge, drawGate, drawKiosk, drawToilets, drawBench, drawSign, drawDeck, TALLEST } from './scenery.js';
+import { drawPerson, drawBubbles } from './people.js';
+import { START } from './grid.js';
+import { moodSummary } from './visitors.js';
 import { drawAnimal } from './beasts.js';
 import { drawFx, dust, splash, puff } from './fx.js';
 
 export const S = {
-  park: null, zoo: null, cam: { x: 0, y: 0, z: 1 }, sky: null,
+  park: null, zoo: null, crowd: null, crew: null, econ: null, cam: { x: 0, y: 0, z: 1 }, sky: null,
   time: 0, speed: 1, sel: null, follow: null, pins: [],
   tool: null, ghost: null, // ghost: { tool, cells: plan cells, cost, finger: {x, y} screen }
   placing: null,           // { kind: 'arrive', species } or { kind: 'move', a }: the next tap on a habitat
@@ -26,13 +29,13 @@ export function viewRect() {
 }
 
 // ---------- objects ----------
-const FLAT = { pool: drawPool, wallow: drawWallow };
-const STAND = { trough: drawTrough, hay: drawHay, browse: drawBrowse, shelter: drawShelter, rocks: drawRocks };
+const FLAT = { pool: drawPool, wallow: drawWallow, deck: drawDeck };
+const STAND = { trough: drawTrough, hay: drawHay, browse: drawBrowse, shelter: drawShelter, rocks: drawRocks, lodge: drawLodge, kiosk: drawKiosk, toilets: drawToilets, bench: drawBench, sign: drawSign };
 function drawObject(c, o, t) {
   if (o.kind === 'tree') drawPlanted(c, o, growth(o, S.time, DAY_SECONDS), t);
   else (STAND[o.kind] || FLAT[o.kind])?.(c, o, t);
 }
-const objFront = (o) => (o.kind === 'shelter' ? (o.y + o.h) * TILE - 6 : (o.y + o.h - 0.25) * TILE);
+const objFront = (o) => (o.kind === 'shelter' ? (o.y + o.h) * TILE - 6 : o.kind === 'lodge' ? (o.y + o.h) * TILE - 5 : (o.y + o.h - 0.25) * TILE);
 const inView = (o, v) => o.x + o.w >= v.tx0 - 1 && o.x <= v.tx1 + 1 && o.y + o.h >= v.ty0 && o.y <= v.ty1 + 1;
 
 // what to tint and preview while building
@@ -76,10 +79,13 @@ function selectionBox(c) {
   const s = S.sel; if (!s) return;
   let x, y, w, h;
   if (s.kind === 'animal') ({ x, y, w, h } = animalBox(s.a));
+  else if (s.kind === 'visitor' || s.kind === 'staff') { const p = s.p; if (p.hidden) return; x = p.x - 8; y = p.y - 28; w = 16; h = 31; }
   else {
     x = s.x * TILE; y = s.y * TILE; w = (s.w || 1) * TILE; h = (s.h || 1) * TILE;
     if (s.kind === 'tree' || s.kind === 'browse') { x -= 30; y -= 52; w += 60; h += 58; }
     if (s.kind === 'shelter') { y -= 30; h += 30; }
+    if (s.kind === 'lodge') { x -= 8; y -= 40; w += 16; h += 40; }
+    if (s.kind === 'kiosk' || s.kind === 'toilets' || s.kind === 'sign') { y -= 18; h += 18; }
   }
   const dash = (V.t * 18) % 10;
   c.save(); c.setLineDash([6, 4]); c.lineDashOffset = -dash; c.lineWidth = 2.5 / Math.min(1.5, S.cam.z) * 1.2; c.strokeStyle = '#fff6df';
@@ -228,6 +234,11 @@ export function drawScene(dt) {
       list.push({ y: ey, draw: (k) => egret(k, ex, ey, zt, a.seed) });
     }
   }
+  // the gate, visitors and staff
+  if (START.gate.x >= view.tx0 - 1 && START.gate.y >= view.ty0 && START.gate.y <= view.ty1 + 2) list.push({ y: (START.gate.y + 0.5) * TILE + 16.5, draw: (k) => drawGate(k, START.gate.x, START.gate.y) });
+  const inV = (p) => p.x > view.x0 - 20 && p.x < view.x1 + 20 && p.y > view.y0 - 4 && p.y < view.y1 + 40;
+  if (S.crowd) for (const v of S.crowd.list) if (!v.hidden && v.state !== 'gone' && inV(v)) list.push({ y: v.y, draw: (k) => drawPerson(k, v, V.t) });
+  if (S.crew) for (const p of S.crew.list) if (inV(p)) list.push({ y: p.y, draw: (k) => drawPerson(k, p, V.t, p.kind) });
   ghostStanders(list);
   list.sort((p, q) => p.y - q.y);
   for (const e of list) e.draw(c);
@@ -240,16 +251,50 @@ export function drawScene(dt) {
   drawShimmer(c, sky);
   drawFlock(c, sky);
   drawRain(c, sky);
+  bubbles(c);
   drawPins(c);
   if (S.ghost && S.ghost.finger) drawLoupe(c);
 }
 
+// ---------- thought bubbles ----------
+function bubbles(c) {
+  const out = [], z = S.cam.z;
+  const add = (p) => {
+    if (!p.thought || p.hidden) return;
+    const s = toScreen(S.cam, V.w, V.h, p.x, p.y - 27 * (p.kid ? 0.7 : 1));
+    if (s.x < -40 || s.x > V.w + 40 || s.y < 30 || s.y > V.h + 20) return;
+    out.push({ sx: s.x, sy: s.y, text: p.thought.text, good: p.thought.good, a: Math.min(1, p.thought.t * 3) });
+  };
+  if (z < 0.7) return; // too far out to read
+  if (S.crowd) for (const v of S.crowd.list) add(v);
+  if (S.crew) for (const p of S.crew.list) add(p);
+  out.sort((a, b) => a.sy - b.sy);
+  drawBubbles(c, out.slice(-(V.calm ? 6 : 14)));
+}
+
 // ---------- problem pins ----------
-const PIN_COL = { water: PAL.water, food: PAL.ok, heat: '#f0a030', social: PAL.pink, bad: PAL.bad, story: PAL.purple };
-export function refreshPins(simDt) { S.pins = problems(S.park, S.zoo, simDt, S.sky); }
+const PIN_COL = { water: PAL.water, food: PAL.ok, heat: '#f0a030', social: PAL.pink, bad: PAL.bad, story: PAL.purple, gold: '#d9a520' };
+export function refreshPins(simDt) { S.pins = problems(S.park, S.zoo, simDt, S.sky).concat(visitorPins()); }
+// visitors' problems, pinned on the building they are about (or the lodge)
+function visitorPins() {
+  const out = [], park = S.park;
+  if (!S.crowd || !S.econ) return out;
+  let lodge = null;
+  for (const o of park.objects.values()) if (o.kind === 'lodge') lodge = o;
+  const at = lodge || { x: START.gate.x + 1, y: START.gate.y - 1, w: 1, h: 1, kind: 'gate' };
+  for (const [id, q] of S.crowd.queue) { const o = park.objects.get(id); if (o && o.kind === 'kiosk' && q.length > 5) out.push({ id: `q${id}`, obj: o, col: 'bad', glyph: 'bang', label: 'Long queue', key: 'queue' }); }
+  if (park.money < 0) out.push({ id: 'overdrawn', obj: at, col: 'gold', glyph: 'coin', label: 'Overdrawn', key: 'money' });
+  const m = moodSummary(S.crowd);
+  if (m.count >= 6) {
+    if (m.lack.loo / m.count > 0.25) out.push({ id: 'loo', obj: at, col: 'social', glyph: 'bang', label: 'Visitors need toilets', key: 'loo' });
+    else if (m.lack.food / m.count > 0.25) out.push({ id: 'food', obj: at, col: 'food', glyph: 'leaf', label: 'Visitors hungry', key: 'food' });
+    else if (m.lack.seat / m.count > 0.3) out.push({ id: 'seat', obj: at, col: 'social', glyph: 'bang', label: 'Visitors want benches', key: 'seat' });
+  }
+  return out;
+}
 function pinWorld(p) {
   if (p.a) return { x: p.a.x, y: p.a.y - animalBox(p.a).h + 2 };
-  const o = p.obj; return { x: (o.x + o.w / 2) * TILE, y: o.y * TILE - (o.kind === 'browse' ? 70 : 24) };
+  const o = p.obj; return { x: (o.x + o.w / 2) * TILE, y: o.y * TILE - (o.kind === 'browse' ? 70 : o.kind === 'lodge' ? 40 : 24) };
 }
 function pinPos(p) { const w = pinWorld(p); return toScreen(S.cam, V.w, V.h, w.x, w.y); }
 function glyph(c, g) {
@@ -261,6 +306,7 @@ function glyph(c, g) {
   else if (g === 'fence') { c.moveTo(-5, 6); c.lineTo(-5, -5); c.moveTo(5, 6); c.lineTo(5, -5); c.moveTo(-7, -2); c.lineTo(7, -2); c.moveTo(-7, 2.5); c.lineTo(7, 2.5); c.stroke(); }
   else if (g === 'heart') { c.moveTo(0, 5); c.bezierCurveTo(-8, -1, -5, -8, 0, -4); c.bezierCurveTo(5, -8, 8, -1, 0, 5); c.fill(); }
   else if (g === 'cross') { c.fillRect(-1.8, -6, 3.6, 12); c.fillRect(-6, -1.8, 12, 3.6); }
+  else if (g === 'coin') { c.lineWidth = 2; c.beginPath(); c.arc(0, 0, 5.5, 0, Math.PI * 2); c.stroke(); text(c, '$', 0, 0.5, 9, '#fff'); }
   else text(c, '!', 0, 0, 14, '#fff');
 }
 function drawPins(c) {
@@ -326,6 +372,14 @@ export function hitTest(sx, sy) {
     }
   }
   if (best) return { kind: 'animal', a: best };
+  // people: a small box round each
+  let bp = null, bpd = 1e9;
+  const people = [...(S.crew ? S.crew.list.map((p) => ['staff', p]) : []), ...(S.crowd ? S.crowd.list.filter((v) => !v.hidden && v.state !== 'gone').map((v) => ['visitor', v]) : [])];
+  for (const [kind, p] of people) {
+    const k = p.kid ? 0.7 : 1;
+    if (w.x > p.x - 7 - slack && w.x < p.x + 7 + slack && w.y > p.y - 26 * k - slack && w.y < p.y + 3 + slack) { const d = Math.hypot(w.x - p.x, w.y - (p.y - 12 * k)); if (d < bpd) { bpd = d; bp = { kind, p }; } }
+  }
+  if (bp) return bp;
   const t = tileOf(w.x, w.y), p = S.park;
   // tall things hang over the tiles above them: tree crowns, the browse pole, the shelter roof
   for (let dy = 1; dy <= 2; dy++) {

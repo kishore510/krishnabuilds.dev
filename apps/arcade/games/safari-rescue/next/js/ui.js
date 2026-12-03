@@ -1,17 +1,23 @@
 // DOM screens: the HUD strip, the four tabs and their panel, the Build tray
 // (three pages), the inspect cards (animal, build, feeder, habitat) and toasts.
-import { TOOLS, TOOL_GROUPS, PAL, TILE, SPECIES, SPECIES_ORDER, FEEDER, DAY_SECONDS, MAX_ANIMALS, B } from './data.js';
-import { growth, habitatInfo, START, idx } from './grid.js';
+import { TOOLS, TOOL_GROUPS, PAL, TILE, SPECIES, SPECIES_ORDER, FEEDER, DAY_SECONDS, MAX_ANIMALS, B, STAFF, STAFF_ORDER, SHOP, TICKET, ECON, MAX_STAFF, WEAR, VISITORS, isFenceCode } from './data.js';
+import { growth, habitatInfo, START, idx, touchesTrail } from './grid.js';
+import { LINES, INCOME, stars, fairTicket, dailyCosts, net as netOf } from './economy.js';
+import { inPark, capacity, dailyArrivals, moodSummary } from './visitors.js';
+import { drawPersonPortrait } from './people.js';
+import { trailNet } from './trails.js';
 import { mood, advice, sync, fenceOk } from './animals.js';
 import { timeLabel } from './sky.js';
 import { drawPortrait } from './beasts.js';
-import { drawFence, drawTrough, drawTrails, drawPool, drawWallow, drawHay, drawBrowse, drawPlanted, drawShelter, drawRocks } from './scenery.js';
+import { drawFence, drawTrough, drawTrails, drawPool, drawWallow, drawHay, drawBrowse, drawPlanted, drawShelter, drawRocks, drawLodge, drawKiosk, drawToilets, drawBench, drawSign, drawDeck } from './scenery.js';
 import { S } from './world.js';
 
 const $ = (id) => document.getElementById(id);
-export const UI = { tab: null, page: 'lay', onTool: null, onRemove: null, onFollow: null, onUndo: null, onSelect: null, onArrive: null, onMove: null, onRefill: null };
+export const UI = { tab: null, page: 'lay', onTool: null, onRemove: null, onFollow: null, onUndo: null, onSelect: null, onArrive: null, onMove: null, onRefill: null, onAct: null };
 
-const money = (n) => '$' + Math.round(n).toLocaleString('en-US');
+const money = (n) => (n < 0 ? '−$' : '$') + Math.abs(Math.round(n)).toLocaleString('en-US');
+const signed = (n) => (n > 0 ? '+' : '') + money(n);
+const starRow = (n) => { const k = Math.max(0, Math.min(5, Math.round(n))); return '★'.repeat(k) + `<s>${'★'.repeat(5 - k)}</s>`; };
 const cap = (s) => s[0].toUpperCase() + s.slice(1);
 const WEATHER_ICON = { clear: '☀️', hot: '🔥', windy: '💨', cloudy: '☁️', showers: '🌦️', storm: '⛈️' };
 
@@ -26,6 +32,12 @@ export function updateHud() {
   }
   const n = S.zoo.animals.length;
   $('animalCount').innerHTML = `${n} <em>animals</em>`;
+  if (S.econ) {
+    const st = `★ ${stars(S.econ).toFixed(1)}`;
+    if ($('stars').textContent !== st) $('stars').textContent = st;
+    const vh = `${inPark(S.crowd)} <em>visitors</em>`;
+    if ($('visitorCount').innerHTML !== vh) $('visitorCount').innerHTML = vh;
+  }
   const sky = S.sky;
   const dl = `${sky.seasonName.toUpperCase()} · DAY ${sky.day}`;
   if ($('dayLabel').textContent !== dl) $('dayLabel').textContent = dl;
@@ -36,6 +48,7 @@ export function updateHud() {
   if (S.sel && $('card').classList.contains('show')) refreshCard();
   if (UI.tab === 'animals') refreshAnimalList();
   if (UI.tab === 'build') refreshTray();
+  if (UI.tab === 'visitors' || UI.tab === 'money') refreshPanel();
 }
 
 // ---------- toast ----------
@@ -64,7 +77,19 @@ export function setTab(tab, keep) {
     p.querySelectorAll('[data-aid]').forEach((b) => b.addEventListener('click', () => UI.onSelect?.(S.zoo.animals.find((a) => a.id === +b.dataset.aid))));
     p.querySelectorAll('[data-arrive]').forEach((b) => b.addEventListener('click', () => UI.onArrive?.(b.dataset.arrive)));
   }
+  if (UI.tab === 'money') p.querySelectorAll('canvas[data-staffpic]').forEach((k) => drawPersonPortrait(k.getContext('2d'), { id: 1, look: { skin: '#c68a5c', hair: '#2a1a14' } }, k.width, k.height, k.dataset.staffpic));
+  refreshPanel();
 }
+// one listener for every button in the panel and the card (they are redrawn)
+for (const id of ['panel', 'card']) document.getElementById(id).addEventListener('click', (e) => {
+  const b = e.target.closest('[data-act]');
+  if (!b || b.disabled) return;
+  const [act, ...rest] = b.dataset.act.split(':'), arg = rest.join(':');
+  if (['follow', 'move', 'remove', 'refill'].includes(act)) return; // handled by the card itself
+  UI.onAct?.(act, arg, cardSel);
+});
+// redraw the open tab's panel (after something it shows has changed)
+export function redrawPanel() { if (UI.tab === 'visitors' || UI.tab === 'money') setTab(UI.tab, true); }
 
 // the closed habitats with animals in them, biggest first
 function habitats() {
@@ -101,15 +126,87 @@ function panelHtml(tab) {
       <div class="alist">${as.map((a) => `<button type="button" data-aid="${a.id}"><canvas width="96" height="80" data-pic="${a.id}"></canvas><span>${a.name}<small>${cap(a.calf ? SPECIES[a.species].young : SPECIES[a.species].name.split(' ').pop())} · <span data-mood="${a.id}"></span></small></span><span class="mini"><span style="--c:${PAL.ok}" data-h="${a.id}"></span><span style="--c:${PAL.water}" data-t="${a.id}"></span><span style="--c:${PAL.bad}" data-l="${a.id}"></span></span></button>`).join('')}</div>`;
     }).join('');
     const full = total >= MAX_ANIMALS;
-    const arrive = `<h4>New arrivals <small>preview: rescues come later</small></h4>
+    const arrive = `<h4>New arrivals <small>a transfer from another sanctuary, until rescues arrive</small></h4>
       <p class="small">Pick a species, then tap a closed habitat. Check its fence, water and food first.</p>
-      <div class="arrive">${SPECIES_ORDER.map((id) => { const sp = SPECIES[id]; return `<button type="button" data-arrive="${id}" ${full ? 'disabled' : ''}><canvas width="96" height="80" data-spic="${id}"></canvas><span>${sp.name}<small>${sp.arrive[0]} + ${sp.arrive[1]} ${sp.young} · ${sp.fence} fence</small></span></button>`; }).join('')}</div>
+      <div class="arrive">${SPECIES_ORDER.map((id) => { const sp = SPECIES[id], fee = ECON.transfer[id]; return `<button type="button" data-arrive="${id}" ${full || S.park.money < fee ? 'disabled' : ''}><canvas width="96" height="80" data-spic="${id}"></canvas><span>${sp.name}<small>${sp.arrive[0]} + ${sp.arrive[1]} ${sp.young} · ${sp.fence} fence</small><b class="fee">${money(fee)}</b></span></button>`; }).join('')}</div>
       ${full ? `<p class="small">The park holds ${MAX_ANIMALS} animals for now.</p>` : ''}`;
     return `<h3>Animals · ${total}</h3>${groups || '<p>No animals yet.</p>'}${arrive}`;
   }
-  if (tab === 'visitors') return `<h3>Visitors</h3><p>The gate opens in a later build. Visitors will walk your trails, stop to watch the animals, and pay the bills.</p><p>For now the trails are yours to lay out.</p>`;
-  if (tab === 'money') return `<h3>Money</h3><p>Balance: <b>${money(S.park.money)}</b></p><p>Building and feeder refills cost money now. Tickets, the kiosk, wages and the season's books arrive with the visitors.</p>`;
+  if (tab === 'visitors') return visitorsHtml();
+  if (tab === 'money') return moneyHtml();
   return '';
+}
+const stepper = (act, label, val) => `<div class="stepper"><span>${label}</span><button type="button" class="sbtn" data-act="${act}:-1" aria-label="Lower">−</button><b data-v="${act}">${val}</b><button type="button" class="sbtn" data-act="${act}:1" aria-label="Raise">+</button></div>`;
+function visitorsHtml() {
+  const e = S.econ;
+  return `<h3>Visitors</h3>
+    <div class="bigstat"><span class="stars" data-v="starrow"></span><b data-v="stars"></b><small data-v="starnote"></small></div>
+    <div class="kv"><span>In the park</span><b data-v="inpark"></b><span>Today</span><b data-v="today"></b><span>Expected a day</span><b data-v="expect"></b><span>Mood</span><b data-v="mood"></b></div>
+    ${stepper('ticket', 'Ticket', money(e.ticket))}
+    <p class="small" data-v="fair"></p>
+    <h4>What they're saying</h4><div class="wants" data-v="wants"></div>
+    <h4>Reviews <small>the star rating averages the last ${ECON.reviews}, nudged by how well the animals are kept</small></h4>
+    <div class="reviews" data-v="reviews"></div>`;
+}
+function moneyHtml() {
+  const e = S.econ, by = {};
+  for (const p of S.crew.list) by[p.kind] = (by[p.kind] || 0) + 1;
+  const staff = STAFF_ORDER.map((k) => `<div class="staffrow"><canvas width="64" height="64" data-staffpic="${k}"></canvas><span><b>${STAFF[k].plural}</b><small>${STAFF[k].job} ${money(STAFF[k].wage)} a day.</small></span><div class="stepper mini"><button type="button" class="sbtn" data-act="fire:${k}" ${by[k] ? '' : 'disabled'} aria-label="Let one go">−</button><b>${by[k] || 0}</b><button type="button" class="sbtn" data-act="hire:${k}" ${S.crew.list.length >= MAX_STAFF ? 'disabled' : ''} aria-label="Hire one">+</button></div></div>`).join('');
+  return `<h3>Money</h3>
+    <div class="bigstat"><b data-v="balance"></b><small data-v="todaynet"></small></div>
+    <h4>This season <small data-v="seasonname"></small></h4>
+    <div class="ledger" data-v="ledger"></div>
+    <h4>Bills at closing <small>paid every evening at 7pm</small></h4>
+    <div class="ledger" data-v="bills"></div>
+    <h4>Staff <small>they walk the trails; tap one to see what they are doing</small></h4>
+    ${staff}
+    <h4>Kiosk prices <small>stock costs ${money(SHOP.snack.price * SHOP.snack.cost)} a snack, ${money(SHOP.drink.price * SHOP.drink.cost)} a drink</small></h4>
+    ${stepper('price:snack', 'Snack', money(e.prices.snack))}${stepper('price:drink', 'Drink', money(e.prices.drink))}
+    <h4>Loans <small>${money(ECON.loan.size)} each at ${ECON.loan.rate * 100}% a season, up to ${ECON.loan.max}</small></h4>
+    <div class="cbtns"><button class="pill green" type="button" data-act="loan:take" ${e.loans >= ECON.loan.max ? 'disabled' : ''}>Borrow ${money(ECON.loan.size)}</button><button class="pill cream" type="button" data-act="loan:repay" ${e.loans && S.park.money >= ECON.loan.size ? '' : 'disabled'}>Repay</button></div>
+    <p class="small" data-v="loans"></p>
+    <h4>Past seasons</h4><div class="ledger" data-v="past"></div>`;
+}
+const ledgerRows = (lines, all) => {
+  const keys = Object.keys(LINES).filter((k) => k !== 'loan' && (all || Math.round(lines[k] || 0)));
+  const rows = keys.map((k) => `<span>${LINES[k]}</span><b class="${(lines[k] || 0) >= 0 ? 'in' : 'out'}">${signed(lines[k] || 0)}</b>`).join('');
+  const n = netOf(lines);
+  return rows + `<span class="tot">Net</span><b class="tot ${n >= 0 ? 'in' : 'out'}">${signed(n)}</b>`;
+};
+// update the open Visitors or Money panel's numbers in place
+let lastLog = -1;
+export function refreshPanel() {
+  const p = $('panel');
+  if (!p.classList.contains('show') || !S.econ) return;
+  const e = S.econ, set = (k, v, html) => { const el = p.querySelector(`[data-v="${k}"]`); if (!el) return; if (html) { if (el.innerHTML !== v) el.innerHTML = v; } else if (el.textContent !== v) el.textContent = v; };
+  if (UI.tab === 'visitors') {
+    const st = stars(e), m = moodSummary(S.crowd), fair = fairTicket(e);
+    set('stars', st.toFixed(1)); set('starrow', starRow(st), true);
+    set('starnote', e.rep > 0.05 ? 'The animals are doing well: reviews get a lift' : e.rep < -0.05 ? 'Unhappy animals are dragging the rating down' : '');
+    set('inpark', `${inPark(S.crowd)} of ${capacity(S.park)}`);
+    set('today', `${e.visitorsToday}${e.turnedToday ? ` · ${e.turnedToday} turned away` : ''}`);
+    set('expect', `about ${Math.round(dailyArrivals(S.park, S.zoo, e, S.sky))}`);
+    set('mood', m.count ? (m.happy > 0.7 ? 'Delighted' : m.happy > 0.55 ? 'Happy' : m.happy > 0.4 ? 'So-so' : 'Grumbling') : '–');
+    set('ticket', money(e.ticket));
+    set('fair', trailNet(S.park).gate < 0 ? 'The gate has no trail: lay one to it to let visitors in.' : `Visitors think about ${money(fair)} is fair at ${st.toFixed(1)} stars. Above that, some turn back at the gate.`);
+    const L = m.lack, n = Math.max(1, m.count);
+    const wants = [[L.loo, 'need a loo'], [L.food, 'are hungry or thirsty'], [L.seat, 'want somewhere to sit'], [L.queue, 'queued too long'], [L.pricey, 'think the kiosk is pricey'], [L.ticket, 'thought the ticket was steep'], [L.sad, 'saw an unhappy animal']].filter(([k]) => k);
+    set('wants', wants.length ? wants.map(([k, t]) => `<span class="want">${Math.round((k / n) * 100)}% ${t}</span>`).join('') : `<span class="want good">${m.count ? 'Nothing to grumble about' : 'No one in the park'}</span>`, true);
+    if (lastLog !== e.log.length + e.reviews.length * 1000 + (e.log[0]?.name?.length || 0)) {
+      lastLog = e.log.length + e.reviews.length * 1000 + (e.log[0]?.name?.length || 0);
+      set('reviews', e.log.length ? e.log.slice(0, 8).map((r) => `<div class="rev"><span class="stars">${starRow(r.stars)}</span><q>${r.text}</q><small>${r.name}</small></div>`).join('') : '<p class="small">No reviews yet.</p>', true);
+    }
+  } else if (UI.tab === 'money') {
+    set('balance', money(S.park.money));
+    set('todaynet', `Today so far: ${signed(netOf(e.day))}${e.lastDay ? ` · yesterday ${signed(netOf(e.lastDay.lines))}` : ''}`);
+    set('seasonname', `${S.sky.seasonName}, day ${S.sky.dayOfSeason} of 12`);
+    set('ledger', ledgerRows(e.season), true);
+    const c = dailyCosts(S.park, S.zoo, S.crew, e);
+    set('bills', Object.entries(c).filter(([, v]) => v).map(([k, v]) => `<span>${LINES[k]}</span><b class="out">${money(-v)}</b>`).join('') + `<span class="tot">Each evening</span><b class="tot out">${money(-Object.values(c).reduce((a, b) => a + b, 0))}</b>`, true);
+    set('price:snack', money(e.prices.snack)); set('price:drink', money(e.prices.drink));
+    set('loans', e.loans ? `You owe ${money(e.loans * ECON.loan.size)} (${e.loans} loan${e.loans > 1 ? 's' : ''}).` : 'No loans.');
+    set('past', e.seasons.length ? e.seasons.map((x) => `<span>${x.wet ? 'Wet' : 'Dry'} season ${Math.floor(x.no / 2) + 1}</span><b class="${x.net >= 0 ? 'in' : 'out'}">${signed(x.net)}</b>`).join('') : '<span>None closed yet</span><b></b>', true);
+  }
 }
 function animalListPics() {
   document.querySelectorAll('canvas[data-pic]').forEach((k) => {
@@ -147,6 +244,12 @@ function drawPiece(c, id, W, H) {
   else if (id === 'tree') fit(100, 86, 34, 58, () => drawPlanted(c, o, 1, 0));
   else if (id === 'shelter') fit(80, 84, 8, 26, () => drawShelter(c, o, 0));
   else if (id === 'rocks') fit(46, 30, 7, 5, () => drawRocks(c, o, 0));
+  else if (id === 'bench') fit(34, 18, 1, -9, () => drawBench(c, o, 0));
+  else if (id === 'sign') fit(32, 40, 0, 13, () => drawSign(c, o, 0));
+  else if (id === 'deck') fit(68, 52, 2, 0, () => drawDeck(c, o, 0));
+  else if (id === 'kiosk') fit(68, 44, 2, 12, () => drawKiosk(c, o, 0));
+  else if (id === 'toilets') fit(68, 46, 2, 14, () => drawToilets(c, o, 0));
+  else if (id === 'lodge') fit(124, 116, 14, 64, () => drawLodge(c, o, 0));
 }
 function toolIcon(k, id) { const c = k.getContext('2d'); c.clearRect(0, 0, k.width, k.height); drawPiece(c, id, k.width, k.height); }
 function buildTray() {
@@ -189,6 +292,9 @@ export function openCard(sel) {
     drawPortrait(k.getContext('2d'), sel.a, k.width, k.height);
     c.querySelector('[data-act=follow]')?.addEventListener('click', () => UI.onFollow?.(sel.a));
     c.querySelector('[data-act=move]')?.addEventListener('click', () => UI.onMove?.(sel.a));
+  } else if (sel.kind === 'visitor' || sel.kind === 'staff') {
+    drawPersonPortrait(k.getContext('2d'), sel.p, k.width, k.height, sel.kind === 'staff' ? sel.p.kind : undefined);
+    c.querySelector('[data-act=follow]')?.addEventListener('click', () => UI.onFollow?.(sel.p));
   } else {
     if (k && TOOLS[sel.kind]) { const g = k.getContext('2d'); g.clearRect(0, 0, k.width, k.height); drawPiece(g, sel.kind, k.width, k.height); }
     c.querySelector('[data-act=remove]')?.addEventListener('click', () => UI.onRemove?.(sel));
@@ -216,16 +322,36 @@ function cardHtml(sel) {
   if (sel.kind === 'habitat') {
     return `${close}<div class="chead"><div><h3 data-hname></h3><div class="sub" data-hsub></div></div></div><div class="hlist" data-hinfo></div>`;
   }
+  if (sel.kind === 'visitor') {
+    const v = sel.p;
+    return `${close}<div class="chead"><canvas class="pic" width="132" height="112"></canvas><div><h3>${v.name}</h3><div class="sub">${v.kid ? 'Young visitor' : 'Visitor'}${v.lead ? ' · in a group' : ''}</div><span class="badge" data-vstate></span></div></div>
+      <div class="bars">${bar('happy', 'Happy', PAL.pink)}${bar('energy', 'Energy', PAL.gold)}${bar('hunger', 'Hunger', PAL.ok)}${bar('thirst', 'Thirst', PAL.water)}${bar('bladder', 'Loo', PAL.purple)}</div>
+      <div class="moodline" data-vline></div><div class="hlist" data-vwish></div>`;
+  }
+  if (sel.kind === 'staff') {
+    const p = sel.p, st = STAFF[p.kind];
+    return `${close}<div class="chead"><canvas class="pic" width="132" height="112"></canvas><div><h3>${p.name}</h3><div class="sub">${st.name} · ${money(st.wage)} a day</div><span class="badge" data-sstate></span></div></div>
+      <p class="moodline">${st.job}</p><div class="moodline" data-sdone></div>
+      <div class="cbtns"><button class="pill" data-act="follow" type="button">Follow</button><button class="pill red" data-act="dismiss" type="button">Let go</button></div>`;
+  }
   const name = TOOLS[sel.kind]?.name || NAMES[sel.kind] || 'Ground';
   const t = TOOLS[sel.kind], own = t && (!t.obj || sel.obj);
   const isFeeder = sel.obj && (sel.kind === 'hay' || sel.kind === 'browse');
   const isTree = sel.obj && sel.kind === 'tree';
+  const fenceTile = isFenceCode(TOOLS[sel.kind]?.code) && !sel.obj;
+  if (sel.kind === 'lodge') return `${close}<div class="chead"><canvas class="pic" width="132" height="112"></canvas><div><h3>Lodge</h3><div class="sub">The gate and ticket office</div></div></div>
+    ${stepper('ticket', 'Ticket', money(S.econ.ticket))}<p class="moodline" data-lodge></p>`;
+  if (sel.kind === 'kiosk' && sel.obj) return `${close}<div class="chead"><canvas class="pic" width="132" height="112"></canvas><div><h3>Kiosk</h3><div class="sub">Cost $${t.cost} · removing gives back $${Math.round(t.cost / 2)}</div></div></div>
+    ${stepper('price:snack', 'Snack', money(S.econ.prices.snack))}${stepper('price:drink', 'Drink', money(S.econ.prices.drink))}<p class="moodline" data-kiosk></p>
+    <div class="cbtns"><button class="pill red" data-act="remove" type="button">Remove</button></div>`;
   return `${close}
     <div class="chead">${own ? '<canvas class="pic" width="132" height="112"></canvas>' : ''}<div><h3>${name}</h3>${own ? `<div class="sub">Cost $${t.cost} · removing gives back $${Math.round(t.cost / 2)}</div>` : ''}</div></div>
     <p class="moodline">${own ? t.blurb : BLURB[sel.kind] || ''}</p>
     ${isFeeder ? `<div class="bars">${bar('fill', 'Food', PAL.ok)}</div>` : ''}
     ${isTree ? `<div class="bars">${bar('grow', 'Grown', PAL.leafMid)}</div>` : ''}
-    <div class="cbtns">${isFeeder ? `<button class="pill" data-act="refill" type="button">Refill $${FEEDER.refillCost[sel.kind]}</button>` : ''}${own ? '<button class="pill red" data-act="remove" type="button">Remove</button>' : ''}</div>`;
+    ${fenceTile ? `<div class="bars">${bar('wear', 'Wear', PAL.bad)}</div>` : ''}
+    ${t && t.trail && sel.obj && !touchesTrail(S.park, sel.obj.x, sel.obj.y, sel.obj.w, sel.obj.h) ? '<div class="advice">Not beside a trail any more: visitors can\'t reach it.</div>' : ''}
+    <div class="cbtns">${fenceTile ? '<button class="pill" data-act="repair" type="button">Repair</button>' : ''}${isFeeder ? `<button class="pill" data-act="refill" type="button">Refill $${FEEDER.refillCost[sel.kind]}</button>` : ''}${own ? '<button class="pill red" data-act="remove" type="button">Remove</button>' : ''}</div>`;
 }
 const DOING = {
   idle: 'standing easy', walk: 'wandering', run: 'running', graze: 'grazing', dig: 'digging for roots', nurse: 'suckling', drink: 'drinking',
@@ -246,10 +372,41 @@ export function refreshCard() {
     return;
   }
   if (sel.kind === 'habitat') { habitatCard(c, sel.region); return; }
+  if (sel.kind === 'visitor') { visitorCard(c, sel.p, setBar); return; }
+  if (sel.kind === 'staff') { staffCard(c, sel.p); return; }
+  if (sel.kind === 'lodge') {
+    const e = S.econ, l = c.querySelector('[data-lodge]'), b = c.querySelector('[data-v="ticket"]');
+    if (b) b.textContent = money(e.ticket);
+    if (l) l.textContent = `Fair price at ${stars(e).toFixed(1)} stars: about ${money(fairTicket(e))}. Today ${e.visitorsToday} came in${e.turnedToday ? `, ${e.turnedToday} turned back at the price` : ''}. Tickets so far today: ${money(e.day.tickets)}.`;
+    return;
+  }
+  if (sel.kind === 'kiosk' && sel.obj) {
+    const e = S.econ, q = (S.crowd.queue.get(sel.obj.id) || []).length, l = c.querySelector('[data-kiosk]');
+    for (const k of ['snack', 'drink']) { const b = c.querySelector(`[data-v="price:${k}"]`); if (b) b.textContent = money(e.prices[k]); }
+    if (l) l.textContent = `${q ? `${q} in the queue. ` : ''}Sales today (all kiosks): ${money(e.day.kiosk)}. Above about ${money(SHOP.snack.price * 1.6)} a snack, people start to walk away.`;
+    return;
+  }
+  if (isFenceCode(TOOLS[sel.kind]?.code) && !sel.obj) setBar('wear', S.park.wear[idx(S.park, sel.x, sel.y)]);
   if (sel.obj) {
     setBar('fill', sel.obj.fill ?? 1);
     setBar('grow', growth(sel.obj, S.time, DAY_SECONDS));
   }
+}
+const VSTATE = { enter: 'Arriving', walk: 'Exploring', watch: 'Watching the animals', read: 'Reading a sign', queue: 'In the queue', go: 'Heading in', sit: 'Resting on a bench', use: 'At the loo', exit: 'Going home', balk: 'Turned back at the gate', wait: 'Waiting for the group' };
+function visitorCard(c, v, setBar) {
+  const lead = v.lead ? S.crowd.list.find((x) => x.id === v.lead) || v : v;
+  setBar('happy', lead.happy); setBar('energy', lead.energy); setBar('hunger', lead.hunger); setBar('thirst', lead.thirst); setBar('bladder', lead.bladder);
+  const st = c.querySelector('[data-vstate]'); if (st) st.textContent = v.leaving || lead.leaving ? 'Heading home' : VSTATE[v.state] || v.state;
+  const line = c.querySelector('[data-vline]');
+  if (line) line.textContent = `${lead.thought ? `“${lead.thought.text}” · ` : ''}Saw ${lead.species.size} species, ${lead.sightings} sightings · $${Math.round(lead.money)} left to spend`;
+  const w = c.querySelector('[data-vwish]');
+  if (w) { const html = lead.wishes.map((x) => `<span>${x.done ? '✔' : '○'}</span><span>${x.kind === 'species' ? `See the ${SPECIES[x.id].plural}` : x.kind === 'calf' ? 'See a baby animal' : 'See a feeding'}</span>`).join(''); if (w.innerHTML !== html) w.innerHTML = html; }
+}
+const JOB = { refill: 'Filling a feeder', visit: 'Keeping the animals company', treat: 'Treating an animal', mend: 'Mending a fence' };
+function staffCard(c, p) {
+  const st = c.querySelector('[data-sstate]');
+  if (st) st.textContent = p.job ? (p.state === 'work' ? JOB[p.job.type] : `On the way: ${JOB[p.job.type].toLowerCase()}`) : p.kind === 'guide' ? 'Showing visitors round' : 'On patrol';
+  const d = c.querySelector('[data-sdone]'); if (d) d.textContent = `Jobs done: ${p.done}`;
 }
 function habitatCard(c, reg) {
   sync(S.park, S.zoo);

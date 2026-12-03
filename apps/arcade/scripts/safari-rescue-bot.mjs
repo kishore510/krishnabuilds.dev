@@ -9,56 +9,39 @@
 import * as G from '../games/safari-rescue/next/js/grid.js';
 import * as Z from '../games/safari-rescue/next/js/animals.js';
 import { skyAt } from '../games/safari-rescue/next/js/sky.js';
-import { SPECIES, SPECIES_ORDER, DAY_SECONDS, TOOLS } from '../games/safari-rescue/next/js/data.js';
+import { SPECIES_ORDER, DAY_SECONDS } from '../games/safari-rescue/next/js/data.js';
+import { settle, makeSandbox } from '../games/safari-rescue/next/js/sandbox.js';
+import { stepCrowd, inPark } from '../games/safari-rescue/next/js/visitors.js';
+import { stepCrew } from '../games/safari-rescue/next/js/staff.js';
+import { stepEcon, stars } from '../games/safari-rescue/next/js/economy.js';
+export { settle };
 
-// a w x h rectangle of dry land with no path or building on it, clear of
-// other habitats; scenery on its edge is cleared for the fence, scenery
-// inside stays (shade)
-const free = (park, x, y) => G.inMap(park, x, y) && park.terrain[G.idx(park, x, y)] !== 3 && !park.build[G.idx(park, x, y)];
-function findRect(park, w, h, taken) {
-  for (let y = 1; y + h < park.h - 1; y++) for (let x = 1; x + w < park.w - 1; x++) {
-    let ok = true;
-    for (let yy = y - 1; yy <= y + h && ok; yy++) for (let xx = x - 1; xx <= x + w && ok; xx++) if (taken.has(G.idx(park, xx, yy))) ok = false;
-    for (let yy = y; ok && yy < y + h; yy++) for (let xx = x; ok && xx < x + w; xx++) if (!free(park, xx, yy)) ok = false;
-    if (ok) { for (let yy = y - 1; yy <= y + h; yy++) for (let xx = x - 1; xx <= x + w; xx++) taken.add(G.idx(park, xx, yy)); return { x, y, w, h }; }
+// Run a whole park with visitors, staff and money for `days` game days.
+// `careless` charges the top ticket and takes away the kiosk, the loos and
+// the benches; `world` is a ready-made park ({ park, zoo, crew, econ, crowd },
+// default: the sandbox). Returns the books and the rating.
+export function runPark({ days = 3, seed = 1, careless = false, world, dt = 0.2, ticket } = {}) {
+  const w = world || makeSandbox(seed);
+  const { park, zoo, crew, econ, crowd } = w;
+  if (careless) {
+    econ.ticket = 28;
+    for (const o of [...park.objects.values()]) if (['kiosk', 'toilets', 'bench'].includes(o.kind)) G.remove(park, o.x, o.y);
   }
-  return null;
-}
-function ring(park, tool, r) {
-  const cells = [];
-  for (let k = 0; k < r.w; k++) cells.push({ x: r.x + k, y: r.y }, { x: r.x + k, y: r.y + r.h - 1 });
-  for (let k = 1; k < r.h - 1; k++) cells.push({ x: r.x, y: r.y + k }, { x: r.x + r.w - 1, y: r.y + k });
-  for (const c of cells) park.scen[G.idx(park, c.x, c.y)] = 0;
-  G.place(park, tool, cells);
-}
-// put an object at the first free spot inside the rectangle, scanning from a corner
-function put(park, tool, r, from = 'tl') {
-  const t = TOOLS[tool];
-  const xs = [...Array(r.w - 2 - t.w + 1)].map((_, k) => r.x + 1 + k), ys = [...Array(r.h - 2 - t.h + 1)].map((_, k) => r.y + 1 + k);
-  if (from.includes('r')) xs.reverse();
-  if (from.includes('b')) ys.reverse();
-  for (const y of ys) for (const x of xs) if (G.canPlace(park, tool, x, y, 1e9).ok) { G.place(park, tool, [{ x, y }]); return true; }
-  return false;
-}
-
-// Build one habitat for a species and bring a group in. Returns the group.
-export function settle(park, zoo, species, cared, taken) {
-  const sp = SPECIES[species], [na, nc] = sp.arrive, n = na + nc;
-  const area = cared ? Math.ceil(sp.space * (na + nc * 0.4) * 1.3) : Math.max(6, Math.ceil(sp.space * n * 0.25));
-  const side = Math.ceil(Math.sqrt(area)) + 2;
-  const r = findRect(park, side + (cared ? 1 : 0), side, taken);
-  if (!r) throw new Error(`no room for ${species}`);
-  ring(park, cared ? { standard: 'fence', strong: 'strong', tall: 'tall' }[sp.fence] : 'fence', r);
-  if (cared) {
-    put(park, sp.cool.includes('pool') ? 'pool' : 'trough', r, 'tl');
-    put(park, 'shelter', r, 'br');
-    if (sp.cool.includes('wallow')) put(park, 'wallow', r, 'bl');
-    if (sp.food.includes('feeder')) put(park, 'hay', r, 'tr');
-    if (sp.food.includes('browse')) { put(park, 'browse', r, 'tr'); put(park, 'browse', r, 'bl'); }
-    if (species === 'rhino') put(park, 'rocks', r, 'br');
+  if (ticket) econ.ticket = ticket;
+  const startMoney = park.money, dayLog = [];
+  let time = 0, peak = 0;
+  for (let k = 0; k < (days * DAY_SECONDS) / dt; k++) {
+    park.time = time;
+    const sky = skyAt(time, park.seed);
+    Z.stepZoo(park, zoo, dt, sky);
+    stepCrew(park, zoo, crew, econ, dt, sky);
+    stepCrowd(park, zoo, crowd, crew, econ, dt, sky);
+    time += dt;
+    const out = stepEcon(park, zoo, crew, econ, skyAt(time, park.seed));
+    if (out.day) dayLog.push({ visitors: out.day.visitors, net: Math.round(out.day.net), tickets: Math.round(out.day.lines.tickets), kiosk: Math.round(out.day.lines.kiosk) });
+    peak = Math.max(peak, inPark(crowd));
   }
-  const reg = park.regions.id[G.idx(park, r.x + 1, r.y + 1)];
-  return Z.arrive(park, zoo, species, reg, { origin: 'arrival' });
+  return { ...w, days: dayLog, stars: +stars(econ).toFixed(2), gain: Math.round(park.money - startMoney), peak, health: +(zoo.animals.reduce((s, a) => s + a.health, 0) / zoo.animals.length).toFixed(3) };
 }
 
 // Run a park for `days` game days. Returns per-species health and mood.
@@ -108,5 +91,11 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     const t0 = Date.now(), { out } = run({ cared, days, seed });
     console.log(`\n${cared ? 'CARED FOR' : 'NEGLECTED'} · ${days} days · seed ${seed} · ${((Date.now() - t0) / 1000).toFixed(1)}s`);
     for (const [sp, r] of Object.entries(out)) console.log(`  ${sp.padEnd(9)} n=${r.n} health ${r.health} (lowest ${r.lowest}, ever ${r.everLow}) mood ${r.mood}  worst ${JSON.stringify(r.worst)}`);
+  }
+  for (const careless of [false, true]) {
+    const t0 = Date.now(), r = runPark({ days, seed, careless });
+    console.log(`\nSANDBOX PARK, ${careless ? 'CARELESS ($28 ticket, no kiosk, loos or benches)' : 'WELL RUN'} · ${((Date.now() - t0) / 1000).toFixed(1)}s`);
+    console.log(`  stars ${r.stars} · money ${r.gain >= 0 ? '+' : ''}${r.gain} · most in the park at once ${r.peak} · animal health ${r.health}`);
+    for (const [i, d] of r.days.entries()) console.log(`  day ${i + 1}: ${d.visitors} visitors, tickets $${d.tickets}, kiosk $${d.kiosk}, net $${d.net}`);
   }
 }

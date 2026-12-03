@@ -221,6 +221,17 @@ export function drawFence(c, park, x, y, ghost) {
   if (L.stone) { c.beginPath(); c.ellipse(cx, cy - 1, 6, 3.6, 0, 0, Math.PI * 2); c.fillStyle = PAL.rock; c.fill(); c.lineWidth = 1.5; c.strokeStyle = OUT; c.stroke(); }
   rrect(c, cx - L.pw / 2, cy - L.post, L.pw, L.post + 1, 1.6); c.fillStyle = L.pc; c.fill(); c.lineWidth = 1.6; c.strokeStyle = OUT; c.stroke();
   c.fillStyle = code === B.STRONG ? PAL.wood : PAL.woodLight; c.fillRect(cx - L.pw / 2 + 1.4, cy - L.post + 1.5, 1.4, L.post - 3);
+  // wear: cracks in the post, then a rail hanging loose
+  const wear = ghost || !park.wear ? 0 : park.wear[idx(park, x, y)];
+  if (wear >= 0.4) {
+    c.strokeStyle = OUT; c.lineWidth = 0.9; c.beginPath(); c.moveTo(cx - 1, cy - L.post + 3); c.lineTo(cx + 1, cy - L.post + 6); c.lineTo(cx - 0.6, cy - L.post + 9); c.stroke();
+  }
+  if (wear >= 0.75) {
+    const h0 = L.rails[0], ex = E ? cx + TILE * 0.45 : cx + 2, ey = cy - h0;
+    c.beginPath(); c.moveTo(ex, ey); c.lineTo(ex + 7, ey + h0 * 0.8);
+    c.lineWidth = L.rw + 2.2; c.strokeStyle = OUT; c.stroke(); c.lineWidth = L.rw; c.strokeStyle = '#d9b37a'; c.stroke();
+    c.fillStyle = PAL.bad; c.beginPath(); c.arc(ex, ey, 1.6, 0, Math.PI * 2); c.fill();
+  }
 }
 
 export function drawTrough(c, o, t) {
@@ -420,4 +431,105 @@ export function drawRocks(c, o, t) {
   c.drawImage(sp.img, cx + 2 - sp.ox, by + 1 - sp.oy, sp.w, sp.h);
   // a polished patch where horns have rubbed it smooth
   c.strokeStyle = 'rgba(255,255,255,0.5)'; c.lineWidth = 2; c.beginPath(); c.moveTo(cx - 3, by - 13); c.quadraticCurveTo(cx + 3, by - 16, cx + 8, by - 12); c.stroke();
+}
+
+// ---------- the phase-3 builds: for visitors ----------
+// The lodge: a thatched timber house with a deep porch, the ticket window
+// and its name board. 3 x 2 tiles, its front on the trail.
+export function drawLodge(c, o, t) {
+  const x = o.x * TILE, y = o.y * TILE, w = o.w * TILE, h = o.h * TILE, by = y + h - 4, cx = x + w / 2;
+  const sh = sunShadow(1.2);
+  c.fillStyle = shade(sh.a); rrect(c, x + 2 + sh.dx, by - 12, w - 2, 16, 8); c.fill();
+  // walls
+  rrect(c, x + 8, by - 34, w - 16, 34, 2); c.fillStyle = '#c98a5a'; c.fill(); c.lineWidth = 2; c.strokeStyle = OUT; c.stroke();
+  c.strokeStyle = '#a8703f'; c.lineWidth = 1.1; c.beginPath(); for (let k = 1; k < 5; k++) { c.moveTo(x + 10, by - 34 + k * 7); c.lineTo(x + w - 10, by - 34 + k * 7); } c.stroke();
+  // windows with shutters, and the door
+  for (const wx of [x + 15, x + w - 31]) { rrect(c, wx, by - 27, 16, 11, 1.5); c.fillStyle = '#bfe3f0'; c.fill(); c.lineWidth = 1.5; c.strokeStyle = OUT; c.stroke(); c.beginPath(); c.moveTo(wx + 8, by - 27); c.lineTo(wx + 8, by - 16); c.stroke(); }
+  rrect(c, cx - 7, by - 22, 14, 22, 1.5); c.fillStyle = '#6b3f22'; c.fill(); c.lineWidth = 1.6; c.strokeStyle = OUT; c.stroke();
+  c.fillStyle = PAL.gold; c.beginPath(); c.arc(cx + 4, by - 11, 1.2, 0, Math.PI * 2); c.fill();
+  // porch posts
+  for (const px of [x + 5, x + w - 9]) { rrect(c, px, by - 30, 4, 30, 1); c.fillStyle = PAL.woodDark; c.fill(); c.lineWidth = 1.4; c.strokeStyle = OUT; c.stroke(); }
+  // the thatched roof
+  const top = by - 66;
+  c.beginPath(); c.moveTo(x - 8, by - 26); c.lineTo(cx, top); c.lineTo(x + w + 8, by - 26); c.quadraticCurveTo(cx, by - 32, x - 8, by - 26); c.closePath();
+  c.fillStyle = PAL.thatch; c.fill(); c.lineWidth = 2.2; c.strokeStyle = OUT; c.stroke();
+  c.strokeStyle = PAL.thatchDark; c.lineWidth = 1.2; c.beginPath();
+  for (let k = 1; k < 4; k++) { const f = k / 4, yy = top + (by - 28 - top) * f; c.moveTo(cx - (cx - x + 8) * f + 4, yy); c.lineTo(cx + (cx - x + 8) * f - 4, yy); }
+  c.stroke();
+  c.strokeStyle = PAL.thatchLight; c.lineWidth = 1.6; c.beginPath(); c.moveTo(cx - 4, top + 6); c.lineTo(x + 6, by - 30); c.stroke();
+  // the name board
+  rrect(c, cx - 22, by - 44, 44, 12, 3); c.fillStyle = PAL.wood; c.fill(); c.lineWidth = 1.6; c.strokeStyle = OUT; c.stroke();
+  c.font = '900 8px system-ui, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#fff6df'; c.fillText('LODGE', cx, by - 37.6);
+}
+// the gate: two posts and a beam over the trail at the map's edge
+export function drawGate(c, gx, gy) {
+  const x = gx * TILE, cy = (gy + 0.5) * TILE;
+  for (const py of [cy - 20, cy + 16]) {
+    const sh = sunShadow(1.4); c.fillStyle = shade(sh.a); c.beginPath(); c.ellipse(x + 10 + sh.dx, py + 1, 6, 2, 0, 0, Math.PI * 2); c.fill();
+    rrect(c, x + 6, py - 44, 7, 45, 1.5); c.fillStyle = PAL.woodDark; c.fill(); c.lineWidth = 1.8; c.strokeStyle = OUT; c.stroke();
+  }
+  // the beam reaches across from the far post to the near one (seen from above-front)
+  rrect(c, x + 2, cy - 74, 15, 62, 3); c.fillStyle = PAL.wood; c.fill(); c.lineWidth = 2; c.strokeStyle = OUT; c.stroke();
+  c.save(); c.translate(x + 9.5, cy - 43); c.rotate(-Math.PI / 2);
+  c.font = '900 8.5px system-ui, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#fff6df'; c.fillText('SANCTUARY', 0, 0.5);
+  c.restore();
+}
+export function drawKiosk(c, o, t) {
+  const x = o.x * TILE, y = o.y * TILE, w = o.w * TILE, by = y + TILE - 3, cx = x + w / 2;
+  const sh = sunShadow(1); c.fillStyle = shade(sh.a); rrect(c, x + 4 + sh.dx, by - 6, w - 8, 9, 4); c.fill();
+  rrect(c, x + 6, by - 24, w - 12, 24, 2); c.fillStyle = '#fff6df'; c.fill(); c.lineWidth = 2; c.strokeStyle = OUT; c.stroke();
+  rrect(c, x + 12, by - 18, w - 24, 8, 1.5); c.fillStyle = '#6b3f22'; c.fill(); c.lineWidth = 1.2; c.strokeStyle = OUT; c.stroke(); // the hatch
+  rrect(c, x + 4, by - 11, w - 8, 4, 1); c.fillStyle = PAL.wood; c.fill(); c.lineWidth = 1.4; c.strokeStyle = OUT; c.stroke(); // the counter
+  // drinks and a snack on the counter
+  for (const [dx, col] of [[-12, '#3fa7c9'], [-7, '#e0533d'], [8, '#f6cf6a']]) { rrect(c, cx + dx, by - 16, 3.4, 5, 1); c.fillStyle = col; c.fill(); c.lineWidth = 0.9; c.strokeStyle = OUT; c.stroke(); }
+  // the striped awning
+  const ay = by - 30;
+  c.beginPath(); c.moveTo(x, ay + 10); c.lineTo(x + w, ay + 10); c.lineTo(x + w - 4, ay); c.lineTo(x + 4, ay); c.closePath(); c.fillStyle = '#e0533d'; c.fill();
+  c.fillStyle = '#fff6df'; for (let k = 0; k < 6; k++) { const sx = x + 4 + (w - 8) * (k * 2 + 1) / 12; c.beginPath(); c.moveTo(sx - 2.6, ay); c.lineTo(sx + 2.6, ay); c.lineTo(sx + 3.4, ay + 10); c.lineTo(sx - 3.4, ay + 10); c.closePath(); c.fill(); }
+  c.beginPath(); c.moveTo(x, ay + 10); c.lineTo(x + w, ay + 10); c.lineTo(x + w - 4, ay); c.lineTo(x + 4, ay); c.closePath(); c.lineWidth = 2; c.strokeStyle = OUT; c.stroke();
+  // scalloped edge
+  c.beginPath(); for (let k = 0; k < 8; k++) { const sx = x + k * w / 8; c.moveTo(sx, ay + 10); c.quadraticCurveTo(sx + w / 16, ay + 15, sx + w / 8, ay + 10); } c.fillStyle = '#e0533d'; c.fill(); c.lineWidth = 1.4; c.stroke();
+}
+export function drawToilets(c, o, t) {
+  const x = o.x * TILE, y = o.y * TILE, w = o.w * TILE, by = y + TILE - 3, cx = x + w / 2;
+  const sh = sunShadow(1); c.fillStyle = shade(sh.a); rrect(c, x + 4 + sh.dx, by - 6, w - 8, 9, 4); c.fill();
+  rrect(c, x + 5, by - 28, w - 10, 28, 2); c.fillStyle = '#a8c9a0'; c.fill(); c.lineWidth = 2; c.strokeStyle = OUT; c.stroke();
+  c.strokeStyle = '#86a87e'; c.lineWidth = 1; c.beginPath(); for (let k = 1; k < 4; k++) { c.moveTo(x + 7, by - 28 + k * 7); c.lineTo(x + w - 7, by - 28 + k * 7); } c.stroke();
+  for (const dx of [-14, 4]) {
+    rrect(c, cx + dx, by - 20, 10, 20, 1.2); c.fillStyle = '#6b3f22'; c.fill(); c.lineWidth = 1.4; c.strokeStyle = OUT; c.stroke();
+    c.fillStyle = '#fff6df'; c.beginPath(); c.arc(cx + dx + 5, by - 15, 1.6, 0, Math.PI * 2); c.fill();
+    if (dx < 0) { c.beginPath(); c.moveTo(cx + dx + 5, by - 13); c.lineTo(cx + dx + 2.5, by - 7); c.lineTo(cx + dx + 7.5, by - 7); c.closePath(); c.fill(); } else c.fillRect(cx + dx + 3.6, by - 13, 2.8, 6);
+  }
+  c.beginPath(); c.moveTo(x + 1, by - 26); c.lineTo(x + w - 1, by - 26); c.lineTo(x + w - 6, by - 36); c.lineTo(x + 6, by - 36); c.closePath();
+  c.fillStyle = PAL.woodDark; c.fill(); c.lineWidth = 2; c.strokeStyle = OUT; c.stroke();
+}
+export function drawBench(c, o, t) {
+  const cx = (o.x + 0.5) * TILE, by = (o.y + 0.72) * TILE;
+  const sh = sunShadow(0.5); c.fillStyle = shade(sh.a); c.beginPath(); c.ellipse(cx + 1 + sh.dx, by + 1, 13, 3, 0, 0, Math.PI * 2); c.fill();
+  for (const lx of [-10, 7]) { rrect(c, cx + lx, by - 7, 3, 8, 0.8); c.fillStyle = PAL.woodDark; c.fill(); c.lineWidth = 1.2; c.strokeStyle = OUT; c.stroke(); }
+  rrect(c, cx - 13, by - 9, 26, 4, 1.2); c.fillStyle = PAL.wood; c.fill(); c.lineWidth = 1.5; c.strokeStyle = OUT; c.stroke();
+  rrect(c, cx - 13, by - 17, 26, 4, 1.2); c.fillStyle = PAL.woodLight; c.fill(); c.lineWidth = 1.5; c.strokeStyle = OUT; c.stroke();
+  for (const lx of [-10, 7]) { rrect(c, cx + lx, by - 15, 3, 7, 0.8); c.fillStyle = PAL.woodDark; c.fill(); c.lineWidth = 1.2; c.strokeStyle = OUT; c.stroke(); }
+}
+export function drawSign(c, o, t) {
+  const cx = (o.x + 0.5) * TILE, by = (o.y + 0.75) * TILE;
+  const sh = sunShadow(1); c.fillStyle = shade(sh.a); c.beginPath(); c.ellipse(cx + sh.dx, by + 1, 7, 2, 0, 0, Math.PI * 2); c.fill();
+  rrect(c, cx - 1.8, by - 22, 3.6, 22, 1); c.fillStyle = PAL.woodDark; c.fill(); c.lineWidth = 1.3; c.strokeStyle = OUT; c.stroke();
+  rrect(c, cx - 13, by - 34, 26, 15, 2.5); c.fillStyle = '#2f9e6b'; c.fill(); c.lineWidth = 1.8; c.strokeStyle = OUT; c.stroke();
+  // a little zebra-and-tree painting on the board
+  c.fillStyle = '#fff6df'; c.beginPath(); c.ellipse(cx - 4, by - 26, 4.6, 2.4, 0, 0, Math.PI * 2); c.fill();
+  c.strokeStyle = OUT; c.lineWidth = 0.9; c.beginPath(); for (const k of [-6, -4, -2]) { c.moveTo(cx + k, by - 28); c.lineTo(cx + k, by - 24); } c.stroke();
+  c.beginPath(); c.moveTo(cx + 6, by - 22); c.lineTo(cx + 6, by - 28); c.stroke(); c.fillStyle = PAL.leafLight; c.beginPath(); c.ellipse(cx + 6, by - 29, 4, 1.6, 0, 0, Math.PI * 2); c.fill();
+}
+// the viewing deck lies flat (visitors stand on it), with a rail on the far side
+export function drawDeck(c, o, t) {
+  const x = o.x * TILE, y = o.y * TILE, w = o.w * TILE, h = o.h * TILE;
+  rrect(c, x + 1, y + 2, w - 2, h - 3, 3); c.fillStyle = OUT; c.fill();
+  rrect(c, x + 2.5, y + 3, w - 5, h - 6, 2.5); c.fillStyle = '#b9844b'; c.fill();
+  c.strokeStyle = '#8f5f30'; c.lineWidth = 1.4; c.beginPath(); for (let k = 1; k < 8; k++) { const px = x + 2.5 + (w - 5) * k / 8; c.moveTo(px, y + 4); c.lineTo(px, y + h - 4); } c.stroke();
+  c.fillStyle = '#d8a468'; c.fillRect(x + 3, y + 4, w - 6, 2);
+  // rail posts and top rail on the back edge
+  c.fillStyle = PAL.woodDark;
+  for (let k = 0; k < 5; k++) { const px = x + 4 + (w - 10) * k / 4; rrect(c, px, y - 6, 3, 10, 0.8); c.fill(); c.lineWidth = 1.1; c.strokeStyle = OUT; c.stroke(); }
+  rrect(c, x + 2, y - 8, w - 4, 3.6, 1.2); c.fillStyle = PAL.wood; c.fill(); c.lineWidth = 1.4; c.strokeStyle = OUT; c.stroke();
 }

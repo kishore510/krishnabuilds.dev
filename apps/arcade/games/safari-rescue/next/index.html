@@ -21,8 +21,8 @@
 <div id="hud">
   <div class="chips">
     <span class="chip money"><i></i><b id="money">$0</b></span>
-    <span class="chip rating"><i></i><b>★ 3.0</b></span>
-    <span class="chip visitors"><i></i><b>0 <em>visitors</em></b></span>
+    <span class="chip rating"><i></i><b id="stars">★ 3.0</b></span>
+    <span class="chip visitors"><i></i><b id="visitorCount">0 <em>visitors</em></b></span>
     <span class="chip animals"><i></i><b id="animalCount">0 <em>animals</em></b></span>
   </div>
   <div id="dayLabel">DRY SEASON · DAY 1</div><div id="clock"></div>
@@ -57,11 +57,12 @@
   <div class="tcard">
     <h1 class="logo">SAFARI<br>RESCUE</h1>
     <div class="tag">The sanctuary · preview</div>
-    <p class="small">An early build of the new game. Build habitats, water and shade, and care for five species.</p>
+    <p class="small">An early build of the new game. Care for five species, open the gate to visitors and keep the books balanced.</p>
     <div class="row">
       <button class="btn go" id="startBtn" type="button" data-kb-play>Start</button>
     </div>
-    <div class="row"><button class="btn alt sm" id="newBtn" type="button">New park</button></div>
+    <div class="row"><button class="btn alt sm" id="newBtn" type="button">New park</button><button class="btn alt sm" id="sandboxBtn" type="button">Sandbox</button></div>
+    <p class="small" id="newNote">New park: a small zebra herd and $8,000. Sandbox: a full park with every species, visitors' buildings and staff.</p>
   </div>
 </div>
 
@@ -71,10 +72,11 @@
     <label class="tog"><input type="checkbox" id="calmTog"> Calm effects</label>
     <label class="tog"><input type="checkbox" id="soundTog"> Sound</label>
     <div class="row">
-      <button class="btn alt" id="resetBtn" type="button">New park</button>
+      <button class="btn alt sm" id="resetBtn" type="button">New park</button>
+      <button class="btn alt sm" id="resetSandBtn" type="button">Sandbox</button>
       <button class="btn go" id="resumeBtn" type="button">Resume</button>
     </div>
-    <p class="small">Preview build · phase 2 of 6</p>
+    <p class="small">Preview build · phase 3 of 6</p>
   </div>
 </div>
 

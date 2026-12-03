@@ -353,9 +353,209 @@ test('the save round-trips the park and herd, and rejects junk', () => {
   // a v1 (phase 1) save's zebra herd becomes animals with a species
   mem.set(S.SAVE_KEY, JSON.stringify({ v: 1, park: { seed: 7, money: 5, builds: [] }, herd: [{ id: 1, name: 'Doti', x: 10, y: 10, thirst: 0.5 }, { id: 2, name: 'Kito', x: 12, y: 10, foal: true }] }));
   const old = S.load(storage);
-  assert.equal(old.v, 2);
+  assert.equal(old.v, S.SAVE_VERSION);
   assert.deepEqual(old.animals.map((a) => [a.species, a.calf, a.thirst, a.health]), [['zebra', false, 0.5, 1], ['zebra', true, 1, 1]]);
   assert.equal(Z.zooFromSave(old.animals).animals.length, 2);
   mem.set(S.SAVE_KEY, '{nope'); assert.equal(S.load(storage), null);
   mem.set(S.SAVE_KEY, JSON.stringify({ v: 99, park: { seed: 1, builds: [] } })); assert.equal(S.load(storage), null);
+});
+
+// ---------- phase 3: visitors, staff and money ----------
+import * as V from '../games/safari-rescue/next/js/visitors.js';
+import * as St from '../games/safari-rescue/next/js/staff.js';
+import * as E from '../games/safari-rescue/next/js/economy.js';
+import { trailNet } from '../games/safari-rescue/next/js/trails.js';
+import { makeSandbox } from '../games/safari-rescue/next/js/sandbox.js';
+import { runPark } from './safari-rescue-bot.mjs';
+import { WEAR, ECON, STAFF, HOURS, FEEDER } from '../games/safari-rescue/next/js/data.js';
+
+// a fresh park with everything a game has: starting herd, books, crew, crowd
+function world(seed = 1) {
+  const { park, zoo } = startPark(seed);
+  return { park, zoo, crew: St.makeCrew(seed + 21), econ: E.makeEcon(), crowd: V.makeCrowd(seed + 31) };
+}
+// run every system for `secs`, starting from `from` sim seconds
+function simWorld(w, secs, from = 0, dt = 0.2, each) {
+  let t = from;
+  for (let k = 0; k < secs / dt; k++) {
+    w.park.time = t;
+    const sky = skyAt(t, w.park.seed);
+    Z.stepZoo(w.park, w.zoo, dt, sky);
+    St.stepCrew(w.park, w.zoo, w.crew, w.econ, dt, sky);
+    V.stepCrowd(w.park, w.zoo, w.crowd, w.crew, w.econ, dt, sky);
+    t += dt;
+    const out = E.stepEcon(w.park, w.zoo, w.crew, w.econ, skyAt(t, w.park.seed));
+    each?.(out, sky);
+  }
+  return t;
+}
+
+test('a new park has a lodge at the gate that cannot be removed, and visitor buildings must touch a trail', () => {
+  const park = G.makePark(3), lodge = G.lodgeOf(park);
+  assert.ok(lodge, 'the lodge is placed');
+  const net = trailNet(park);
+  assert.ok(net.gate >= 0, 'the gate is on the trail');
+  assert.ok(net.access.get(lodge.id), 'the lodge is reached from the trail');
+  assert.equal(G.remove(park, lodge.x, lodge.y).ok, false);
+  assert.equal(G.canPlace(park, 'lodge', 30, 10).ok, false);
+  const f = freeTile(park);
+  assert.match(G.canPlace(park, 'bench', f.x, f.y).why, /trail/);
+  G.place(park, 'path', G.lineCells(f, { x: f.x + 2, y: f.y }));
+  assert.ok(G.canPlace(park, 'bench', f.x, f.y + 1).ok);
+  assert.match(G.canPlace(park, 'deck', f.x, f.y - 1).why, /fence/i);
+  // a save keeps the lodge where it was
+  const p2 = G.parkFromSave(G.parkToSave(park));
+  assert.deepEqual([G.lodgeOf(p2).x, G.lodgeOf(p2).y], [lodge.x, lodge.y]);
+});
+
+test('visitors come in open hours, pay at the gate, and are all gone by closing', () => {
+  const w = world(2);
+  let paidIn = 0, maxIn = 0;
+  simWorld(w, DAY_SECONDS, 0, 0.2, (out, sky) => {
+    maxIn = Math.max(maxIn, V.inPark(w.crowd));
+    if (sky.tod < HOURS.open - 0.01) assert.equal(w.econ.visitorsToday, 0);
+    if (out.day) paidIn = out.day.lines.tickets;
+  });
+  assert.ok(w.econ.lastDay || w.econ.visitorsTotal > 0);
+  assert.ok(w.econ.visitorsTotal >= 15, `visitors ${w.econ.visitorsTotal}`);
+  assert.ok(paidIn > 0 && maxIn > 3);
+  // at night nobody is in the park
+  assert.equal(V.inPark(w.crowd), 0);
+  // the evening's bills were paid: care for six zebras and the upkeep
+  assert.ok(w.econ.season.care < 0 && w.econ.season.upkeep < 0);
+});
+
+test('a dear ticket turns visitors back at the gate', () => {
+  const cheap = world(4), dear = world(4);
+  dear.econ.ticket = 40;
+  simWorld(cheap, DAY_SECONDS * 0.3); simWorld(dear, DAY_SECONDS * 0.3);
+  assert.ok(dear.econ.turnedToday > dear.econ.visitorsToday, `turned ${dear.econ.turnedToday} vs in ${dear.econ.visitorsToday}`);
+  assert.equal(cheap.econ.turnedToday, 0);
+  assert.ok(E.fairTicket(cheap.econ) >= 18 && E.fairTicket(cheap.econ) <= 30);
+});
+
+test('the sandbox has every species, staff, and visitor buildings on the trail', () => {
+  const b = makeSandbox(1);
+  const kinds = new Set(b.zoo.animals.map((a) => a.species));
+  for (const sp of SPECIES_ORDER) assert.ok(kinds.has(sp), sp);
+  assert.equal(b.crew.list.length, 5);
+  const net = trailNet(b.park);
+  for (const k of ['kiosk', 'toilets', 'bench', 'deck', 'sign']) assert.ok((net.byKind[k] || []).length, k);
+  for (const id of [...net.byKind.kiosk, ...net.byKind.toilets]) assert.ok(net.access.get(id), 'reachable');
+  // every habitat is closed
+  Z.sync(b.park, b.zoo);
+  for (const a of b.zoo.animals) assert.ok(!b.park.regions.open[a.region], a.species);
+});
+
+test('a well-run sandbox earns money and stars; a careless one loses both', () => {
+  const good = runPark({ days: 3, seed: 1 }), bad = runPark({ days: 3, seed: 1, careless: true });
+  assert.ok(good.gain > 1000, `good park gains ${good.gain}`);
+  assert.ok(good.stars >= 3.8, `good park ${good.stars} stars`);
+  assert.ok(good.days.every((d) => d.kiosk > 0), 'the kiosk sells');
+  assert.ok(good.health > 0.9);
+  assert.ok(bad.stars < good.stars - 0.6, `careless ${bad.stars} vs ${good.stars}`);
+  assert.ok(bad.gain < 0);
+  assert.ok(bad.days[2].visitors < good.days[2].visitors / 3);
+});
+
+test('staff: a keeper fills an empty feeder, a vet treats a sick animal, a ranger mends a worn fence', () => {
+  const b = makeSandbox(3);
+  b.crew.list.length = 0;
+  for (const k of ['keeper', 'vet', 'ranger']) St.hire(b.crew, b.park, k);
+  const hay = [...b.park.objects.values()].find((o) => o.kind === 'hay');
+  hay.fill = 0.05;
+  const sick = b.zoo.animals.find((a) => a.species === 'giraffe');
+  sick.health = 0.3;
+  const fence = b.park.build.findIndex((c) => c === B.FENCE || c === 5 || c === 6);
+  b.park.wear[fence] = 0.9;
+  const money = b.park.money;
+  let filled = false;
+  simWorld(b, 200, 0, 0.2, () => { if (hay.fill > 0.9) filled = true; });
+  assert.ok(filled, 'the hay was filled');
+  assert.ok(sick.health > 0.5, `health ${sick.health}`);
+  assert.ok(b.park.wear[fence] < WEAR.fix, `wear ${b.park.wear[fence]}`);
+  assert.ok(b.econ.season.feed <= -FEEDER.refillCost.hay);
+  assert.ok(b.park.money < money + 1e6);
+  assert.ok(b.crew.list.every((p) => p.done >= 1), JSON.stringify(b.crew.list.map((p) => [p.kind, p.done])));
+});
+
+test('fences wear; a worn fence stresses the animals until it is mended', () => {
+  const w = world(5), reg = habitatRegion(w.park);
+  Z.sync(w.park, w.zoo);
+  const h = w.zoo.hab.get(reg);
+  assert.ok(Z.fenceOk(h, 'zebra'));
+  w.park.wear[h.fenceTiles[0]] = WEAR.worn + 0.05;
+  w.zoo.dirty = true; Z.sync(w.park, w.zoo);
+  assert.equal(Z.fenceOk(w.zoo.hab.get(reg), 'zebra'), false);
+  assert.match(Z.advice(w.park, w.zoo, w.zoo.animals[0], skyAt(10, 1)), /worn/);
+  assert.ok(Z.mend(w.park, h.fenceTiles[0], 0) >= 1);
+  w.zoo.dirty = true; Z.sync(w.park, w.zoo);
+  assert.ok(Z.fenceOk(w.zoo.hab.get(reg), 'zebra'));
+  // wear builds up on its own over days
+  simWorld(w, DAY_SECONDS * 2, 0, 0.5);
+  assert.ok(Math.max(...h.fenceTiles.map((i) => w.park.wear[i])) > 0);
+});
+
+test('the books: bills at closing, loans within limits, the season closes', () => {
+  const park = G.makePark(1), zoo = Z.makeZoo(2), crew = St.makeCrew(3), econ = E.makeEcon();
+  Z.startHerd(park, zoo, habitatRegion(park), 6);
+  St.hire(crew, park, 'keeper'); St.hire(crew, park, 'vet');
+  const m0 = park.money;
+  const c = E.dailyCosts(park, zoo, crew, econ);
+  assert.equal(c.wages, STAFF.keeper.wage + STAFF.vet.wage);
+  assert.ok(c.care > 0 && c.upkeep > 0);
+  E.stepEcon(park, zoo, crew, econ, skyAt(DAY_SECONDS * 0.4, 1)); // the day starts at 0.3
+  assert.equal(park.money, m0);
+  E.stepEcon(park, zoo, crew, econ, skyAt(DAY_SECONDS * 0.55, 1)); // after closing
+  assert.equal(park.money, m0 - c.wages - c.care - c.upkeep);
+  E.stepEcon(park, zoo, crew, econ, skyAt(DAY_SECONDS * 0.6, 1)); // paid once a day
+  assert.equal(park.money, m0 - c.wages - c.care - c.upkeep);
+  for (let k = 0; k < ECON.loan.max; k++) assert.ok(E.takeLoan(econ, park).ok);
+  assert.equal(E.takeLoan(econ, park).ok, false);
+  assert.ok(E.interestOf(econ) > 0);
+  assert.ok(E.repayLoan(econ, park).ok);
+  assert.equal(econ.loans, ECON.loan.max - 1);
+  // a season of days later, the season's books close
+  const out = E.stepEcon(park, zoo, crew, econ, skyAt(DAY_SECONDS * 12.4, 1));
+  assert.ok(out.season, 'the season closed');
+  assert.equal(econ.seasons.length, 1);
+  assert.equal(econ.season.wages, 0);
+});
+
+test('reviews set the stars, and caring for the animals lifts them', () => {
+  const e = E.makeEcon();
+  for (let k = 0; k < ECON.reviews; k++) E.review(e, 5, k < 3 ? 'Lovely' : '', 'Sam');
+  assert.equal(E.stars(e), 5);
+  assert.equal(e.log.length, 3);
+  for (let k = 0; k < ECON.reviews; k++) E.review(e, 2);
+  assert.equal(E.stars(e), 2);
+  e.rep = 0.5;
+  assert.equal(E.stars(e), 2.5);
+  assert.ok(E.fairTicket(e) > E.fairTicket({ ...e, rep: -0.5 }));
+});
+
+test('save v3 round-trips the books and staff; a v2 save migrates', () => {
+  const b = makeSandbox(2);
+  simWorld(b, DAY_SECONDS * 0.5);
+  const mem = new Map(), storage = { getItem: (k) => mem.get(k) ?? null, setItem: (k, v) => mem.set(k, v) };
+  S.store(storage, { park: G.parkToSave(b.park), animals: Z.zooToSave(b.zoo), time: 75, econ: E.econToSave(b.econ), staff: St.crewToSave(b.crew), mode: 'sandbox' });
+  const s = S.load(storage);
+  assert.equal(s.v, 3); assert.equal(s.mode, 'sandbox');
+  const e2 = E.econFromSave(s.econ);
+  assert.equal(e2.visitorsToday, b.econ.visitorsToday);
+  assert.equal(e2.day.tickets, Math.round(b.econ.day.tickets));
+  const p2 = G.parkFromSave(s.park);
+  const c2 = St.crewFromSave(s.staff, p2);
+  assert.deepEqual(c2.list.map((p) => [p.kind, p.name]), b.crew.list.map((p) => [p.kind, p.name]));
+  assert.equal(p2.money, Math.round(b.park.money));
+  // junk in the books is clamped
+  const j = E.econFromSave({ ticket: 1e9, prices: { snack: -4 }, loans: 99, reviews: ['x', 9] });
+  assert.equal(j.ticket, 40); assert.equal(j.prices.snack, 1); assert.equal(j.loans, ECON.loan.max); assert.ok(j.reviews.length);
+  // a v2 (phase 2) save opens with fresh books and no staff
+  mem.set(S.SAVE_KEY, JSON.stringify({ v: 2, park: { seed: 7, money: 1234, builds: [], objects: [] }, animals: [], time: 30 }));
+  const old = S.load(storage);
+  assert.equal(old.v, 3); assert.equal(old.econ, null); assert.deepEqual(old.staff, []); assert.equal(old.mode, 'park');
+  const op = G.parkFromSave(old.park);
+  assert.equal(op.money, 1234);
+  assert.ok(G.lodgeOf(op), 'an old park gets its lodge');
 });
