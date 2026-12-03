@@ -221,4 +221,4 @@ Or name a game to jump the queue. The long form, if you want to spell it out
 | Fin Dash | 2026-12-03 | #211 | 1.89.0 |
 | Star Salvo | 2026-12-03 | #212 | 1.90.0 |
 | Castle Hold | 2026-12-03 | #214 | 1.91.0 |
-| Trebuchet | 2026-12-03 | TBD | 1.92.0 |
+| Trebuchet | 2026-12-03 | #215 | 1.92.0 |
