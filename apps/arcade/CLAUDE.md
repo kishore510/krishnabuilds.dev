@@ -66,6 +66,7 @@ _redirects                    — 301s so each page has one address for search e
 assets/art/<slug>.svg         — optional card pictures for the landing page (see "Card art")
 games/star-salvo/            — Star Salvo (canvas vertical shooter, held upright; index.html, style.css and ES modules in js/; see "Star Salvo notes")
 games/castle-hold/           — Castle Hold (canvas siege defence, landscape fullscreen; index.html, style.css and ES modules in js/; see "Castle Hold notes")
+games/trebuchet/             — Trebuchet (canvas turn-based siege tactics, held upright; index.html, style.css and ES modules in js/; see "Trebuchet notes")
 games/fin-dash/              — Fin Dash (canvas one-tap swimmer through five reefs, landscape fullscreen; index.html, style.css and ES modules in js/; see "Fin Dash notes")
 games/burrow-bash/index.html  — Burrow Bash (DOM/CSS game, no canvas)
 games/air-hockey/index.html   — Air Hockey (canvas, drag-controlled mallet vs. tunable-difficulty AI)
@@ -1233,6 +1234,79 @@ volleys, pour oil, and place or sell defenders on any post at any time.
   package's test script). `window.castleHold` exposes `app`, `S`, `SAVE`,
   `G`, `startSiege`, `openDay`, `beginNight`, `openPick`, `setAim`,
   `doVolley`, `doOil` and more. Nothing in the game uses it.
+
+## Trebuchet notes
+
+A turn-based siege (`games/trebuchet/`, rebuilt in 1.92.0; the July version
+was a path tower defence much like Castle Hold). Same file layout as Star
+Salvo. Original names, characters, art and music. Shaped apart from Castle
+Hold (`docs/arcade-refresh.md`, 2a): **turn-based, not real-time**, so
+**held upright** (a 7x10 grid and an order panel suit a phone in one hand),
+and **a chronicle of ten short sieges** (6-10 turns each, their own map and
+twist) with seals and oaths as the reason to come back, plus an endless
+Last Stand. Its own mechanic: every foe shows its plan before you act, and
+your trebuchet's stone lands after they move, so you aim at where they will
+be.
+
+- **Files (`js/`):** `data.js` (every table: tiles, squads, foes, ammo,
+  works, oaths, regions, sieges and their maps and waves, the Last Stand,
+  hints; pure), `rules.js` (the whole game's rules; pure, tested by
+  `scripts/trebuchet.test.mjs`), `audio.js`, `songs.js` (a song per region
+  and the title), `gfx.js`, `art.js` (ground and standing tiles, the
+  trebuchet, squads and foes), `fx.js`, `save.js`, `world.js` (plays the
+  rules' events as animation, draws the board, plans and forecast, turns
+  taps into orders), `ui.js` (DOM screens and the order panel), `main.js`
+  (layout, loop, input, test handle).
+- **Rules (`rules.js`):** `newSiege(id, {works, seed})`; on your turn
+  `move(s, id, to)` / `undo`, `act(s, id, at)` (from `targets(s, u)`:
+  archers shoot, pikes shove, masons mend, raise rubble into wall or
+  stake), `aim(s, at, ammo)` / `clearAim`; then `endTurn(s)`, and read
+  `s.events`. Each squad moves once and acts once. The host's turn runs in
+  a fixed order: foes move, your stone lands (stunned foes lose their
+  strike, a hit on Old Thunder unloads it), foes strike, fire burns, then
+  arrivals and new plans. `preview(s)` runs that on a copy, which is what
+  the red badges and the panel's warning show; the tests check it matches
+  `endTurn` exactly. A shoved foe is staggered for a turn (shoved into
+  water it drowns, into something solid both take 1; belfries and Thunder
+  brace). Foes walk flow fields to their goal (keep, wall, gate) and treat
+  squads and other foes as costs, so they route round you. Win at
+  `turn > hold` or by routing every foe; lose when the keep falls.
+- **Content (`data.js`):** `SQUADS` (archers, pikes, masons), `FOES`
+  (raider, outrider, bowman, pavise (arrowproof), ladder crew, ram,
+  mangonel, belfry, Old Thunder; `dmg` hits squads, `wreck` hits walls),
+  `AMMO` (stone, scatter, fire), `WORKS` (unlocked by total seals),
+  `OATHS`, `REGIONS` (palette, weather, song), `SIEGES` (map strings,
+  squads, `waves` by turn as `[foe, column]`, two oaths), `LAST_STAND`
+  (a budget per turn). Seals: one for holding, one per oath kept.
+- **Balance (bots in `scripts/trebuchet-bot.mjs`):** a one-turn look-ahead
+  through `preview()`, with a share of random choices (`good` 0, `mid`
+  0.33, `sloppy` 0.75, `random` 1, and `idle`). The good bot holds every
+  siege, doing nothing loses every one, and a random commander loses most
+  late sieges. Mid and sloppy usually hold, but sloppy earns fewer seals
+  (1-2 a siege against mid's 2-3). `node --no-warnings
+  scripts/trebuchet-bot.mjs mid,sloppy` prints a table (`SEEDS=6` for more
+  seeds, `NOWORKS=1` without works).
+- **Layout:** logical width 360, height 580-780 following the screen; the
+  tile size shrinks to fit (34-48 px) and `#panel` fills what is left under
+  the board (`--panel-top`). A phone held sideways gets the turn-it-upright
+  card and pauses. During play `kbSetChromeHidden(true)` and
+  `body.playing`.
+- **Input:** tap a squad, then a blue tile to move or a ringed tile to act;
+  tap the trebuchet, then a tile 3+ away to aim. Undo move, End turn and
+  the ammo chips sit in the panel. Keys: arrows move a cursor, Space /
+  Enter tap it, E ends the turn, U undoes, Escape deselects or pauses,
+  M mutes.
+- **Music:** each region's song adds layers with danger (what ending the
+  turn would cost you, and foes inside the walls); war drums play during
+  the host's turn.
+- **Storage:** `localStorage` `trebuchetSave` (seals per siege, Last Stand
+  best, settings, hints seen; validated in `save.js`, which carries over the
+  old `trebuchetMuted` session key once).
+- **Testing:** `node --test scripts/trebuchet.test.mjs` (in the package's
+  test script). `window.trebuchet` exposes `app`, `S`, `SAVE`, `R`, `A`,
+  `W`, `begin(id)`, `openChronicle`, `openBrief`, `openWorks` and more;
+  the bot module also loads in the page for screenshots. Nothing in the game
+  uses it.
 
 ## Mobile-first constraints learned the hard way
 

@@ -486,3 +486,17 @@ fish can climb or sink in the time available.
 ## 2026-12-03 — Arcade refreshes fit each game and keep the arcade varied
 
 Owner's rule, logged in `docs/arcade-refresh.md` (2a): landscape only when a wide screen helps the play, levels and a level map only when they suit the game, and no two refreshed games with the same shape. Jungle Runner and Fin Dash had converged on landscape plus ten levels on a map with stars, a daily run and a skins shop. Star Salvo is the first under the rule: portrait, one continuous run through four sectors with bosses, and grazing, a salvo, chains and medals that unlock perks instead. Same multi-file layout as Drumfront (`index.html`, `style.css`, ES modules in `js/`, no build step).
+
+## 2026-12-03 — Arcade: Trebuchet rebuilt as turn-based tactics
+
+Trebuchet was a path tower defence much like Castle Hold. The owner wanted a
+"defend the castle" strategy game with more variety and tension, and picked
+turn-based tactics: a portrait 7x10 grid, every foe's next move shown before
+you act, a few orders a turn, and ten short sieges with their own map and
+twist, plus an endless Last Stand. Under the arcade-refresh rule (2a) it
+differs from Castle Hold (real-time, landscape, one seven-night run) by being
+turn-based, upright, and a chronicle of short sieges with seals and oaths as
+the reason to return. Same multi-file layout (`index.html`, `style.css`, ES
+modules in `js/`, no build step), with the rules in a pure `rules.js` tested
+by `scripts/trebuchet.test.mjs` and played by bots in
+`scripts/trebuchet-bot.mjs`.

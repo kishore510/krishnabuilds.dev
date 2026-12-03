@@ -60,7 +60,7 @@ array is the source of truth. As of 1.79.0, by category, oldest first:
 
 - **Plot Defender** (`games/plot-defender/`, 2026-07-09): Place, match, and upgrade defences to hold the veg patch through 10 waves. Easy or Hard.
 - **Losing the Plot** (`games/losing-the-plot/`, 2026-07-11): Grow it, sell it, restock — run a real farm economy. Easy or Hard.
-- **Trebuchet** (`games/trebuchet/`, 2026-07-11): Archers, cannons, catapults and trebuchets — build the right defence for each threat.
+- **Trebuchet** (`games/trebuchet/`, 2026-07-11, rebuilt 2026-12-03): Read the host's plan, give your orders and hold the keep till dawn, one turn at a time.
 - **Salvo** (`games/salvo/`, 2026-07-11): Freely rearrange your fleet, then the enemy board takes over the screen. A CPU that actually targets back.
 - **Castle Hold** (`games/castle-hold/`, 2026-07-12): Seven nights under siege: man the walls, shove the ladders, rain volleys, build the keep. Rebuilt 2026-12-03.
 - **Wildcard** (`games/wildcard/`, 2026-11-23): Match the colour or the number, then empty your hand first. Play 1, 2 or 3 bots, or friends online.
