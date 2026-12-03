@@ -265,4 +265,4 @@ giving the owner the URL to try.
 
 | Phase | Session | PR | Version | Try it |
 | --- | --- | --- | --- | --- |
-| Plan | 2026-12-03 | (this PR) | (none) | (no build) |
+| Plan | 2026-12-03 | #216 | (none) | (no build) |
