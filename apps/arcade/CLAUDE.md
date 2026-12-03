@@ -1325,7 +1325,11 @@ its asset paths go up three levels (`../../../assets/`, `data-games-url`).
   light; pure), `camera.js` (pure), `save.js` (pure), `gfx.js`, `rig.js`
   (the shared animal rig), `zebra.js`, `elephant.js`, `giraffe.js`,
   `warthog.js`, `rhino.js` (each species' proportions, stances and parts),
-  `beasts.js` (picks the rig to draw), `scenery.js`, `world.js`, `fx.js`,
+  `beasts.js` (picks the rig to draw), `trails.js` (the trail network and
+  walking it; pure), `visitors.js`, `staff.js`, `economy.js` (the crowd,
+  the crew and the books; pure), `sandbox.js` (ready-made habitats and the
+  sandbox park; pure), `people.js` (drawing visitors and staff),
+  `scenery.js`, `world.js`, `fx.js`,
   `audio.js` (incl. ambience), `ui.js`, `main.js`. Same no-build ES
   module layout as Drumfront. Build notes per phase in
   `docs/safari-rescue/design.md`.
@@ -1335,10 +1339,12 @@ its asset paths go up three levels (`../../../assets/`, `data-games-url`).
   package's test script). The care bot `scripts/safari-rescue-bot.mjs`
   builds habitats for every species and runs them for game days, cared for
   or neglected (`node --no-warnings scripts/safari-rescue-bot.mjs [days]
-  [seed]`; the tests use its `run()`). `window.safari` exposes `S`, `G`,
+  [seed]`; the tests use its `run()`, and its `runPark()` runs a whole
+  park with visitors, staff and money). `window.safari` exposes `S`, `G`,
   `Z` (animals.js), `skyAt`, `start`, `place`, `undo`, `remove`, `setTool`,
   `ghost`, `select`, `setTab`, `lookAt`, `step`, `setTime`, `arrive`,
-  `move`, `refill` and more. Nothing in the game uses it.
+  `move`, `refill`, `newSandbox`, `hire`, `act`, `V3` (visitors.js), `St`
+  (staff.js), `E` (economy.js) and more. Nothing in the game uses it.
 - **Chrome:** `data-fullscreen="landscape"`, `data-guide="off"`, an upright
   `#rotateHint` start screen; `body.playing` and `kbSetChromeHidden(true)`
   once started.

@@ -1,5 +1,9 @@
 // Boot, layout, the frame loop, input and the test handle.
-import { TILE, TOOLS, MAP_W, MAP_H, SPECIES, FEEDER, T, B } from './data.js';
+import { TILE, TOOLS, MAP_W, MAP_H, SPECIES, FEEDER, T, B, STAFF, SHOP, TICKET, ECON, WEAR, isFenceCode } from './data.js';
+import * as V3 from './visitors.js';
+import * as St from './staff.js';
+import * as E from './economy.js';
+import { makeSandbox } from './sandbox.js';
 import * as G from './grid.js';
 import * as Z from './animals.js';
 import { skyAt } from './sky.js';
@@ -7,7 +11,7 @@ import * as SV from './save.js';
 import { clampCam, zoomAt, toWorld, ZOOM_MAX, minZoom } from './camera.js';
 import { V } from './gfx.js';
 import { S, drawScene, refreshPins, hitTest, ghostPlan, viewRect } from './world.js';
-import { UI, updateHud, toast, setTab, openCard, closeCard, refreshTray, habitatName } from './ui.js';
+import { UI, updateHud, toast, setTab, openCard, closeCard, refreshTray, habitatName, redrawPanel, refreshPanel } from './ui.js';
 import { warmSprites } from './beasts.js';
 import { resetChunks } from './scenery.js';
 import * as FX from './fx.js';
@@ -17,7 +21,7 @@ const $ = (id) => document.getElementById(id);
 const cv = $('cv');
 V.ctx = cv.getContext('2d');
 const MW = MAP_W * TILE, MH = MAP_H * TILE;
-const app = { playing: false, settings: { ...SV.DEFAULT_SETTINGS }, hints: {}, prevSpeed: 1, saveT: 0, pinT: 0, simDt: 0, waterT: 0, near: { water: 0 } };
+const app = { mode: 'park', coinT: 0, playing: false, settings: { ...SV.DEFAULT_SETTINGS }, hints: {}, prevSpeed: 1, saveT: 0, pinT: 0, simDt: 0, waterT: 0, near: { water: 0 } };
 const prefReduced = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 
 // ---------- the park: from the save, or a fresh one ----------
@@ -26,6 +30,16 @@ function newPark(seed = 1 + ((Math.random() * 9999) | 0)) {
   S.park = G.makePark(seed);
   S.zoo = Z.makeZoo(seed + 11);
   Z.startHerd(S.park, S.zoo, habitatRegion(S.park), 6);
+  S.crew = St.makeCrew(seed + 21); S.econ = E.makeEcon(); S.crowd = V3.makeCrowd(seed + 31); app.mode = 'park';
+  freshStart();
+}
+// a ready-made park with every species, visitor buildings and staff
+function newSandbox(seed = 1 + ((Math.random() * 9999) | 0)) {
+  const b = makeSandbox(seed);
+  S.park = b.park; S.zoo = b.zoo; S.crew = b.crew; S.econ = b.econ; S.crowd = b.crowd; app.mode = 'sandbox';
+  freshStart();
+}
+function freshStart() {
   S.time = 0; S.sel = null; S.follow = null; S.tool = null; S.ghost = null; S.placing = null;
   setSky();
   S.cam = homeCam();
@@ -46,6 +60,12 @@ function loadOrNew() {
       S.zoo = Z.zooFromSave(s.animals, s.park.seed + 11);
       if (!S.zoo.animals.length) Z.startHerd(S.park, S.zoo, habitatRegion(S.park), 6);
       S.time = s.time; setSky();
+      S.econ = s.econ ? E.econFromSave(s.econ) : E.makeEcon();
+      // a v2 park carries on from where its clock is
+      if (!s.econ) { S.econ.dayNo = S.sky.day; S.econ.seasonNo = S.sky.season; S.econ.closed = S.sky.tod >= 0.8 ? S.sky.day : 0; }
+      S.crew = St.crewFromSave(s.staff, S.park, s.park.seed + 21);
+      S.crowd = V3.makeCrowd(s.park.seed + 31 + ((s.time * 10) | 0));
+      app.mode = s.mode;
       app.settings = s.settings; app.hints = s.hints;
       S.cam = s.cam || homeCam();
       return true;
@@ -55,11 +75,41 @@ function loadOrNew() {
   return false;
 }
 function save() {
-  SV.store(localStorage, { park: G.parkToSave(S.park), animals: Z.zooToSave(S.zoo), time: S.time, cam: S.cam, settings: app.settings, hints: app.hints });
+  SV.store(localStorage, { park: G.parkToSave(S.park), animals: Z.zooToSave(S.zoo), time: S.time, cam: S.cam, settings: app.settings, hints: app.hints, econ: E.econToSave(S.econ), staff: St.crewToSave(S.crew), mode: app.mode });
 }
 // the sim: one fixed step of everything that lives
 function setSky() { S.park.time = S.time; S.sky = skyAt(S.time, S.park.seed); }
-function tick(dt) { Z.stepZoo(S.park, S.zoo, dt, S.sky); S.time += dt; app.simDt += dt; setSky(); }
+function tick(dt) {
+  Z.stepZoo(S.park, S.zoo, dt, S.sky);
+  St.stepCrew(S.park, S.zoo, S.crew, S.econ, dt, S.sky);
+  V3.stepCrowd(S.park, S.zoo, S.crowd, S.crew, S.econ, dt, S.sky);
+  S.time += dt; app.simDt += dt; setSky();
+  const out = E.stepEcon(S.park, S.zoo, S.crew, S.econ, S.sky);
+  if (out.day && app.playing) dayClosed(out.day);
+  if (out.season && app.playing) toast(`The ${out.season.wet ? 'wet' : 'dry'} season's books: ${out.season.net >= 0 ? '+' : '−'}$${Math.abs(Math.round(out.season.net)).toLocaleString('en-US')}`, out.season.net < 0, 4200);
+}
+function dayClosed(d) {
+  const n = Math.round(d.net), m = `$${Math.abs(n).toLocaleString('en-US')}`;
+  toast(`Day ${d.no}: ${d.visitors} visitors · ${n >= 0 ? `+${m}` : `−${m}`} after bills${S.park.money < 0 ? ' · overdrawn!' : ''}`, n < 0, 3600);
+  if (UI.tab === 'money') redrawPanel();
+}
+// what visitors and staff did since the last frame: sound and sparkle
+function drainEvents(dt) {
+  app.coinT -= dt;
+  for (const e of S.crowd.events.splice(0)) {
+    if (e.kind === 'coin') { if (!V.calm || e.gate) FX.pop(e.x, e.y, `+$${e.amt}`, '#ffd84a'); if (app.coinT <= 0 && near(e)) { A.sfx.coin(); app.coinT = 0.35; } }
+    else if (e.kind === 'photo' && !V.calm) FX.ring(e.x + 4, e.y, '#fffbe0');
+    else if (e.kind === 'cheer' && !V.calm) FX.heart(e.x, e.y);
+    else if (e.kind === 'balk') FX.pop(e.x, e.y - 18, 'Too dear!', '#ffb4a6');
+  }
+  for (const e of S.crew.events.splice(0)) {
+    if (e.kind === 'refill') { FX.puff(e.x, e.y, 6, '#e9c35a'); FX.pop(e.x, e.y - 14, `−$${e.cost}`, '#ffb4a6'); }
+    else if (e.kind === 'heal') { FX.heart(e.x, e.y); FX.sparkle(e.x, e.y, 5); }
+    else if (e.kind === 'mend') { FX.puff(e.x, e.y + 10, 8, '#c9a97a'); if (near(e)) A.sfx.fence(); }
+    else if (e.kind === 'company') FX.heart(e.x, e.y);
+  }
+}
+const near = (e) => { const v = viewRect(); return e.x > v.x0 && e.x < v.x1 && e.y > v.y0 && e.y < v.y1; };
 const animalTiles = () => S.zoo.animals.map((a) => { const t = G.tileOf(a.x, a.y); return G.idx(S.park, t.x, t.y); });
 
 // ---------- layout ----------
@@ -106,14 +156,22 @@ function resume() { $('menu').classList.remove('show'); S.speed = app.prevSpeed 
 const coarse = () => matchMedia('(pointer: coarse)').matches;
 $('startBtn').addEventListener('click', () => { if (coarse()) window.kbEnterFullscreen?.(document.documentElement); start(); });
 let newArmed = 0;
-function askNew(btn) {
-  if (Date.now() - newArmed > 2500) { newArmed = Date.now(); btn.textContent = 'Tap again'; setTimeout(() => (btn.textContent = 'New park'), 2500); return false; }
-  newArmed = 0; btn.textContent = 'New park';
-  newPark(); save(); refreshPins(0); closeCard(); if (UI.tab) setTab(UI.tab, true);
+let armedBtn = null;
+// a new park or sandbox replaces the saved one: tap twice when there is one
+function askNew(btn, sandbox) {
+  const label = sandbox ? 'Sandbox' : 'New park';
+  if ((hadSave || app.playing) && (armedBtn !== btn || Date.now() - newArmed > 2500)) {
+    newArmed = Date.now(); armedBtn = btn; btn.textContent = 'Tap again'; setTimeout(() => (btn.textContent = label), 2500); return false;
+  }
+  newArmed = 0; armedBtn = null; btn.textContent = label;
+  if (sandbox) newSandbox(); else newPark();
+  save(); refreshPins(0); closeCard(); if (UI.tab) setTab(UI.tab, true);
   return true;
 }
 $('newBtn').addEventListener('click', (e) => { if (askNew(e.currentTarget)) start(); });
+$('sandboxBtn').addEventListener('click', (e) => { if (askNew(e.currentTarget, true)) start(); });
 $('resetBtn').addEventListener('click', (e) => { if (askNew(e.currentTarget)) resume(); });
+$('resetSandBtn').addEventListener('click', (e) => { if (askNew(e.currentTarget, true)) resume(); });
 $('resumeBtn').addEventListener('click', resume);
 $('menuBtn').addEventListener('click', () => { A.sfx.tap(); pause(); });
 $('calmTog').addEventListener('change', (e) => { app.settings.calm = e.target.checked; applySettings(); save(); });
@@ -151,9 +209,39 @@ UI.onSelect = (a) => {
   select({ kind: 'animal', a }); S.follow = a;
 };
 UI.onFollow = (a) => { S.follow = S.follow === a ? null : a; toast(S.follow ? `Following ${a.name}` : 'Stopped following'); };
+// buttons in the Visitors and Money tabs and the cards
+UI.onAct = (act, arg, sel) => {
+  const e = S.econ, step = +arg;
+  if (act === 'ticket') { e.ticket = Math.max(TICKET.min, Math.min(TICKET.max, e.ticket + step)); A.sfx.tap(); }
+  else if (act === 'price') { const [k, d] = arg.split(':'), sh = SHOP[k]; e.prices[k] = Math.max(sh.min, Math.min(sh.max, e.prices[k] + +d)); A.sfx.tap(); }
+  else if (act === 'hire') {
+    const p = St.hire(S.crew, S.park, arg);
+    if (!p) { A.sfx.no(); toast('No room for more staff', true); return; }
+    A.sfx.place(); toast(`${p.name} joins as a ${STAFF[arg].name.toLowerCase()}: $${STAFF[arg].wage} a day`, false, 2400); redrawPanel();
+  } else if (act === 'fire' || act === 'dismiss') {
+    const p = act === 'fire' ? St.fire(S.crew, arg) : (S.crew.list.splice(S.crew.list.indexOf(sel.p), 1)[0]);
+    if (!p) return;
+    A.sfx.undo(); toast(`${p.name} has left`);
+    if (act === 'dismiss') select(null);
+    redrawPanel();
+  } else if (act === 'loan') {
+    const r = arg === 'take' ? E.takeLoan(e, S.park) : E.repayLoan(e, S.park);
+    if (!r.ok) { A.sfx.no(); toast(r.why, true); return; }
+    A.sfx.coin(); toast(arg === 'take' ? `Borrowed $${ECON.loan.size.toLocaleString('en-US')}` : 'Loan repaid'); redrawPanel();
+  } else if (act === 'repair') {
+    const i = G.idx(S.park, sel.x, sel.y), worn = S.park.wear[i];
+    if (worn < 0.05) { toast('It is in good repair'); return; }
+    const tiles = Z.mend(S.park, i, 0) || 1, cost = Math.round(tiles * ECON.repair);
+    E.book(e, S.park, 'repair', -cost);
+    const c = G.center(sel.x, sel.y); FX.puff(c.x, c.y + 8, 8, '#c9a97a'); FX.pop(c.x, c.y - 16, `−$${cost}`, '#ffb4a6'); A.sfx.fence();
+    afterChange();
+  }
+  refreshPanel();
+};
 UI.onRemove = (sel) => {
   const r = G.remove(S.park, sel.x, sel.y, animalTiles());
   if (!r.ok) { A.sfx.no(); toast(r.why, true); return; }
+  E.note(S.econ, 'build', r.refund);
   const c = G.center(sel.x + (sel.w - 1) / 2, sel.y + (sel.h - 1) / 2);
   FX.puff(c.x, c.y + 6, 10); FX.pop(c.x, c.y, `+$${r.refund}`, '#7fc24a'); A.sfx.thud();
   select(null); afterChange();
@@ -162,6 +250,7 @@ UI.onUndo = () => {
   const r = G.undo(S.park, animalTiles());
   if (!r.ok) { A.sfx.no(); toast(r.why, true); return; }
   A.sfx.undo();
+  E.note(S.econ, 'build', r.action.type === 'place' ? r.action.cost : -r.action.refund);
   const c0 = r.action.cells[0]; if (c0) { const c = G.center(c0.x, c0.y); FX.puff(c.x, c.y + 6, 6, '#fff6df'); }
   if (S.sel && S.sel.kind !== 'animal') select(null);
   afterChange();
@@ -183,7 +272,7 @@ UI.onRefill = (o) => {
   const cost = FEEDER.refillCost[o.kind];
   if (o.fill > 0.95) { toast('It is full'); return; }
   if (S.park.money < cost) { A.sfx.no(); toast('Not enough money', true); return; }
-  S.park.money -= cost; o.fill = 1;
+  E.book(S.econ, S.park, 'feed', -cost); o.fill = 1;
   const c = G.center(o.x, o.y); FX.puff(c.x, c.y, 6, '#e9c35a'); FX.pop(c.x, c.y - 20, `−$${cost}`, '#ffb4a6'); A.sfx.place();
   afterChange();
 };
@@ -196,9 +285,12 @@ function placeTap(p) {
   S.placing = null;
   const at = G.idx(S.park, t.x, t.y);
   if (pl.kind === 'arrive') {
+    const fee = E.transferFee(pl.species);
+    if (S.park.money < fee) { A.sfx.no(); toast('Not enough money for the transfer', true); return; }
     const made = Z.arrive(S.park, S.zoo, pl.species, reg, { at, origin: 'arrival' });
     if (!made.length) { A.sfx.no(); toast('No room for more animals', true); return; }
     for (const a of made) FX.puff(a.x, a.y, 6);
+    E.book(S.econ, S.park, 'transfer', -fee);
     A.call(pl.species);
     toast(`${made.length} ${SPECIES[pl.species].plural} arrive in ${habitatName(reg)}`, false, 2200);
     select({ kind: 'animal', a: made[0] });
@@ -218,6 +310,7 @@ function commit(tool, cells) {
   const r = G.place(S.park, tool, cells, animalTiles());
   S.ghost = null;
   if (!r.placed.length) { A.sfx.no(); toast(r.why || 'Can\'t build there', true); return; }
+  E.note(S.econ, 'build', -r.cost);
   const t = TOOLS[tool];
   for (const c of r.placed) { const p = G.center(c.x + (t.w - 1) / 2, c.y + (t.h - 1) / 2); FX.puff(p.x, p.y + 8, t.obj ? 12 : 5); }
   const last = r.placed[r.placed.length - 1], lp = G.center(last.x + (t.w - 1) / 2, last.y);
@@ -401,6 +494,7 @@ function frame(now) {
       const dx = fp.x < m ? -sp : fp.x > V.w - m ? sp : 0, dy = fp.y < m + 40 ? -sp : fp.y > V.h - m ? sp : 0;
       if ((dx || dy) && gest.type === 'paint') { S.cam.x += dx; S.cam.y += dy; clampCam(S.cam, V.w, V.h, MW, MH); const b = tileAtScreen(fp); gest.b = b; ghostPlan(S.tool, toolCells(S.tool, gest.a, b), fp); }
     }
+    drainEvents(dt);
     FX.updateFx(dt);
     app.pinT -= dt; if (app.pinT <= 0) { app.pinT = 0.5; refreshPins(app.simDt); app.simDt = 0; }
     app.waterT -= dt; if (app.waterT <= 0) { app.waterT = 1; app.near.water = waterInView(); }
@@ -410,6 +504,7 @@ function frame(now) {
   } else {
     // behind the title: the herd carries on, the camera drifts
     acc += dt; while (acc >= STEP) { tick(STEP); acc -= STEP; }
+    S.crowd.events.length = 0; S.crew.events.length = 0;
     if (!prefReduced) S.cam.x += Math.sin(V.t * 0.1) * dt * 6;
     clampCam(S.cam, V.w, V.h, MW, MH);
   }
@@ -418,7 +513,7 @@ function frame(now) {
 }
 
 // ---------- boot ----------
-const hadSave = loadOrNew();
+let hadSave = loadOrNew();
 applySettings();
 warmSprites();
 fit();
@@ -430,7 +525,8 @@ requestAnimationFrame(frame);
 // Test handle for headless checks and bots; nothing in the game uses it.
 window.safari = {
   S, G, Z, app, V, TILE, MW, MH, skyAt,
-  start, pause, resume, save, newPark, select, setTab, commit, fit, refreshPins,
+  start, pause, resume, save, newPark, newSandbox, select, V3, St, E,
+  hire: (kind) => UI.onAct('hire', kind), act: (a, arg) => UI.onAct(a, arg, S.sel), setTab, commit, fit, refreshPins,
   place: (tool, cells) => commit(tool, cells),
   undo: () => UI.onUndo(),
   remove: (x, y) => UI.onRemove({ ...G.thingAt(S.park, x, y) }),
