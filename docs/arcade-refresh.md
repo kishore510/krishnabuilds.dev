@@ -147,7 +147,7 @@ extra care.
 | Castle Hold (`castle-hold`) | Archers on the walls | Siege set pieces, enemy roster with telegraphs, upgrade tree between nights, campaign map | L |
 | Plot Defender (`plot-defender`) | Defend the veg patch, 10 waves | Garden tower defence with animated pests and towers, level map, three-star waves, an endless garden | L |
 | Trebuchet (`trebuchet`) | Build the right defence per threat | Merge with Castle Hold's direction or make it the physics siege game: aim and fire with satisfying arcs and collapsing structures | M |
-| Safari Rescue (`safari-rescue`) | Lane dodge, rescue animals | Animated animals and jeep, biomes, rescue collection book, music per biome | M |
+| Safari Rescue (`safari-rescue`) | Lane dodge, rescue animals | Rebuilt as a sanctuary management sim with rescue missions, in six phases: see `docs/safari-rescue/plan.md` | L+ |
 | Koala Climb (`koala-climb`) | Auto-climber | Animated koala, tree biomes and weather, acorn shop with skins, height milestones | M |
 
 ### Wave 2: arcade and sports
@@ -195,8 +195,17 @@ Forest Explorer.
 
 ## Session starter
 
-**"Refresh the next game"** means: take the first game in the wave tables,
-top to bottom, that has no row in the Progress table below. Before starting,
+**"Refresh the next game"** means: take the first game in the priority
+queue below that has no row in the Progress table; once the queue is done,
+take the first game in the wave tables, top to bottom, that has no row.
+
+Priority queue (the owner's order, 2026-12-03, for the weakest games):
+1. Safari Rescue: a multi-phase rebuild with its own plan and session
+   starter in `docs/safari-rescue/plan.md`. It gets a Progress row here
+   when its last phase ships. Until then, "refresh the next game" skips it
+   and the phases run from their own plan.
+2. Koala Climb.
+3. Plot Defender. Before starting,
 tell the owner which game that is. When it ships, add its row (date, PR,
 version) to the Progress table in the same PR, so the next session picks
 the one after.
