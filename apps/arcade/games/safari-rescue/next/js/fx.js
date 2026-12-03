@@ -16,6 +16,11 @@ export function dust(x, y, dir) {
   if (V.calm) return;
   list.push({ kind: 'puff', x: x - dir * 6, y: y - 2, vx: -dir * (10 + Math.random() * 10), vy: -4 - Math.random() * 6, r: 2.5 + Math.random() * 2.5, life: 0.5, t: 0, col: '#e9cf98' });
 }
+// water thrown from an elephant's trunk: drops that arc up and fall
+export function splash(x, y, dir) {
+  const k = V.calm ? 1 : 4;
+  for (let i = 0; i < k; i++) list.push({ kind: 'drop', x, y, vx: dir * (6 + Math.random() * 18) - dir * 10, vy: -40 - Math.random() * 30, life: 0.7 + Math.random() * 0.3, t: 0 });
+}
 export function pop(x, y, s, col = PAL.ok) { list.push({ kind: 'text', x, y, s, col, life: 1.1, t: 0 }); }
 export function heart(x, y) { list.push({ kind: 'heart', x, y, life: 1.1, t: 0, vx: (Math.random() - 0.5) * 10 }); }
 export function sparkle(x, y, n = 6) {
@@ -31,6 +36,7 @@ export function updateFx(dt) {
     if (p.t >= p.life) { list.splice(i, 1); continue; }
     if (p.kind === 'puff') { p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= 0.9; p.vy *= 0.9; }
     if (p.kind === 'heart') p.x += p.vx * dt;
+    if (p.kind === 'drop') { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 120 * dt; }
   }
 }
 
@@ -55,6 +61,8 @@ export function drawFx(c, z) {
       const s = Math.sin(k * Math.PI) * 4;
       c.fillStyle = '#fff6a0'; c.beginPath();
       c.moveTo(p.x, p.y - s); c.lineTo(p.x + s * 0.3, p.y - s * 0.3); c.lineTo(p.x + s, p.y); c.lineTo(p.x + s * 0.3, p.y + s * 0.3); c.lineTo(p.x, p.y + s); c.lineTo(p.x - s * 0.3, p.y + s * 0.3); c.lineTo(p.x - s, p.y); c.lineTo(p.x - s * 0.3, p.y - s * 0.3); c.closePath(); c.fill();
+    } else if (p.kind === 'drop') {
+      c.globalAlpha = 0.9 * (1 - k); ell(c, p.x, p.y, 1.6, 2.2, '#bfe8f4'); c.globalAlpha = 1;
     } else if (p.kind === 'ring') {
       c.globalAlpha = 1 - k; c.lineWidth = 3; c.strokeStyle = p.col; c.beginPath(); c.ellipse(p.x, p.y, 8 + k * 22, 4 + k * 10, 0, 0, Math.PI * 2); c.stroke(); c.globalAlpha = 1;
     }

@@ -1,9 +1,9 @@
 // The park's look: terrain pre-rendered into cached chunks (one set per zoom
 // level), and live drawing for what changes or moves: trails, fences,
 // troughs, trees, swaying grass and glinting water.
-import { TILE, T, SC, B, PAL } from './data.js';
+import { TILE, T, SC, B, PAL, isFenceCode } from './data.js';
 import { idx, inMap, riverX, RIVER_HALF, START } from './grid.js';
-import { OUT, canvas, hash, ell, rrect } from './gfx.js';
+import { OUT, V, canvas, hash, ell, rrect } from './gfx.js';
 
 const CH = 8;                    // tiles per chunk side
 const CHW = CH * TILE;           // world units per chunk side
@@ -183,36 +183,50 @@ export function drawTrails(c, park, view, extra) {
 }
 
 // ---------- standing things (drawn y-sorted with the animals) ----------
-const isFence = (park, x, y) => inMap(park, x, y) && park.build[idx(park, x, y)] === B.FENCE;
+// where shadows fall (sky.js sets V.sun each frame)
+export const sunShadow = (len = 1) => { const s = V.sun || { x: 0.4, len: 6, alpha: 0.22 }; return { dx: s.x * s.len * len, a: s.alpha }; };
+const shade = (a) => `rgba(42,15,44,${a.toFixed(3)})`;
+const isFence = (park, x, y) => inMap(park, x, y) && isFenceCode(park.build[idx(park, x, y)]);
+// Three looks: the standard rail fence, the strong one (stone footings,
+// heavy dark posts, three thick rails) and the tall one (high posts and
+// three rails, for giraffes). `ghost` previews: { e, s, code }.
+const FENCE_LOOK = {
+  [B.FENCE]: { post: 14, pw: 5.2, rails: [9, 3.5], rw: 2.4, col: PAL.woodLight, pc: PAL.wood },
+  [B.STRONG]: { post: 17, pw: 6.6, rails: [13, 8, 3], rw: 3.4, col: '#8a5a32', pc: PAL.woodDark, stone: true },
+  [B.TALL]: { post: 28, pw: 5, rails: [25, 15, 5], rw: 2.2, col: PAL.woodLight, pc: PAL.wood },
+};
 export function drawFence(c, park, x, y, ghost) {
   const cx = (x + 0.5) * TILE, cy = (y + 0.5) * TILE + 6;
+  const code = ghost ? ghost.code || B.FENCE : park.build[idx(park, x, y)];
+  const L = FENCE_LOOK[code] || FENCE_LOOK[B.FENCE];
   const E = ghost ? ghost.e : isFence(park, x + 1, y), S = ghost ? ghost.s : isFence(park, x, y + 1);
   c.lineCap = 'round';
-  const rail = (x1, y1, x2, y2) => {
-    for (const h of [9, 3.5]) {
-      c.beginPath(); c.moveTo(x1, y1 - h); c.lineTo(x2, y2 - h);
-      c.lineWidth = 4.6; c.strokeStyle = OUT; c.stroke();
-      c.lineWidth = 2.4; c.strokeStyle = PAL.woodLight; c.stroke();
-    }
-  };
+  const sh = sunShadow(0.5);
+  if (E) { c.fillStyle = shade(sh.a * 0.6); c.fillRect(cx + sh.dx * 0.6, cy - 1, TILE, 2.2); }
   // the rail running down-screen is seen end-on: one stout plank between posts
   if (S) {
-    c.beginPath(); c.moveTo(cx, cy - 7); c.lineTo(cx, cy + TILE - 7);
-    c.lineWidth = 7.5; c.strokeStyle = OUT; c.stroke();
-    c.lineWidth = 4.2; c.strokeStyle = PAL.woodLight; c.stroke();
-    c.lineWidth = 1.2; c.strokeStyle = PAL.wood; c.beginPath(); c.moveTo(cx + 0.8, cy - 5); c.lineTo(cx + 0.8, cy + TILE - 9); c.stroke();
+    const top = code === B.TALL ? 10 : 7;
+    c.beginPath(); c.moveTo(cx, cy - top); c.lineTo(cx, cy + TILE - top);
+    c.lineWidth = L.rw * 2 + 3.3; c.strokeStyle = OUT; c.stroke();
+    c.lineWidth = L.rw * 1.75; c.strokeStyle = L.col; c.stroke();
+    c.lineWidth = 1.2; c.strokeStyle = L.pc; c.beginPath(); c.moveTo(cx + 0.8, cy - top + 2); c.lineTo(cx + 0.8, cy + TILE - top - 2); c.stroke();
   }
-  if (E) rail(cx, cy, cx + TILE, cy);
-  // post
-  c.fillStyle = 'rgba(42,15,44,0.2)'; c.beginPath(); c.ellipse(cx + 2, cy + 1, 4.5, 2, 0, 0, Math.PI * 2); c.fill();
-  rrect(c, cx - 2.6, cy - 14, 5.2, 15, 1.6); c.fillStyle = PAL.wood; c.fill(); c.lineWidth = 1.6; c.strokeStyle = OUT; c.stroke();
-  c.fillStyle = PAL.woodLight; c.fillRect(cx - 1.2, cy - 12.5, 1.4, 11);
+  if (E) for (const h of L.rails) {
+    c.beginPath(); c.moveTo(cx, cy - h); c.lineTo(cx + TILE, cy - h);
+    c.lineWidth = L.rw + 2.2; c.strokeStyle = OUT; c.stroke();
+    c.lineWidth = L.rw; c.strokeStyle = L.col; c.stroke();
+  }
+  // post (and its shadow)
+  c.fillStyle = shade(sh.a); c.beginPath(); c.ellipse(cx + 2 + sh.dx, cy + 1, 4.5 + Math.abs(sh.dx) * 0.4, 2, 0, 0, Math.PI * 2); c.fill();
+  if (L.stone) { c.beginPath(); c.ellipse(cx, cy - 1, 6, 3.6, 0, 0, Math.PI * 2); c.fillStyle = PAL.rock; c.fill(); c.lineWidth = 1.5; c.strokeStyle = OUT; c.stroke(); }
+  rrect(c, cx - L.pw / 2, cy - L.post, L.pw, L.post + 1, 1.6); c.fillStyle = L.pc; c.fill(); c.lineWidth = 1.6; c.strokeStyle = OUT; c.stroke();
+  c.fillStyle = code === B.STRONG ? PAL.wood : PAL.woodLight; c.fillRect(cx - L.pw / 2 + 1.4, cy - L.post + 1.5, 1.4, L.post - 3);
 }
 
 export function drawTrough(c, o, t) {
   const x = o.x * TILE, y = o.y * TILE, w = o.w * TILE, h = o.h * TILE;
   const cx = x + w / 2, by = y + h * 0.75;
-  c.fillStyle = 'rgba(42,15,44,0.22)'; c.beginPath(); c.ellipse(cx + 3, by + 3, w * 0.48, 5, 0, 0, Math.PI * 2); c.fill();
+  { const sh = sunShadow(0.5); c.fillStyle = shade(sh.a); c.beginPath(); c.ellipse(cx + 3 + sh.dx, by + 3, w * 0.48, 5, 0, 0, Math.PI * 2); c.fill(); }
   // legs, then the box with water and a rim
   c.fillStyle = PAL.woodDark;
   for (const lx of [x + 7, x + w - 11]) { rrect(c, lx, by - 6, 4, 9, 1); c.fill(); c.lineWidth = 1.4; c.strokeStyle = OUT; c.stroke(); }
@@ -276,15 +290,134 @@ export function drawScenery(c, park, x, y, t, calm) {
   let sp;
   if (s === SC.TREE) {
     sp = acacia(v);
-    c.fillStyle = 'rgba(42,15,44,0.18)'; c.beginPath(); c.ellipse(bx + 10, by + 2, 36, 9, 0, 0, Math.PI * 2); c.fill();
+    const sh = sunShadow(2.2);
+    c.fillStyle = shade(sh.a * 0.85); c.beginPath(); c.ellipse(bx + 6 + sh.dx, by + 2, 36 + Math.abs(sh.dx) * 0.3, 9, 0, 0, Math.PI * 2); c.fill();
     const sway = calm ? 0 : Math.sin(t * 0.9 + v) * 0.012;
     c.save(); c.translate(bx, by); c.rotate(sway); c.drawImage(sp.img, -sp.ox, -sp.oy, sp.w, sp.h); c.restore();
     return;
   }
   if (s === SC.BUSH) sp = bush(v); else if (s === SC.ROCK) sp = rock(v); else return;
-  ell(c, bx + 2, by + 1, s === SC.ROCK ? 15 : 11, 3.5, 'rgba(42,15,44,0.2)');
+  { const sh = sunShadow(0.6); ell(c, bx + 2 + sh.dx, by + 1, (s === SC.ROCK ? 15 : 11) + Math.abs(sh.dx) * 0.3, 3.5, shade(sh.a)); }
   c.drawImage(sp.img, bx - sp.ox, by - sp.oy, sp.w, sp.h);
 }
 
 // how far above its tile a standing thing reaches (for culling)
-export const TALLEST = 70;
+export const TALLEST = 80;
+
+// ---------- the phase-2 builds ----------
+// Pools and wallows lie flat on the ground (drawn before anything stands).
+export function drawPool(c, o, t) {
+  const x = o.x * TILE, y = o.y * TILE, w = o.w * TILE, h = o.h * TILE, cx = x + w / 2, cy = y + h / 2;
+  const blob = (pad) => { c.beginPath(); c.ellipse(cx, cy, w / 2 - 3 + pad, h / 2 - 4 + pad, 0, 0, Math.PI * 2); };
+  blob(5); c.fillStyle = PAL.mudLight; c.fill();
+  // a rim of rounded stones, uneven in size, set into the bank
+  for (let k = 0; k < 13; k++) {
+    const h1 = hash(k * 3 + o.id), a = (k / 13) * Math.PI * 2 + h1 * 0.3, rx = w / 2 - 1 + h1 * 2, ry = h / 2 - 2 + h1 * 1.5;
+    const sx = 5 + h1 * 3.5, sy = 3.4 + hash(k + 9) * 1.6;
+    c.beginPath(); c.ellipse(cx + Math.cos(a) * rx, cy + Math.sin(a) * ry, sx, sy, 0, 0, Math.PI * 2);
+    c.fillStyle = h1 < 0.33 ? PAL.rockLight : h1 < 0.66 ? PAL.rock : '#b9aa9a'; c.fill(); c.lineWidth = 1.3; c.strokeStyle = OUT; c.stroke();
+  }
+  blob(0); c.fillStyle = OUT; c.fill();
+  blob(-2.4); c.fillStyle = PAL.water; c.fill();
+  c.beginPath(); c.ellipse(cx + 5, cy + 4, w * 0.3, h * 0.24, 0, 0, Math.PI * 2); c.fillStyle = PAL.waterDeep; c.fill();
+  c.strokeStyle = 'rgba(255,255,255,0.7)'; c.lineWidth = 1.6; c.lineCap = 'round';
+  for (let k = 0; k < 3; k++) { const ph = (t * 0.3 + k / 3) % 1, a = Math.sin(ph * Math.PI); c.beginPath(); c.moveTo(x + w * (0.25 + k * 0.2) - 4 * a, y + h * (0.35 + ph * 0.3)); c.lineTo(x + w * (0.25 + k * 0.2) + 4 * a, y + h * (0.35 + ph * 0.3)); c.stroke(); }
+}
+export function drawWallow(c, o, t) {
+  const x = o.x * TILE, y = o.y * TILE, w = o.w * TILE, h = o.h * TILE, cx = x + w / 2, cy = y + h / 2;
+  // a low, flat puddle of mud: wide and shallow, darker and glossy where it is wet
+  const blob = (sx, sy, pad) => { c.beginPath(); for (let k = 0; k <= 18; k++) { const a = (k / 18) * Math.PI * 2, r = 1 + (hash(k % 18 + o.id * 3) - 0.5) * 0.14; const px = cx + Math.cos(a) * (w / 2 * sx + pad) * r, py = cy + 2 + Math.sin(a) * (h / 2 * sy + pad) * r; if (k) c.lineTo(px, py); else c.moveTo(px, py); } c.closePath(); };
+  blob(0.98, 0.72, 3); c.fillStyle = 'rgba(168,116,63,0.45)'; c.fill();
+  blob(0.9, 0.62, 0); c.fillStyle = PAL.mud; c.fill(); c.lineWidth = 1.4; c.strokeStyle = 'rgba(42,15,44,0.7)'; c.stroke();
+  blob(0.62, 0.4, 0); c.fillStyle = PAL.mudWet; c.fill();
+  c.strokeStyle = 'rgba(255,236,200,0.55)'; c.lineWidth = 1.6; c.lineCap = 'round';
+  c.beginPath(); c.moveTo(cx - w * 0.22, cy - 2); c.quadraticCurveTo(cx - w * 0.05, cy - 6, cx + w * 0.1, cy - 4); c.stroke();
+  c.beginPath(); c.moveTo(cx + w * 0.05, cy + 6); c.lineTo(cx + w * 0.18, cy + 5); c.stroke();
+  // hoof prints at the edge
+  c.fillStyle = 'rgba(90,55,30,0.5)';
+  for (let k = 0; k < 4; k++) { const a = 0.6 + k * 1.4, px = cx + Math.cos(a) * w * 0.4, py = cy + 2 + Math.sin(a) * h * 0.28; c.beginPath(); c.ellipse(px, py, 1.6, 1.1, 0, 0, Math.PI * 2); c.fill(); }
+  // slow bubbles
+  for (let k = 0; k < 2; k++) { const ph = (t * 0.25 + k * 0.5 + hash(o.id)) % 1; if (ph > 0.6) continue; c.beginPath(); c.arc(cx - 8 + k * 14, cy + 3 - k * 3, 1 + ph * 2.5, 0, Math.PI * 2); c.lineWidth = 1; c.strokeStyle = 'rgba(42,15,44,0.45)'; c.stroke(); }
+}
+
+// Standing builds, y-sorted with the animals at their front edge.
+export function drawHay(c, o, t) {
+  const cx = (o.x + 0.5) * TILE, by = (o.y + 0.78) * TILE, f = Math.max(0, Math.min(1, o.fill ?? 1));
+  const sh = sunShadow(0.6);
+  c.fillStyle = shade(sh.a); c.beginPath(); c.ellipse(cx + 2 + sh.dx, by + 1, 15 + Math.abs(sh.dx) * 0.3, 4, 0, 0, Math.PI * 2); c.fill();
+  // a slatted wooden rack on legs with a little roof
+  for (const lx of [-12, 9]) { rrect(c, cx + lx, by - 24, 3.6, 24, 1); c.fillStyle = PAL.woodDark; c.fill(); c.lineWidth = 1.4; c.strokeStyle = OUT; c.stroke(); }
+  rrect(c, cx - 12, by - 20, 24, 14, 2); c.fillStyle = 'rgba(122,79,40,0.35)'; c.fill();
+  if (f > 0.02) {
+    const hh = 3 + 11 * f;
+    c.beginPath(); c.moveTo(cx - 11, by - 6); c.lineTo(cx - 11, by - 6 - hh + 2); c.quadraticCurveTo(cx, by - 9 - hh, cx + 11, by - 6 - hh + 2); c.lineTo(cx + 11, by - 6); c.closePath();
+    c.fillStyle = '#e9c35a'; c.fill(); c.lineWidth = 1.3; c.strokeStyle = OUT; c.stroke();
+    c.strokeStyle = '#b8902e'; c.lineWidth = 0.8; c.beginPath(); for (let k = -9; k < 10; k += 3) { c.moveTo(cx + k, by - 7); c.lineTo(cx + k + 1.5, by - 5 - hh); } c.stroke();
+  }
+  c.strokeStyle = OUT; c.lineWidth = 3.4; c.beginPath(); for (const k of [-6, 0, 6]) { c.moveTo(cx + k, by - 20); c.lineTo(cx + k, by - 6); } c.stroke();
+  c.strokeStyle = PAL.woodLight; c.lineWidth = 1.6; c.stroke();
+  rrect(c, cx - 14, by - 7, 28, 4, 1.4); c.fillStyle = PAL.wood; c.fill(); c.lineWidth = 1.4; c.strokeStyle = OUT; c.stroke();
+  c.beginPath(); c.moveTo(cx - 17, by - 22); c.lineTo(cx, by - 31); c.lineTo(cx + 17, by - 22); c.closePath(); c.fillStyle = PAL.thatch; c.fill(); c.lineWidth = 1.8; c.strokeStyle = OUT; c.stroke();
+  c.strokeStyle = PAL.thatchDark; c.lineWidth = 0.8; c.beginPath(); for (let k = -12; k <= 12; k += 4) { c.moveTo(cx + k * 0.5, by - 29 + Math.abs(k) * 0.15); c.lineTo(cx + k, by - 23); } c.stroke();
+}
+export function drawBrowse(c, o, t) {
+  const cx = (o.x + 0.5) * TILE, by = (o.y + 0.8) * TILE, f = Math.max(0, Math.min(1, o.fill ?? 1));
+  const sh = sunShadow(2);
+  c.fillStyle = shade(sh.a); c.beginPath(); c.ellipse(cx + sh.dx, by + 1, 6 + Math.abs(sh.dx) * 0.5, 3, 0, 0, Math.PI * 2); c.fill();
+  // a tall pole with a crossbar, the branches hung from it
+  rrect(c, cx - 2.4, by - 72, 4.8, 73, 1.6); c.fillStyle = PAL.wood; c.fill(); c.lineWidth = 1.5; c.strokeStyle = OUT; c.stroke();
+  rrect(c, cx - 14, by - 72, 28, 4, 1.5); c.fillStyle = PAL.woodDark; c.fill(); c.lineWidth = 1.4; c.strokeStyle = OUT; c.stroke();
+  const sway = V.calm ? 0 : Math.sin(t * 1.1 + o.id) * 1.2;
+  for (const side of [-1, 1]) {
+    const hx = cx + side * 10;
+    c.strokeStyle = '#3a2a2e'; c.lineWidth = 1; c.beginPath(); c.moveTo(hx, by - 69); c.lineTo(hx + sway, by - 62); c.stroke();
+    if (f < 0.03) continue;
+    const n = Math.ceil(2 + f * 4), sz = 0.5 + f * 0.5;
+    for (let k = 0; k < n; k++) {
+      const lx = hx + sway + (hash(k + o.id * 7 + side) - 0.5) * 10 * sz, ly = by - 58 + k * 2.6 * sz;
+      c.beginPath(); c.ellipse(lx, ly, 5.5 * sz, 3.6 * sz, (k % 2 - 0.5) * 0.6, 0, Math.PI * 2);
+      c.fillStyle = k % 2 ? PAL.leafMid : PAL.leaf; c.fill(); c.lineWidth = 1.1; c.strokeStyle = OUT; c.stroke();
+    }
+  }
+}
+// A planted acacia grows from a staked sapling into a full tree.
+export function drawPlanted(c, o, g, t) {
+  const bx = (o.x + 0.5) * TILE, by = (o.y + 0.75) * TILE;
+  const sh = sunShadow(0.8 + g * 1.4);
+  if (g < 0.3) {
+    const k = 0.4 + g * 2;
+    c.fillStyle = shade(sh.a); c.beginPath(); c.ellipse(bx + sh.dx, by + 1, 8 * k + 4, 3, 0, 0, Math.PI * 2); c.fill();
+    c.beginPath(); c.ellipse(bx, by, 7, 3, 0, 0, Math.PI * 2); c.fillStyle = PAL.mud; c.fill(); c.lineWidth = 1.2; c.strokeStyle = OUT; c.stroke();
+    rrect(c, bx + 4, by - 18, 2.4, 18, 0.8); c.fillStyle = PAL.woodLight; c.fill(); c.lineWidth = 1; c.strokeStyle = OUT; c.stroke();
+    c.beginPath(); c.moveTo(bx, by); c.lineTo(bx - 0.5, by - 14 * k); c.lineWidth = 3.4; c.strokeStyle = OUT; c.stroke(); c.lineWidth = 1.6; c.strokeStyle = '#6b4423'; c.stroke();
+    for (const [dx, dy] of [[-4, -14], [4, -15], [0, -18]]) { c.beginPath(); c.ellipse(bx + dx * k, by + dy * k, 4.5 * k, 2.2 * k, 0, 0, Math.PI * 2); c.fillStyle = PAL.leafMid; c.fill(); c.lineWidth = 1; c.strokeStyle = OUT; c.stroke(); }
+    return;
+  }
+  const sp = acacia(o.id * 5 + 2), k = 0.45 + 0.55 * g;
+  c.fillStyle = shade(sh.a * 0.85); c.beginPath(); c.ellipse(bx + 6 * k + sh.dx, by + 2, 36 * k + Math.abs(sh.dx) * 0.3, 9 * k, 0, 0, Math.PI * 2); c.fill();
+  const sway = V.calm ? 0 : Math.sin(t * 0.9 + o.id) * 0.012;
+  c.save(); c.translate(bx, by); c.rotate(sway); c.scale(k, k); c.drawImage(sp.img, -sp.ox, -sp.oy, sp.w, sp.h); c.restore();
+}
+export function drawShelter(c, o, t) {
+  const x = o.x * TILE, y = o.y * TILE, w = o.w * TILE, h = o.h * TILE;
+  const by = y + h - 6, top = by - 38;
+  // the shade it throws (the roof's shadow, with the sun)
+  const sh = sunShadow(1.4);
+  c.fillStyle = shade(sh.a * 0.9); rrect(c, x + 4 + sh.dx, y + 10, w - 8, h - 14, 10); c.fill();
+  for (const px of [x + 8, x + w - 12]) { rrect(c, px, top + 6, 4.5, by - top - 6, 1.4); c.fillStyle = PAL.woodDark; c.fill(); c.lineWidth = 1.5; c.strokeStyle = OUT; c.stroke(); }
+  // the thatched roof, a deep eave over the open sides
+  c.beginPath(); c.moveTo(x - 6, top + 10); c.quadraticCurveTo(x + w / 2, top - 18, x + w + 6, top + 10); c.lineTo(x + w + 2, top + 16); c.quadraticCurveTo(x + w / 2, top + 10, x - 2, top + 16); c.closePath();
+  c.fillStyle = PAL.thatch; c.fill(); c.lineWidth = 2.2; c.strokeStyle = OUT; c.stroke();
+  c.strokeStyle = PAL.thatchDark; c.lineWidth = 1;
+  c.beginPath(); for (let k = 0; k <= 12; k++) { const px = x - 3 + (w + 6) * k / 12; c.moveTo(px, top + 15); c.lineTo(x + w / 2 + (px - x - w / 2) * 0.5, top - 2); } c.stroke();
+  c.strokeStyle = PAL.thatchLight; c.lineWidth = 1.6; c.beginPath(); c.moveTo(x + 6, top + 4); c.quadraticCurveTo(x + w / 2, top - 10, x + w - 6, top + 4); c.stroke();
+}
+export function drawRocks(c, o, t) {
+  const cx = (o.x + 0.5) * TILE, by = (o.y + 0.75) * TILE, sp = rock(2), sp2 = rock(1);
+  const sh = sunShadow(0.7);
+  ell(c, cx + 2 + sh.dx, by + 1, 17 + Math.abs(sh.dx) * 0.3, 4, shade(sh.a));
+  c.drawImage(sp2.img, cx - 10 - sp2.ox * 0.7, by - sp2.oy * 0.7, sp2.w * 0.7, sp2.h * 0.7);
+  c.drawImage(sp.img, cx + 2 - sp.ox, by + 1 - sp.oy, sp.w, sp.h);
+  // a polished patch where horns have rubbed it smooth
+  c.strokeStyle = 'rgba(255,255,255,0.5)'; c.lineWidth = 2; c.beginPath(); c.moveTo(cx - 3, by - 13); c.quadraticCurveTo(cx + 3, by - 16, cx + 8, by - 12); c.stroke();
+}

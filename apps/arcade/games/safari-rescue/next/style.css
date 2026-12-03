@@ -26,6 +26,7 @@ body.playing #hud, body.playing #tabs, body.playing #zoom { display: flex; }
 .chip.money { --c: #7fc24a; } .chip.rating { --c: #f6cf6a; } .chip.visitors { --c: #e85fa0; } .chip.animals { --c: #c98a5a; }
 .chip.money.flash b { animation: flash .5s; }
 @keyframes flash { 0%, 100% { color: var(--cream); } 30% { color: #ffb4a6; } }
+#clock { color: #fff6df; font: 800 calc(12.5px * var(--s))/1 system-ui, sans-serif; white-space: nowrap; margin-right: calc(8px * var(--s)); }
 #dayLabel { flex: 1; text-align: center; color: #f6cf6a; font: 800 calc(12.5px * var(--s))/1 system-ui, sans-serif; letter-spacing: .04em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .speeds { display: flex; gap: calc(4px * var(--s)); }
 .speeds button {
@@ -111,6 +112,21 @@ body.sheet #card { left: calc(10px * var(--s)); right: calc(10px * var(--s)); wi
 .pill::after { content: ''; }
 .pill.red { --c: #e0533d; } .pill.purple { --c: #7a4fc2; } .pill.cream { --c: var(--cream); color: var(--ink); } .pill.green { --c: #2f9e6b; }
 .pill:disabled { opacity: .45; }
+.advice { background: #fff1c9; border: calc(1.4px * var(--s)) solid var(--ink); border-radius: calc(8px * var(--s)); padding: calc(5px * var(--s)) calc(8px * var(--s)); margin: 0 0 calc(8px * var(--s)); color: #7a4a1a; }
+#panel h4 { margin: calc(10px * var(--s)) 0 calc(5px * var(--s)); font: 900 calc(12.5px * var(--s))/1.2 system-ui, sans-serif; }
+#panel h4 small { display: block; font-weight: 700; color: #8a6a4a; font-size: calc(10.5px * var(--s)); }
+#panel .small, #panel b.bad, .hlist b.bad { font-size: calc(10.5px * var(--s)); } b.bad { color: #e0533d; }
+.alist small .good { color: #2f9e6b; } .alist small .warn { color: #c98a2a; } .alist small .bad { color: #e0533d; }
+.arrive { display: grid; grid-template-columns: 1fr 1fr; gap: calc(6px * var(--s)); }
+.arrive button {
+  display: flex; flex-direction: column; align-items: center; gap: calc(2px * var(--s)); padding: calc(4px * var(--s));
+  border: calc(2px * var(--s)) solid var(--ink); border-radius: calc(10px * var(--s)); background: #fff; color: var(--ink); font: 800 calc(11px * var(--s))/1.15 system-ui, sans-serif; text-align: center;
+}
+.arrive button:disabled { opacity: .45; }
+.arrive canvas { width: calc(72px * var(--s)); height: calc(60px * var(--s)); border-radius: calc(7px * var(--s)); background: #f6dea0; }
+.arrive small { display: block; font-weight: 700; color: #8a6a4a; font-size: calc(9.5px * var(--s)); }
+.hlist { display: grid; grid-template-columns: auto 1fr; gap: calc(5px * var(--s)) calc(10px * var(--s)); margin: calc(10px * var(--s)) 0 calc(4px * var(--s)); color: #6a4a3a; }
+.hlist span:nth-child(odd) { font-weight: 900; color: var(--ink); }
 .cnote { text-align: center; color: #a08a6a; font-size: calc(10px * var(--s)); margin-top: calc(8px * var(--s)); }
 .cx { position: absolute; top: calc(6px * var(--s)); right: calc(6px * var(--s)); width: calc(30px * var(--s)); height: calc(30px * var(--s)); border-radius: 50%; border: calc(2px * var(--s)) solid var(--ink); background: var(--cream); font: 900 calc(14px * var(--s))/1 system-ui, sans-serif; color: var(--ink); padding: 0; }
 .cx::after { content: ''; position: absolute; inset: calc(-8px * var(--s)); }
@@ -119,7 +135,14 @@ body.sheet #card { left: calc(10px * var(--s)); right: calc(10px * var(--s)); wi
 #tray {
   position: fixed; left: calc(330px * var(--s) + env(safe-area-inset-left)); bottom: calc(10px * var(--s)); z-index: 6; display: none; gap: calc(8px * var(--s)); align-items: flex-end;
 }
-#tray.show { display: flex; animation: pop .18s ease-out; }
+#tray.show { display: flex; flex-direction: column; align-items: flex-start; animation: pop .18s ease-out; }
+#tray .tools { display: flex; gap: calc(8px * var(--s)); align-items: flex-end; }
+#tray .pages { display: flex; gap: calc(4px * var(--s)); }
+#tray .pages button {
+  min-height: calc(28px * var(--s)); padding: 0 calc(10px * var(--s)); border-radius: 99px; border: calc(2px * var(--s)) solid var(--ink);
+  background: var(--cream); color: var(--ink); font: 900 calc(10.5px * var(--s))/1 system-ui, sans-serif; box-shadow: 0 calc(2px * var(--s)) 0 var(--ink);
+}
+#tray .pages button.on { background: #f6cf6a; }
 .tool {
   position: relative; width: calc(74px * var(--s)); height: calc(62px * var(--s)); border-radius: calc(12px * var(--s)); border: calc(2.2px * var(--s)) solid var(--ink);
   background: var(--cream); box-shadow: calc(3px * var(--s)) calc(4px * var(--s)) 0 var(--ink); padding: 0; color: var(--ink);

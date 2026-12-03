@@ -1,13 +1,14 @@
 // Boot, layout, the frame loop, input and the test handle.
-import { TILE, TOOLS, ZEBRA, MAP_W, MAP_H } from './data.js';
+import { TILE, TOOLS, MAP_W, MAP_H, SPECIES, FEEDER, T, B } from './data.js';
 import * as G from './grid.js';
-import * as H from './herd.js';
+import * as Z from './animals.js';
+import { skyAt } from './sky.js';
 import * as SV from './save.js';
 import { clampCam, zoomAt, toWorld, ZOOM_MAX, minZoom } from './camera.js';
 import { V } from './gfx.js';
-import { S, drawScene, refreshPins, hitTest, ghostPlan } from './world.js';
-import { UI, updateHud, toast, setTab, openCard, closeCard, refreshTray } from './ui.js';
-import { warmSprites } from './zebra.js';
+import { S, drawScene, refreshPins, hitTest, ghostPlan, viewRect } from './world.js';
+import { UI, updateHud, toast, setTab, openCard, closeCard, refreshTray, habitatName } from './ui.js';
+import { warmSprites } from './beasts.js';
 import { resetChunks } from './scenery.js';
 import * as FX from './fx.js';
 import * as A from './audio.js';
@@ -16,21 +17,23 @@ const $ = (id) => document.getElementById(id);
 const cv = $('cv');
 V.ctx = cv.getContext('2d');
 const MW = MAP_W * TILE, MH = MAP_H * TILE;
-const app = { playing: false, settings: { ...SV.DEFAULT_SETTINGS }, hints: {}, prevSpeed: 1, saveT: 0, pinT: 0 };
+const app = { playing: false, settings: { ...SV.DEFAULT_SETTINGS }, hints: {}, prevSpeed: 1, saveT: 0, pinT: 0, simDt: 0, waterT: 0, near: { water: 0 } };
 const prefReduced = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 
 // ---------- the park: from the save, or a fresh one ----------
 function habitatRegion(park) { const hb = G.START.habitat; return park.regions.id[G.idx(park, hb.x0 + 3, hb.y1 - 3)]; }
 function newPark(seed = 1 + ((Math.random() * 9999) | 0)) {
   S.park = G.makePark(seed);
-  S.herd = H.makeHerd(S.park, habitatRegion(S.park), seed + 11, 6);
-  S.time = 0; S.sel = null; S.follow = null; S.tool = null; S.ghost = null;
+  S.zoo = Z.makeZoo(seed + 11);
+  Z.startHerd(S.park, S.zoo, habitatRegion(S.park), 6);
+  S.time = 0; S.sel = null; S.follow = null; S.tool = null; S.ghost = null; S.placing = null;
+  setSky();
   S.cam = homeCam();
   resetChunks();
 }
 // start looking at the herd, with the trail in view below
 function homeCam() {
-  const as = S.herd.animals, n = Math.max(1, as.length);
+  const as = S.zoo.animals, n = Math.max(1, as.length);
   const x = as.reduce((t, a) => t + a.x, 0) / n, y = as.reduce((t, a) => t + a.y, 0) / n;
   const k = Math.max(1, Math.min(window.innerWidth / 915, window.innerHeight / 412));
   return { x: x + 120, y: y + 60, z: 1.05 * k };
@@ -40,9 +43,9 @@ function loadOrNew() {
   if (s) {
     try {
       S.park = G.parkFromSave(s.park);
-      S.herd = H.herdFromSave(S.park, s.herd, s.park.seed + 11);
-      if (!S.herd.animals.length) S.herd = H.makeHerd(S.park, habitatRegion(S.park), s.park.seed + 11, 6);
-      S.time = s.time;
+      S.zoo = Z.zooFromSave(s.animals, s.park.seed + 11);
+      if (!S.zoo.animals.length) Z.startHerd(S.park, S.zoo, habitatRegion(S.park), 6);
+      S.time = s.time; setSky();
       app.settings = s.settings; app.hints = s.hints;
       S.cam = s.cam || homeCam();
       return true;
@@ -52,9 +55,12 @@ function loadOrNew() {
   return false;
 }
 function save() {
-  SV.store(localStorage, { park: G.parkToSave(S.park), herd: H.herdToSave(S.herd), time: S.time, cam: S.cam, settings: app.settings, hints: app.hints });
+  SV.store(localStorage, { park: G.parkToSave(S.park), animals: Z.zooToSave(S.zoo), time: S.time, cam: S.cam, settings: app.settings, hints: app.hints });
 }
-const animalTiles = () => S.herd.animals.map((a) => { const t = G.tileOf(a.x, a.y); return G.idx(S.park, t.x, t.y); });
+// the sim: one fixed step of everything that lives
+function setSky() { S.park.time = S.time; S.sky = skyAt(S.time, S.park.seed); }
+function tick(dt) { Z.stepZoo(S.park, S.zoo, dt, S.sky); S.time += dt; app.simDt += dt; setSky(); }
+const animalTiles = () => S.zoo.animals.map((a) => { const t = G.tileOf(a.x, a.y); return G.idx(S.park, t.x, t.y); });
 
 // ---------- layout ----------
 function fit() {
@@ -92,8 +98,8 @@ function start() {
   window.kbSetChromeHidden?.(true);
   app.playing = true;
   if (!S.speed) S.speed = 1;
-  updateHud(); refreshPins();
-  if (!app.hints.move) { app.hints.move = 1; setTimeout(() => toast('Drag to look round · pinch or +/− to zoom · tap a zebra', false, 3800), 400); }
+  updateHud(); refreshPins(0);
+  if (!app.hints.move) { app.hints.move = 1; setTimeout(() => toast('Drag to look round · pinch or +/− to zoom · tap an animal', false, 3800), 400); }
 }
 function pause() { if (!app.playing) return; app.prevSpeed = S.speed || app.prevSpeed || 1; S.speed = 0; $('menu').classList.add('show'); save(); }
 function resume() { $('menu').classList.remove('show'); S.speed = app.prevSpeed || 1; }
@@ -103,7 +109,7 @@ let newArmed = 0;
 function askNew(btn) {
   if (Date.now() - newArmed > 2500) { newArmed = Date.now(); btn.textContent = 'Tap again'; setTimeout(() => (btn.textContent = 'New park'), 2500); return false; }
   newArmed = 0; btn.textContent = 'New park';
-  newPark(); save(); refreshPins(); closeCard(); if (UI.tab) setTab(UI.tab);
+  newPark(); save(); refreshPins(0); closeCard(); if (UI.tab) setTab(UI.tab, true);
   return true;
 }
 $('newBtn').addEventListener('click', (e) => { if (askNew(e.currentTarget)) start(); });
@@ -134,8 +140,8 @@ function select(sel) {
   S.sel = sel;
   if (!sel) { closeCard(); S.follow = null; return; }
   if (sel.kind === 'animal') {
-    FX.heart(sel.a.x, sel.a.y - 10 * (sel.a.foal ? 0.7 : 1));
-    if (Math.random() < 0.35) A.sfx.whinny(); else A.sfx.tap();
+    FX.heart(sel.a.x, sel.a.y - SPECIES[sel.a.species].box.h * (sel.a.calf ? 0.4 : 0.65));
+    if (Math.random() < 0.35) A.call(sel.a.species); else A.sfx.tap();
   } else A.sfx.tap();
   openCard(sel);
 }
@@ -161,7 +167,51 @@ UI.onUndo = () => {
   afterChange();
 };
 UI.onTool = (id) => { S.tool = id; S.ghost = null; refreshTray(); };
-function afterChange() { updateHud(); refreshTray(); refreshPins(); save(); }
+UI.onArrive = (species) => {
+  setTab(null);
+  S.placing = { kind: 'arrive', species };
+  A.sfx.open();
+  toast(`Tap a closed habitat for the ${SPECIES[species].plural} · Esc to cancel`, false, 4000);
+};
+UI.onMove = (a) => {
+  select(null);
+  S.placing = { kind: 'move', a };
+  A.sfx.open();
+  toast(`Tap the habitat to move ${a.name} to`, false, 4000);
+};
+UI.onRefill = (o) => {
+  const cost = FEEDER.refillCost[o.kind];
+  if (o.fill > 0.95) { toast('It is full'); return; }
+  if (S.park.money < cost) { A.sfx.no(); toast('Not enough money', true); return; }
+  S.park.money -= cost; o.fill = 1;
+  const c = G.center(o.x, o.y); FX.puff(c.x, c.y, 6, '#e9c35a'); FX.pop(c.x, c.y - 20, `−$${cost}`, '#ffb4a6'); A.sfx.place();
+  afterChange();
+};
+// a tap while choosing a habitat for arrivals or a move
+function placeTap(p) {
+  const pl = S.placing, t = tileAtScreen(p), R = S.park.regions;
+  if (!G.inMap(S.park, t.x, t.y)) return;
+  const reg = R.id[G.idx(S.park, t.x, t.y)];
+  if (reg < 0 || R.open[reg]) { A.sfx.no(); toast('That ground is open: tap inside a closed ring of fence', true, 2200); return; }
+  S.placing = null;
+  const at = G.idx(S.park, t.x, t.y);
+  if (pl.kind === 'arrive') {
+    const made = Z.arrive(S.park, S.zoo, pl.species, reg, { at, origin: 'arrival' });
+    if (!made.length) { A.sfx.no(); toast('No room for more animals', true); return; }
+    for (const a of made) FX.puff(a.x, a.y, 6);
+    A.call(pl.species);
+    toast(`${made.length} ${SPECIES[pl.species].plural} arrive in ${habitatName(reg)}`, false, 2200);
+    select({ kind: 'animal', a: made[0] });
+  } else {
+    const g = Z.moveTo(S.park, S.zoo, pl.a, reg);
+    if (!g) { A.sfx.no(); return; }
+    for (const a of g) FX.puff(a.x, a.y, 6);
+    A.sfx.place();
+    select({ kind: 'animal', a: pl.a });
+  }
+  afterChange();
+}
+function afterChange() { updateHud(); refreshTray(); refreshPins(0); save(); }
 
 // ---------- placing ----------
 function commit(tool, cells) {
@@ -169,14 +219,15 @@ function commit(tool, cells) {
   S.ghost = null;
   if (!r.placed.length) { A.sfx.no(); toast(r.why || 'Can\'t build there', true); return; }
   const t = TOOLS[tool];
-  for (const c of r.placed) { const p = G.center(c.x + (t.w - 1) / 2, c.y); FX.puff(p.x, p.y + 8, tool === 'trough' ? 12 : 5); }
+  for (const c of r.placed) { const p = G.center(c.x + (t.w - 1) / 2, c.y + (t.h - 1) / 2); FX.puff(p.x, p.y + 8, t.obj ? 12 : 5); }
   const last = r.placed[r.placed.length - 1], lp = G.center(last.x + (t.w - 1) / 2, last.y);
   FX.pop(lp.x, lp.y, `−$${r.cost}`, '#ffb4a6');
-  if (tool === 'trough') { FX.sparkle(lp.x, lp.y, 8); A.sfx.splash(); } else if (tool === 'fence') A.sfx.fence(); else A.sfx.place();
-  // building close by startles the herd
+  if (t.group === 'water' && tool !== 'hay' && tool !== 'browse') { FX.sparkle(lp.x, lp.y, 8); A.sfx.splash(); } else if (t.line && tool !== 'path') A.sfx.fence(); else A.sfx.place();
+  // building close by startles the animals there
   const mid = G.center(r.placed[0].x, r.placed[0].y);
-  if (H.startle(S.park, S.herd, mid.x, mid.y, ZEBRA.startleRadius * 0.7)) setTimeout(() => A.sfx.whinny(), 200);
-  if (tool === 'fence' && !app.hints.ring) { app.hints.ring = 1; toast('Close a ring of fence to make a new habitat', false, 2800); }
+  const spooked = Z.startle(S.park, S.zoo, mid.x, mid.y, 3 * TILE);
+  if (spooked) setTimeout(() => A.call(spooked), 200);
+  if (t.line && tool !== 'path' && !app.hints.ring) { app.hints.ring = 1; toast('Close a ring of fence to make a new habitat', false, 2800); }
   afterChange();
 }
 
@@ -263,9 +314,16 @@ cv.addEventListener('pointercancel', (e) => endPointer(e, true));
 cv.addEventListener('wheel', (e) => { e.preventDefault(); if (!app.playing) return; zoomAt(S.cam, V.w, V.h, MW, MH, S.cam.z * Math.exp(-e.deltaY * 0.0015), e.clientX, e.clientY); }, { passive: false });
 
 function tap(p) {
+  if (S.placing) { placeTap(p); return; }
   const h = hitTest(p.x, p.y);
-  if (!h) { if (S.sel) select(null); return; }
-  if (h.kind === 'pin') { select({ kind: 'animal', a: h.pin.a }); S.follow = h.pin.a; return; }
+  if (!h) {
+    if (S.sel) { select(null); return; }
+    // empty ground inside a habitat: its card
+    const t = tileAtScreen(p), R = S.park.regions;
+    if (G.inMap(S.park, t.x, t.y)) { const reg = R.id[G.idx(S.park, t.x, t.y)]; if (reg >= 0 && !R.open[reg]) select({ kind: 'habitat', region: reg }); }
+    return;
+  }
+  if (h.kind === 'pin') { if (h.pin.a) { select({ kind: 'animal', a: h.pin.a }); S.follow = h.pin.a; } else if (h.pin.obj) { const o = h.pin.obj; select({ kind: o.kind, obj: o, x: o.x, y: o.y, w: o.w, h: o.h }); } return; }
   if (h.kind === 'animal') { if (S.sel && S.sel.a === h.a) { FX.heart(h.a.x, h.a.y - 10); return; } select({ kind: 'animal', a: h.a }); return; }
   select(h);
 }
@@ -306,13 +364,22 @@ $('tray').addEventListener('pointercancel', (e) => endTray(e, true));
 
 window.addEventListener('keydown', (e) => {
   if (!app.playing) return;
-  if (e.code === 'Escape') { if (S.tool) UI.onTool(null); else if (S.sel) select(null); else pause(); }
+  if (e.code === 'Escape') { if (S.placing) { S.placing = null; toast('Cancelled'); } else if (S.tool) UI.onTool(null); else if (S.sel) select(null); else pause(); }
   else if (e.code === 'Space') { e.preventDefault(); S.speed = S.speed ? 0 : app.prevSpeed || 1; if (S.speed) app.prevSpeed = S.speed; updateHud(); }
   else if (e.key >= '1' && e.key <= '3') { S.speed = +e.key; updateHud(); }
   else if ((e.ctrlKey || e.metaKey) && e.code === 'KeyZ') UI.onUndo();
   else if (e.key === '+' || e.key === '=') zoomBy(1.25);
   else if (e.key === '-') zoomBy(0.8);
 });
+
+// how much water is in view, 0..1, for the ambience
+function waterInView() {
+  const v = viewRect(), p = S.park; let n = 0, all = 0;
+  for (let y = v.ty0; y <= v.ty1; y += 2) for (let x = v.tx0; x <= v.tx1; x += 2) { all++; const i = G.idx(p, x, y); if (p.terrain[i] === T.WATER || p.build[i] === B.POOL || p.build[i] === B.TROUGH) n++; }
+  return Math.min(1, (n / Math.max(1, all)) * 5);
+}
+// the screen point at the middle of a tile (for the test handle)
+function toScreenTile(x, y) { const c = G.center(x, y); return { x: (c.x - S.cam.x) * S.cam.z + V.w / 2, y: (c.y - S.cam.y) * S.cam.z + V.h / 2 }; }
 
 // ---------- loop ----------
 const STEP = 1 / 30;
@@ -323,7 +390,7 @@ function frame(now) {
   if (app.playing) {
     acc += dt * S.speed;
     let n = 0;
-    while (acc >= STEP && n < 8) { H.stepHerd(S.park, S.herd, STEP); S.time += STEP; acc -= STEP; n++; }
+    while (acc >= STEP && n < 8) { tick(STEP); acc -= STEP; n++; }
     if (n >= 8) acc = 0;
     // camera: glide, follow, and nudge along while building near an edge
     if (!gest && (Math.abs(vel.x) > 1 || Math.abs(vel.y) > 1)) { S.cam.x += vel.x * dt; S.cam.y += vel.y * dt; vel.x *= Math.pow(0.04, dt); vel.y *= Math.pow(0.04, dt); clampCam(S.cam, V.w, V.h, MW, MH); }
@@ -335,12 +402,14 @@ function frame(now) {
       if ((dx || dy) && gest.type === 'paint') { S.cam.x += dx; S.cam.y += dy; clampCam(S.cam, V.w, V.h, MW, MH); const b = tileAtScreen(fp); gest.b = b; ghostPlan(S.tool, toolCells(S.tool, gest.a, b), fp); }
     }
     FX.updateFx(dt);
-    app.pinT -= dt; if (app.pinT <= 0) { app.pinT = 0.5; refreshPins(); }
+    app.pinT -= dt; if (app.pinT <= 0) { app.pinT = 0.5; refreshPins(app.simDt); app.simDt = 0; }
+    app.waterT -= dt; if (app.waterT <= 0) { app.waterT = 1; app.near.water = waterInView(); }
+    A.ambience(S.sky, app.near, dt);
     hudT -= dt; if (hudT <= 0) { hudT = 0.25; updateHud(); }
     app.saveT += dt; if (app.saveT > 20) { app.saveT = 0; save(); }
   } else {
     // behind the title: the herd carries on, the camera drifts
-    acc += dt; while (acc >= STEP) { H.stepHerd(S.park, S.herd, STEP); S.time += STEP; acc -= STEP; }
+    acc += dt; while (acc >= STEP) { tick(STEP); acc -= STEP; }
     if (!prefReduced) S.cam.x += Math.sin(V.t * 0.1) * dt * 6;
     clampCam(S.cam, V.w, V.h, MW, MH);
   }
@@ -360,7 +429,7 @@ requestAnimationFrame(frame);
 
 // Test handle for headless checks and bots; nothing in the game uses it.
 window.safari = {
-  S, G, H, app, V, TILE, MW, MH,
+  S, G, Z, app, V, TILE, MW, MH, skyAt,
   start, pause, resume, save, newPark, select, setTab, commit, fit, refreshPins,
   place: (tool, cells) => commit(tool, cells),
   undo: () => UI.onUndo(),
@@ -369,6 +438,11 @@ window.safari = {
   ghost: (tool, a, b, finger) => ghostPlan(tool, toolCells(tool, a, b), finger),
   clearGhost: () => { S.ghost = null; },
   lookAt: (x, y, z) => { S.cam.x = x; S.cam.y = y; if (z) S.cam.z = z; clampCam(S.cam, V.w, V.h, MW, MH); },
-  step: (sec) => { for (let t = 0; t < sec; t += STEP) { H.stepHerd(S.park, S.herd, STEP); S.time += STEP; } },
+  step: (sec) => { for (let t = 0; t < sec; t += STEP) tick(STEP); refreshPins(app.simDt); app.simDt = 0; },
+  setTime: (t) => { S.time = t; setSky(); },
+  arrive: (species, x, y) => { S.placing = { kind: 'arrive', species }; const s = toScreenTile(x, y); placeTap(s); return S.zoo.animals.length; },
+  move: (a, x, y) => { S.placing = { kind: 'move', a }; placeTap(toScreenTile(x, y)); },
+  refill: (o) => UI.onRefill(o),
+  placing: () => S.placing,
   minZoom: () => minZoom(V.w, V.h, MW, MH), ZOOM_MAX,
 };

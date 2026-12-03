@@ -1319,17 +1319,26 @@ its asset paths go up three levels (`../../../assets/`, `data-games-url`).
 
 - **Landscape** because it is a map you pan across; **no levels**: one park
   that grows, with chapters and rescues (from phase 4-5) as the reason back.
-- **Files (`js/`):** `data.js`, `grid.js` (tiles, placement, undo, habitats;
-  pure), `herd.js` (zebra behaviour; pure), `camera.js` (pure), `save.js`
-  (pure), `gfx.js`, `zebra.js` (rig + part sprites), `scenery.js`,
-  `world.js`, `fx.js`, `audio.js`, `ui.js`, `main.js`. Same no-build ES
-  module layout as Drumfront.
+- **Files (`js/`):** `data.js` (tables, `SPECIES`, `NEEDS`), `grid.js`
+  (tiles, placement, undo, habitats; pure), `animals.js` (the five
+  species' needs and behaviour; pure), `sky.js` (clock, seasons, weather,
+  light; pure), `camera.js` (pure), `save.js` (pure), `gfx.js`, `rig.js`
+  (the shared animal rig), `zebra.js`, `elephant.js`, `giraffe.js`,
+  `warthog.js`, `rhino.js` (each species' proportions, stances and parts),
+  `beasts.js` (picks the rig to draw), `scenery.js`, `world.js`, `fx.js`,
+  `audio.js` (incl. ambience), `ui.js`, `main.js`. Same no-build ES
+  module layout as Drumfront. Build notes per phase in
+  `docs/safari-rescue/design.md`.
 - **Storage:** `localStorage` `safariSanctuarySave`, versioned (`v`), with
   `migrate()` in `save.js`; old `safariRescueBest_*` keys are ignored.
 - **Testing:** `node --test scripts/safari-rescue.test.mjs` (in the
-  package's test script). `window.safari` exposes `S`, `G`, `H`, `start`,
-  `place`, `undo`, `remove`, `setTool`, `ghost`, `select`, `setTab`,
-  `lookAt`, `step` and more. Nothing in the game uses it.
+  package's test script). The care bot `scripts/safari-rescue-bot.mjs`
+  builds habitats for every species and runs them for game days, cared for
+  or neglected (`node --no-warnings scripts/safari-rescue-bot.mjs [days]
+  [seed]`; the tests use its `run()`). `window.safari` exposes `S`, `G`,
+  `Z` (animals.js), `skyAt`, `start`, `place`, `undo`, `remove`, `setTool`,
+  `ghost`, `select`, `setTab`, `lookAt`, `step`, `setTime`, `arrive`,
+  `move`, `refill` and more. Nothing in the game uses it.
 - **Chrome:** `data-fullscreen="landscape"`, `data-guide="off"`, an upright
   `#rotateHint` start screen; `body.playing` and `kbSetChromeHidden(true)`
   once started.
