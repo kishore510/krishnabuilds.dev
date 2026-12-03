@@ -3,13 +3,13 @@
 // behaviour, the sky, the camera, the save, and the care bot's runs.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import * as G from '../games/safari-rescue/next/js/grid.js';
-import * as Z from '../games/safari-rescue/next/js/animals.js';
-import { skyAt, clock } from '../games/safari-rescue/next/js/sky.js';
+import * as G from '../games/safari-rescue/js/grid.js';
+import * as Z from '../games/safari-rescue/js/animals.js';
+import { skyAt, clock } from '../games/safari-rescue/js/sky.js';
 import { run as botRun } from './safari-rescue-bot.mjs';
-import * as C from '../games/safari-rescue/next/js/camera.js';
-import * as S from '../games/safari-rescue/next/js/save.js';
-import { TILE, T, B, SC, TOOLS, START_MONEY, SPECIES, SPECIES_ORDER, NEEDS, DAY_SECONDS, MAX_ANIMALS } from '../games/safari-rescue/next/js/data.js';
+import * as C from '../games/safari-rescue/js/camera.js';
+import * as S from '../games/safari-rescue/js/save.js';
+import { TILE, T, B, SC, TOOLS, START_MONEY, SPECIES, SPECIES_ORDER, NEEDS, DAY_SECONDS, MAX_ANIMALS } from '../games/safari-rescue/js/data.js';
 
 const habitatRegion = (park) => park.regions.id[G.idx(park, G.START.habitat.x0 + 3, G.START.habitat.y1 - 3)];
 const tilesOf = (park, zoo) => zoo.animals.map((a) => { const t = G.tileOf(a.x, a.y); return G.idx(park, t.x, t.y); });
@@ -361,13 +361,13 @@ test('the save round-trips the park and herd, and rejects junk', () => {
 });
 
 // ---------- phase 3: visitors, staff and money ----------
-import * as V from '../games/safari-rescue/next/js/visitors.js';
-import * as St from '../games/safari-rescue/next/js/staff.js';
-import * as E from '../games/safari-rescue/next/js/economy.js';
-import { trailNet } from '../games/safari-rescue/next/js/trails.js';
-import { makeSandbox } from '../games/safari-rescue/next/js/sandbox.js';
+import * as V from '../games/safari-rescue/js/visitors.js';
+import * as St from '../games/safari-rescue/js/staff.js';
+import * as E from '../games/safari-rescue/js/economy.js';
+import { trailNet } from '../games/safari-rescue/js/trails.js';
+import { makeSandbox } from '../games/safari-rescue/js/sandbox.js';
 import { runPark } from './safari-rescue-bot.mjs';
-import { WEAR, ECON, STAFF, HOURS, FEEDER } from '../games/safari-rescue/next/js/data.js';
+import { WEAR, ECON, STAFF, HOURS, FEEDER } from '../games/safari-rescue/js/data.js';
 
 // a fresh park with everything a game has: starting herd, books, crew, crowd
 function world(seed = 1) {
