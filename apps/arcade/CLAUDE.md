@@ -65,6 +65,7 @@ assets/version.js             — single source of truth for the displayed versi
 _redirects                    — 301s so each page has one address for search engines (`/games/<slug>/index.html` → `/games/<slug>/`, `/index.html` → `/`); link to folders, never to `index.html`
 assets/art/<slug>.svg         — optional card pictures for the landing page (see "Card art")
 games/star-salvo/            — Star Salvo (canvas vertical shooter, held upright; index.html, style.css and ES modules in js/; see "Star Salvo notes")
+games/castle-hold/           — Castle Hold (canvas siege defence, landscape fullscreen; index.html, style.css and ES modules in js/; see "Castle Hold notes")
 games/fin-dash/              — Fin Dash (canvas one-tap swimmer through five reefs, landscape fullscreen; index.html, style.css and ES modules in js/; see "Fin Dash notes")
 games/burrow-bash/index.html  — Burrow Bash (DOM/CSS game, no canvas)
 games/air-hockey/index.html   — Air Hockey (canvas, drag-controlled mallet vs. tunable-difficulty AI)
@@ -126,7 +127,7 @@ of truth, and `README.md` lists all 40 with their folders and taglines.
    a play — the button that's initially labelled "Start"/"Play" and gets
    relabelled "Play Again"/"Retry" for replays (every game follows this
    reuse pattern; see e.g. `games/fin-dash/index.html`'s `briefGo`/`resRetry`
-   or `games/castle-hold/index.html`'s `startBtn`). `game-embed.js` listens
+   or `games/castle-hold/index.html`'s `nightBtn`). `game-embed.js` listens
    for clicks on `[data-kb-play]` to ping the play-count API — without this
    attribute a game's plays silently never get counted (page-load alone
    isn't a reliable proxy: it only ever caught the first attempt, missing
@@ -1168,6 +1169,70 @@ fixed-shooter classics (no insect aliens, no capture beam, no dual fighter).
   test script). `window.starSalvo` exposes `app`, `S` (`S.run` is the
   rules' run), `SAVE`, `R`, `A`, `begin`, `openLaunch`, `openHangar`,
   `openTitle`, `pauseGame`, `resumeGame`, `salvo`. Nothing in the game uses it.
+
+## Castle Hold notes
+
+A siege defence (`games/castle-hold/`, rebuilt in 1.91.0; the July version
+was a single wave defence with fixed slots). Same file layout as Star Salvo.
+Original names, characters, art and music; no tower-defence path maze and
+no borrowed heroes. Shaped differently from the other refreshes
+(`docs/arcade-refresh.md`, 2a): **landscape** because the play is a wide
+field (the castle on the left, the host marching in from the right), and
+**no level map**: one siege of seven nights is the run, the siege is saved
+at each dawn, and the reason to come back is the Keep (renown from every
+siege, won or lost, buys permanent buildings) and five seasons that open in
+turn. Its own mechanic is commanding by hand mid-fight: shove ladders, aim
+volleys, pour oil, and place or sell defenders on any post at any time.
+
+- **Files (`js/`):** `data.js` (every tuning table, pure), `siege.js` (the
+  rules: siege and night state, defenders, foes, ladders, volleys, oil,
+  dawn; pure, tested by `scripts/castle-hold.test.mjs`), `audio.js` (synth,
+  sfx, song scheduler with layers), `songs.js` (a song per season, Ironjaw's
+  boss song, the day and the title), `gfx.js`, `art.js` (the trooper pose
+  rig, defenders, foes and engines, the castle with a cached stone layer,
+  picker portraits), `scenery.js` (cached sky and hills per season, the
+  world transform `view`, weather), `fx.js`, `save.js`, `world.js` (runs a
+  night, turns events into sound and pictures, hit tests, HUD), `ui.js`
+  (DOM screens and the defender picker), `main.js` (layout, loop, input,
+  test handle).
+- **Rules (`siege.js`):** fixed 1/60 s step. `newSiege({season, keep,
+  seed})`, then each night `beginNight(s)` returns a run; `step(run)`, read
+  `run.events`; `run.done` is `dawn` or `fall`. Player calls: `place`,
+  `upgrade`, `sell` (posts in `POSTS`, which defenders fit in
+  `POST_KINDS`), `shove(run, i)`, `volley(run, x)`, `pour(run)`; in the
+  day `buyTree`, `repair`. Gold, the wall, defenders and the tree carry
+  from night to night; `saveable` / `reviveSiege` round-trip the siege.
+- **Fairness:** every heavy blow warns first and the tests hold the
+  minimums: ladder rise (`FOES.ladder.ladder.rise`, a ring that fills,
+  then TAP!), the outrider's lance, the ram's wind-up, the bombard's fuse,
+  the tower's bridge, Ironjaw's horn and smash. Hints (`HINTS`) slow the
+  night the first time each foe or trick appears.
+- **Content (`data.js`):** `UNITS` (archer, gunner, cannon, spear, rider),
+  `LEVEL` (3 levels), `FOES` (raider, outrider, shield, ladder crew and
+  climbers, ram, siege tower, bombard, Ironjaw), `MATCH` (spears brace
+  against riders, riders hunt bombards), `NIGHTS` (7, as timed groups;
+  `extra` groups join from a given season), `TREE` / `BRANCHES` (walls,
+  archery, garrison, three tiers each), `KEEP`, `RENOWN`, `SEASONS`
+  (multipliers, palette, weather, song).
+- **Balance (bots in `scripts/castle-hold-bot.mjs`):** good and mid win
+  Spring, sloppy falls around night 4; with a full keep the good bot wins
+  Summer to Winter and most Blood Moons. Night 5 (bombards) is the usual
+  wall-breaker.
+- **Chrome:** `data-fullscreen="landscape"` and `data-guide="off"`, the
+  upright `#rotateHint` start screen; `kbSetChromeHidden(true)` and
+  `body.playing` in the day panel and during a night (the panel's menu
+  button leads back to the title).
+- **Input:** tap a ladder to shove it, a post to open the picker, VOLLEY
+  then the field to aim, OIL (after Walls tier 2). Keys: V volley, O oil,
+  1-3 shove a ladder, P / Escape pause, M mute.
+- **Storage:** `localStorage` `castleHoldSave` (renown, keep, seasons open,
+  best night and wins per season, the siege in progress, settings, hints
+  seen; validated in `save.js`, which turns the old `castleHoldBest`
+  session score into a little starting renown once).
+- **Testing:** `node --test scripts/castle-hold.test.mjs` (in the
+  package's test script). `window.castleHold` exposes `app`, `S`, `SAVE`,
+  `G`, `startSiege`, `openDay`, `beginNight`, `openPick`, `setAim`,
+  `doVolley`, `doOil` and more. Nothing in the game uses it.
 
 ## Mobile-first constraints learned the hard way
 
