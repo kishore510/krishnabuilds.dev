@@ -46,7 +46,7 @@ function makeVisitor(crowd, o) {
     ti: -1, tn: -1, prev: -1, goal: null, state: 'enter', st: 0, dur: 0, then: null, use: 0,
     money: VISITORS.money[0] + r() * (VISITORS.money[1] - VISITORS.money[0]), spent: 0, paid: false,
     hunger: r() * 0.35, thirst: r() * 0.35, bladder: r() * 0.3, energy: 0.85 + r() * 0.15,
-    happy: 0.6, fun: 0, sightings: 0, seen: new Map(), species: new Set(), best: null, wishes: [], lack: {}, notes: {},
+    happy: 0.6, fun: 0, sightings: 0, seen: new Map(), species: new Set(), spSeen: {}, best: null, wishes: [], lack: {}, notes: {},
     visits: new Map(), scanT: r() * 0.7, seekCd: 0, thought: null, pose: null, poseT: 0, watch: 0, hidden: false, guided: false, learned: false, read: new Set(), deck: false,
     look: { shirt: SHIRTS[(r() * SHIRTS.length) | 0], skin: SKINS[(r() * SKINS.length) | 0], hair: HAIR[(r() * HAIR.length) | 0], hat: HATS[(r() * HATS.length) | 0], bag: r() < 0.35, camera: r() < 0.45, shorts: r() < 0.5, legs: r() < 0.5 ? '#3a4a6a' : '#c9a66b' },
   };
@@ -116,7 +116,11 @@ function watch(crowd, v, b, crew) {
   v.watch = b.a ? b.a.id : 0; v.lookAt = b.a ? { x: b.a.x, y: b.a.y } : { x: b.keeper.x, y: b.keeper.y };
   v.face = v.lookAt.x >= v.x ? 1 : -1;
   v.fun += s; v.sightings++;
-  v.happy = clamp(v.happy + 0.045 * Math.min(s, 3) * (b.fresh ? 1 : 0.4), 0, 1);
+  // variety counts: each more sighting of a species already seen lifts the
+  // day less, and a new species lifts it more (VISITORS.variety)
+  const n = b.a ? (v.spSeen[b.a.species] = (v.spSeen[b.a.species] || 0) + 1) : 1;
+  const vk = n === 1 && b.a ? VISITORS.variety.first : 1 / (1 + VISITORS.variety.repeat * (n - 1));
+  v.happy = clamp(v.happy + 0.045 * Math.min(s, 3) * (b.fresh ? 1 : 0.4) * vk, 0, 1);
   let text;
   if (b.keeper) { v.notes.keeperFeed = 1; text = 'Feeding time!'; markWish(v, 'feeding'); }
   else {

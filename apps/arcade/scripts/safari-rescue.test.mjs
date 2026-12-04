@@ -1039,3 +1039,32 @@ test('Clear land: bushes, trees and boulders come off over a dragged area, at a 
   assert.equal(G.canPlace(park, 'clear', east[0].x, east[0].y).why, 'Not your land yet');
   assert.equal(G.canPlace(park, 'clear', G.START.lodge.x + 20, G.START.lodge.y + 20).ok && G.clearCost(park, G.START.lodge.x + 20, G.START.lodge.y + 20) === 0, false);
 });
+
+// ---------- phase 6: the season bot ----------
+import { runSeasons } from './safari-rescue-seasons.mjs';
+const lastNet = (r, n = 5) => r.log.slice(-n).reduce((s, d) => s + d.net, 0) / n;
+
+test('a whole story park, well run, thrives: chapter 1 by the rains, 4 stars, money in hand, story calls spaced out', () => {
+  const r = runSeasons({ days: 24, seed: 1, style: 'good' });
+  assert.ok(r.ch >= 1, `chapter 1 done (at ${r.ch})`);
+  assert.ok(r.goals.kito <= 12, 'Tembo before the rains');
+  assert.ok(r.stars >= 3.8, `stars ${r.stars}`);
+  assert.ok(r.minMoney > 0 && r.log.every((d) => d.loans === 0), 'never broke, no loans');
+  assert.ok(r.money > 8000, `money ${r.money}`);
+  assert.ok(lastNet(r) > 300, `day net ${lastNet(r)}`);
+  assert.ok(r.log.every((d) => d.sick === 0), 'no sick animals');
+  // story calls come at least a day apart
+  const story = r.missions.filter((m) => m.story).map((m) => m.day);
+  for (let k = 1; k < story.length; k++) assert.ok(story[k] > story[k - 1], `story calls on days ${story}`);
+});
+
+test('a careless park struggles (low stars, losing money, the story stalls) and recovers once it is run well', () => {
+  const bad = runSeasons({ days: 24, seed: 2, style: 'careless' });
+  assert.ok(bad.stars < 3, `stars ${bad.stars}`);
+  assert.ok(lastNet(bad) < 0, `day net ${lastNet(bad)}`);
+  assert.equal(bad.ch, 0, 'stuck in chapter 1');
+  const back = runSeasons({ days: 24, seed: 2, style: 'careless', switchAt: 13 });
+  assert.ok(back.stars >= 3.8, `stars after turning it round ${back.stars}`);
+  assert.ok(back.ch >= 1, 'the story moves on');
+  assert.ok(back.log.slice(-6).filter((d) => d.net > 0).length >= 4, 'making money again');
+});

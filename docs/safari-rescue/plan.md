@@ -414,6 +414,26 @@ giving the owner the URL to try.
     the migration only uses open ground, so a big park with habitats
     against the east edge sends it round, with only a toast.
 
+- **From phase 6 (the last phase).** The rebuild is done. What is left is
+  on the "later" list above, plus these:
+  - The season bot (`scripts/safari-rescue-seasons.mjs`, `runSeasons`)
+    plays a new story park with everything `tick()` runs, as a good or a
+    careless player (or careless then good, `switchAt`). Re-run it after
+    any change to a number in `data.js`; the tests pin the outcome (see
+    design.md's "Phase 6 build notes").
+  - A good player saves enough in season 1 to finish chapter 2 within a
+    few days of the rains. Story calls are now at least `storyGap` days
+    apart; if chapter 2 should last longer, gate its goals on time or the
+    migration rather than raising prices.
+  - Not changed, and why: land prices ($6,000 woods, $4,000 hill: about
+    eight days of a good park's savings), the daily call's $300 (a fifth
+    of a good day), the migration's 1.4x (a clear bump the bot sees on
+    those days), and Clear land's prices (clearing only takes shade and
+    browse away, so there is nothing to exploit).
+  - Still open: the speech card can sit over the bottom right of the map
+    on short phones; the migration goes round a park closed off to the
+    east; a test of sound balance on a real phone speaker.
+
 ## Progress
 
 | Phase | Session | PR | Version | Try it |
@@ -424,3 +444,4 @@ giving the owner the URL to try.
 | 3. Visitors and money | 2026-12-03 | #219 | (preview) | [/games/safari-rescue/next/](https://arcade.krishnabuilds.dev/games/safari-rescue/next/) |
 | 4. Rescue missions, and the swap | 2026-12-03 | #220 | 1.93.0 | [/games/safari-rescue/](https://arcade.krishnabuilds.dev/games/safari-rescue/) |
 | 5. Story and progression | 2026-12-04 | #222 | 1.94.0 | [/games/safari-rescue/](https://arcade.krishnabuilds.dev/games/safari-rescue/) |
+| 6. Balance and polish | 2026-12-04 | #224 | 1.95.0 | [/games/safari-rescue/](https://arcade.krishnabuilds.dev/games/safari-rescue/) |

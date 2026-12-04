@@ -10,7 +10,7 @@
 // Missions have their own driving cue. Nothing here touches the sim.
 import { audioNodes } from './audio.js';
 
-const M = { bus: null, on: true, nextT: 0, step: 0, mode: 'park', noise: null, vol: 0.28, st: { level: 0.5, night: 0, wet: false, drought: 0, dawn: 0 } };
+const M = { bus: null, on: true, nextT: 0, step: 0, mode: 'park', noise: null, vol: 0.15, st: { level: 0.5, night: 0, wet: false, drought: 0, dawn: 0 } };
 const midi = (n) => 440 * Math.pow(2, (n - 69) / 12);
 // keys: a root (midi), a pentatonic scale (semitones) and four bars of chords
 const KEYS = {

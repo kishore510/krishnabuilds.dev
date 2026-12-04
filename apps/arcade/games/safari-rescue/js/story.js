@@ -104,7 +104,9 @@ export const isOpen = (st, g) => !(g.after || []).some((id) => !goalDone(st, id)
 // The goals still to do in this chapter, the first few showing
 export function goalsOf(st) {
   const C = chapter(st); if (!C) return [];
-  return C.goals.map((g) => ({ id: g.id, text: g.text, done: goalDone(st, g.id), open: isOpen(st, g), call: !!g.call }));
+  // once Tembo has gone back to the wild, his old goal says so
+  const text = (g) => (g.id === 'tembo' && st.choice === 'yes' ? 'Gave Tembo a home, until he went back to the wild' : g.text);
+  return C.goals.map((g) => ({ id: g.id, text: text(g), done: goalDone(st, g.id), open: isOpen(st, g), call: !!g.call }));
 }
 // The species random calls may be about, as the story opens them up.
 export function allowed(st, park) {
@@ -148,6 +150,7 @@ export function stepStory(st, ctx, dt, time) {
   // a story call that went out and did not come home is offered again later
   if (st.out && !R.call && !R.active) {
     if (!goalDone(st, st.out)) { st.retryAt = time + DAY * 0.4; st.events.push({ kind: 'retry', goal: C.goals.find((g) => g.id === st.out) }); }
+    else st.retryAt = time + DAY * RESCUE.storyGap; // a breather before the next story call
     st.out = null;
   }
   if (R.call && R.call.storyId) st.out = R.call.storyId;

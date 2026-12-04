@@ -312,7 +312,8 @@ export function drawRig(c, a, A, t, dt) {
 export function drawPortraitRig(c, a, A, w, h, t = 0) {
   const fake = { ...a, x: 0, y: 0, speed: 0, state: 'idle', act: null, alert: 0, blink: 1, face: 1, rig: null, health: 1, stress: 0, lie: false };
   const P = A.BODY[a.calf ? 'calf' : 'adult'], box = A.portrait || { w: 62, h: 56, dx: 4 };
-  const k = Math.min(w / box.w, h / box.h) / P.scale * (a.calf ? (box.calf ?? 1.15) : 1);
+  // `fit`: the share of the height the animal may use above its feet (the giraffe's head stays in frame)
+  const k = Math.min(w / box.w, (h * (box.fit ?? 1)) / box.h) / P.scale * (a.calf ? (box.calf ?? 1.15) : 1);
   const sun = V.sun; V.sun = { x: 0.3, len: 4, alpha: 0.18 };
   c.save(); c.translate(w / 2 - box.dx * k, h * 0.88); c.scale(k, k);
   drawRig(c, fake, A, t, 0);

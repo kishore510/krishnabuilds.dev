@@ -54,11 +54,12 @@ export function upkeepOf(park) {
   for (const o of park.objects.values()) total += TOOLS[o.kind]?.cost || 0;
   return Math.round(total * ECON.upkeep);
 }
-export const careOf = (zoo) => zoo.animals.reduce((s, a) => s + (ECON.care[a.species] || 0) * (a.calf ? 0.5 : 1), 0);
+// food and care a day; patients in the vet hut (`ward`) are fed and cared for too
+export const careOf = (zoo, ward = []) => [...zoo.animals, ...ward].reduce((s, a) => s + (ECON.care[a.species] || 0) * (a.calf ? 0.5 : 1), 0);
 export const wagesOf = (crew) => crew.list.reduce((s, p) => s + STAFF[p.kind].wage, 0);
 export const interestOf = (econ) => Math.round((econ.loans * ECON.loan.size * ECON.loan.rate) / 12);
-export function dailyCosts(park, zoo, crew, econ) {
-  return { wages: wagesOf(crew), care: Math.round(careOf(zoo)), upkeep: upkeepOf(park), interest: interestOf(econ) };
+export function dailyCosts(park, zoo, crew, econ, ward = []) {
+  return { wages: wagesOf(crew), care: Math.round(careOf(zoo, ward)), upkeep: upkeepOf(park), interest: interestOf(econ) };
 }
 
 // ---------- loans ----------
@@ -78,7 +79,7 @@ export function repayLoan(econ, park) {
 // Call every step. Pays the evening's bills once a day, drifts reputation
 // towards how well the animals are kept, and closes the season's books.
 // Returns { day } after an evening's bills and { season } at a season's end.
-export function stepEcon(park, zoo, crew, econ, sky) {
+export function stepEcon(park, zoo, crew, econ, sky, ward = []) {
   const out = {};
   if (sky.day !== econ.dayNo) {
     // a new morning: start the day's ledger afresh
@@ -92,13 +93,13 @@ export function stepEcon(park, zoo, crew, econ, sky) {
   }
   if (sky.tod >= HOURS.close && econ.closed !== sky.day) {
     econ.closed = sky.day;
-    const c = dailyCosts(park, zoo, crew, econ);
+    const c = dailyCosts(park, zoo, crew, econ, ward);
     for (const [k, v] of Object.entries(c)) if (v) book(econ, park, k, -v);
     // reputation follows how the animals are kept
     const as = zoo.animals;
     const welfare = as.length ? as.reduce((s, a) => s + moodScore(a), 0) / as.length : 0.6;
     const sick = as.filter((a) => a.health < NEEDS.sick).length;
-    const target = Math.max(-0.8, Math.min(0.5, (welfare - 0.6) * 1.6 - sick * 0.08));
+    const P = ECON.rep, target = Math.max(P.lo, Math.min(P.hi, (welfare - 0.6) * P.slope - sick * P.sick));
     econ.rep += (target - econ.rep) * 0.35;
     econ.fame = (econ.fame || 0) * RESCUE.fame.decay;
     out.day = { no: sky.day, lines: { ...econ.day }, net: net(econ.day), visitors: econ.visitorsToday };
@@ -125,7 +126,7 @@ export function econFromSave(s) {
   e.day = cleanLines(s.day); e.season = cleanLines(s.season);
   e.seasons = Array.isArray(s.seasons) ? s.seasons.slice(0, 4).map((x) => ({ no: n(x?.no, 0, 0, 1e6), wet: !!x?.wet, lines: cleanLines(x?.lines), net: n(x?.net, 0, -1e9, 1e9) })) : [];
   e.loans = Math.round(n(s.loans, 0, 0, ECON.loan.max));
-  e.rep = n(s.rep, 0, -0.8, 0.5);
+  e.rep = n(s.rep, 0, ECON.rep.lo, ECON.rep.hi);
   e.fame = n(s.fame, 0, -0.3, RESCUE.fame.max);
   if (Array.isArray(s.reviews) && s.reviews.length) e.reviews = s.reviews.filter((v) => Number.isInteger(v) && v >= 1 && v <= 5).slice(-ECON.reviews);
   if (!e.reviews.length) e.reviews = makeEcon().reviews;

@@ -114,7 +114,7 @@ function tick(dt) {
   SE.stepSeasons(S.seasons, S.park, S.zoo, S.sky, dt); S.wild = S.seasons.wild;
   if (S.story) ST.stepStory(S.story, storyCtx(), dt, S.time);
   S.time += dt; app.simDt += dt; setSky();
-  const out = E.stepEcon(S.park, S.zoo, S.crew, S.econ, S.sky);
+  const out = E.stepEcon(S.park, S.zoo, S.crew, S.econ, S.sky, S.rescue.ward);
   if (out.day && app.playing) dayClosed(out.day);
   if (out.season && app.playing) toast(`The ${out.season.wet ? 'wet' : 'dry'} season's books: ${out.season.net >= 0 ? '+' : '−'}$${Math.abs(Math.round(out.season.net)).toLocaleString('en-US')}`, out.season.net < 0, 4200);
 }
@@ -207,9 +207,9 @@ function temboGoes() {
 // the snares Neema found, and the migration's lead animal, as pins
 function storyPins() {
   const out = [];
-  if (S.story) S.story.snares.forEach((sn, k) => { if (!sn.cleared) out.push({ id: 'snare' + k, obj: { x: sn.x, y: sn.y, w: 1, h: 1, kind: 'snare' }, col: 'bad', glyph: 'bang', label: 'Snare', key: 'snare', onTap: () => clearSnare(k) }); });
+  if (S.story) S.story.snares.forEach((sn, k) => { if (!sn.cleared) out.push({ id: 'snare' + k, obj: { x: sn.x, y: sn.y, w: 1, h: 1, kind: 'snare' }, col: 'bad', glyph: 'snare', label: 'Snare', key: 'snare', onTap: () => clearSnare(k) }); });
   const lead = S.wild && S.wild.find((a) => a.x > 0 && a.y > 0 && a.y < MH);
-  if (lead) out.push({ id: 'migration', a: lead, col: 'gold', glyph: 'heart', label: 'Migration', key: 'mig', onTap: () => { S.follow = lead; toast('Following the herd'); } });
+  if (lead) out.push({ id: 'migration', a: lead, col: 'gold', glyph: 'arrow', label: 'Migration', key: 'mig', onTap: () => { S.follow = lead; toast('Following the herd'); } });
   return out;
 }
 function clearSnare(k) {

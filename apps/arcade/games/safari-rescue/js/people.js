@@ -17,6 +17,24 @@ const limb = (c, x0, y0, x1, y1, col, w) => {
   c.lineWidth = w; c.strokeStyle = col; c.stroke();
 };
 
+// Far out (the camera's zoom under FAR_ZOOM) a person is a few pixels tall:
+// a body and a head in their colours, with a little walking bob, costs a
+// fraction of the full figure.
+export const FAR_ZOOM = 0.55;
+export function farPerson(c, p, t, staff) {
+  if (p.hidden) return;
+  const u = staff ? UNIFORM[staff] : null, k = p.kid ? 0.68 : 1;
+  const bob = p.speed > 2 && p.state !== 'sit' ? Math.abs(Math.cos(p.gait * Math.PI * 2)) * 0.8 : 0;
+  c.fillStyle = OUT;
+  c.fillRect(p.x - 2.6 * k, p.y - 20 * k - bob, 5.2 * k, 20 * k + bob);
+  c.fillStyle = u ? u.shirt : p.look.shirt;
+  c.fillRect(p.x - 1.6 * k, p.y - 16.5 * k - bob, 3.2 * k, 8 * k);
+  c.fillStyle = (u ? u.legs : p.look.legs) || '#3a4a6a';
+  c.fillRect(p.x - 1.6 * k, p.y - 8.5 * k - bob, 3.2 * k, 7.5 * k);
+  c.fillStyle = p.look.skin || '#e0ac7e';
+  c.fillRect(p.x - 1.6 * k, p.y - 19 * k - bob, 3.2 * k, 2.6 * k);
+}
+
 // p: a visitor or staff member (x, y at the feet, face, speed, gait, pose,
 // state, kid, look). `staff` is the role, or undefined for a visitor.
 export function drawPerson(c, p, t, staff) {

@@ -200,10 +200,8 @@ queue below that has no row in the Progress table; once the queue is done,
 take the first game in the wave tables, top to bottom, that has no row.
 
 Priority queue (the owner's order, 2026-12-03, for the weakest games):
-1. Safari Rescue: a multi-phase rebuild with its own plan and session
-   starter in `docs/safari-rescue/plan.md`. It gets a Progress row here
-   when its last phase ships. Until then, "refresh the next game" skips it
-   and the phases run from their own plan.
+1. Safari Rescue: done (six phases, `docs/safari-rescue/plan.md`, last
+   phase in 1.95.0).
 2. Koala Climb.
 3. Plot Defender. Before starting,
 tell the owner which game that is. When it ships, add its row (date, PR,
@@ -231,3 +229,4 @@ Or name a game to jump the queue. The long form, if you want to spell it out
 | Star Salvo | 2026-12-03 | #212 | 1.90.0 |
 | Castle Hold | 2026-12-03 | #214 | 1.91.0 |
 | Trebuchet | 2026-12-03 | #215 | 1.92.0 |
+| Safari Rescue (six phases, `docs/safari-rescue/plan.md`) | 2026-12-04 | #224 | 1.95.0 |

@@ -7,7 +7,7 @@ import { toWorld, toScreen } from './camera.js';
 import { V, OUT, rrect, text, canvas, clamp, hash } from './gfx.js';
 import { drawGround, groundLevel, drawWaterGlints, drawTallGrass, drawHabitats, drawTrails, drawFence, drawTrough, drawScenery, drawPool, drawWallow, drawHay, drawBrowse, drawPlanted, drawShelter, drawRocks, drawLodge, drawGate, drawKiosk, drawToilets, drawBench, drawSign, drawDeck, drawVet, drawRanger, VET_YARD, TALLEST, drawUnowned, drawForSale, drawDrought } from './scenery.js';
 import { drawJeep } from './jeep.js';
-import { drawPerson, drawBubbles } from './people.js';
+import { drawPerson, farPerson, FAR_ZOOM, drawBubbles } from './people.js';
 import { START } from './grid.js';
 import { moodSummary } from './visitors.js';
 import { drawAnimal } from './beasts.js';
@@ -259,8 +259,10 @@ export function drawScene(dt) {
   // the gate, visitors and staff
   if (START.gate.x >= view.tx0 - 1 && START.gate.y >= view.ty0 && START.gate.y <= view.ty1 + 2) list.push({ y: (START.gate.y + 0.5) * TILE + 16.5, draw: (k) => drawGate(k, START.gate.x, START.gate.y) });
   const inV = (p) => p.x > view.x0 - 20 && p.x < view.x1 + 20 && p.y > view.y0 - 4 && p.y < view.y1 + 40;
-  if (S.crowd) for (const v of S.crowd.list) if (!v.hidden && v.state !== 'gone' && inV(v)) list.push({ y: v.y, draw: (k) => drawPerson(k, v, V.t) });
-  if (S.crew) for (const p of S.crew.list) if (inV(p)) list.push({ y: p.y, draw: (k) => drawPerson(k, p, V.t, p.kind) });
+  // zoomed far out, people are a few pixels tall: a simple figure does (phase 6 performance pass)
+  const person = S.cam.z < FAR_ZOOM ? farPerson : drawPerson;
+  if (S.crowd) for (const v of S.crowd.list) if (!v.hidden && v.state !== 'gone' && inV(v)) list.push({ y: v.y, draw: (k) => person(k, v, V.t) });
+  if (S.crew) for (const p of S.crew.list) if (inV(p)) list.push({ y: p.y, draw: (k) => person(k, p, V.t, p.kind) });
   ghostStanders(list);
   list.sort((p, q) => p.y - q.y);
   for (const e of list) e.draw(c);
@@ -335,7 +337,7 @@ function rescuePins() {
   for (const o of S.park.objects.values()) { if (o.kind === 'lodge') lodge = o; if (o.kind === 'vet') vet = o; }
   if (R.call && lodge) out.push({ id: 'call', obj: lodge, col: 'story', glyph: 'radio', label: 'Rescue call!', key: 'call', call: R.call });
   const ready = R.ward.filter((a) => a.ward.heal >= 1).length;
-  if (ready && vet) out.push({ id: 'ready', obj: vet, col: 'story', glyph: 'heart', label: ready > 1 ? `${ready} ready to go` : 'Ready to go', key: 'ready' });
+  if (ready && vet) out.push({ id: 'ready', obj: vet, col: 'story', glyph: 'home', label: ready > 1 ? `${ready} ready to go` : 'Ready to go', key: 'ready' });
   return out;
 }
 // visitors' problems, pinned on the building they are about (or the lodge)
@@ -345,13 +347,13 @@ function visitorPins() {
   let lodge = null;
   for (const o of park.objects.values()) if (o.kind === 'lodge') lodge = o;
   const at = lodge || { x: START.gate.x + 1, y: START.gate.y - 1, w: 1, h: 1, kind: 'gate' };
-  for (const [id, q] of S.crowd.queue) { const o = park.objects.get(id); if (o && o.kind === 'kiosk' && q.length > 5) out.push({ id: `q${id}`, obj: o, col: 'bad', glyph: 'bang', label: 'Long queue', key: 'queue' }); }
+  for (const [id, q] of S.crowd.queue) { const o = park.objects.get(id); if (o && o.kind === 'kiosk' && q.length > 5) out.push({ id: `q${id}`, obj: o, col: 'bad', glyph: 'queue', label: 'Long queue', key: 'queue' }); }
   if (park.money < 0) out.push({ id: 'overdrawn', obj: at, col: 'gold', glyph: 'coin', label: 'Overdrawn', key: 'money' });
   const m = moodSummary(S.crowd);
   if (m.count >= 6) {
-    if (m.lack.loo / m.count > 0.25) out.push({ id: 'loo', obj: at, col: 'social', glyph: 'bang', label: 'Visitors need toilets', key: 'loo' });
+    if (m.lack.loo / m.count > 0.25) out.push({ id: 'loo', obj: at, col: 'social', glyph: 'loo', label: 'Visitors need toilets', key: 'loo' });
     else if (m.lack.food / m.count > 0.25) out.push({ id: 'food', obj: at, col: 'food', glyph: 'leaf', label: 'Visitors hungry', key: 'food' });
-    else if (m.lack.seat / m.count > 0.3) out.push({ id: 'seat', obj: at, col: 'social', glyph: 'bang', label: 'Visitors want benches', key: 'seat' });
+    else if (m.lack.seat / m.count > 0.3) out.push({ id: 'seat', obj: at, col: 'social', glyph: 'bench', label: 'Visitors want benches', key: 'seat' });
   }
   return out;
 }
@@ -370,6 +372,13 @@ function glyph(c, g) {
   else if (g === 'heart') { c.moveTo(0, 5); c.bezierCurveTo(-8, -1, -5, -8, 0, -4); c.bezierCurveTo(5, -8, 8, -1, 0, 5); c.fill(); }
   else if (g === 'cross') { c.fillRect(-1.8, -6, 3.6, 12); c.fillRect(-6, -1.8, 12, 3.6); }
   else if (g === 'radio') { c.fillRect(-5, -2, 10, 7); c.lineWidth = 1.8; c.beginPath(); c.moveTo(2, -2); c.lineTo(5, -8); c.stroke(); c.beginPath(); c.arc(5, -8, 3.2, -0.9, 0.9); c.stroke(); }
+  else if (g === 'home') { c.moveTo(-6.5, -0.5); c.lineTo(0, -6.5); c.lineTo(6.5, -0.5); c.lineTo(4.5, -0.5); c.lineTo(4.5, 5.5); c.lineTo(-4.5, 5.5); c.lineTo(-4.5, -0.5); c.closePath(); c.fill(); }
+  else if (g === 'arrow') { c.lineWidth = 2.4; c.moveTo(-6, -5); c.lineTo(0, 0); c.lineTo(-6, 5); c.moveTo(0, -5); c.lineTo(6, 0); c.lineTo(0, 5); c.stroke(); }
+  else if (g === 'squeeze') { c.lineWidth = 2; c.moveTo(-7, 0); c.lineTo(-2, 0); c.moveTo(-4.5, -2.5); c.lineTo(-2, 0); c.lineTo(-4.5, 2.5); c.moveTo(7, 0); c.lineTo(2, 0); c.moveTo(4.5, -2.5); c.lineTo(2, 0); c.lineTo(4.5, 2.5); c.moveTo(0, -6); c.lineTo(0, 6); c.stroke(); }
+  else if (g === 'snare') { c.lineWidth = 2; c.moveTo(-6, 7); c.lineTo(-6, -7); c.moveTo(-6, -4); c.lineTo(-1, -4); c.stroke(); c.beginPath(); c.ellipse(1.5, 1.5, 4.5, 5.5, 0, 0, Math.PI * 2); c.stroke(); } // a wire noose tied to a peg
+  else if (g === 'queue') { for (const x of [-5, 0, 5]) { c.beginPath(); c.arc(x, -2.5, 2, 0, Math.PI * 2); c.fill(); c.fillRect(x - 1.8, 0.5, 3.6, 5); } }
+  else if (g === 'bench') { c.lineWidth = 2; c.moveTo(-7, -1); c.lineTo(7, -1); c.moveTo(-6, -4.5); c.lineTo(6, -4.5); c.moveTo(-5, -1); c.lineTo(-5, 5); c.moveTo(5, -1); c.lineTo(5, 5); c.stroke(); }
+  else if (g === 'loo') text(c, 'WC', 0, 0.5, 9.5, '#fff', 'center', 900);
   else if (g === 'coin') { c.lineWidth = 2; c.beginPath(); c.arc(0, 0, 5.5, 0, Math.PI * 2); c.stroke(); text(c, '$', 0, 0.5, 9, '#fff'); }
   else text(c, '!', 0, 0, 14, '#fff');
 }
@@ -379,7 +388,10 @@ function drawPins(c) {
     const x = s.x, y = s.y + bob;
     if (x < -40 || x > V.w + 40 || y < -10 || y > V.h + 60) continue;
     c.save(); c.translate(x, y);
-    c.beginPath(); c.moveTo(0, 0); c.lineTo(-7, -12); c.arc(0, -18, 12, Math.PI * 0.8, Math.PI * 0.2); c.closePath();
+    c.beginPath();
+    // danger pins get a diamond head, the rest a round one: urgency never rests on colour alone
+    if (p.col === 'bad') { c.moveTo(0, 0); c.lineTo(-14, -18); c.lineTo(0, -34); c.lineTo(14, -18); c.closePath(); }
+    else { c.moveTo(0, 0); c.lineTo(-7, -12); c.arc(0, -18, 12, Math.PI * 0.8, Math.PI * 0.2); c.closePath(); }
     c.fillStyle = PIN_COL[p.col] || PAL.bad; c.fill(); c.lineWidth = 2.4; c.strokeStyle = OUT; c.stroke();
     c.save(); c.translate(0, -18); glyph(c, p.glyph); c.restore();
     c.font = '800 11.5px system-ui, sans-serif';
