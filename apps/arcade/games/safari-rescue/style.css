@@ -123,6 +123,7 @@ body.sheet #card { left: calc(10px * var(--s)); right: calc(10px * var(--s)); wi
   border: calc(2px * var(--s)) solid var(--ink); border-radius: calc(10px * var(--s)); background: #fff; color: var(--ink); font: 800 calc(11px * var(--s))/1.15 system-ui, sans-serif; text-align: center;
 }
 .arrive button:disabled { opacity: .45; }
+.arrive button.locked { opacity: .6; filter: grayscale(.85); }
 .arrive canvas { width: calc(72px * var(--s)); height: calc(60px * var(--s)); border-radius: calc(7px * var(--s)); background: #f6dea0; }
 .arrive small { display: block; font-weight: 700; color: #8a6a4a; font-size: calc(9.5px * var(--s)); }
 .hlist { display: grid; grid-template-columns: auto 1fr; gap: calc(5px * var(--s)) calc(10px * var(--s)); margin: calc(10px * var(--s)) 0 calc(4px * var(--s)); color: #6a4a3a; }

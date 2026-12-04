@@ -561,6 +561,10 @@ What phase 5 added, and where it lives.
   undo step, which puts them back. Cleared tiles are saved
   (`park.cleared`), since scenery is otherwise made again from the seed.
   Trying to build on scenery says how to clear it.
+- **Transfers** (1.94.1, owner's request): the Animals tab lists all five
+  species. One you have met (living in the park, in the vet hut, or with a
+  page in the story book) can be bought at `ECON.transfer`; the others are
+  greyed out with "Rescue one first". New species still come by rescue.
 - **Save** is `v: 5`: `story`, `seasons` (which events were announced),
   `daily` (last answered, offered, streak, best), and `park.land`. A v4
   save gets `null` for all three and catches up (above).

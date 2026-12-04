@@ -128,12 +128,13 @@ function panelHtml(tab) {
       <div class="alist">${as.map((a) => `<button type="button" data-aid="${a.id}"><canvas width="96" height="80" data-pic="${a.id}"></canvas><span>${a.name}<small>${cap(a.calf ? SPECIES[a.species].young : SPECIES[a.species].name.split(' ').pop())} · <span data-mood="${a.id}"></span></small></span><span class="mini"><span style="--c:${PAL.ok}" data-h="${a.id}"></span><span style="--c:${PAL.water}" data-t="${a.id}"></span><span style="--c:${PAL.bad}" data-l="${a.id}"></span></span></button>`).join('')}</div>`;
     }).join('');
     const full = total >= MAX_ANIMALS, R = S.rescue;
-    const kept = SPECIES_ORDER.filter((id) => S.zoo.animals.some((a) => a.species === id));
+    // transfers: any species the park has kept, nursed or rescued; the rest come by rescue first
+    const met = (id) => S.zoo.animals.some((a) => a.species === id) || (R && (R.ward.some((a) => a.species === id) || R.book.some((p) => p.species === id)));
     const ward = R && R.ward.length ? `<p class="small">In the vet hut: ${R.ward.map((a) => a.name).join(', ')}.</p>` : '';
     const bookBtn = R ? `<button class="pill purple bookbtn" type="button" data-act="book">📖 Rescue story book · ${R.book.length} page${R.book.length === 1 ? '' : 's'}</button>${ward}` : '';
-    const arrive = `<h4>Transfers <small>company from another sanctuary, for a group that is short of friends. New species come by rescue.</small></h4>
+    const arrive = `<h4>Transfers <small>more of a species you have met, from another sanctuary. A new species comes by rescue first.</small></h4>
       <p class="small">Pick a species, then tap a closed habitat. Check its fence, water and food first.</p>
-      <div class="arrive">${kept.map((id) => { const sp = SPECIES[id], fee = ECON.transfer[id]; return `<button type="button" data-arrive="${id}" ${full || S.park.money < fee ? 'disabled' : ''}><canvas width="96" height="80" data-spic="${id}"></canvas><span>${sp.name}<small>${sp.arrive[0]} + ${sp.arrive[1]} ${sp.young} · ${sp.fence} fence</small><b class="fee">${money(fee)}</b></span></button>`; }).join('')}</div>
+      <div class="arrive">${SPECIES_ORDER.map((id) => { const sp = SPECIES[id], fee = ECON.transfer[id], ok = met(id); return `<button type="button" data-arrive="${id}" class="${ok ? '' : 'locked'}" ${!ok || full || S.park.money < fee ? 'disabled' : ''}><canvas width="96" height="80" data-spic="${id}"></canvas><span>${sp.name}<small>${ok ? `${sp.arrive[0]} + ${sp.arrive[1]} ${sp.young} · ${sp.fence} fence` : 'Rescue one first'}</small><b class="fee">${ok ? money(fee) : '🔒'}</b></span></button>`; }).join('')}</div>
       ${full ? `<p class="small">The park holds ${MAX_ANIMALS} animals for now.</p>` : ''}`;
     return `<h3>Animals · ${total}</h3>${bookBtn}${groups || '<p>No animals yet.</p>'}${arrive}`;
   }
