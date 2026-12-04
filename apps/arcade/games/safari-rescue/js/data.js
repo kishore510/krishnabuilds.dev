@@ -8,6 +8,9 @@ export const MAP_H = 40;
 export const T = { GRASS: 0, DRY: 1, TALL: 2, WATER: 3 };
 // standing scenery codes
 export const SC = { NONE: 0, TREE: 1, BUSH: 2, ROCK: 3 };
+// what clearing each kind of scenery costs (the Clear land tool)
+export const CLEAR_COST = { [SC.BUSH]: 10, [SC.TREE]: 40, [SC.ROCK]: 60 };
+export const AREA_MAX = 12; // the biggest side of a dragged area
 // built things. Every fence code is a wall; objects (troughs and the rest)
 // cover their whole footprint with their code.
 export const B = {
@@ -30,6 +33,8 @@ export const TOOLS = {
   fence:   { id: 'fence',   code: B.FENCE,   name: 'Fence',         cost: 15,  w: 1, h: 1, line: true,  group: 'lay',   blurb: 'Close a ring of fence to make a habitat. Holds zebras and warthogs.' },
   strong:  { id: 'strong',  code: B.STRONG,  name: 'Strong fence',  cost: 30,  w: 1, h: 1, line: true,  group: 'lay',   blurb: 'Stone-footed posts and three rails. Elephants and rhinos need it.' },
   tall:    { id: 'tall',    code: B.TALL,    name: 'Tall fence',    cost: 25,  w: 1, h: 1, line: true,  group: 'lay',   blurb: 'High posts and rails. Giraffes need it.' },
+  // clears bushes, trees and boulders over a dragged area, at CLEAR_COST each
+  clear:   { id: 'clear',   code: 0,         name: 'Clear land',    cost: 0,   w: 1, h: 1, area: true, clear: true, group: 'lay', blurb: 'Drag over bushes, trees and boulders to clear them, to make room for fences, trails and buildings.' },
   trough:  { id: 'trough',  code: B.TROUGH,  name: 'Water trough',  cost: 250, w: 2, h: 1, obj: true,   group: 'water', blurb: 'Fresh water inside a habitat.' },
   pool:    { id: 'pool',    code: B.POOL,    name: 'Pool',          cost: 600, w: 3, h: 2, obj: true,   group: 'water', blurb: 'A deep pool. Elephants spray in it; anyone can drink at its edge.' },
   wallow:  { id: 'wallow',  code: B.WALLOW,  name: 'Mud wallow',    cost: 350, w: 2, h: 2, obj: true,   group: 'water', blurb: 'Cool mud. Warthogs and rhinos wallow to beat the heat.' },
@@ -51,7 +56,7 @@ export const TOOLS = {
   lodge:   { id: 'lodge',   code: B.LODGE,   name: 'Lodge',         cost: 0,   w: 3, h: 2, obj: true,   fixed: true, blurb: 'The gate and ticket office. Set the ticket price here.' },
 };
 export const TOOL_GROUPS = [
-  { id: 'lay', name: 'Trails & fences', tools: ['path', 'fence', 'strong', 'tall'] },
+  { id: 'lay', name: 'Trails & fences', tools: ['path', 'fence', 'strong', 'tall', 'clear'] },
   { id: 'water', name: 'Water & food', tools: ['trough', 'pool', 'wallow', 'hay', 'browse'] },
   { id: 'shade', name: 'Shade & play', tools: ['tree', 'shelter', 'rocks'] },
   { id: 'visit', name: 'Visitors', tools: ['bench', 'sign', 'deck', 'kiosk', 'toilets'] },
@@ -138,6 +143,29 @@ export const STORY_CALLS = [
   { type: 'track', species: 'zebra', place: 'Thorn Gully', far: false, text: 'A herder saw a limping zebra mare near Thorn Gully. She has gone into the thorn scrub alone.' },
   { type: 'mud', species: 'elephant', place: 'Kito Pan', far: false, name: 'Tembo', text: 'The pan at Kito is drying fast, and an elephant calf is stuck in the mud with no herd in sight.' },
 ];
+
+// ---------- land, seasons and the story (phase 5) ----------
+// The park is three plots. A new park owns Kopje Springs (west of the
+// river); the land across it is for sale. `sign` is where its For sale
+// board stands (a tile beside the trail). The woods have their own look
+// (fever trees and figs on lush grass) and are where giraffes thrive; the
+// hill has granite boulders on red earth.
+export const PLOTS = {
+  home:  { id: 'home',  name: 'Kopje Springs',   cost: 0,    look: 'plains', blurb: 'The sanctuary Old Joseph built: grassland, the waterhole and the lodge.' },
+  woods: { id: 'woods', name: 'Riverbank Woods', cost: 6000, look: 'woods',  sign: { x: 49, y: 23 }, blurb: 'Fever trees and wild figs along the far bank: tall browse, deep shade and green grass. Giraffes would thrive here.' },
+  hill:  { id: 'hill',  name: 'Kopje Hill',      cost: 4000, look: 'kopje',  sign: { x: 50, y: 32 }, blurb: 'Granite boulders on red earth south of the trail: rubbing rocks for rhinos and a view visitors love.' },
+};
+export const PLOT_ORDER = ['home', 'woods', 'hill'];
+export const PLOT_SPLIT = 26; // east of the river, rows above this are the woods, the rest the hill
+
+// The seasons' events. Days are days of the season (1-12).
+export const SEASONS = {
+  drought: { from: 4, to: 11, peak: [1, 0.8] }, // the waterhole shrinks over these days; peak: the first dry season, later ones
+  migration: { from: 4, to: 8, zebras: 12, elephants: 3, speed: 0.55, boost: 1.4 }, // wet season: a herd passes on open ground
+  rains: { dance: 6 },                           // seconds the animals frolic in the first rain
+};
+// the daily call: one a real day, its kind fixed by the weekday (Sunday first)
+export const DAILY = { types: ['track', 'fire', 'mud', 'track', 'fire', 'mud', 'track'], bonus: 300, after: 0.33 };
 
 export const SPEEDS = [0, 1, 2, 3];
 export const DAY_SECONDS = 150; // sim seconds per in-game day

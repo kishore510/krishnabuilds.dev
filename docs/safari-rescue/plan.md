@@ -376,6 +376,44 @@ giving the owner the URL to try.
     briefing, book and cards); the homecoming jeep follows the trail from
     the gate and can take a while on a big park (it gives up after 40 s).
 
+- **From phase 5, for phase 6.**
+  - The story is in `story.js` (chapters, goals, grants, story calls;
+    pure) and `storyui.js` (the speech card, goals chip and chapter card);
+    seasons in `seasons.js`, hints in `tutor.js`, music in `music.js`. See
+    design.md's "Phase 5 build notes". `SAVE_VERSION` is 5.
+  - Scope change: the second region (Riverbank Woods) brings the giraffe,
+    already one of the five species, rather than a sixth species. Kopje
+    Hill is a third plot to buy, with its own look but no species of its
+    own. More species and regions stay on the "later" list.
+  - Balance to check with the season bot: chapter 1's grants ($1,700) and
+    the land prices ($6,000 woods, $4,000 hill) against a careful and a
+    careless park; whether a first-time player has the trough up before
+    the first drought (the waterhole is dry by day 11); the daily call's
+    $300 bonus; and the migration's 1.4x visitors. The park bot
+    (`runPark`) does not run the story or seasons yet: it should, through
+    `ST.stepStory` and `SE.stepSeasons` as `tick()` in `main.js` does.
+    The tests drive chapter 1 end to end with the mission autopilot
+    (`storyPark` and `storyFor` in the test file); a season bot can reuse
+    them.
+  - The daily call is keyed to the device's date, so it can be had again by
+    changing the clock; it only pays a small bonus, so this was left.
+    In chapter 1 the weekday's mud call has no species the park may meet
+    (mud is elephants and rhinos), so those days get another kind.
+  - The music was checked for notes being scheduled and the toggle, not
+    for balance against the sound effects on a phone speaker: worth a
+    listen in phase 6, with the rain and engine sounds.
+  - Clear land (added at the owner's request) costs $10-60 an item; check
+    in phase 6 that clearing isn't a cheap way round where scenery is meant
+    to matter (trees are shade inside habitats).
+  - Snares need a ranger on staff to clear (a toast says so otherwise).
+    Tembo leaving is a forced release; with Tembo gone, chapter 2's goal
+    text still names him in the goals list (only seen if a player looks
+    back).
+  - Loose ends: the speech card can sit over the bottom right of the map
+    on short phones (it moves up when a card or the build tray is open);
+    the migration only uses open ground, so a big park with habitats
+    against the east edge sends it round, with only a toast.
+
 ## Progress
 
 | Phase | Session | PR | Version | Try it |
@@ -385,3 +423,4 @@ giving the owner the URL to try.
 | 2. The animals come alive | 2026-12-03 | #218 | (preview) | [/games/safari-rescue/next/](https://arcade.krishnabuilds.dev/games/safari-rescue/next/) |
 | 3. Visitors and money | 2026-12-03 | #219 | (preview) | [/games/safari-rescue/next/](https://arcade.krishnabuilds.dev/games/safari-rescue/next/) |
 | 4. Rescue missions, and the swap | 2026-12-03 | #220 | 1.93.0 | [/games/safari-rescue/](https://arcade.krishnabuilds.dev/games/safari-rescue/) |
+| 5. Story and progression | 2026-12-04 | #222 | 1.94.0 | [/games/safari-rescue/](https://arcade.krishnabuilds.dev/games/safari-rescue/) |

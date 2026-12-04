@@ -23,7 +23,7 @@ export function showBanner(call) {
   const b = $('callBanner');
   document.body.classList.toggle('calling', !!call);
   if (!call) { b.classList.remove('show'); return; }
-  b.innerHTML = `<i>📻</i><span>Rescue call: ${MISSIONS[call.type].name.toLowerCase()} at ${call.place}<small>· tap to hear</small></span>`;
+  b.innerHTML = `<i>📻</i><span>${call.daily ? 'Today\'s call' : 'Rescue call'}: ${MISSIONS[call.type].name.toLowerCase()} at ${call.place}<small>· tap to hear</small></span>`;
   b.classList.add('show');
 }
 $('callBanner').addEventListener('click', () => RU.onBrief?.());
@@ -32,7 +32,7 @@ $('callBanner').addEventListener('click', () => RU.onBrief?.());
 export function openBrief(call, why) {
   const M = MISSIONS[call.type];
   portrait('briefPic', stand(call));
-  $('briefTag').textContent = `RESCUE CALL${call.story ? ' · STORY' : ''}${call.far ? ' · FAR OUT' : ''}`;
+  $('briefTag').textContent = `${call.daily ? 'TODAY\'S CALL' : 'RESCUE CALL'}${call.story ? ' · STORY' : ''}${call.far ? ' · FAR OUT' : ''}`;
   $('briefTitle').textContent = `${M.name} at ${call.place}`;
   $('briefText').textContent = call.text;
   const n = homeSize(call);

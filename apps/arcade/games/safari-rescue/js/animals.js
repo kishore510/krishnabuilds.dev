@@ -342,6 +342,20 @@ export function startle(park, zoo, x, y, rad = 4 * TILE) {
   }
   return any;
 }
+// The first rain of the wet season: everyone kicks up their heels, running
+// a little way in a direction of their own, a beat apart.
+export function frolic(park, zoo) {
+  sync(park, zoo);
+  const r = zoo.r;
+  let n = 0;
+  for (const a of zoo.animals) {
+    if (a.health < NEEDS.sick || a.state === 'rest' && a.lie && a.health < 0.6) continue;
+    const ang = r() * Math.PI * 2;
+    a.from = { x: a.x - Math.cos(ang) * TILE, y: a.y - Math.sin(ang) * TILE };
+    a.spook = 0.05 + r() * 1.5; n++;
+  }
+  return n;
+}
 function bolt(park, zoo, a) {
   const r = zoo.r;
   const dx = a.x - a.from.x, dy = a.y - a.from.y;

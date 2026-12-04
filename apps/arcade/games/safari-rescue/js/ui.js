@@ -1,8 +1,8 @@
 // DOM screens: the HUD strip, the four tabs and their panel, the Build tray
 // (five pages), the inspect cards (animal, build, feeder, habitat, the vet
 // hut and its patients) and toasts.
-import { TOOLS, TOOL_GROUPS, PAL, TILE, SPECIES, SPECIES_ORDER, FEEDER, DAY_SECONDS, MAX_ANIMALS, B, STAFF, STAFF_ORDER, SHOP, TICKET, ECON, MAX_STAFF, WEAR, VISITORS, isFenceCode } from './data.js';
-import { growth, habitatInfo, START, idx, touchesTrail } from './grid.js';
+import { PLOTS, TOOLS, TOOL_GROUPS, PAL, TILE, SPECIES, SPECIES_ORDER, FEEDER, DAY_SECONDS, MAX_ANIMALS, B, STAFF, STAFF_ORDER, SHOP, TICKET, ECON, MAX_STAFF, WEAR, VISITORS, isFenceCode } from './data.js';
+import { growth, habitatInfo, START, idx, touchesTrail, clearCost } from './grid.js';
 import { LINES, INCOME, stars, fairTicket, dailyCosts, net as netOf } from './economy.js';
 import { inPark, capacity, dailyArrivals, moodSummary } from './visitors.js';
 import { drawPersonPortrait } from './people.js';
@@ -257,12 +257,27 @@ function drawPiece(c, id, W, H) {
   else if (id === 'lodge') fit(124, 116, 14, 64, () => drawLodge(c, o, 0));
   else if (id === 'vet') fit(100, 72, 3, 6, () => { drawVet(c, o, 0, 'back'); drawVet(c, o, 0, 'front'); });
   else if (id === 'ranger') fit(72, 100, 4, 34, () => drawRanger(c, o, 0));
+  else if (id === 'clear') fit(100, 56, 0, 0, () => drawClearIcon(c));
+}
+// the Clear land tool: a boulder and a bush, with a spade
+function drawClearIcon(c) {
+  c.lineWidth = 3; c.strokeStyle = '#2a1d14'; c.lineJoin = 'round';
+  c.fillStyle = 'rgba(42,29,20,0.18)'; c.beginPath(); c.ellipse(50, 50, 44, 5, 0, 0, Math.PI * 2); c.fill();
+  c.fillStyle = '#b9b2a6'; c.beginPath(); c.moveTo(14, 48); c.quadraticCurveTo(12, 26, 30, 24); c.quadraticCurveTo(46, 22, 48, 40); c.lineTo(46, 48); c.closePath(); c.fill(); c.stroke();
+  c.fillStyle = 'rgba(255,255,255,0.35)'; c.beginPath(); c.ellipse(26, 31, 7, 3.5, -0.4, 0, Math.PI * 2); c.fill();
+  c.fillStyle = '#6a9a3a';
+  for (const [x, y, r] of [[58, 38, 10], [72, 32, 12], [84, 40, 9]]) { c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill(); c.stroke(); }
+  c.fillStyle = '#c0392b'; for (const [x, y] of [[66, 30], [76, 38], [83, 34]]) { c.beginPath(); c.arc(x, y, 2.2, 0, Math.PI * 2); c.fill(); }
+  c.save(); c.translate(52, 8); c.rotate(0.55);
+  c.fillStyle = '#9a6a3a'; c.fillRect(-2.5, 0, 5, 30); c.strokeRect(-2.5, 0, 5, 30);
+  c.fillStyle = '#d9dde0'; c.beginPath(); c.moveTo(-8, 30); c.lineTo(8, 30); c.lineTo(6, 44); c.quadraticCurveTo(0, 50, -6, 44); c.closePath(); c.fill(); c.stroke();
+  c.restore();
 }
 function toolIcon(k, id) { const c = k.getContext('2d'); c.clearRect(0, 0, k.width, k.height); drawPiece(c, id, k.width, k.height); }
 function buildTray() {
   const t = $('tray'), g = TOOL_GROUPS.find((x) => x.id === UI.page) || TOOL_GROUPS[0];
   t.innerHTML = `<div class="pages">${TOOL_GROUPS.map((x) => `<button type="button" data-page="${x.id}" class="${x.id === g.id ? 'on' : ''}">${x.name}</button>`).join('')}</div>`
-    + `<div class="tools">${g.tools.map((id) => `<button type="button" class="tool" data-tool="${id}" title="${TOOLS[id].blurb}"><canvas width="174" height="96"></canvas><span>${TOOLS[id].name}</span><small>$${TOOLS[id].cost}</small></button>`).join('')}`
+    + `<div class="tools">${g.tools.map((id) => `<button type="button" class="tool" data-tool="${id}" title="${TOOLS[id].blurb}"><canvas width="174" height="96"></canvas><span>${TOOLS[id].name}</span><small>${TOOLS[id].clear ? 'from $10' : '$' + TOOLS[id].cost}</small></button>`).join('')}`
     + `<button type="button" class="pill cream tbtn" id="undoBtn">↶ Undo</button></div>`;
   t.querySelectorAll('.tool').forEach((b) => toolIcon(b.querySelector('canvas'), b.dataset.tool));
   t.querySelectorAll('[data-page]').forEach((b) => b.addEventListener('click', () => { UI.page = b.dataset.page; if (S.tool) UI.onTool?.(null); buildTray(); }));
@@ -275,6 +290,23 @@ export function refreshTray() {
     b.classList.toggle('poor', S.park.money < TOOLS[b.dataset.tool].cost);
   });
   const u = $('undoBtn'); if (u) u.disabled = !S.park.undo.length;
+}
+
+// a little landscape of a plot for its card
+function drawPlotPic(c, id, w, h) {
+  const look = PLOTS[id].look;
+  const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#9fd3e6'); g.addColorStop(0.55, '#e9f1d0'); g.addColorStop(0.56, look === 'woods' ? '#b9c25a' : look === 'kopje' ? '#d99a62' : '#e8b955'); g.addColorStop(1, look === 'woods' ? '#8fa846' : look === 'kopje' ? '#c07a4a' : '#d9a548');
+  c.fillStyle = g; c.fillRect(0, 0, w, h);
+  const ink = '#2a0f2c';
+  const blob = (x, y, r, col) => { c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fillStyle = col; c.fill(); c.lineWidth = 2; c.strokeStyle = ink; c.stroke(); };
+  if (look === 'woods') {
+    for (const [x, s] of [[24, 0.8], [70, 1.1], [112, 0.9]]) { c.fillStyle = '#b4a690'; c.fillRect(x - 3, h * 0.62 - 30 * s, 6, 30 * s); c.strokeStyle = ink; c.lineWidth = 2; c.strokeRect(x - 3, h * 0.62 - 30 * s, 6, 30 * s); blob(x - 10 * s, h * 0.62 - 34 * s, 12 * s, '#3f6a24'); blob(x + 10 * s, h * 0.62 - 34 * s, 12 * s, '#3f6a24'); blob(x, h * 0.62 - 44 * s, 14 * s, '#4f7a2a'); }
+    c.fillStyle = '#3fa7c9'; c.fillRect(0, h * 0.86, w, h * 0.14);
+  } else if (look === 'kopje') {
+    c.beginPath(); c.moveTo(16, h * 0.62); c.quadraticCurveTo(30, h * 0.2, 66, h * 0.28); c.quadraticCurveTo(100, h * 0.2, 120, h * 0.62); c.closePath(); c.fillStyle = '#a99a8c'; c.fill(); c.lineWidth = 2.4; c.strokeStyle = ink; c.stroke();
+    c.beginPath(); c.moveTo(40, h * 0.36); c.quadraticCurveTo(62, h * 0.28, 86, h * 0.34); c.lineWidth = 3; c.strokeStyle = '#c9bcae'; c.stroke();
+    blob(104, h * 0.7, 9, '#a99a8c'); blob(28, h * 0.74, 7, '#a99a8c');
+  } else { blob(66, h * 0.5, 16, '#4f7a2a'); }
 }
 
 // ---------- the inspect card ----------
@@ -299,12 +331,15 @@ export function openCard(sel) {
     drawPortrait(k.getContext('2d'), sel.a, k.width, k.height);
     c.querySelector('[data-act=follow]')?.addEventListener('click', () => UI.onFollow?.(sel.a));
     c.querySelector('[data-act=move]')?.addEventListener('click', () => UI.onMove?.(sel.a));
+  } else if (sel.kind === 'plot') {
+    drawPlotPic(k.getContext('2d'), sel.id, k.width, k.height);
   } else if (sel.kind === 'visitor' || sel.kind === 'staff') {
     drawPersonPortrait(k.getContext('2d'), sel.p, k.width, k.height, sel.kind === 'staff' ? sel.p.kind : undefined);
     c.querySelector('[data-act=follow]')?.addEventListener('click', () => UI.onFollow?.(sel.p));
   } else {
     if (k && TOOLS[sel.kind]) { const g = k.getContext('2d'); g.clearRect(0, 0, k.width, k.height); drawPiece(g, sel.kind, k.width, k.height); }
     c.querySelector('[data-act=remove]')?.addEventListener('click', () => UI.onRemove?.(sel));
+    c.querySelector('[data-act=clear]')?.addEventListener('click', () => UI.onClear?.(sel));
     c.querySelector('[data-act=refill]')?.addEventListener('click', () => UI.onRefill?.(sel.obj));
   }
   refreshCard();
@@ -327,6 +362,12 @@ function cardHtml(sel) {
       <div class="advice" data-advice></div>
       <div class="cbtns"><button class="pill" data-act="follow" type="button">Follow</button><button class="pill cream" data-act="move" type="button">Move</button><button class="pill purple" type="button" ${page ? `data-act="story:${page.id}"` : 'disabled'}>Story</button>${free ? `<button class="pill green" type="button" data-act="release:${a.id}">Release</button>` : ''}</div>`;
   }
+  if (sel.kind === 'plot') {
+    const P = PLOTS[sel.id], mine = S.park.land.has(sel.id);
+    return `${close}<div class="chead"><canvas class="pic" width="132" height="112"></canvas><div><h3>${P.name}</h3><div class="sub">${mine ? 'Your land' : `For sale · ${money(P.cost)}`}</div></div></div>
+      <p class="moodline">${P.blurb}</p>
+      ${mine ? '' : `<div class="cbtns"><button class="pill green" type="button" data-act="buy:${sel.id}" ${S.park.money < P.cost ? 'disabled' : ''}>Buy for ${money(P.cost)}</button></div>${S.park.money < P.cost ? '<p class="small">Not enough money yet.</p>' : ''}`}`;
+  }
   if (sel.kind === 'habitat') {
     return `${close}<div class="chead"><div><h3 data-hname></h3><div class="sub" data-hsub></div></div></div><div class="hlist" data-hinfo></div>`;
   }
@@ -346,6 +387,7 @@ function cardHtml(sel) {
   const t = TOOLS[sel.kind], own = t && (!t.obj || sel.obj);
   const isFeeder = sel.obj && (sel.kind === 'hay' || sel.kind === 'browse');
   const isTree = sel.obj && sel.kind === 'tree';
+  const wild = !sel.obj && ['tree', 'bush', 'rock'].includes(sel.kind) ? clearCost(S.park, sel.x, sel.y) : 0;
   const fenceTile = isFenceCode(TOOLS[sel.kind]?.code) && !sel.obj;
   if (sel.kind === 'vet' && sel.obj) return `${close}<div class="chead"><canvas class="pic" width="132" height="112"></canvas><div><h3>Vet hut</h3><div class="sub" data-wsub></div></div></div>
     <div class="ward" data-ward></div>
@@ -363,7 +405,7 @@ function cardHtml(sel) {
     ${isTree ? `<div class="bars">${bar('grow', 'Grown', PAL.leafMid)}</div>` : ''}
     ${fenceTile ? `<div class="bars">${bar('wear', 'Wear', PAL.bad)}</div>` : ''}
     ${t && t.trail && sel.obj && !touchesTrail(S.park, sel.obj.x, sel.obj.y, sel.obj.w, sel.obj.h) ? '<div class="advice">Not beside a trail any more: visitors can\'t reach it.</div>' : ''}
-    <div class="cbtns">${fenceTile ? '<button class="pill" data-act="repair" type="button">Repair</button>' : ''}${isFeeder ? `<button class="pill" data-act="refill" type="button">Refill $${FEEDER.refillCost[sel.kind]}</button>` : ''}${own ? '<button class="pill red" data-act="remove" type="button">Remove</button>' : ''}</div>`;
+    <div class="cbtns">${fenceTile ? '<button class="pill" data-act="repair" type="button">Repair</button>' : ''}${isFeeder ? `<button class="pill" data-act="refill" type="button">Refill $${FEEDER.refillCost[sel.kind]}</button>` : ''}${own ? '<button class="pill red" data-act="remove" type="button">Remove</button>' : ''}${wild ? `<button class="pill red" data-act="clear" type="button">Clear $${wild}</button>` : ''}</div>`;
 }
 const DOING = {
   idle: 'standing easy', walk: 'wandering', run: 'running', graze: 'grazing', dig: 'digging for roots', nurse: 'suckling', drink: 'drinking',

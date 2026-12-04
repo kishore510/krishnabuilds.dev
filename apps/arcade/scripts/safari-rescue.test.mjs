@@ -222,6 +222,7 @@ test('a weak fence and no water raise problems; the advice names them', () => {
   const cells = [];
   for (let k = 0; k < 6; k++) cells.push({ x: x + k, y }, { x: x + k, y: y + 5 }, { x, y: y + k }, { x: x + 5, y: y + k });
   for (const c of cells) park.scen[G.idx(park, c.x, c.y)] = 0;
+  park.scen[G.idx(park, x + 1, y + 1)] = park.scen[G.idx(park, x + 2, y + 1)] = 0; // room for the trough later (the woods add bushes)
   G.place(park, 'fence', cells);
   const reg = park.regions.id[G.idx(park, x + 2, y + 2)];
   assert.equal(park.regions.open[reg], false);
@@ -367,7 +368,7 @@ import * as V from '../games/safari-rescue/js/visitors.js';
 import * as St from '../games/safari-rescue/js/staff.js';
 import * as E from '../games/safari-rescue/js/economy.js';
 import { trailNet } from '../games/safari-rescue/js/trails.js';
-import { makeSandbox } from '../games/safari-rescue/js/sandbox.js';
+import { makeSandbox, besideTrail } from '../games/safari-rescue/js/sandbox.js';
 import { runPark } from './safari-rescue-bot.mjs';
 import { WEAR, ECON, STAFF, HOURS, FEEDER } from '../games/safari-rescue/js/data.js';
 
@@ -747,5 +748,294 @@ test('save v4 round-trips the rescue state; a waiting call survives a reload', (
   const mem = new Map(), storage = { getItem: (k) => mem.get(k) ?? null, setItem: (k, v) => mem.set(k, v) };
   mem.set(S.SAVE_KEY, JSON.stringify({ v: 3, park: G.parkToSave(b.park), animals: [], time: 30, econ: null, staff: [], mode: 'park' }));
   const s = S.load(storage);
-  assert.equal(s.v, 4); assert.equal(s.rescue, null);
+  assert.equal(s.v, S.SAVE_VERSION); assert.equal(s.rescue, null);
+});
+
+// ---------- phase 5: land, seasons, the story, the daily call, hints ----------
+import * as SE from '../games/safari-rescue/js/seasons.js';
+import * as ST from '../games/safari-rescue/js/story.js';
+import { nextHint, HINTS } from '../games/safari-rescue/js/tutor.js';
+import { PLOTS, DAILY } from '../games/safari-rescue/js/data.js';
+
+test('land: a new park owns only Kopje Springs; plots are bought; old parks own it all', () => {
+  const park = G.makePark(2);
+  assert.equal(park.land.size, Object.keys(PLOTS).length, 'a park from before land owns every plot');
+  const across = freeTile(park, 46);
+  G.startLand(park);
+  assert.deepEqual([...park.land], ['home']);
+  // across the river is someone else's
+  assert.equal(G.plotId(park, across.x, across.y) === 'home', false);
+  assert.equal(G.canPlace(park, 'fence', across.x, across.y, 1e9).why, 'Not your land yet');
+  park.money = 100;
+  assert.deepEqual(G.buyPlot(park, 'woods'), { ok: false, why: 'Not enough money' });
+  park.money = 10000;
+  assert.deepEqual(G.buyPlot(park, 'woods'), { ok: true, cost: PLOTS.woods.cost });
+  assert.equal(park.money, 10000 - PLOTS.woods.cost);
+  assert.equal(G.buyPlot(park, 'woods').ok, false, 'not twice');
+  // the plot under each tile: west of the river is home, the woods north of the split, the hill south
+  assert.equal(G.plotId(park, 5, 5), 'home');
+  assert.equal(G.plotId(park, 55, 3), 'woods'); assert.equal(G.plotId(park, 55, park.h - 3), 'hill');
+  // it saves
+  const back = G.parkFromSave(JSON.parse(JSON.stringify(G.parkToSave(park))));
+  assert.deepEqual([...back.land].sort(), ['home', 'woods']);
+  const old = G.parkToSave(park); delete old.land;
+  assert.equal(G.parkFromSave(JSON.parse(JSON.stringify(old))).land.size, Object.keys(PLOTS).length);
+});
+
+test('the drought dries the waterhole from its rim, and the rains fill it again', () => {
+  const { park, zoo } = startPark(3);
+  const reg = habitatRegion(park), drink = () => G.habitatInfo(park, reg).drink.length;
+  const full = drink();
+  assert.ok(full > 0);
+  SE.applyDrought(park, zoo, 0.6);
+  const low = drink();
+  assert.ok(low < full && low > 0, `${low} of ${full} drinking spots left`);
+  assert.ok(zoo.dirty);
+  SE.applyDrought(park, zoo, 1);
+  assert.equal(park.dried.reduce((a, b) => a + b, 0) > 0, true);
+  SE.applyDrought(park, zoo, 0);
+  assert.equal(drink(), full);
+  // the sky: the first dry season's drought peaks at 1, the wet has none
+  let peak = 0, wet = 0;
+  for (let t = 0; t < DAY_SECONDS * 24; t += DAY_SECONDS / 4) { const s = skyAt(t, 1); if (s.season === 0) peak = Math.max(peak, s.drought); if (s.wet) wet = Math.max(wet, s.drought); }
+  assert.ok(peak > 0.95, `peak ${peak}`); assert.equal(wet, 0);
+});
+
+test('the migration walks open ground from the north edge to the south, then is gone', () => {
+  const park = G.makePark(4);
+  const route = SE.migrationRoute(park);
+  assert.ok(route, 'a way through');
+  assert.ok(route[0].y < 0 && route[route.length - 1].y > park.h * TILE);
+  for (const p of route.slice(1, -1)) {
+    const t = G.tileOf(p.x, p.y), i = G.idx(park, t.x, t.y);
+    assert.ok(!G.barrier(park, i) && park.regions.open[park.regions.id[i]], 'never through water, fences or a habitat');
+  }
+  // it keeps east of the river, away from the lodge
+  assert.ok(route.slice(1, -1).every((p) => p.x / TILE > G.riverX(park, p.y / TILE)));
+  const st = SE.makeSeasons(5), zoo = Z.makeZoo(1);
+  const sky = { drought: 0, wet: true, rain: 0, season: 1, migration: true, tod: 0.4, day: 6 };
+  let left = false;
+  for (let k = 0; k < 60 * 400 && !left; k++) { SE.stepSeasons(st, park, zoo, sky, 1 / 30); left = st.events.some((e) => e.kind === 'herdGone'); }
+  assert.ok(st.events.some((e) => e.kind === 'migration'));
+  assert.ok(left, 'the herd passed through');
+  assert.equal(st.wild.length, 0);
+  // one wave a day
+  SE.stepSeasons(st, park, zoo, sky, 1 / 30);
+  assert.equal(st.wave, null);
+  // the first rain is announced once a season
+  const rain = { ...sky, migration: false, rain: 0.6, season: 3 };
+  SE.stepSeasons(st, park, zoo, rain, 1 / 30); SE.stepSeasons(st, park, zoo, rain, 1 / 30);
+  assert.equal(st.events.filter((e) => e.kind === 'rains').length, 1);
+  assert.deepEqual(SE.seasonsFromSave(JSON.parse(JSON.stringify(SE.seasonsToSave(st))), 5).rainSeason, 3);
+});
+
+// a story park: the starting herd on home land, with the vet hut where the story needs it
+function storyPark(seed = 21) {
+  const park = G.makePark(seed), zoo = Z.makeZoo(seed + 1);
+  G.startLand(park); park.money = 50000;
+  Z.startHerd(park, zoo, habitatRegion(park), 6);
+  return { park, zoo, crew: St.makeCrew(seed + 2), econ: E.makeEcon(), R: RS.makeRescue(seed + 3, 0), st: ST.makeStory() };
+}
+// step the story one sim second at a time until `until` holds
+function storyFor(b, from, secs, until = () => false, sky) {
+  for (let t = from; t < from + secs; t++) {
+    ST.stepStory(b.st, { ...b, sky: sky || skyAt(t, b.park.seed) }, 1, t);
+    if (until()) return t;
+  }
+  return -1;
+}
+
+test('chapter 1: goals tick off with their grants; the story calls come in order once the vet hut is up', () => {
+  const b = storyPark();
+  storyFor(b, 0, 3);
+  assert.equal(b.st.events[0].kind, 'brief');
+  assert.equal(b.R.storyMode, true); assert.equal(b.R.random, false, 'no random calls yet');
+  assert.deepEqual(b.R.allow, ['zebra', 'warthog']);
+  // no vet hut, no call
+  assert.equal(storyFor(b, 3, DAY_SECONDS * 1.5, () => !!b.R.call), -1);
+  const L = G.START.lodge;
+  assert.ok(besideTrail(b.park, 'vet', L.x + 13, L.y));
+  const money = b.park.money;
+  const order = [];
+  let t = DAY_SECONDS * 1.5;
+  for (const id of ['redridge', 'thorn', 'kito']) {
+    t = storyFor(b, t, DAY_SECONDS * 2, () => !!b.R.call);
+    assert.ok(t >= 0, `the ${id} call came`);
+    assert.equal(b.R.call.storyId, id); assert.equal(b.R.call.expires, Infinity);
+    order.push(id);
+    const call = RS.accept(b.R, b.park, b.zoo, b.econ);
+    const m = playMission(call, autopilot);
+    assert.ok(m.out.ok, `${id} won`);
+    const res = RS.finish(b.R, b.zoo, b.econ, b.park, m.out, t);
+    if (id === 'kito') assert.equal(res.patients[0].name, 'Tembo');
+    t = storyFor(b, t + 1, 5, () => b.st.done[id]);
+    assert.ok(t >= 0, `${id} ticked off`);
+    if (id === 'redridge') { storyFor(b, t + 1, 1); assert.equal(b.R.random, true, 'random calls open up after the first story rescue'); }
+  }
+  storyFor(b, t + 1, 1); t += 1;
+  assert.ok(b.R.allow.includes('elephant'));
+  assert.ok(b.st.done.vet && !b.st.done.trough && !b.st.done.visitors && !b.st.done.rains);
+  assert.ok(b.park.money > money - 5000);
+  // the rest
+  b.econ.visitorsTotal = 25;
+  for (const [x, y] of [[8, 16], [12, 16]]) G.place(b.park, 'trough', [{ x, y }]);
+  storyFor(b, t + 1, 3);
+  assert.ok(b.st.done.trough && b.st.done.visitors);
+  const wet = { ...skyAt(t, 1), wet: true };
+  storyFor(b, t + 5, 3, () => false, wet);
+  assert.ok(b.st.done.rains);
+  const goals = b.st.events.filter((e) => e.kind === 'goal');
+  assert.equal(goals.length, ST.CHAPTERS[0].goals.length);
+  assert.equal(goals.reduce((s, e) => s + e.grant, 0), 400 + 300 + 500 + 500);
+  assert.equal(b.econ.season.grants, 1700, 'grants are booked in the accounts');
+  assert.ok(b.st.events.some((e) => e.kind === 'end' && e.ch === 0));
+  // the end waits to be read; then chapter 2
+  assert.equal(b.st.ended, 0);
+  ST.nextChapter(b.st, null);
+  assert.equal(b.st.ch, 1);
+  storyFor(b, t + 10, 2, () => false, wet);
+  assert.ok(b.st.events.some((e) => e.kind === 'brief' && e.ch === 1));
+});
+
+test('a story call that fails is offered again later; declining keeps it', () => {
+  const b = storyPark(22);
+  const L = G.START.lodge;
+  besideTrail(b.park, 'vet', L.x + 13, L.y);
+  let t = storyFor(b, 0, DAY_SECONDS * 2, () => !!b.R.call);
+  assert.equal(b.R.call.storyId, 'redridge');
+  RS.decline(b.R, t);
+  assert.ok(b.R.call, 'declining a story call keeps it on the radio');
+  const call = RS.accept(b.R, b.park, b.zoo, b.econ);
+  RS.finish(b.R, b.zoo, b.econ, b.park, playMission(call, idle).out, t);
+  t = storyFor(b, t + 1, 5, () => b.st.events.some((e) => e.kind === 'retry'));
+  assert.ok(t >= 0, 'a retry is announced');
+  assert.equal(b.R.call, null);
+  const back = storyFor(b, t + 1, DAY_SECONDS * 2, () => !!b.R.call);
+  assert.ok(back - t >= DAY_SECONDS * 0.4 - 2, 'not straight away');
+  assert.equal(b.R.call.storyId, 'redridge');
+});
+
+test('chapter 2: the ranger finds snares; clearing them all is a goal; the story saves', () => {
+  const b = storyPark(23);
+  b.st.ch = 1; b.st.briefed = 1;
+  const L = G.START.lodge;
+  besideTrail(b.park, 'ranger', L.x + 18, L.y - 3);
+  storyFor(b, 0, 3);
+  assert.ok(!b.st.done.ranger, 'a post alone is not enough');
+  St.hire(b.crew, b.park, 'ranger');
+  storyFor(b, 3, 3);
+  assert.ok(b.st.done.ranger);
+  assert.equal(b.st.snares.length, 3);
+  assert.ok(b.st.events.some((e) => e.kind === 'snares'));
+  for (const s of b.st.snares) { const i = G.idx(b.park, s.x, s.y); assert.ok(b.park.regions.open[b.park.regions.id[i]] && !G.barrier(b.park, i)); }
+  ST.clearSnare(b.st, 0); ST.clearSnare(b.st, 1);
+  assert.equal(ST.clearSnare(b.st, 0), false, 'once');
+  storyFor(b, 6, 3);
+  assert.ok(!b.st.done.snares);
+  ST.clearSnare(b.st, 2);
+  storyFor(b, 9, 3);
+  assert.ok(b.st.done.snares);
+  // the woods
+  assert.ok(!b.R.allow.includes('giraffe'));
+  G.buyPlot(b.park, 'woods');
+  storyFor(b, 12, 3);
+  assert.ok(b.st.done.woods && b.R.allow.includes('giraffe'));
+  // save and back
+  b.st.choice = 'no';
+  const back = ST.storyFromSave(JSON.parse(JSON.stringify(ST.storyToSave(b.st))));
+  assert.equal(back.ch, 1); assert.deepEqual(Object.keys(back.done).sort(), Object.keys(b.st.done).sort());
+  assert.deepEqual(back.snares.map((s) => s.cleared), [true, true, true]); assert.equal(back.choice, 'no');
+  // junk is dropped
+  const junk = ST.storyFromSave({ ch: 99, done: ['nope', 'vet'], snares: [[1, 2, 1], 'x'], choice: 'maybe' });
+  assert.equal(junk.ch, ST.CHAPTERS.length); assert.deepEqual(Object.keys(junk.done), ['vet']); assert.equal(junk.snares.length, 1); assert.equal(junk.choice, null);
+});
+
+test('an older park catches up: what it has already done is ticked off quietly', () => {
+  const b = makeSandbox(24), R = RS.makeRescue(24, 0);
+  b.econ.visitorsTotal = 40;
+  const st = ST.catchUp(ST.makeStory(), { ...b, R, sky: skyAt(0, 1) });
+  assert.ok(st.done.vet && st.done.trough && st.done.visitors);
+  assert.equal(st.ch, 0, 'the story rescues are still to come');
+  assert.equal(st.events.length, 0, 'quietly');
+});
+
+test('the daily call: the same for everyone on a date, its kind from the weekday; a streak', () => {
+  const a = RS.dailyCall('2026-12-04', null), b = RS.dailyCall('2026-12-04', null);
+  assert.deepEqual(a, b);
+  assert.equal(a.daily, '2026-12-04');
+  assert.equal(a.type, DAILY.types[5]); // a Friday
+  // only species the story has opened up
+  for (const day of ['2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04']) assert.ok(['zebra', 'warthog'].includes(RS.dailyCall(day, ['zebra', 'warthog']).species));
+  assert.notDeepEqual(RS.dailyCall('2026-12-05', null), a);
+  const d = { last: '', streak: 0, best: 0 };
+  RS.dailyDone(d, '2026-12-04'); assert.equal(d.streak, 1);
+  RS.dailyDone(d, '2026-12-04'); assert.equal(d.streak, 1, 'once a day');
+  RS.dailyDone(d, '2026-12-05'); assert.equal(d.streak, 2);
+  RS.dailyDone(d, '2026-12-08'); assert.equal(d.streak, 1); assert.equal(d.best, 2);
+  // a daily call waits all day, through a decline
+  const R = RS.makeRescue(1, 0);
+  RS.offerCall(R, a, 0); RS.decline(R, 0);
+  assert.ok(R.call && R.call.daily && R.call.expires === Infinity);
+});
+
+test('hints come one at a time, each when it is wanted, and go once done', () => {
+  const b = storyPark(25), did = {}, seen = {};
+  const ctx = () => ({ ...b, sky: skyAt(0, 1), story: b.st, ui: { did } });
+  assert.equal(nextHint(seen, ctx()).id, 'look');
+  did.animal = true;
+  assert.equal(nextHint(seen, ctx()).id, 'trough');
+  assert.ok(seen.look);
+  for (const [x, y] of [[8, 16], [12, 16]]) G.place(b.park, 'trough', [{ x, y }]);
+  assert.equal(nextHint(seen, ctx()).id, 'speed');
+  seen.speed = 1; // put away
+  assert.equal(nextHint(seen, ctx()).id, 'vet', 'the ticket hint waits for visitors');
+  b.econ.visitorsTotal = 5;
+  assert.equal(nextHint(seen, ctx()).id, 'ticket');
+  assert.ok(HINTS.every((h) => h.text && h.who));
+});
+
+test('save v5: a v4 save loads with no story, seasons or daily, and owns all its land', () => {
+  const b = makeSandbox(26);
+  const mem = new Map(), storage = { getItem: (k) => mem.get(k) ?? null, setItem: (k, v) => mem.set(k, v) };
+  const park = G.parkToSave(b.park); delete park.land;
+  mem.set(S.SAVE_KEY, JSON.stringify({ v: 4, park, animals: [], time: 30, econ: null, staff: [], mode: 'park', rescue: null }));
+  const s = S.load(storage);
+  assert.equal(s.v, 5); assert.equal(s.story, null); assert.equal(s.seasons, null); assert.equal(s.daily, null);
+  assert.equal(G.parkFromSave(s.park).land.size, Object.keys(PLOTS).length);
+});
+
+test('Clear land: bushes, trees and boulders come off over a dragged area, at a price, and stay off', () => {
+  const park = G.makePark(7); park.money = 5000;
+  // a patch of the home plot with some scenery on it
+  let at = null;
+  for (let y = 2; y < park.h - 12 && !at; y++) for (let x = 2; x < 30 && !at; x++) {
+    const cells = G.areaCells({ x, y }, { x: x + 5, y: y + 5 });
+    if (cells.filter((c) => park.scen[G.idx(park, c.x, c.y)] && !park.build[G.idx(park, c.x, c.y)]).length >= 3) at = { x, y };
+  }
+  assert.ok(at, 'scenery to clear');
+  const cells = G.areaCells(at, { x: at.x + 5, y: at.y + 5 });
+  assert.equal(cells.length, 36);
+  assert.equal(G.areaCells({ x: 0, y: 0 }, { x: 40, y: 40 }).length, 12 * 12, 'an area is capped');
+  const wild = cells.filter((c) => park.scen[G.idx(park, c.x, c.y)] && !park.build[G.idx(park, c.x, c.y)]);
+  const cost = wild.reduce((s, c) => s + G.clearCost(park, c.x, c.y), 0);
+  const p = G.plan(park, 'clear', cells);
+  assert.equal(p.count, wild.length); assert.equal(p.cost, cost);
+  const before = park.scen.slice();
+  const r = G.place(park, 'clear', cells);
+  assert.equal(r.placed.length, wild.length); assert.equal(park.money, 5000 - cost);
+  for (const c of wild) assert.equal(park.scen[G.idx(park, c.x, c.y)], SC.NONE);
+  // now a fence goes where a bush was
+  assert.ok(G.canPlace(park, 'fence', wild[0].x, wild[0].y).ok);
+  // it stays cleared through a save
+  const back = G.parkFromSave(JSON.parse(JSON.stringify(G.parkToSave(park))));
+  for (const c of wild) assert.equal(back.scen[G.idx(back, c.x, c.y)], SC.NONE);
+  // and undo puts it all back, with the money
+  G.undo(park);
+  assert.deepEqual(park.scen, before); assert.equal(park.money, 5000); assert.equal(park.cleared.size, 0);
+  // not on land you don't own, and not with nothing there
+  G.startLand(park);
+  const east = [];
+  for (let y = 2; y < park.h - 2 && !east.length; y++) for (let x = 50; x < park.w - 2; x++) if (park.scen[G.idx(park, x, y)] && !park.build[G.idx(park, x, y)]) { east.push({ x, y }); break; }
+  assert.equal(G.canPlace(park, 'clear', east[0].x, east[0].y).why, 'Not your land yet');
+  assert.equal(G.canPlace(park, 'clear', G.START.lodge.x + 20, G.START.lodge.y + 20).ok && G.clearCost(park, G.START.lodge.x + 20, G.START.lodge.y + 20) === 0, false);
 });
