@@ -420,4 +420,4 @@ giving the owner the URL to try.
 | 2. The animals come alive | 2026-12-03 | #218 | (preview) | [/games/safari-rescue/next/](https://arcade.krishnabuilds.dev/games/safari-rescue/next/) |
 | 3. Visitors and money | 2026-12-03 | #219 | (preview) | [/games/safari-rescue/next/](https://arcade.krishnabuilds.dev/games/safari-rescue/next/) |
 | 4. Rescue missions, and the swap | 2026-12-03 | #220 | 1.93.0 | [/games/safari-rescue/](https://arcade.krishnabuilds.dev/games/safari-rescue/) |
-| 5. Story and progression | 2026-12-04 | #PRNUM | 1.94.0 | [/games/safari-rescue/](https://arcade.krishnabuilds.dev/games/safari-rescue/) |
+| 5. Story and progression | 2026-12-04 | #222 | 1.94.0 | [/games/safari-rescue/](https://arcade.krishnabuilds.dev/games/safari-rescue/) |
