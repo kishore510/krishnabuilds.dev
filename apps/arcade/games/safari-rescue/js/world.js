@@ -1,11 +1,11 @@
 // The live scene: camera, drawing order, the build ghost and the loupe,
 // the sky's light and weather, selection, problem pins and hit testing.
-import { TILE, B, SC, TOOLS, PAL, SPECIES, DAY_SECONDS, isFenceCode } from './data.js';
+import { TILE, B, SC, TOOLS, PAL, SPECIES, DAY_SECONDS, isFenceCode, PLOTS, PLOT_ORDER } from './data.js';
 import { idx, inMap, tileOf, plan, thingAt, growth } from './grid.js';
 import { problems } from './animals.js';
 import { toWorld, toScreen } from './camera.js';
 import { V, OUT, rrect, text, canvas, clamp, hash } from './gfx.js';
-import { drawGround, groundLevel, drawWaterGlints, drawTallGrass, drawHabitats, drawTrails, drawFence, drawTrough, drawScenery, drawPool, drawWallow, drawHay, drawBrowse, drawPlanted, drawShelter, drawRocks, drawLodge, drawGate, drawKiosk, drawToilets, drawBench, drawSign, drawDeck, drawVet, drawRanger, VET_YARD, TALLEST } from './scenery.js';
+import { drawGround, groundLevel, drawWaterGlints, drawTallGrass, drawHabitats, drawTrails, drawFence, drawTrough, drawScenery, drawPool, drawWallow, drawHay, drawBrowse, drawPlanted, drawShelter, drawRocks, drawLodge, drawGate, drawKiosk, drawToilets, drawBench, drawSign, drawDeck, drawVet, drawRanger, VET_YARD, TALLEST, drawUnowned, drawForSale, drawDrought } from './scenery.js';
 import { drawJeep } from './jeep.js';
 import { drawPerson, drawBubbles } from './people.js';
 import { START } from './grid.js';
@@ -19,6 +19,8 @@ export const S = {
   tool: null, ghost: null, // ghost: { tool, cells: plan cells, cost, finger: {x, y} screen }
   placing: null,           // { kind: 'arrive', species } or { kind: 'move', a }: the next tap on a habitat
   rescue: null,            // rescues.js: the call, the vet hut's patients, the book
+  wild: null,              // seasons.js: the migrating herd passing through
+  seasons: null,           // seasons.js: what has been announced
   home: null,              // the jeep driving a rescue home: { x, y, face, wheel, speed, ids }
 };
 
@@ -206,11 +208,13 @@ export function drawScene(dt) {
   c.save();
   c.translate(V.w / 2, V.h / 2); c.scale(cam.z, cam.z); c.translate(-cam.x, -cam.y);
   drawGround(c, park, view, groundLevel(cam.z, V.dpr));
+  drawDrought(c, park, sky.drought, V.t);
   // the wet season greens the grass up
   if (sky.green > 0.01) { c.fillStyle = `rgba(120,170,60,${(sky.green * 0.2).toFixed(3)})`; c.fillRect(view.x0, view.y0, view.x1 - view.x0, view.y1 - view.y0); }
   drawHabitats(c, park, view);
   drawWaterGlints(c, park, view, V.t);
   drawTrails(c, park, view);
+  drawUnowned(c, park, view);
   for (const o of park.objects.values()) if (FLAT[o.kind] && inView(o, view)) FLAT[o.kind](c, o, V.t);
   drawPlacing(c, view);
   drawGhostTiles(c);
@@ -241,6 +245,13 @@ export function drawScene(dt) {
   for (const o of park.objects.values()) if (o.kind === 'vet' && inView(o, view)) {
     patientsIn(o).forEach(({ a, x, y, k }) => list.push({ y: o.y * TILE + 5 + y / 100, draw: (c2) => drawPatient(c2, a, x, y, k, zt, sdt) }));
     list.push({ y: (o.y + o.h) * TILE - 1, draw: (c2) => drawVet(c2, o, V.t, 'front') });
+  }
+  for (const id of PLOT_ORDER) { const P = PLOTS[id]; if (P.sign && !park.land.has(id) && P.sign.x >= view.tx0 - 1 && P.sign.x <= view.tx1 + 1 && P.sign.y >= view.ty0 - 1 && P.sign.y <= view.ty1 + 2) list.push({ y: (P.sign.y + 0.8) * TILE, draw: (k) => drawForSale(k, P.sign.x, P.sign.y, P.cost, V.t) }); }
+  // the migration passing through, and anything else wild
+  if (S.wild) for (const a of S.wild) {
+    if (a.x < view.x0 - 60 || a.x > view.x1 + 60 || a.y < view.y0 - 10 || a.y > view.y1 + 110) continue;
+    list.push({ y: a.y, draw: (k) => drawAnimal(k, a, zt, sdt) });
+    if (sdt && a.speed > 30 && Math.random() < sdt * 6) dust(a.x - a.face * 8, a.y, a.face);
   }
   if (S.home) list.push({ y: S.home.y, draw: (c2) => drawJeep(c2, S.home, V.t, { scale: 0.72, cargo: true }) });
   // the gate, visitors and staff
@@ -304,7 +315,17 @@ function bubbles(c) {
 
 // ---------- problem pins ----------
 const PIN_COL = { vet: PAL.purple, water: PAL.water, food: PAL.ok, heat: '#f0a030', social: PAL.pink, bad: PAL.bad, story: PAL.purple, gold: '#d9a520' };
-export function refreshPins(simDt) { S.pins = problems(S.park, S.zoo, simDt, S.sky).concat(visitorPins(), rescuePins()); }
+export function refreshPins(simDt) { S.pins = problems(S.park, S.zoo, simDt, S.sky).concat(visitorPins(), rescuePins(), landPins(), S.extraPins || []); }
+// land for sale: a gold pin over each board
+function landPins() {
+  const out = [];
+  for (const id of PLOT_ORDER) {
+    const P = PLOTS[id];
+    if (!P.sign || S.park.land.has(id)) continue;
+    out.push({ id: `plot:${id}`, plot: id, obj: { x: P.sign.x, y: P.sign.y - 1, w: 1, h: 1, kind: 'sign' }, col: 'gold', glyph: 'coin', label: `For sale: ${P.name}`, key: 'plot' });
+  }
+  return out;
+}
 // a rescue call waiting (at the lodge) and patients ready to leave the vet hut
 function rescuePins() {
   const R = S.rescue, out = []; if (!R) return out;

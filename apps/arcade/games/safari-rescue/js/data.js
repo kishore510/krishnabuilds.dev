@@ -139,6 +139,29 @@ export const STORY_CALLS = [
   { type: 'mud', species: 'elephant', place: 'Kito Pan', far: false, name: 'Tembo', text: 'The pan at Kito is drying fast, and an elephant calf is stuck in the mud with no herd in sight.' },
 ];
 
+// ---------- land, seasons and the story (phase 5) ----------
+// The park is three plots. A new park owns Kopje Springs (west of the
+// river); the land across it is for sale. `sign` is where its For sale
+// board stands (a tile beside the trail). The woods have their own look
+// (fever trees and figs on lush grass) and are where giraffes thrive; the
+// hill has granite boulders on red earth.
+export const PLOTS = {
+  home:  { id: 'home',  name: 'Kopje Springs',   cost: 0,    look: 'plains', blurb: 'The sanctuary Old Joseph built: grassland, the waterhole and the lodge.' },
+  woods: { id: 'woods', name: 'Riverbank Woods', cost: 6000, look: 'woods',  sign: { x: 49, y: 23 }, blurb: 'Fever trees and wild figs along the far bank: tall browse, deep shade and green grass. Giraffes would thrive here.' },
+  hill:  { id: 'hill',  name: 'Kopje Hill',      cost: 4000, look: 'kopje',  sign: { x: 50, y: 32 }, blurb: 'Granite boulders on red earth south of the trail: rubbing rocks for rhinos and a view visitors love.' },
+};
+export const PLOT_ORDER = ['home', 'woods', 'hill'];
+export const PLOT_SPLIT = 26; // east of the river, rows above this are the woods, the rest the hill
+
+// The seasons' events. Days are days of the season (1-12).
+export const SEASONS = {
+  drought: { from: 4, to: 11, peak: [1, 0.8] }, // the waterhole shrinks over these days; peak: the first dry season, later ones
+  migration: { from: 4, to: 8, zebras: 12, elephants: 3, speed: 0.55, boost: 1.4 }, // wet season: a herd passes on open ground
+  rains: { dance: 6 },                           // seconds the animals frolic in the first rain
+};
+// the daily call: one a real day, its kind fixed by the weekday (Sunday first)
+export const DAILY = { types: ['track', 'fire', 'mud', 'track', 'fire', 'mud', 'track'], bonus: 300, after: 0.33 };
+
 export const SPEEDS = [0, 1, 2, 3];
 export const DAY_SECONDS = 150; // sim seconds per in-game day
 export const SEASON_DAYS = 12;  // a dry season, then a wet one, 12 days each

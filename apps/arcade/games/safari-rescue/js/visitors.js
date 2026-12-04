@@ -3,7 +3,7 @@
 // rest and find the loo, think out loud, and leave a review on the way out.
 // Pure: no DOM. The page draws them and turns `crowd.events` into sound
 // and sparkle.
-import { TILE, SPECIES, SPECIES_ORDER, VISITORS, APPEAL, SHOP, HOURS, DAY_SECONDS, B, SC } from './data.js';
+import { TILE, SPECIES, SPECIES_ORDER, VISITORS, APPEAL, SHOP, HOURS, DAY_SECONDS, B, SC, SEASONS } from './data.js';
 import { rng } from './grid.js';
 import { moodScore } from './animals.js';
 import { trailNet, field, neighbours, downhill, stepWalk, tileCentre } from './trails.js';
@@ -33,7 +33,7 @@ export function dailyArrivals(park, zoo, econ, sky) {
   const st = stars(econ), [lo, hi] = VISITORS.stars;
   const starF = lo + ((st - 1) / 4) * (hi - lo);
   const attract = clamp(0.5 + appeal / 12, 0.5, 2.2);
-  return VISITORS.base * starF * attract * (sky.wet ? VISITORS.season.wet : VISITORS.season.dry);
+  return VISITORS.base * starF * attract * (sky.wet ? VISITORS.season.wet : VISITORS.season.dry) * (sky.migration ? SEASONS.migration.boost : 1);
 }
 export const capacity = (park) => Math.min(VISITORS.max, Math.round(trailNet(park).tiles.length * VISITORS.perTrail));
 export const inPark = (crowd) => crowd.list.filter((v) => v.state !== 'gone' && v.state !== 'balk' && v.paid).length;

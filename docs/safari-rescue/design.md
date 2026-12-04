@@ -459,3 +459,102 @@ missions are this game's own mechanic.
 - **Save** is `v: 4`: `rescue` (seed, next call time, the waiting call,
   the ward with each patient's recovery, the book, counts). A `v: 3` save
   gets a fresh rescue state.
+
+## Phase 5 build notes
+
+What phase 5 added, and where it lives.
+
+- **Story** (`story.js`, pure; screens in `storyui.js`). The three people
+  (`CAST`: Neema, Dr. Amani Otieno, Old Joseph) are drawn with the visitor
+  and staff figure from `people.js`, head and shoulders on a warm card.
+  `CHAPTERS` holds each chapter's briefing, goals, end and (chapter 2) a
+  choice. A goal is either a check on the park (`check(ctx, st)`) with a
+  grant, or a story rescue (`call`), met once a page with its `storyId` is
+  in the story book. `after` gates a goal on others; story calls only come
+  once their goal is open, in open hours, never expire and survive a
+  decline. A failed story rescue is offered again 0.4 of a day later.
+  - Chapter 1, *The Dry Year*: a second trough or a pool ($400), 25
+    visitors ($300), a vet hut ($500), then the story calls in order: Red
+    Ridge (fire, warthogs), Thorn Gully (track, a zebra mare) and Kito Pan
+    (mud, the elephant calf, named Tembo), and the first rains ($500).
+  - Chapter 2, *After the Rains*: Tembo in a habitat with a strong fence,
+    water and shade ($600), 3.5 stars ($400), a ranger post with a ranger
+    hired ($500, which reveals three snares on open ground near the north
+    and east edges), the snares cleared ($600: tap a snare's pin; it needs
+    a ranger on staff), Riverbank Woods bought ($1,000 back as a fund
+    grant), then Fig Tree Bend (track, a giraffe) and Mbuni Plain (mud, far
+    out, a rhino calf named Shaba). The end asks whether Tembo goes with a
+    wild elephant family (a forced release, with a send-off) or stays.
+  - After chapter 2: free play, with a line saying more chapters are coming.
+  - Random calls stay off until Red Ridge is done, and only for species the
+    story has opened (`allowed`): zebras and warthogs, elephants after Kito
+    Pan, giraffes once the woods are bought, rhinos after Shaba.
+  - `stepStory` sets `R.storyMode`, `R.allow` and `R.random` at the top of
+    each step, from what was done before it, so a goal ticked off shows in
+    them a step later.
+  - Older saves: `catchUp` ticks off chapter 1's goals the park has already
+    met, quietly; a park that has met them all starts at chapter 2.
+  - Grants go in the accounts as a new income line, Grants.
+- **Speech card** (`#say`): story lines queue and move on by themselves
+  (3 s plus a little per character) or on a tap; under them sits at most one
+  tutorial hint with an ✕. **Goals chip** (`#goals`) under the money shows
+  `done/total` and the next goal; tap it for the chapter card. The chapter
+  card pauses the park while open.
+- **Tutorial** (`tutor.js`, pure): `HINTS` in order, each with `when` and
+  `done`; `nextHint` returns the first not seen, not done and wanted now.
+  Done or put away, a hint is seen for good (saved in the save's `hints`). The
+  `did` flags (tapped an animal, the lodge, a plot; sped up; opened the
+  goals or a tab) are set in `main.js`.
+- **Land** (`PLOTS`, `grid.js`): three plots. Kopje Springs (west of the
+  river, yours), Riverbank Woods (east of the river, north of
+  `PLOT_SPLIT`, $6,000) and Kopje Hill (east, south of it, $4,000).
+  `park.land` is the set owned; building on land you don't own is refused
+  ("Not your land yet"). A new park starts with Kopje Springs only; a park
+  from before phase 5 owns all three. Unowned land is hatched with a dashed
+  edge, with a For sale board and a coin pin; tap either, or the land, for
+  the plot card with a Buy button.
+  - Each plot has its own look, added on top of the generated park
+    (`plotLooks`, its own rng so older parks keep their layout): the woods
+    turn dry ground green and add fever trees, figs and bushes; the hill
+    is drier, with more rocks and a red-earth wash. Added scenery
+    (`park.extra`) never sits under a building from a save or inside a
+    habitat.
+  - Scope change: the second region's species is the giraffe (the woods
+    open giraffe rescues), not a sixth species. Kopje Hill is a third plot
+    with no species of its own: room to grow.
+- **Seasons** (`seasons.js`, pure; the levels come from `skyAt`):
+  - *Drought*: the dry season's `drought` rises from day 4 to day 11 of the
+    season (to 1 in the first dry season, 0.8 later). The waterhole dries
+    from its rim in tenths (`park.dried`): those tiles stop being drinking
+    spots, and the ground shows a cracked basin. A toast and a line from
+    Neema at 0.45.
+  - *Rains*: the first rain of each wet season sends the animals bolting
+    about playfully (`frolic`), with hearts, a toast and a fanfare. The
+    grass greens over the wet season's first three days (phase 1).
+  - *Migration*: on days 4-8 of a wet season, a wave of 12 zebras and an
+    elephant family (three and a calf) sets out mid-morning down a route of
+    open ground from the north edge to the south (`migrationRoute`, a
+    Dijkstra kept to a lane seven tiles in from the east edge, never
+    through water, fences or a habitat). They walk and graze; a pin leads
+    the camera to them. Visitors come 1.4x as often on those days. If
+    habitats close off every way through, the herds go round (a toast).
+- **Daily call** (`dailyCall`, `dailyDone` in `rescues.js`): once a real day
+  (the device's date), once the vet hut is built and, in the story, after
+  Red Ridge. The kind follows the weekday (`DAILY.types`) and the rest comes
+  from the date, so it is the same for everyone; if no species the park may
+  meet suits the weekday's kind, another kind is picked. It waits all day,
+  even if declined. Answering pays a $300 bonus and builds a streak (days
+  in a row), shown in the menu.
+- **Music** (`music.js`): Web Audio, scheduled a quarter second ahead each
+  frame. Voices: kalimba, warm pads, plucked bass, shaker, two hand drums
+  and a breathy flute. Dry season in A minor, wet in C major, night a soft
+  G at 70 bpm, a deep drought thins to pads, bass and a slow drum at 76 bpm;
+  the day plays at 88. Layers come in with how well the park is doing
+  (animals' mood and the stars): bass from 0.2, shaker from 0.4, drums from
+  0.55, the flute above 0.75 (and at dawn). Missions have a driving E
+  minor cue at 112. The menu's Music toggle saves with the settings.
+- **Save** is `v: 5`: `story`, `seasons` (which events were announced),
+  `daily` (last answered, offered, streak, best), and `park.land`. A v4
+  save gets `null` for all three and catches up (above).
+- **Test handle** additions: `ST`, `SE`, `story()`, `storyStep()`,
+  `today()`, `checkDaily()`, `tutor()`, `chapters()`.

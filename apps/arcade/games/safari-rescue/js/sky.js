@@ -1,7 +1,7 @@
 // The sky over the park: the clock, the season, each day's weather, and
 // what they do (heat for the animals, light, shadows, rain, cloud, wind).
 // Pure: everything follows from the sim time and the park's seed.
-import { DAY_SECONDS, SEASON_DAYS, START_TOD } from './data.js';
+import { DAY_SECONDS, SEASON_DAYS, START_TOD, SEASONS } from './data.js';
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
@@ -63,8 +63,13 @@ export function skyAt(time, seed = 1) {
   const tint = mixRgb(light, [light[0] * 0.8, light[1] * 0.83, light[2] * 0.9], clamp(grey / 0.3, 0, 1));
   // the wet season greens the grass up over its first days
   const green = c.season === 0 ? 0 : c.wet ? smooth(0, 3, c.dayOfSeason - 1 + tod) : 1 - smooth(0, 4, c.dayOfSeason - 1 + tod);
+  // the season's events (phase 5): the dry season's drought deepens over
+  // its middle days (hardest the first year); a migration passes in the wet
+  const D = SEASONS.drought, M = SEASONS.migration, ds = c.dayOfSeason - 1 + tod;
+  const drought = c.wet ? 0 : smooth(D.from - 1, D.to - 1, ds) * D.peak[c.season === 0 ? 0 : 1];
+  const migration = c.wet && c.dayOfSeason >= M.from && c.dayOfSeason <= M.to;
   return {
-    ...c, kind, name: W.name, heat, night, rain, cloud, wind: W.wind, shimmer: !!W.shimmer && up > 0.6,
+    ...c, kind, name: W.name, drought, migration, heat, night, rain, cloud, wind: W.wind, shimmer: !!W.shimmer && up > 0.6,
     sun, light: tint.map(Math.round), dusk, green: clamp(green, 0, 1), up,
     seasonName: c.wet ? 'Wet season' : 'Dry season',
     hour: (tod * 24),

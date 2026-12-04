@@ -127,3 +127,6 @@ export function engine(level) {
   eng.f.frequency.setTargetAtTime(300 + level * 700, t, 0.1);
   eng.g.gain.setTargetAtTime(0.05 + level * 0.05, t, 0.1);
 }
+
+// ---------- the music's way in (music.js) ----------
+export const audioNodes = () => (ac ? { ac, out } : null);

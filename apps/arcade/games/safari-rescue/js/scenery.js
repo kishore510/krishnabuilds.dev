@@ -1,7 +1,7 @@
 // The park's look: terrain pre-rendered into cached chunks (one set per zoom
 // level), and live drawing for what changes or moves: trails, fences,
 // troughs, trees, swaying grass and glinting water.
-import { TILE, T, SC, B, PAL, isFenceCode } from './data.js';
+import { TILE, T, SC, B, PAL, isFenceCode, PLOT_ORDER, PLOTS } from './data.js';
 import { idx, inMap, riverX, RIVER_HALF, START } from './grid.js';
 import { OUT, V, canvas, hash, ell, rrect } from './gfx.js';
 
@@ -32,6 +32,16 @@ function renderChunk(park, cx, cy, lvl) {
       const r = TILE * (0.72 + (v % 7) * 0.03);
       c.moveTo((x + 0.5) * TILE + r, (y + 0.5) * TILE);
       c.arc((x + 0.5) * TILE + ((v >> 3) % 5 - 2), (y + 0.5) * TILE + ((v >> 5) % 5 - 2), r, 0, Math.PI * 2);
+    }
+    c.fill();
+  }
+  // each plot's look: the woods are lush and green, the hill red earth
+  for (const [look, col] of [['woods', 'rgba(150,180,70,0.42)'], ['kopje', 'rgba(205,120,70,0.2)']]) {
+    c.fillStyle = col; c.beginPath();
+    for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
+      if (!inMap(park, x, y) || PLOTS[PLOT_ORDER[park.plot[idx(park, x, y)]]].look !== look) continue;
+      const v = park.variant[idx(park, x, y)], r = TILE * (0.66 + (v % 5) * 0.03);
+      c.moveTo((x + 0.5) * TILE + r, (y + 0.5) * TILE); c.arc((x + 0.5) * TILE, (y + 0.5) * TILE, r, 0, Math.PI * 2);
     }
     c.fill();
   }
@@ -95,12 +105,38 @@ export function drawGround(c, park, view, lvl) {
 }
 
 // ---------- live layers ----------
+// The drought: the waterhole's rim dries to cracked mud and the water
+// shrinks to a puddle in the middle (none at all at the worst).
+export function drawDrought(c, park, drought, t) {
+  if (drought < 0.02) return;
+  const wh = START.waterhole, cx = wh.cx * TILE, cy = wh.cy * TILE, rx = wh.rx * TILE, ry = wh.ry * TILE;
+  const left = Math.max(0, 1 - drought);
+  c.save();
+  c.beginPath(); c.ellipse(cx, cy, rx + 1, ry + 1, 0, 0, Math.PI * 2); c.fillStyle = '#c9a26a'; c.fill();
+  c.lineWidth = 2.6; c.strokeStyle = OUT; c.stroke();
+  // cracks in the drying mud
+  c.clip();
+  c.strokeStyle = 'rgba(122,84,48,0.75)'; c.lineWidth = 1.3; c.beginPath();
+  for (let k = 0; k < 34; k++) {
+    const a = hash(k * 13) * Math.PI * 2, d = 0.25 + hash(k * 7) * 0.8, x = cx + Math.cos(a) * rx * d, y = cy + Math.sin(a) * ry * d;
+    c.moveTo(x, y); c.lineTo(x + (hash(k * 3) - 0.5) * 22, y + (hash(k * 5) - 0.5) * 14); c.lineTo(x + (hash(k * 11) - 0.5) * 30, y + (hash(k * 17) - 0.5) * 20);
+  }
+  c.stroke();
+  // a darker damp ring where the water was lately
+  if (left > 0.02) {
+    c.beginPath(); c.ellipse(cx, cy, rx * Math.min(1, left + 0.18), ry * Math.min(1, left + 0.18), 0, 0, Math.PI * 2); c.fillStyle = '#9a6a3a'; c.fill();
+    c.beginPath(); c.ellipse(cx, cy, rx * left, ry * left, 0, 0, Math.PI * 2); c.fillStyle = PAL.water; c.fill(); c.lineWidth = 2.2; c.strokeStyle = OUT; c.stroke();
+    c.beginPath(); c.ellipse(cx + 3, cy + 2, rx * left * 0.6, ry * left * 0.5, 0, 0, Math.PI * 2); c.fillStyle = PAL.waterDeep; c.fill();
+    const g = (t * 0.4) % 1; c.strokeStyle = 'rgba(255,255,255,0.5)'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(cx - rx * left * 0.4, cy - ry * left * 0.2 + g * 4); c.lineTo(cx - rx * left * 0.15, cy - ry * left * 0.2 + g * 4); c.stroke();
+  }
+  c.restore();
+}
 export function drawWaterGlints(c, park, view, t) {
   c.strokeStyle = 'rgba(255,255,255,0.55)'; c.lineWidth = 1.6; c.lineCap = 'round';
   c.beginPath();
   for (let y = view.ty0; y <= view.ty1; y++) for (let x = view.tx0; x <= view.tx1; x++) {
     const i = idx(park, x, y);
-    if (park.terrain[i] !== T.WATER || park.build[i] === B.BRIDGE || park.variant[i] % 3) continue;
+    if (park.terrain[i] !== T.WATER || park.build[i] === B.BRIDGE || park.variant[i] % 3 || park.dried[i]) continue;
     const ph = (t * 0.35 + hash(i)) % 1, a = Math.sin(ph * Math.PI);
     if (a < 0.3) continue;
     const px = (x + 0.2 + hash(i + 3) * 0.6) * TILE, py = (y + 0.3 + ph * 0.4) * TILE;
@@ -143,6 +179,46 @@ export function drawHabitats(c, park, view) {
     c.rect(x * TILE, y * TILE, TILE + 0.3, TILE + 0.3);
   }
   c.fill();
+}
+
+// land you do not own yet: soft diagonal hatching and a dashed boundary
+let hatch = null;
+export function drawUnowned(c, park, view) {
+  if (park.land.size >= PLOT_ORDER.length) return;
+  if (!hatch) {
+    const k = canvas(24, 24), g = k.getContext('2d');
+    g.strokeStyle = 'rgba(42,15,44,0.16)'; g.lineWidth = 4;
+    g.beginPath(); for (let d = -24; d <= 48; d += 12) { g.moveTo(d, 0); g.lineTo(d - 24, 24); } g.stroke();
+    hatch = c.createPattern(k, 'repeat');
+  }
+  const mine = (x, y) => !inMap(park, x, y) || park.land.has(PLOT_ORDER[park.plot[idx(park, x, y)]]) || park.terrain[idx(park, x, y)] === T.WATER;
+  c.fillStyle = 'rgba(70,40,60,0.10)';
+  c.beginPath();
+  for (let y = view.ty0; y <= view.ty1; y++) for (let x = view.tx0; x <= view.tx1; x++) if (!mine(x, y)) c.rect(x * TILE, y * TILE, TILE + 0.3, TILE + 0.3);
+  c.fill(); c.fillStyle = hatch; c.fill();
+  // the edge between two plots (not along the river, which is edge enough)
+  c.save(); c.setLineDash([7, 6]); c.lineWidth = 2.4; c.strokeStyle = 'rgba(255,246,223,0.85)'; c.beginPath();
+  for (let y = view.ty0; y <= view.ty1; y++) for (let x = view.tx0; x <= view.tx1; x++) {
+    if (mine(x, y)) continue;
+    const p = park.plot[idx(park, x, y)];
+    if (inMap(park, x, y - 1) && park.plot[idx(park, x, y - 1)] !== p && park.terrain[idx(park, x, y - 1)] !== T.WATER) { c.moveTo(x * TILE, y * TILE); c.lineTo((x + 1) * TILE, y * TILE); }
+    if (inMap(park, x, y + 1) && park.plot[idx(park, x, y + 1)] !== p && park.terrain[idx(park, x, y + 1)] !== T.WATER) { c.moveTo(x * TILE, (y + 1) * TILE); c.lineTo((x + 1) * TILE, (y + 1) * TILE); }
+  }
+  c.stroke(); c.restore();
+}
+
+// a For sale board on a post
+export function drawForSale(c, x, y, cost, t) {
+  const bx = (x + 0.5) * TILE, by = (y + 0.8) * TILE, sw = V.calm ? 0 : Math.sin(t * 1.3) * 0.03;
+  ell(c, bx + 3, by + 1, 12, 3, 'rgba(42,15,44,0.2)');
+  c.save(); c.translate(bx, by);
+  c.fillStyle = PAL.woodDark; c.fillRect(-2, -30, 4, 30); c.lineWidth = 1.6; c.strokeStyle = OUT; c.strokeRect(-2, -30, 4, 30);
+  c.rotate(sw);
+  rrect(c, -22, -48, 44, 22, 4); c.fillStyle = '#fff6df'; c.fill(); c.lineWidth = 2; c.strokeStyle = OUT; c.stroke();
+  c.fillStyle = '#e0533d'; c.fillRect(-20, -46, 40, 7);
+  c.fillStyle = '#fff'; c.font = '900 6px system-ui, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('FOR SALE', 0, -42.3);
+  c.fillStyle = OUT; c.font = '900 8px system-ui, sans-serif'; c.fillText('$' + cost.toLocaleString('en-US'), 0, -32);
+  c.restore();
 }
 
 const isTrail = (park, x, y) => inMap(park, x, y) && (park.build[idx(park, x, y)] === B.PATH || park.build[idx(park, x, y)] === B.BRIDGE);
@@ -278,6 +354,30 @@ function acacia(v) {
     c.fillStyle = 'rgba(42,15,44,0.18)'; c.beginPath(); c.ellipse(lean, -40, 34, 4, 0, 0, Math.PI); c.fill();
   });
 }
+// the woods' trees: a fever tree (lime bark, airy crown) or a wild fig
+// (a broad, dense crown on a pale buttressed trunk)
+function woodTree(v) {
+  if (v % 2) return spr('fever' + (v % 6), 110, 110, 55, 100, (c) => {
+    const s = 0.9 + (v % 3) * 0.1; c.scale(s, s);
+    const br = () => { c.beginPath(); c.moveTo(0, 0); c.lineTo(1, -40); c.lineTo(-12, -62); c.moveTo(1, -40); c.lineTo(15, -66); c.moveTo(0, -30); c.lineTo(-18, -44); };
+    br(); c.lineWidth = 7; c.strokeStyle = OUT; c.stroke();
+    br(); c.lineWidth = 4; c.strokeStyle = '#c9d65a'; c.stroke();
+    const blob = (x, y, rx, ry, col) => { c.beginPath(); c.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); c.fillStyle = col; c.fill(); c.lineWidth = 2; c.strokeStyle = OUT; c.stroke(); };
+    blob(-16, -66, 17, 8, '#6f9a36'); blob(16, -70, 19, 8.5, '#6f9a36'); blob(-20, -46, 12, 6, '#6f9a36'); blob(0, -78, 15, 7, '#8fbf4a');
+    c.fillStyle = '#b8d86a'; for (const [x, y] of [[-18, -69], [13, -73], [-2, -81]]) { c.beginPath(); c.ellipse(x, y, 7, 2.4, 0, 0, Math.PI * 2); c.fill(); }
+  });
+  return spr('fig' + (v % 6), 120, 100, 60, 90, (c) => {
+    const s = 0.9 + (v % 3) * 0.1; c.scale(s, s);
+    c.beginPath(); c.moveTo(-9, 0); c.quadraticCurveTo(-4, -8, -4, -26); c.lineTo(5, -26); c.quadraticCurveTo(5, -8, 11, 0); c.closePath();
+    c.fillStyle = '#b4a690'; c.fill(); c.lineWidth = 2.2; c.strokeStyle = OUT; c.stroke();
+    c.beginPath(); c.moveTo(1, -2); c.lineTo(1, -22); c.lineWidth = 1.2; c.strokeStyle = '#8a7c66'; c.stroke();
+    const blob = (x, y, r, col, lw) => { c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fillStyle = col; c.fill(); if (lw) { c.lineWidth = lw; c.strokeStyle = OUT; c.stroke(); } };
+    for (const [x, y, r] of [[-24, -38, 15], [22, -38, 16], [-12, -52, 17], [12, -54, 18], [0, -40, 18]]) blob(x, y, r, '#3f6a24', 2.2);
+    for (const [x, y, r] of [[-12, -54, 13], [12, -56, 13], [0, -44, 13], [-22, -40, 10], [21, -40, 10]]) blob(x, y, r, PAL.leaf);
+    for (const [x, y, r] of [[-14, -59, 6], [9, -61, 7], [-1, -49, 5]]) blob(x, y, r, PAL.leafMid);
+    c.fillStyle = '#d9a548'; for (const [x, y] of [[-6, -46], [14, -48], [-18, -42], [4, -58]]) { c.beginPath(); c.arc(x, y, 1.6, 0, Math.PI * 2); c.fill(); }
+  });
+}
 function bush(v) {
   return spr('bush' + (v % 4), 40, 30, 20, 24, (c) => {
     const s = 0.85 + (v % 4) * 0.08; c.scale(s, s);
@@ -313,7 +413,7 @@ export function drawScenery(c, park, x, y, t, calm) {
   const bx = (x + 0.5) * TILE, by = (y + 0.75) * TILE;
   let sp;
   if (s === SC.TREE) {
-    sp = acacia(v);
+    sp = PLOTS[PLOT_ORDER[park.plot?.[i] || 0]].look === 'woods' && park.extra?.[i] ? woodTree(v) : acacia(v);
     const sh = sunShadow(2.2);
     c.fillStyle = shade(sh.a * 0.85); c.beginPath(); c.ellipse(bx + 6 + sh.dx, by + 2, 36 + Math.abs(sh.dx) * 0.3, 9, 0, 0, Math.PI * 2); c.fill();
     const sway = calm ? 0 : Math.sin(t * 0.9 + v) * 0.012;

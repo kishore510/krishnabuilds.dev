@@ -1317,8 +1317,8 @@ preview at `next/`; phase 4 (1.93.0) swapped it in for the old lane-dodge
 game, and `_redirects` sends `next/` to it. It is in GAMES under Strategy.
 
 - **Landscape** because it is a map you pan across; **no levels**: one park
-  that grows, with rescues (phase 4) and chapters (phase 5) as the reason
-  back. Missions are driven with a floating thumb stick on the left and one
+  that grows, with rescues (phase 4), two story chapters, land to buy,
+  seasonal events and a daily call (phase 5) as the reason back. Missions are driven with a floating thumb stick on the left and one
   action button on the right, which needs the wide screen too.
 - **Files (`js/`):** `data.js` (tables, `SPECIES`, `NEEDS`), `grid.js`
   (tiles, placement, undo, habitats; pure), `animals.js` (the five
@@ -1329,16 +1329,22 @@ game, and `_redirects` sends `next/` to it. It is in GAMES under Strategy.
   `beasts.js` (picks the rig to draw), `trails.js` (the trail network and
   walking it; pure), `visitors.js`, `staff.js`, `economy.js` (the crowd,
   the crew and the books; pure), `sandbox.js` (ready-made habitats and the
-  sandbox park; pure), `rescues.js` (calls, the vet hut's patients,
-  recovery, release, the story book; pure), `mission.js` (the jeep and the
-  three rescue missions; pure), `people.js` (drawing visitors and staff),
-  `jeep.js`, `missionview.js` (the mission screen), `rescueui.js` (banner,
-  briefing, result, story book, send-off), `scenery.js`, `world.js`, `fx.js`,
-  `audio.js` (incl. ambience), `ui.js`, `main.js`. Same no-build ES
+  sandbox park; pure), `rescues.js` (calls, the daily call, the vet hut's
+  patients, recovery, release, the story book; pure), `mission.js` (the
+  jeep and the three rescue missions; pure), `story.js` (the chapters, their
+  goals, grants and story calls, the cast; pure), `seasons.js` (drought,
+  first rains, the migration; pure), `tutor.js` (the hints; pure),
+  `people.js` (drawing visitors, staff and the cast), `jeep.js`,
+  `missionview.js` (the mission screen), `rescueui.js` (banner, briefing,
+  result, story book, send-off), `storyui.js` (speech card, goals chip,
+  chapter card), `music.js` (the synthesised score), `scenery.js`,
+  `world.js`, `fx.js`, `audio.js` (incl. ambience), `ui.js`, `main.js`. Same no-build ES
   module layout as Drumfront. Build notes per phase in
   `docs/safari-rescue/design.md`.
-- **Storage:** `localStorage` `safariSanctuarySave`, versioned (`v`), with
-  `migrate()` in `save.js`; old `safariRescueBest_*` keys are ignored.
+- **Storage:** `localStorage` `safariSanctuarySave`, versioned (`v`, now
+  5), with `migrate()` in `save.js`; old `safariRescueBest_*` keys are
+  ignored. A park from before phase 5 owns all its land and catches up on
+  chapter 1 (`story.js` `catchUp`).
 - **Testing:** `node --test scripts/safari-rescue.test.mjs` (in the
   package's test script). The care bot `scripts/safari-rescue-bot.mjs`
   builds habitats for every species and runs them for game days, cared for
@@ -1351,8 +1357,9 @@ game, and `_redirects` sends `next/` to it. It is in GAMES under Strategy.
   `ghost`, `select`, `setTab`, `lookAt`, `step`, `setTime`, `arrive`,
   `move`, `refill`, `newSandbox`, `hire`, `act`, `V3` (visitors.js), `St`
   (staff.js), `E` (economy.js), `RS` (rescues.js), `MV` (the mission
-  view), `call()` (bring the next call in now), `openCall`, `rescueAct`
-  and more. Nothing in the game uses it.
+  view), `call()` (bring the next call in now), `openCall`, `rescueAct`,
+  `ST` (story.js), `SE` (seasons.js), `story()`, `storyStep()`,
+  `checkDaily()`, `tutor()`, `chapters()` and more. Nothing in the game uses it.
 - **Chrome:** `data-fullscreen="landscape"`, `data-guide="off"`, an upright
   `#rotateHint` start screen; `body.playing` and `kbSetChromeHidden(true)`
   once started.

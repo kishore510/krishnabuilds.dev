@@ -7,10 +7,10 @@ import { moodScore } from './animals.js';
 
 // ledger lines, in the order the Money tab lists them
 export const LINES = {
-  tickets: 'Tickets', kiosk: 'Kiosk sales', donations: 'Donations',
-  build: 'Building', stock: 'Kiosk stock', wages: 'Wages', care: 'Animal care', feed: 'Feed', upkeep: 'Upkeep', repair: 'Repairs', rescue: 'Rescues', transfer: 'Transfers', interest: 'Loan interest', loan: 'Loans',
+  tickets: 'Tickets', kiosk: 'Kiosk sales', donations: 'Donations', grants: 'Grants',
+  build: 'Building', land: 'Land', stock: 'Kiosk stock', wages: 'Wages', care: 'Animal care', feed: 'Feed', upkeep: 'Upkeep', repair: 'Repairs', rescue: 'Rescues', transfer: 'Transfers', interest: 'Loan interest', loan: 'Loans',
 };
-export const INCOME = ['tickets', 'kiosk', 'donations'];
+export const INCOME = ['tickets', 'kiosk', 'donations', 'grants'];
 const blank = () => Object.fromEntries(Object.keys(LINES).map((k) => [k, 0]));
 
 export function makeEcon() {

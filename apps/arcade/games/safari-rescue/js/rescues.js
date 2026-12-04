@@ -3,7 +3,7 @@
 // releasing them to the wild, and the rescue story book (one page per
 // animal brought home). Pure: no DOM. The missions themselves are in
 // mission.js.
-import { RESCUE, MISSIONS, PLACES, STORY_CALLS, SPECIES, DAY_SECONDS, START_TOD, MAX_ANIMALS } from './data.js';
+import { RESCUE, MISSIONS, PLACES, STORY_CALLS, SPECIES, DAY_SECONDS, START_TOD, MAX_ANIMALS, DAILY } from './data.js';
 import { rng, habitatInfo, center } from './grid.js';
 import { newAnimal } from './animals.js';
 import { book, addFame, stars } from './economy.js';
@@ -15,7 +15,9 @@ const todOf = (time) => { const c = time / DAY + START_TOD; return c - Math.floo
 const dayOf = (time) => Math.floor(time / DAY + START_TOD) + 1;
 
 export function makeRescue(seed = 7, time = 0) {
-  const R = { seed, r: rng(seed), next: 0, call: null, active: null, ward: [], book: [], seq: 0, calls: 0, saved: 0, released: 0, events: [], readyIds: new Set() };
+  // storyMode: story.js offers the story's calls (random ones only once
+  // `random` is set); allow: the species random calls may be about
+  const R = { seed, r: rng(seed), next: 0, call: null, active: null, ward: [], book: [], seq: 0, calls: 0, saved: 0, released: 0, events: [], readyIds: new Set(), storyMode: false, random: true, allow: null };
   // the first call comes the first morning (or soon, in a park already going)
   const d = dayOf(time), first = timeAt(d, RESCUE.first);
   R.next = first > time ? first : time + DAY * 0.15;
@@ -31,21 +33,55 @@ export const room = (zoo, R) => MAX_ANIMALS - zoo.animals.length - R.ward.length
 
 // ---------- calls ----------
 const pick = (r, list) => list[(r() * list.length) | 0];
+// a random call's kind and species, from the species the park may meet
+export function randomCall(r, allow, type) {
+  const ok = (t) => MISSIONS[t].species.filter((sp) => !allow || allow.includes(sp));
+  const types = Object.keys(MISSIONS).filter((t) => ok(t).length);
+  if (!types.includes(type)) type = pick(r, types.length ? types : Object.keys(MISSIONS));
+  const list = ok(type).length ? ok(type) : MISSIONS[type].species;
+  const species = pick(r, list), place = pick(r, PLACES);
+  return { type, species, place, far: r() < 0.4, text: callText(type, species, place, r) };
+}
 function makeCall(R, time) {
   const r = R.r, n = R.calls;
-  let c;
-  if (n < STORY_CALLS.length) c = { ...STORY_CALLS[n], story: true };
-  else {
-    const type = pick(r, Object.keys(MISSIONS));
-    const species = pick(r, MISSIONS[type].species);
-    const place = pick(r, PLACES);
-    c = { type, species, place, far: r() < 0.4, text: callText(type, species, place, r) };
-  }
+  const c = !R.storyMode && n < STORY_CALLS.length ? { ...STORY_CALLS[n], story: true } : randomCall(r, R.allow);
+  return dressCall(R, c, time);
+}
+// cost, id, expiry and a seed for a call
+function dressCall(R, c, time) {
+  const r = R.r;
   const [lo, hi] = RESCUE.cost[c.far ? 'far' : 'near'];
   return {
     id: ++R.seq, ...c, cost: Math.round((lo + r() * (hi - lo)) / 10) * 10, made: time,
-    expires: c.story ? Infinity : time + RESCUE.expires * DAY, seed: (r() * 1e9) | 0,
+    expires: c.story || c.daily ? Infinity : time + RESCUE.expires * DAY, seed: (r() * 1e9) | 0,
   };
+}
+// ---------- the daily call ----------
+// One call a real day, the same for everyone: its kind follows the weekday
+// and the rest comes from the date. dateKey is 'YYYY-MM-DD'.
+export function dateSeed(dateKey) { let h = 2166136261; for (const ch of dateKey) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+export function dailyCall(dateKey, allow) {
+  const seed = dateSeed(dateKey), r = rng(seed);
+  const [y, m, d] = dateKey.split('-').map(Number), weekday = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+  const c = randomCall(r, allow, DAILY.types[weekday]);
+  return { ...c, daily: dateKey, seed: (seed % 1e9) | 0, text: c.text };
+}
+// a streak of days answered: yesterday's keeps it going
+export function dailyDone(daily, dateKey) {
+  const prev = new Date(Date.parse(dateKey + 'T12:00:00Z') - 864e5).toISOString().slice(0, 10);
+  if (daily.last === dateKey) return daily;
+  daily.streak = daily.last === prev ? daily.streak + 1 : 1;
+  daily.best = Math.max(daily.best || 0, daily.streak); daily.last = dateKey;
+  return daily;
+}
+// The story (story.js) or the daily call puts its own call on the radio.
+export function offerCall(R, c, time) {
+  if (R.call || R.active) return null;
+  R.call = dressCall(R, c, time);
+  if (c.seed) R.call.seed = c.seed;
+  R.calls++;
+  R.events.push({ kind: 'call', call: R.call });
+  return R.call;
 }
 function callText(type, species, place, r) {
   const sp = SPECIES[species];
@@ -74,7 +110,7 @@ export const homeSize = (call) => (call.type === 'fire' ? 3 : 1);
 // while; the vet hut's patients recover; very sick animals in the park are
 // taken in. Events: { kind: 'call' | 'expired' | 'ready' | 'admit', ... }.
 export function stepRescue(R, park, zoo, crew, econ, dt, time) {
-  if (!R.call && !R.active && time >= R.next) {
+  if (!R.call && !R.active && time >= R.next && (!R.storyMode || R.random)) {
     const tod = todOf(time);
     if (tod >= RESCUE.hours[0] && tod <= RESCUE.hours[1]) { R.call = makeCall(R, time); R.calls++; R.events.push({ kind: 'call', call: R.call }); }
     else R.next = time + Math.min(DAY * 0.1, DAY * ((RESCUE.hours[0] - tod + 1) % 1));
@@ -128,7 +164,7 @@ export function accept(R, park, zoo, econ) {
 }
 export function decline(R, time) {
   const c = R.call; if (!c) return;
-  if (c.story) { c.expires = Infinity; return; } // a story call stays until you go
+  if (c.story || c.daily) { c.expires = Infinity; return; } // a story call (or today's) stays until you go
   R.call = null; R.next = time + gap(R);
 }
 
@@ -147,7 +183,7 @@ export function finish(R, zoo, econ, park, out, time) {
   const donation = Math.round((lo + (hi - lo) * ((st - 1) / 4) * (0.5 + q * 0.5)) / 10) * 10;
   book(econ, park, 'donations', donation);
   addFame(econ, RESCUE.fame.rescue);
-  const page = { id: R.book.length + 1, type: c.type, place: c.place, species: c.species, day: dayOf(time), line: out.line || '', ids: [], names: [], status: 'ward', note: '' };
+  const page = { id: R.book.length + 1, storyId: c.storyId || '', daily: !!c.daily, type: c.type, place: c.place, species: c.species, day: dayOf(time), line: out.line || '', ids: [], names: [], status: 'ward', note: '' };
   const patients = [];
   let mum = null;
   for (const h of out.home.slice(0, Math.max(0, room(zoo, R)))) {
@@ -201,8 +237,9 @@ export function placePatient(R, zoo, park, a, region, time) {
   return group;
 }
 // Release to the wild: from the vet hut or a habitat, with any calves.
-export function release(R, zoo, econ, a, day) {
-  if (cannotRelease(a, R)) return null;
+// `force`: the story lets an orphan go with a wild family (Tembo's choice)
+export function release(R, zoo, econ, a, day, force = false) {
+  if (!force && cannotRelease(a, R)) return null;
   const from = a.ward ? R.ward : zoo.animals;
   const group = withCalves(from, a);
   for (const b of group) {
@@ -227,6 +264,7 @@ export function rescueToSave(R) {
     // a call out on a mission when the page closed comes back as a waiting call
     seed: R.seed, next: Math.round(R.next), call: callToSave(R.call || R.active),
     ward: R.ward.map(animalToSave), book: R.book.map((p) => ({ ...p })), seq: R.seq, calls: R.calls, saved: R.saved, released: R.released,
+    storyMode: R.storyMode, random: R.random, allow: R.allow,
   };
 }
 const num = (v, d, lo = -1e12, hi = 1e12) => (Number.isFinite(v) ? Math.max(lo, Math.min(hi, v)) : d);
@@ -238,12 +276,14 @@ export function rescueFromSave(s, zoo, time = 0) {
   R.seq = num(s.seq, 0, 0, 1e9) | 0; R.calls = num(s.calls, 0, 0, 1e6) | 0;
   R.r = rng(R.seed + R.calls * 7919 + 1); // carry on with fresh calls
   R.saved = num(s.saved, 0, 0, 1e6) | 0; R.released = num(s.released, 0, 0, 1e6) | 0;
+  R.storyMode = !!s.storyMode; R.random = s.random !== false;
+  R.allow = Array.isArray(s.allow) ? s.allow.filter((sp) => SPECIES[sp]) : null;
   const c = s.call;
   if (c && MISSIONS[c.type] && SPECIES[c.species] && typeof c.place === 'string') {
-    R.call = { id: num(c.id, ++R.seq) | 0, type: c.type, species: c.species, place: c.place.slice(0, 30), far: !!c.far, story: !!c.story, name: typeof c.name === 'string' ? c.name.slice(0, 20) : undefined, text: String(c.text || '').slice(0, 200), cost: num(c.cost, 200, 0, 5000), made: num(c.made, time), expires: c.expires === -1 || c.story ? Infinity : num(c.expires, time + DAY / 2), seed: num(c.seed, 1) | 0 };
+    R.call = { id: num(c.id, ++R.seq) | 0, type: c.type, species: c.species, place: c.place.slice(0, 30), far: !!c.far, story: !!c.story, daily: typeof c.daily === 'string' ? c.daily.slice(0, 12) : undefined, storyId: typeof c.storyId === 'string' ? c.storyId.slice(0, 20) : undefined, name: typeof c.name === 'string' ? c.name.slice(0, 20) : undefined, text: String(c.text || '').slice(0, 200), cost: num(c.cost, 200, 0, 5000), made: num(c.made, time), expires: c.expires === -1 || c.story || c.daily ? Infinity : num(c.expires, time + DAY / 2), seed: num(c.seed, 1) | 0 };
   }
   R.book = Array.isArray(s.book) ? s.book.filter((p) => p && MISSIONS[p.type] && SPECIES[p.species]).slice(0, 200).map((p, k) => ({
-    id: num(p.id, k + 1) | 0, type: p.type, place: String(p.place || '').slice(0, 30), species: p.species, day: num(p.day, 1, 1, 1e6) | 0, line: String(p.line || '').slice(0, 200),
+    id: num(p.id, k + 1) | 0, storyId: typeof p.storyId === 'string' ? p.storyId.slice(0, 20) : '', daily: !!p.daily, type: p.type, place: String(p.place || '').slice(0, 30), species: p.species, day: num(p.day, 1, 1, 1e6) | 0, line: String(p.line || '').slice(0, 200),
     ids: Array.isArray(p.ids) ? p.ids.filter(Number.isInteger) : [], names: Array.isArray(p.names) ? p.names.map((x) => String(x).slice(0, 20)) : [],
     status: ['ward', 'home', 'released', 'gone'].includes(p.status) ? p.status : 'home', note: String(p.note || '').slice(0, 60), calf: !!p.calf,
   })) : [];
