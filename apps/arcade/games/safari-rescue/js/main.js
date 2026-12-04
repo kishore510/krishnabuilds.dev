@@ -397,6 +397,8 @@ UI.onRemove = (sel) => {
   FX.puff(c.x, c.y + 6, 10); FX.pop(c.x, c.y, `+$${r.refund}`, '#7fc24a'); A.sfx.thud();
   select(null); afterChange();
 };
+// clear one bush, tree or boulder from its card
+UI.onClear = (sel) => { commit('clear', [{ x: sel.x, y: sel.y }]); select(null); };
 UI.onUndo = () => {
   const r = G.undo(S.park, animalTiles());
   if (!r.ok) { A.sfx.no(); toast(r.why, true); return; }
@@ -621,13 +623,13 @@ function arrived(patients, vet) {
 function commit(tool, cells) {
   const r = G.place(S.park, tool, cells, animalTiles());
   S.ghost = null;
-  if (!r.placed.length) { A.sfx.no(); toast(r.why || 'Can\'t build there', true); return; }
+  if (!r.placed.length) { A.sfx.no(); toast(/^A (tree|bush|boulder)$/.test(r.why) ? `${r.why} in the way: clear it with Clear land (Build › Trails & fences), or tap it` : r.why || 'Can\'t build there', true, 3000); return; }
   E.note(S.econ, 'build', -r.cost);
   const t = TOOLS[tool];
   for (const c of r.placed) { const p = G.center(c.x + (t.w - 1) / 2, c.y + (t.h - 1) / 2); FX.puff(p.x, p.y + 8, t.obj ? 12 : 5); }
   const last = r.placed[r.placed.length - 1], lp = G.center(last.x + (t.w - 1) / 2, last.y);
   FX.pop(lp.x, lp.y, `−$${r.cost}`, '#ffb4a6');
-  if (t.group === 'water' && tool !== 'hay' && tool !== 'browse') { FX.sparkle(lp.x, lp.y, 8); A.sfx.splash(); } else if (t.line && tool !== 'path') A.sfx.fence(); else A.sfx.place();
+  if (t.clear) A.sfx.thud(); else if (t.group === 'water' && tool !== 'hay' && tool !== 'browse') { FX.sparkle(lp.x, lp.y, 8); A.sfx.splash(); } else if (t.line && tool !== 'path') A.sfx.fence(); else A.sfx.place();
   // building close by startles the animals there
   const mid = G.center(r.placed[0].x, r.placed[0].y);
   const spooked = Z.startle(S.park, S.zoo, mid.x, mid.y, 3 * TILE);
@@ -644,6 +646,7 @@ const tileAtScreen = (p) => { const w = toWorld(S.cam, V.w, V.h, p.x, p.y); retu
 function toolCells(tool, a, b) {
   const t = TOOLS[tool];
   if (t.line) return G.lineCells(a, b);
+  if (t.area) return G.areaCells(a, b);
   return [{ x: b.x - Math.floor((t.w - 1) / 2), y: b.y }];
 }
 function startPinch() {
@@ -764,7 +767,7 @@ function endTray(e, cancelled) {
   if (!g.moved) {
     // a tap on a piece arms it (or puts it away)
     S.tool = S.tool === g.tool ? null : g.tool; S.ghost = null; refreshTray(); A.sfx.tap();
-    if (S.tool) toast(`${TOOLS[S.tool].name}: drag on the map to build · two fingers to move`, false, 2400);
+    if (S.tool) toast(`${TOOLS[S.tool].name}: ${TOOLS[S.tool].clear ? "drag over bushes, trees and boulders to clear them" : "drag on the map to build"} · two fingers to move`, false, 2400);
     return;
   }
   const over = !cancelled && g.p && document.elementFromPoint(g.p.x, g.p.y) === cv;

@@ -1,6 +1,6 @@
 // The park's tile grid: terrain, scenery, what you have built, the placement
 // rules, undo, and which tiles make up each fenced habitat. Pure: no DOM.
-import { TILE, MAP_W, MAP_H, T, SC, B, TOOLS, REMOVE_REFUND, START_MONEY, isFenceCode, isTrailCode, FENCE_KIND, PLOTS, PLOT_ORDER, PLOT_SPLIT } from './data.js';
+import { TILE, MAP_W, MAP_H, T, SC, B, TOOLS, REMOVE_REFUND, CLEAR_COST, AREA_MAX, START_MONEY, isFenceCode, isTrailCode, FENCE_KIND, PLOTS, PLOT_ORDER, PLOT_SPLIT } from './data.js';
 
 const LINE_CODES = [B.PATH, B.FENCE, B.STRONG, B.TALL];
 const CODE_TOOL = { [B.PATH]: 'path', [B.FENCE]: 'fence', [B.STRONG]: 'strong', [B.TALL]: 'tall' };
@@ -59,6 +59,7 @@ export function makePark(seed = 1) {
     regions: null,
     plot: new Uint8Array(n),  // which plot each tile is in (an index into PLOT_ORDER)
     extra: new Uint8Array(n), // scenery that the plots' looks added (phase 5)
+    cleared: new Set(), // tiles whose scenery was cleared by hand (saved)
     dried: new Uint8Array(n), // waterhole tiles dried out in the drought (seasons.js)
     land: new Set(PLOT_ORDER), // plots owned; a story park starts with home only (startLand)
   };
@@ -215,9 +216,19 @@ function around(park, x, y, w, h, diag, test) {
 }
 export const touchesTrail = (park, x, y, w, h) => around(park, x, y, w, h, false, (i) => isTrailCode(park.build[i]));
 // `rules` false skips what only matters when building by hand (a save being restored)
+// what clearing a tile costs (0: nothing to clear)
+export const clearCost = (park, x, y) => (inMap(park, x, y) ? CLEAR_COST[park.scen[idx(park, x, y)]] || 0 : 0);
 export function canPlace(park, toolId, x, y, money = park.money, rules = true) {
   const t = TOOLS[toolId];
   if (!t || (t.fixed && rules)) return { ok: false, why: 'Unknown' };
+  if (t.clear) {
+    if (!inMap(park, x, y)) return { ok: false, why: 'Off the map' };
+    const cost = clearCost(park, x, y);
+    if (!cost || park.build[idx(park, x, y)]) return { ok: false, why: 'Nothing to clear' };
+    if (rules && !owns(park, x, y)) return { ok: false, why: 'Not your land yet' };
+    if (money < cost) return { ok: false, why: 'Not enough money' };
+    return { ok: true, why: '' };
+  }
   for (let yy = y; yy < y + t.h; yy++) for (let xx = x; xx < x + t.w; xx++) {
     if (!inMap(park, xx, yy)) return { ok: false, why: 'Off the map' };
     const i = idx(park, xx, yy);
@@ -243,6 +254,14 @@ export function lineCells(a, b) {
   return out;
 }
 
+// The tiles of a dragged rectangle from a to b, at most AREA_MAX a side.
+export function areaCells(a, b) {
+  const sx = Math.sign(b.x - a.x) || 1, sy = Math.sign(b.y - a.y) || 1, out = [];
+  const nx = Math.min(AREA_MAX, Math.abs(b.x - a.x) + 1), ny = Math.min(AREA_MAX, Math.abs(b.y - a.y) + 1);
+  for (let j = 0; j < ny; j++) for (let k = 0; k < nx; k++) out.push({ x: a.x + k * sx, y: a.y + j * sy });
+  return out;
+}
+
 // Which tiles would place, and what it costs, without changing anything.
 export function plan(park, toolId, cells) {
   const t = TOOLS[toolId], res = [];
@@ -251,7 +270,7 @@ export function plan(park, toolId, cells) {
   for (const c of cells) {
     let ok = canPlace(park, toolId, c.x, c.y, money);
     if (ok.ok) for (let yy = c.y; yy < c.y + t.h; yy++) for (let xx = c.x; xx < c.x + t.w; xx++) if (taken.has(yy * park.w + xx)) ok = { ok: false, why: 'Overlaps' };
-    if (ok.ok) { money -= t.cost; for (let yy = c.y; yy < c.y + t.h; yy++) for (let xx = c.x; xx < c.x + t.w; xx++) taken.add(yy * park.w + xx); }
+    if (ok.ok) { money -= t.clear ? clearCost(park, c.x, c.y) : t.cost; for (let yy = c.y; yy < c.y + t.h; yy++) for (let xx = c.x; xx < c.x + t.w; xx++) taken.add(yy * park.w + xx); }
     res.push({ x: c.x, y: c.y, ok: ok.ok, why: ok.why });
   }
   return { cells: res, cost: park.money - money, count: res.filter((c) => c.ok).length };
@@ -263,7 +282,8 @@ export function place(park, toolId, cells, animalTiles = []) {
   const done = [];
   for (const c of p.cells) {
     if (!c.ok) continue;
-    if (t.obj) { const o = addObject(park, toolId, c.x, c.y); done.push({ x: c.x, y: c.y, id: o.id }); }
+    if (t.clear) { const i = idx(park, c.x, c.y); done.push({ x: c.x, y: c.y, scen: park.scen[i], extra: park.extra[i] }); park.scen[i] = SC.NONE; park.extra[i] = 0; park.cleared.add(i); }
+    else if (t.obj) { const o = addObject(park, toolId, c.x, c.y); done.push({ x: c.x, y: c.y, id: o.id }); }
     else { park.build[idx(park, c.x, c.y)] = t.code; done.push({ x: c.x, y: c.y }); }
   }
   if (!done.length) return { placed: [], cost: 0, why: p.cells.find((c) => !c.ok)?.why || 'Nothing to place' };
@@ -324,7 +344,8 @@ export function undo(park, animalTiles = []) {
       if (letsOut(park, () => cells.forEach((i) => { park.build[i] = B.NONE; }), () => cells.forEach((i) => { park.build[i] = code; }), animalTiles)) return { ok: false, why: 'The animals would get out' };
     }
     for (const c of a.cells) {
-      if (c.id) dropObject(park, park.objects.get(c.id)); else { park.build[idx(park, c.x, c.y)] = B.NONE; park.wear[idx(park, c.x, c.y)] = 0; }
+      if (TOOLS[a.tool].clear) { if (!park.build[idx(park, c.x, c.y)]) { park.scen[idx(park, c.x, c.y)] = c.scen; park.extra[idx(park, c.x, c.y)] = c.extra; park.cleared.delete(idx(park, c.x, c.y)); } }
+      else if (c.id) dropObject(park, park.objects.get(c.id)); else { park.build[idx(park, c.x, c.y)] = B.NONE; park.wear[idx(park, c.x, c.y)] = 0; }
     }
     park.money += a.cost;
   } else {
@@ -433,7 +454,7 @@ export function parkToSave(park) {
   const wear = [];
   for (let i = 0; i < park.wear.length; i++) if (park.wear[i] > 0.005 && isFenceCode(park.build[i])) wear.push(i, Math.round(park.wear[i] * 100));
   return {
-    seed: park.seed, money: park.money, builds, wear, land: [...park.land],
+    seed: park.seed, money: park.money, builds, wear, land: [...park.land], cleared: [...park.cleared],
     objects: [...park.objects.values()].map((o) => {
       const s = { id: o.id, kind: o.kind, x: o.x, y: o.y };
       if (o.fill != null) s.fill = +o.fill.toFixed(3);
@@ -463,6 +484,7 @@ export function parkFromSave(s) {
       addObject(park, o.kind, o.x, o.y, o.id, extra);
     }
   }
+  for (const i of Array.isArray(s.cleared) ? s.cleared : []) if (Number.isInteger(i) && i >= 0 && i < park.scen.length && park.scen[i]) { park.scen[i] = SC.NONE; park.extra[i] = 0; park.cleared.add(i); }
   if (!lodgeOf(park)) placeLodge(park); // saves from before phase 3 had none
   const w = Array.isArray(s.wear) ? s.wear : [];
   for (let k = 0; k + 1 < w.length; k += 2) { const i = w[k]; if (Number.isInteger(i) && i >= 0 && i < park.wear.length && isFenceCode(park.build[i])) park.wear[i] = Math.max(0, Math.min(1, w[k + 1] / 100)); }

@@ -1003,3 +1003,39 @@ test('save v5: a v4 save loads with no story, seasons or daily, and owns all its
   assert.equal(s.v, 5); assert.equal(s.story, null); assert.equal(s.seasons, null); assert.equal(s.daily, null);
   assert.equal(G.parkFromSave(s.park).land.size, Object.keys(PLOTS).length);
 });
+
+test('Clear land: bushes, trees and boulders come off over a dragged area, at a price, and stay off', () => {
+  const park = G.makePark(7); park.money = 5000;
+  // a patch of the home plot with some scenery on it
+  let at = null;
+  for (let y = 2; y < park.h - 12 && !at; y++) for (let x = 2; x < 30 && !at; x++) {
+    const cells = G.areaCells({ x, y }, { x: x + 5, y: y + 5 });
+    if (cells.filter((c) => park.scen[G.idx(park, c.x, c.y)] && !park.build[G.idx(park, c.x, c.y)]).length >= 3) at = { x, y };
+  }
+  assert.ok(at, 'scenery to clear');
+  const cells = G.areaCells(at, { x: at.x + 5, y: at.y + 5 });
+  assert.equal(cells.length, 36);
+  assert.equal(G.areaCells({ x: 0, y: 0 }, { x: 40, y: 40 }).length, 12 * 12, 'an area is capped');
+  const wild = cells.filter((c) => park.scen[G.idx(park, c.x, c.y)] && !park.build[G.idx(park, c.x, c.y)]);
+  const cost = wild.reduce((s, c) => s + G.clearCost(park, c.x, c.y), 0);
+  const p = G.plan(park, 'clear', cells);
+  assert.equal(p.count, wild.length); assert.equal(p.cost, cost);
+  const before = park.scen.slice();
+  const r = G.place(park, 'clear', cells);
+  assert.equal(r.placed.length, wild.length); assert.equal(park.money, 5000 - cost);
+  for (const c of wild) assert.equal(park.scen[G.idx(park, c.x, c.y)], SC.NONE);
+  // now a fence goes where a bush was
+  assert.ok(G.canPlace(park, 'fence', wild[0].x, wild[0].y).ok);
+  // it stays cleared through a save
+  const back = G.parkFromSave(JSON.parse(JSON.stringify(G.parkToSave(park))));
+  for (const c of wild) assert.equal(back.scen[G.idx(back, c.x, c.y)], SC.NONE);
+  // and undo puts it all back, with the money
+  G.undo(park);
+  assert.deepEqual(park.scen, before); assert.equal(park.money, 5000); assert.equal(park.cleared.size, 0);
+  // not on land you don't own, and not with nothing there
+  G.startLand(park);
+  const east = [];
+  for (let y = 2; y < park.h - 2 && !east.length; y++) for (let x = 50; x < park.w - 2; x++) if (park.scen[G.idx(park, x, y)] && !park.build[G.idx(park, x, y)]) { east.push({ x, y }); break; }
+  assert.equal(G.canPlace(park, 'clear', east[0].x, east[0].y).why, 'Not your land yet');
+  assert.equal(G.canPlace(park, 'clear', G.START.lodge.x + 20, G.START.lodge.y + 20).ok && G.clearCost(park, G.START.lodge.x + 20, G.START.lodge.y + 20) === 0, false);
+});

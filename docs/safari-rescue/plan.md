@@ -402,6 +402,9 @@ giving the owner the URL to try.
   - The music was checked for notes being scheduled and the toggle, not
     for balance against the sound effects on a phone speaker: worth a
     listen in phase 6, with the rain and engine sounds.
+  - Clear land (added at the owner's request) costs $10-60 an item; check
+    in phase 6 that clearing isn't a cheap way round where scenery is meant
+    to matter (trees are shade inside habitats).
   - Snares need a ranger on staff to clear (a toast says so otherwise).
     Tembo leaving is a forced release; with Tembo gone, chapter 2's goal
     text still names him in the goals list (only seen if a player looks

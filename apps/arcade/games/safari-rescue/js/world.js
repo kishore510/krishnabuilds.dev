@@ -52,6 +52,8 @@ function drawGhostTiles(c) {
     if (ok.length) drawTrails(c, S.park, { tx0: 0, ty0: 0, tx1: -2, ty1: -2 }, ok);
   }
   for (const cell of g.cells) {
+    // clearing an area: tiles with nothing on them are only outlined
+    if (t.clear && !cell.ok && cell.why === 'Nothing to clear') { c.strokeStyle = 'rgba(255,246,223,0.5)'; c.lineWidth = 1.5; rrect(c, cell.x * TILE + 3, cell.y * TILE + 3, TILE - 6, TILE - 6, 5); c.stroke(); continue; }
     c.fillStyle = cell.ok ? 'rgba(127,194,74,0.32)' : 'rgba(224,83,61,0.45)';
     c.strokeStyle = cell.ok ? '#3f7a1e' : '#a8261a';
     c.lineWidth = 2;

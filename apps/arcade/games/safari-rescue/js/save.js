@@ -45,7 +45,7 @@ export function validate(s) {
   if (!park || !Number.isInteger(park.seed) || !Array.isArray(park.builds)) return null;
   return {
     v: SAVE_VERSION,
-    park: { seed: park.seed, money: num(park.money, 0), ...(Array.isArray(park.land) ? { land: park.land.filter((x) => typeof x === 'string') } : {}), builds: park.builds.filter(Number.isInteger), wear: Array.isArray(park.wear) ? park.wear.filter(Number.isInteger) : [], objects: Array.isArray(park.objects) ? park.objects.filter((o) => o && Number.isInteger(o.x) && Number.isInteger(o.y) && typeof o.kind === 'string') : [] },
+    park: { seed: park.seed, money: num(park.money, 0), ...(Array.isArray(park.land) ? { land: park.land.filter((x) => typeof x === 'string') } : {}), builds: park.builds.filter(Number.isInteger), wear: Array.isArray(park.wear) ? park.wear.filter(Number.isInteger) : [], cleared: Array.isArray(park.cleared) ? park.cleared.filter(Number.isInteger) : [], objects: Array.isArray(park.objects) ? park.objects.filter((o) => o && Number.isInteger(o.x) && Number.isInteger(o.y) && typeof o.kind === 'string') : [] },
     animals: Array.isArray(s.animals) ? s.animals.filter((a) => a && Number.isFinite(a.x) && Number.isFinite(a.y) && typeof a.name === 'string' && typeof a.species === 'string' && Number.isInteger(a.id))
       .map((a) => ({ ...a, ...Object.fromEntries(['hunger', 'thirst', 'shade', 'space', 'company', 'health'].map((k) => [k, Math.min(1, Math.max(0, num(a[k], 1)))])) })) : [],
     time: Math.max(0, num(s.time, 0)),

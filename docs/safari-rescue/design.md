@@ -553,6 +553,14 @@ What phase 5 added, and where it lives.
   (animals' mood and the stars): bass from 0.2, shaker from 0.4, drums from
   0.55, the flute above 0.75 (and at dawn). Missions have a driving E
   minor cue at 112. The menu's Music toggle saves with the settings.
+- **Clear land** (owner's request): a tool on the Trails & fences page.
+  Drag over an area (up to `AREA_MAX`, 12 tiles a side) to clear the
+  bushes ($10), trees ($40) and boulders ($60) on land you own
+  (`CLEAR_COST`); tiles with nothing on them are only outlined. A single
+  bush, tree or boulder can also be cleared from its card. One drag is one
+  undo step, which puts them back. Cleared tiles are saved
+  (`park.cleared`), since scenery is otherwise made again from the seed.
+  Trying to build on scenery says how to clear it.
 - **Save** is `v: 5`: `story`, `seasons` (which events were announced),
   `daily` (last answered, offered, streak, best), and `park.land`. A v4
   save gets `null` for all three and catches up (above).
