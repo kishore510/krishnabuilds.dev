@@ -84,6 +84,7 @@ export const VISITORS = {
   grumble: 25,            // above this ticket price they grumble anyway
   rates: { hunger: 0.012, thirst: 0.016, bladder: 0.011, energy: 0.008 }, // per sim second
   want: 0.6,              // a need above this sends them looking
+  variety: { first: 1.3, repeat: 0.45 }, // a first sighting of a species lifts the day this much more; each repeat of it less
 };
 export const APPEAL = { medium: 1, high: 1.5, 'very high': 2 };
 export const SHOP = {
@@ -93,17 +94,19 @@ export const SHOP = {
 export const TICKET = { price: 18, min: 5, max: 40 };
 // wages a day; `job` says what they do
 export const STAFF = {
-  keeper: { id: 'keeper', name: 'Keeper', plural: 'Keepers', wage: 60, job: 'Fills the feeders and keeps the animals company.' },
-  vet:    { id: 'vet',    name: 'Vet',    plural: 'Vets',    wage: 110, job: 'Treats animals that are unwell.' },
-  ranger: { id: 'ranger', name: 'Ranger', plural: 'Rangers', wage: 80, job: 'Patrols the trails and mends worn fences.' },
-  guide:  { id: 'guide',  name: 'Guide',  plural: 'Guides',  wage: 70, job: 'Walks the trails with visitors: better sightings, better reviews.' },
+  keeper: { id: 'keeper', name: 'Keeper', plural: 'Keepers', wage: 80, job: 'Fills the feeders and keeps the animals company.' },
+  vet:    { id: 'vet',    name: 'Vet',    plural: 'Vets',    wage: 140, job: 'Treats animals that are unwell.' },
+  ranger: { id: 'ranger', name: 'Ranger', plural: 'Rangers', wage: 100, job: 'Patrols the trails and mends worn fences.' },
+  guide:  { id: 'guide',  name: 'Guide',  plural: 'Guides',  wage: 90, job: 'Walks the trails with visitors: better sightings, better reviews.' },
 };
 export const STAFF_ORDER = ['keeper', 'vet', 'ranger', 'guide'];
 export const STAFF_NAMES = ['Asha', 'Baraka', 'Chiku', 'Daudi', 'Eshe', 'Faraji', 'Gathoni', 'Hamisi', 'Imara', 'Jelani', 'Kamaria', 'Lemayian', 'Makena', 'Njeri', 'Otieno', 'Pendo', 'Rehema', 'Saitoti', 'Wanjiru', 'Zawadi'];
 export const MAX_STAFF = 12;
 export const ECON = {
-  upkeep: 0.01,          // of what is built, a day
-  care: { zebra: 4, warthog: 2, giraffe: 8, rhino: 10, elephant: 16 }, // food and care a day per animal (calves half)
+  upkeep: 0.02,          // of what is built, a day
+  care: { zebra: 10, warthog: 5, giraffe: 20, rhino: 25, elephant: 40 }, // food and care a day per animal (calves half), in the park or the vet hut
+  // reputation drifts each evening towards (welfare - 0.6) x slope, less `sick` for each unwell animal, within lo..hi
+  rep: { lo: -0.8, hi: 0.3, slope: 1.2, sick: 0.08 },
   loan: { size: 5000, rate: 0.08, max: 2 }, // interest a season, charged daily
   // a transfer from another sanctuary: company for a lonely group (new animals come from rescues)
   transfer: { zebra: 1200, warthog: 600, giraffe: 3000, rhino: 4000, elephant: 5000 },
@@ -123,8 +126,9 @@ export const RESCUE = {
   hours: [0.32, 0.66],    // calls come in between these times of day
   expires: 0.5,           // days a call waits before another team takes it (story calls wait)
   cost: { near: [150, 250], far: [300, 400] },
-  donation: [200, 1500],  // after a rescue, by the star rating
-  fame: { rescue: 0.1, release: 0.18, max: 0.6, decay: 0.97, admit: -0.05 }, // star-rating lift, decays a little each evening
+  donation: [150, 900],   // after a rescue, by the star rating
+  fame: { rescue: 0.08, release: 0.15, max: 0.5, decay: 0.92, admit: -0.05 }, // star-rating lift, decays a little each evening
+  storyGap: 1.2,          // days between one story rescue coming home and the next story call
   heal: { fire: 2, track: 3, mud: 3, sick: 2 }, // days in the vet hut (half speed with no vet on staff)
   admit: 0.05,            // an animal this unwell in the park is taken to the vet hut
   release: { orphan: false, rhino: false }, // orphan calves and rhinos stay (too young; too precious)

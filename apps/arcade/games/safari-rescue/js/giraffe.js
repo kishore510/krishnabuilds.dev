@@ -190,5 +190,5 @@ export const ART = {
     c.beginPath(); c.moveTo(b.x, b.y); c.quadraticCurveTo(b.x + Math.cos(headA) * 3, b.y + 2, e.x, e.y);
     c.lineWidth = 2.3; c.strokeStyle = OUT; c.stroke(); c.lineWidth = 1.3; c.strokeStyle = '#4a2a5a'; c.stroke();
   },
-  portrait: { w: 70, h: 112, dx: -2, calf: 1.3 },
+  portrait: { w: 70, h: 112, dx: -2, calf: 1.3, fit: 0.8 },
 };

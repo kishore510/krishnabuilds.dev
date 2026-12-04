@@ -156,5 +156,5 @@ export const ART = {
     // grazing: the square lip sweeps the grass in slow side steps
     if (a.state === 'graze') pose.head += Math.sin(t * 1.4 + a.seed) * 0.05;
   },
-  portrait: { w: 86, h: 58, dx: 4, calf: 1.35 },
+  portrait: { w: 94, h: 60, dx: 7, calf: 1.3 },
 };

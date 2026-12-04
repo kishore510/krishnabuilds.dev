@@ -149,5 +149,5 @@ export const ART = {
   },
   beforeHead(c, H) { drawTusk(c, H, true); },
   afterHead(c, H) { drawTusk(c, H, false); },
-  portrait: { w: 46, h: 38, dx: 2, calf: 1.4 },
+  portrait: { w: 56, h: 40, dx: 7, calf: 1.25 },
 };

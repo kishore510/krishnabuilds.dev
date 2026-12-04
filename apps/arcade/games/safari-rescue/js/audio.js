@@ -2,14 +2,17 @@
 // savanna's ambience (wind, rain, water, birds by day and at dawn, cicadas in
 // the heat, crickets and frogs at night). Music arrives in a later phase.
 let ac = null, out = null, muted = false;
+// the master level (phase 6: balanced in headless Chromium so the player's
+// actions peak well above the music, and loud enough for a phone speaker)
+const MASTER = 0.8;
 
 export function initAudio() {
   if (ac) { if (ac.state === 'suspended') ac.resume(); return; }
   const C = window.AudioContext || window.webkitAudioContext;
   if (!C) return;
-  ac = new C(); out = ac.createGain(); out.gain.value = muted ? 0 : 0.5; out.connect(ac.destination);
+  ac = new C(); out = ac.createGain(); out.gain.value = muted ? 0 : MASTER; out.connect(ac.destination);
 }
-export function setMuted(m) { muted = m; if (out) out.gain.value = m ? 0 : 0.5; }
+export function setMuted(m) { muted = m; if (out) out.gain.value = m ? 0 : MASTER; }
 
 function tone(f0, f1, dur, type = 'sine', vol = 0.3, delay = 0) {
   if (!ac || muted) return;
@@ -32,12 +35,12 @@ export const sfx = {
   open: () => { tone(520, 780, 0.09, 'triangle', 0.14); },
   place: () => { noise(0.12, 600, 0.3); tone(180, 90, 0.14, 'sine', 0.35); },
   fence: () => { noise(0.08, 1400, 0.22); tone(320, 200, 0.08, 'square', 0.06); },
-  coin: () => { tone(1320, 1320, 0.07, 'square', 0.06); tone(1760, 1760, 0.12, 'square', 0.06, 0.06); },
+  coin: () => { tone(1320, 1320, 0.07, 'square', 0.09); tone(1760, 1760, 0.12, 'square', 0.09, 0.06); },
   undo: () => { tone(700, 300, 0.16, 'triangle', 0.16); },
   no: () => { tone(200, 150, 0.16, 'square', 0.1); },
   splash: () => { noise(0.3, 900, 0.25); tone(600, 1200, 0.12, 'sine', 0.08, 0.05); },
   whinny: () => { // the zebra's bark: a quick yipping bray
-    for (let i = 0; i < 4; i++) tone(620 - i * 40, 420 - i * 30, 0.09, 'sawtooth', 0.05, i * 0.1);
+    for (let i = 0; i < 4; i++) tone(620 - i * 40, 420 - i * 30, 0.09, 'sawtooth', 0.08, i * 0.1);
   },
   trumpet: () => { // an elephant: a brassy rising blare with a wobble
     if (!ac || muted) return;
@@ -52,7 +55,7 @@ export const sfx = {
     for (const x of [o, o2, lfo]) { x.start(t); x.stop(t + 0.85); }
   },
   snort: () => { noise(0.18, 500, 0.22); noise(0.12, 300, 0.15, 0.2); },             // a giraffe's snort
-  grunt: () => { for (let i = 0; i < 3; i++) tone(120 + i * 6, 90, 0.08, 'square', 0.06, i * 0.13); }, // warthog
+  grunt: () => { for (let i = 0; i < 3; i++) tone(120 + i * 6, 90, 0.08, 'square', 0.09, i * 0.13); }, // warthog
   huff: () => { noise(0.3, 220, 0.3); tone(90, 60, 0.25, 'sine', 0.2); },               // a rhino's huffing snort
   thud: () => { noise(0.25, 180, 0.35); },
 };
@@ -103,7 +106,7 @@ export function slip() { noise(0.25, 1800, 0.25); tone(500, 120, 0.3, 'sawtooth'
 export function dart() { noise(0.08, 3000, 0.2); tone(1200, 600, 0.12, 'triangle', 0.08); }
 export function bump() { noise(0.12, 260, 0.3); tone(110, 70, 0.12, 'sine', 0.2); }
 // the radio crackles and two tones sound: a rescue call
-export function radio() { noise(0.35, 2600, 0.12); tone(880, 880, 0.12, 'square', 0.06, 0.3); tone(660, 660, 0.18, 'square', 0.06, 0.45); }
+export function radio() { noise(0.35, 2600, 0.16); tone(880, 880, 0.12, 'square', 0.09, 0.3); tone(660, 660, 0.18, 'square', 0.09, 0.45); }
 // a rescue lands: a bright little fanfare
 export function fanfare() {
   const notes = [523, 659, 784, 1047, 784, 1047];

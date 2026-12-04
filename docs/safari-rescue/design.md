@@ -570,3 +570,75 @@ What phase 5 added, and where it lives.
   save gets `null` for all three and catches up (above).
 - **Test handle** additions: `ST`, `SE`, `story()`, `storyStep()`,
   `today()`, `checkDaily()`, `tutor()`, `chapters()`.
+
+## Phase 6 build notes
+
+Balance and polish, measured with bots and screenshots.
+
+- **Season bot** (`scripts/safari-rescue-seasons.mjs`): `runSeasons({ days,
+  seed, style, switchAt })` starts a new story park and steps everything
+  `tick()` in `main.js` does (animals, crew, crowd, rescues, seasons,
+  story, books), with a scripted player deciding every few sim seconds.
+  Missions are played by the pilot's autopilot. `good` builds the second
+  trough, kiosk, loos, benches, sign, deck and vet hut, hires a keeper
+  (later a vet, a guide, a second keeper, a ranger), prices the ticket one
+  under what visitors think fair, answers affordable calls, builds each
+  rescued species a proper habitat (or releases what it cannot house),
+  clears the snares and buys the woods. `careless` charges $28, builds the
+  vet hut late and nothing else, hires nobody and puts every patient in the
+  zebras' habitat. `node --no-warnings scripts/safari-rescue-seasons.mjs
+  24 1` prints a line a day for good, careless and careless-then-good.
+- **What it showed, and what changed.** Before: a good park was at 4.5
+  stars with six zebras, made $1,000-2,000 a day and finished chapter 2 in
+  one day (the story calls came back to back); a careless park still made
+  money. Changes (all in `data.js` unless named):
+  - Costs: upkeep 2% of what is built a day (was 1%); care zebra $10,
+    warthog $5, giraffe $20, rhino $25, elephant $40 (was 4/2/8/10/16);
+    wages keeper $80, vet $140, ranger $100, guide $90 (was 60/110/80/70).
+    Patients in the vet hut now cost their care too (`careOf(zoo, ward)`,
+    `stepEcon(..., ward)`).
+  - Rating: reputation is capped at +0.3 (`ECON.rep`, was +0.5) with a
+    gentler slope; fame per rescue 0.08, per release 0.15, at most 0.5,
+    fading 8% each evening (was 0.1, 0.18, 0.6, 3%). Donations $150-900
+    (was $200-1,500).
+  - Visitors like variety (`VISITORS.variety`): a first sighting of a
+    species lifts their day 1.3x, each repeat of a species they have seen
+    less (1 / (1 + 0.45 per repeat)). A one-species park reviews about 3.5;
+    a varied one with a deck and a guide about 4.2.
+  - Story calls wait `RESCUE.storyGap` (1.2 days) after the last story
+    rescue comes home (`story.js`).
+- **Where it landed** (seeds 1-4, 24 days): a good park sits at 4.1-4.4
+  stars, nets about $500-1,000 a day in season 1 and $900-1,500 with more
+  species, never borrows, and has Tembo by day 4 and chapter 1 done at the
+  rains. A careless one falls to about 2.4 stars, loses $100-170 a day by
+  the end and is stuck in chapter 1. Careless until day 13 then good, it
+  is back over 4 stars within three days and making money again. The
+  tests run seeds 1 and 2.
+- **Accessibility.** Every pin kind has its own glyph (drop, leaf, sun,
+  squeeze arrows for cramped, heart for lonely, cross, fence, radio, coin,
+  house for ready to go, chevrons for the migration, a wire noose for a
+  snare, a queue, a bench, WC) and its label; danger pins (`col: 'bad'`)
+  have a diamond head instead of a round one, so urgency never rests on
+  colour. Every font under 11 px is `max(10px, ...)`, since the UI scale
+  falls to 0.85 on small phones.
+- **Layout fixes from screenshots** (915 x 412, 844 x 390, 1180 x 820, every
+  screen): the call banner and toasts centre on the open map between an
+  open panel (`body.paneling`) and an open card, so they never cover them
+  or the zoom buttons; mission toasts sit under the hint card; the tray's
+  pictures sit in the flow above their names; card titles keep clear of
+  the close button; the title card keeps clear of the arcade's pill (its
+  intro line hides on short screens). Portraits: `fit` on the giraffe's
+  portrait box keeps its head in frame; the warthog's and rhino's boxes
+  are wider, so tusks and horns stay in.
+- **Performance.** With 40 animals and about 125 visitors, the game's own
+  script takes 1.8-4.6 ms a frame in headless Chromium at 2x (the rest
+  there is software rasterising, which a phone's GPU does). Zoomed out
+  under `FAR_ZOOM` (0.55), people are drawn as a few rectangles
+  (`farPerson` in `people.js`).
+- **Sound.** Measured with an analyser on the master bus in headless
+  Chromium: the music peaked as high as a tap and above the coin and the
+  zebra's call. Master is now 0.8 (was 0.5), the music bus 0.15 (was
+  0.28), and the coin, radio, zebra and warthog calls are louder. The
+  player's actions now peak at 0.07-0.32 against the music's quiet bed.
+- **Calm effects** already covered shake, particles, sway, pin bobbing,
+  rain density and shimmer; no change was needed.

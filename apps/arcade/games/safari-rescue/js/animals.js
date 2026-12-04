@@ -583,7 +583,7 @@ export function problems(park, zoo, dt, sky) {
   const out = [], seen = new Set();
   const PIN = {
     thirst: { col: 'water', label: 'thirsty', glyph: 'drop' }, hunger: { col: 'food', label: 'hungry', glyph: 'leaf' },
-    shade: { col: 'heat', label: 'too hot', glyph: 'sun' }, space: { col: 'social', label: 'cramped', glyph: 'fence' },
+    shade: { col: 'heat', label: 'too hot', glyph: 'sun' }, space: { col: 'social', label: 'cramped', glyph: 'squeeze' },
     company: { col: 'social', label: 'lonely', glyph: 'heart' }, health: { col: 'bad', label: 'unwell', glyph: 'cross' },
   };
   for (const [reg, h] of zoo.hab) {

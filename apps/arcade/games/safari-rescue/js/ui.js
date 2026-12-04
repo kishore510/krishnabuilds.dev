@@ -70,6 +70,7 @@ export function setTab(tab, keep) {
   p.classList.remove('show'); $('tray').classList.remove('show');
   if (UI.tab !== 'build' && S.tool) UI.onTool?.(null);
   document.body.classList.toggle('building', UI.tab === 'build');
+  document.body.classList.toggle('paneling', !!UI.tab && UI.tab !== 'build');
   if (!UI.tab) return;
   if (UI.tab === 'build') { buildTray(); $('tray').classList.add('show'); return; }
   p.innerHTML = panelHtml(UI.tab);
@@ -207,7 +208,7 @@ export function refreshPanel() {
     set('todaynet', `Today so far: ${signed(netOf(e.day))}${e.lastDay ? ` · yesterday ${signed(netOf(e.lastDay.lines))}` : ''}`);
     set('seasonname', `${S.sky.seasonName}, day ${S.sky.dayOfSeason} of 12`);
     set('ledger', ledgerRows(e.season), true);
-    const c = dailyCosts(S.park, S.zoo, S.crew, e);
+    const c = dailyCosts(S.park, S.zoo, S.crew, e, S.rescue.ward);
     set('bills', Object.entries(c).filter(([, v]) => v).map(([k, v]) => `<span>${LINES[k]}</span><b class="out">${money(-v)}</b>`).join('') + `<span class="tot">Each evening</span><b class="tot out">${money(-Object.values(c).reduce((a, b) => a + b, 0))}</b>`, true);
     set('price:snack', money(e.prices.snack)); set('price:drink', money(e.prices.drink));
     set('loans', e.loans ? `You owe ${money(e.loans * ECON.loan.size)} (${e.loans} loan${e.loans > 1 ? 's' : ''}).` : 'No loans.');

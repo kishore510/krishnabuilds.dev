@@ -1314,7 +1314,8 @@ Safari Rescue (`games/safari-rescue/`) is a wildlife sanctuary sim, built
 in six phases from `docs/safari-rescue/plan.md` (design and per-phase build
 notes in `docs/safari-rescue/design.md`). Phases 1-3 were an unlisted
 preview at `next/`; phase 4 (1.93.0) swapped it in for the old lane-dodge
-game, and `_redirects` sends `next/` to it. It is in GAMES under Strategy.
+game, and `_redirects` sends `next/` to it. It is in GAMES under Strategy. Phase 6 (1.95.0), balance
+and polish, finished the rebuild.
 
 - **Landscape** because it is a map you pan across; **no levels**: one park
   that grows, with rescues (phase 4), two story chapters, land to buy,
@@ -1352,7 +1353,11 @@ game, and `_redirects` sends `next/` to it. It is in GAMES under Strategy.
   [seed]`; the tests use its `run()`, and its `runPark()` runs a whole
   park with visitors, staff and money). `scripts/safari-rescue-pilot.mjs`
   plays missions (`autopilot`, `idle`) for the tests, and loads in the page
-  for screenshots. `window.safari` exposes `S`, `G`,
+  for screenshots. The season bot `scripts/safari-rescue-seasons.mjs`
+  (`runSeasons`) plays a new story park for whole seasons as a good or a
+  careless player and is how the economy was tuned (design.md's "Phase 6
+  build notes"); re-run it after changing any number in `data.js`.
+  `window.safari` exposes `S`, `G`,
   `Z` (animals.js), `skyAt`, `start`, `place`, `undo`, `remove`, `setTool`,
   `ghost`, `select`, `setTab`, `lookAt`, `step`, `setTime`, `arrive`,
   `move`, `refill`, `newSandbox`, `hire`, `act`, `V3` (visitors.js), `St`
