@@ -73,6 +73,7 @@ games/air-hockey/index.html   — Air Hockey (canvas, drag-controlled mallet vs.
 games/jungle-runner/         — Jungle Runner (canvas side-scrolling runner, landscape fullscreen; index.html, style.css and ES modules in js/; see "Jungle Runner notes")
 games/koala-climb/            — Koala Climb (canvas one-tree climber, held upright; index.html, style.css and ES modules in js/; see "Koala Climb notes")
 games/regatta/                — Regatta (canvas sailing race against three rivals, landscape fullscreen; index.html, style.css and ES modules in js/; see "Regatta notes")
+games/plot-defender/          — Plot Defender (canvas garden tower defence, held upright; index.html, style.css and ES modules in js/; see "Plot Defender notes")
 games/brick-breaker/index.html — Brick Breaker (canvas, drag-steered paddle, classic 3-lives breakout)
 games/safari-rescue/          — Safari Rescue (canvas wildlife sanctuary sim with rescue missions, landscape fullscreen; index.html, style.css and ES modules in js/; see "Safari Rescue sanctuary notes")
 games/lane-racer/index.html   — Lane Racer (canvas, lane-changing traffic/potholes/roadblocks dodge with fuel management)
@@ -1472,6 +1473,85 @@ and the sea life like real animals.
   `openBoard`, `openBrief`, `openSails`, `openTitle`, `pauseGame`,
   `resumeGame`, `seasonSpec`, `dailySpec`, `tack`, `helm`. Nothing in the
   game uses it.
+
+## Plot Defender notes
+
+A garden tower defence (`games/plot-defender/`, rebuilt in 1.98.0; the July
+version was a free-placement defence with lives, Easy/Hard and four maps
+open from the start). Same file layout as Koala Climb. Original pests,
+helpers, names, art and music; the helpers are garden creatures and
+contraptions, never plants that shoot, and there are no lanes. Shaped apart
+from the other refreshes (`docs/arcade-refresh.md`, 2a): **held upright**
+(a tall plot with the path snaking down, one hand), and **the veg is the
+health bar**: pests walk to a bed they like, munch, and carry a vegetable
+back out the way they came; knock a thief out before it leaves and the veg
+drops back. Eight plots across three seasons are judged like the village
+show (a ribbon by the share of harvest kept), a first prize puts that plot's
+veg on the **Show Bench**, and **Open Day** is endless. No Easy/Hard: the
+plots ramp.
+
+- **Files (`js/`):** `data.js` (every table: crops, pests, helpers, plots
+  with their maps and waves, Open Day, ribbons, hints; pure), `rules.js`
+  (the whole game's rules; pure, tested by `scripts/plot-defender.test.mjs`),
+  `audio.js` (synth, sfx, song scheduler with layers), `songs.js` (a folk
+  song per season, rain, Open Day and the title), `gfx.js`, `art.js` (crops,
+  the six pests with their walk, eat, flee and hurt poses, the five helpers,
+  portraits, the rosette), `scenery.js` (each plot painted once into an
+  offscreen canvas: grass, path, fence, gates, beds, soil spots, trees, water
+  butts, flowers; weather), `fx.js`, `save.js`, `world.js` (runs a plot,
+  turns events into sound, pictures and hints; draws the field and HUD),
+  `menu.js` (a plot playing itself behind the menus), `ui.js` (DOM screens
+  and the dock), `main.js` (layout, loop, input, test handle).
+- **Maps:** each plot is a 9 x 13 grid of 40 px cells in `data.js` (`E` gate,
+  `#` path, `X` barrow, `o` soil spot, a crop letter for a bed, `t w f`
+  decor). `parseMap` finds each gate's route to the barrow by BFS and each
+  bed's stop on it (the path cell beside it). The tests check every map.
+- **Rules (`rules.js`):** fixed 1/60 s step. `newGame({plot, seed,
+  unlocked})`, then `place(G, spot, kind)`, `upgrade`, `sell`, `callWave`,
+  `step(G)`; read `G.events`. A pest picks a liked bed with veg (weighted
+  by how full), walks (`walk`), eats (`eat`, a ring fills over
+  `PESTS.x.eat`), takes `bites` veg and flees back to its gate (`flee`,
+  slower while carrying, `CARRY_SLOW`). If no liked bed is left it goes for
+  the barrow at the path's end. Pigeons fly straight in from an edge
+  (`fly`, `flyoff`) and only `air` helpers reach them in the air; moles dig
+  under the path (`dig`, untargetable, molehills show where) and dive with
+  the veg, so they must be hit while eating. Helpers target thieves first,
+  then eaters, then the furthest along. The plot is `done` when every wave
+  is seen off and `stripped` if nothing is left; `result(G)` gives the
+  share kept and the ribbon (`RIBBONS`: 35 / 60 / 85%).
+- **Helpers (`HELPERS`):** sprinkler (pulse, slows; slugs shrug it off),
+  hedgehog (roams out from its log to nibble, x2.6 on slugs), scarecrow
+  (flaps at birds, pushing incoming pigeons back), tomcat (pounces, long
+  reach), bee skep (stings several, air or ground). Three levels each;
+  digging one up returns 60%. Plots unlock them in turn (`unlock`).
+- **Balance (`scripts/plot-defender-bot.mjs`):** `good` reads each coming
+  wave and plants the right helper where it covers the beds those pests
+  like, then upgrades; `mid` picks right but places at random; `sloppy`
+  plants random helpers in random spots; `idle` plants nothing. `node
+  --no-warnings scripts/plot-defender-bot.mjs good,mid,sloppy,idle 4`
+  prints the share kept and ribbon per plot. Good wins first prize on the
+  early plots and second on most later ones; idle is stripped everywhere.
+- **Music:** each season's song adds layers: kick, shaker and full bass in a
+  wave, a pluck arpeggio when the plot is busy, and the whistle tune while
+  you have lost nothing this wave. Levels measured offline: music peaks
+  about 0.3, actions 0.35-0.9.
+- **Layout:** logical width 360, height 600-780 following the screen. The
+  field (360 x 520) sits between the HUD strip (46) and the dock (92, DOM:
+  wave button, helper picker, helper panel) and zooms down only on short
+  screens. A phone held sideways gets the turn-it-upright card and pauses.
+  During play `kbSetChromeHidden(true)` and `body.playing`.
+- **Input:** tap a soil spot (or a helper) to open the picker or the
+  helper's panel in the dock; Start / Go calls the next wave (early gives
+  compost); ▶▶ doubles the speed. Keys: Space / Enter next wave, F speed,
+  Escape closes the panel or pauses, P pause, M mute.
+- **Storage:** `localStorage` `plotDefenderSave` (ribbons per plot, Open Day
+  best, totals, settings, hints and pests seen; validated in `save.js`,
+  which carries over the old `plotDefenderMuted` session key once).
+- **Testing:** `node --test scripts/plot-defender.test.mjs` (in the
+  package's test script). `window.plotDefender` exposes `app`, `S` (`S.G` is
+  the rules' game), `SAVE`, `R`, `A`, `begin(id)`, `openTitle`, `openPlots`,
+  `openBrief`, `openBench`, `selectSpot`, `pauseGame`, `resumeGame`; the bot
+  module also loads in the page for screenshots. Nothing in the game uses it.
 
 ## Safari Rescue sanctuary notes
 
