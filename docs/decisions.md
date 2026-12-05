@@ -570,3 +570,19 @@ Show Bench, and Open Day is endless. No Easy/Hard: difficulty rises plot by
 plot. Same multi-file layout as Koala Climb (no build step), with the rules in
 a pure `rules.js` tested by `scripts/plot-defender.test.mjs` and played by
 `scripts/plot-defender-bot.mjs`.
+
+## 2026-12-05 — Arcade: Shard Rush rebuilt around stained-glass windows
+
+Shard Rush was one endless match-3 board with an 8-12 second countdown per
+move, five identical hexagons told apart only by colour, no music and a best
+kept per tab. It jumped the refresh queue at the owner's request. The rebuild
+stays upright and shapes it apart from the other refreshes: **a collection,
+not a level map with stars**. Twelve stained-glass windows in three halls,
+each lit or Radiant (one extra measure), make up a Gallery. Its own mechanic
+is that **the window is the goal**: every shard you clear flies up and lights
+a pane of its colour, so the picture appears as you play. Each colour has its
+own cut so the shards read without colour, the per-move countdown is gone
+(Rush keeps a 75 s score chase where specials win time back), and glints buy
+boosters. Same multi-file layout as Koala Climb (no build step), with the
+rules in a pure `rules.js` tested by `scripts/shard-rush.test.mjs` and played
+by `scripts/shard-rush-bot.mjs`.

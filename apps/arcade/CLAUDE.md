@@ -74,6 +74,7 @@ games/jungle-runner/         — Jungle Runner (canvas side-scrolling runner, la
 games/koala-climb/            — Koala Climb (canvas one-tree climber, held upright; index.html, style.css and ES modules in js/; see "Koala Climb notes")
 games/regatta/                — Regatta (canvas sailing race against three rivals, landscape fullscreen; index.html, style.css and ES modules in js/; see "Regatta notes")
 games/plot-defender/          — Plot Defender (canvas garden tower defence, held upright; index.html, style.css and ES modules in js/; see "Plot Defender notes")
+games/shard-rush/             — Shard Rush (canvas match-3 that lights stained-glass windows, held upright; index.html, style.css and ES modules in js/; see "Shard Rush notes")
 games/brick-breaker/index.html — Brick Breaker (canvas, drag-steered paddle, classic 3-lives breakout)
 games/safari-rescue/          — Safari Rescue (canvas wildlife sanctuary sim with rescue missions, landscape fullscreen; index.html, style.css and ES modules in js/; see "Safari Rescue sanctuary notes")
 games/lane-racer/index.html   — Lane Racer (canvas, lane-changing traffic/potholes/roadblocks dodge with fuel management)
@@ -1552,6 +1553,103 @@ plots ramp.
   the rules' game), `SAVE`, `R`, `A`, `begin(id)`, `openTitle`, `openPlots`,
   `openBrief`, `openBench`, `selectSpot`, `pauseGame`, `resumeGame`; the bot
   module also loads in the page for screenshots. Nothing in the game uses it.
+
+## Shard Rush notes
+
+A match-3 (`games/shard-rush/`, rebuilt in 1.99.0; the July version was one
+endless board with a per-move countdown, five identical hexagons told apart
+only by colour, no music and a per-tab best). Same file layout as Koala
+Climb. Original shards, names, pictures, art and music; nothing from the
+match-3 classics (no candy, no jelly, no striped-wrapped names or looks).
+Shaped apart from the other refreshes (`docs/arcade-refresh.md`, 2a): **held
+upright** (a square bench under a tall window suits one thumb), and **a
+collection, not a map with stars**: twelve stained-glass windows in three
+halls (Dawn Chapel, Tide Hall, Night Vault) on a Gallery screen, each lit or
+Radiant (one extra measure, not three stars). Its own mechanic is **the
+window as the goal**: every coloured shard you clear flies up as a mote and
+fills the next pane of its colour (bottom up), so the picture appears as you
+play. **Rush** keeps the old score chase as a 75 s mode.
+
+- **Files (`js/`):** `data.js` (every table: shards and their cuts, halls,
+  windows with their pictures and bench masks, Rush, boosters, glints,
+  hints; pure), `rules.js` (the whole game's rules; pure, tested by
+  `scripts/shard-rush.test.mjs`), `audio.js` (Koala Climb's synth engine with
+  glass-bell effects and layered songs), `songs.js` (a song per hall, Rush
+  and the title), `gfx.js`, `art.js` (the six cuts drawn once into sprites,
+  Beam/Nova/Prism, frost, slag, the arched window with lead lines),
+  `scenery.js` (each hall's stone backdrop cached once, light shafts from
+  the window onto the bench, dust), `fx.js` (chips, sparks, beams, comic
+  words, the motes that fly to the panes), `save.js`, `world.js` (runs a
+  window or a Rush: turns steps into animation, sound and motes; HUD; the
+  menu's self-lighting window), `ui.js` (DOM screens and the booster tray),
+  `main.js` (layout, loop, input, test handle).
+- **Rules (`rules.js`):** a move is resolved at once into `steps` (each
+  `cleared`, `melted`, `made`, `beams`, `spawns` and the bench `snap` after
+  gravity); the view then plays them as a queue of acts. `newBoard({seed,
+  colors, mask})` never starts with a match and always has a move; the
+  random state lives on the board (`rs`) so `clone` works. Runs that share a
+  shard join into one shape: 5 in a line makes a **Prism**, an L/T a
+  **Nova** (3 x 3), 4 a **Beam** along the run. Specials caught in a clear go
+  off in turn; swapping two specials is a combo (`cross`, `wide`, `big`, a
+  Prism with a special turns that colour into it, two Prisms clear all).
+  **Frost** (1-2 layers) can't be swapped and soaks one hit per step; a
+  match also melts frost beside it. **Slag** has no colour, falls like a
+  shard, can't be swapped and breaks beside a match or in a blast. No move
+  left: the loose plain shards reshuffle. Boosters (`chisel`, `tongs`,
+  `sunbeam`) use no move. `newLevel`/`levelMove` feed cleared shards to the
+  window (`feed`: each pane takes `per` shards); `sunburst` turns the moves
+  left into Beams for the finale; `rushScore`/`rushTime` score Rush.
+- **Windows (`WINDOWS` in `data.js`):** a picture is 7 x 9 panes (letters
+  `rbgypo` for the six shards, `k` clear glass, `.` stone; the arch crops the
+  top corners), a bench mask is 8 x 8 (`f`/`F` frost, `s` slag). `per` is 2
+  in the first two halls and 1 in the Night Vault (six colours). Windows open
+  in order. `teach` names the lesson shown on the briefing card and in play.
+- **Balance (`scripts/shard-rush-bot.mjs`):** `good` looks one move ahead on
+  a copy of the bench with different new shards (no peeking) and values
+  panes it still needs and specials; `mid` plays any legal move a third of
+  the time; `sloppy` always does. `node --no-warnings
+  scripts/shard-rush-bot.mjs good,mid,sloppy 40` prints win and Radiant
+  rates. Moves were set to the good bot's 90th percentile plus three, and
+  Radiant to about its median: good wins 93-100% (Radiant about half the
+  time), mid 73-98%, sloppy under half from window 3 on. The first two
+  windows are lessons and forgive. Re-run it after changing a picture,
+  mask or move count.
+- **Rush:** 75 s on a 5-colour bench; the clock only runs while it's your
+  move. A match within `multWindow` s of the last raises the multiplier
+  (to x5; it falls back a step per idle window). Beams, Novas, Prisms and
+  long cascades win time back, and the small window above lights from your
+  shards: finishing it gives `windowTime` s and a new picture. Score / 250
+  is paid in glints.
+- **Economy:** glints for a first light, a relight, each move left and a
+  first Radiant; they buy boosters and, after running out of moves, +5
+  moves (40). New saves start with 60.
+- **Music:** each hall's song adds layers as the window fills (shaker, bass
+  and pad from 12%; bell arpeggio from 45%; the glass-harmonica tune from
+  75%) and for a moment after a long cascade; Rush layers with the
+  multiplier. Same bus levels as Koala Climb (music about 0.3, actions
+  0.4-0.8).
+- **Layout:** logical width 360, height 600-780 following the screen (fixed
+  during a game). Top to bottom: a 40 px name strip, the window between the
+  Moves card and the "still needed" card (pane size 11-21 px), the 8 x 8
+  bench of 40 px cells, and the booster tray (74, DOM). A phone held
+  sideways gets the turn-it-upright card and pauses. During play
+  `kbSetChromeHidden(true)` and `body.playing`.
+- **Input:** swipe a shard into a neighbour, or tap one then an adjacent
+  one; a booster arms from the tray and is then aimed with a tap (chisel, a
+  row for sunbeam) or a swipe (tongs). Keys: arrows / WASD move a cursor,
+  Enter / Space picks (then an arrow swaps), Escape cancels a booster or
+  pauses, P pause, M mute. A hint wiggles a move after 7 s idle.
+- **Storage:** `localStorage` `shardRushSave` (lit / Radiant per window,
+  most moves left, glints, Rush best and plays, settings, hints seen;
+  validated in `save.js`, which carries the old `shardRushBest` session key
+  over as the Rush best, and `shardRushMuted`, once).
+- **Testing:** `node --test scripts/shard-rush.test.mjs` (in the package's
+  test script). `window.shardRush` exposes `app`, `S`, `SAVE`, `R`, `A`,
+  `WD` (world.js: `tryMove`, `canPlay`, `arm`), `WINDOWS`, `HALLS`,
+  `openTitle`, `openGallery`, `openBrief`, `beginWindow(k)`, `beginRush`,
+  `pauseGame`, `resumeGame`; the bot module also loads in the page
+  (`import('/scripts/shard-rush-bot.mjs')`) for screenshots. Nothing in the
+  game uses it.
 
 ## Safari Rescue sanctuary notes
 
