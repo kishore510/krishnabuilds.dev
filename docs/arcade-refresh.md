@@ -202,7 +202,7 @@ take the first game in the wave tables, top to bottom, that has no row.
 Priority queue (the owner's order, 2026-12-03, for the weakest games):
 1. Safari Rescue: done (six phases, `docs/safari-rescue/plan.md`, last
    phase in 1.95.0).
-2. Koala Climb.
+2. Koala Climb: done (1.96.0).
 3. Plot Defender. Before starting,
 tell the owner which game that is. When it ships, add its row (date, PR,
 version) to the Progress table in the same PR, so the next session picks
@@ -230,3 +230,4 @@ Or name a game to jump the queue. The long form, if you want to spell it out
 | Castle Hold | 2026-12-03 | #214 | 1.91.0 |
 | Trebuchet | 2026-12-03 | #215 | 1.92.0 |
 | Safari Rescue (six phases, `docs/safari-rescue/plan.md`) | 2026-12-04 | #224 | 1.95.0 |
+| Koala Climb | 2026-12-05 | #PR | 1.96.0 |

@@ -22,7 +22,7 @@ array is the source of truth. As of 1.79.0, by category, oldest first:
 - **Fin Dash** (`games/fin-dash/`, 2026-07-06): Tap to swim down through five reefs: ten dives to three-star, plus open water and a daily dive.
 - **Burrow Bash** (`games/burrow-bash/`, 2026-07-06): Whack the moles before they duck back down. Easy or Hard.
 - **Jungle Runner** (`games/jungle-runner/`, 2026-07-06): Run, jump, slide and swing through five jungles: ten trails to three-star, plus endless and daily runs.
-- **Koala Climb** (`games/koala-climb/`, 2026-07-06): Auto-climbing koala — dodge branches, grab acorns for bonus points. Easy or Hard.
+- **Koala Climb** (`games/koala-climb/`, 2026-07-06): Climb one old gum tree: swap sides, leap branches, munch leaves and meet its friends.
 - **Brick Breaker** (`games/brick-breaker/`, 2026-07-06): Clear every brick with a paddle and ball. 3 lives. Easy or Hard.
 - **Garden Snake** (`games/garden-snake/`, 2026-07-08): Glide a caterpillar around the allotment, munching leaves. Easy or Hard.
 - **Crate Stack** (`games/crate-stack/`, 2026-07-08): Time each drop to keep the tower aligned as it climbs. Easy or Hard.
