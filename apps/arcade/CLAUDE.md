@@ -71,7 +71,7 @@ games/fin-dash/              — Fin Dash (canvas one-tap swimmer through five r
 games/burrow-bash/index.html  — Burrow Bash (DOM/CSS game, no canvas)
 games/air-hockey/index.html   — Air Hockey (canvas, drag-controlled mallet vs. tunable-difficulty AI)
 games/jungle-runner/         — Jungle Runner (canvas side-scrolling runner, landscape fullscreen; index.html, style.css and ES modules in js/; see "Jungle Runner notes")
-games/koala-climb/index.html  — Koala Climb (canvas, drag-steered vertical bounce climber)
+games/koala-climb/            — Koala Climb (canvas one-tree climber, held upright; index.html, style.css and ES modules in js/; see "Koala Climb notes")
 games/brick-breaker/index.html — Brick Breaker (canvas, drag-steered paddle, classic 3-lives breakout)
 games/safari-rescue/          — Safari Rescue (canvas wildlife sanctuary sim with rescue missions, landscape fullscreen; index.html, style.css and ES modules in js/; see "Safari Rescue sanctuary notes")
 games/lane-racer/index.html   — Lane Racer (canvas, lane-changing traffic/potholes/roadblocks dodge with fuel management)
@@ -236,7 +236,7 @@ the game fair:
   the game never becomes physically unreactable, no matter how long a
   run goes on.
 - Procedurally-placed hazards (Jungle Runner's obstacles, Koala Climb's
-  branches) are spaced using a minimum
+  branches and hollows) are spaced using a minimum
   pixel/height gap derived from the player's actual jump arc or lane
   count, so a hazard is never unreachable-fair or unavoidable-unfair by
   construction, not by luck.
@@ -1307,6 +1307,77 @@ be.
   `W`, `begin(id)`, `openChronicle`, `openBrief`, `openWorks` and more;
   the bot module also loads in the page for screenshots. Nothing in the game
   uses it.
+
+## Koala Climb notes
+
+A one-tree climber (`games/koala-climb/`, rebuilt in 1.96.0; the July version
+was a two-lane tap game with a per-tab best). Same file layout as Star Salvo.
+Original koala, critters, names, art and music. Shaped apart from the other
+refreshes (`docs/arcade-refresh.md`, 2a): **held upright** because a tree is
+tall and one thumb is enough; **one continuous climb, no levels**: a single
+old gum tree in five bands (Fern Gully, Gum Canopy, Mist Crown, Storm
+Boughs, then the endless Star Crown), each adding a hazard. The reasons to
+come back are a **wardrobe** (furs, hats, three upgrades bought with banked
+gum leaves), a **Field Guide** of ten friends of the tree (two per band; one
+may sit on a side somewhere in its band, more often the ones you haven't
+met) and your best height, marked on the trunk with a ribbon. Its own
+mechanics: tap a half to swap sides of the trunk, tap your own side (or swipe
+up) to leap, which costs a spring; leaves fill springs and build a munch
+streak.
+
+- **Files (`js/`):** `data.js` (every tuning table, pure), `climb.js` (the
+  rules: speed, swapping, leaping, hazards, leaves and streak, the seeded
+  pattern generator; pure, tested by `scripts/koala-climb.test.mjs`),
+  `audio.js` (synth, sfx, song scheduler with layers), `songs.js` (a song
+  per band and the title), `gfx.js`, `art.js` (the koala rig with springy
+  ears, blinking, munch, leap, slip and cheer; hats; branches, possum
+  hollows, gumnuts, magpies, leaves, blossoms, the ten critters),
+  `scenery.js` (band palettes blended over 25 m, cached parallax tiles of
+  distant gums, cached bark per band, milestone signs, the best ribbon,
+  weather), `fx.js`, `save.js`, `world.js` (runs a climb, turns events into
+  sound and pictures, hints, HUD), `ui.js` (DOM screens), `main.js`
+  (layout, loop, input, test handle).
+- **Rules (`climb.js`):** fixed 1/120 s step. `newRun({diff, seed, H,
+  upgrades, met})`, then `tap(run, side)` (swap, or leap on your own side),
+  `switchTo`, `leap`, `step(run)`; read `run.events`. Heights are world px
+  (`PX_PER_M` = 30 to the metre); an object at `at` meets the koala when
+  `run.h` reaches it. You count as on the new side once half the swap
+  (`SWITCH.t`) has passed (`effSide`). Three paws (four with the upgrade);
+  a slip gives `SLIP.invuln` of grace and slows the climb a moment.
+- **Hazards:** branch (side), hollow (side; the possum is out for part of a
+  `POSSUM.cyc` cycle, eyes glow first, "z z" while it naps), gumnut (shakes
+  `NUT.shake` s, then falls; a leap does not dodge it), magpie (calls
+  `MAGPIE.warn` s ahead and locks onto the side you are on then; swap or
+  leap), gust (warns, then shoves you to the far side unless you are
+  mid-leap; a branch waits there one swap later). Leaves, blossoms (a whole
+  spring) and critters sit on a side.
+- **Fairness:** every pattern keeps one side open at every height, and
+  hazards on opposite sides are at least `reactAt()` apart (a swap's worth
+  of climb at that height's speed); speed has a hard cap (`DIFF.vMax`). Nut
+  and magpie patterns keep their stretch clear. The tests generate 1200 m
+  of tree per seed and check all of it, plus bots
+  (`scripts/koala-climb-bot.mjs`, which also loads in the page): a careful
+  bot climbs past the Star Crown on Easy and Hard, a sloppy one falls in
+  the middle bands (about 300-1000 m), an idle one at the first branch.
+- **Music:** each band's song adds layers with the munch streak (shaker,
+  bass and pad from the canopy on; marimba at x2; flute lead at x3) and
+  changes on the next bar when you climb into a new band. Levels measured
+  offline: music peaks about 0.25-0.4, actions 0.4-0.7.
+- **Input:** tap the left or right half (pointerdown), swipe up to leap;
+  keys Left / A, Right / D, Up / W / Space leap, P / Escape pause, M mute.
+- **Layout:** logical width 360, height 560-760 following the screen
+  (fixed during a climb); the koala sits `KOALA_FROM_BOTTOM` above the
+  bottom, so everything above it is warning time. A phone held sideways
+  gets the turn-it-upright card and pauses. During play
+  `kbSetChromeHidden(true)` and `body.playing`.
+- **Storage:** `localStorage` `koalaClimbSave` (best per difficulty,
+  leaves, wardrobe, upgrades, critters met, settings, hints seen; validated
+  in `save.js`, which carries over the old `koalaClimbBest2_easy|hard` and
+  `koalaClimbMuted` session keys once).
+- **Testing:** `node --test scripts/koala-climb.test.mjs` (in the package's
+  test script). `window.koalaClimb` exposes `app`, `S` (`S.run` is the
+  rules' run), `SAVE`, `R`, `A`, `begin`, `openTitle`, `openWardrobe`,
+  `openGuide`, `pauseGame`, `resumeGame`. Nothing in the game uses it.
 
 ## Safari Rescue sanctuary notes
 

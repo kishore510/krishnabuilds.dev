@@ -525,3 +525,16 @@ the Arcade category to Strategy, next to Losing the Plot's farm economy,
 because it is a management sim rather than a reflex game. Rescue tracking
 follows prints, broken grass and fur, not blood, to keep it gentle for
 younger players.
+
+## 2026-12-05 — Arcade: Koala Climb rebuilt as one upright climb
+
+Koala Climb was a two-lane tap game with no music, no saved progress and a
+look close to the tap-a-side tree games. The rebuild keeps the phone upright
+(a tree is tall, one thumb is enough) and keeps one continuous climb rather
+than levels, so it differs from the map-and-stars runners. Its own pieces:
+swapping sides of one gum tree, a leap that costs a spring, hazards that
+each warn differently (falling gumnuts, napping possums, magpies that lock
+onto your side, gusts), and a wardrobe and a Field Guide of the tree's
+creatures as the reasons to return. Same multi-file layout as Star Salvo
+(no build step), with the rules in a pure `climb.js` tested by
+`scripts/koala-climb.test.mjs` and played by `scripts/koala-climb-bot.mjs`.
