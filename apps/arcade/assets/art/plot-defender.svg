@@ -1,47 +1,70 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 92" width="240" height="92">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#1c2a1f"/>
-      <stop offset="0.5" stop-color="#2f4d26"/>
-      <stop offset="1" stop-color="#4a7a2e"/>
+      <stop offset="0" stop-color="#9be07a"/>
+      <stop offset="0.55" stop-color="#5fbf55"/>
+      <stop offset="1" stop-color="#2f7d3a"/>
     </linearGradient>
     <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" stop-color="#a8d86a" stop-opacity="0.3"/>
-      <stop offset="1" stop-color="#a8d86a" stop-opacity="0"/>
+      <stop offset="0" stop-color="#ffd23f" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffd23f" stop-opacity="0"/>
     </radialGradient>
-    <pattern id="grass" width="14" height="12" patternUnits="userSpaceOnUse">
-      <path d="M3 9 L4 5 M5 9 L7 5.5 M10 4 L11 1" stroke="#a8d86a" stroke-opacity="0.16" stroke-width="1" stroke-linecap="round"/>
+    <pattern id="mown" width="24" height="92" patternUnits="userSpaceOnUse">
+      <rect width="12" height="92" fill="#ffffff"/>
     </pattern>
   </defs>
   <rect width="240" height="92" fill="url(#bg)"/>
-  <rect width="240" height="92" fill="url(#grass)"/>
-  <ellipse cx="120" cy="60" rx="60" ry="32" fill="url(#glow)"/>
-  <!-- the path pests walk along -->
-  <path d="M-4 80 H60 Q74 80 76 68 Q78 56 92 56 H140 Q152 56 152 66" fill="none" stroke="#4a3320" stroke-width="16" stroke-linejoin="round"/>
-  <path d="M-4 80 H60 Q74 80 76 68 Q78 56 92 56 H140 Q152 56 152 66" fill="none" stroke="#7a5a34" stroke-width="12" stroke-linejoin="round"/>
-  <path d="M-4 80 H60 Q74 80 76 68 Q78 56 92 56 H140 Q152 56 152 66" fill="none" stroke="#a67c52" stroke-width="1.2" stroke-dasharray="2 5"/>
-  <!-- scarecrow and its reach -->
-  <circle cx="110" cy="40" r="22" fill="#ffd76a" fill-opacity="0.08" stroke="#ffd76a" stroke-opacity="0.6" stroke-width="1.2" stroke-dasharray="3 3"/>
-  <path d="M110 36 V52" stroke="#6b4c2c" stroke-width="2.4"/>
-  <path d="M100 39 H120" stroke="#6b4c2c" stroke-width="2.2" stroke-linecap="round"/>
-  <path d="M104 37 H116 L114 46 H106Z" fill="#e6543b"/>
-  <circle cx="110" cy="32" r="4.5" fill="#eaf5d8"/>
-  <path d="M102 29.5 H118 L113 27 L111 22 H109 L107 27Z" fill="#ffd76a"/>
-  <path d="M100 39 L98 42 M120 39 L122 42" stroke="#ffd76a" stroke-width="1.4" stroke-linecap="round"/>
-  <!-- rabbit hopping in -->
-  <g transform="translate(83 64) scale(1.45)" stroke="#2a1a0c" stroke-width="0.9" stroke-linejoin="round">
-    <ellipse cx="0" cy="2" rx="7" ry="2" fill="#000" fill-opacity="0.25" stroke="none"/>
-    <ellipse cx="-1" cy="-3" rx="6.5" ry="5" fill="#a67c52"/>
-    <circle cx="5" cy="-7" r="3.8" fill="#a67c52"/>
-    <path d="M4 -10 Q2 -18 4 -19 Q6 -17 6 -10 M7 -10 Q8 -17 10 -17 Q11 -15 8 -9" fill="#a67c52"/>
-    <circle cx="6.5" cy="-7.5" r="0.9" fill="#1c2a1f" stroke="none"/>
-    <circle cx="-7" cy="-4" r="1.8" fill="#eaf5d8"/>
+  <rect width="240" height="92" fill="url(#mown)" opacity="0.08"/>
+  <!-- the path along the bottom -->
+  <path d="M-4 80 Q60 70 120 76 T244 72 L244 96 L-4 96Z" fill="#c98a4e" stroke="#2a0f2c" stroke-width="2"/>
+  <ellipse cx="40" cy="86" rx="4" ry="2" fill="#e8c08a"/><ellipse cx="200" cy="84" rx="3" ry="1.6" fill="#e8c08a"/>
+  <!-- a rosette and the barrow, at the edges -->
+  <g transform="translate(212 30)">
+    <path d="M-5 4 L-9 22 L-4 19 L-1 24 L0 6Z" fill="#ff3d55" stroke="#2a0f2c" stroke-width="1.5"/>
+    <path d="M5 4 L9 22 L4 19 L1 24 L0 6Z" fill="#e0233f" stroke="#2a0f2c" stroke-width="1.5"/>
+    <circle r="11" fill="#ff6b80" stroke="#2a0f2c" stroke-width="1.6"/><circle r="7" fill="#ff3d55" stroke="#2a0f2c" stroke-width="1.4"/><circle r="4" fill="#fff7e8"/>
   </g>
-  <!-- veg patch at the end of the path -->
-  <g transform="translate(140 66)">
-    <rect x="0" y="0" width="30" height="16" rx="3" fill="#6e3620"/>
-    <rect x="0" y="0" width="30" height="16" rx="3" fill="none" stroke="#a85c3c" stroke-width="1.4"/>
-    <path d="M6 6 Q3 0 6 -4 Q9 0 6 6Z M15 6 Q11 -2 15 -6 Q19 -2 15 6Z M24 6 Q21 0 24 -4 Q27 0 24 6Z" fill="#7cb342"/>
-    <circle cx="10" cy="9" r="3" fill="#ff8f3c"/><circle cx="20" cy="9.5" r="3" fill="#e6543b"/>
+  <g transform="translate(26 60)">
+    <path d="M-14 -2 L14 -2 L10 8 L-10 8Z" fill="#4f8ad8" stroke="#2a0f2c" stroke-width="1.8" stroke-linejoin="round"/>
+    <circle cx="-5" cy="-5" r="4" fill="#ff8a1f" stroke="#2a0f2c" stroke-width="1.2"/><circle cx="3" cy="-6" r="4" fill="#8fd65a" stroke="#2a0f2c" stroke-width="1.2"/>
+    <circle cx="10" cy="11" r="4" fill="#3a3a3a" stroke="#2a0f2c" stroke-width="1.2"/>
   </g>
+  <ellipse cx="118" cy="56" rx="58" ry="30" fill="url(#glow)"/>
+  <!-- a bed of carrots -->
+  <g transform="translate(82 54)">
+    <rect x="-20" y="-12" width="40" height="22" rx="4" fill="#9a6a3a" stroke="#2a0f2c" stroke-width="2"/>
+    <rect x="-16" y="-9" width="32" height="16" rx="3" fill="#7a4a2a"/>
+    <g stroke="#2a0f2c" stroke-width="1.2">
+      <path d="M-9 -4 l-3 -11 l3 3 l3 -3 Z" fill="#5fbf3a"/><ellipse cx="-9" cy="-3" rx="4" ry="3" fill="#ff8a1f"/>
+      <path d="M2 -4 l-3 -11 l3 3 l3 -3 Z" fill="#5fbf3a"/><ellipse cx="2" cy="-3" rx="4" ry="3" fill="#ff8a1f"/>
+      <path d="M12 -4 l-3 -11 l3 3 l3 -3 Z" fill="#5fbf3a"/>
+    </g>
+    <ellipse cx="12" cy="-3" rx="3.5" ry="2.5" fill="#7a4a2a"/>
+  </g>
+  <!-- the thief: a rabbit off with a carrot -->
+  <ellipse cx="128" cy="78" rx="15" ry="3.5" fill="#2a0f2c" opacity="0.25"/>
+  <g transform="translate(130 60) scale(-1 1) rotate(-6)">
+    <circle cx="-13" cy="0" r="5" fill="#ffffff" stroke="#2a0f2c" stroke-width="1.8"/>
+    <ellipse cx="0" cy="2" rx="14" ry="10" fill="#b98a5e" stroke="#2a0f2c" stroke-width="2.2"/>
+    <ellipse cx="2" cy="5" rx="8" ry="5" fill="#f2dcc0"/>
+    <ellipse cx="-5" cy="11" rx="6" ry="3" fill="#b98a5e" stroke="#2a0f2c" stroke-width="1.6"/>
+    <g transform="rotate(-25 11 -10)"><ellipse cx="9" cy="-21" rx="3.5" ry="10" fill="#b98a5e" stroke="#2a0f2c" stroke-width="1.8"/><ellipse cx="9" cy="-21" rx="1.6" ry="7" fill="#ffb8c8"/></g>
+    <g transform="rotate(-5 14 -10)"><ellipse cx="15" cy="-21" rx="3.5" ry="10" fill="#b98a5e" stroke="#2a0f2c" stroke-width="1.8"/><ellipse cx="15" cy="-21" rx="1.6" ry="7" fill="#ffb8c8"/></g>
+    <ellipse cx="13" cy="-5" rx="9" ry="7.5" fill="#b98a5e" stroke="#2a0f2c" stroke-width="2.2"/>
+    <circle cx="16" cy="-7" r="2.6" fill="#ffffff" stroke="#2a0f2c" stroke-width="1.2"/><circle cx="17" cy="-6.6" r="1.4" fill="#2a0f2c"/>
+    <ellipse cx="21.5" cy="-3.5" rx="1.8" ry="1.4" fill="#ff8fab"/>
+    <!-- the stolen carrot -->
+    <path d="M20 0 L36 -8 L23 4Z" fill="#ff8a1f" stroke="#2a0f2c" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M20 0 l-4 -6 M21 1 l-6 -2" stroke="#5fbf3a" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+  <!-- the hedgehog in hot pursuit -->
+  <ellipse cx="174" cy="77" rx="13" ry="3" fill="#2a0f2c" opacity="0.25"/>
+  <g transform="translate(174 66)">
+    <path d="M-15 6 L-17 -2 L-13 -4 L-14 -11 L-9 -9 L-7 -16 L-3 -11 L1 -17 L3 -11 L8 -14 L8 -7 L13 -6 L10 6Z" fill="#6a4a32" stroke="#2a0f2c" stroke-width="1.8" stroke-linejoin="round"/>
+    <ellipse cx="-1" cy="5" rx="13" ry="6" fill="#d8b890" stroke="#2a0f2c" stroke-width="1.8"/>
+    <ellipse cx="-14" cy="3" rx="7" ry="5" fill="#e8cca0" stroke="#2a0f2c" stroke-width="1.8"/>
+    <circle cx="-20.5" cy="3.5" r="2" fill="#2a0f2c"/>
+    <circle cx="-13" cy="1" r="2" fill="#ffffff" stroke="#2a0f2c" stroke-width="1"/><circle cx="-13.6" cy="1.2" r="1.1" fill="#2a0f2c"/>
+  </g>
+  <path d="M192 58 l8 -2 M194 66 l9 0 M192 73 l8 2" stroke="#fff7e8" stroke-width="2.2" stroke-linecap="round" opacity="0.8"/>
 </svg>

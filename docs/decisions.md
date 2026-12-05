@@ -554,3 +554,19 @@ the sea life like real animals (whales, dolphins, sharks, fish, turtles,
 gulls), drawn top-down with height. Same multi-file layout as Fin Dash (no
 build step), with the rules in a pure `race.js` tested by
 `scripts/regatta.test.mjs`, and seasons played by `scripts/regatta-bot.mjs`.
+
+## 2026-12-05 — Arcade: Plot Defender rebuilt around a harvest you can win back
+
+Plot Defender was a free-placement tower defence with lives, beeps for sound
+and no saved progress. The rebuild keeps the genre but shapes it apart from
+Castle Hold (landscape, nights and a keep) and Trebuchet (turn-based): it is
+**held upright** (a tall plot with the path snaking down suits one hand), you
+plant on **marked soil spots** instead of guessing where placement is allowed,
+and **the veg is the health bar**: pests walk to the beds they like, munch,
+and carry a vegetable back out, so knocking out a thief returns it. Eight
+plots are judged like a village show (ribbons by the share of harvest kept,
+one measure rather than three stars), a first prize puts that plot's veg on a
+Show Bench, and Open Day is endless. No Easy/Hard: difficulty rises plot by
+plot. Same multi-file layout as Koala Climb (no build step), with the rules in
+a pure `rules.js` tested by `scripts/plot-defender.test.mjs` and played by
+`scripts/plot-defender-bot.mjs`.
