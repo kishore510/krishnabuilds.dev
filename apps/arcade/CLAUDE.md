@@ -72,6 +72,7 @@ games/burrow-bash/index.html  — Burrow Bash (DOM/CSS game, no canvas)
 games/air-hockey/index.html   — Air Hockey (canvas, drag-controlled mallet vs. tunable-difficulty AI)
 games/jungle-runner/         — Jungle Runner (canvas side-scrolling runner, landscape fullscreen; index.html, style.css and ES modules in js/; see "Jungle Runner notes")
 games/koala-climb/            — Koala Climb (canvas one-tree climber, held upright; index.html, style.css and ES modules in js/; see "Koala Climb notes")
+games/regatta/                — Regatta (canvas sailing race against three rivals, landscape fullscreen; index.html, style.css and ES modules in js/; see "Regatta notes")
 games/brick-breaker/index.html — Brick Breaker (canvas, drag-steered paddle, classic 3-lives breakout)
 games/safari-rescue/          — Safari Rescue (canvas wildlife sanctuary sim with rescue missions, landscape fullscreen; index.html, style.css and ES modules in js/; see "Safari Rescue sanctuary notes")
 games/lane-racer/index.html   — Lane Racer (canvas, lane-changing traffic/potholes/roadblocks dodge with fuel management)
@@ -1378,6 +1379,99 @@ streak.
   test script). `window.koalaClimb` exposes `app`, `S` (`S.run` is the
   rules' run), `SAVE`, `R`, `A`, `begin`, `openTitle`, `openWardrobe`,
   `openGuide`, `pauseGame`, `resumeGame`. Nothing in the game uses it.
+
+## Regatta notes
+
+A sailing race (`games/regatta/`, rebuilt in 1.97.0; the July version was a
+drift-through-the-buoys game the owner disliked, rebuilt out of queue at
+their request). Same file layout as Fin Dash. Original skippers, venues,
+art and music. Shaped apart from the other refreshes
+(`docs/arcade-refresh.md`, 2a): **landscape** because a course needs width
+to lay out tacks and see the fleet; **no level map**: three seasons scored
+on points, a daily race and sail designs are the reasons to come back. Its
+own mechanic is the wind: speed depends on your angle to it, so you
+zig-zag upwind, pick the tack that a shift or a gust favours, and keep out
+of other boats' wind shadows. The owner asked that boats look like boats
+and the sea life like real animals.
+
+- **Files (`js/`):** `data.js` (every tuning table, pure), `race.js` (the
+  rules: wind, gusts, shadows, the polar, tacking, marks, collisions, the
+  rivals' AI, places and results; pure, tested by
+  `scripts/regatta.test.mjs`), `audio.js` (synth, sfx, wind and water
+  ambience, song scheduler with layers), `songs.js` (a song per venue and
+  the title), `gfx.js`, `art.js` (boats drawn top-down with height: hull,
+  deck, cockpit, the skipper hiking out, mast heeling to leeward, main and
+  jib filling or flapping by `trimOf`, the burgee; marks, the committee
+  boat, sail previews), `creatures.js` (humpback whales that surface, blow
+  and dive with a raised fluke; dolphin pods that bow-ride you and leap;
+  sharks as a body under the surface plus a dorsal fin; fish shoals that
+  scatter from boats; turtles that dive when a boat comes near; gulls
+  flying or perched, taking off as you pass), `scenery.js` (land outlines,
+  shallows, surf, trees, houses, the lighthouse; the sea with depth,
+  waves drifting downwind, gust cat's paws and glassy lulls; laylines,
+  finish line), `fx.js`, `save.js`, `world.js` (runs a race, turns events
+  into sound, pictures, hints and banners; camera, HUD, minimap, steer
+  pad), `ui.js` (DOM screens), `main.js` (layout, loop, input, test
+  handle).
+- **Rules (`race.js`):** fixed 1/60 s step. `newRace(spec)` (spec from
+  `seasonSpec(si, ri, seed)` or `dailySpec(date)`), `setHelm(race, v)`
+  (-1..1), `tack(race)`, `step(race)`; read `race.events`. Speed is wind
+  speed x `polar(twa)` x the boat's `eff`, with acceleration and drag for
+  turning: inside `NOGO` (30 degrees) you stall ("in irons"), best upwind is
+  `UPWIND` (about 45, computed from `POLAR`). `tack` turns through the wind
+  to the same angle on the other side (a gybe downwind), losing a little
+  speed (`MAN`). The wind shifts slowly side to side (`WINDS` `shift`,
+  `per`), gust and lull patches drift downwind (`gustAt`), and a boat
+  behind another in its downwind cone loses up to `SHADOW.cut` of its wind
+  (`shadeOn`). Round each mark (`ROUND_R`) in order, then cross the line;
+  bumping boats, marks and land slows you (with a cooldown, after the Air
+  Hockey lesson). The race ends `END.afterYou` s after you finish (rivals
+  still sailing are placed by progress), or `END.afterAll` s after the
+  others if you're last.
+- **Rivals (`SKIPPERS`):** Marlo (red: follows shifts, sails the layline),
+  Gusty Grace (purple: hunts gusts), Old Tom (green: slow to react, sails
+  wide). Their AI (`aiThink`, `aiHelm`) beats on the best angle and tacks
+  at the layline, at a corridor's edge, on a shift or towards a gust;
+  steers round islands by waypoints (`aiTarget`, `avoidCircles`, which also
+  joins a rock to an island when the gap between is too narrow to beat
+  through) and looks ahead for land, marks and the course edge
+  (`blockedAhead`). Never a speed cheat: each season's `skill` (`eff`,
+  `err` aim wobble, `react` delay, `tackLoss`) is the Air Hockey shape.
+  `autopilot(race, skill)` lets the same AI sail your boat (bots, menu
+  race, screenshots).
+- **Content (`data.js`):** `VENUES` (Harbour Loop, Gull Point, Turtle Bay,
+  Lighthouse Cup, Whale Sound, Storm Reach: marks, start line, land, rocks,
+  water colours, which animals live there, `newThing` for the brief),
+  `WINDS` (light, breeze, gusty, shifty, fresh, storm), `SEASONS` (Summer
+  Series 4 races, Autumn Gales 5, Winter Storm Cup 5; `POINTS` 10/7/5/3; a
+  podium, `PODIUM`, opens the next), `DAILY_SKILL`, `SAILS` (7 designs and
+  how each is won), `HINTS` (shown once each).
+- **Balance (`scripts/regatta-bot.mjs`):** sails whole seasons with your
+  boat on autopilot at a skill (`node --no-warnings
+  scripts/regatta-bot.mjs 1,0.75,0.5 10`). A sharp bot (1) wins nearly
+  every season (Winter about 8 in 10), a decent one (0.75) wins Summer and
+  usually podiums later, a sloppy one (0.5) gets through Summer but wins
+  little after and never wins Winter. The tests also check that no boat
+  stalls (no headway for 25 s) or keeps running aground at any venue in
+  any wind.
+- **Input:** drag on the left of the screen (a tiller slide, `PAD` px for
+  full helm), tap the right side or the TACK button to tack; keys Left / A,
+  Right / D steer, Space / Up / W / Enter tack, P / Escape pause, M mute.
+- **Music:** each venue's song adds layers as you move up the fleet; wind
+  and water ambience follow the wind speed and your boat speed.
+- **Chrome:** `data-fullscreen="landscape"` and `data-guide="off"`, the
+  upright `#rotateHint` start screen; while racing,
+  `kbSetChromeHidden(true)` and `body.playing`.
+- **Storage:** `localStorage` `regattaSave` (season in progress with
+  everyone's points, best place per season, races and wins, sails, daily
+  best and streak, settings, hints seen; validated in `save.js`, which
+  carries over the old `regattaMuted` session key once).
+- **Testing:** `node --test scripts/regatta.test.mjs` (in the package's
+  test script). `window.regatta` exposes `app`, `S` (`S.race` is the rules'
+  race), `SAVE`, `R`, `A`, `SEASONS`, `VENUES`, `SKIPPERS`, `begin`,
+  `openBoard`, `openBrief`, `openSails`, `openTitle`, `pauseGame`,
+  `resumeGame`, `seasonSpec`, `dailySpec`, `tack`, `helm`. Nothing in the
+  game uses it.
 
 ## Safari Rescue sanctuary notes
 

@@ -538,3 +538,19 @@ onto your side, gusts), and a wardrobe and a Field Guide of the tree's
 creatures as the reasons to return. Same multi-file layout as Star Salvo
 (no build step), with the rules in a pure `climb.js` tested by
 `scripts/koala-climb.test.mjs` and played by `scripts/koala-climb-bot.mjs`.
+
+## 2026-12-05 — Arcade: Regatta rebuilt as a wind-driven sailing race
+
+Regatta was a drift-through-the-buoys game the owner didn't like. It jumped
+the refresh queue and is now a real sailing race against three rival
+skippers: speed comes from your angle to the wind (a polar table with a
+no-go zone), so you zig-zag upwind with tacks, read gusts, lulls and wind
+shifts, and keep out of other boats' wind shadows. Shaped apart from the
+other refreshes: **landscape**, because a course needs width to lay out
+tacks and see the fleet; **no level map**: three seasons of races scored on
+points (a podium opens the next season), a daily race, and sail designs as
+the reasons to return. The owner asked that the boats look like boats and
+the sea life like real animals (whales, dolphins, sharks, fish, turtles,
+gulls), drawn top-down with height. Same multi-file layout as Fin Dash (no
+build step), with the rules in a pure `race.js` tested by
+`scripts/regatta.test.mjs`, and seasons played by `scripts/regatta-bot.mjs`.
