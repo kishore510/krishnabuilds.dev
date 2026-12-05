@@ -39,7 +39,7 @@ array is the source of truth. As of 1.79.0, by category, oldest first:
 **Racing** (2)
 
 - **Lane Racer** (`games/lane-racer/`, 2026-07-07): Race the clock, manage your fuel, brake before the oil. Easy or Hard.
-- **Regatta** (`games/regatta/`, 2026-07-11): Ride the drift through a buoy course. Easy or Hard, 3 courses.
+- **Regatta** (`games/regatta/`, 2026-07-11): Race three rival skippers on the wind: tack, ride the gusts and win the season.
 
 **Puzzle** (11)
 

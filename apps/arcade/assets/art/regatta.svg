@@ -1,39 +1,48 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 92" width="240" height="92">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#041420"/>
-      <stop offset="0.55" stop-color="#0a3550"/>
-      <stop offset="1" stop-color="#1f8eab"/>
+      <stop offset="0" stop-color="#0a5f86"/>
+      <stop offset="0.55" stop-color="#1596b8"/>
+      <stop offset="1" stop-color="#46d9cf"/>
     </linearGradient>
     <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" stop-color="#5ed4ea" stop-opacity="0.35"/>
-      <stop offset="1" stop-color="#5ed4ea" stop-opacity="0"/>
+      <stop offset="0" stop-color="#bdf5ff" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#bdf5ff" stop-opacity="0"/>
     </radialGradient>
-    <pattern id="waves" width="28" height="14" patternUnits="userSpaceOnUse">
-      <path d="M3 8 Q7 5 11 8" fill="none" stroke="#e8f2f5" stroke-opacity="0.12" stroke-width="1.2" stroke-linecap="round"/>
-      <path d="M17 2 Q20 0 23 2" fill="none" stroke="#e8f2f5" stroke-opacity="0.08" stroke-width="1" stroke-linecap="round"/>
+    <pattern id="waves" width="26" height="14" patternUnits="userSpaceOnUse">
+      <path d="M3 8 Q7 5 11 8" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1.3" stroke-linecap="round"/>
+      <path d="M16 2 Q19 0 22 2" fill="none" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1" stroke-linecap="round"/>
     </pattern>
   </defs>
   <rect width="240" height="92" fill="url(#bg)"/>
   <rect width="240" height="92" fill="url(#waves)"/>
-  <ellipse cx="118" cy="58" rx="50" ry="32" fill="url(#glow)"/>
-  <!-- course line round the buoys -->
-  <path d="M20 80 Q60 82 82 68 M172 47 Q200 38 226 40" fill="none" stroke="#e8f2f5" stroke-opacity="0.25" stroke-width="1.2" stroke-dasharray="3 4"/>
-  <!-- passed buoy and the next one -->
-  <circle cx="74" cy="72" r="5.5" fill="#e6783c"/>
-  <circle cx="74" cy="71" r="2" fill="#ffffff" fill-opacity="0.35"/>
-  <circle cx="160" cy="47" r="12" fill="none" stroke="#ffb703" stroke-opacity="0.7" stroke-width="1.8"/>
-  <circle cx="160" cy="47" r="6" fill="#ffb703"/>
-  <circle cx="160" cy="46" r="2.2" fill="#ffffff" fill-opacity="0.45"/>
-  <!-- wake -->
-  <path d="M84 80 Q100 70 112 64 L118 70 Q102 76 84 80Z" fill="#e8f2f5" fill-opacity="0.22"/>
-  <g fill="#e8f2f5"><circle cx="96" cy="75" r="2" fill-opacity="0.3"/><circle cx="88" cy="79" r="2.6" fill-opacity="0.2"/><circle cx="104" cy="70" r="1.6" fill-opacity="0.35"/></g>
-  <!-- boat, heading up and right toward the buoy -->
-  <g transform="translate(124 58) rotate(55)">
-    <ellipse cx="1.5" cy="2" rx="9" ry="21" fill="#000" fill-opacity="0.25"/>
-    <path d="M0 -21 L9 5 Q9 16 0 19 Q-9 16 -9 5Z" fill="#e8e0d0" stroke="#3a2a1a" stroke-opacity="0.3" stroke-width="1.5"/>
-    <path d="M0 -17 L6 4 L-6 4Z" fill="#c9853a"/>
-    <path d="M0 -18 L0 6" stroke="#3a2a1a" stroke-width="2.4" stroke-linecap="round"/>
-    <path d="M0 6 L-7 10" stroke="#3a2a1a" stroke-width="1.6" stroke-linecap="round"/>
+  <ellipse cx="122" cy="60" rx="60" ry="32" fill="url(#glow)"/>
+  <!-- whale's tail, diving, off to the side -->
+  <g transform="translate(200 70)">
+    <ellipse cx="0" cy="8" rx="16" ry="4" fill="#ffffff" fill-opacity="0.35"/>
+    <path d="M-2 8 Q-1 -2 -3 -8 Q-12 -10 -20 -18 Q-9 -19 0 -12 Q9 -19 20 -18 Q12 -10 3 -8 Q1 -2 2 8Z" fill="#33495f" stroke="#2a0f2c" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M-15 -16 Q-8 -15 -2 -10" fill="none" stroke="#e8f2f5" stroke-opacity="0.6" stroke-width="1.2" stroke-linecap="round"/>
+  </g>
+  <!-- the orange mark -->
+  <ellipse cx="166" cy="50" rx="9" ry="3" fill="#ffffff" fill-opacity="0.4"/>
+  <path d="M159 49 L159 38 Q166 34 173 38 L173 49 Q166 52 159 49Z" fill="#ff7a1a" stroke="#2a0f2c" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M159 42 Q166 45 173 42" fill="none" stroke="#ffffff" stroke-width="1.6"/>
+  <!-- a red rival, behind -->
+  <g transform="translate(92 58)">
+    <path d="M-16 20 Q-34 26 -46 30" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round"/>
+    <path d="M-12 18 L10 6 Q15 4 13 9 L-6 22 Q-11 24 -12 18Z" fill="#2b3a7a" stroke="#2a0f2c" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M0 12 L4 -24 L16 8Z" fill="#ef3e4a" stroke="#2a0f2c" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M-1 13 L2 -14 L-9 13Z" fill="#f7a3a9" stroke="#2a0f2c" stroke-width="1.4" stroke-linejoin="round"/>
+  </g>
+  <!-- your boat: teal hull, white sails, heeled and fast -->
+  <g transform="translate(126 70)">
+    <path d="M-20 16 Q-44 22 -62 24" fill="none" stroke="#ffffff" stroke-opacity="0.75" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="0" cy="10" rx="20" ry="5" fill="#0a3550" fill-opacity="0.3"/>
+    <path d="M-18 12 L14 -2 Q21 -4 18 3 L-8 16 Q-16 19 -18 12Z" fill="#1fb5c9" stroke="#2a0f2c" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M-12 11 L12 0 L14 3 L-9 13Z" fill="#f4e3c3"/>
+    <path d="M-1 6 L4 -40 L20 2Z" fill="#ffffff" stroke="#2a0f2c" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M3 -22 L12 -6" stroke="#ffb703" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M-3 7 L1 -26 L-15 8Z" fill="#e8f2f5" stroke="#2a0f2c" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M4 -40 L-2 -46" stroke="#ffb703" stroke-width="2" stroke-linecap="round"/>
   </g>
 </svg>

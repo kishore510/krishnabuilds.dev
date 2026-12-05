@@ -231,3 +231,4 @@ Or name a game to jump the queue. The long form, if you want to spell it out
 | Trebuchet | 2026-12-03 | #215 | 1.92.0 |
 | Safari Rescue (six phases, `docs/safari-rescue/plan.md`) | 2026-12-04 | #224 | 1.95.0 |
 | Koala Climb | 2026-12-05 | #225 | 1.96.0 |
+| Regatta (jumped the queue at the owner's request) | 2026-12-05 | #PR | 1.97.0 |
