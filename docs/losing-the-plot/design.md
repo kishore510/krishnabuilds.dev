@@ -321,7 +321,7 @@ on Sunday mornings. You have **plot 14**, empty for two years.
   16-17 px, body 12-13 px, never under 10 px at phone scale.
 - **Cards:** cream, 2.5 px ink border, 12 px radius, a 4 px hard ink shadow
   down and right; a pale gold head band for titles. Buttons are pills; the
-  main action is orange with **ink** text (6:1). Cream on orange is only
+  main action is orange with **ink** text (5.4:1). Cream on orange is only
   2.8:1, so it was dropped in phase 2.
 - **Contrast:** every text at least 4.5:1 against what is behind it and
   10 px or larger (checked in phase 2 with a script over every screen).
