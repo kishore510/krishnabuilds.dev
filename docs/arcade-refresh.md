@@ -184,7 +184,7 @@ gentle music, themes to unlock and daily challenges with streaks.
 | Lexigrid (`lexigrid`) | A word a day | Flag: daily-word classics (it already avoids their tile colours). Keyboard feel, streak and stats, share card | S |
 | Word Circle (`word-circle`) | Swipe the circle | Themed levels on a map, hints economy, gentle music | S |
 | Globe Quiz (`globe-quiz`) | Capitals or flags | Animated globe, more categories, map progression, streaks | S |
-| Losing the Plot (`losing-the-plot`) | Farm economy | Animated farm that grows, seasons, music by season, goals and stars | M |
+| Losing the Plot (`losing-the-plot`) | Tap tiles before their timers run out | Rebuilt as an allotment sim of the whole growing year, in six phases: see `docs/losing-the-plot/plan.md` | L+ |
 
 ### Wave 4: recent games, polish only
 
