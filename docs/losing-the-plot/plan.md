@@ -39,7 +39,10 @@ These are the owner's rules for this project. Every phase follows them.
 2. **Merge and release after every phase.** Each phase ends with a PR that
    passes CI, is squash merged, and is deployed, so the owner can try it on
    their own phone and tablet. A phase is not done until the deploy has
-   finished.
+   finished. The owner tests only on their phone, from the live site, and
+   the site deploys from `main`: so every phase is squash merged to `main`
+   and its deploy watched to the end in the same session, never left as an
+   open PR or a branch to try.
 3. **Update this plan in the same PR.** Add the phase's row to the Progress
    table, and write down anything the next phase needs to know (decisions,
    changes to the plan, loose ends) under "Notes for the next phase".
