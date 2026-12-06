@@ -4,10 +4,12 @@
 // hand jobs as they happen.
 import { GRID, P, BEDS } from './data.js';
 import { V, OUT, ell, stroke, clamp, lerp, hash, mix, canvas, text, rrect, pin } from './gfx.js';
-import { U, BU, CU, beanTop, beanRoots, couchShoot, rhizome } from './art.js';
+import { U, BU, CU, couchShoot, rhizome } from './art.js';
+import { cropTop, cropRoots, BOX, ROOTBOX } from './art-crops.js';
+import { weedTop, weedRoots, WBOX } from './art-weeds.js';
 import { farLayer, shed, butt, compost, perennial } from './scenery.js';
 import { drawGardener } from './gardener.js';
-import { stageIndex } from './crops.js';
+import { stageIndex, heightOf } from './crops.js';
 import { seasonOf } from './weather.js';
 
 export const PLOT_W = GRID.W * CU;
@@ -41,7 +43,7 @@ function sprite(key, w, h, ox, oy, draw) {
   const q = zq(), k = `${key}|${q}`;
   let s = sprites.get(k);
   if (!s) {
-    if (sprites.size > 260) sprites.clear();
+    if (sprites.size > 600) sprites.clear();
     const cv = canvas(w * q, h * q), c = cv.getContext('2d');
     c.scale(q, q); c.translate(ox, oy); draw(c);
     s = { cv, w, h, ox, oy }; sprites.set(k, s);
@@ -49,8 +51,37 @@ function sprite(key, w, h, ox, oy, draw) {
   return s;
 }
 export function clearSprites() { sprites.clear(); }
-const topKey = (p, droop) => `t|${p.crop}|${Math.round(p.gdd / 6)}|${p.v}|${p.nip ? 1 : 0}|${droop}`;
-const rootKey = (p) => `r|${p.crop}|${Math.round(p.gdd / 10)}|${p.v}`;
+const topKey = (p, droop) => `t|${p.crop}|${Math.round(p.gdd / 12)}|${p.v % 8}|${p.nip ? 1 : 0}|${p.bolt ? 1 : 0}|${droop}`;
+const rootKey = (p) => `r|${p.crop}|${Math.round(p.gdd / 12)}|${p.v % 8}|${p.bolt ? 1 : 0}`;
+const wKey = (w, part) => `${part}|${w.kind}|${Math.round(w.gdd / 10)}|${(w.v || w.id) % 8}|${w.top ? 1 : 0}|${Math.round(w.root || 0)}|${Math.round((w.vigor || 1) * 4)}`;
+const WROOT = { groundsel: [40, 60], chickweed: [45, 50], bittercress: [30, 50], dandelion: [50, 130], bindweed: [130, 200] };
+// a plant drawn at its place (lift: raised by a hand pulling it)
+function drawPlantTop(c, p, A, wind, lift = 0) {
+  const droop = Math.round((A.droop?.(p) || 0) * 3) / 3, [bw, bh] = BOX[p.crop] || BOX.bean;
+  const s = sprite(topKey(p, droop), bw * 2, bh + 10, bw, bh, (k) => cropTop(k, p, { droop }));
+  const sw = wind * Math.sin(A.t * 1.4 + p.x * 1.3) * 0.05 * Math.min(1, p.gdd / 400);
+  c.save(); c.translate(p.x * CU, -lift); c.transform(1, 0, sw, 1, 0, 0);
+  c.drawImage(s.cv, -s.ox, -s.oy, s.w, s.h);
+  c.restore();
+}
+function drawPlantRoots(c, p, lift = 0) {
+  const [rw, rh] = ROOTBOX[p.crop] || ROOTBOX.bean;
+  const s = sprite(rootKey(p), rw * 2, rh + 10, rw, 6, (k) => cropRoots(k, p));
+  c.drawImage(s.cv, p.x * CU - s.ox, -s.oy - lift, s.w, s.h);
+}
+function drawWeed(c, w, A, wind, part, lift = 0) {
+  if (part === 'top') {
+    if (!w.top) return;
+    const [bw, bh] = WBOX[w.kind];
+    const s = sprite(wKey(w, 't'), bw * 2, bh + 10, bw, bh, (k) => weedTop(k, w, {}));
+    const sw = wind * Math.sin(A.t * 1.6 + w.x * 2.1) * 0.06;
+    c.save(); c.translate(w.x * CU, -lift); c.transform(1, 0, sw, 1, 0, 0); c.drawImage(s.cv, -s.ox, -s.oy, s.w, s.h); c.restore();
+  } else {
+    const [rw, rh] = WROOT[w.kind];
+    const s = sprite(wKey(w, 'r'), rw * 2, rh + 10, rw, 6, (k) => weedRoots(k, w));
+    c.drawImage(s.cv, w.x * CU - s.ox, -s.oy - lift, s.w, s.h);
+  }
+}
 
 // ---------- the soil ----------
 const cellColor = (cell) => {
@@ -120,6 +151,19 @@ function grassBlades(c, x0, x1, n, h, col, seed) {
   stroke(c, 1.6, col);
 }
 
+// ---------- mulch: a dark crumbly blanket over the soil ----------
+function drawMulch(c, S, y, cx0, cx1) {
+  for (let x = cx0; x <= cx1; x++) {
+    const cell = S.cells[y * GRID.W + x];
+    if (!(cell.mulch > 0)) continue;
+    const x0 = x * CU, th = 4 + Math.min(1, cell.mulch / 8) * 5;
+    c.beginPath(); c.moveTo(x0, 2);
+    for (let k = 0; k <= 10; k++) c.lineTo(x0 + (k / 10) * CU, -th + hash(x * 11 + k) * 3);
+    c.lineTo(x0 + CU, 2); c.closePath(); c.fillStyle = '#3b2616'; c.fill(); stroke(c, 1.2);
+    for (let i = 0; i < 6; i++) ell(c, x0 + hash(x * 7 + i) * CU, -th * 0.5 + hash(i * 5 + x) * 2, 2.6, 1.4, i % 2 ? '#5a3a22' : '#6a5030', 0.8, hash(i + x));
+  }
+}
+
 // ---------- the drill: a groove along the row ----------
 function drawDrill(c, x0, x1) {
   c.beginPath(); c.moveTo(x0, -1);
@@ -157,20 +201,20 @@ export function drawSide(c, A) {
   for (const d of S.drills) if (d.y === y) drawDrill(c, d.x0 * CU, d.x1 * CU);
   if (A.job && A.job.kind === 'drill') drawDrill(c, Math.min(A.job.a, A.job.b) * CU, Math.max(A.job.a, A.job.b) * CU);
   // couch rhizomes, below ground
-  const pull = A.job && A.job.kind === 'pull' ? A.job : null;
+  const pull = A.job && A.job.kind === 'pull' ? A.job : null, pullK = pull && pull.target === 'couch' ? pull : null;
   for (const k of S.couch) {
     if (k.y !== y || k.x1 * CU < wx0 - 60 || k.x0 * CU > wx1 + 60) continue;
     const liftAt = (x) => { const cell = S.cells[y * GRID.W + clamp(Math.floor(x / CU), 0, GRID.W - 1)]; return cell.loose > 0 ? 0.65 : 0; };
-    if (pull && pull.k === k) { drawPulling(c, k, pull, liftAt); continue; }
+    if (pullK && pullK.k === k) { drawPulling(c, k, pullK, liftAt); continue; }
     rhizome(c, k.x0 * CU, k.x1 * CU, k.depth * BU, k.shoots.map((s) => s * CU), { liftAt, snapped: !!k.snapped, brokenA: k.snapEnd === 'a', brokenB: k.snapEnd === 'b', seed: k.id });
   }
-  // the beans' roots and seeds
-  const plants = S.plants.filter((p) => p.y === y && p.x * CU > wx0 - 100 && p.x * CU < wx1 + 100);
-  for (const p of plants) {
-    const s = sprite(rootKey(p), 150, 170, 75, 6, (k) => beanRoots(k, p));
-    c.drawImage(s.cv, p.x * CU - s.ox, -s.oy, s.w, s.h);
-  }
-  surfaceAndAbove(c, A, S, y, cx0, cx1, plants, winter, pull);
+  // roots and seeds: weeds', then the crops'
+  const lifted = pull && pull.target !== 'couch' ? pull.obj : null, lift = lifted ? pull.prog * 60 : 0;
+  const weeds = S.weeds.filter((w) => w.y === y && w.x * CU > wx0 - 140 && w.x * CU < wx1 + 140);
+  for (const w of weeds) drawWeed(c, w, A, 0, 'root', w === lifted ? lift : 0);
+  const plants = S.plants.filter((p) => p.y === y && p.x * CU > wx0 - 160 && p.x * CU < wx1 + 160);
+  for (const p of plants) drawPlantRoots(c, p, p === lifted ? lift : 0);
+  surfaceAndAbove(c, A, S, y, cx0, cx1, plants, winter, pull, weeds, lifted, lift);
   // feedback in the world
   A.fx.drawWorld(c);
   // screen-space labels
@@ -178,30 +222,24 @@ export function drawSide(c, A) {
   labels(c, A, S, y, wx0, wx1);
 }
 
-function surfaceAndAbove(c, A, S, y, cx0, cx1, plants, winter, pull) {
+function surfaceAndAbove(c, A, S, y, cx0, cx1, plants, winter, pull, weeds, lifted, lift) {
   drawSurface(c, S, y, cx0, cx1, A.t, winter);
+  drawMulch(c, S, y, cx0, cx1);
   for (const d of S.drills) if (d.y === y) { c.beginPath(); c.moveTo(d.x0 * CU, 0); c.lineTo(d.x1 * CU, 0); stroke(c, 2, '#4a3020'); }
   // couch shoots
   const wind = V.calm ? 0 : A.wind;
   for (const k of S.couch) {
     if (k.y !== y) continue;
     for (const s of k.shoots) {
-      if (pull && pull.k === k && Math.abs(s - pull.sx) < 0.01) continue;
+      if (pull && pull.target === 'couch' && pull.k === k && Math.abs(s - pull.sx) < 0.01) continue;
       couchShoot(c, s * CU, 0.55 + hash(k.id + s) * 0.45, winter, Math.floor(s * 100), Math.sin(A.t * 1.7 + s) * wind);
     }
   }
+  for (const w of weeds) drawWeed(c, w, A, wind, 'top', w === lifted ? lift : 0);
   // the gardener behind or in front: behind the row's plants when beside them
   const gBehind = A.g && !A.job;
   if (gBehind) drawGardener(c, A.g);
-  for (const p of plants) {
-    if (stageIndex(p) < 1) continue;
-    const droop = Math.round((A.droop?.(p) || 0) * 3) / 3;
-    const s = sprite(topKey(p, droop), 170, 230, 85, 220, (k) => beanTop(k, p, { droop }));
-    const sw = wind * Math.sin(A.t * 1.4 + p.x * 1.3) * 0.05 * Math.min(1, p.gdd / 400);
-    c.save(); c.translate(p.x * CU, 0); c.transform(1, 0, sw, 1, 0, 0);
-    c.drawImage(s.cv, -s.ox, -s.oy, s.w, s.h);
-    c.restore();
-  }
+  for (const p of plants) if (stageIndex(p) >= 1) drawPlantTop(c, p, A, wind, p === lifted ? lift : 0);
   if (A.job) drawJob(c, A, A.job);
   if (A.g && !gBehind) drawGardener(c, A.g);
   if (A.job) drawJobFront(c, A, A.job);
@@ -237,9 +275,39 @@ const base0 = (pts, x) => { let best = pts[0]; for (const q of pts) if (Math.abs
 // ---------- the jobs in progress ----------
 function drawJob(c, A, J) {
   if (J.kind === 'fork') fork(c, J);
+  if (J.kind === 'hoe') hoe(c, J, A.t);
+}
+// the Dutch hoe: a flat blade pushed just under the surface
+function hoe(c, J, t) {
+  const x = J.x * CU, d = J.depth * 5 * BU, a = -0.9 * J.face;
+  // where it has been: a fresh scuffed line
+  c.beginPath(); c.moveTo(Math.min(J.a, J.b) * CU, 1); c.lineTo(Math.max(J.a, J.b) * CU, 1); stroke(c, 3, mix(P.tilth, '#c09060', 0.3));
+  c.save(); c.translate(x, d);
+  c.beginPath(); c.moveTo(-14 * J.face, 0); c.lineTo(10 * J.face, 0); stroke(c, 5, OUT); stroke(c, 3, '#b9bcc0');
+  c.beginPath(); c.moveTo(-14 * J.face, 0); c.lineTo(-18 * J.face, -10); c.moveTo(10 * J.face, 0); c.lineTo(14 * J.face, -10); stroke(c, 3, OUT);
+  c.rotate(a); c.beginPath(); c.moveTo(0, -10); c.lineTo(0, -190); stroke(c, 7, OUT); stroke(c, 4.4, P.wood);
+  c.restore();
+}
+// the watering can at the hand, tipped to pour while the finger is down
+function can(c, J, t) {
+  const x = J.x * CU, y = -70, tip = J.pouring ? 0.55 : 0.1;
+  c.save(); c.translate(x - 34 * J.face, y); c.scale(J.face, 1); c.rotate(tip);
+  c.beginPath(); c.rect(-24, -18, 40, 34); c.fillStyle = '#4f8a6a'; c.fill(); stroke(c, 2);
+  c.beginPath(); c.moveTo(14, 8); c.lineTo(42, -12); stroke(c, 6, OUT); stroke(c, 3.4, '#4f8a6a');
+  ell(c, 43, -13, 5, 4, '#6aa080', 1.6);
+  c.beginPath(); c.moveTo(-22, -18); c.quadraticCurveTo(-4, -38, 12, -18); stroke(c, 3.6, OUT);
+  c.restore();
+  if (J.pouring && !V.calm) {
+    const sx = x + 4 * J.face, sy = y - 4;
+    c.beginPath();
+    for (let i = 0; i < 9; i++) { const k = ((t * 3 + i / 9) % 1), px = sx + (hash(i) - 0.5) * 18 + k * 6 * J.face, py = sy + k * (-y + 4); c.moveTo(px, py); c.lineTo(px + 1, py + 7); }
+    stroke(c, 1.6, '#9cc8e0');
+  }
 }
 function drawJobFront(c, A, J) {
-  if (J.kind === 'pull') hand(c, J.sx * CU, -J.prog * 60 - 26, J);
+  if (J.kind === 'pull') hand(c, J.sx * CU, -J.prog * 60 - (J.target === 'couch' ? 26 : 16), J);
+  if (J.kind === 'can') can(c, J, A.t);
+  if (J.kind === 'plant' && J.hand != null) seedHand(c, J.hand * CU, -30, A.t);
   if (J.kind === 'sow' && J.hand) seedHand(c, J.hand.x * CU, -34, A.t);
   if (J.kind === 'drill' && J.hand != null) { c.save(); c.translate(J.hand * CU, -2); c.rotate(-0.5); c.beginPath(); c.rect(-2, -50, 4, 50); c.fillStyle = P.wood; c.fill(); stroke(c, 1.4); c.restore(); }
 }
@@ -339,9 +407,19 @@ export function plantAt(S, wx, wy) {
   for (const p of S.plants) {
     if (p.y !== SV.row) continue;
     const dx = Math.abs(p.x * CU - wx);
-    const top = -Math.max(30, (stageIndex(p) >= 2 ? 1 : 0) * 200);
+    const top = -Math.max(30, stageIndex(p) >= 2 ? heightOf(p) * U + 20 : 0);
     if (wy < top || wy > 140) continue;
     if (dx < bd) { bd = dx; best = p; }
+  }
+  return best;
+}
+export function weedAt(S, wx, wy) {
+  let best = null, bd = 34;
+  for (const w of S.weeds) {
+    if (w.y !== SV.row || !w.top) continue;
+    const dx = Math.abs(w.x * CU - wx);
+    if (wy < -(20 + (WBOX[w.kind]?.[1] || 40)) || wy > 60) continue;
+    if (dx < bd) { bd = dx; best = w; }
   }
   return best;
 }

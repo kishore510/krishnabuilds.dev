@@ -184,7 +184,7 @@ export function playYear(seed = 1, style = 'good', weeks = 44) {
   return { harvest: ready.size, yield: Math.round(yieldSum), sown: sownN, crops, lost, weeds, cult, bank: Math.round(bank * 100) / 100, kinds: Object.keys(crops).length, S };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (typeof process !== 'undefined' && import.meta.url === `file://${process.argv[1]}`) {
   const n = Number(process.argv[2] || 5);
   for (const style of ['good', 'careless']) {
     const rs = [];

@@ -49,6 +49,7 @@ export function pin(c, x, y, color, icon, s = 1) {
   else if (icon === 'drop') { c.beginPath(); c.moveTo(0, -27); c.quadraticCurveTo(5, -19, 0, -16); c.quadraticCurveTo(-5, -19, 0, -27); c.fillStyle = P.water; c.fill(); c.lineWidth = 1.4; c.stroke(); }
   else if (icon === 'root') { c.lineWidth = 2; c.beginPath(); c.moveTo(-5, -24); c.lineTo(-1, -21); c.lineTo(2, -23); c.lineTo(5, -18); c.stroke(); }
   else if (icon === 'seed') { ell(c, 0, -21, 3.4, 4.6, P.beanLt, 1.4, 0.4); }
+  else if (icon === '✓') { c.beginPath(); c.moveTo(-4, -21); c.lineTo(-1, -18); c.lineTo(4.5, -25); c.stroke(); }
   else if (icon === 'pod') { ell(c, 0, -21, 6, 2.6, P.bean, 1.4, -0.6); }
   c.restore();
 }

@@ -1,9 +1,10 @@
 // The plan view: the whole plot from straight above, drawn from the same
 // grid as the side view. The plot is painted into a cached canvas whenever
 // it changes; the selection, the gardener and the pins are drawn live.
-import { GRID, P, BEDS, FEATURES, CROPS } from './data.js';
+import { GRID, P, BEDS, FEATURES, CROPS, WATER } from './data.js';
+import { weedAbove } from './art-weeds.js';
 import { V, OUT, ell, stroke, clamp, hash, mix, canvas, text, rrect, pin } from './gfx.js';
-import { stageIndex, heightOf } from './crops.js';
+import { stageIndex, heightOf, indexOfStage } from './crops.js';
 import { bedState } from './plot.js';
 import { seasonOf } from './weather.js';
 
@@ -59,8 +60,9 @@ function paint(S, k) {
   for (const d of S.drills) { c.beginPath(); c.moveTo(d.x0 * PU, (d.y + 0.5) * PU); c.lineTo(d.x1 * PU, (d.y + 0.5) * PU); stroke(c, 2.2, '#4a3020'); }
   // couch shoots: tufts of grass
   for (const kk of S.couch) for (const s of kk.shoots) tuft(c, s * PU, (kk.y + 0.5) * PU + (hash(s * 7) - 0.5) * 6, winter, s);
-  // plants from above
-  for (const p of S.plants) beanAbove(c, p);
+  // weeds and plants from above
+  for (const w of S.weeds) weedAbove(c, w, w.x * PU, (w.y + 0.5) * PU + (hash(w.id * 3) - 0.5) * 7, winter);
+  for (const p of S.plants) cropAbove(c, p);
   // the shed, butt, compost and perennials
   for (const f of FEATURES) feature(c, f, S, season);
   c.restore();
@@ -75,19 +77,37 @@ function cellTop(c, cell, x, y, winter) {
   if (cell.state === 'turf') {
     c.beginPath(); for (let i = 0; i < 6; i++) { const px = x0 + hash(x * 7 + y * 13 + i) * PU, py = y0 + hash(x * 3 + y * 5 + i * 9) * PU; c.moveTo(px, py); c.lineTo(px + 2, py - 4); } stroke(c, 1.3, winter ? '#9aa65a' : P.grass);
   } else for (let i = 0; i < 3; i++) ell(c, x0 + hash(x * 5 + y * 3 + i) * PU, y0 + hash(x + y * 7 + i * 3) * PU, 1.8, 1.4, mix(col, '#c09060', 0.35));
+  if (cell.mulch > 0) {
+    c.fillStyle = '#3b2616'; c.fillRect(x0 + 1, y0 + 2, PU - 2, PU - 4);
+    for (let i = 0; i < 5; i++) ell(c, x0 + 2 + hash(x * 9 + y + i) * (PU - 4), y0 + 3 + hash(x + y * 3 + i * 7) * (PU - 6), 1.4, 0.9, '#6a5030');
+  }
 }
 function tuft(c, x, y, winter, seed) {
   c.beginPath();
   for (let i = 0; i < 6; i++) { const a = (i / 6) * Math.PI * 2 + hash(seed + i); c.moveTo(x, y); c.lineTo(x + Math.cos(a) * 5, y + Math.sin(a) * 5); }
   c.lineCap = 'round'; c.lineWidth = 3.4; c.strokeStyle = OUT; c.stroke(); c.lineWidth = 1.8; c.strokeStyle = winter ? '#a8b462' : P.couch; c.stroke();
 }
-function beanAbove(c, p) {
-  const x = p.x * PU, y = (p.y + 0.5) * PU, si = stageIndex(p);
+// each crop from above, by its habit: leaves round the centre, sized by height
+function cropAbove(c, p) {
+  const x = p.x * PU, y = (p.y + 0.5) * PU, si = stageIndex(p), k = CROPS[p.crop];
+  if (p.dead) return;
   if (si <= 1) { ell(c, x, y, 1.6, 1.3, '#c9b98a', 0.8); return; }
-  const r = 2 + Math.min(1, heightOf(p) / 90) * 6;
-  const over = si >= 8, col = over ? '#5a4a32' : P.bean, lt = over ? '#8a7a3a' : P.beanLt;
-  for (let i = 0; i < 6; i++) { const a = i * 1.05 + p.v; ell(c, x + Math.cos(a) * r * 0.55, y + Math.sin(a) * r * 0.55, r * 0.55, r * 0.3, i % 2 ? col : lt, 0.9, a); }
-  if (si === 5 || si === 6) for (let i = 0; i < 3; i++) ell(c, x + Math.cos(i * 2 + p.v) * r * 0.4, y + Math.sin(i * 2 + p.v) * r * 0.4, 1.3, 1.3, '#fbf7ee', 0.6);
+  const maxH = Math.max(...k.stages.map((s) => s.h)), over = p.stage === 'over' || p.bolt;
+  const col = over ? '#8a7a3a' : k.col, lt = mix(col, '#ffffff', 0.25), dk = mix(col, '#000000', 0.2);
+  const f = Math.min(1, heightOf(p) / maxH);
+  if (p.crop === 'onion') { for (let i = 0; i < 4; i++) { const a = i * 1.6 + p.v; c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(a) * (2 + f * 5), y + Math.sin(a) * (2 + f * 5)); stroke(c, 2.6, OUT); stroke(c, 1.3, col); } if (si >= 6) ell(c, x, y, 2.4, 2.4, '#d9b46a', 0.8); return; }
+  if (p.crop === 'carrot' || p.crop === 'parsnip') { const r = 1.5 + f * 5; for (let i = 0; i < 7; i++) { const a = i * 0.9 + p.v; ell(c, x + Math.cos(a) * r * 0.5, y + Math.sin(a) * r * 0.5, r * 0.5, r * 0.18, i % 2 ? col : lt, 0.6, a); } return; }
+  const big = { courgette: 9, potato: 8, cabbage: 7, kale: 7, runner: 6, lettuce: 5, beet: 4.5, pea: 4, bean: 6 }[p.crop] || 5;
+  const r = 1.8 + f * big;
+  const n = p.crop === 'cabbage' || p.crop === 'lettuce' ? 7 : 6;
+  for (let i = 0; i < n; i++) { const a = i * (6.28 / n) + p.v; ell(c, x + Math.cos(a) * r * 0.55, y + Math.sin(a) * r * 0.55, r * 0.55, r * (p.crop === 'kale' ? 0.25 : 0.34), i % 2 ? col : lt, 0.9, a); }
+  if (p.crop === 'cabbage' && si >= 5) ell(c, x, y, r * 0.45, r * 0.45, lt, 0.9);
+  else if (p.crop === 'beet') ell(c, x, y, 1.6, 1.6, '#8a2a4a', 0.7);
+  else ell(c, x, y, Math.max(1, r * 0.22), Math.max(1, r * 0.22), dk, 0.6);
+  if (si === indexOfStage(p.crop, 'flowering')) {
+    const fl = { runner: '#d8543a', courgette: '#f2c23a', potato: '#fbf7ee', pea: '#fbf7ee', bean: '#fbf7ee' }[p.crop];
+    if (fl) for (let i = 0; i < 3; i++) ell(c, x + Math.cos(i * 2 + p.v) * r * 0.45, y + Math.sin(i * 2 + p.v) * r * 0.45, 1.4, 1.4, fl, 0.6);
+  }
 }
 function feature(c, f, S, season) {
   const x0 = f.x0 * PU, y0 = f.y0 * PU, w = (f.x1 - f.x0 + 1) * PU, h = (f.y1 - f.y0 + 1) * PU;
@@ -112,11 +132,13 @@ function feature(c, f, S, season) {
     else { for (const [dx, dy] of [[0.3, 0.25], [0.7, 0.5], [0.35, 0.78]]) { const px = x0 + w * dx, py = y0 + h * dy; ell(c, px, py, 13, 13, season === 'winter' ? '#7a5a3a' : '#5f8a34', 1.6); if (season !== 'winter') for (let i = 0; i < 4; i++) ell(c, px + Math.cos(i * 1.6) * 6, py + Math.sin(i * 1.6) * 6, 5, 4, '#79a64e'); } label(c, x0 + w / 2, y0 + h + 8, 'Currants'); }
   }
 }
-function label(c, x, y, s) {
-  c.font = '800 9px system-ui, sans-serif';
-  const w = c.measureText(s).width + 12;
-  rrect(c, x - w / 2, y - 7, w, 14, 7); c.fillStyle = P.cream; c.fill(); stroke(c, 1.4);
-  text(c, s, x, y + 0.5, 9, OUT, 'center', 800);
+// a name tag; `k` scales it so its text stays at least 11 px on screen
+function label(c, x, y, s, k = 1) {
+  const fs = 9 * k;
+  c.font = `800 ${fs}px system-ui, sans-serif`;
+  const w = c.measureText(s).width + 12 * k;
+  rrect(c, x - w / 2, y - 7 * k, w, 14 * k, 7 * k); c.fillStyle = P.cream; c.fill(); stroke(c, 1.4 * Math.min(1.4, k));
+  text(c, s, x, y + 0.5 * k, fs, OUT, 'center', 800);
 }
 
 // ---------- draw ----------
@@ -131,11 +153,13 @@ export function drawPlan(c, A) {
   c.drawImage(cache, o.x, o.y, MAP_W * z, MAP_H * z);
   // bed names and their pins
   c.save(); c.translate(o.x, o.y); c.scale(z, z); c.translate(MARGIN, MARGIN);
+  const lk = Math.max(1, (11 * V.s) / (9 * z));
   for (const b of BEDS) {
     const st = bedState(S, b), plants = S.plants.filter((p) => p.x >= b.x0 && p.x < b.x1 + 1 && p.y >= b.y0 && p.y <= b.y1);
-    const name = plants.length ? CROPS[plants[0].crop].name.replace('Broad bean', 'Beans') : st.dug > 0.5 ? 'Dug' : st.dug > 0 ? 'Started' : 'Uncleared';
+    const kinds = [...new Set(plants.map((p) => p.crop))];
+    const name = kinds.length > 1 ? 'Mixed' : kinds.length ? CROPS[kinds[0]].name.replace('Broad bean', 'Beans').replace('Runner bean', 'Runners') : st.dug > 0.5 ? 'Dug' : st.dug > 0 ? 'Started' : 'Uncleared';
     const top = b.y0 < 9, lx = (b.x0 + b.x1 + 1) / 2 * PU, ly = top ? (b.y1 + 1) * PU + 1 : b.y0 * PU - 1;
-    label(c, lx, ly, `${b.id} · ${name}`);
+    label(c, lx, ly, `${b.id} · ${name}`, lk);
   }
   // the selected row
   if (A.sel) {
@@ -154,9 +178,16 @@ export function drawPlan(c, A) {
     const st = bedState(S, b);
     const waiting = S.plants.some((p) => p.x >= b.x0 && p.x < b.x1 + 1 && p.y >= b.y0 && p.y <= b.y1 && stageIndex(p) <= 1);
     const snapped = S.couch.some((k) => k.snapped && k.x0 >= b.x0 && k.x0 <= b.x1 + 1 && k.y >= b.y0 && k.y <= b.y1);
+    const inBed = (o) => o.x >= b.x0 && o.x < b.x1 + 1 && o.y >= b.y0 && o.y <= b.y1;
+    const seeding = S.weeds.some((w) => inBed(w) && w.top && (w.stage === 'seeding' || w.stage === 'flowering'));
+    const thirsty = S.plants.some((p) => inBed(p) && stageIndex(p) >= 2 && S.cells[p.y * GRID.W + Math.floor(p.x)].moist < WATER.wiltAt);
+    const ready = S.plants.some((p) => inBed(p) && p.stage === 'ready');
     const p = planToScreen(MARGIN + ((b.x0 + b.x1 + 1) / 2) * PU, MARGIN + (b.y0 + 2) * PU);
-    if (st.weedy >= 1 / 3 && st.dug > 0.2) pin(c, p.x, p.y, P.bad, '!', V.s * 0.85);
+    if (thirsty) pin(c, p.x, p.y, P.water, 'drop', V.s * 0.85);
+    else if (seeding) pin(c, p.x, p.y, P.bad, '!', V.s * 0.85);
+    else if (st.weedy >= 1 / 3 && st.dug > 0.2) pin(c, p.x, p.y, P.bad, '!', V.s * 0.85);
     else if (snapped) pin(c, p.x, p.y, P.bad, 'root', V.s * 0.85);
+    else if (ready) pin(c, p.x, p.y, P.good, '✓', V.s * 0.85);
     else if (waiting) pin(c, p.x, p.y, P.warn, 'seed', V.s * 0.85);
   }
 }

@@ -321,7 +321,14 @@ on Sunday mornings. You have **plot 14**, empty for two years.
   16-17 px, body 12-13 px, never under 10 px at phone scale.
 - **Cards:** cream, 2.5 px ink border, 12 px radius, a 4 px hard ink shadow
   down and right; a pale gold head band for titles. Buttons are pills; the
-  main action is orange with cream text.
+  main action is orange with **ink** text (6:1). Cream on orange is only
+  2.8:1, so it was dropped in phase 2.
+- **Contrast:** every text at least 4.5:1 against what is behind it and
+  10 px or larger (checked in phase 2 with a script over every screen).
+  Dark text tones: body ink `#2b1a10`, muted `#4a3a2c` or `#5a4636`, warn
+  text `#8a3a10`, bad text `#9a2e1a`, good text `#2f5a1a`. Error toasts
+  are cream on `#9a2e1a`. Plan view bed labels scale so their text stays
+  11 px on screen at any zoom.
 - **Markers:** a teardrop pin with an icon: red for weeds about to seed or
   a snapped root, blue for dry, amber for "ready", purple for the committee.
   Shapes differ as well as colours (phase 6 checks colour-blind safety).
@@ -429,3 +436,72 @@ No tabs, no watering, no hoe; the coins chip never changes; the other ten
 crops and the annual weeds exist only in the tables; the committee box
 counts beds but nobody walks round; neighbours are scenery.
 
+
+## Phase 2 build notes
+
+Written at the end of phase 2 (2026-12-06).
+
+### What was added
+
+- **Weather** (`weather.js`): spells (`SPELLS` in `data.js`): a dry spell
+  (high pressure, mostly May-August, 2-4 weeks, warmer, almost no rain)
+  or a wet one (mostly October-January, 1-3 weeks), with a 4-week rest
+  after each. `frostRisk(week)` is before week 21 and after week 42.
+- **Crops** (`data.js` `CROPS`, twelve): broad bean, pea, runner bean,
+  kale, cabbage, carrot, parsnip, beetroot, onion sets, potato, courgette,
+  lettuce. Each has stages on degree days above its `base`, a `minSoil` to
+  germinate, sowing windows (`sow`, and `tray` for the shed), `gap` (sowing
+  distance) and `spacing` (after thinning), `tender` (frost kills it),
+  `nip` (frost hurts the tops), `bolt` triggers (heat, drought, cold
+  start), `thirst`, `hungry`, `wide` (shades the next row), `shallow`
+  (the hoe cuts its roots), `clusters` (beetroot: 2-3 seedlings a seed).
+- **Growth** (`crops.js` `growWeek`): below ground on soil warmth, above
+  ground on air warmth times `growthFactor` (water, food, weeds, crowding).
+  `p.q` is a running average of that factor: the plant's condition.
+  Drought: `p.dry` counts parched weeks (2 kill a young plant, 4 an older
+  one). Bolting runs a plant to "over". `sowAdvice` says why a sowing is
+  early, late, cold or frost-risky.
+- **Weeds** (`weeds.js`): groundsel, chickweed and hairy bittercress come
+  up from each cell's seed bank (`cell.seed`) when the soil is disturbed
+  and warm, flower and seed back into it (bittercress pods fling seed when
+  pulled ripe). Dandelion: a tap root; a pull from firm soil gets 8 cm and
+  any piece over 2 cm regrows in 3 weeks. Bindweed: roots 45 cm down,
+  always snaps, comes back weaker each time (`vigor`). Mulch smothers
+  annual seedlings and slows couch.
+- **Jobs** (`plot.js`): `pullCrop` (thinning, clearing), `hoeRange` (a
+  swipe; depth under 0.1 skims, over 0.7 cuts crop seedlings and onion
+  roots), `fillCan`, `pour`, `waterRow`, `mulchRow`, `sowTray`,
+  `plantOut` (a moved plant sulks: `p.shock`), `buySeed`.
+- **Water** (`WATER`): a 10 L can; the butt holds 200 L and fills from
+  5 L of roof per mm of rain; the trough is a long walk. A litre raises a
+  cell's moisture 0.04, up to 0.9. Plants wilt under 0.25 (thirsty crops
+  sooner) and are parched under 0.12.
+- **Screens**: the Seed tin (packets, prices, sowing windows with a "Sow
+  now / Not yet / Late / After frost" tag, trays in the shed with Plant
+  out) and the Diary (every week's weather and report, newest first) in
+  one side panel, opened from the HUD. The sow card picks the seed and
+  sows trays. The row card in the plan view has Water, Hoe and Mulch
+  quick jobs. Tools: Look, Fork, Sow, Pull, Hoe, Can (keys 1-6; S and D
+  open the panel).
+- **Art**: `art-crops.js` (every crop above and below ground, each stage,
+  bolted and going over) and `art-weeds.js` (the five weeds, plus their
+  plan-view marks). The plan view draws each crop by its habit.
+
+### Gestures
+
+- **Hoe:** drag along the row. Depth comes from the finger's height:
+  `(worldY + 15) / 90`, so slicing is from just above the soil line to
+  about 50 world units below it.
+- **Can:** hold to pour 2.5 L a second where the finger is, drag along the
+  row; an empty can refills from the butt (or the trough) on the next
+  press.
+- **Pull:** the nearest of a couch shoot, a weed or a crop plant. Only
+  couch, dandelion and bindweed need the steady pull and show the meter;
+  annuals and seedlings come up with a short drag. Pulling a crop in its
+  prime asks twice.
+
+### Save
+
+`SAVE_VERSION` 2. `migrate()` gives a v1 save the weeds list, trays, an
+empty can, six barrows of mulch, no spell, notes and an inventory with
+every crop.
