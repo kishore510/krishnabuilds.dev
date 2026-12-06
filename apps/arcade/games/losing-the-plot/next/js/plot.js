@@ -1,6 +1,8 @@
 // The plot: one grid of cells (kind and soil) with the beds, plants, drills
 // and weeds on it, and the hand jobs that change it. Pure: no DOM.
-import { GRID, BEDS, FEATURES, PATH, CROPS, JOBS, SOIL, START_WEEK, WATER, MULCH, TRAY, WEEDS } from './data.js';
+import { GRID, BEDS, FEATURES, PATH, CROPS, JOBS, SOIL, START_WEEK, WATER, MULCH, TRAY, WEEDS, VARIETIES, seedCrop, SEED_IDS, COMPOST } from './data.js';
+import { pestFields } from './pests.js';
+import { newHeap, digInGreen } from './soil.js';
 import { rnd, daylightFor } from './weather.js';
 import { addCouch, addWeed, weedStageIndex, hoeWeed, hoeCouchShoot } from './weeds.js';
 import { stageOf, stageIndex, indexOfStage } from './crops.js';
@@ -32,10 +34,11 @@ export function newCell(kind) {
 // beans in November to get you started.
 export function newGame(seed = 1) {
   const S = {
-    v: 2, seed, rs: seed >>> 0 || 1, year: 1, week: START_WEEK, nextId: 1,
+    v: 3, seed, rs: seed >>> 0 || 1, year: 1, week: START_WEEK, nextId: 1,
     cells: [], plants: [], drills: [], couch: [], weeds: [], trays: [],
-    soilT: 4.5, butt: 0.8, can: 0, mulch: MULCH.barrows, coins: 24, inv: { ...Object.fromEntries(Object.keys(CROPS).map((k) => [k, 0])), bean: 24 },
+    soilT: 4.5, butt: 0.8, can: 0, mulch: MULCH.barrows, coins: 24, inv: { ...Object.fromEntries(SEED_IDS.map((k) => [k, 0])), bean: 24 },
     spell: null, visit: null, last: null, log: [], notes: [],
+    heap: newHeap(), manure: { n: 0, age: 0 },
   };
   for (let y = 0; y < GRID.H; y++) for (let x = 0; x < GRID.W; x++) S.cells.push(newCell(kindAt(x, y)));
   // the soil varies a little across the plot
@@ -69,6 +72,7 @@ export function newGame(seed = 1) {
     const b = BEDS[id - 1];
     for (let i = 0; i < 2; i++) addWeed(S, 'bindweed', b.x0 + 0.5 + rnd(S) * 5, b.y0 + Math.floor(rnd(S) * 7), { top: false, vigor: 0.8 + rnd(S) * 0.2 });
   }
+  pestFields(S);
   newVisit(S);
   return S;
 }
@@ -105,12 +109,13 @@ export function forkCell(S, x, y, depth = 1) {
   if (!inGrid(x, y)) return { ok: false, why: 'out' };
   const c = S.cells[idx(x, y)];
   if (c.kind !== 'bed') return { ok: false, why: c.kind === 'path' || c.kind === 'grass' ? 'path' : 'feature' };
-  if (S.plants.some((p) => p.y === y && p.x >= x - 0.05 && p.x < x + 1.05 && p.stage !== 'over')) return { ok: false, why: 'crop' };
+  if (S.plants.some((p) => p.y === y && p.x >= x - 0.05 && p.x < x + 1.05 && p.stage !== 'over' && !CROPS[p.crop].cover)) return { ok: false, why: 'crop' };
   const was = c.state, full = depth >= 0.7;
   const cost = was === 'turf' ? JOBS.forkTurf : JOBS.forkDug;
   if (!full) { if (was === 'turf') c.state = 'rough'; spend(S, { day: cost.day * 0.5, energy: cost.energy * 0.5 }); return { ok: true, full: false, was, state: c.state }; }
   c.state = 'dug';
   c.loose = SOIL.looseWeeks;
+  const green = digInGreen(S, x, y);
   // digging wet soil spoils its crumb; digging it moist and turning in the turf helps
   const wet = c.moist > 0.85;
   c.struct = Math.max(0, Math.min(1, c.struct + (wet ? -0.06 : was === 'turf' ? 0.05 : 0.02)));
@@ -127,7 +132,7 @@ export function forkCell(S, x, y, depth = 1) {
   if (c.mulch) { c.mulch = 0; c.fert = Math.min(1, c.fert + 0.03); c.struct = Math.min(1, c.struct + 0.03); }
   const roots = S.weeds.filter((w) => w.y === y && w.x >= x && w.x < x + 1 && !WEEDS[w.kind].annual).length;
   spend(S, cost);
-  return { ok: true, full: true, was, state: 'dug', wet, couch, buried, roots };
+  return { ok: true, full: true, was, state: 'dug', wet, couch, buried, roots, green };
 }
 
 // Draw a drill along a row between x0 and x1 (cells, floats). It must lie
@@ -153,20 +158,40 @@ export const drillAt = (S, x, y) => S.drills.find((d) => d.y === y && x >= d.x0 
 // Drop one seed at x along a drill. Too close to another plant and it is
 // refused (the hand moves on). Beetroot "seeds" are clusters: two or three
 // seedlings from each, to be thinned to one.
-export function sowSeed(S, crop, x, y) {
-  const k = CROPS[crop];
+// `id` is a seed id: a crop, or one of its resistant varieties.
+export function sowSeed(S, id, x, y) {
+  const crop = seedCrop(id), k = CROPS[crop];
   if (!k) return { ok: false, why: 'crop' };
-  if ((S.inv[crop] || 0) <= 0) return { ok: false, why: 'none' };
+  if ((S.inv[id] || 0) <= 0) return { ok: false, why: 'none' };
   const d = drillAt(S, x, y);
   if (!d) return { ok: false, why: 'drill' };
   if (S.plants.some((p) => p.y === y && Math.abs(p.x - x) < k.gap * 0.8)) return { ok: false, why: 'close' };
-  S.inv[crop]--;
+  S.inv[id]--;
   d.crop = crop;
-  const p = addPlant(S, crop, x, y, { sown: S.week });
+  const o = { sown: S.week };
+  if (VARIETIES[id]) o.var = id;
+  if (k.support) o.sup = takeSupport(S, crop);
+  const p = addPlant(S, crop, x, y, o);
   if (k.clusters) { const n = 1 + Math.floor(rnd(S) * 2); for (let i = 0; i < n; i++) addPlant(S, crop, x + (i ? 0.05 : -0.05), y, { sown: S.week }); }
   const f = Math.min(1, Math.max(0.12, k.gap / 0.4));
   spend(S, { day: JOBS.seed.day * f, energy: JOBS.seed.energy * f });
   return { ok: true, plant: p };
+}
+
+// A runner bean takes a pole and a pea a stick as it is sown or planted
+// out, while the shed has them. Returns 1 if it got one.
+export function takeSupport(S, crop) {
+  const need = CROPS[crop].support === 'poles' ? 'poles' : CROPS[crop].support === 'sticks' ? 'sticks' : null;
+  if (!need || !S.kit) return 1;
+  if ((S.kit[need] || 0) > 0) { S.kit[need]--; return 1; }
+  return 0;
+}
+// give a plant without a support one from the shed (the sow card's button)
+export function supportRow(S, b, y) {
+  let n = 0;
+  for (const p of S.plants) if (p.y === y && p.x >= b.x0 && p.x < b.x1 + 1 && CROPS[p.crop].support && p.sup === 0) { if (takeSupport(S, p.crop)) { p.sup = 1; n++; } else break; }
+  if (n) spend(S, { day: n * 0.6, energy: n * 0.3 });
+  return n;
 }
 
 // ---------- thinning and clearing: pulling a crop plant by hand ----------
@@ -179,7 +204,11 @@ export function pullCrop(S, p) {
   spend(S, kind === 'thinned' ? JOBS.thin : JOBS.pullAnnual);
   // pulling a carrot releases the scent carrot fly follows (phase 3)
   if (p.crop === 'carrot' && kind === 'thinned') S.cells[idx(Math.floor(p.x), p.y)].scent = 2;
-  return { ok: true, kind, crop: k.name };
+  // onto the compost heap, unless it carries a disease that would spread
+  const sick = p.club || p.blight > 0 || p.mildew > 0.5;
+  if (S.heap && !sick) S.heap.g = Math.round(Math.min(12, S.heap.g + (kind === 'thinned' ? COMPOST.plant * 0.3 : si >= 4 ? COMPOST.bigPlant : COMPOST.plant)) * 100) / 100;
+  if (p.collar && S.kit) S.kit.collars++;
+  return { ok: true, kind, crop: k.name, sick };
 }
 // plants closer than they like: the count the growth rule uses
 export function crowdOf(S, p, rowMap) {
@@ -310,7 +339,9 @@ export function plantOut(S, tray, x, y) {
   if (c.state !== 'dug') return { ok: false, why: 'undug' };
   if (!trayReady(tray)) return { ok: false, why: 'small' };
   if (S.plants.some((p) => p.y === y && Math.abs(p.x - x) < k.spacing * 0.8)) return { ok: false, why: 'close' };
-  const p = addPlant(S, tray.crop, x, y, { gdd: tray.gdd, sown: tray.week, shock: trayLeggy(tray) ? 2 : 1, moved: 1 });
+  const o = { gdd: tray.gdd, sown: tray.week, shock: trayLeggy(tray) ? 2 : 1, moved: 1 };
+  if (k.support) o.sup = takeSupport(S, tray.crop);
+  const p = addPlant(S, tray.crop, x, y, o);
   tray.n--;
   if (tray.n <= 0) S.trays = S.trays.filter((t) => t !== tray);
   spend(S, JOBS.plantOut);
@@ -318,11 +349,12 @@ export function plantOut(S, tray, x, y) {
 }
 
 // ---------- the seed tin: packets from the trading hut ----------
-export function buySeed(S, crop) {
-  const k = CROPS[crop];
+export function buySeed(S, id) {
+  const k = VARIETIES[id] || CROPS[id];
+  if (!k) return { ok: false, why: 'seed' };
   if (S.coins < k.price) return { ok: false, why: 'coins' };
   S.coins = Math.round((S.coins - k.price) * 100) / 100;
-  S.inv[crop] = (S.inv[crop] || 0) + k.packet;
+  S.inv[id] = (S.inv[id] || 0) + k.packet;
   return { ok: true };
 }
 

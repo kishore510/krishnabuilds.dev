@@ -1,13 +1,16 @@
 // The save: one versioned object in localStorage, checked and migrated on
 // load. Pure apart from the storage passed in. The old game's
 // sessionStorage keys (losingThePlot*) are ignored.
-import { GRID, CROPS, WEEDS, MULCH, TRAY } from './data.js';
+import { GRID, CROPS, WEEDS, MULCH, TRAY, BEDS, KIT, COVERS, SEED_IDS, VARIETIES, FAMILIES, WILD_ORDER } from './data.js';
 import { newCell, kindAt } from './plot.js';
+import { pestFields } from './pests.js';
+import { newHeap } from './soil.js';
 import { stageOf } from './crops.js';
 import { weedStage } from './weeds.js';
 
 export const SAVE_KEY = 'losingThePlotSave';
-export const SAVE_VERSION = 2;
+export const SAVE_VERSION = 3;
+export const SANDBOX_KEY = 'losingThePlotSandbox';
 export const DEFAULT_SETTINGS = { calm: false, muted: false };
 
 // Bring any older save up to the current shape. Each version adds a step.
@@ -22,7 +25,20 @@ export function migrate(raw) {
     s.inv = { ...Object.fromEntries(Object.keys(CROPS).map((k) => [k, 0])), ...(s.inv || {}) };
     s.v = 2;
   }
-  // (the next format change goes here: if (s.v === 2) { ...; s.v = 3; })
+  // 2 -> 3 (phase 3): pests, kit and covers, wildlife, the compost bays,
+  // manure and the rotation memory. Plants already in the ground keep any
+  // poles and sticks the art showed them with.
+  if (s.v === 2) {
+    if (Array.isArray(s.cells) && s.cells.length === GRID.W * GRID.H) {
+      pestFields(s);
+      s.heap = newHeap(); s.heap.vol = 0; s.heap.p = 0;
+      s.manure = { n: 0, age: 0 };
+      s.inv = { ...Object.fromEntries(SEED_IDS.map((k) => [k, 0])), ...(s.inv || {}) };
+      delete s.mulchT;
+    }
+    s.v = 3;
+  }
+  // (the next format change goes here: if (s.v === 3) { ...; s.v = 4; })
   if (s.v !== SAVE_VERSION) return null;
   return s;
 }
@@ -38,6 +54,8 @@ export function validate(s) {
     if (!c || typeof c !== 'object') return n;
     const o = { ...n, state: kind === 'bed' ? (STATES.includes(c.state) ? c.state : 'turf') : kind, moist: num(c.moist, n.moist, 0, 1), fert: num(c.fert, n.fert, 0, 1), struct: num(c.struct, n.struct, 0, 1), loose: num(c.loose, 0, 0, 9), seed: num(c.seed, n.seed, 0, 1), mulch: Math.floor(num(c.mulch, 0, 0, 30)) };
     if (c.scent) o.scent = Math.floor(num(c.scent, 0, 0, 9));
+    for (const f of ['club']) if (c[f]) o[f] = num(c[f], 0, 0, 1);
+    for (const f of ['lime', 'fresh']) if (c[f]) o[f] = Math.floor(num(c[f], 0, 0, 200));
     return o;
   });
   const inX = (x) => Number.isFinite(x) && x >= 0 && x <= GRID.W, inY = (y) => Number.isInteger(y) && y >= 0 && y < GRID.H;
@@ -48,6 +66,12 @@ export function validate(s) {
       if (p.bolt) q.bolt = 1;
       if (p.q != null) q.q = num(p.q, 0.5, 0, 1);
       if (p.moved) q.moved = 1;
+      for (const f of ['hit', 'fly', 'aph', 'blight', 'mildew']) if (p[f]) q[f] = num(p[f], 0, 0, 1);
+      if (p.cats) q.cats = Math.floor(num(p.cats, 0, 0, 40));
+      if (p.earthed) q.earthed = Math.floor(num(p.earthed, 0, 0, 2));
+      for (const f of ['club', 'collar', 'pinched', 'cut', 'haulmDead', 'tuberRot']) if (p[f]) q[f] = 1;
+      if (p.sup === 0) q.sup = 0;
+      if (VARIETIES[p.var] && VARIETIES[p.var].crop === p.crop) q.var = p.var;
       q.stage = stageOf(q); return q;
     });
   const weeds = (Array.isArray(s.weeds) ? s.weeds : []).filter((w) => w && WEEDS[w.kind] && w.kind !== 'couch' && Number.isInteger(w.id) && inX(w.x) && inY(w.y))
@@ -58,32 +82,50 @@ export function validate(s) {
     .map((d) => ({ y: d.y, x0: d.x0, x1: d.x1, crop: CROPS[d.crop] ? d.crop : 'bean', week: num(d.week, 0) }));
   const couch = (Array.isArray(s.couch) ? s.couch : []).filter((k) => k && Number.isInteger(k.id) && inY(k.y) && inX(k.x0) && inX(k.x1) && k.x1 > k.x0)
     .map((k) => ({ id: k.id, y: k.y, x0: k.x0, x1: k.x1, depth: num(k.depth, 8, 3, 20), shoots: (Array.isArray(k.shoots) ? k.shoots : []).filter(inX), snapped: num(k.snapped, 0, 0, 9), snapEnd: k.snapEnd === 'a' || k.snapEnd === 'b' ? k.snapEnd : null }));
-  const ids = [...plants, ...couch, ...weeds, ...trays].map((o) => o.id);
+  const covers = (Array.isArray(s.covers) ? s.covers : []).filter((c) => c && COVERS.includes(c.kind) && Number.isInteger(c.id) && BEDS.some((b) => b.id === c.bed && c.y >= b.y0 && c.y <= b.y1))
+    .map((c) => ({ id: c.id, kind: c.kind, bed: c.bed, y: c.y })).filter((c, i, a) => a.findIndex((o) => o.bed === c.bed && o.y === c.y) === i);
+  const traps = (Array.isArray(s.traps) ? s.traps : []).filter((t) => t && Number.isInteger(t.id) && inX(t.x) && inY(t.y)).slice(0, 30)
+    .map((t) => ({ id: t.id, x: t.x, y: t.y, beer: Math.floor(num(t.beer, 0, 0, 2)), caught: Math.floor(num(t.caught, 0, 0, 9999)) }));
+  const slugsOut = (Array.isArray(s.slugsOut) ? s.slugsOut : []).filter((o) => o && Number.isInteger(o.id) && inX(o.x) && inY(o.y)).slice(0, 80)
+    .map((o) => ({ id: o.id, x: o.x, y: o.y, snail: o.snail ? 1 : 0, v: Math.floor(num(o.v, 0, 0, 99999)) }));
+  const ids = [...plants, ...couch, ...weeds, ...trays, ...covers, ...traps, ...slugsOut].map((o) => o.id);
   const inv = {};
-  for (const c of Object.keys(CROPS)) inv[c] = Math.floor(num(s.inv?.[c], 0, 0, 999));
+  for (const c of SEED_IDS) inv[c] = Math.floor(num(s.inv?.[c], 0, 0, 999));
+  const kit = {};
+  for (const k of Object.keys(KIT)) if (k !== 'manure') kit[k] = Math.floor(num(s.kit?.[k], KIT[k].start, 0, 999));
+  const wild = { frogs: Math.floor(num(s.wild?.frogs, 0, 0, 9)), hog: Math.floor(num(s.wild?.hog, 0, 0, 1)) };
+  for (const w of WILD_ORDER) { const v = s.wild?.[w]; wild[w] = v && typeof v === 'object' ? { week: Math.floor(num(v.week, 1, 1, 52)), year: Math.floor(num(v.year, 1, 1, 999)) } : 0; }
+  const hist = {};
+  for (const b of BEDS) { const h = s.hist?.[b.id]; if (h && typeof h === 'object') { const o = {}; for (const f of FAMILIES) if (Number.isInteger(h[f])) o[f] = Math.max(0, Math.min(999, h[f])); if (Object.keys(o).length) hist[b.id] = o; } }
+  const h = s.heap && typeof s.heap === 'object' ? s.heap : newHeap();
+  const heap = { g: num(h.g, 0, 0, 12), b: num(h.b, 0, 0, 12), vol: num(h.vol, 0, 0, 24), p: num(h.p, 0, 0, 1), r: num(h.r, 0.5, 0, 1), turned: Math.floor(num(h.turned, 9, 0, 20)) };
   const v = s.visit && typeof s.visit === 'object' ? s.visit : null;
   return {
     v: SAVE_VERSION,
     seed: Math.floor(num(s.seed, 1)), rs: Math.floor(num(s.rs, 1, 0, 4294967295)) || 1,
     year: Math.floor(num(s.year, 1, 1, 999)), week: Math.floor(num(s.week, 8, 1, 52)),
     nextId: Math.max(Math.floor(num(s.nextId, 1)), ids.length ? Math.max(...ids) + 1 : 1),
-    cells, plants, drills, couch, weeds, trays,
-    soilT: num(s.soilT, 5, -5, 30), butt: num(s.butt, 0.5, 0, 1), can: num(s.can, 0, 0, 10), mulch: Math.floor(num(s.mulch, MULCH.barrows, 0, 20)), mulchT: Math.floor(num(s.mulchT, 0, 0, 9)),
+    cells, plants, drills, couch, weeds, trays, covers, traps, slugsOut, kit, wild, hist, heap,
+    slugs: BEDS.map((b, i) => num(s.slugs?.[i], 0.3, 0.02, 1)),
+    manure: { n: Math.floor(num(s.manure?.n, 0, 0, 60)), age: Math.floor(num(s.manure?.age, 0, 0, 99)) },
+    bloomSeen: Math.floor(num(s.bloomSeen, 0, 0, 999)),
+    sandbox: s.sandbox ? 1 : 0,
+    soilT: num(s.soilT, 5, -5, 30), butt: num(s.butt, 0.5, 0, 1), can: num(s.can, 0, 0, 10), mulch: Math.floor(num(s.mulch, MULCH.barrows, 0, 20)),
     coins: Math.round(num(s.coins, 24, 0, 99999) * 100) / 100, inv,
     spell: s.spell && (s.spell.kind === 'dry' || s.spell.kind === 'wet') ? { kind: s.spell.kind, left: Math.floor(num(s.spell.left, 1, 1, 9)) } : null,
     notes: Array.isArray(s.notes) ? s.notes.filter((n) => typeof n === 'string').slice(-30) : [],
-    visit: v ? { day: num(v.day, 180, 0, 400), dayMax: num(v.dayMax, 180, 60, 400), energy: num(v.energy, 100, 0, 100), jobs: Math.floor(num(v.jobs, 0, 0)), x: num(v.x, 4.5, 0, GRID.W) } : null,
+    visit: v ? { day: num(v.day, 180, 0, 400), dayMax: num(v.dayMax, 180, 60, 400), energy: num(v.energy, 100, 0, 100), jobs: Math.floor(num(v.jobs, 0, 0)), x: num(v.x, 4.5, 0, GRID.W), ...(v.leaves ? { leaves: 1 } : {}) } : null,
     last: s.last && typeof s.last === 'object' && Array.isArray(s.last.lines) ? s.last : null,
     log: Array.isArray(s.log) ? s.log.slice(-60) : [],
-    view: s.view && typeof s.view === 'object' ? { mode: s.view.mode === 'side' ? 'side' : 'plan', row: inY(s.view.row) ? s.view.row : 4, x: num(s.view.x, 12, 0, GRID.W), seed: CROPS[s.view.seed] ? s.view.seed : 'bean' } : null,
+    view: s.view && typeof s.view === 'object' ? { mode: s.view.mode === 'side' ? 'side' : 'plan', row: inY(s.view.row) ? s.view.row : 4, x: num(s.view.x, 12, 0, GRID.W), seed: SEED_IDS.includes(s.view.seed) ? s.view.seed : 'bean', kit: KIT[s.view.kit] || s.view.kit === 'trap' ? s.view.kit : 'net' } : null,
     settings: { ...DEFAULT_SETTINGS, ...(s.settings && typeof s.settings === 'object' ? { calm: !!s.settings.calm, muted: !!s.settings.muted } : {}) },
     hints: s.hints && typeof s.hints === 'object' ? { ...s.hints } : {},
   };
 }
 
-export function load(storage) {
-  try { const raw = storage.getItem(SAVE_KEY); return raw ? validate(migrate(JSON.parse(raw))) : null; } catch { return null; }
+export function load(storage, key = SAVE_KEY) {
+  try { const raw = storage.getItem(key); return raw ? validate(migrate(JSON.parse(raw))) : null; } catch { return null; }
 }
-export function store(storage, S, extra = {}) {
-  try { storage.setItem(SAVE_KEY, JSON.stringify({ ...S, ...extra, v: SAVE_VERSION })); return true; } catch { return false; }
+export function store(storage, S, extra = {}, key = SAVE_KEY) {
+  try { storage.setItem(key, JSON.stringify({ ...S, ...extra, v: SAVE_VERSION })); return true; } catch { return false; }
 }

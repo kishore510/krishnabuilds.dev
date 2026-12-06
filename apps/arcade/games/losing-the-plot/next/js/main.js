@@ -1,8 +1,12 @@
 // Losing the Plot (preview): layout, the loop, input, the hand jobs, the
 // gardener, robin and worms, saving, and the test handle `window.plot`.
-import { GRID, BEDS, CROPS, JOBS, P, WATER, WEEDS } from './data.js';
+import { GRID, BEDS, CROPS, JOBS, P, WATER, WEEDS, WILD, WILD_ORDER, KIT, FEATURES, PESTS, seedCrop, VARIETIES } from './data.js';
 import { V, clamp, lerp, hash } from './gfx.js';
-import { newGame, forkCell, drawDrill, sowSeed, drillAt, spend, visitOver, walkTo, bedAt, kindAt, pullCrop, hoeRange, fillCan, pour, waterRow, mulchRow, sowTray, plantOut, buySeed } from './plot.js';
+import { newGame, forkCell, drawDrill, sowSeed, drillAt, spend, visitOver, walkTo, bedAt, kindAt, pullCrop, hoeRange, fillCan, pour, waterRow, mulchRow, sowTray, plantOut, buySeed, supportRow, featureAt } from './plot.js';
+import { coverAt, putCover, takeCover, collar, setTrap, pickSlug, pickCats, pinch as pinchTip, squash, earthUpRow, cutHaulmRow, buyKit, buildWild, nearestSlug } from './pests.js';
+import { turnHeap, addBrowns, collectLeaves, manureRow, limeRow } from './soil.js';
+import { newSandbox } from './sandbox.js';
+import { monthOf } from './weather.js';
 import { nearestShoot, pullSpan, pullCouch, couchInCell, nearestWeed, pullWeed } from './weeds.js';
 import { passWeek } from './week.js';
 import { stageIndex, indexOfStage, sowAdvice } from './crops.js';
@@ -13,7 +17,7 @@ import { PV, clampPlan, fitZoom, zoomPlanAt, screenToCell, drawPlan, invalidateP
 import { POSES, blendPose, copyPose, walkPose } from './gardener.js';
 import { fx } from './fx.js';
 import * as A from './audio.js';
-import { $, updateHud as hud, toast, showCard, closeCard, plantCard, couchCard, weedCard, soilCard, seedCard, rowCard, meter, showWeek, openPanel, closePanel } from './ui.js';
+import { $, updateHud as hud, toast, showCard, closeCard, plantCard, couchCard, weedCard, soilCard, seedCard, rowCard, meter, showWeek, openPanel, closePanel, kitCard, compostCard, wildCard } from './ui.js';
 
 const cv = $('cv'), ctx = cv.getContext('2d');
 V.ctx = ctx;
@@ -25,15 +29,20 @@ const hadSave = !!S;
 const app = {
   playing: false, mode: 'plan', tool: 'look', sel: null, ver: 1, job: null, t: 0, wind: 0.5,
   settings: { ...SV_.DEFAULT_SETTINGS }, hints: {}, robin: null, worms: [], forks: 0, idle: 0, hudT: 0,
-  seed: 'bean', tray: null, armPull: null,
+  seed: 'bean', tray: null, armPull: null, kit: 'net', pigeon: null, sandbox: false, own: null,
 };
 const updateHud = () => hud(S, app.mode, app.tool);
-if (S) {
-  app.settings = S.settings; app.hints = S.hints;
-  if (S.view) { app.mode = S.view.mode; SV.row = S.view.row; SV.x = S.view.x * CU; }
-  delete S.settings; delete S.hints; delete S.view;
-  if (!S.visit) S.visit = { day: 180, dayMax: 180, energy: 100, jobs: 0, x: 4.5 };
-} else S = newGame((Date.now() % 100000) + 1);
+// a loaded save carries the settings, hints and view along with the plot
+function unpack(L) {
+  if (L.settings) app.settings = L.settings;
+  if (L.hints) app.hints = L.hints;
+  if (L.view) { app.mode = L.view.mode; SV.row = L.view.row; SV.x = L.view.x * CU; if (L.view.kit && KIT[L.view.kit]) app.kit = L.view.kit; }
+  delete L.settings; delete L.hints; delete L.view;
+  if (!L.visit) L.visit = { day: 180, dayMax: 180, energy: 100, jobs: 0, x: 4.5 };
+  return L;
+}
+if (S) S = unpack(S);
+else S = newGame((Date.now() % 100000) + 1);
 
 // ---------- the gardener ----------
 const G = { x: 4.5 * CU, face: 1, pose: copyPose(POSES.stand), t: 0, blink: 0, ph: 0, tx: 4.5 * CU, want: 'stand', act: null, actT: 0, tool: null };
@@ -145,7 +154,7 @@ window.addEventListener('pagehide', () => { if (app.playing) save(); });
 
 function save() {
   if (!store) return;
-  SV_.store(store, S, { settings: app.settings, hints: app.hints, view: { mode: app.mode, row: SV.row, x: SV.x / CU } });
+  SV_.store(store, S, { settings: app.settings, hints: app.hints, view: { mode: app.mode, row: SV.row, x: SV.x / CU, kit: app.kit } }, app.sandbox ? SV_.SANDBOX_KEY : SV_.SAVE_KEY);
 }
 function applySettings() {
   V.calm = app.settings.calm || prefReduced;
@@ -198,25 +207,34 @@ function setTool(t, quiet) {
   if (t === 'fork') hint('fork', 'Fork: drag down to push it in, then drag up to lever the soil over.');
   if (t === 'sow') {
     if (app.tray) { toast('Tap along a dug row to plant them out, one at a time.', false, 3600); return; }
-    seedCard(S, app.seed, seedH); hint('sow', 'Drag along a dug row to draw a drill, then drag along it again to drop the seed.', 4200);
+    seedCard(S, app.seed, seedH, app.sel?.bed); hint('sow', 'Drag along a dug row to draw a drill, then drag along it again to drop the seed.', 4200);
   }
   if (t === 'pull') hint('pull', 'Hold a weed or a seedling and drag up slowly. Too fast and a root snaps.');
   if (t === 'hoe') hint('hoe', 'Drag along the row just under the surface. Higher skims over; lower cuts the crop.', 4200);
   if (t === 'can') hint('can', 'Hold to pour, and drag along the row. An empty can refills from the butt.', 3800);
+  if (t === 'kit') { kitCard(S, app.kit, kitH); hint('kit', 'Nets and fleece: drag along the row. Collars: tap a plant. Traps: tap the soil.', 4200); }
+  if (t === 'pick') hint('pick', 'Tap a slug to pick it off, or a plant to pick caterpillars, pinch a bean or squash blackfly.', 4200);
 }
+const kitH = {
+  pick: (k) => { app.kit = k; A.sfx.tap(); kitCard(S, k, kitH); },
+  buy: (k) => { const r = buyKit(S, k); if (r.ok) { A.sfx.coin(); save(); updateHud(); kitCard(S, k, kitH); } else { A.sfx.no(); toast('Not enough money.', true); } },
+};
 // the seed card's buttons, the row card's quick jobs and the panel's
 const seedH = {
-  pick: (c) => { app.seed = c; app.tray = null; A.sfx.tap(); seedCard(S, c, seedH); },
+  pick: (c) => { app.seed = c; app.tray = null; A.sfx.tap(); seedCard(S, c, seedH, app.sel?.bed); },
   tray: (c) => {
     if (!canWork()) return;
     const r = sowTray(S, c);
     if (!r.ok) { A.sfx.no(); toast(r.why === 'full' ? 'Both trays in the shed are full.' : r.why === 'none' ? 'No seed left: buy a packet.' : 'Sow this one straight in the bed.', true); return; }
     A.sfx.seed(); toast(`A tray of ${r.tray.n} ${CROPS[c].name.toLowerCase()} in the shed. Find it in the Seed tin.`, false, 3400);
-    changed(); afterJob(); seedCard(S, c, seedH);
+    changed(); afterJob(); seedCard(S, c, seedH, app.sel?.bed);
   },
 };
 const panelH = {
-  buy: (c) => { const r = buySeed(S, c); if (r.ok) { A.sfx.coin(); toast(`A packet of ${CROPS[c].name.toLowerCase()}: ${CROPS[c].packet} seeds.`); save(); updateHud(); } else { A.sfx.no(); toast('Not enough money.', true); } },
+  buy: (c) => { const r = buySeed(S, c); if (r.ok) { A.sfx.coin(); const k = VARIETIES[c] || CROPS[c]; toast(`A packet of ${VARIETIES[c] ? `${k.variety} ${CROPS[k.crop].name.toLowerCase()}` : k.name.toLowerCase()}: ${k.packet} ${seedCrop(c) === 'potato' ? 'seed potatoes' : 'seeds'}.`); save(); updateHud(); } else { A.sfx.no(); toast('Not enough money.', true); } },
+  kit: (k) => { const r = buyKit(S, k); if (r.ok) { A.sfx.coin(); toast(k === 'manure' ? 'A load of horse manure on the heap. Let it rot before it goes on.' : `${KIT[k].name}: ${KIT[k].pack > 1 ? `${KIT[k].pack} more` : 'one more'} in the shed.`); save(); updateHud(); } else { A.sfx.no(); toast('Not enough money.', true); } },
+  heap: (q) => heapJob(q),
+  wild: (id) => { closePanel(); wildCard(S, id, wildH); },
   sow: (c) => { app.seed = c; app.tray = null; closePanel(); if (app.mode === 'side') setTool('sow'); else { app.tool = 'sow'; toast(app.sel ? 'Now Side view, and sow along the row.' : 'Tap a bed to pick a row, then Side view.'); } },
   plantOut: (id) => {
     const t = S.trays.find((q) => q.id === id); if (!t) return;
@@ -227,6 +245,47 @@ const panelH = {
 };
 function openTab(tab) { A.initAudio(); A.sfx.tap(); closeCard(); if ($('panel').classList.contains('show') && $('panel').dataset.tab === tab) closePanel(); else openPanel(S, tab, panelH); }
 const rowH = { side: () => goSide(), quick: (q) => quickJob(q) };
+const wildH = { build: (id) => buildCorner(id) };
+const heapH = { heap: (q) => heapJob(q) };
+function heapJob(q) {
+  if (!canWork()) return;
+  let r;
+  if (q === 'turn') {
+    r = turnHeap(S);
+    if (!r.ok) { A.sfx.no(); toast(r.why === 'fresh' ? 'It was turned lately: give it a couple of weeks.' : 'Bay 1 needs a couple of barrows in it first.', true); return; }
+    A.sfx.lever(); toast(r.moved ? `Forked ${r.moved.toFixed(1)} barrows into bay 2 to rot.` : 'Turned: air in, and it heats up again.', false, 3200);
+  } else if (q === 'straw') {
+    r = addBrowns(S);
+    if (!r.ok) { A.sfx.no(); toast('No straw left: buy a bale in the Shed.', true); return; }
+    A.sfx.cover(); toast('A barrow of straw on bay 1: browns to balance the greens.');
+  } else if (q === 'leaves') {
+    r = collectLeaves(S);
+    if (!r.ok) { A.sfx.no(); toast(r.why === 'done' ? 'You have raked up all there is today.' : 'The leaves fall in autumn.', true); return; }
+    A.sfx.cover(); toast(`${r.n} barrows of autumn leaves on bay 1. Free browns.`);
+  }
+  afterJob();
+}
+function buildCorner(id) {
+  const r = buildWild(S, id);
+  if (!r.ok) { A.sfx.no(); toast(r.why === 'coins' ? 'Not enough money.' : r.why === 'tired' ? 'Not enough day left for that: come back fresh.' : r.why === 'season' ? 'Wildflower seed goes in from March to June.' : 'Already made.', true); return; }
+  A.sfx.plant(); fx.word((WILD[id].x0 + 1) * CU, -90, 'Made!', P.cream);
+  toast(id === 'pond' ? 'A pond. Frogs find it in spring, and frogs eat slugs.' : id === 'logs' ? 'A log pile in the corner. A hedgehog may move in.' : 'A strip of wildflowers. Hoverflies come for it, and their young eat blackfly.', false, 4200);
+  changed(); afterJob(); wildCard(S, id, wildH);
+}
+// the plant card's buttons
+const plantH = { act: (q, p) => plantJob(q, p) };
+function plantJob(q, p) {
+  if (!canWork()) return;
+  const b = bedAt(Math.floor(p.x), p.y);
+  if (q === 'cats') { const r = pickCats(S, p); if (r.ok) { A.sfx.pluck(); fx.word(p.x * CU, -120, `${r.n} picked off`, P.cream); } }
+  else if (q === 'pinch') { const r = pinchTip(S, p); if (r.ok) { A.sfx.pluck(); toast(r.had ? 'Pinched out: the blackfly lose their soft tip.' : 'Pinched out: the pods fill and blackfly find less to eat.'); } }
+  else if (q === 'earth' && b) { const n = earthUpRow(S, b, p.y); A.sfx.cover(); toast(n ? `Earthed up ${n} potato${n > 1 ? 'es' : ''}: the tubers are safe from spores and light.` : 'Nothing to earth up.'); }
+  else if (q === 'haulm' && b) { const n = cutHaulmRow(S, b, p.y); A.sfx.slice(); toast(n ? 'Haulm cut. Leave the tubers two weeks for the skins to set, then lift.' : 'Nothing to cut.'); }
+  else if (q === 'collar') { const r = collar(S, p); if (!r.ok) { A.sfx.no(); toast(r.why === 'none' ? 'No collars left: buy some in the Shed.' : 'It already has one.', true); return; } A.sfx.plant(); }
+  else if (q === 'support' && b) { const n = supportRow(S, b, p.y); if (!n) { A.sfx.no(); toast(`No ${CROPS[p.crop].support === 'poles' ? 'poles' : 'pea sticks'} in the shed: buy some.`, true); return; } A.sfx.plant(); toast(`${n} given ${CROPS[p.crop].support === 'poles' ? 'a pole' : 'sticks'} to climb.`); }
+  changed(); afterJob();
+  if (S.plants.includes(p)) plantCard(S, p, plantH); else closeCard();
+}
 function quickJob(q) {
   const sel = app.sel; if (!sel || !canWork()) return;
   const b = sel.bed, y = sel.y;
@@ -242,9 +301,26 @@ function quickJob(q) {
     const r = mulchRow(S, b, y);
     if (!r.ok) { A.sfx.no(); toast(r.why === 'none' ? 'No mulch left: the compost heap makes more.' : r.why === 'seed' ? 'Wait for the seed to come up: mulch smothers it.' : 'Dig it first.', true); }
     else { A.sfx.cover(); toast(`Mulched${r.smothered ? `: ${r.smothered} weed seedling${r.smothered > 1 ? 's' : ''} smothered` : ''}. It keeps the soil moist.`, false, 3200); }
+  } else if (q === 'earth') {
+    const n = earthUpRow(S, b, y); A.sfx.cover(); toast(n ? `Earthed up ${n} potato${n > 1 ? 'es' : ''}.` : 'Nothing to earth up.');
+  } else if (q === 'manure') {
+    const r = manureRow(S, b, y);
+    if (!r.ok) { A.sfx.no(); toast(r.why === 'crop' ? 'Manure goes on an empty row.' : r.why === 'none' ? 'The manure heap is empty: buy a load in the Shed.' : 'Dig it first.', true); return; }
+    A.sfx.cover(); toast(r.fresh ? 'Fresh manure dug in: it feeds, but roots sown in it fork. Better rotted.' : 'Well-rotted manure dug in: food and crumb for the next crop.', r.fresh, 3600);
+  } else if (q === 'lime') {
+    const r = limeRow(S, b, y);
+    if (!r.ok) { A.sfx.no(); toast('No lime left: buy a bag in the Shed.', true); return; }
+    A.sfx.cover(); toast('Limed: clubroot spores struggle in it for two years. Not before potatoes: it brings scab.', false, 3800);
+  } else if (q === 'net' || q === 'fleece') {
+    const r = putCover(S, b, y, q);
+    if (!r.ok) { A.sfx.no(); toast(r.why === 'none' ? `No ${q === 'net' ? 'nets' : 'fleece'} left in the shed.` : 'It is already covered.', true); return; }
+    A.sfx.cover(); toast(coverWords(q));
+  } else if (q === 'uncover') {
+    const cv_ = coverAt(S, b.id, y); if (cv_) { takeCover(S, cv_); A.sfx.cover(); toast(`${cv_.kind === 'net' ? 'Net' : 'Fleece'} back in the shed.`); }
   }
   changed(); afterJob(); rowCard(S, app.sel, rowH);
 }
+const coverWords = (k) => (k === 'net' ? 'Netted: pigeons and cabbage whites stay off. Slugs still get under.' : 'Fleece laid: a couple of degrees against frost, and carrot fly cannot find the row.');
 function hoeWords(r) {
   const bits = [];
   if (r.killed) bits.push(`${r.killed} weed${r.killed > 1 ? 's' : ''} sliced`);
@@ -319,7 +395,7 @@ function startSow(w) {
   const x = w.x / CU, y = SV.row, cx = Math.floor(x), b = bedAt(cx, y);
   if (!b) { toast('Sow in a bed.'); A.sfx.no(); return; }
   if (app.tray) { plantOneOut(x, y); return; }
-  if ((S.inv[app.seed] || 0) <= 0) { toast(`No ${CROPS[app.seed].name.toLowerCase()} seed left. Buy a packet in the Seed tin.`, true); return; }
+  if ((S.inv[app.seed] || 0) <= 0) { toast(`No ${CROPS[seedCrop(app.seed)].name.toLowerCase()} seed left. Buy a packet in the Seed tin.`, true); return; }
   if (!canWork()) return;
   const d = drillAt(S, x, y);
   comeOver(x * CU);
@@ -347,7 +423,7 @@ function moveSow(J, w) {
 }
 // drop a seed at every spacing point the hand passes along the drill
 function sprinkle(J, x) {
-  const k = CROPS[app.seed], d = J.drill, a = Math.min(J.last, x), b = Math.max(J.last, x);
+  const k = CROPS[seedCrop(app.seed)], d = J.drill, a = Math.min(J.last, x), b = Math.max(J.last, x);
   for (let p = d.x0 + k.gap / 2; p <= d.x1; p += k.gap) {
     if (p < a - 0.05 || p > b + 0.05) continue;
     const r = sowSeed(S, app.seed, p, SV.row);
@@ -359,7 +435,7 @@ function sprinkle(J, x) {
 function endSow(J) {
   app.job = null;
   if (J.kind === 'drill') {
-    const r = drawDrill(S, SV.row, J.a, J.b, app.seed);
+    const r = drawDrill(S, SV.row, J.a, J.b, seedCrop(app.seed));
     if (!r.ok) { toast(r.why === 'short' ? 'Draw a longer drill: drag along the row.' : r.why === 'undug' ? 'Part of that row is not dug yet.' : 'Keep the drill inside one bed.'); return; }
     A.sfx.scrape(); fx.dust(((J.a + J.b) / 2) * CU, -4);
     toast('Now drag along the drill to drop the seed.');
@@ -368,10 +444,10 @@ function endSow(J) {
   if (J.n) {
     A.sfx.cover(); fx.puff(J.hand.x * CU, -2, 6);
     fx.word(J.hand.x * CU, -80, `${J.n} sown`, P.cream);
-    const adv = sowAdvice(app.seed, S.week, S.soilT, false);
+    const adv = sowAdvice(seedCrop(app.seed), S.week, S.soilT, false);
     if (adv.tone !== 'good') toast(adv.text, adv.tone === 'bad', 3600);
     changed(); afterJob();
-    if (app.tool === 'sow' && $('card').dataset.kind === 'seed') seedCard(S, app.seed, seedH);
+    if (app.tool === 'sow' && $('card').dataset.kind === 'seed') seedCard(S, app.seed, seedH, app.sel?.bed);
   }
 }
 
@@ -556,13 +632,50 @@ function afterJob() {
   if (visitOver(S)) setTimeout(() => toast(S.visit.day <= 0 ? 'The light is going. Time to go home.' : 'That is enough for today. Go home and rest.', false, 3600), 700);
 }
 
+// ---------- a pigeon after the brassicas ----------
+// In the hungry months a wood pigeon drops onto an unnetted row of brassicas
+// and pecks until shooed (a tap) or the gardener comes close.
+function pigeonStep(dt) {
+  const P_ = app.pigeon;
+  if (!P_) {
+    if (app.mode !== 'side' || app.job || Math.random() > dt * 0.04) return;
+    if (Math.random() > PESTS.pigeon.months[monthOf(S.week)]) return;
+    const ps = S.plants.filter((p) => p.y === SV.row && CROPS[p.crop].family === 'Brassicas' && stageIndex(p) >= 2 && !p.dead);
+    if (!ps.length) return;
+    const p = ps[Math.floor(Math.random() * ps.length)], b = bedAt(Math.floor(p.x), p.y);
+    if (!b || coverAt(S, b.id, p.y) || Math.abs(p.x * CU - G.x) < 260) return;
+    const face = Math.random() < 0.5 ? 1 : -1;
+    app.pigeon = { x: p.x * CU - face * 600, h: 420, y: SV.row, face, tx: p.x * CU + face * 20, p, state: 'in', t: 0, peck: 0 };
+    A.sfx.flap();
+    return;
+  }
+  P_.t += dt;
+  if (P_.y !== SV.row || app.mode !== 'side') { app.pigeon = null; return; }
+  if (P_.state === 'in') {
+    P_.x += (P_.tx - P_.x) * Math.min(1, dt * 2.2); P_.h += (0 - P_.h) * Math.min(1, dt * 2.6);
+    if (P_.h < 4) { P_.h = 0; P_.state = 'peck'; P_.t = 0; hint('pigeon', 'A pigeon on the brassicas! Tap it to shoo it, and net the row.'); }
+  } else if (P_.state === 'peck') {
+    P_.peck = V.calm ? 0 : Math.max(0, Math.sin(P_.t * 7));
+    if (S.plants.includes(P_.p) && P_.t > 1.5 && Math.floor(P_.t / 1.5) !== Math.floor((P_.t - dt) / 1.5)) { P_.p.hit = Math.min(0.9, (P_.p.hit || 0) + 0.015); clearSprites(); }
+    if (Math.abs(G.x - P_.x) < 150 || P_.t > 14) shoo();
+  } else {
+    P_.x += P_.face * 420 * dt; P_.h += 300 * dt; P_.peck = 0;
+    if (P_.h > 700) app.pigeon = null;
+  }
+}
+function shoo() {
+  const P_ = app.pigeon; if (!P_ || P_.state === 'out') return;
+  P_.state = 'out'; P_.face = G.x < P_.x ? 1 : -1; A.sfx.flap();
+  fx.word(P_.x, -P_.h - 60, 'Shoo!', P.cream);
+}
+
 // ---------- going home ----------
 function goHome() {
   if (app.job) return;
   A.sfx.home(); closeCard(); closePanel(); meter(false);
   const r = passWeek(S);
   changed(); clearSprites();
-  app.robin = null; app.forks = 0;
+  app.robin = null; app.forks = 0; app.pigeon = null;
   G.x = G.tx = 4.5 * CU; G.face = 1;
   save();
   setTimeout(() => A.sfx.week(), 250);
@@ -598,6 +711,32 @@ function onDown(e) {
   }
   else if (app.tool === 'hoe' && w.y > -80 && w.y < 120) { startHoe(w); if (app.job) drag = null; }
   else if (app.tool === 'can' && w.y > -200) { startCan(w); if (app.job) drag = null; }
+  else if (app.tool === 'kit' && (app.kit === 'net' || app.kit === 'fleece') && w.y > -200 && w.y < 80) { startCover(w); if (app.job) drag = null; }
+}
+// a net or fleece unrolled along the row by dragging; dragging along a covered row lifts it
+function startCover(w) {
+  const x = w.x / CU, b = bedAt(Math.floor(x), SV.row);
+  if (!b) { toast('Cover a row in a bed.'); A.sfx.no(); return; }
+  if (!canWork()) return;
+  const have = coverAt(S, b.id, SV.row);
+  if (!have && (S.kit[app.kit] || 0) < 1) { A.sfx.no(); toast(`No ${app.kit === 'net' ? 'nets' : 'fleece'} left: buy more in the Shed.`, true); return; }
+  comeOver(x * CU);
+  const face = G.x <= x * CU ? 1 : -1;
+  app.job = { kind: 'cover', a: x, b: x, bed: b, cover: have ? have.kind : app.kit, lift: !!have, face, gx: standX(x * CU, face, 60) };
+}
+function moveCover(J, w) { J.b = clamp(w.x / CU, J.bed.x0, J.bed.x1 + 1); J.gx = standX(J.b * CU, J.face, 60); }
+function endCover(J) {
+  app.job = null;
+  if (Math.abs(J.b - J.a) < 0.6) { toast(J.lift ? 'Drag along the row to lift it off.' : 'Drag along the row to unroll it.'); return; }
+  if (J.lift) { const cv_ = coverAt(S, J.bed.id, SV.row); if (cv_) { takeCover(S, cv_); A.sfx.cover(); toast(`${cv_.kind === 'net' ? 'Net' : 'Fleece'} lifted and back in the shed.`); } }
+  else {
+    const r = putCover(S, J.bed, SV.row, J.cover);
+    if (!r.ok) { A.sfx.no(); toast(r.why === 'none' ? 'None left in the shed.' : 'It is already covered.', true); return; }
+    A.sfx.cover(); fx.word(((J.a + J.b) / 2) * CU, -150, J.cover === 'net' ? 'Netted!' : 'Fleeced!', P.cream);
+    toast(coverWords(J.cover), false, 3600);
+  }
+  changed(); afterJob();
+  if (app.tool === 'kit') kitCard(S, app.kit, kitH);
 }
 function onMove(e) {
   if (!ptrs.has(e.pointerId)) return;
@@ -618,6 +757,7 @@ function onMove(e) {
     else if (J.kind === 'sow' || J.kind === 'drill') moveSow(J, toWorld(e.clientX, e.clientY));
     else if (J.kind === 'pull') movePull(J, e.clientY, performance.now());
     else if (J.kind === 'hoe') moveHoe(J, toWorld(e.clientX, e.clientY));
+    else if (J.kind === 'cover') moveCover(J, toWorld(e.clientX, e.clientY));
     else if (J.kind === 'can') { const b = bedAt(Math.floor(J.x), SV.row); const x = toWorld(e.clientX, e.clientY).x / CU; J.x = b ? clamp(x, b.x0, b.x1 + 0.99) : J.x; J.face = G.x <= J.x * CU ? 1 : -1; J.gx = standX(J.x * CU, J.face, 70); }
     return;
   }
@@ -645,24 +785,62 @@ function onUp(e) {
     else if (J.kind === 'pull') endPull(J);
     else if (J.kind === 'hoe') endHoe(J);
     else if (J.kind === 'can') endCan(J);
+    else if (J.kind === 'cover') endCover(J);
     drag = null; downAt = null;
     return;
   }
   if (downAt && !downAt.moved && performance.now() - downAt.t < 450) tap(e.clientX, e.clientY);
   drag = null; downAt = null;
 }
+const wildAt = (x, y) => WILD_ORDER.find((id) => { const w = WILD[id]; return x >= w.x0 && x <= w.x1 && y >= w.y0 && y <= w.y1; }) || null;
 function tap(sx, sy) {
   if (app.mode === 'plan') {
     const c = screenToCell(sx, sy);
     if (c && selectRow(c.x, c.y)) { A.sfx.tap(); return; }
     app.sel = null; rowCard(S, null);
+    if (c) {
+      const wd = wildAt(c.x, c.y), f = featureAt(c.x, c.y);
+      if (wd) { A.sfx.tap(); wildCard(S, wd, wildH); return; }
+      if (f?.kind === 'compost') { A.sfx.tap(); compostCard(S, heapH); return; }
+      if (f?.kind === 'shed') { openTab('shed'); return; }
+    }
     return;
   }
   const w = toWorld(sx, sy);
+  // a pigeon on the row: shoo it
+  if (app.pigeon && Math.abs(w.x - app.pigeon.x) < 70 && w.y < -app.pigeon.h + 40 && w.y > -app.pigeon.h - 90) { shoo(); return; }
+  if (app.tool === 'pick' && w.y > -60 && w.y < 60) {
+    const s_ = nearestSlug(S, w.x / CU, SV.row, Math.max(0.25, 30 / SV.z / CU));
+    if (s_ && canWork()) {
+      pickSlug(S, s_); A.sfx.squish(); fx.word(s_.x * CU, -60, s_.snail ? 'Snail!' : 'Slug!', P.cream);
+      const left = S.slugsOut.filter((o) => o.y === SV.row).length;
+      if (!left) hint('slugsDone', 'Every slug on this row picked. A wet evening brings more out.');
+      changed(); afterJob(); return;
+    }
+  }
   const p = plantAt(S, w.x, w.y);
-  if (p) { A.sfx.tap(); plantCard(S, p); return; }
-  const wd = weedAt(S, w.x, w.y);
-  if (wd) { A.sfx.tap(); weedCard(S, wd); return; }
+  if (p && app.tool === 'pick' && canWork()) {
+    if (p.cats) { plantJob('cats', p); return; }
+    if ((p.crop === 'bean' || p.crop === 'runner') && !p.pinched && stageIndex(p) >= indexOfStage(p.crop, 'flowering')) { plantJob('pinch', p); return; }
+    if (p.aph > 0.05) { squash(S, p); A.sfx.squish(); fx.word(p.x * CU, -120, 'Squashed', P.cream); changed(); afterJob(); return; }
+  }
+  if (p && app.tool === 'kit' && app.kit === 'collars') {
+    if (canWork()) { const r = collar(S, p); if (r.ok) { A.sfx.plant(); fx.word(p.x * CU, -50, 'Collar on', P.cream); changed(); afterJob(); kitCard(S, app.kit, kitH); } else { A.sfx.no(); toast(r.why === 'none' ? 'No collars left: buy some in the Shed.' : r.why === 'seed' ? 'Too small yet: wait till it is up.' : 'It has one already.', true); } }
+    return;
+  }
+  if (app.tool === 'kit' && app.kit === 'traps' && w.y > -40 && w.y < 120) {
+    const x = w.x / CU;
+    if (bedAt(Math.floor(x), SV.row) && canWork()) {
+      const r = setTrap(S, x, SV.row);
+      if (!r.ok) { A.sfx.no(); toast(r.why === 'none' ? 'No traps left: buy some in the Shed.' : r.why === 'many' ? 'Three traps a bed is plenty.' : 'Sink it in a bed.', true); return; }
+      A.sfx.pour(); fx.word(x * CU, -50, r.refilled ? 'Topped up' : 'Trap set', P.cream);
+      if (!r.refilled) hint('trap', 'Beer traps catch slugs for two weeks, then need topping up: tap a trap again.');
+      changed(); afterJob(); kitCard(S, app.kit, kitH); return;
+    }
+  }
+  if (p) { A.sfx.tap(); plantCard(S, p, plantH); return; }
+  const wdd = weedAt(S, w.x, w.y);
+  if (wdd) { A.sfx.tap(); weedCard(S, wdd); return; }
   const sh = nearestShoot(S, w.x / CU, SV.row, Math.max(0.25, 26 / SV.z / CU));
   if (sh && w.y < 120) { A.sfx.tap(); couchCard(S, sh.k, sh.x); return; }
   if (w.y > 0) {
@@ -670,8 +848,14 @@ function tap(sx, sy) {
     // a rhizome tapped below ground
     const k = S.couch.find((q) => q.y === SV.row && w.x / CU >= q.x0 && w.x / CU <= q.x1 && Math.abs(w.y - q.depth * BU) < 30);
     if (k) { A.sfx.tap(); couchCard(S, k); return; }
+    const wc = wildAt(cx, SV.row);
+    if (wc && S.wild[wc]) { A.sfx.tap(); wildCard(S, wc, wildH); return; }
     A.sfx.tap(); soilCard(S, cx, SV.row); return;
   }
+  // behind the slice: the shed, the compost bays, the wild corners
+  const wd = wildAt(cellAtWorld(w.x), SV.row);
+  if (wd && S.wild[wd]) { A.sfx.tap(); wildCard(S, wd, wildH); return; }
+  if (w.x < 7 * CU && w.y > -320) { if (SV.row <= 8) openTab('shed'); else { A.sfx.tap(); compostCard(S, heapH); } return; }
   closeCard();
 }
 cv.addEventListener('pointerdown', onDown);
@@ -687,15 +871,16 @@ cv.addEventListener('wheel', (e) => {
 window.addEventListener('keydown', (e) => {
   if (!app.playing) return;
   if (e.key === 'Escape') { if ($('panel').classList.contains('show')) closePanel(); else if ($('card').classList.contains('show')) closeCard(); else if (app.mode === 'side') setMode('plan'); else pause(); }
-  else if (app.mode === 'side' && ['1', '2', '3', '4', '5', '6'].includes(e.key)) setTool(TOOLS[+e.key - 1]);
+  else if (app.mode === 'side' && ['1', '2', '3', '4', '5', '6', '7', '8'].includes(e.key)) setTool(TOOLS[+e.key - 1]);
   else if (e.key === 's' || e.key === 'S') openTab('seeds');
   else if (e.key === 'd' || e.key === 'D') openTab('diary');
+  else if (e.key === 'k' || e.key === 'K') openTab('shed');
   else if (e.key === 'ArrowLeft' && app.mode === 'side') { SV.x -= 60 / SV.z; clampSide(); }
   else if (e.key === 'ArrowRight' && app.mode === 'side') { SV.x += 60 / SV.z; clampSide(); }
   else if (e.key === 'ArrowUp' && app.mode === 'side' && SV.row > 0) { const y = nextRow(-1); if (y != null) { SV.row = y; makeWorms(); } }
   else if (e.key === 'ArrowDown' && app.mode === 'side') { const y = nextRow(1); if (y != null) { SV.row = y; makeWorms(); } }
 });
-const TOOLS = ['look', 'fork', 'sow', 'pull', 'hoe', 'can'];
+const TOOLS = ['look', 'fork', 'sow', 'pull', 'hoe', 'can', 'kit', 'pick'];
 function nextRow(d) { for (let y = SV.row + d; y >= 0 && y < GRID.H; y += d) if (BEDS.some((b) => y >= b.y0 && y <= b.y1)) return y; return null; }
 
 // ---------- buttons ----------
@@ -711,6 +896,7 @@ $('zoomOut').addEventListener('click', () => {
 $('goHome').addEventListener('click', () => { A.initAudio(); goHome(); });
 $('seedsBtn').addEventListener('click', () => openTab('seeds'));
 $('diaryBtn').addEventListener('click', () => openTab('diary'));
+$('shedBtn').addEventListener('click', () => openTab('shed'));
 $('menuBtn').addEventListener('click', () => { A.sfx.tap(); pause(); });
 $('resumeBtn').addEventListener('click', resume);
 $('calmTog').addEventListener('change', (e) => { app.settings.calm = e.target.checked; applySettings(); save(); });
@@ -733,6 +919,7 @@ let armed = 0;
 function askNew(btn) {
   if ((hadSave || app.playing) && Date.now() - armed > 2500) { armed = Date.now(); btn.textContent = 'Tap again'; setTimeout(() => (btn.textContent = 'New plot'), 2500); return false; }
   armed = 0; btn.textContent = 'New plot';
+  if (app.sandbox) { app.sandbox = false; document.body.classList.remove('sandbox'); }
   S = newGame((Date.now() % 100000) + 1);
   app.sel = null; app.job = null; app.robin = null; SV.row = 3; app.mode = 'plan';
   G.x = G.tx = 4.5 * CU;
@@ -740,6 +927,31 @@ function askNew(btn) {
   return true;
 }
 $('newBtn').addEventListener('click', (e) => { if (askNew(e.currentTarget)) start(); });
+// ---------- the sandbox: a midsummer plot under its own save key ----------
+function resetView() { app.sel = null; app.job = null; app.robin = null; app.pigeon = null; SV.row = 3; app.mode = 'plan'; G.x = G.tx = 4.5 * CU; }
+function enterSandbox(fresh) {
+  if (!app.sandbox) { if (app.playing) save(); app.own = S; }
+  const L = !fresh && store && SV_.load(store, SV_.SANDBOX_KEY);
+  app.sandbox = true;
+  resetView();
+  if (L) S = unpack(L);
+  else { const r = newSandbox((Date.now() % 1000) + 1); S = r.S; S.visit && (S.visit.x = 4.5); }
+  document.body.classList.add('sandbox');
+  changed(); clearSprites(); save();
+}
+function leaveSandbox() {
+  save();
+  app.sandbox = false;
+  resetView();
+  const L = store && SV_.load(store);
+  S = L ? unpack(L) : app.own || newGame((Date.now() % 100000) + 1);
+  app.own = null;
+  document.body.classList.remove('sandbox');
+  changed(); clearSprites();
+}
+$('sandboxBtn').addEventListener('click', () => { enterSandbox(false); start(); if (!app.hints.sandbox) { app.hints.sandbox = 1; setTimeout(() => toast('A summer plot to try things on. Your own plot is safe: Menu, then Back to my plot.', false, 5200), 900); } });
+$('sandboxNew').addEventListener('click', () => { enterSandbox(true); resume(); setMode('plan'); toast('A fresh summer plot.'); });
+$('ownBtn').addEventListener('click', () => { leaveSandbox(); resume(); setMode(app.mode); toast('Back on your own plot.'); });
 $('resetBtn').addEventListener('click', (e) => { if (askNew(e.currentTarget)) { resume(); setMode('plan'); } });
 $('portraitGo').addEventListener('click', () => {
   A.initAudio();
@@ -760,12 +972,12 @@ function frame(now) {
   app.t += dt; V.t = app.t;
   app.wind = 0.6 + 0.4 * Math.sin(app.t * 0.21) * Math.sin(app.t * 0.07 + 1);
   if (app.playing) {
-    gardenerStep(dt); robinStep(dt); wormsStep(dt); fx.step(dt);
+    gardenerStep(dt); robinStep(dt); wormsStep(dt); pigeonStep(dt); fx.step(dt);
     if (app.job?.kind === 'pull') pullTick(app.job, dt);
     if (app.job?.kind === 'can') canTick(app.job, dt);
     app.hudT -= dt; if (app.hudT <= 0) { app.hudT = 0.3; updateHud(); }
   }
-  if (app.mode === 'side' && app.playing) drawSide(ctx, { S, g: G, job: app.job, robin: app.robin, worms: app.worms, fx, t: app.t, wind: app.wind, droop });
+  if (app.mode === 'side' && app.playing) drawSide(ctx, { S, g: G, job: app.job, robin: app.robin, worms: app.worms, fx, t: app.t, wind: app.wind, droop, pigeon: app.pigeon ? { x: app.pigeon.x, h: app.pigeon.h, y: app.pigeon.y, face: app.pigeon.face, peck: app.pigeon.peck } : null });
   else drawPlan(ctx, { S, ver: app.ver, sel: app.sel, gx: G.x / CU });
   requestAnimationFrame(frame);
 }
@@ -779,7 +991,10 @@ requestAnimationFrame(frame);
 window.plot = {
   app, G, SV, PV, V, fx,
   get S() { return S; }, set S(v) { S = v; changed(); clearSprites(); },
-  start, setMode, goSide, selectRow, setTool, goHome, save, changed,
+  start, setMode, goSide, selectRow, setTool, goHome, save, changed, enterSandbox, leaveSandbox, newSandbox,
+  shoo, heapJob, buildCorner, plantJob, startCover, moveCover, endCover,
+  setKit: (k) => { app.kit = k; if (app.tool === 'kit') kitCard(S, k, kitH); },
+  pigeon: (p) => { app.pigeon = p; },
   newGame: (seed) => { S = newGame(seed); changed(); clearSprites(); return S; },
   fork: (x, y, d = 1) => { const r = forkCell(S, x, y, d); changed(); return r; },
   drill: (y, a, b) => { const r = drawDrill(S, y, a, b); changed(); return r; },
@@ -793,6 +1008,6 @@ window.plot = {
   toScreen, toWorld, planToScreen, PU, MARGIN, CU, BU, zBase,
   // drive a job as a finger would, for screenshots
   job: (j) => { app.job = j; }, startFork, moveFork, finishFork, startPull, movePull, finishPull, startSow, moveSow, endSow,
-  card: { plantCard: (p) => plantCard(S, p), couchCard: (k) => couchCard(S, k), weedCard: (w) => weedCard(S, w), seedCard: (c = 'bean') => seedCard(S, c, seedH), soilCard: (x, y) => soilCard(S, x, y), showCard, closeCard },
+  card: { plantCard: (p) => plantCard(S, p, plantH), couchCard: (k) => couchCard(S, k), weedCard: (w) => weedCard(S, w), seedCard: (c = 'bean') => seedCard(S, c, seedH, app.sel?.bed), soilCard: (x, y) => soilCard(S, x, y), kitCard: (k = app.kit) => kitCard(S, k, kitH), compostCard: () => compostCard(S, heapH), wildCard: (id) => wildCard(S, id, wildH), showCard, closeCard },
   stageIndex,
 };

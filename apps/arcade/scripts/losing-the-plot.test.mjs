@@ -282,7 +282,7 @@ const BOT = await import('./losing-the-plot-bot.mjs');
 test('every crop comes up and crops near its design timing, sown in season', () => {
   // weeks from sowing to ready, average weather (design.md, the crop table)
   const want = { bean: [14, 19], pea: [10, 16], runner: [10, 14], kale: [16, 21], cabbage: [17, 24], carrot: [11, 17], parsnip: [28, 36], beet: [8, 14], onion: [19, 25], potato: [12, 17], courgette: [8, 12], lettuce: [5, 14] };
-  for (const k of D.CROP_ORDER) {
+  for (const k of D.CROP_ORDER.filter((c) => !D.CROPS[c].cover)) {
     const K = D.CROPS[k], from = K.sow[0][0] + 2;
     const p = { crop: k, gdd: 0, v: 1 };
     const seen = grow(p, from, 45, { soilT: Math.max(W.meanTemp(from) - 0.5, K.minSoil + 0.5) });
@@ -482,14 +482,14 @@ test('dry and wet spells: summers bring dry spells, autumns wet ones, with rests
   assert.ok(rain < 8);
 });
 
-test('a phase 1 save migrates to version 2 and keeps the plot', () => {
+test('a phase 1 save migrates to the current version and keeps the plot', () => {
   const S = PL.newGame(4);
   PL.forkCell(S, 18, 3);
   const v1 = JSON.parse(JSON.stringify(S));
   v1.v = 1; delete v1.weeds; delete v1.trays; delete v1.can; delete v1.mulch; delete v1.spell;
   v1.inv = { bean: 20 };
   const back = SV.validate(SV.migrate(v1));
-  assert.equal(back.v, 2);
+  assert.equal(back.v, SV.SAVE_VERSION);
   assert.equal(back.cells[3 * 50 + 18].state, 'dug');
   assert.equal(back.inv.bean, 20); assert.equal(back.inv.carrot, 0);
   assert.deepEqual(back.weeds, []); assert.equal(back.mulch, D.MULCH.barrows);
@@ -507,4 +507,289 @@ test('the gardener bot: a good gardener out-grows a careless one', () => {
   assert.ok(good.kinds >= 5, `${good.kinds} crops`);
   assert.ok(bad.lost.drought >= good.lost.drought, 'the careless one loses more to drought');
   assert.ok(bad.bank > good.bank, 'and lets weeds seed');
+});
+
+// ---------- phase 3: pests, protection and the soil ----------
+const PE = await import(base + 'pests.js');
+const SO = await import(base + 'soil.js');
+const SB = await import(base + 'sandbox.js');
+const bed = (id) => D.BEDS[id - 1];
+// a plot with every bed dug and a row of `crop` grown to `gdd`
+function grown(seed, crop, b, y, gdd, n = 5) {
+  const S = PL.newGame(seed);
+  S.plants = []; S.couch = []; S.weeds = [];
+  for (const c of S.cells) if (c.kind === 'bed') { c.state = 'dug'; c.club = 0; }
+  const out = [];
+  for (let i = 0; i < n; i++) out.push(PL.addPlant(S, crop, b.x0 + 0.3 + i * 1.1, y, { gdd }));
+  return { S, ps: out };
+}
+const wetWeek = (t = 15) => Array.from({ length: 7 }, (_, i) => ({ t, min: t - 4, rain: i % 2 ? 0 : 6, sym: 'rain' }));
+const dryWeek = (t = 15) => Array.from({ length: 7 }, () => ({ t, min: t - 4, rain: 0, sym: 'sun' }));
+
+test('a phase 2 save migrates to version 3: pests, kit, compost and the history of bed 9', () => {
+  const S = PL.newGame(5);
+  const v2 = JSON.parse(JSON.stringify(S));
+  v2.v = 2;
+  for (const k of ['slugs', 'slugsOut', 'kit', 'covers', 'traps', 'wild', 'hist', 'heap', 'manure']) delete v2[k];
+  for (const c of v2.cells) { delete c.club; delete c.lime; delete c.fresh; }
+  v2.mulchT = 3; v2.inv = { bean: 10, carrot: 300 };
+  const back = SV.validate(SV.migrate(v2));
+  assert.equal(back.v, 3);
+  assert.equal(back.slugs.length, 10);
+  assert.equal(back.kit.net, D.KIT.net.start); assert.deepEqual(back.covers, []);
+  assert.equal(back.inv.carrot, 300); assert.equal(back.inv.sarpo, 0); assert.equal(back.inv.greenman, 0);
+  assert.ok(back.heap && back.manure, 'compost bays and manure heap');
+  assert.equal(back.mulchT, undefined);
+  const b9 = bed(9);
+  assert.ok(back.cells[b9.y0 * 50 + b9.x0].club > 0, 'clubroot waits in bed 9');
+  assert.equal(back.hist[9].Brassicas, back.year - 1);
+  // and a version 3 save keeps its covers, traps and plant damage
+  S.kit.traps = 1;
+  PE.putCover(S, bed(3), 3, 'net'); PE.setTrap(S, bed(4).x0 + 1, 2);
+  PL.addPlant(S, 'kale', bed(3).x0 + 1, 3, { gdd: 500, cats: 3, hit: 0.3, collar: 1 });
+  const v3 = SV.validate(SV.migrate(JSON.parse(JSON.stringify(S))));
+  assert.equal(v3.covers.length, 1); assert.equal(v3.traps.length, 1);
+  const k = v3.plants.find((p) => p.crop === 'kale');
+  assert.equal(k.cats, 3); assert.equal(k.hit, 0.3); assert.equal(k.collar, 1);
+});
+
+test('covers come from the shed and go back; a net keeps pigeons and cabbage whites off', () => {
+  const b = bed(3);
+  const { S, ps } = grown(11, 'kale', b, 2, 520);
+  for (let i = 0; i < 5; i++) PL.addPlant(S, 'kale', b.x0 + 0.3 + i * 1.1, 4, { gdd: 520 });
+  const had = S.kit.net;
+  assert.ok(PE.putCover(S, b, 2, 'net').ok);
+  assert.equal(S.kit.net, had - 1);
+  assert.equal(PE.putCover(S, b, 2, 'net').why, 'already');
+  assert.equal(PE.coverOf(S, ps[0]), 'net');
+  for (let w = 24; w <= 34; w++) { S.week = w; PE.pestsWeek(S, wetWeek(16), w); }
+  const netted = S.plants.filter((p) => p.y === 2), open = S.plants.filter((p) => p.y === 4);
+  assert.ok(netted.every((p) => !p.cats), 'no caterpillars under the net');
+  assert.ok(open.some((p) => p.cats || p.hit > 0.1), 'the open row is found');
+  assert.ok(PE.takeCover(S, PE.coverAt(S, b.id, 2)).ok);
+  assert.equal(S.kit.net, had);
+  // no kit left: refused
+  S.kit.fleece = 0;
+  assert.equal(PE.putCover(S, b, 4, 'fleece').why, 'none');
+});
+
+test('fleece keeps carrot fly out; a resistant variety is hit less', () => {
+  const b = bed(4);
+  let under = 0, open = 0, flyaway = 0;
+  for (let seed = 1; seed <= 12; seed++) {
+    const { S } = grown(seed, 'carrot', b, 2, 300, 6);
+    for (let i = 0; i < 6; i++) { PL.addPlant(S, 'carrot', b.x0 + 0.3 + i * 0.9, 4, { gdd: 300 }); PL.addPlant(S, 'carrot', b.x0 + 0.3 + i * 0.9, 6, { gdd: 300, var: 'flyaway' }); }
+    PE.putCover(S, b, 2, 'fleece');
+    for (let w = 19; w <= 25; w++) PE.pestsWeek(S, dryWeek(14), w);
+    under += S.plants.filter((p) => p.y === 2 && p.fly).length;
+    open += S.plants.filter((p) => p.y === 4 && p.fly).length;
+    flyaway += S.plants.filter((p) => p.y === 6 && p.fly).length;
+  }
+  assert.equal(under, 0);
+  assert.ok(open > 10, `open row hit ${open}`);
+  assert.ok(flyaway < open * 0.6, `resistant ${flyaway} vs ${open}`);
+  assert.equal(D.seedCrop('flyaway'), 'carrot'); assert.equal(D.seedCrop('sarpo'), 'potato');
+});
+
+test('slugs: wet weeks raise a bed\'s slugs, dry ones and frogs bring them down; picking and collars help', () => {
+  const b = bed(5);
+  const { S } = grown(3, 'lettuce', b, 2, 120, 6);
+  const i = 4;
+  S.slugs[i] = 0.2;
+  for (let w = 20; w < 24; w++) PE.pestsWeek(S, wetWeek(), w);
+  const wet = S.slugs[i];
+  assert.ok(wet > 0.4, `wet weeks: ${wet}`);
+  for (let w = 24; w < 27; w++) PE.pestsWeek(S, dryWeek(), w);
+  assert.ok(S.slugs[i] < wet * 0.6, `dry weeks: ${S.slugs[i]}`);
+  // frogs in the pond eat them on wet weeks
+  const a = grown(3, 'lettuce', b, 2, 120, 0).S, f = grown(3, 'lettuce', b, 2, 120, 0).S;
+  f.wild.pond = { week: 1, year: 1 }; f.wild.frogs = 3;
+  for (let w = 20; w < 26; w++) { PE.pestsWeek(a, wetWeek(), w); PE.pestsWeek(f, wetWeek(), w); }
+  assert.ok(f.slugs[i] < a.slugs[i] * 0.8, `frogs ${f.slugs[i]} vs ${a.slugs[i]}`);
+  // picking one off lowers the bed's population and costs a moment
+  S.slugsOut = [{ id: 1, x: b.x0 + 1, y: 2, snail: 0 }];
+  const before = S.slugs[i], day = S.visit.day;
+  assert.ok(PE.pickSlug(S, S.slugsOut[0]).ok);
+  assert.ok(S.slugs[i] < before && S.visit.day < day && !S.slugsOut.length);
+  // collared seedlings survive more often than bare ones
+  let bare = 0, coll = 0;
+  for (let seed = 1; seed <= 30; seed++) {
+    const g = grown(seed, 'lettuce', b, 2, 120, 5).S;
+    g.plants.forEach((p, j) => { if (j % 2) p.collar = 1; });
+    g.slugs[i] = 0.9;
+    PE.pestsWeek(g, wetWeek(), 22);
+    bare += g.plants.filter((p, j) => !(j % 2) && p.dead).length; coll += g.plants.filter((p, j) => j % 2 && p.dead).length;
+  }
+  assert.ok(coll < bare, `collared lost ${coll}, bare ${bare}`);
+});
+
+test('a beer trap catches slugs while it has beer, then needs topping up', () => {
+  const b = bed(5);
+  const { S } = grown(4, 'lettuce', b, 2, 300, 3);
+  S.kit.traps = 1;
+  assert.ok(PE.setTrap(S, b.x0 + 2, 2).ok);
+  assert.equal(PE.setTrap(S, b.x0 + 5, 4).why, 'none');
+  S.slugs[4] = 0.6;
+  const r1 = PE.pestsWeek(S, wetWeek(), 22);
+  assert.ok(r1.caught > 0);
+  PE.pestsWeek(S, wetWeek(), 23);
+  assert.equal(S.traps[0].beer, 0);
+  assert.equal(PE.pestsWeek(S, wetWeek(), 24).caught, 0, 'a dry trap catches nothing');
+  assert.ok(PE.setTrap(S, b.x0 + 2.2, 2).refilled);
+});
+
+test('blight: cut the haulm and the tubers stay sound; earthing up guards them', () => {
+  const b = bed(2);
+  let cutRot = 0, leftRot = 0;
+  for (let seed = 1; seed <= 20; seed++) {
+    const { S, ps } = grown(seed, 'potato', b, 2, 400, 4);
+    ps.forEach((p) => { p.blight = 0.3; });
+    PE.cutHaulmRow(S, b, 2);
+    const o = grown(seed, 'potato', b, 4, 400, 4);
+    o.ps.forEach((p) => { p.blight = 0.3; });
+    for (let w = 28; w < 34; w++) { PE.pestsWeek(S, wetWeek(17), w); PE.pestsWeek(o.S, wetWeek(17), w); }
+    cutRot += S.plants.filter((p) => p.tuberRot).length; leftRot += o.S.plants.filter((p) => p.tuberRot).length;
+    assert.ok(o.S.plants.every((p) => p.haulmDead), 'left alone, blight kills the tops');
+  }
+  assert.equal(cutRot, 0);
+  assert.ok(leftRot > 30, `left alone: ${leftRot} of 80 rot`);
+  const { S, ps } = grown(1, 'potato', b, 2, 200, 2);
+  assert.ok(PE.earthUp(S, ps[0]).ok); assert.ok(PE.earthUp(S, ps[0]).ok);
+  assert.equal(PE.earthUp(S, ps[0]).why, 'already');
+});
+
+test('blackfly: pinching a bean in flower takes the colony with it', () => {
+  const { S, ps } = grown(2, 'bean', bed(1), 3, 450, 2);
+  ps[0].aph = 0.5;
+  assert.equal(PE.pinch(S, grown(2, 'bean', bed(1), 3, 100, 1).ps[0]).why, 'early');
+  const r = PE.pinch(S, ps[0]);
+  assert.ok(r.ok && r.had && ps[0].aph < 0.2 && ps[0].pinched);
+  assert.equal(PE.pinch(S, ps[0]).why, 'already');
+  assert.equal(PE.pickCats(S, ps[1]).why, 'none');
+});
+
+test('compost: greens and browns in bay 1, forked into bay 2 to rot, ready in bay 3', () => {
+  const S = PL.newGame(6);
+  S.heap = { g: 0, b: 0, vol: 0, p: 0, r: 0.5, turned: 9 };
+  assert.equal(SO.turnHeap(S).why, 'small');
+  SO.addGreens(S, 1.4); S.kit.straw = 2; SO.addBrowns(S);
+  const r = SO.turnHeap(S);
+  assert.ok(r.ok && r.moved > 2 && S.heap.g === 0 && S.heap.vol > 2);
+  assert.equal(SO.turnHeap(S).why, 'fresh');
+  const mulch = S.mulch;
+  let weeks = 0;
+  while (S.mulch === mulch && weeks < 60) { SO.compostWeek(S, 14); weeks++; if (weeks % 4 === 0) SO.turnHeap(S); }
+  assert.ok(S.mulch > mulch, 'compost came ready');
+  assert.ok(weeks >= 8 && weeks <= 20, `ready in ${weeks} weeks`);
+  // all greens rots slower than a good mix
+  const mixed = { vol: 3, p: 0, r: 0.5, turned: 9 }, slimy = { vol: 3, p: 0, r: 0.95, turned: 9 };
+  assert.ok(SO.heapSpeed(slimy, 14) < SO.heapSpeed(mixed, 14));
+  // weeds pulled before they seed go on the heap
+  const T = PL.newGame(8), g = T.heap.g, w = K.addWeed(T, 'groundsel', 12.4, 3, { gdd: 40 });
+  K.pullWeed(T, w, 1);
+  assert.ok(T.heap.g > g);
+});
+
+test('manure must rot first; lime holds clubroot back; rotation remembers last year', () => {
+  const S = PL.newGame(9), b = bed(4), y = 3;
+  for (let x = b.x0; x <= b.x1; x++) S.cells[y * 50 + x].state = 'dug';
+  assert.ok(PE.buyKit(S, 'manure').ok);
+  assert.equal(S.manure.n, D.KIT.manure.pack); assert.equal(SO.manureRotted(S), false);
+  const r = SO.manureRow(S, b, y);
+  assert.ok(r.ok && r.fresh && S.cells[y * 50 + b.x0].fresh > 0);
+  for (let i = 0; i < D.COMPOST.manureAge; i++) SO.soilWeek(S, 0);
+  assert.ok(SO.manureRotted(S));
+  assert.equal(S.cells[y * 50 + b.x0].fresh, 0, 'the fresh manure has rotted in');
+  S.kit.lime = 1;
+  assert.ok(SO.limeRow(S, b, y).ok && S.cells[y * 50 + b.x0].lime > 0);
+  // clubroot strikes brassicas in bed 9, less often in limed soil
+  let bare = 0, limed = 0;
+  for (let seed = 1; seed <= 30; seed++) {
+    const T = PL.newGame(seed), b9 = bed(9);
+    for (let x = b9.x0; x <= b9.x1; x++) { T.cells[13 * 50 + x].state = 'dug'; T.cells[15 * 50 + x].state = 'dug'; T.cells[15 * 50 + x].lime = 100; }
+    for (let i = 0; i < 5; i++) { PL.addPlant(T, 'cabbage', b9.x0 + 0.3 + i * 1.1, 13, { gdd: 200 }); PL.addPlant(T, 'cabbage', b9.x0 + 0.3 + i * 1.1, 15, { gdd: 200 }); }
+    for (let w = 20; w < 26; w++) PE.pestsWeek(T, dryWeek(), w);
+    bare += T.plants.filter((p) => p.y === 13 && p.club).length; limed += T.plants.filter((p) => p.y === 15 && p.club).length;
+  }
+  assert.ok(bare > 20 && limed < bare * 0.6, `clubroot ${bare} bare, ${limed} limed`);
+  // rotation: a bed of brassicas this year is tired for brassicas next year
+  const T = PL.newGame(10);
+  PL.addPlant(T, 'kale', bed(6).x0 + 1, 13, { gdd: 500 });
+  SO.recordRotation(T);
+  assert.equal(SO.tired(T, 6, 'Brassicas'), false);
+  T.year++;
+  assert.equal(SO.tired(T, 6, 'Brassicas'), true);
+  const p = PL.addPlant(T, 'kale', bed(6).x0 + 2, 13, { gdd: 500 }), q = PL.addPlant(T, 'kale', bed(7).x0 + 2, 13, { gdd: 500 });
+  const c = { struct: 0.5, fresh: 0 };
+  assert.ok(SO.soilFactor(T, p, c) < SO.soilFactor(T, q, c));
+  assert.equal(SO.bedHistory(T, 6)[0].family, 'Brassicas');
+});
+
+test('green manure covers bare soil, keeps weeds down, and digs back in as food', () => {
+  const S = PL.newGame(12), b = bed(5), y = 3;
+  for (let x = b.x0; x <= b.x1; x++) S.cells[y * 50 + x].state = 'dug';
+  S.inv.greenman = 50;
+  assert.ok(PL.drawDrill(S, y, b.x0 + 0.05, b.x1 + 0.95).ok);
+  assert.ok(PL.sowSeed(S, 'greenman', b.x0 + 0.5, y).ok);
+  const p = S.plants.find((q) => q.crop === 'greenman');
+  p.gdd = 450; p.stage = 'growing';
+  assert.ok(SO.covered(S, b.x0, y));
+  const c = S.cells[y * 50 + b.x0], f = c.fert;
+  const r = PL.forkCell(S, b.x0, y, 1);
+  assert.ok(r.ok && r.green > 0.9 && c.fert > f, 'dug in');
+  assert.ok(!S.plants.includes(p));
+});
+
+test('wild corners: a pond brings frogs in spring, a log pile a hedgehog; they cost money and time', () => {
+  const S = PL.newGame(13);
+  S.coins = 5;
+  assert.equal(PE.buildWild(S, 'pond').why, 'coins');
+  assert.ok(PE.buildWild(S, 'logs').ok);
+  assert.equal(PE.buildWild(S, 'logs').why, 'already');
+  S.coins = 30; S.visit.day = 400; S.visit.energy = 100;
+  assert.ok(PE.buildWild(S, 'pond').ok);
+  let frogs = 0, hog = 0;
+  for (let w = 9; w <= 30; w++) { const r = PE.pestsWeek(S, wetWeek(12), w); if (r.frogs) frogs = w; if (r.hog) hog = w; }
+  assert.ok(S.wild.frogs > 0 && frogs >= D.WILDLIFE.frogsFrom, `frogs by week ${frogs}`);
+  assert.ok(S.wild.hog > 0 && hog >= D.WILDLIFE.hogFrom, `hedgehog by week ${hog}`);
+  // wildflowers are sown in spring only
+  S.week = 40; S.coins = 30;
+  assert.equal(PE.buildWild(S, 'flowers').why, 'season');
+});
+
+test('supports: runners take a pole from the shed; without one they sprawl and crop less', () => {
+  const S = PL.newGame(14), b = bed(7), y = 13;
+  for (let x = b.x0; x <= b.x1; x++) S.cells[y * 50 + x].state = 'dug';
+  S.inv.runner = 10; S.kit.poles = 1;
+  PL.drawDrill(S, y, b.x0 + 0.05, b.x1 + 0.95);
+  const a = PL.sowSeed(S, 'runner', b.x0 + 0.5, y).plant, c = PL.sowSeed(S, 'runner', b.x0 + 1.5, y).plant;
+  assert.equal(a.sup, 1); assert.equal(c.sup, 0);
+  a.gdd = c.gdd = 300;
+  assert.ok(PE.troubleFactor(c) < PE.troubleFactor(a));
+  S.kit.poles = 3;
+  assert.equal(PL.supportRow(S, b, y), 1);
+  assert.equal(c.sup, 1);
+});
+
+test('the sandbox: a midsummer plot with pests and protection, saved apart from the real plot', () => {
+  const { S, report } = SB.newSandbox(3);
+  assert.equal(S.sandbox, 1);
+  assert.ok(S.week >= 26 && S.week <= 28);
+  assert.ok(S.covers.length >= 2 && S.traps.length >= 1 && S.wild.pond && S.wild.frogs);
+  assert.ok(S.plants.length > 200 && S.plants.some((p) => p.cats) && S.plants.some((p) => p.crop === 'greenman'));
+  assert.ok(report.lines.length > 0);
+  const mem = new Map(), st = { getItem: (k) => mem.get(k) ?? null, setItem: (k, v) => mem.set(k, v) };
+  const own = PL.newGame(1);
+  SV.store(st, own);
+  SV.store(st, S, {}, SV.SANDBOX_KEY);
+  assert.ok(!SV.load(st).sandbox, 'the real plot is untouched');
+  const back = SV.load(st, SV.SANDBOX_KEY);
+  assert.equal(back.sandbox, 1); assert.equal(back.covers.length, S.covers.length);
+});
+
+test('the gardener bot: protection pays; the careful gardener loses far fewer plants to pests', () => {
+  const good = BOT.playYear(7919, 'good', 34), bad = BOT.playYear(7919, 'careless', 34);
+  const lost = (r) => Object.values(r.pest).reduce((a, n) => a + n, 0);
+  assert.ok(lost(good) < lost(bad) * 0.6, `pests: good ${JSON.stringify(good.pest)}, careless ${JSON.stringify(bad.pest)}`);
+  assert.ok(good.S.covers.length > 0 && good.S.wild.logs, 'the careful gardener nets and builds');
 });

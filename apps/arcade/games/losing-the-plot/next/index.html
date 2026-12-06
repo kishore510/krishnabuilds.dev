@@ -25,6 +25,7 @@
   <span class="chip bar" id="enChip" title="Energy"><svg class="ico" viewBox="0 0 20 20"><path d="M11 2L4 11h5l-1 7 7-9h-5z" fill="#8cc063"/></svg><em>Energy</em><span class="track en"><span class="fill" id="enFill"></span></span></span>
   <span class="chip" id="coinChip"><i class="coin">£</i><b id="coins">24.00</b></span>
   <button type="button" class="chip tab" id="seedsBtn" aria-label="Seed tin"><svg class="ico" viewBox="0 0 20 20"><rect x="3" y="5" width="14" height="12" rx="2" fill="#c9935a"/><path d="M3 9h14M8 5V3h4v2"/></svg><b>Seeds</b></button>
+  <button type="button" class="chip tab" id="shedBtn" aria-label="Shed"><svg class="ico" viewBox="0 0 20 20"><path d="M2.5 9L10 3l7.5 6v8.5h-15z" fill="#c9935a"/><path d="M7.5 17.5v-5h5v5"/></svg><b>Shed</b></button>
   <button type="button" class="chip tab" id="diaryBtn" aria-label="Diary"><svg class="ico" viewBox="0 0 20 20"><rect x="4" y="2.5" width="12" height="15" rx="1.5" fill="#f3d48a"/><path d="M7 7h6M7 10h6M7 13h4"/></svg><b>Diary</b></button>
   <span class="views" role="group" aria-label="View">
     <button type="button" id="viewPlan">Plan</button><button type="button" id="viewSide">Side</button>
@@ -39,6 +40,8 @@
   <button type="button" data-tool="pull" aria-label="Pull"><svg viewBox="0 0 32 32"><path d="M11 28V14a2 2 0 0 1 4 0v-6a2 2 0 0 1 4 0v8a2 2 0 0 1 4 0v4c0 5-3 8-6 8z"/></svg><span>Pull</span></button>
   <button type="button" data-tool="hoe" aria-label="Hoe"><svg viewBox="0 0 32 32"><path d="M24 3L12 25M5 27h13M5 27l-1-4M18 27l1-4"/></svg><span>Hoe</span></button>
   <button type="button" data-tool="can" aria-label="Watering can"><svg viewBox="0 0 32 32"><path d="M7 12h13v13H7zM20 20l8-8M5 12c2-6 13-6 15 0" /><circle cx="28" cy="12" r="1.6" class="f"/></svg><span>Can</span></button>
+  <button type="button" data-tool="kit" aria-label="Protect: nets, fleece, collars and traps"><svg viewBox="0 0 32 32"><path d="M4 26C4 12 28 12 28 26"/><path d="M8 26c0-9 16-9 16 0M10 15l3 11M16 13v13M22 15l-3 11"/></svg><span>Kit</span></button>
+  <button type="button" data-tool="pick" aria-label="Pick off pests"><svg viewBox="0 0 32 32"><path d="M9 24c2-4 6-5 10-4s6 0 7-3c1 4-2 8-7 8z" class="f"/><path d="M24 16l2-5M21 15l0-5M6 8l6 6M12 6l2 7"/></svg><span>Pick</span></button>
 </nav>
 
 <div id="zoomBar"><button type="button" id="zoomOut" aria-label="Zoom out">−</button><span>zoom</span><button type="button" id="zoomIn" aria-label="Zoom in">+</button></div>
@@ -70,8 +73,8 @@
     <div class="tag">An allotment, a year at a time</div>
     <p class="small">Plot 14 has been empty for two years. Dig it, sow it, keep the couch grass down, and keep the committee happy.</p>
     <div class="row"><button class="btn go" id="startBtn" type="button" data-kb-play>Start</button></div>
-    <div class="row"><button class="btn alt sm" id="newBtn" type="button">New plot</button></div>
-    <p class="small preview">Preview: phase 2 of the rebuild. Twelve crops through the growing year, weeds, watering and the weather.</p>
+    <div class="row"><button class="btn alt sm" id="newBtn" type="button">New plot</button><button class="btn alt sm" id="sandboxBtn" type="button" data-kb-play>Try a summer plot</button></div>
+    <p class="small preview">Preview: phase 3 of the rebuild. Slugs, pigeons, caterpillars, carrot fly, blackfly and blight; nets, fleece and traps; compost, manure and rotation; a pond and a log pile.</p>
   </div>
 </div>
 
@@ -87,10 +90,14 @@
       <p><b>Pull</b>: hold a weed and drag up slowly. Fork it loose first and the root comes out whole. Pull extra seedlings to thin a row.</p>
       <p><b>Hoe</b>: drag along the row just under the surface to slice weed seedlings. Too deep and you cut the crop.</p>
       <p><b>Can</b>: hold to pour, drag along the row. It refills from the butt.</p>
-      <p><b>Seeds</b>: buy packets and see what to sow when. <b>Diary</b>: every week so far.</p>
+      <p><b>Kit</b>: drag a net or fleece along a row; tap a plant for a slug collar, the soil for a beer trap.</p>
+      <p><b>Pick</b>: tap slugs, caterpillars and blackfly off; pinch out a bean's tip once it flowers. Tap a pigeon to shoo it.</p>
+      <p><b>Seeds</b>: buy packets. <b>Shed</b>: kit, the compost bays, manure and wild corners. <b>Diary</b>: every week so far.</p>
     </div>
     <div class="row">
       <button class="btn alt sm" id="resetBtn" type="button">New plot</button>
+      <button class="btn alt sm sbOnly" id="sandboxNew" type="button">Fresh summer plot</button>
+      <button class="btn alt sm sbOnly" id="ownBtn" type="button">Back to my plot</button>
       <button class="btn go" id="resumeBtn" type="button">Resume</button>
     </div>
   </div>

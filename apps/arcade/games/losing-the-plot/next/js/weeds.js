@@ -5,7 +5,7 @@
 // bare soil and set seed if left. Dandelion: a tap root that regrows from
 // any piece left. Bindweed: brittle white roots that snap every time, but
 // weaken. Pure.
-import { WEEDS, BEDS, GRID, ANNUALS, MONTH_START } from './data.js';
+import { WEEDS, BEDS, GRID, ANNUALS, MONTH_START, COMPOST } from './data.js';
 import { rnd } from './weather.js';
 
 const W = WEEDS.couch;
@@ -185,6 +185,8 @@ export function pullWeed(S, w, q = 1) {
     }
     S.weeds = S.weeds.filter((o) => o !== w);
     out.cm = 3; out.gone = true;
+    // weeds without seed go on the compost heap (seeding ones would sow it)
+    if (S.heap && st !== 'seeding') { S.heap.g = Math.round(Math.min(12, S.heap.g + COMPOST.weed) * 100) / 100; out.heap = true; }
     return out;
   }
   if (w.kind === 'dandelion') {
@@ -225,7 +227,7 @@ export function hoeWeed(S, w) {
 // ---------- a week of the other weeds ----------
 // germination from the seed bank, growth, flowering and seeding, perennials
 // shooting again and bindweed dying back in winter. Returns counts.
-export function otherWeedsWeek(S, days, soilT, week) {
+export function otherWeedsWeek(S, days, soilT, week, o = {}) {
   const out = { up: 0, seeded: 0, flowering: 0, regrew: 0, clocks: 0, upKinds: {} };
   const m = monthOf(week), meanT = days.reduce((a, d) => a + d.t, 0) / days.length;
   // ---- seedlings from the seed bank: bare, worked soil, not mulched or turf ----
@@ -234,7 +236,7 @@ export function otherWeedsWeek(S, days, soilT, week) {
     const kinds = ANNUALS.map((k) => [k, WEEDS[k].months[m]]), tot = kinds.reduce((a, [, f]) => a + f, 0);
     for (const b of BEDS) for (let y = b.y0; y <= b.y1; y++) for (let x = b.x0; x <= b.x1; x++) {
       const c = S.cells[y * GRID.W + x];
-      if (c.state === 'turf' || c.mulch > 0 || c.moist < 0.2 || c.seed < 0.02) continue;
+      if (c.state === 'turf' || c.mulch > 0 || c.moist < 0.2 || c.seed < 0.02 || (o.covered && o.covered(x, y))) continue;
       const here = S.weeds.filter((w) => w.y === y && w.x >= x && w.x < x + 1).length;
       if (here >= 3) continue;
       const lam = c.seed * 1.1 * warm * (c.loose > 0 ? 1.4 : 1) * (tot / ANNUALS.length);

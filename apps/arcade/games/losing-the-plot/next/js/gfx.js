@@ -51,5 +51,8 @@ export function pin(c, x, y, color, icon, s = 1) {
   else if (icon === 'seed') { ell(c, 0, -21, 3.4, 4.6, P.beanLt, 1.4, 0.4); }
   else if (icon === '✓') { c.beginPath(); c.moveTo(-4, -21); c.lineTo(-1, -18); c.lineTo(4.5, -25); c.stroke(); }
   else if (icon === 'pod') { ell(c, 0, -21, 6, 2.6, P.bean, 1.4, -0.6); }
+  else if (icon === 'slug') { c.beginPath(); c.moveTo(-6, -18); c.quadraticCurveTo(-1, -25, 4, -22); c.quadraticCurveTo(7, -20, 6, -18); c.closePath(); c.fillStyle = '#6e5c48'; c.fill(); c.lineWidth = 1.3; c.stroke(); c.beginPath(); c.moveTo(4, -22); c.lineTo(6, -26); c.stroke(); }
+  else if (icon === 'bug') { ell(c, 0, -20, 4.4, 5.4, '#7fae3a', 1.3); c.lineWidth = 1.3; c.beginPath(); c.moveTo(-4, -22); c.lineTo(-7, -24); c.moveTo(4, -22); c.lineTo(7, -24); c.moveTo(-4, -18); c.lineTo(-7, -16); c.moveTo(4, -18); c.lineTo(7, -16); c.stroke(); }
+  else if (icon === 'leaf') { ell(c, 0, -21, 7, 4.4, '#7a5a2a', 1.3, -0.6); ell(c, -1.6, -20, 1.6, 1.4, '#3b2a18'); ell(c, 2, -22.4, 1.4, 1.2, '#3b2a18'); }
   c.restore();
 }

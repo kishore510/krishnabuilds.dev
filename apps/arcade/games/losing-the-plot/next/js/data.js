@@ -61,7 +61,7 @@ const st = (rows) => rows.map(([id, at, name, h]) => ({ id, at, name, h }));
 export const CROPS = {
   bean: {
     name: 'Broad bean', variety: 'Longpod', family: 'Legumes', base: 3, minSoil: 5,
-    sow: [[7, 16], [42, 47]], gap: 0.4, spacing: 0.4, depth: 5, packet: 24, price: 2.2, direct: true,
+    sow: [[7, 16], [42, 47]], gap: 0.4, spacing: 0.4, depth: 5, packet: 24, price: 2.2, direct: true, tray: [[5, 14], [40, 46]],
     stages: st([['sown', 0, 'Sown', 0], ['sprout', 25, 'Sprouting', 0], ['seedling', 70, 'Seedling', 5], ['young', 150, 'Young plant', 12], ['growing', 280, 'Growing', 45], ['flowering', 420, 'In flower', 80], ['pods', 560, 'Pods setting', 95], ['ready', 700, 'Pods ready', 100], ['over', 880, 'Going over', 95]]),
     nip: -4, frostFrom: 'growing', hungry: 0, thirst: 1, bolt: [],
     up: '2 – 3 weeks', crop: 'Jun – Jul (autumn: May)', col: '#7d9b6a',
@@ -69,7 +69,7 @@ export const CROPS = {
   },
   pea: {
     name: 'Pea', variety: 'Greenshaft', family: 'Legumes', base: 5, minSoil: 7,
-    sow: [[12, 24]], gap: 0.1, spacing: 0.1, depth: 4, packet: 150, price: 2.5, direct: true, support: 'sticks',
+    sow: [[12, 24]], gap: 0.1, spacing: 0.1, depth: 4, packet: 150, price: 2.5, direct: true, tray: [[10, 20]], support: 'sticks',
     stages: st([['sown', 0, 'Sown', 0], ['sprout', 15, 'Sprouting', 0], ['seedling', 50, 'Seedling', 4], ['young', 120, 'Young plant', 15], ['growing', 250, 'Climbing', 50], ['flowering', 400, 'In flower', 75], ['pods', 490, 'Pods setting', 85], ['ready', 580, 'Pods ready', 90], ['over', 760, 'Going over', 85]]),
     nip: -4, frostFrom: 'young', hungry: 0, thirst: 1.2, bolt: [],
     up: '1 – 2 weeks', crop: 'Jun – Aug', col: '#86b05a',
@@ -155,10 +155,27 @@ export const CROPS = {
     up: '1 week', crop: 'May – Oct', col: '#9cc061',
     sowNote: 'Sow a little every few weeks, thin to 25 cm.', rootNote: 'Bolts in heat and drought. Slugs love it.',
   },
+  // not a crop to eat: sown on empty ground to cover it, then dug in to feed the soil
+  greenman: {
+    name: 'Green manure', variety: 'Vetch and rye', family: 'Green manure', base: 3, minSoil: 4,
+    sow: [[14, 44]], gap: 0.08, spacing: 0.04, depth: 1.5, packet: 400, price: 2.5, direct: true, cover: true,
+    stages: st([['sown', 0, 'Sown', 0], ['sprout', 20, 'Sprouting', 0], ['seedling', 50, 'Seedling', 3], ['young', 130, 'Covering the soil', 10], ['growing', 300, 'A thick sward', 28], ['flowering', 650, 'Vetch in flower', 40], ['over', 1100, 'Going to seed', 45]]),
+    hungry: 0, thirst: 0.8, bolt: [],
+    up: '1 – 2 weeks', crop: 'Dig it in after 8+ weeks', col: '#8a9a4a',
+    sowNote: 'Sow thickly on empty ground. Fork it in before it flowers: it feeds the soil and keeps weeds off.', rootNote: 'Vetch roots fix nitrogen; rye roots hold the crumb together.',
+  },
 };
 // The seed tin's order: by family, the rotation's order
-export const CROP_ORDER = ['bean', 'pea', 'runner', 'kale', 'cabbage', 'carrot', 'parsnip', 'beet', 'onion', 'potato', 'courgette', 'lettuce'];
+export const CROP_ORDER = ['bean', 'pea', 'runner', 'kale', 'cabbage', 'carrot', 'parsnip', 'beet', 'onion', 'potato', 'courgette', 'lettuce', 'greenman'];
 export const FAMILIES = ['Legumes', 'Brassicas', 'Roots', 'Onions', 'Potatoes', 'Squash', 'Salads'];
+// Resistant varieties: a second packet of a crop that shrugs off one trouble.
+// Seed ids in the tin are crop ids or these.
+export const VARIETIES = {
+  sarpo: { crop: 'potato', variety: 'Sarpo Mira', resist: 'blight', price: 4.8, packet: 10, note: 'Blight-resistant: the leaves stay green in a wet summer.' },
+  flyaway: { crop: 'carrot', variety: 'Flyaway', resist: 'fly', price: 2.6, packet: 500, note: 'Carrot fly finds it less tasty: far fewer tunnels.' },
+};
+export const seedCrop = (id) => (VARIETIES[id] ? VARIETIES[id].crop : id);
+export const SEED_IDS = ['bean', 'pea', 'runner', 'kale', 'cabbage', 'carrot', 'flyaway', 'parsnip', 'beet', 'onion', 'potato', 'sarpo', 'courgette', 'lettuce', 'greenman'];
 
 // ---------- weeds ----------
 // Annuals come up from the seed bank in bare, disturbed soil, flower and set
@@ -236,6 +253,60 @@ export const MULCH = { weeks: 14, dryCut: 0.5, barrows: 6 };
 // a seed tray: modules on the shed's windowsill, frost-free and a little warmer
 export const TRAY = { cells: 12, warm: 4, max: 2 };
 
+// ---------- pests and diseases (phase 3) ----------
+// How much each crop tempts slugs (seedlings eaten whole, holes in leaves).
+export const SLUG_TASTE = { bean: 0.8, pea: 1, runner: 1.2, kale: 1, cabbage: 1, carrot: 0.5, parsnip: 0.4, beet: 0.7, onion: 0.15, potato: 0.6, courgette: 1.3, lettuce: 1.7, greenman: 0.15 };
+export const PESTS = {
+  slug: { start: 0.3, base: 0.12, perWet: 0.085, cover: 0.25, rise: 0.4, fall: 0.5, frostLoss: 0.02, eat: 0.15, holes: 0.16, collar: 0.25, pick: 0.04, trap: 0.16, frogs: 0.28, hog: 0.22, logsNear: 0.02 },
+  pigeon: { months: [1, 1, 0.8, 0.6, 0.3, 0.2, 0.2, 0.2, 0.3, 0.5, 0.8, 1], chance: 0.55, hit: [0.15, 0.3] },
+  whites: { from: 23, to: 38, chance: 0.4, eggs: [2, 5], hit: 0.022, leave: 0.25 },
+  fly: { flights: [[19, 25], [31, 35]], base: 0.07, scent: 0.4, hit: [0.25, 0.3], resist: 0.35 },
+  blackfly: { bean: [19, 28], runner: [26, 33], chance: 0.18, pinched: 0.04, grow: 1.7, ladybirds: 0.5, natural: 0.85 },
+  blight: { from: 25, to: 38, wet: 3, warm: 14, chance: 0.6, resist: 0.08, spread: 0.3, earthed: 0.35, tubers: 0.8 },
+  mildew: { from: 30, to: 41, dry: 0.4, base: 0.1, step: 0.25, grow: 0.15 },
+  mice: { weeks: [[40, 52], [1, 12]], chance: 0.08 },
+  club: { chance: 0.3, lime: 0.3, tray: 0.6, add: 0.3, fade: 0.85, start: 0.35 },
+};
+// the rotation: growing a family in the same bed two years running tires the soil
+export const TIRED = { families: ['Brassicas', 'Potatoes', 'Onions', 'Roots'], factor: 0.86 };
+
+// ---------- the shed: kit to buy, use and put away ----------
+// per: what one unit covers; price for `pack` units
+export const KIT = {
+  net: { name: 'Netting', per: 'a row', pack: 1, price: 2, note: 'Fine mesh on hoops: keeps pigeons and cabbage whites off.', start: 2 },
+  fleece: { name: 'Fleece', per: 'a row', pack: 1, price: 1.5, note: 'Keeps carrot fly out, keeps 2°C of frost off, and warms spring sowings.', start: 1 },
+  poles: { name: 'Bean poles', per: 'a pole', pack: 10, price: 3, note: 'Runner beans climb them. Used as you sow.', start: 0 },
+  sticks: { name: 'Pea sticks', per: 'a stick', pack: 20, price: 1, note: 'Twiggy hazel for peas to scramble up. Used as you sow.', start: 0 },
+  collars: { name: 'Slug collars', per: 'a plant', pack: 10, price: 2, note: 'Wool rings round a stem: slugs will not cross them.', start: 0 },
+  traps: { name: 'Beer traps', per: 'a trap', pack: 2, price: 1.5, note: 'A pot sunk in the bed and filled with beer. Refill every two weeks.', start: 0 },
+  lime: { name: 'Garden lime', per: 'a row', pack: 3, price: 3, note: 'Sweetens the soil for two years: clubroot hates it.', start: 0 },
+  straw: { name: 'Straw', per: 'a barrow of browns', pack: 3, price: 3, note: 'Browns for the compost heap, to balance the greens.', start: 2 },
+  manure: { name: 'Horse manure', per: 'a barrow', pack: 6, price: 8, note: 'Stack it to rot for 12 weeks, then dig it in: a big feed.', start: 0 },
+};
+export const KIT_ORDER = ['net', 'fleece', 'collars', 'traps', 'poles', 'sticks', 'lime', 'straw', 'manure'];
+export const COVERS = ['net', 'fleece'];
+export const FLEECE = { frost: 2, warm: 0.08, spring: 20 };
+export const SUPPORT = { runner: 'poles', pea: 'sticks', without: { runner: 0.6, pea: 0.8 } };
+
+// ---------- wildlife: the corners you can leave a little wild ----------
+export const WILD = {
+  pond: { name: 'Pond', x0: 1, y0: 6, x1: 4, y1: 7, price: 12, day: 120, energy: 45, note: 'Frogs and toads move in and eat slugs. A liner and a morning of digging.' },
+  logs: { name: 'Log pile', x0: 7, y0: 15, x1: 8, y1: 17, price: 0, day: 30, energy: 14, note: 'A hedgehog may move in and eat slugs. Slugs hide in it too, so the next bed gets a few more.' },
+  flowers: { name: 'Flower strip', x0: 23, y0: 1, x1: 23, y1: 7, price: 2, day: 15, energy: 4, note: 'Marigolds and phacelia bring hoverflies and ladybirds to eat the blackfly. They self-seed into the beds.' },
+};
+export const WILD_ORDER = ['pond', 'logs', 'flowers'];
+export const WILDLIFE = { frogsFrom: 9, frogsTo: 22, frogs: 0.35, hogFrom: 14, hogTo: 40, hog: 0.22, hogAwake: [13, 44], bloom: [6, 40], flowersSow: [10, 26], selfSeed: 0.004 };
+
+// ---------- the compost bays ----------
+// Bay 1 fills with greens (weeds, thinnings, spent crops) and browns
+// (straw, leaves); turned into bay 2 it rots; bay 3 holds what is ready.
+export const COMPOST = {
+  weed: 0.04, plant: 0.06, bigPlant: 0.15, // barrows of greens
+  minTurn: 2, rate: 1 / 16, turnedBoost: 1.5, turnedWeeks: 4, shrink: 0.5,
+  bestRatio: [0.35, 0.65], leaves: [42, 48], leafBarrows: 2,
+  manureAge: 12, fresh: 8,
+};
+
 // ---------- a visit ----------
 // daylight minutes by month (a Saturday morning on the plot)
 export const DAYLIGHT = [180, 180, 210, 240, 270, 300, 300, 270, 240, 210, 180, 180];
@@ -254,6 +325,12 @@ export const JOBS = {
   mulchCell: { day: 1.2, energy: 1.5 },
   plantOut: { day: 1, energy: 0.5 },
   tray: { day: 6, energy: 2 },
+  net: { day: 4, energy: 2 }, fleece: { day: 3, energy: 1.5 }, uncover: { day: 2, energy: 1 },
+  collar: { day: 0.5, energy: 0.2 }, trap: { day: 2, energy: 1 },
+  pickSlug: { day: 0.3, energy: 0.1 }, pickCats: { day: 1, energy: 0.3 }, pinch: { day: 0.4, energy: 0.1 },
+  earthUp: { day: 1, energy: 1.2 }, cutHaulm: { day: 0.8, energy: 0.6 },
+  turnHeap: { day: 25, energy: 18 }, fillBay: { day: 30, energy: 20 }, leaves: { day: 20, energy: 8 },
+  manureCell: { day: 1.5, energy: 2 }, limeRow: { day: 3, energy: 1 },
   walkPerM: 0.2, // daylight minutes per metre
 };
 export const WALKROUNDS = [13, 26, 39, 52];

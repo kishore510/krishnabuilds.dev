@@ -1,7 +1,9 @@
 // The plan view: the whole plot from straight above, drawn from the same
 // grid as the side view. The plot is painted into a cached canvas whenever
 // it changes; the selection, the gardener and the pins are drawn live.
-import { GRID, P, BEDS, FEATURES, CROPS, WATER } from './data.js';
+import { GRID, P, BEDS, FEATURES, CROPS, WATER, WILD, WILD_ORDER } from './data.js';
+import { coverAbove, pondAbove, logsAbove, flowersAbove, siteAbove } from './art-pests.js';
+import { bedPests, flowersInBloom } from './pests.js';
 import { weedAbove } from './art-weeds.js';
 import { V, OUT, ell, stroke, clamp, hash, mix, canvas, text, rrect, pin } from './gfx.js';
 import { stageIndex, heightOf, indexOfStage } from './crops.js';
@@ -63,8 +65,19 @@ function paint(S, k) {
   // weeds and plants from above
   for (const w of S.weeds) weedAbove(c, w, w.x * PU, (w.y + 0.5) * PU + (hash(w.id * 3) - 0.5) * 7, winter);
   for (const p of S.plants) cropAbove(c, p);
+  // beer traps, then nets and fleece over their rows
+  for (const t of S.traps || []) { ell(c, t.x * PU, (t.y + 0.5) * PU, 3, 3, '#d9d4c4', 1.2); if (t.beer) ell(c, t.x * PU, (t.y + 0.5) * PU, 1.8, 1.8, '#c98a2a'); }
+  for (const cv of S.covers || []) { const b = BEDS.find((q) => q.id === cv.bed); coverAbove(c, b.x0 * PU, cv.y * PU, (b.x1 - b.x0 + 1) * PU, PU, cv.kind); }
   // the shed, butt, compost and perennials
   for (const f of FEATURES) feature(c, f, S, season);
+  // the wild corners, built or waiting
+  for (const id of WILD_ORDER) {
+    const w = WILD[id], x = w.x0 * PU, y = w.y0 * PU, ww = (w.x1 - w.x0 + 1) * PU, hh = (w.y1 - w.y0 + 1) * PU;
+    if (!S.wild?.[id]) { siteAbove(c, x, y, ww, hh); continue; }
+    if (id === 'pond') pondAbove(c, x, y, ww, hh, S.wild.frogs, winter);
+    else if (id === 'logs') logsAbove(c, x, y, ww, hh);
+    else flowersAbove(c, x, y, ww, hh, flowersInBloom(S), winter);
+  }
   c.restore();
 }
 
@@ -168,6 +181,12 @@ export function drawPlan(c, A) {
     c.strokeRect(b.x0 * PU - 1, A.sel.y * PU + 1, (b.x1 - b.x0 + 1) * PU + 2, PU - 2); c.setLineDash([]);
     c.strokeStyle = OUT; c.lineWidth = 1; c.strokeRect(b.x0 * PU - 2.5, A.sel.y * PU - 0.5, (b.x1 - b.x0 + 1) * PU + 5, PU + 1);
   }
+  // the wild corners: a + to build, or a name once built
+  for (const id of WILD_ORDER) {
+    const w = WILD[id], mx = (w.x0 + w.x1 + 1) / 2 * PU, my = (w.y0 + w.y1 + 1) / 2 * PU;
+    if (S.wild?.[id]) { if (id !== 'flowers') label(c, mx, id === 'pond' ? w.y0 * PU - 2 : (w.y1 + 1) * PU + 8, w.name, lk * 0.9); }
+    else { const r = 6 * lk; ell(c, mx, my, r, r, P.cream, 1.4); c.beginPath(); c.moveTo(mx - r * 0.5, my); c.lineTo(mx + r * 0.5, my); c.moveTo(mx, my - r * 0.5); c.lineTo(mx, my + r * 0.5); stroke(c, 1.6 * Math.min(1.4, lk)); }
+  }
   // the gardener, from above: a cap on shoulders
   const gx = (A.gx ?? S.visit.x) * PU, gy = 9.9 * PU;
   ell(c, gx, gy + 2, 7, 5, 'rgba(0,0,0,.2)');
@@ -182,9 +201,14 @@ export function drawPlan(c, A) {
     const seeding = S.weeds.some((w) => inBed(w) && w.top && (w.stage === 'seeding' || w.stage === 'flowering'));
     const thirsty = S.plants.some((p) => inBed(p) && stageIndex(p) >= 2 && S.cells[p.y * GRID.W + Math.floor(p.x)].moist < WATER.wiltAt);
     const ready = S.plants.some((p) => inBed(p) && p.stage === 'ready');
+    const bp = bedPests(S, b);
     const p = planToScreen(MARGIN + ((b.x0 + b.x1 + 1) / 2) * PU, MARGIN + (b.y0 + 2) * PU);
     if (thirsty) pin(c, p.x, p.y, P.water, 'drop', V.s * 0.85);
+    else if (bp.blight) pin(c, p.x, p.y, P.bad, 'leaf', V.s * 0.85);
+    else if (bp.stripped || bp.cats >= 2 || bp.fly) pin(c, p.x, p.y, P.bad, 'bug', V.s * 0.85);
     else if (seeding) pin(c, p.x, p.y, P.bad, '!', V.s * 0.85);
+    else if (bp.aph || bp.cats) pin(c, p.x, p.y, P.warn, 'bug', V.s * 0.85);
+    else if (bp.out >= 3) pin(c, p.x, p.y, P.warn, 'slug', V.s * 0.85);
     else if (st.weedy >= 1 / 3 && st.dug > 0.2) pin(c, p.x, p.y, P.bad, '!', V.s * 0.85);
     else if (snapped) pin(c, p.x, p.y, P.bad, 'root', V.s * 0.85);
     else if (ready) pin(c, p.x, p.y, P.good, '✓', V.s * 0.85);
