@@ -119,6 +119,30 @@ These are the owner's rules for this project. Every phase follows them.
   each phase.
 - **Test handle:** `window.plot` from phase 1, so bots can drive it.
 
+## Mock-ups
+
+Phone landscape, 915 x 412. The style the game should hit, drawn for the
+plan (2026-12-06); phase 1 refines them in the design doc.
+
+A visit in early March: beans sown in autumn, a bed dug and being sown,
+last year's weeds with their roots showing, the tool rail, and the card
+for the seed being sown.
+
+![A visit to the plot](mockups/plot-phone.png)
+
+Close up, pulling a dandelion: drag slowly so the tap root comes out
+whole.
+
+![Pulling a weed by hand](mockups/pull-phone.png)
+
+Going home: the week passes, and the next visit opens on what happened.
+
+![While you were away](mockups/week-phone.png)
+
+The SVG source is in `mockups/` (`plot.html`, `pull.html`, `lib.js`).
+Render with `node render.cjs plot.html out.png 915 412 2` from that
+folder (`plot.html#week` for the week summary).
+
 ## The game in one paragraph
 
 You take on a neglected allotment in late winter: a ten-rod strip with a
@@ -334,7 +358,8 @@ giving the owner the URL to try.
 
 ## Notes for the next phase
 
-- Phase 1: read the old game only to know what not to keep. Nothing from
+- Phase 1: the mock-ups' palette and helpers in `mockups/lib.js` are a
+  starting point for the style guide, not production art. Read the old game only to know what not to keep. Nothing from
   it carries over except the name and the slug. Check Plot Defender's
   crops and pests art (`games/plot-defender/js/art.js`) so the two games'
   veg look like the same arcade but not the same game; reuse nothing.

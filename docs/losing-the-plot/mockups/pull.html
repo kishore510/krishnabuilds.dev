@@ -1,0 +1,74 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;background:#000;font-family:'Segoe UI',Arial,sans-serif}svg{display:block}
+text{font-family:'Segoe UI',Arial,sans-serif}
+</style></head><body><div id="root"></div>
+<script src="lib.js"></script>
+<script>
+// Close-up: pulling a dandelion by hand. Drag up slowly and steadily so the
+// tap root comes out whole; too fast and it snaps and regrows.
+const W = innerWidth, H = innerHeight, GY = 236;
+let s = `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${P.skyTop}"/><stop offset="1" stop-color="${P.skyLow}"/></linearGradient></defs>`;
+s += `<rect width="${W}" height="${H}" fill="url(#sky)"/>`;
+s += `<rect x="0" y="170" width="${W}" height="80" fill="#a9c07a"/>`;
+s += tree(120, 180, 1.2, '#6f9450') + tree(640, 176, 1.3, '#5f8a3a');
+s += `<path d="M0 196 L${W} 192" stroke="#8d6b4a" stroke-width="3"/>${Array.from({ length: 24 }, (_, i) => `<path d="M${i * 40 + 8} 198 v-22" stroke="#8d6b4a" stroke-width="3"/>`).join('')}`;
+
+// zoomed soil
+s += `<g transform="translate(0 ${GY}) scale(2.2) translate(0 ${-GY})">` + soil(W, H, GY, []) + `</g>`;
+s += `<rect x="0" y="${GY - 4}" width="${W}" height="10" fill="${P.tilth}"/>`;
+
+// neighbouring crop: onions (careful not to hoe them)
+s += `<g transform="translate(140 ${GY}) scale(2.2) translate(-140 ${-GY})">${onion(110, GY)}${onion(150, GY)}</g>`;
+
+// couch rhizome still in the soil, to the right
+s += `<g transform="translate(560 ${GY}) scale(2) translate(-560 ${-GY})">${couch(520, 640, GY, 22)}</g>`;
+s += worm(250, 360) + worm(720, 390, -1);
+
+// the dandelion being lifted: the rosette is raised 30 px, a hole opens,
+// the tap root is drawn out of the ground and still goes down
+const X = 380, LIFT = 34;
+s += `<path d="M${X - 26} ${GY + 2} Q${X} ${GY + 16} ${X + 26} ${GY + 2}" fill="${P.soilDeep}" ${st(2)}/>`;
+// soil crumbs falling
+[[-14, 12], [10, 4], [18, 20], [-6, -6], [4, -14]].forEach(([dx, dy]) => { s += `<circle cx="${X + dx}" cy="${GY - LIFT + 30 + dy}" r="${2.5 + (dx % 3)}" fill="#8c5c34" ${st(1)}/>`; });
+s += `<g transform="translate(${X} ${GY - LIFT}) scale(2.3) translate(${-X} ${-GY})">${dandelion(X, GY, false)}</g>`;
+// the part of the root still in the ground, with a strain glow
+s += `<path d="M${X - 2} ${GY + 70} q4 40 -2 66" stroke="#f6c431" stroke-width="12" fill="none" opacity=".35" stroke-linecap="round"/>`;
+
+// the hand gripping the base
+s += `<g transform="translate(${X - 4} ${GY - LIFT - 10})">
+  <path d="M-30 -60 Q-34 -24 -18 -6 L14 -6 Q26 -20 22 -54 Z" fill="#e8b48e" ${st(2.5)}/>
+  <path d="M-18 -6 q-6 -4 -4 -14 M-8 -6 q-4 -6 -2 -16 M2 -6 q-2 -6 0 -16 M12 -6 q0 -6 4 -14" stroke="${OL}" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M-32 -60 L-36 -110 L26 -110 L24 -54 Z" fill="#d89a2e" ${st(2.5)}/>
+  <path d="M-34 -70 L24 -66" stroke="#b97f1e" stroke-width="3"/></g>`;
+// drag arrow
+s += `<g transform="translate(${X + 74} 112)"><path d="M0 60 L0 0" stroke="${OL}" stroke-width="9" stroke-linecap="round"/><path d="M0 60 L0 0" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 9"/>
+  <path d="M-12 8 L0 -8 L12 8 Z" fill="#fff" ${st(2.5)}/></g>`;
+
+// root tension meter
+s += card(560, 18, 230, 112);
+s += txt(574, 42, 'Steady does it', 15, 800);
+s += txt(574, 60, 'Keep a slow, even pull', 11, 600, '#5a4030');
+s += `<rect x="574" y="72" width="202" height="18" rx="9" fill="#e8dcc0" ${st(1.6)}/>
+  <rect x="574" y="72" width="120" height="18" rx="9" fill="#9fbf6a" ${st(1.6)}/>
+  <rect x="694" y="72" width="40" height="18" fill="#f2d058" opacity=".9"/><rect x="734" y="72" width="42" height="18" rx="0" fill="#e2753a" opacity=".85"/>
+  <rect x="574" y="72" width="202" height="18" rx="9" fill="none" ${st(1.6)}/>
+  <path d="M686 66 v30" ${st(3)}/><circle cx="686" cy="66" r="5" fill="${P.cream}" ${st(2)}/>`;
+s += txt(574, 112, 'Root out', 10.5, 700) + txt(776, 112, '70%', 15, 800, '#3f6e2a', 'end');
+s += txt(690, 112, 'tension', 9.5, 700, '#a2441a', 'middle');
+
+// weed ID card
+s += card(560, 146, 230, 92, '#fdf6e6');
+s += `<g transform="translate(600 226) scale(0.9) translate(-600 -226)">${dandelion(600, 226, true)}</g>`;
+s += txt(626, 168, 'Dandelion', 13, 800) + txt(626, 184, 'Perennial · tap root', 10.5, 700, '#5a4030');
+s += txt(626, 202, 'A piece left behind', 10.5, 600, '#5a4030') + txt(626, 216, 'grows back in 3 weeks.', 10.5, 600, '#5a4030');
+s += txt(626, 230, 'Fork it loose first.', 10.5, 800, '#a2441a');
+
+// top left: what this job costs, and the way out of close-up
+s += chip(16, 14, 140, '← Back to the plot');
+s += chip(166, 14, 124, 'Energy  ▮▮▮▮▯▯', P.cream, 11);
+// below-ground note on the onions
+s += `<rect x="96" y="${GY + 70}" width="150" height="22" rx="11" fill="${P.cream}" ${st(1.6)}/>${txt(171, GY + 85, 'Onions: shallow roots', 10, 700, OL, 'middle')}`;
+s += `<rect x="560" y="${GY + 100}" width="200" height="22" rx="11" fill="${P.cream}" ${st(1.6)}/>${txt(660, GY + 115, 'Couch next: dig out every white bit', 10, 700, OL, 'middle')}`;
+
+document.getElementById('root').innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+</script></body></html>

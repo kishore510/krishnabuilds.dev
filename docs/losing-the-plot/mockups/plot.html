@@ -1,0 +1,160 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;background:#000;font-family:'Segoe UI',Arial,sans-serif}svg{display:block}
+text{font-family:'Segoe UI',Arial,sans-serif}
+</style></head><body><div id="root"></div>
+<script src="lib.js"></script>
+<script>
+// A visit: early March, side-on plot with the soil cut away.
+const W = innerWidth, H = innerHeight, GY = 252;
+let s = `<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${P.skyTop}"/><stop offset="1" stop-color="${P.skyLow}"/></linearGradient>
+<linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient>
+</defs>`;
+s += `<rect width="${W}" height="${H}" fill="url(#sky)"/>`;
+// low spring sun and clouds
+s += `<circle cx="790" cy="120" r="34" fill="#fbe7a8" opacity=".7"/><circle cx="790" cy="120" r="22" fill="#fff3c8"/>`;
+s += `<g fill="#fff" opacity=".85"><ellipse cx="230" cy="64" rx="46" ry="12"/><ellipse cx="260" cy="56" rx="28" ry="12"/><ellipse cx="560" cy="88" rx="40" ry="10"/><ellipse cx="585" cy="81" rx="22" ry="10"/></g>`;
+// far background: trees, neighbours' sheds, a wigwam, the hedge
+s += tree(140, 196, 0.9, '#6f9450') + tree(470, 190, 1.05, '#5f8a3a') + tree(860, 200, 0.85, '#6f9450');
+s += `<rect x="0" y="196" width="${W}" height="60" fill="#a9c07a"/>`;
+s += farShed(330, 206, 0.9, '#b05a3a') + farShed(640, 204, 0.8, '#5a7a9a');
+s += wigwam(408, 214, 0.6) + wigwam(720, 212, 0.55);
+s += `<path d="M0 214 L${W} 210" stroke="#8d6b4a" stroke-width="2"/>${Array.from({ length: 46 }, (_, i) => `<path d="M${i * 20 + 4} 216 v-14" stroke="#8d6b4a" stroke-width="2"/>`).join('')}`;
+s += hedge(-10, 236, 120);
+// soil cut-away
+s += soil(W, H, GY, [[180, 296], [312, 440], [456, 580]]);
+// grass paths between beds
+s += turf(40, 140, GY) + turf(580, 140, GY);
+// timber bed edges
+[[178, 298], [310, 442], [454, 582]].forEach(([a, b]) => { s += `<rect x="${a}" y="${GY - 8}" width="6" height="30" fill="${P.wood}" ${st(1.8)}/><rect x="${b - 6}" y="${GY - 8}" width="6" height="30" fill="${P.wood}" ${st(1.8)}/>`; });
+[[298, 310], [442, 454]].forEach(([a, b]) => { s += `<rect x="${a}" y="${GY - 3}" width="${b - a}" height="8" fill="#c9b48a" ${st(1.4)}/>`; });
+s += stone(120, 300, 7) + stone(520, 372, 9) + stone(380, 340, 5) + stone(250, 384, 8) + stone(640, 300, 6);
+s += worm(300, 330) + worm(610, 360, -1) + worm(90, 380);
+s += slug(70, 262);
+
+// the shed and water butt, the fork with a robin
+s += shed(56, GY);
+s += fork(168, GY - 2, 10) + robin(174, GY - 80, -1);
+
+// bed 1: broad beans sown in November, now growing on
+[200, 222, 244, 266, 286].forEach((x, i) => { s += broadBean(x, GY, 34 + (i % 2) * 8 + (i === 2 ? 6 : 0)); });
+
+// bed 2: freshly dug, a seed drill on a string line, the gardener sowing
+s += `<path d="M314 ${GY} Q376 ${GY - 6} 438 ${GY}" fill="${P.tilth}" stroke="${OL}" stroke-width="2"/>`;
+for (let i = 0; i < 22; i++) s += `<circle cx="${318 + i * 5.6}" cy="${GY - 2 - rnd() * 2}" r="1.6" fill="#9a6a3e"/>`;
+s += stringLine(318, 434, GY - 2);
+s += `<path d="M322 ${GY - 1} L392 ${GY - 1}" stroke="${OL}" stroke-width="3"/><path d="M322 ${GY - 1} L392 ${GY - 1}" stroke="#5a3820" stroke-width="1.6"/>`;
+[330, 342, 354, 366, 378].forEach(x => { s += `<ellipse cx="${x}" cy="${GY + 3}" rx="2" ry="1.4" fill="#f0d9a8" ${st(0.8)}/>`; });
+s += gardenerKneel(358, GY - 2);
+// a seed packet beside the gardener
+s += `<g transform="translate(410 ${GY - 2}) rotate(-8)"><rect x="0" y="-20" width="16" height="20" fill="#fbf3df" ${st(1.6)}/><rect x="0" y="-20" width="16" height="8" fill="${P.accent}"/><path d="M5 -8 l3 -4 l3 4" fill="${P.leaf}" ${st(0.8)}/></g>`;
+
+// bed 3: last year's neglect — couch, a dandelion about to seed, groundsel
+s += couch(462, 574, GY, 24);
+s += dandelion(530, GY, true) + groundsel(470, GY) + groundsel(560, GY) + groundsel(498, GY);
+// a snapped rhizome piece left in the soil (it will regrow)
+s += `<path d="M500 ${GY + 52} l18 4" stroke="${OL}" stroke-width="5" stroke-linecap="round"/><path d="M500 ${GY + 52} l18 4" stroke="${P.root}" stroke-width="3" stroke-linecap="round"/><path d="M518 ${GY + 56} l3 -4" stroke="#8fb04a" stroke-width="2" stroke-linecap="round"/>`;
+
+// the compost bay
+s += compostBay(600, GY);
+
+// ---- markers on the plot ----
+s += pin(556, GY - 50, '!', P.accent);
+s += pin(546, GY + 50, '!', '#c94a3a');
+
+// soil labels (inspect mode)
+s += `<g><rect x="180" y="${GY + 62}" width="120" height="22" rx="11" fill="${P.cream}" ${st(1.6)}/>${txt(240, GY + 77, 'Nodules: free nitrogen', 10, 700, OL, 'middle')}</g>`;
+s += `<g><rect x="452" y="${GY + 74}" width="132" height="22" rx="11" fill="${P.cream}" ${st(1.6)}/>${txt(518, GY + 89, 'Snapped root: will regrow', 10, 700, OL, 'middle')}</g>`;
+
+// ---- HUD ----
+s += chip(56, 8, 172, 'Sat · Week 9 · early March');
+s += `<rect x="238" y="10" width="148" height="26" rx="13" fill="${OL}"/><rect x="236" y="8" width="148" height="26" rx="13" fill="${P.cream}" ${st(2)}/>
+  <circle cx="254" cy="21" r="6" fill="#f6c431" ${st(1.4)}/><ellipse cx="261" cy="24" rx="7" ry="4" fill="#fff" ${st(1.2)}/>
+  ${txt(272, 25.5, '8°C · soil 6°C · dry', 11, 700)}`;
+// daylight and energy
+s += `<rect x="398" y="10" width="190" height="26" rx="13" fill="${OL}"/><rect x="396" y="8" width="190" height="26" rx="13" fill="${P.cream}" ${st(2)}/>
+  ${txt(408, 25.5, 'Daylight', 10, 700)}
+  <rect x="455" y="15" width="120" height="12" rx="6" fill="#e8dcc0" ${st(1.4)}/><rect x="455" y="15" width="78" height="12" rx="6" fill="#f2b84a" ${st(1.4)}/>
+  <circle cx="533" cy="21" r="6" fill="#f6c431" ${st(1.4)}/>`;
+s += `<rect x="598" y="10" width="92" height="26" rx="13" fill="${OL}"/><rect x="596" y="8" width="92" height="26" rx="13" fill="${P.cream}" ${st(2)}/>
+  <circle cx="612" cy="21" r="7" fill="#e2b13a" ${st(1.4)}/>${txt(612, 25, '£', 9, 800, OL, 'middle')}${txt(625, 25.5, '24 · swap', 11, 700)}`;
+// tabs, top right
+['Seed tin', 'Shed', 'Diary', 'Kitchen'].forEach((t, i) => { s += chip(700 + i * 53, 8, 50, t, i === 0 ? '#f2d58a' : P.cream, 9.5); });
+
+// tool rail on the left
+const tools = [
+  ['Fork', `<path d="M0 -10 v12 M-5 2 h10 M-4 2 v8 M0 2 v9 M4 2 v8" stroke="${OL}" stroke-width="2.2" stroke-linecap="round" fill="none"/>`],
+  ['Hoe', `<path d="M-6 -10 L4 6 M1 6 h9" stroke="${OL}" stroke-width="2.4" stroke-linecap="round" fill="none"/>`],
+  ['Sow', `<rect x="-6" y="-9" width="12" height="16" fill="#fbf3df" stroke="${OL}" stroke-width="1.6"/><rect x="-6" y="-9" width="12" height="6" fill="${P.accent}"/>`],
+  ['Pull', `<path d="M-6 6 q0 -10 4 -12 q2 -2 2 2 v-6 q0 -3 3 -1 v6 q2 -3 4 0 v6 q0 6 -6 6 Z" fill="#e8b48e" stroke="${OL}" stroke-width="1.6"/>`],
+  ['Can', `<path d="M-7 -4 h10 v10 h-10 Z M3 -2 L10 -8 M-7 -2 q-5 0 -4 5" fill="#3f8fb5" stroke="${OL}" stroke-width="1.8"/>`],
+  ['Net', `<path d="M-8 6 Q0 -14 8 6 Z M-4 6 L0 -6 L4 6 M-6 0 h12" fill="none" stroke="${OL}" stroke-width="1.6"/>`],
+];
+tools.forEach(([name, icon], i) => {
+  const y = 64 + i * 50, sel = name === 'Sow';
+  s += `<circle cx="27" cy="${y + 3}" r="20" fill="${OL}"/><circle cx="25" cy="${y}" r="20" fill="${sel ? '#f2d58a' : P.cream}" ${st(sel ? 3 : 2)}/>
+    <g transform="translate(25 ${y - 2})">${icon}</g>${txt(25, y + 15, name, 7.5, 800, OL, 'middle')}`;
+});
+
+// ---- inspect card ----
+s += card(702, 46, 204, 200);
+s += `<rect x="702" y="46" width="204" height="30" rx="12" fill="#f2d58a" ${st(2.5)}/><rect x="704" y="64" width="200" height="12" fill="#f2d58a"/>`;
+s += txt(714, 66, 'Parsnip · Tender & True', 13, 800);
+s += txt(714, 94, 'Sowing now: a 1 cm drill', 11, 600);
+const rows = [
+  ['Sow', 'Feb – May', 'ok'], ['Soil temp', '6°C, needs 7°C', 'warn'],
+  ['Germination', 'slow: 3 – 4 weeks', ''], ['Crop', 'Nov – Feb', ''], ['Family', 'Roots: rotate', ''],
+];
+rows.forEach(([k, v, flag], i) => {
+  const y = 116 + i * 22;
+  s += `<circle cx="719" cy="${y - 4}" r="4.5" fill="${flag === 'warn' ? P.accent : flag === 'ok' ? '#6f9a4a' : '#cdbd95'}" ${st(1)}/>`;
+  s += txt(729, y, k, 10.5, 700) + txt(896, y, v, 10.5, 600, '#5a4030', 'end');
+});
+s += `<rect x="714" y="222" width="180" height="16" rx="8" fill="#fde6d6" stroke="${P.accent}" stroke-width="1.4"/>`;
+s += txt(804, 234, 'Tip: a cloche warms the soil first', 9.5, 700, '#a2441a', 'middle');
+
+// ---- go home ----
+s += `<rect x="782" y="356" width="124" height="44" rx="22" fill="${OL}"/><rect x="778" y="352" width="124" height="44" rx="22" fill="${P.accent}" ${st(2.5)}/>`;
+s += `<path d="M792 378 l10 -9 l10 9 v10 h-20 Z" fill="${P.cream}" ${st(1.6)}/>` + txt(824, 372, 'Go home', 14, 800, '#fff');
+s += txt(848, 387, 'the week passes', 9, 700, '#ffe9d8', 'middle');
+
+// zoom hint
+s += chip(56, 372, 58, '− zoom +', P.cream, 10);
+
+// #week: the summary that opens the next visit after "Go home".
+if (location.hash === '#week') {
+  s += `<rect width="${W}" height="${H}" fill="#2b1a10" opacity=".55"/>`;
+  const cx = 250, cy = 34, cw = 415, ch = 344;
+  s += card(cx, cy, cw, ch);
+  s += `<rect x="${cx}" y="${cy}" width="${cw}" height="44" rx="12" fill="#f2d58a" ${st(2.5)}/><rect x="${cx + 2}" y="${cy + 30}" width="${cw - 4}" height="14" fill="#f2d58a"/>`;
+  s += txt(cx + 18, cy + 28, 'While you were away', 17, 800) + txt(cx + cw - 18, cy + 28, 'Week 9 → 10', 12, 700, '#5a4030', 'end');
+  // a week of weather
+  const days = [['M', 'sun', 9], ['T', 'rain', 7], ['W', 'rain', 8], ['T', 'cloud', 10], ['F', 'frost', 2], ['S', 'sun', 11], ['S', 'cloud', 10]];
+  days.forEach(([d, w, t], i) => {
+    const x = cx + 26 + i * 54, y = cy + 64;
+    s += `<rect x="${x}" y="${y}" width="46" height="62" rx="9" fill="${w === 'frost' ? '#dcebf2' : '#f6ecd4'}" ${st(1.6)}/>` + txt(x + 23, y + 15, d, 10, 800, OL, 'middle');
+    if (w === 'sun') s += `<circle cx="${x + 23}" cy="${y + 32}" r="8" fill="#f6c431" ${st(1.4)}/>`;
+    if (w === 'cloud' || w === 'rain') s += `<ellipse cx="${x + 23}" cy="${y + 30}" rx="13" ry="7" fill="#fff" ${st(1.4)}/>`;
+    if (w === 'rain') s += `<path d="M${x + 16} ${y + 40} l-2 5 M${x + 23} ${y + 40} l-2 5 M${x + 30} ${y + 40} l-2 5" stroke="${P.blue}" stroke-width="2" stroke-linecap="round"/>`;
+    if (w === 'frost') s += `<path d="M${x + 23} ${y + 22} v20 M${x + 14} ${y + 27} l18 10 M${x + 14} ${y + 37} l18 -10" stroke="${P.blue}" stroke-width="2" stroke-linecap="round"/>`;
+    s += txt(x + 23, y + 56, t + '°', 10.5, 800, OL, 'middle');
+  });
+  const lines = [
+    ['#6f9a4a', 'Broad beans', 'up to 45 cm, first flowers on two plants'],
+    ['#6f9a4a', 'Water butt', 'full after two days of rain'],
+    ['#e2753a', 'Parsnips', 'not up yet (they take 3 – 4 weeks)'],
+    ['#c94a3a', 'Couch grass', 'new shoots from the snapped root'],
+    ['#c94a3a', 'Friday frost', 'nipped the bean tops; fleece would help'],
+    ['#e2753a', 'Slugs', 'out in the wet: 3 seedlings eaten'],
+  ];
+  lines.forEach(([c, k, v], i) => {
+    const y = cy + 156 + i * 24;
+    s += `<circle cx="${cx + 28}" cy="${y - 4}" r="5" fill="${c}" ${st(1.2)}/>` + txt(cx + 42, y, k, 12, 800) + txt(cx + 140, y, v, 11.5, 600, '#5a4030');
+  });
+  // the committee note
+  s += `<rect x="${cx + 18}" y="${cy + 296}" width="250" height="34" rx="8" fill="#fdf6e6" stroke="${OL}" stroke-width="1.6" stroke-dasharray="4 3"/>`;
+  s += txt(cx + 30, cy + 311, 'Committee walk-round in 3 weeks', 10.5, 800) + txt(cx + 30, cy + 324, 'Bed 3 still counts as uncultivated', 10, 600, '#a2441a');
+  s += `<rect x="${cx + 286}" y="${cy + 296}" width="114" height="34" rx="17" fill="${P.accent}" ${st(2.2)}/>` + txt(cx + 343, cy + 318, 'Start visit', 13, 800, '#fff', 'middle');
+}
+document.getElementById('root').innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+</script></body></html>
