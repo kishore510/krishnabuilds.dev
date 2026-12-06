@@ -1,10 +1,11 @@
-// Losing the Plot (the allotment rebuild, preview at games/losing-the-plot/next/):
+// Losing the Plot (the allotment sim at games/losing-the-plot/):
 // the calendar and weather, the plot grid, the hand jobs, the broad bean's
-// growth, couch grass, the week passing and the save.
+// growth, couch grass, the week passing and the save; pests and the soil;
+// the harvest, the kitchen, the store, the swap table and structures.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-const base = '../games/losing-the-plot/next/js/';
+const base = '../games/losing-the-plot/js/';
 const D = await import(base + 'data.js');
 const W = await import(base + 'weather.js');
 const PL = await import(base + 'plot.js');
@@ -12,6 +13,9 @@ const C = await import(base + 'crops.js');
 const K = await import(base + 'weeds.js');
 const WK = await import(base + 'week.js');
 const SV = await import(base + 'save.js');
+const HV = await import(base + 'harvest.js');
+const KI = await import(base + 'kitchen.js');
+const BU = await import(base + 'build.js');
 
 // a plot with no couch and no plants, for clean experiments
 function bare(seed = 3) {
@@ -526,7 +530,7 @@ function grown(seed, crop, b, y, gdd, n = 5) {
 const wetWeek = (t = 15) => Array.from({ length: 7 }, (_, i) => ({ t, min: t - 4, rain: i % 2 ? 0 : 6, sym: 'rain' }));
 const dryWeek = (t = 15) => Array.from({ length: 7 }, () => ({ t, min: t - 4, rain: 0, sym: 'sun' }));
 
-test('a phase 2 save migrates to version 3: pests, kit, compost and the history of bed 9', () => {
+test('a phase 2 save migrates on: pests, kit, compost and the history of bed 9', () => {
   const S = PL.newGame(5);
   const v2 = JSON.parse(JSON.stringify(S));
   v2.v = 2;
@@ -534,7 +538,7 @@ test('a phase 2 save migrates to version 3: pests, kit, compost and the history 
   for (const c of v2.cells) { delete c.club; delete c.lime; delete c.fresh; }
   v2.mulchT = 3; v2.inv = { bean: 10, carrot: 300 };
   const back = SV.validate(SV.migrate(v2));
-  assert.equal(back.v, 3);
+  assert.equal(back.v, SV.SAVE_VERSION);
   assert.equal(back.slugs.length, 10);
   assert.equal(back.kit.net, D.KIT.net.start); assert.deepEqual(back.covers, []);
   assert.equal(back.inv.carrot, 300); assert.equal(back.inv.sarpo, 0); assert.equal(back.inv.greenman, 0);
@@ -791,5 +795,213 @@ test('the gardener bot: protection pays; the careful gardener loses far fewer pl
   const good = BOT.playYear(7919, 'good', 34), bad = BOT.playYear(7919, 'careless', 34);
   const lost = (r) => Object.values(r.pest).reduce((a, n) => a + n, 0);
   assert.ok(lost(good) < lost(bad) * 0.6, `pests: good ${JSON.stringify(good.pest)}, careless ${JSON.stringify(bad.pest)}`);
-  assert.ok(good.S.covers.length > 0 && good.S.wild.logs, 'the careful gardener nets and builds');
+  assert.ok(good.S.covers.length + (good.S.kit.net || 0) >= 2 && good.S.wild.logs, 'the careful gardener nets and builds (the nets come off once the crop is cut)');
+});
+
+// ---------- phase 4: the harvest, the kitchen, the store, the swap ----------
+const ripe = (crop, more = 20) => C.stageAt(crop, 'ready') + more;
+const fresh = (S) => { S.visit.day = 999; S.visit.energy = 100; };
+
+test('picking: pods go in the basket, picking keeps the plant cropping, once a visit', () => {
+  const b = bed(1);
+  const { S, ps } = grown(31, 'bean', b, 2, ripe('bean'));
+  const p = ps[0];
+  assert.equal(HV.harvestable(S, p).how, 'pick');
+  const gdd = p.gdd, r = HV.harvestPlant(S, p);
+  assert.ok(r.ok && r.prod === 'bean' && r.n > 0);
+  assert.equal(KI.basketTotal(S), r.n);
+  assert.ok(p.gdd < gdd, 'picking holds it back so it keeps flowering');
+  assert.equal(HV.harvestable(S, p).why, 'picked');
+  assert.ok(S.plants.includes(p), 'a picked plant stays in');
+  // young pods: less, but there
+  const { S: S2, ps: y } = grown(31, 'bean', b, 2, C.stageAt('bean', 'pods') + 5);
+  const h = HV.harvestable(S2, y[0]);
+  assert.ok(h.ok && h.young);
+  assert.ok(HV.harvestPlant(S2, y[0]).n < r.n);
+  // a whole row from the row card picks what is ready, not the roots
+  const { S: S3 } = grown(32, 'bean', b, 2, ripe('bean'));
+  PL.addPlant(S3, 'carrot', b.x0 + 4.4, 2, { gdd: ripe('carrot') });
+  const row = HV.pickRow(S3, b, 2);
+  assert.equal(row.plants, 5); assert.ok(S3.plants.some((q) => q.crop === 'carrot'));
+});
+
+test('left unpicked, a courgette becomes a marrow and beans stop', () => {
+  const b = bed(5);
+  const { S, ps } = grown(33, 'courgette', b, 3, ripe('courgette'), 1);
+  const { ps: beans } = (() => { const o = []; for (let i = 0; i < 2; i++) o.push(PL.addPlant(S, 'bean', b.x0 + 2 + i, 5, { gdd: ripe('bean') })); return { ps: o }; })();
+  for (let i = 0; i < 3; i++) { HV.harvestWeek(S, S.week + 1); S.week++; }
+  assert.equal(ps[0].marrow, 1);
+  const r = HV.harvestPlant(S, ps[0]);
+  assert.ok(r.marrow); assert.ok(S.basket.some((l) => l.p === 'marrow'));
+  for (let i = 0; i < 8; i++) { HV.harvestWeek(S, S.week); S.week++; }
+  assert.ok(beans.some((q) => q.stage === 'over'), 'unpicked beans set seed and stop');
+});
+
+test('pulling roots: too fast from firm soil snaps them, and snapped roots do not keep', () => {
+  const b = bed(4);
+  const { S, ps } = grown(34, 'parsnip', b, 2, ripe('parsnip'), 3);
+  const firm = HV.harvestPlant(S, ps[0], { q: 0.6 });
+  assert.ok(firm.snapped && firm.store === false);
+  const steady = HV.harvestPlant(S, ps[1], { q: 1 });
+  assert.ok(!steady.snapped && steady.n > firm.n);
+  // forked loose first, even a hurried pull comes out whole
+  KI.kitchenFields(S); S.cells[2 * D.GRID.W + Math.floor(ps[2].x)].loose = 2;
+  assert.ok(!HV.harvestPlant(S, ps[2], { q: 0.6 }).snapped);
+  // the snapped lot cannot go into store
+  const { S: S2, ps: c } = grown(35, 'parsnip', b, 2, ripe('parsnip'), 1);
+  HV.harvestPlant(S2, c[0], { q: 0.5 });
+  assert.equal(KI.toStore(S2, 'parsnip').ok, false);
+});
+
+test('lifting potatoes: the fork too close spears them, too far leaves some for next spring', () => {
+  const b = bed(2), at = C.stageAt('potato', 'over') + 30;
+  const lift = (dx, seed) => { const { S, ps } = grown(seed, 'potato', b, 3, at, 1); return { S, p: ps[0], r: HV.harvestPlant(S, ps[0], { dx }) }; };
+  const good = lift(0.35, 36), close = lift(0.05, 36), far = lift(0.85, 36);
+  assert.equal(good.r.prod, 'potato'); assert.ok(good.r.speared === 0 && good.r.missed === 0);
+  assert.ok(close.r.speared > 0 && close.r.n < good.r.n);
+  assert.ok(far.r.missed > 0 && far.r.n < good.r.n);
+  assert.equal(lift(1.2, 36).r.why, 'far');
+  // the missed tubers come up as volunteers in week 17
+  const S = far.S, c = S.cells[3 * D.GRID.W + Math.floor(far.p.x)];
+  assert.ok(c.vol > 0);
+  const v = HV.harvestWeek(S, 17);
+  assert.equal(v.volunteers, 1); assert.ok(S.plants.some((q) => q.vol));
+  // dug before they are mature: new potatoes, which do not keep
+  const { S: S2, ps } = grown(37, 'potato', b, 3, C.stageAt('potato', 'flowering') + 10, 1);
+  assert.equal(HV.harvestPlant(S2, ps[0], { dx: 0.35 }).prod, 'newpot');
+});
+
+test('the kitchen: the household eats what spoils first, no more than two of a kind, and the rest goes over', () => {
+  const S = bare(40);
+  KI.addToBasket(S, 'bean', 4); KI.addToBasket(S, 'lettuce', 1); KI.addToBasket(S, 'onion', 3);
+  const w = KI.kitchenWeek(S);
+  assert.equal(w.meals, 5);
+  for (const n of Object.values(w.eaten)) assert.ok(n <= D.HOUSE.same);
+  assert.equal(w.eaten.bean, 2); assert.equal(w.eaten.lettuce, 1);
+  assert.equal(S.basket.length, 0);
+  // beans keep a week: the leftovers go on the compost
+  const g = S.heap.g, w2 = KI.kitchenWeek(S);
+  assert.ok(!S.larder.some((l) => l.p === 'bean'));
+  assert.ok(w2.spoiled.bean > 0 || w2.eaten.bean > 0);
+  assert.ok(S.heap.g >= g);
+  assert.ok(S.yr.meals >= 5);
+});
+
+test('the swap table: coins in the honesty box, a glut fetches less, the unsold come home', () => {
+  const S = bare(41), coins = S.coins;
+  KI.addToBasket(S, 'courgette', 20);
+  assert.equal(KI.putOut(S, 'courgette').n, 20);
+  const w = KI.kitchenWeek(S);
+  const sold = w.sold.courgette, K = D.PRODUCE.courgette;
+  assert.ok(sold >= D.SWAP.demand[0] && sold <= D.SWAP.demand[1]);
+  assert.ok(w.glut.includes('courgette'));
+  const want = D.SWAP.glut * K.price + (sold - D.SWAP.glut) * K.price * D.SWAP.glutF;
+  assert.ok(Math.abs(w.coins - want) < 0.01);
+  assert.ok(Math.abs(S.coins - (coins + want)) < 0.01);
+  assert.equal(S.table.length, 0); assert.ok(w.unsold > 0);
+  // take back: off the table, into the kitchen
+  KI.addToBasket(S, 'bean', 2); KI.putOut(S, 'bean'); assert.ok(KI.takeBack(S, 'bean').ok); assert.equal(KI.tableTotal(S), 0);
+});
+
+test('the store: onions cure then keep for months, rot spreads unless sorted, and room is limited', () => {
+  const S = bare(42); fresh(S);
+  KI.addToBasket(S, 'onion', 10); KI.addToBasket(S, 'potato', 10, 0.5);
+  assert.ok(KI.toStore(S, 'onion').ok); assert.ok(KI.toStore(S, 'potato').ok);
+  assert.equal(KI.storeUsed(S), 16); assert.equal(KI.toStore(S, 'potato').ok, false);
+  assert.equal(S.store.find((l) => l.p === 'onion').cure, D.PRODUCE.onion.cure);
+  assert.equal(KI.toStore(S, 'bean').why, 'keep');
+  const before = S.store.find((l) => l.p === 'potato').rot;
+  KI.kitchenWeek(S);
+  assert.ok(S.store.find((l) => l.p === 'potato').rot > before, 'rot spreads through a sack');
+  assert.ok(KI.sortStore(S).ok);
+  assert.ok(!S.store.some((l) => l.rot > 0));
+  // a lean-to gives room
+  S.coins = 100; fresh(S); assert.ok(BU.build(S, 'leanto').ok);
+  assert.equal(KI.storeCap(S), D.STORE.shed + D.STORE.leanto);
+});
+
+test('seed saving: a plant left to go over gives seed of your own, which cannot be bought', () => {
+  const b = bed(1);
+  const { S, ps } = grown(43, 'bean', b, 2, C.stageAt('bean', 'over') + 10, 1);
+  ps[0].stage = C.stageOf ? C.stageOf(ps[0]) : 'over';
+  assert.equal(HV.harvestable(S, ps[0]).why, 'seedling');
+  ps[0].overWk = 2;
+  const h = HV.harvestable(S, ps[0]);
+  assert.equal(h.how, 'seed');
+  const r = HV.harvestPlant(S, ps[0]);
+  assert.ok(r.ok && r.id === 'bean14' && r.n > 0);
+  assert.equal(S.inv.bean14, r.n);
+  assert.equal(S.yr.seed.bean14, r.n);
+  assert.equal(PL.buySeed(S, 'bean14').ok, false);
+  // it sows like the shop's, a little stronger
+  assert.equal(D.seedCrop('bean14'), 'bean');
+  assert.ok(D.VARIETIES.bean14.vigour > 1);
+});
+
+test('structures: a second butt keeps its water, a cold frame gives a tray, raised beds drain and warm', () => {
+  const S = bare(44); fresh(S); S.coins = 200; S.butt = 0.8;
+  const litres = S.butt * BU.buttCap(S);
+  assert.ok(BU.build(S, 'butt2').ok);
+  assert.equal(BU.buttCap(S), 2 * D.WATER.butt);
+  assert.ok(Math.abs(S.butt * BU.buttCap(S) - litres) < 1);
+  assert.equal(BU.build(S, 'butt2').why, 'already');
+  fresh(S); assert.ok(BU.build(S, 'frame').ok); assert.equal(BU.trayMax(S), D.TRAY.max + 1);
+  fresh(S); assert.ok(BU.build(S, 'raised', 3).ok);
+  const b = bed(3), c = cell(S, b.x0, b.y0);
+  assert.equal(c.raised, 1); assert.ok(BU.isRaised(S, 3));
+  const poor = bare(44); poor.coins = 1; fresh(poor);
+  assert.equal(BU.build(poor, 'leanto').why, 'coins');
+  // a raised cell dries faster after rain than the bed beside it
+  const o = cell(S, bed(4).x0, bed(4).y0);
+  for (const q of [c, o]) { q.state = 'dug'; q.moist = 0.95; }
+  WK.passWeek(S);
+  assert.ok(c.moist <= o.moist);
+});
+
+test('the year turns with a page in the harvest diary', () => {
+  const S = bare(45);
+  KI.addToBasket(S, 'potato', 6); S.yr.picked.potato = 6; S.yr.firsts.potato = 30;
+  S.week = 52;
+  const r = WK.passWeek(S);
+  assert.ok(r.page && r.page.year === 1);
+  assert.equal(r.page.best, 'potato'); assert.ok(r.page.worth > 0);
+  assert.equal(S.pages.length, 1); assert.equal(S.year, 2);
+  assert.deepEqual(S.yr.picked, {});
+});
+
+test('a phase 3 save migrates to version 4 and the kitchen survives a round trip', () => {
+  const S = PL.newGame(46);
+  const v3 = JSON.parse(JSON.stringify(S));
+  v3.v = 3;
+  for (const k of ['basket', 'larder', 'table', 'store', 'pages', 'yr', 'built', 'raised']) delete v3[k];
+  for (const k of ['bean14', 'pea14', 'runner14', 'lettuce14']) delete v3.inv[k];
+  const back = SV.validate(SV.migrate(v3));
+  assert.equal(back.v, 4);
+  assert.deepEqual(back.basket, []); assert.deepEqual(back.built, {}); assert.deepEqual(back.raised, []);
+  assert.equal(back.inv.bean14, 0); assert.equal(back.yr.meals, 0);
+  // a v4 save keeps its lots, pages, structures and the harvest marks on plants
+  fresh(S); S.coins = 100;
+  BU.build(S, 'leanto'); fresh(S); BU.build(S, 'raised', 2);
+  KI.addToBasket(S, 'onion', 3); KI.toStore(S, 'onion'); KI.addToBasket(S, 'bean', 2.5);
+  const p = PL.addPlant(S, 'bean', bed(1).x0 + 1, 2, { gdd: ripe('bean') }); HV.harvestPlant(S, p);
+  S.pages = [{ year: 1, picked: { bean: 3 }, best: 'bean', kinds: 1, meals: 10, coins: 4, sold: 3, spoiled: 1, firsts: [{ crop: 'bean', week: 25 }], seed: { bean14: 8 }, worth: 4.5 }];
+  const v4 = SV.validate(SV.migrate(JSON.parse(JSON.stringify(S))));
+  assert.equal(v4.store[0].p, 'onion'); assert.equal(v4.store[0].cure, 2);
+  assert.ok(v4.basket.length >= 1);
+  assert.ok(v4.built.leanto); assert.deepEqual(v4.raised, [2]);
+  assert.equal(v4.cells[bed(2).y0 * 50 + bed(2).x0].raised, 1);
+  const q = v4.plants.find((o) => o.id === p.id);
+  assert.equal(q.picks, 1); assert.ok(q.lastPick > 0);
+  assert.equal(v4.pages[0].firsts[0].crop, 'bean'); assert.equal(v4.pages[0].seed.bean14, 8);
+  // garbage lots are dropped
+  const bad = JSON.parse(JSON.stringify(S)); bad.store = [{ p: 'gold', n: 9 }, null, { p: 'onion', n: -2 }];
+  assert.deepEqual(SV.validate(SV.migrate(bad)).store, []);
+});
+
+test('the gardener bot: the careful gardener feeds the house and earns at the gate; the careless one does not', () => {
+  const good = BOT.playYear(7919, 'good'), bad = BOT.playYear(7919, 'careless');
+  assert.ok(good.kitchen.meals >= 40, `good meals ${good.kitchen.meals}`);
+  assert.ok(good.kitchen.coins >= 30 && good.kitchen.coins <= 150, `good coins ${good.kitchen.coins}`);
+  assert.ok(bad.kitchen.meals < good.kitchen.meals / 3 && bad.kitchen.coins < 5, `careless ${JSON.stringify(bad.kitchen)}`);
+  assert.ok(good.kitchen.built.includes('butt2'), 'the careful gardener builds a second butt');
 });

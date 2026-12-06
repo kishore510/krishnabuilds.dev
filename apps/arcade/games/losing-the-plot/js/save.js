@@ -1,7 +1,8 @@
 // The save: one versioned object in localStorage, checked and migrated on
 // load. Pure apart from the storage passed in. The old game's
 // sessionStorage keys (losingThePlot*) are ignored.
-import { GRID, CROPS, WEEDS, MULCH, TRAY, BEDS, KIT, COVERS, SEED_IDS, VARIETIES, FAMILIES, WILD_ORDER } from './data.js';
+import { GRID, CROPS, WEEDS, MULCH, TRAY, BEDS, KIT, COVERS, SEED_IDS, VARIETIES, FAMILIES, WILD_ORDER, PRODUCE, STRUCT, SAVED_ID } from './data.js';
+import { kitchenFields, newYearStats } from './kitchen.js';
 import { newCell, kindAt } from './plot.js';
 import { pestFields } from './pests.js';
 import { newHeap } from './soil.js';
@@ -9,7 +10,7 @@ import { stageOf } from './crops.js';
 import { weedStage } from './weeds.js';
 
 export const SAVE_KEY = 'losingThePlotSave';
-export const SAVE_VERSION = 3;
+export const SAVE_VERSION = 4;
 export const SANDBOX_KEY = 'losingThePlotSandbox';
 export const DEFAULT_SETTINGS = { calm: false, muted: false };
 
@@ -38,7 +39,14 @@ export function migrate(raw) {
     }
     s.v = 3;
   }
-  // (the next format change goes here: if (s.v === 3) { ...; s.v = 4; })
+  // 3 -> 4 (phase 4): the basket, kitchen, store and swap table, the year's
+  // harvest stats and pages, structures and raised beds. Saved-seed packets.
+  if (s.v === 3) {
+    kitchenFields(s); s.raised = [];
+    s.inv = { ...Object.fromEntries(SEED_IDS.map((k) => [k, 0])), ...(s.inv || {}) };
+    s.v = 4;
+  }
+  // (the next format change goes here: if (s.v === 4) { ...; s.v = 5; })
   if (s.v !== SAVE_VERSION) return null;
   return s;
 }
@@ -56,6 +64,8 @@ export function validate(s) {
     if (c.scent) o.scent = Math.floor(num(c.scent, 0, 0, 9));
     for (const f of ['club']) if (c[f]) o[f] = num(c[f], 0, 0, 1);
     for (const f of ['lime', 'fresh']) if (c[f]) o[f] = Math.floor(num(c[f], 0, 0, 200));
+    if (c.vol) o.vol = Math.floor(num(c.vol, 0, 0, 3));
+    if (c.raised && kind === 'bed') o.raised = 1;
     return o;
   });
   const inX = (x) => Number.isFinite(x) && x >= 0 && x <= GRID.W, inY = (y) => Number.isInteger(y) && y >= 0 && y < GRID.H;
@@ -71,12 +81,15 @@ export function validate(s) {
       if (p.earthed) q.earthed = Math.floor(num(p.earthed, 0, 0, 2));
       for (const f of ['club', 'collar', 'pinched', 'cut', 'haulmDead', 'tuberRot']) if (p[f]) q[f] = 1;
       if (p.sup === 0) q.sup = 0;
+      for (const f of ['lastPick', 'readyWk']) if (p[f]) q[f] = Math.floor(num(p[f], 0, 0, 99999));
+      for (const f of ['picks', 'overWk']) if (p[f]) q[f] = Math.floor(num(p[f], 0, 0, 99));
+      for (const f of ['marrow', 'vol', 'bare']) if (p[f]) q[f] = 1;
       if (VARIETIES[p.var] && VARIETIES[p.var].crop === p.crop) q.var = p.var;
       q.stage = stageOf(q); return q;
     });
   const weeds = (Array.isArray(s.weeds) ? s.weeds : []).filter((w) => w && WEEDS[w.kind] && w.kind !== 'couch' && Number.isInteger(w.id) && inX(w.x) && inY(w.y))
     .map((w) => { const q = { id: w.id, kind: w.kind, x: w.x, y: w.y, gdd: num(w.gdd, 0, 0, 5000), root: num(w.root, 3, 0, 60), vigor: num(w.vigor, 1, 0, 1), regrow: num(w.regrow, 0, 0, 9), top: w.top !== false, v: Math.floor(num(w.v, 0, 0, 99999)) }; q.stage = weedStage(q); return q; });
-  const trays = (Array.isArray(s.trays) ? s.trays : []).filter((t) => t && CROPS[t.crop]?.tray && Number.isInteger(t.id)).slice(0, TRAY.max)
+  const trays = (Array.isArray(s.trays) ? s.trays : []).filter((t) => t && CROPS[t.crop]?.tray && Number.isInteger(t.id)).slice(0, TRAY.max + 1)
     .map((t) => ({ id: t.id, crop: t.crop, n: Math.floor(num(t.n, 0, 0, TRAY.cells)), gdd: num(t.gdd, 0, 0, 5000), week: num(t.week, 0), v: Math.floor(num(t.v, 0, 0, 99999)) })).filter((t) => t.n > 0);
   const drills = (Array.isArray(s.drills) ? s.drills : []).filter((d) => d && inY(d.y) && inX(d.x0) && inX(d.x1) && d.x1 > d.x0)
     .map((d) => ({ y: d.y, x0: d.x0, x1: d.x1, crop: CROPS[d.crop] ? d.crop : 'bean', week: num(d.week, 0) }));
@@ -100,12 +113,35 @@ export function validate(s) {
   const h = s.heap && typeof s.heap === 'object' ? s.heap : newHeap();
   const heap = { g: num(h.g, 0, 0, 12), b: num(h.b, 0, 0, 12), vol: num(h.vol, 0, 0, 24), p: num(h.p, 0, 0, 1), r: num(h.r, 0.5, 0, 1), turned: Math.floor(num(h.turned, 9, 0, 20)) };
   const v = s.visit && typeof s.visit === 'object' ? s.visit : null;
+  const lots = (a, n = 60) => (Array.isArray(a) ? a : []).filter((l) => l && PRODUCE[l.p] && Number.isFinite(l.n) && l.n > 0).slice(0, n).map((l) => {
+    const o = { p: l.p, n: num(l.n, 0, 0, 999), age: Math.floor(num(l.age, 0, 0, 99)) };
+    if (l.rot > 0) o.rot = num(l.rot, 0, 0, o.n);
+    if (l.ns && PRODUCE[l.p].store) o.ns = 1;
+    if (l.cure > 0) o.cure = Math.floor(num(l.cure, 0, 0, 9));
+    return o;
+  });
+  const statMap = (m, keys) => Object.fromEntries(Object.entries(m && typeof m === 'object' ? m : {}).filter(([k, n]) => keys(k) && Number.isFinite(n)).map(([k, n]) => [k, num(n, 0, 0, 99999)]));
+  const yrOf = (y) => {
+    const n = newYearStats();
+    if (!y || typeof y !== 'object') return n;
+    return { picked: statMap(y.picked, (k) => PRODUCE[k]), meals: Math.floor(num(y.meals, 0, 0, 9999)), coins: num(y.coins, 0, 0, 99999), sold: Math.floor(num(y.sold, 0, 0, 99999)), spoiled: num(y.spoiled, 0, 0, 99999), firsts: statMap(y.firsts, (k) => CROPS[k]), seed: statMap(y.seed, (k) => VARIETIES[k]?.saved) };
+  };
+  const built = {};
+  for (const id of Object.keys(STRUCT)) { const b = s.built?.[id]; if (!STRUCT[id].perBed && b && typeof b === 'object') built[id] = { week: Math.floor(num(b.week, 1, 1, 52)), year: Math.floor(num(b.year, 1, 1, 999)) }; }
+  const raised = (Array.isArray(s.raised) ? s.raised : []).filter((id, i, a) => BEDS.some((b) => b.id === id) && a.indexOf(id) === i);
+  for (const id of raised) { const b = BEDS[id - 1]; for (let y = b.y0; y <= b.y1; y++) for (let x = b.x0; x <= b.x1; x++) cells[y * GRID.W + x].raised = 1; }
+  const pages = (Array.isArray(s.pages) ? s.pages : []).filter((pg) => pg && typeof pg === 'object' && Number.isInteger(pg.year)).slice(-12).map((pg) => {
+    const y = yrOf({ ...pg, picked: pg.picked, firsts: Object.fromEntries((Array.isArray(pg.firsts) ? pg.firsts : []).filter((f) => f && CROPS[f.crop]).map((f) => [f.crop, f.week])) });
+    return { year: pg.year, picked: y.picked, best: PRODUCE[pg.best] ? pg.best : null, kinds: Math.floor(num(pg.kinds, 0, 0, 99)), meals: y.meals, coins: y.coins, sold: y.sold, spoiled: y.spoiled, firsts: Object.entries(y.firsts).map(([crop, week]) => ({ crop, week: Math.floor(week) })).sort((a, b) => a.week - b.week), seed: statMap(pg.seed, (k) => VARIETIES[k]?.saved), worth: num(pg.worth, 0, 0, 99999) };
+  });
+  void SAVED_ID;
   return {
     v: SAVE_VERSION,
     seed: Math.floor(num(s.seed, 1)), rs: Math.floor(num(s.rs, 1, 0, 4294967295)) || 1,
     year: Math.floor(num(s.year, 1, 1, 999)), week: Math.floor(num(s.week, 8, 1, 52)),
     nextId: Math.max(Math.floor(num(s.nextId, 1)), ids.length ? Math.max(...ids) + 1 : 1),
     cells, plants, drills, couch, weeds, trays, covers, traps, slugsOut, kit, wild, hist, heap,
+    basket: lots(s.basket), larder: lots(s.larder), table: lots(s.table), store: lots(s.store, 80), yr: yrOf(s.yr), pages, built, raised,
     slugs: BEDS.map((b, i) => num(s.slugs?.[i], 0.3, 0.02, 1)),
     manure: { n: Math.floor(num(s.manure?.n, 0, 0, 60)), age: Math.floor(num(s.manure?.age, 0, 0, 99)) },
     bloomSeen: Math.floor(num(s.bloomSeen, 0, 0, 999)),

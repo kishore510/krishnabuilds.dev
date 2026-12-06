@@ -2,6 +2,8 @@
 // and weeds on it, and the hand jobs that change it. Pure: no DOM.
 import { GRID, BEDS, FEATURES, PATH, CROPS, JOBS, SOIL, START_WEEK, WATER, MULCH, TRAY, WEEDS, VARIETIES, seedCrop, SEED_IDS, COMPOST } from './data.js';
 import { pestFields } from './pests.js';
+import { kitchenFields } from './kitchen.js';
+import { buttCap, trayMax } from './build.js';
 import { newHeap, digInGreen } from './soil.js';
 import { rnd, daylightFor } from './weather.js';
 import { addCouch, addWeed, weedStageIndex, hoeWeed, hoeCouchShoot } from './weeds.js';
@@ -34,7 +36,7 @@ export function newCell(kind) {
 // beans in November to get you started.
 export function newGame(seed = 1) {
   const S = {
-    v: 3, seed, rs: seed >>> 0 || 1, year: 1, week: START_WEEK, nextId: 1,
+    v: 4, seed, rs: seed >>> 0 || 1, year: 1, week: START_WEEK, nextId: 1,
     cells: [], plants: [], drills: [], couch: [], weeds: [], trays: [],
     soilT: 4.5, butt: 0.8, can: 0, mulch: MULCH.barrows, coins: 24, inv: { ...Object.fromEntries(SEED_IDS.map((k) => [k, 0])), bean: 24 },
     spell: null, visit: null, last: null, log: [], notes: [],
@@ -73,6 +75,7 @@ export function newGame(seed = 1) {
     for (let i = 0; i < 2; i++) addWeed(S, 'bindweed', b.x0 + 0.5 + rnd(S) * 5, b.y0 + Math.floor(rnd(S) * 7), { top: false, vigor: 0.8 + rnd(S) * 0.2 });
   }
   pestFields(S);
+  kitchenFields(S); S.raised = [];
   newVisit(S);
   return S;
 }
@@ -261,9 +264,9 @@ export function hoeRange(S, y, a, b, depth) {
 // Fill the can: from the butt if it has water, else the long walk to the
 // site trough. Returns 'butt' | 'trough'.
 export function fillCan(S) {
-  const need = WATER.can - S.can, inButt = S.butt * WATER.butt;
+  const need = WATER.can - S.can, cap = buttCap(S), inButt = S.butt * cap;
   let from = 'butt';
-  if (inButt >= need) { S.butt = Math.max(0, (inButt - need) / WATER.butt); spend(S, { day: WATER.buttWalk, energy: 1 }); }
+  if (inButt >= need) { S.butt = Math.max(0, (inButt - need) / cap); spend(S, { day: WATER.buttWalk, energy: 1 }); }
   else { from = 'trough'; spend(S, { day: WATER.troughWalk, energy: 3 }); }
   S.can = WATER.can;
   return from;
@@ -320,7 +323,7 @@ export function mulchRow(S, b, y) {
 export function sowTray(S, crop) {
   const k = CROPS[crop];
   if (!k.tray) return { ok: false, why: 'direct' };
-  if (S.trays.length >= TRAY.max) return { ok: false, why: 'full' };
+  if (S.trays.length >= trayMax(S)) return { ok: false, why: 'full' };
   if ((S.inv[crop] || 0) <= 0) return { ok: false, why: 'none' };
   const n = Math.min(TRAY.cells, S.inv[crop]);
   S.inv[crop] -= n;
@@ -339,7 +342,8 @@ export function plantOut(S, tray, x, y) {
   if (c.state !== 'dug') return { ok: false, why: 'undug' };
   if (!trayReady(tray)) return { ok: false, why: 'small' };
   if (S.plants.some((p) => p.y === y && Math.abs(p.x - x) < k.spacing * 0.8)) return { ok: false, why: 'close' };
-  const o = { gdd: tray.gdd, sown: tray.week, shock: trayLeggy(tray) ? 2 : 1, moved: 1 };
+  // seedlings hardened off in the cold frame never sulk when moved
+  const o = { gdd: tray.gdd, sown: tray.week, shock: S.built?.frame ? 0 : trayLeggy(tray) ? 2 : 1, moved: 1 };
   if (k.support) o.sup = takeSupport(S, tray.crop);
   const p = addPlant(S, tray.crop, x, y, o);
   tray.n--;
@@ -351,7 +355,7 @@ export function plantOut(S, tray, x, y) {
 // ---------- the seed tin: packets from the trading hut ----------
 export function buySeed(S, id) {
   const k = VARIETIES[id] || CROPS[id];
-  if (!k) return { ok: false, why: 'seed' };
+  if (!k || k.saved) return { ok: false, why: 'seed' };
   if (S.coins < k.price) return { ok: false, why: 'coins' };
   S.coins = Math.round((S.coins - k.price) * 100) / 100;
   S.inv[id] = (S.inv[id] || 0) + k.packet;

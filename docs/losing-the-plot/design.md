@@ -604,3 +604,100 @@ kit at the starting counts, no covers or traps, no wild corners, the
 rotation memory with bed 9's brassicas and its clubroot), an empty
 compost bay 2, no manure, packets for every seed id, and drops the old
 `mulchT`. `validate()` checks every new cell, plant and plot field.
+
+## Phase 4 build notes
+
+The harvest, the kitchen and the swap. The rebuild replaced the old game
+at `/games/losing-the-plot/` in this phase (1.100.0); `next/` now
+redirects there (`_redirects`).
+
+### What was added
+
+- **The harvest** (`harvest.js`, pure). `HARVEST` in `data.js` says how
+  each crop comes in: `pick` (beans, peas, runners, kale, courgettes,
+  again and again), `cut` (cabbage, lettuce, once), `pull` (roots and
+  onions), `fork` (potatoes). `harvestable(S, p)` says what can be done
+  now: ready, young (from `H.young`, at `youngF` of the crop) or gone over.
+  `harvestPlant(S, p, { q, dx })` takes it: a crop's size is `sizeOf(p)`
+  (condition `p.q`, less for holes, clubroot, carrot fly, mildew,
+  blackfly, blight, no support).
+  - Picking holds the plant back by `hold` degree days, so it keeps
+    cropping; left unpicked a fortnight, pods set seed (`hold * 1.5` a
+    week) and the plant goes over, and a courgette becomes a marrow. One
+    pick a plant a visit (`p.lastPick`).
+  - Pulling: a long root (`snaps`) pulled fast (`q < 1`) from firm soil
+    snaps; snapped roots, carrot-fly tunnels and onions gone over don't
+    keep (`ns`). Fork alongside first and it comes out whole. Parsnips use
+    the steady-pull meter.
+  - Lifting potatoes: the fork goes in `dx` cells from the plant. Under
+    0.18 spears some (they go in as new potatoes that don't keep), over
+    0.55 misses some (a missed patch sets `cell.vol` and a volunteer comes
+    up in week 17), over 0.95 misses the lot. Mature (over, haulm cut or
+    killed) gives maincrop that stores; earlier, new potatoes.
+  - Seed saving: a bean, pea, runner or lettuce left two weeks after it
+    goes over gives seed (`H.seed * size`) of its "Plot 14" variety
+    (`SAVED_ID`): free, never in the shop, `vigour` 1.06.
+- **The kitchen** (`kitchen.js`, pure). Produce comes in lots
+  (`{p, n, age, rot, ns, cure}`) in `S.basket`, `S.larder`, `S.store` and
+  `S.table`. `PRODUCE` gives each a unit, how long it keeps fresh, how it
+  stores (sack, plait, box of sand, cured shelf), weeks curing, and its
+  price at the gate. Going home runs `kitchenWeek` first: the swap table
+  sells 6-12 of each thing (above 5 a glut, at half price; the rest comes
+  home), the basket goes to the larder, the household eats `HOUSE.want`
+  (5) meals, no more than 2 of a kind, soonest-to-spoil first and then
+  the store; the larder ages and what is past `fresh` goes on the compost;
+  the store cures, ages and rots (rot spreads `* 1.2 + 0.05` a week until
+  sorted). The store holds 16 (46 with the lean-to).
+- **Structures** (`build.js`, pure; `STRUCT`): a second water butt (£20,
+  400 L), the shed's lean-to (£30, store room and 3 L more per mm of rain),
+  a cold frame (£35, a third tray, and seedlings go out without sulking),
+  raised-bed edging (£12 a bed: drains 15% faster, soil 1.2°C warmer,
+  crumb at least 0.45). Bean poles and pea sticks were already in phase 3.
+- **The year page** (`yearPage`, `closeYear`): at the turn of the year the
+  week report carries `page` (what was picked, the best crop by value,
+  firsts, meals, coins, seed saved, what it would have cost in the shops)
+  and `S.pages` keeps the last 12 for the Diary.
+- **UI** (`ui-kitchen.js`): the Harvest tool (key 9: tap to pick, cut or
+  save seed; hold and pull for roots; fork beside a potato), the Pull tool
+  also harvests a ripe root rather than thinning it, a Harvest line and
+  button on the plant card, Pick row and Raise bed on the row card, the
+  Kitchen tab (B) and its HUD chip with the basket count, Build in the
+  Shed, harvest pages in the Diary and the year card after the week card.
+  `art-build.js` draws the structures in both views; picked beans, peas
+  and runners show fewer pods until the next week (`p.bare`), and the
+  lifted clod shows the tubers.
+- **The sandbox** now has beans, peas, cabbages, lettuces, courgettes and
+  beetroot ready to harvest in week 26.
+- **Fixes from the owner's phone:** the gardener and the tools in his
+  hands are drawn at 0.78 (`GS` in `gardener.js`); the title, menu, week
+  and year cards are flex columns whose long middle scrolls, so their
+  buttons stay on screen at 1000 x 461 and below.
+
+### Not done, on purpose
+
+- **The greenhouse** and tomatoes (and so tomato seed saving) wait for
+  phase 5's year-three goals, which name the greenhouse. Lettuce stands in
+  as the fourth seed-saving crop.
+- No rent yet: phase 5's committee and years bring it.
+- Produce shows as coloured swatches in the Kitchen tab, not drawn icons:
+  the crops themselves are drawn in the side view.
+
+### Balance
+
+`scripts/losing-the-plot-bot.mjs` (4 years) now harvests: the good
+gardener picks weekly, pulls steadily, lifts maincrop once it is over,
+stores what keeps, puts any surplus of 3 or more on the swap table and
+buys a second butt. Year one ends with about 65 meals, £50-56 from the
+gate (worth about £140 at gate prices in all) and about £38 in hand,
+so the first year roughly pays for itself. The careless gardener gets 7
+meals and nothing from the gate.
+
+### Save
+
+`SAVE_VERSION` 4. `migrate()` gives a v3 save an empty basket, larder,
+store and table, a fresh year's stats, no pages, structures or raised
+beds, and zero packets of the saved varieties. `validate()` checks every
+lot (known produce, positive amounts, at most 60 a list, 80 in store),
+the year stats and pages, structures, raised beds (and sets their cells),
+`cell.vol`, and the plant marks `lastPick`, `picks`, `readyWk`, `overWk`,
+`marrow`, `vol`, `bare`. Trays may now number 3 (with a cold frame).

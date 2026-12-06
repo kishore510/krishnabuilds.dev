@@ -428,6 +428,28 @@ giving the owner the URL to try.
   only lands on the row you are looking at; the flower strip's
   self-seeding is light.
 
+- From phase 4, for phase 5: what was built and the numbers are in
+  `design.md`, "Phase 4 build notes". The game is live at
+  `/games/losing-the-plot/` (the old one is gone; `next/` redirects).
+  New pure modules: `harvest.js`, `kitchen.js`, `build.js`. The save is
+  `SAVE_VERSION` 4; phase 5's characters, inspections and perennials need
+  version 5 and a migration.
+- Deferred to phase 5: the small greenhouse and tomatoes (its year-three
+  goal names the greenhouse; `STRUCT` and `build()` take a new entry),
+  and rent, which the committee should bring. Coins come from the gate's
+  swap table now; year one roughly pays for itself (the good bot ends with
+  about £38), so rent of about £30-40 a year fits.
+- Hooks for phase 5: `S.pages` (a harvest page per year) for the
+  briefing as each year starts; `S.yr` (this year's picks, meals, coins,
+  firsts) for goals; neighbours can swap seed into `S.inv` (saved
+  varieties are `VARIETIES[id].saved`) or buy from the swap table.
+- The bot (`playYear`) reports `kitchen` (meals, coins, sold, spoiled,
+  worth, store, built). Re-run it after changing `PRODUCE`, `HARVEST`,
+  `SWAP` or `HOUSE`.
+- Loose ends: the PLAN in the bot puts bed 2's potatoes on rows 12-18
+  (bed 7's rows), an old quirk kept so the numbers compare; the bot
+  never saves seed; the swap table's demand doesn't depend on the season.
+
 ## Progress
 
 | Phase | Session | PR | Version | Try it |
@@ -436,3 +458,4 @@ giving the owner the URL to try.
 | 1. Design and phone prototype | 2026-12-06 | #231 | (preview) | [/games/losing-the-plot/next/](https://arcade.krishnabuilds.dev/games/losing-the-plot/next/) |
 | 2. The growing year | 2026-12-06 | #232 | (preview) | [/games/losing-the-plot/next/](https://arcade.krishnabuilds.dev/games/losing-the-plot/next/) |
 | 3. Pests, protection and the soil | 2026-12-06 | #233 | (preview) | [/games/losing-the-plot/next/](https://arcade.krishnabuilds.dev/games/losing-the-plot/next/) |
+| 4. The harvest, the kitchen, and the swap | 2026-12-06 | #PRNUM | 1.100.0 | [/games/losing-the-plot/](https://arcade.krishnabuilds.dev/games/losing-the-plot/) |

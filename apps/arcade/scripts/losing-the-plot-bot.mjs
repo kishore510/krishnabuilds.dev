@@ -11,8 +11,12 @@
 // brassicas, fleeces the carrots, picks off slugs and caterpillars, earths
 // up and cuts blighted haulm, gives runners poles, makes a pond and a log
 // pile and turns the compost. The careless one does none of it.
+// Since phase 4 the good gardener picks every week, pulls roots steadily,
+// lifts potatoes a hand's width out, stores what keeps, puts the surplus on
+// the swap table and builds a second butt and the lean-to; the careless one
+// harvests when it turns up, yanks roots, forks too close and sells nothing.
 // Exported for the tests.
-const base = '../games/losing-the-plot/next/js/';
+const base = '../games/losing-the-plot/js/';
 const D = await import(base + 'data.js');
 const PL = await import(base + 'plot.js');
 const C = await import(base + 'crops.js');
@@ -20,6 +24,9 @@ const K = await import(base + 'weeds.js');
 const WK = await import(base + 'week.js');
 const PE = await import(base + 'pests.js');
 const SO = await import(base + 'soil.js');
+const HV = await import(base + 'harvest.js');
+const KI = await import(base + 'kitchen.js');
+const BU = await import(base + 'build.js');
 
 const { BEDS, CROPS, GRID } = D;
 const cellAt = (S, x, y) => S.cells[y * GRID.W + x];
@@ -88,6 +95,30 @@ function thinRow(S, b, y) {
   return n;
 }
 
+// The harvest: everything ready, by the right hand; then the kitchen.
+function harvest(S, careless) {
+  for (const p of [...S.plants]) {
+    if (PL.visitOver(S)) break;
+    const h = HV.harvestable(S, p);
+    if (!h.ok || h.how === 'seed') continue;
+    // the careful gardener waits for a crop to be ready, but has new potatoes in June
+    if (h.young && !(p.crop === 'potato' && !careless && S.week >= 25 && S.week < 30 && p.x < BEDS[1].x0 + 2)) continue;
+    // maincrop potatoes wait for the skins to set
+    if (h.how === 'fork' && !h.young && !(p.stage === 'over' || p.cut || p.haulmDead) && !careless) continue;
+    HV.harvestPlant(S, p, { q: careless ? 0.55 : 1, dx: careless ? 0.1 : 0.35 });
+  }
+  if (careless) return;
+  // the kitchen: keep what keeps, the surplus to the gate, a sort when it rots
+  for (const r of KI.pantry(S)) {
+    if (r.keep >= 1 && KI.storeUsed(S) < KI.storeCap(S) - 1) KI.toStore(S, r.p);
+  }
+  for (const r of KI.pantry(S)) if (r.basket + r.larder - r.rot >= 3 && !(r.keep >= 1)) KI.putOut(S, r.p);
+  if (S.store.some((l) => l.rot > 0.3)) KI.sortStore(S);
+  // building: a second butt once there is money spare, then the lean-to
+  if (!S.built.butt2 && S.coins >= 38) BU.build(S, 'butt2');
+  else if (!S.built.leanto && S.coins >= 60 && KI.storeUsed(S) > KI.storeCap(S) - 4) BU.build(S, 'leanto');
+}
+
 // One visit by a gardener of the given style.
 function visit(S, style) {
   const careless = style === 'careless';
@@ -107,9 +138,11 @@ function visit(S, style) {
         }
       }
     }
+    harvest(S, true);
     for (const b of BEDS) for (let y = b.y0; y <= b.y1 && !PL.visitOver(S); y++) pullRow(S, b, y, true);
     return;
   }
+  harvest(S, false);
   // ---- the good gardener ----
   // 1. water any row of growing plants that is drying out
   for (const pl of PLAN) for (const y of pl.rows) {
@@ -232,7 +265,9 @@ export function playYear(seed = 1, style = 'good', weeks = 44) {
   for (const r of ready.values()) { crops[r.crop] = (crops[r.crop] || 0) + 1; yieldSum += r.q; }
   const sownN = Object.fromEntries(Object.entries(sown).map(([k, v]) => [k, v.size]));
   const bank = S.cells.filter((c) => c.kind === 'bed').reduce((a, c) => a + c.seed, 0) / 420;
-  return { pest, harvest: ready.size, yield: Math.round(yieldSum), sown: sownN, crops, lost, weeds, cult, bank: Math.round(bank * 100) / 100, kinds: Object.keys(crops).length, S };
+  const y = S.yr, picked = Object.entries(y.picked);
+  const kitchen = { meals: y.meals, coins: Math.round(y.coins * 100) / 100, sold: y.sold, spoiled: Math.round(y.spoiled), worth: Math.round(picked.reduce((a, [p, n]) => a + n * D.PRODUCE[p].price, 0)), store: Math.round(KI.storeUsed(S)), built: Object.keys(S.built) };
+  return { pest, harvest: ready.size, yield: Math.round(yieldSum), sown: sownN, crops, lost, weeds, cult, bank: Math.round(bank * 100) / 100, kinds: Object.keys(crops).length, kitchen, S };
 }
 
 if (typeof process !== 'undefined' && import.meta.url === `file://${process.argv[1]}`) {
@@ -245,6 +280,7 @@ if (typeof process !== 'undefined' && import.meta.url === `file://${process.argv
     console.log(`  harvest: ${avg((r) => r.harvest)} plants, worth ${avg((r) => r.yield)} good ones, ${avg((r) => r.kinds)} crops`, rs.map((r) => r.yield).join(' / '));
     console.log(`  lost: frost ${avg((r) => r.lost.frost)}, drought ${avg((r) => r.lost.drought)}, rot ${avg((r) => r.lost.rot)}, bolted ${avg((r) => r.lost.bolt)}`);
     console.log(`  weeds left: ${avg((r) => r.weeds)}, seed bank ${(rs.reduce((a, r) => a + r.bank, 0) / n).toFixed(2)}, beds worked at walk-rounds: ${rs[0].cult.join(', ')}`);
+    console.log(`  kitchen: ${avg((r) => r.kitchen.meals)} meals, £${avg((r) => r.kitchen.coins)} from the gate (${avg((r) => r.kitchen.sold)} sold), worth £${avg((r) => r.kitchen.worth)}, ${avg((r) => r.kitchen.spoiled)} spoiled, ${avg((r) => r.kitchen.store)} in store`, rs.map((r) => `£${Math.round(r.kitchen.coins)}`).join(' / '), JSON.stringify(rs[0].kitchen.built));
     console.log('  crops:', JSON.stringify(rs[0].crops));
     console.log('  pests (bad lines, summed numbers):', JSON.stringify(rs[0].pest));
     console.log('  sown:', JSON.stringify(rs[0].sown));

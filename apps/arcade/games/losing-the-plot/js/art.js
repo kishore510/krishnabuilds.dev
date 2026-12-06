@@ -52,7 +52,7 @@ function stem(c, p, h, dx, lean, si, t, over, leafC, leafL, droop, seedK) {
     // over: the lowest leaves blacken and drop first
     const dead = over && k < over * 0.7;
     if (!dead) leaf(c, x, y, side, (i <= 2 ? 0.75 : 1.15 - k * 0.55) * (h < 30 * U ? 0.85 : 1), i <= 2 ? 2 : k > 0.8 ? 2 : 4, k < over ? mix(leafC, '#4a3a28', over) : leafC, leafL, droop + (over ? 0.4 : 0), p.v + i);
-    if (si >= 6 && i > lowFlower && i <= podTop && (i + p.v) % 3 !== 0) pods(c, x, y, -side, si, t, over, p.v + i);
+    if (si >= 6 && i > lowFlower && i <= podTop && (p.bare ? (i + p.v) % 3 === 1 : (i + p.v) % 3 !== 0)) pods(c, x, y, -side, si, t, over, p.v + i);
     else if (si >= 5 && si < 8 && i > lowFlower && i < n && !(si >= 6 && i <= podTop)) flowers(c, x, y, -side, p.v + i, si === 5 ? t : 1);
   }
   // the growing tip (nipped black by frost)
