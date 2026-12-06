@@ -586,3 +586,19 @@ own cut so the shards read without colour, the per-move countdown is gone
 boosters. Same multi-file layout as Koala Climb (no build step), with the
 rules in a pure `rules.js` tested by `scripts/shard-rush.test.mjs` and played
 by `scripts/shard-rush-bot.mjs`.
+
+## 2026-12-06 — Arcade: Losing the Plot becomes an allotment sim, built in phases
+
+Losing the Plot was meant to be an allotment sim of the whole growing
+season, but came out as a reaction game: tap the grid tile whose need
+icon (water, feed, weed, harvest) is about to time out. The owner chose
+to rebuild it, like Safari Rescue, in six phases
+(`docs/losing-the-plot/plan.md`), one session each, every phase merged and
+deployed. Phases 1-3 ship to a noindex preview at
+`/games/losing-the-plot/next/`; phase 4 swaps it in. To stay apart from
+Safari Rescue (a park map in real time) and Plot Defender (pests on a
+path, the village show), it is side-on with the soil cut away, played one
+visit at a time with the week passing between visits, with jobs done by
+hand, and the allotment committee's inspections as the stakes (the
+title). Same multi-file layout, the simulation in pure modules tested
+with `node:test`.
