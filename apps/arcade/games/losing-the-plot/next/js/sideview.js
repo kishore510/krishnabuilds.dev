@@ -2,7 +2,7 @@
 // camera along the slice, the soil cross-section, the plants (cached as
 // sprites per stage), the couch's rhizomes, the gardener, the robin and the
 // hand jobs as they happen.
-import { GRID, P, BEDS } from './data.js';
+import { GRID, P, BEDS, WILD, CROPS, PESTS } from './data.js';
 import { V, OUT, ell, stroke, clamp, lerp, hash, mix, canvas, text, rrect, pin } from './gfx.js';
 import { U, BU, CU, couchShoot, rhizome } from './art.js';
 import { cropTop, cropRoots, BOX, ROOTBOX } from './art-crops.js';
@@ -10,7 +10,9 @@ import { weedTop, weedRoots, WBOX } from './art-weeds.js';
 import { farLayer, shed, butt, compost, perennial } from './scenery.js';
 import { drawGardener } from './gardener.js';
 import { stageIndex, heightOf } from './crops.js';
-import { seasonOf } from './weather.js';
+import { seasonOf, clampWeek } from './weather.js';
+import { pestSkin, rootSkin, bugsOn, slug, cover, trap, pondSide, logsSide, flowersSide, hoverfly, butterfly, pigeon } from './art-pests.js';
+import { flowersInBloom, hogAwake } from './pests.js';
 
 export const PLOT_W = GRID.W * CU;
 export const SV = { x: 1500, z: 0.6, gy: 250, row: 3 };
@@ -51,22 +53,29 @@ function sprite(key, w, h, ox, oy, draw) {
   return s;
 }
 export function clearSprites() { sprites.clear(); }
-const topKey = (p, droop) => `t|${p.crop}|${Math.round(p.gdd / 12)}|${p.v % 8}|${p.nip ? 1 : 0}|${p.bolt ? 1 : 0}|${droop}`;
-const rootKey = (p) => `r|${p.crop}|${Math.round(p.gdd / 12)}|${p.v % 8}|${p.bolt ? 1 : 0}`;
+const q4 = (v) => Math.round((v || 0) * 5);
+const topKey = (p, droop) => `t|${p.crop}|${Math.round(p.gdd / 12)}|${p.v % 8}|${p.nip ? 1 : 0}|${p.bolt ? 1 : 0}|${droop}|${q4(p.hit)}${q4(p.blight)}${q4(p.mildew)}|${p.cut ? 1 : 0}${p.earthed || 0}${p.sup === 0 ? 0 : 1}`;
+const rootKey = (p) => `r|${p.crop}|${Math.round(p.gdd / 12)}|${p.v % 8}|${p.bolt ? 1 : 0}|${q4(p.fly)}${p.club ? 1 : 0}${p.tuberRot ? 1 : 0}`;
+// a climber with nothing to climb sprawls along the ground
+const sprawls = (p) => p.sup === 0 && CROPS[p.crop].support && stageIndex(p) >= 3;
 const wKey = (w, part) => `${part}|${w.kind}|${Math.round(w.gdd / 10)}|${(w.v || w.id) % 8}|${w.top ? 1 : 0}|${Math.round(w.root || 0)}|${Math.round((w.vigor || 1) * 4)}`;
 const WROOT = { groundsel: [40, 60], chickweed: [45, 50], bittercress: [30, 50], dandelion: [50, 130], bindweed: [130, 200] };
 // a plant drawn at its place (lift: raised by a hand pulling it)
 function drawPlantTop(c, p, A, wind, lift = 0) {
   const droop = Math.round((A.droop?.(p) || 0) * 3) / 3, [bw, bh] = BOX[p.crop] || BOX.bean;
-  const s = sprite(topKey(p, droop), bw * 2, bh + 10, bw, bh, (k) => cropTop(k, p, { droop }));
+  const s = sprite(topKey(p, droop), bw * 2, bh + 10, bw, bh, (k) => { cropTop(k, p, { droop }); pestSkin(k, p, bw, bh, heightOf(p) * U); });
   const sw = wind * Math.sin(A.t * 1.4 + p.x * 1.3) * 0.05 * Math.min(1, p.gdd / 400);
   c.save(); c.translate(p.x * CU, -lift); c.transform(1, 0, sw, 1, 0, 0);
+  const flop = sprawls(p);
+  if (flop) { c.save(); c.scale(1.25, 0.42); }
   c.drawImage(s.cv, -s.ox, -s.oy, s.w, s.h);
+  if (flop) c.restore();
+  if (p.cats || p.aph > 0.05 || p.collar) bugsOn(c, p, heightOf(p) * U * (flop ? 0.42 : 1), A.t, V.calm);
   c.restore();
 }
 function drawPlantRoots(c, p, lift = 0) {
   const [rw, rh] = ROOTBOX[p.crop] || ROOTBOX.bean;
-  const s = sprite(rootKey(p), rw * 2, rh + 10, rw, 6, (k) => cropRoots(k, p));
+  const s = sprite(rootKey(p), rw * 2, rh + 10, rw, 6, (k) => { cropRoots(k, p); rootSkin(k, p, rw, rh); });
   c.drawImage(s.cv, p.x * CU - s.ox, -s.oy - lift, s.w, s.h);
 }
 function drawWeed(c, w, A, wind, part, lift = 0) {
@@ -117,9 +126,11 @@ function drawSoil(c, S, y, cx0, cx1, bottom) {
   }
 }
 
+const inPond = (S, x, y) => S.wild?.pond && x >= WILD.pond.x0 && x <= WILD.pond.x1 && y >= WILD.pond.y0 && y <= WILD.pond.y1;
 function drawSurface(c, S, y, cx0, cx1, t, winter) {
   for (let x = cx0; x <= cx1; x++) {
     const cell = S.cells[y * GRID.W + x], x0 = x * CU;
+    if (inPond(S, x, y)) continue;
     if (cell.kind === 'bed' && cell.state !== 'turf') {
       // dug soil: lumps and clods, finer where it is loose
       const fine = cell.loose > 0;
@@ -195,6 +206,7 @@ export function drawSide(c, A) {
   for (let x = 45; x <= 49; x += 2) perennial(c, x * CU + CU * 0.5, y <= 8 ? 'rhubarb' : 'currant', season);
   const bottom = (V.h - SV.gy) / z + 10;
   drawSoil(c, S, y, cx0, cx1, bottom);
+  if (S.wild?.pond && y >= WILD.pond.y0 && y <= WILD.pond.y1) pondSide(c, WILD.pond.x0 * CU, (WILD.pond.x1 + 1) * CU, A.t, S.wild.frogs, V.calm, winter);
   // worms below
   for (const w of A.worms) if (w.x > wx0 - 50 && w.x < wx1 + 50) worm(c, w, A.t);
   // drills
@@ -225,6 +237,12 @@ export function drawSide(c, A) {
 function surfaceAndAbove(c, A, S, y, cx0, cx1, plants, winter, pull, weeds, lifted, lift) {
   drawSurface(c, S, y, cx0, cx1, A.t, winter);
   drawMulch(c, S, y, cx0, cx1);
+  for (const tr of S.traps || []) if (tr.y === y) trap(c, tr.x * CU, tr);
+  // the wild corners on this slice
+  const W_ = S.wild || {};
+  if (W_.logs && y >= WILD.logs.y0 && y <= WILD.logs.y1) logsSide(c, WILD.logs.x0 * CU, (WILD.logs.x1 + 1) * CU, W_.hog, hogAwake(S), A.t, V.calm);
+  const bloom = flowersInBloom(S);
+  if (W_.flowers && y >= WILD.flowers.y0 && y <= WILD.flowers.y1) flowersSide(c, WILD.flowers.x0 * CU, (WILD.flowers.x1 + 1) * CU, bloom, A.t, V.calm, seasonOf(S.week));
   for (const d of S.drills) if (d.y === y) { c.beginPath(); c.moveTo(d.x0 * CU, 0); c.lineTo(d.x1 * CU, 0); stroke(c, 2, '#4a3020'); }
   // couch shoots
   const wind = V.calm ? 0 : A.wind;
@@ -240,6 +258,13 @@ function surfaceAndAbove(c, A, S, y, cx0, cx1, plants, winter, pull, weeds, lift
   const gBehind = A.g && !A.job;
   if (gBehind) drawGardener(c, A.g);
   for (const p of plants) if (stageIndex(p) >= 1) drawPlantTop(c, p, A, wind, p === lifted ? lift : 0);
+  // slugs and snails out on the soil this morning
+  for (const sl of S.slugsOut || []) if (sl.y === y && (!A.picked || A.picked.id !== sl.id)) slug(c, sl.x * CU, 0, sl, A.t, V.calm);
+  // nets and fleece over their rows (and the one being unrolled)
+  for (const cv of S.covers || []) if (cv.y === y) { const b = BEDS.find((q) => q.id === cv.bed); cover(c, b.x0 * CU + 4, (b.x1 + 1) * CU - 4, cv.kind, cv.kind === 'net' ? 130 : 70, A.t, V.calm); }
+  if (A.job && A.job.kind === 'cover' && Math.abs(A.job.b - A.job.a) > 0.1) cover(c, Math.min(A.job.a, A.job.b) * CU, Math.max(A.job.a, A.job.b) * CU, A.job.cover, A.job.cover === 'net' ? 130 : 70, A.t, V.calm);
+  // visitors: hoverflies to the flowers, cabbage whites over open brassicas, a pigeon
+  critters(c, A, S, y, plants, bloom);
   if (A.job) drawJob(c, A, A.job);
   if (A.g && !gBehind) drawGardener(c, A.g);
   if (A.job) drawJobFront(c, A, A.job);
@@ -271,6 +296,19 @@ function drawPulling(c, k, J, liftAt) {
   c.save(); c.translate(0, hy); couchShoot(c, sx, 0.8, false, Math.floor(J.sx * 100), J.wob); c.restore();
 }
 const base0 = (pts, x) => { let best = pts[0]; for (const q of pts) if (Math.abs(q[0] - x) < Math.abs(best[0] - x)) best = q; return best[1]; };
+
+function critters(c, A, S, y, plants, bloom) {
+  const t = A.t, calm = V.calm, wk = clampWeek(S.week);
+  if (bloom) {
+    const anchors = plants.filter((p) => stageIndex(p) >= 3).slice(0, 3);
+    anchors.forEach((p, i) => { const h = heightOf(p) * U; hoverfly(c, p.x * CU + (calm ? 20 : Math.sin(t * 0.9 + i * 2) * 50), -h - 30 - (calm ? 0 : Math.sin(t * 1.7 + i) * 18), t, calm); });
+  }
+  if (wk >= PESTS.whites.from && wk <= PESTS.whites.to && !calm) {
+    const open = plants.filter((p) => CROPS[p.crop].family === 'Brassicas' && stageIndex(p) >= 3 && !(S.covers || []).some((cv) => cv.y === y && cv.kind === 'net'));
+    open.slice(0, 2).forEach((p, i) => butterfly(c, p.x * CU + Math.sin(t * 0.7 + i * 3) * 80, -150 - Math.sin(t * 1.3 + i) * 40 - i * 30, t + i, calm));
+  }
+  if (A.pigeon && A.pigeon.y === y) pigeon(c, A.pigeon.x, A.pigeon.h, A.pigeon.face, t, calm, A.pigeon.peck || 0);
+}
 
 // ---------- the jobs in progress ----------
 function drawJob(c, A, J) {

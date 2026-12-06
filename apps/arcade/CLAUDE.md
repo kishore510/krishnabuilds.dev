@@ -1724,13 +1724,20 @@ Losing the Plot is being rebuilt as an allotment sim in phases
   across, and the side view walks along a row with the soil cut away below.
   **No levels**: one plot through the years, a week per visit.
 - **Files (`js/`):** pure rules `data.js`, `weather.js`, `plot.js`,
-  `crops.js`, `weeds.js`, `week.js`, `save.js`; drawing and input `gfx.js`,
-  `art.js` (broad bean, couch), `art-crops.js` (the other eleven crops),
-  `art-weeds.js` (the five other weeds), `gardener.js`, `scenery.js`,
-  `sideview.js`, `planview.js`, `fx.js`, `audio.js`, `ui.js`, `main.js`.
-  Phase 2 (the growing year) notes are in `design.md`.
+  `crops.js`, `weeds.js`, `pests.js` (pests, covers, traps, wild
+  corners), `soil.js` (compost bays, manure, lime, green manure,
+  rotation), `week.js`, `save.js`, `sandbox.js` (the midsummer sandbox
+  plot); drawing and input `gfx.js`, `art.js` (broad bean, couch),
+  `art-crops.js` (the other crops), `art-weeds.js` (the five other weeds),
+  `art-pests.js` (pest damage, critters, covers, wild corners),
+  `gardener.js`, `scenery.js`, `sideview.js`, `planview.js`, `fx.js`,
+  `audio.js`, `ui.js`, `main.js`. Phase 2 (the growing year) and phase 3
+  (pests, protection and the soil) notes are in `design.md`.
+- **Tools:** Look, Fork, Sow, Pull, Hoe, Can, Kit (nets, fleece, collars,
+  traps), Pick (keys 1-8); S, K and D open the Seed tin, Shed and Diary.
 - **Storage:** `localStorage` `losingThePlotSave` (versioned, `migrate()`
-  and `validate()` in `save.js`).
+  and `validate()` in `save.js`), and `losingThePlotSandbox` for the
+  "Try a summer plot" sandbox, so it never touches the real plot.
 - **Testing:** `node --test scripts/losing-the-plot.test.mjs` (in the
   package's test script). The gardener bot
   `scripts/losing-the-plot-bot.mjs` (`playYear(seed, 'good'|'careless',
@@ -1740,7 +1747,10 @@ Losing the Plot is being rebuilt as an allotment sim in phases
   plot. `window.plot` exposes `app`, `S`, `G`, `SV`, `PV`, `start`,
   `newGame(seed)`, `setMode`, `goSide`, `selectRow`, `setTool`, `fork`,
   `drill`, `sow`, `pull`, `hoe`, `waterRow`, `mulchRow`, `openTab`,
-  `week`, `goHome`, `toScreen`, `planToScreen` and more. Nothing in the
+  `week`, `goHome`, `toScreen`, `planToScreen`, `enterSandbox`,
+  `leaveSandbox`, `setKit`, `startCover` / `moveCover` / `endCover`,
+  `pigeon`, `shoo`, `heapJob`, `buildCorner`, `plantJob`, `card.kitCard`,
+  `card.compostCard`, `card.wildCard` and more. Nothing in the
   game uses it.
 - **Chrome:** `data-fullscreen="landscape"`, `data-guide="off"`, the
   upright `#rotateHint` start screen; `body.playing` and

@@ -80,9 +80,9 @@ export function cropRoots(c, p) { (ROOTS[p.crop] || beanRoots)(c, p); }
 // sprite boxes for the side view: half width and height above, in world units
 export const BOX = {
   bean: [80, 220], pea: [60, 200], runner: [90, 380], kale: [95, 190], cabbage: [90, 110], carrot: [50, 110],
-  parsnip: [70, 140], beet: [55, 90], onion: [45, 90], potato: [100, 140], courgette: [150, 130], lettuce: [60, 130],
+  parsnip: [70, 140], beet: [55, 90], onion: [45, 90], potato: [100, 140], courgette: [150, 130], lettuce: [60, 130], greenman: [55, 100],
 };
-export const ROOTBOX = { bean: [75, 170], pea: [60, 120], runner: [80, 150], kale: [80, 150], cabbage: [80, 140], carrot: [40, 130], parsnip: [45, 170], beet: [45, 110], onion: [40, 70], potato: [100, 130], courgette: [100, 140], lettuce: [50, 90] };
+export const ROOTBOX = { bean: [75, 170], pea: [60, 120], runner: [80, 150], kale: [80, 150], cabbage: [80, 140], carrot: [40, 130], parsnip: [45, 170], beet: [45, 110], onion: [40, 70], potato: [100, 130], courgette: [100, 140], lettuce: [50, 90], greenman: [50, 110] };
 
 // ---------- pea: tendrils, big stipules, white flowers, flat then fat pods ----------
 TOPS.pea = (c, p, o) => {
@@ -91,7 +91,7 @@ TOPS.pea = (c, p, o) => {
   const h = heightOf(p) * U, col = yellow('#86b05a', over), lt = yellow('#b5d08a', over);
   if (si === 2 && t < 0.4) { curve(c, 0, 0, 2, -8, -2, -10, 2, '#a9c27a'); blade(c, -2, -10, Math.PI + 0.4, 4, 2, lt, 'oval', 1); return; }
   // twiggy pea sticks behind it, once it is climbing
-  if (si >= 3) { c.save(); c.globalAlpha = 0.9; line(c, [[-6, 4], [-4, -h * 0.6], [-10, -h * 1.05]], 1.6, P.woodDk, 1); line(c, [[-4, -h * 0.5], [6, -h * 0.85]], 1, P.woodDk, 0.9); line(c, [[-5, -h * 0.25], [-16, -h * 0.55]], 1, P.woodDk, 0.9); c.restore(); }
+  if (si >= 3 && p.sup !== 0) { c.save(); c.globalAlpha = 0.9; line(c, [[-6, 4], [-4, -h * 0.6], [-10, -h * 1.05]], 1.6, P.woodDk, 1); line(c, [[-4, -h * 0.5], [6, -h * 0.85]], 1, P.woodDk, 0.9); line(c, [[-5, -h * 0.25], [-16, -h * 0.55]], 1, P.woodDk, 0.9); c.restore(); }
   const n = clamp(Math.round(h / (6 * U)) + 1, 2, 14), pts = [[0, 0]];
   for (let i = 1; i <= n; i++) pts.push([Math.sin(i * 1.3 + p.v) * 2.2 + (i % 2 ? 1 : -1), -(i * h) / n]);
   line(c, pts, clamp(1.2 + h / 120, 1.3, 2.4), yellow('#9bbd6a', over), 1.2);
@@ -136,9 +136,11 @@ TOPS.runner = (c, p, o) => {
   if (si <= 1) return;
   const h = heightOf(p) * U, col = yellow('#6f9a48', over), lt = yellow('#93b86a', over);
   if (si === 2 && t < 0.45) { curve(c, 0, 0, 2, -12, -2, -16, 3, '#a9b86a'); ell(c, -5, -15, 3.4, 2.2, lt, 1, 0.3); return; }
-  // the cane, put in when it was sown
-  line(c, [[3, 6], [4, -200 * U]], 2.6, '#c9a46a', 1.3);
-  for (let y = -30; y > -200 * U; y -= 26) { c.beginPath(); c.moveTo(1.5, y); c.lineTo(6.5, y); stroke(c, 0.8, '#8a6a3a'); }
+  // the cane, put in when it was sown (with none, it sprawls on the ground)
+  if (p.sup !== 0) {
+    line(c, [[3, 6], [4, -200 * U]], 2.6, '#c9a46a', 1.3);
+    for (let y = -30; y > -200 * U; y -= 26) { c.beginPath(); c.moveTo(1.5, y); c.lineTo(6.5, y); stroke(c, 0.8, '#8a6a3a'); }
+  }
   // the stem winds round it, anticlockwise as they do
   const n = Math.max(3, Math.round(h / 9)), pts = [];
   for (let i = 0; i <= n; i++) { const y = -(i * h) / n; pts.push([4 + Math.sin(i * 0.9 + p.v) * 5, y]); }
@@ -364,10 +366,12 @@ ROOTS.onion = (c, p) => {
 // ---------- potato: bushy haulm above; seed tuber, stolons and new tubers below ----------
 TOPS.potato = (c, p, o) => {
   const k = CROPS.potato, si = stageIndex(p), t = stageT(p), over = overOf(p, k), droop = o.droop || 0;
+  // haulm cut down: a few cut stalks
+  if (p.cut) { for (let i = 0; i < 4; i++) { const x = (i - 1.5) * 5; line(c, [[x * 0.6, 0], [x, -9 - hash(p.v + i) * 6]], 2.2, '#9a9a5a', 1.2); ell(c, x, -9 - hash(p.v + i) * 6, 1.6, 1, '#cfd8a0', 0.8); } return; }
   if (si <= 1) return;
   const h = heightOf(p) * U, nip = p.nip ? 1 : 0;
-  // earthed-up ridge round the stems
-  if (si >= 3) { c.beginPath(); c.moveTo(-34, 4); c.quadraticCurveTo(0, -16, 34, 4); c.closePath(); c.fillStyle = '#8c5c34'; c.fill(); stroke(c, 1.5); for (let i = 0; i < 5; i++) ell(c, -20 + i * 10, -4 - hash(p.v + i) * 6, 2.4, 1.8, '#a07040', 0.9); }
+  // earthed-up ridge round the stems: higher each time
+  if (p.earthed) { const e = p.earthed >= 2 ? 1.5 : 1; c.beginPath(); c.moveTo(-34 * e, 4); c.quadraticCurveTo(0, -16 * e, 34 * e, 4); c.closePath(); c.fillStyle = '#8c5c34'; c.fill(); stroke(c, 1.5); for (let i = 0; i < 5; i++) ell(c, -20 + i * 10, -4 - hash(p.v + i) * 6, 2.4, 1.8, '#a07040', 0.9); }
   const stems = si <= 2 ? 1 : si === 3 ? 2 : 4;
   for (let s = 0; s < stems; s++) {
     const sx = (s - (stems - 1) / 2) * 9, lean = (s - (stems - 1) / 2) * 0.22, H = h * (0.85 + hash(p.v + s * 3) * 0.2);
@@ -489,4 +493,31 @@ ROOTS.lettuce = (c, p) => {
   const d = clamp(5 + p.gdd / 18, 6, 28) * BU;
   curve(c, 0, 0, 1, d * 0.5, 0, d, 1.4, ROOT);
   fibrous(c, 0, 2 * BU, d * 0.6, 26, clamp(Math.round(p.gdd / 70), 2, 6), p.v, ROOT, 0.8);
+};
+
+// ---------- green manure: a dense sward of rye blades and scrambling vetch ----------
+TOPS.greenman = (c, p) => {
+  const si = stageIndex(p), t = stageT(p);
+  if (si <= 1) return;
+  const h = Math.max(4, heightOf(p)) * U, n = si === 2 ? 3 : 6;
+  // rye: tall narrow blades
+  for (let i = 0; i < n; i++) {
+    const x = (hash(p.v + i * 3) - 0.5) * 22, bh = h * (0.6 + hash(p.v * 2 + i) * 0.45), lean = (hash(i + p.v) - 0.5) * 12;
+    curve(c, x, 0, x + lean * 0.3, -bh * 0.6, x + lean, -bh, 1.3, i % 2 ? '#8fae4e' : '#a3bd62', 1);
+    if (si >= 5 && i % 3 === 0) { c.save(); c.translate(x + lean, -bh); c.rotate(lean * 0.03); for (let j = 0; j < 5; j++) ell(c, 0, -j * 3, 1.6, 2.2, '#c9c07a', 0.7); c.restore(); }
+  }
+  // vetch: small paired leaflets scrambling through, purple flowers when in flower
+  if (si >= 3) for (let i = 0; i < 4; i++) {
+    const x = (hash(p.v * 5 + i) - 0.5) * 26, y = -h * (0.25 + hash(p.v + i * 7) * 0.5);
+    curve(c, x - 6, 0, x - 3, y * 0.5, x, y, 0.9, '#6f8a4a', 0.9);
+    for (let j = 0; j < 3; j++) { blade(c, x - j * 2, y + j * 5, Math.PI + 0.5, 3.4 * U * 0.5, 1.2 * U * 0.5, '#7d9b5a', 'oval', 0.8, false); blade(c, x - j * 2, y + j * 5, -0.5, 3.4 * U * 0.5, 1.2 * U * 0.5, '#86a462', 'oval', 0.8, false); }
+    if (si >= 5) { ell(c, x + 1, y - 3, 2, 2.6, '#8a5ab5', 0.8); ell(c, x + 3, y - 1, 1.8, 2.2, '#a477c9', 0.7); }
+  }
+  void t;
+};
+ROOTS.greenman = (c, p) => {
+  const k = CROPS.greenman, si = stageIndex(p), t = stageT(p);
+  if (si <= 1) { seedBelow(c, p, k, si, t, { r: 0.5, col: '#b9a46a' }); return; }
+  fibrous(c, 0, 1, clamp(6 + p.gdd / 18, 6, 30) * BU, 22, clamp(Math.round(p.gdd / 60), 3, 8), p.v, ROOT, 0.9);
+  if (si >= 3) nodules(c, 0, 6 * BU, 3, p.v, false);
 };

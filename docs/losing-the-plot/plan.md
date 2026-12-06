@@ -409,6 +409,25 @@ giving the owner the URL to try.
   headless Chromium at dpr 2; sprites are cached per crop, GDD bucket of
   12, variant (`v % 8`), nip, bolt and droop (cache cap 600).
 
+- From phase 3, for phase 4: what was built and the numbers are in
+  `design.md`, "Phase 3 build notes". New pure modules: `pests.js`,
+  `soil.js`, `sandbox.js`. The save is `SAVE_VERSION` 3; phase 4's
+  harvest, kitchen and store need version 4 and a migration.
+- Money is the tight spot: £24 buys seed or kit, not both. Phase 4's swap
+  table is where coins come from; until then the bot budgets two nets and
+  two fleeces before seed.
+- Hooks for phase 4: `p.tuberRot` (blighted potatoes that will rot in
+  store), `p.fly` (carrots with tunnels, poorer to eat), `p.hit` and
+  `p.club` (smaller harvests), `p.cut` (haulm cut: lift in two weeks),
+  `p.var` (the variety, for the seed tin and seed saving), compost bay 3
+  as `S.mulch`. Ready crops still sit until they go over.
+- The bot (`playYear`) now also reports pest losses (`pest`). Re-run it
+  after changing `PESTS`: good about 205 good plants, careless about 40.
+- Loose ends: the committee walk-round still only counts beds; slugs out
+  on the soil are placed when the visit starts and don't move; a pigeon
+  only lands on the row you are looking at; the flower strip's
+  self-seeding is light.
+
 ## Progress
 
 | Phase | Session | PR | Version | Try it |
@@ -416,3 +435,4 @@ giving the owner the URL to try.
 | Plan | 2026-12-06 | #230 | (none) | (no build) |
 | 1. Design and phone prototype | 2026-12-06 | #231 | (preview) | [/games/losing-the-plot/next/](https://arcade.krishnabuilds.dev/games/losing-the-plot/next/) |
 | 2. The growing year | 2026-12-06 | #232 | (preview) | [/games/losing-the-plot/next/](https://arcade.krishnabuilds.dev/games/losing-the-plot/next/) |
+| 3. Pests, protection and the soil | 2026-12-06 | #233 | (preview) | [/games/losing-the-plot/next/](https://arcade.krishnabuilds.dev/games/losing-the-plot/next/) |

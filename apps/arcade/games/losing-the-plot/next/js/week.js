@@ -6,6 +6,9 @@ import { makeWeek, rnd, nextWalkround, clampWeek, advanceSpell } from './weather
 import { growWeek, heightOf, stageAt, stageIndex } from './crops.js';
 import { couchWeek, weedsNear, otherWeedsWeek, weedCover } from './weeds.js';
 import { cultivation, newVisit, crowdOf, bedAt } from './plot.js';
+import { pestsWeek, slugsOut, coverOf, troubleFactor, flowersInBloom } from './pests.js';
+import { compostWeek, soilWeek, recordRotation, soilFactor, covered, newYear } from './soil.js';
+import { WILDLIFE } from './data.js';
 
 const DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const plural = (n, a, b = a + 's') => `${n} ${n === 1 ? a : b}`;
@@ -68,10 +71,12 @@ export function passWeek(S) {
     if (p.dead) continue;
     const c = S.cells[p.y * GRID.W + Math.floor(p.x)], k = CROPS[p.crop], r = get(p.crop);
     const crowd = crowdOf(S, p, rowMap);
-    const ev = growWeek(p, days, soilTs, c, { weeds: weedsNear(S, p.x, p.y), crowd, rand: () => rnd(S), week: wk });
+    const extra = troubleFactor(p) * soilFactor(S, p, c);
+    const ev = growWeek(p, days, soilTs, c, { weeds: weedsNear(S, p.x, p.y), crowd, rand: () => rnd(S), week: wk, fleece: coverOf(S, p) === 'fleece', extra });
     const bed = bedAt(Math.floor(p.x), p.y);
-    // legumes in flower feed the soil a little; hungry crops use it up
+    // legumes in flower feed the soil a little (vetch in green manure too); hungry crops use it up
     if (k.family === 'Legumes' && ['flowering', 'pods', 'ready'].includes(p.stage)) c.fert = Math.min(1, c.fert + 0.005);
+    else if (k.cover) { if (stageIndex(p) >= 3) c.fert = Math.min(1, c.fert + 0.002); }
     else c.fert = Math.max(0, c.fert - 0.002 - (stageIndex(p) >= 2 ? k.hungry : 0));
     if (ev.rot) r.rot++;
     if (ev.killed) { r.killed[ev.killed] = (r.killed[ev.killed] || 0) + 1; if (bed) r.beds.push(bed.id); }
@@ -87,18 +92,24 @@ export function passWeek(S) {
     if (!p.dead && crowd > 1.2 && stageIndex(p) >= 2 && stageIndex(p) <= 4) r.crowded++;
     if (!p.dead) r.tall = Math.max(r.tall, heightOf(p));
   }
+  // ---- pests, diseases and the wildlife that eats them ----
+  const pests = pestsWeek(S, days, wk);
   S.plants = S.plants.filter((p) => !p.dead);
+  recordRotation(S);
   // ---- weeds ----
   const couch = couchWeek(S, S.soilT, wk);
-  const weeds = otherWeedsWeek(S, days, S.soilT, wk);
-  // the compost bays give a barrow of crumbly mulch every six weeks
-  S.mulchT = (S.mulchT || 0) + 1;
-  let barrow = false;
-  if (S.mulchT >= 6) { S.mulchT = 0; if (S.mulch < 8) { S.mulch++; barrow = true; } }
+  const weeds = otherWeedsWeek(S, days, S.soilT, wk, { covered: (x, y) => covered(S, x, y) });
+  // the flower strip self-seeds into the beds either side of it
+  if (flowersInBloom(S)) for (const c of S.cells) if (c.kind === 'bed' && c.state !== 'turf') { const i = S.cells.indexOf(c), x = i % GRID.W; if (x >= 17 && x <= 29) c.seed = Math.min(1, c.seed + WILDLIFE.selfSeed); }
+  // ---- the soil and the compost bays ----
+  soilWeek(S, rain);
+  const meanT = days.reduce((a, d) => a + d.t, 0) / 7;
+  const barrows = compostWeek(S, meanT);
   // ---- the calendar ----
   S.week++;
-  if (S.week > 52) { S.week = 1; S.year++; }
+  if (S.week > 52) { S.week = 1; S.year++; newYear(S); }
   newVisit(S);
+  const out = slugsOut(S, days);
   // ---- the report: the worst news first ----
   const lines = [];
   const add = (tone, who, what, pri) => lines.push({ tone, who, what, pri });
@@ -136,7 +147,26 @@ export function passWeek(S) {
   if (rain > 25) add('info', 'Water butt', S.butt >= 0.99 ? `full after ${wetDays} days of rain` : `topped up by ${wetDays} wet days`, 7);
   else if (!wetDays) add('warn', 'Dry week', `no rain at all; the beds are drying out${S.butt < 0.25 ? ', and the butt is low' : ''}`, 3);
   if (S.butt < 0.05 && buttWas >= 0.05) add('warn', 'Water butt', 'empty: the trough by the gate is a long walk', 3);
-  if (barrow) add('info', 'Compost bays', 'a barrow of mulch is ready', 8);
+  if (barrows) add('good', 'Compost bays', `${plural(barrows, 'barrow')} of crumbly compost ready in bay 3`, 5);
+  // pests and diseases
+  const eaten = Object.entries(pests.eaten);
+  if (eaten.length) { const n = eaten.reduce((a, [, v]) => a + v, 0), top = eaten.sort((a, b) => b[1] - a[1])[0][0]; add('bad', 'Slugs', `ate ${n} ${n === 1 ? lower(top) : many(top, 2)} seedling${n === 1 ? '' : 's'} in ${bedsText(pests.eatenBeds)}`, 1); }
+  else if (pests.holes >= 3) add('warn', 'Slugs', `holes in the leaves of ${pests.holes} plants`, 4);
+  if (pests.blightNew) add('bad', 'Potato blight', `brown patches on ${plural(pests.blightNew, 'potato', 'potatoes')}: cut the haulm to save the tubers`, 0);
+  if (pests.haulmDead) add('bad', 'Blight', `killed the tops of ${plural(pests.haulmDead, 'potato', 'potatoes')}${pests.tubers ? `; ${pests.tubers} with rotting tubers` : ', the tubers are sound'}`, 1);
+  if (pests.pigeons) add('bad', 'Pigeons', `stripped ${plural(pests.pigeons, 'brassica')} in ${bedsText(pests.pigeonBeds)}: net them`, 1);
+  if (pests.mice) add('bad', 'Mice', `dug up ${pests.mice} sown seed${pests.mice > 1 ? 's' : ''}: sow peas and beans in trays while it is cold`, 2);
+  if (pests.club) add('bad', 'Clubroot', `swollen roots on ${plural(pests.club, 'brassica')}: brassicas grew in that soil before`, 2);
+  if (pests.fly) add('bad', 'Carrot fly', `larvae tunnelling in ${plural(pests.fly, 'root')}: fleece keeps the fly out`, 2);
+  if (pests.cats) add('warn', 'Cabbage whites', `eggs on ${plural(pests.cats, 'brassica')} in ${bedsText(pests.catBeds)}: pick the caterpillars off`, 2);
+  if (pests.blackfly) add('warn', 'Blackfly', `thick on ${plural(pests.blackfly, 'bean')}: pinch out the tops`, 2);
+  if (pests.mildew) add('warn', 'Powdery mildew', `white leaves on ${pests.mildew}: water at the roots`, 4);
+  if (pests.frogs) add('good', 'The pond', 'a frog has moved in: fewer slugs on wet nights', 3);
+  if (pests.hog) add('good', 'Log pile', 'a hedgehog has moved in: it hunts slugs at night', 3);
+  if (pests.bloom) add('good', 'Flower strip', 'in bloom: hoverflies and ladybirds for the blackfly', 4);
+  if (pests.caught >= 4) add('good', 'Beer traps', `caught about ${pests.caught} slugs`, 6);
+  if (pests.trapsDry) add('info', 'Beer traps', `${plural(pests.trapsDry, 'trap')} dry: top up the beer`, 6);
+  if (out >= 8 && days.slice(4).some((d) => d.rain)) add('info', 'Slugs', `${out} out on the beds this morning: pick them off`, 5);
   lines.sort((a, b) => a.pri - b.pri);
   const wr = nextWalkround(S.week), cult = cultivation(S);
   const until = (wr - clampWeek(S.week) + 52) % 52;

@@ -505,3 +505,102 @@ Written at the end of phase 2 (2026-12-06).
 `SAVE_VERSION` 2. `migrate()` gives a v1 save the weeds list, trays, an
 empty can, six barrows of mulch, no spell, notes and an inventory with
 every crop.
+
+## Phase 3 build notes
+
+Written at the end of phase 3 (2026-12-06).
+
+### What was added
+
+- **Pests** (`pests.js`, numbers in `data.js` `PESTS`): run once a week
+  after growth (`pestsWeek`).
+  - **Slugs and snails:** a population per bed (`S.slugs`, 0-1) that
+    drifts towards what the week can feed: wet days, mulch, weeds and turf
+    raise it, a dry week drops it to 0.08. On a wet week they eat
+    seedlings whole and hole older leaves, by crop (`SLUG_TASTE`). After a
+    wet week some are out on the soil (`S.slugsOut`) to pick off by hand.
+    Counters: picking, wool collars, beer traps (two weeks of beer), frogs
+    and the hedgehog.
+  - **Pigeons:** strip unnetted brassicas, mostly in winter and spring.
+    In the side view one sometimes lands on the row and pecks until
+    shooed or the gardener comes near.
+  - **Cabbage whites:** weeks 23-38, eggs on unnetted brassicas, then
+    caterpillars (`p.cats`) eat until picked off. Ladybird and hoverfly
+    flowers thin them a little.
+  - **Carrot fly:** two flights (weeks 19-25 and 31-35), drawn by the
+    scent of thinning; fleece keeps it out; Flyaway carrots resist.
+  - **Blackfly:** colonies on bean tips; pinching out a bean in flower
+    takes most of them, squashing takes some, the flower strip's
+    ladybirds help.
+  - **Potato blight:** warm, wet weeks from July. Spreads up the plant;
+    when the tops die the tubers may rot, unless the haulm was cut first.
+    Earthing up halves the risk. Sarpo Mira resists it.
+  - **Powdery mildew** on courgettes and peas in a dry late summer;
+    **mice** dig up cold-sown peas and beans; **clubroot** swells brassica
+    roots where spores are in the soil (bed 9 from the start), less in
+    limed soil and for plants raised in trays.
+- **Protection** (`pests.js`): covers over a whole row of a bed
+  (`S.covers`: a net or fleece), slug collars (`p.collar`), beer traps
+  (`S.traps`), supports (`p.sup`: a runner without a pole and a pea
+  without sticks sprawl and crop less). Fleece is also 2 degrees of frost
+  cover and a little early warmth.
+- **Wild corners** (`WILD`, `WILDLIFE`): a pond (£12, frogs from spring),
+  a log pile (free, a hedgehog, awake weeks 13-44) and a wildflower strip
+  (£2, sown March to June, in bloom June to early October; it self-seeds
+  a few weeds into the nearest beds). Each costs a morning or so of the
+  visit.
+- **The soil over time** (`soil.js`): three compost bays (`S.heap`: bay 1
+  greens and browns, bay 2 rotting, bay 3 is `S.mulch`). Pulled weeds
+  (never seeding ones) and crops go on as greens, straw and autumn leaves
+  as browns. Forking bay 1 into bay 2 starts it; a good mix (35-65%
+  greens), warmth and a turn every few weeks make it ready in about 3
+  months. Horse manure (`S.manure`) must stand 12 weeks; dug in fresh it
+  forks roots (`cell.fresh`). Lime (`cell.lime`) lasts two years. Green
+  manure (`greenman`) covers bare soil, keeps weed seed down, and forked
+  in feeds and opens the soil. Heavy rain slumps bare dug soil.
+- **Rotation** (`S.hist[bed][family] = year`): brassicas, potatoes,
+  onions and roots grown in the same bed two years running grow at 86%
+  (`TIRED`). The plot remembers the last holder's cabbages in bed 9.
+- **Varieties** are seed ids (`VARIETIES`, `seedCrop(id)`): `sarpo`
+  (potato, resists blight) and `flyaway` (carrot, resists fly). A plant
+  keeps its variety in `p.var`.
+- **Screens:** a Shed tab (kit with counts in use, the compost bays with
+  Straw and Turn, the manure heap, wild corners to make) beside the Seed
+  tin and Diary. The plant card lists trouble and has buttons (pick off,
+  pinch, earth up, cut the haulm, collar, support). The soil card shows
+  clubroot, lime, fresh manure and what grew there. The row card shows
+  the rotation, covers and slugs, and quick jobs Earth up, Manure, Lime,
+  Net, Fleece and Uncover. Tapping the compost bays or a wild corner
+  (plan or side view) opens its card; tapping the shed opens the Shed.
+- **Tools:** Kit (keys 7: a card picks net, fleece, collar or trap) and
+  Pick (8). The rail is two columns on screens under 560 px tall.
+- **Art** (`art-pests.js`): damage painted into each plant's cached sprite
+  (holes, ragged brassicas, blight patches, mildew, fly tunnels in roots),
+  live caterpillars, blackfly and ladybirds, slugs and snails, nets on
+  hoops and fleece, beer traps, the pond with frogs, the log pile with the
+  hedgehog, the flower strip with hoverflies, butterflies over unnetted
+  brassicas, pigeons. Plan view: covers, traps, wild corners (dashed
+  sites with a "+" until made) and pest pins.
+- **Sandbox** (`sandbox.js`): "Try a summer plot" on the title starts a
+  midsummer plot (week 27, eight beds growing, pests, covers, a pond with
+  frogs, a log pile, compost) saved under `losingThePlotSandbox`. The menu
+  has "Fresh summer plot" and "Back to my plot"; the real save is never
+  touched.
+
+### Balance
+
+`scripts/losing-the-plot-bot.mjs` (6 years): the good gardener (who now
+buys two nets and two fleeces before seed, picks slugs and caterpillars,
+earths up, cuts blighted haulm, makes a log pile and turns the heap) gets
+about 300 plants, 205 of them good, from 8 crops; the careless one about
+115 and 39 good, losing about four times as many to slugs. Slug `eat` was
+lowered from 0.22 to 0.15 after the first runs. Money is tight with £24
+and no harvest income: kit competes with seed until phase 4's swap table.
+
+### Save
+
+`SAVE_VERSION` 3. `migrate()` gives a v2 save the pest fields (slugs,
+kit at the starting counts, no covers or traps, no wild corners, the
+rotation memory with bed 9's brassicas and its clubroot), an empty
+compost bay 2, no manure, packets for every seed id, and drops the old
+`mulchT`. `validate()` checks every new cell, plant and plot field.

@@ -78,11 +78,14 @@ export function growWeek(p, days, soilTs, cell, o = {}) {
     if (p.rot >= 3 && rand() < 0.25) { p.dead = 'rot'; ev.rot = true; return ev; }
   } else {
     // ---- above ground ----
-    // tender crops die in a frost
-    if (k.tender && coldest <= 0) { p.dead = 'frost'; ev.killed = 'frost'; return ev; }
+    // tender crops die in a frost (fleece keeps a couple of degrees off)
+    if (k.tender && coldest + (o.fleece ? 2 : 0) <= 0) { p.dead = 'frost'; ev.killed = 'frost'; return ev; }
     let g = 0;
     for (const d of days) g += Math.max(0, d.t - k.base);
-    const f = growthFactor(cell, o.weeds || 0, o.crowd || 0, k) * (p.shock ? 0.5 : 1);
+    if (o.fleece && o.week < 20) g *= 1.08;
+    // haulm cut or killed by blight: a potato grows no more
+    if (p.cut || p.haulmDead) g = 0;
+    const f = growthFactor(cell, o.weeds || 0, o.crowd || 0, k) * (p.shock ? 0.5 : 1) * (o.extra ?? 1);
     p.gdd += g * f;
     if (p.shock) p.shock--;
     // condition: a running average of how well it has grown (the harvest's size, later)
@@ -95,9 +98,9 @@ export function growWeek(p, days, soilTs, cell, o = {}) {
     if (k.bolt.includes('cold') && before <= 3 && meanT < 7) p.vern = (p.vern || 0) + 1;
   }
   // frost nips the soft tops of hardy plants; they shoot again from the base
-  if (k.nip != null) {
+  if (k.nip != null && !(p.crop === 'potato' && p.earthed && stageIndex(p) <= 3)) {
     const from = indexOfStage(p.crop, k.frostFrom);
-    if (stageIndex(p) >= from && coldest <= k.nip) { p.nip = (p.nip || 0) + 1; p.gdd = Math.max(k.stages[from].at, p.gdd - (k.tender ? 0 : 30)); ev.nip = true; }
+    if (stageIndex(p) >= from && coldest + (o.fleece ? 2 : 0) <= k.nip) { p.nip = (p.nip || 0) + 1; p.gdd = Math.max(k.stages[from].at, p.gdd - (k.tender ? 0 : 30)); ev.nip = true; }
     else if (p.nip && rand() < 0.5) p.nip--;
   }
   // ---- bolting: running to seed before its time ----

@@ -7,13 +7,19 @@
 //   node scripts/losing-the-plot-bot.mjs [seeds=5]
 //
 // Prints, per style, the crops that reached harvest, the losses and the
-// weeds left. Exported for the tests.
+// weeds left. Since phase 3 the good gardener also fights pests: nets the
+// brassicas, fleeces the carrots, picks off slugs and caterpillars, earths
+// up and cuts blighted haulm, gives runners poles, makes a pond and a log
+// pile and turns the compost. The careless one does none of it.
+// Exported for the tests.
 const base = '../games/losing-the-plot/next/js/';
 const D = await import(base + 'data.js');
 const PL = await import(base + 'plot.js');
 const C = await import(base + 'crops.js');
 const K = await import(base + 'weeds.js');
 const WK = await import(base + 'week.js');
+const PE = await import(base + 'pests.js');
+const SO = await import(base + 'soil.js');
 
 const { BEDS, CROPS, GRID } = D;
 const cellAt = (S, x, y) => S.cells[y * GRID.W + x];
@@ -23,12 +29,14 @@ const PLAN = [
   { bed: 2, crop: 'potato', rows: [12, 14, 16, 18] },
   { bed: 3, crop: 'onion', rows: [1, 2, 3] }, { bed: 3, crop: 'carrot', rows: [5, 6, 7] },
   { bed: 4, crop: 'beet', rows: [1, 2, 3] }, { bed: 4, crop: 'lettuce', rows: [5, 6, 7] },
-  { bed: 5, crop: 'parsnip', rows: [1, 2, 3] }, { bed: 5, crop: 'carrot', rows: [5, 6] },
+  { bed: 5, crop: 'parsnip', rows: [1, 2, 3] }, { bed: 5, crop: 'flyaway', rows: [5, 6] },
   { bed: 6, crop: 'cabbage', rows: [12, 14], tray: true }, { bed: 6, crop: 'kale', rows: [16, 18], tray: true },
   { bed: 7, crop: 'runner', rows: [13, 15, 17] },
   { bed: 8, crop: 'courgette', rows: [13, 16], tray: true },
 ];
 const BUY = ['potato', 'onion', 'carrot', 'pea', 'beet', 'lettuce', 'cabbage', 'runner', 'courgette', 'parsnip', 'kale'];
+// the careful gardener's shopping in the shed, and when
+const KIT_BUY = [[10, 'traps'], [12, 'sticks'], [18, 'poles'], [18, 'poles']];
 
 function bedRowEmpty(S, b, y) { return !S.plants.some((p) => p.y === y && p.x >= b.x0 && p.x < b.x1 + 1); }
 function rowDug(S, b, y) { for (let x = b.x0; x <= b.x1; x++) if (cellAt(S, x, y).state !== 'dug') return false; return true; }
@@ -56,7 +64,7 @@ function pullRow(S, b, y, careless) {
   }
 }
 function sowRow(S, b, y, crop) {
-  const k = CROPS[crop];
+  const k = CROPS[D.seedCrop(crop)];
   if (!rowDug(S, b, y) || !bedRowEmpty(S, b, y) || (S.inv[crop] || 0) <= 0) return 0;
   const r = PL.drawDrill(S, y, b.x0 + 0.05, b.x1 + 0.95);
   if (!r.ok) return 0;
@@ -85,7 +93,8 @@ function visit(S, style) {
   const careless = style === 'careless';
   const wk = S.week;
   // the seed tin: buy what the plan needs, once
-  if (!S.bought) { for (const c of BUY) PL.buySeed(S, c); S.bought = 1; }
+  // a careful gardener budgets for a couple of nets and fleeces before seed
+  if (!S.bought) { if (!careless) for (const id of ['net', 'net', 'fleece', 'fleece']) PE.buyKit(S, id); for (const c of BUY) PL.buySeed(S, c); if (!careless) PL.buySeed(S, 'flyaway'); S.bought = 1; }
   if (careless) {
     // spring enthusiasm: dig and sow; after that, a weed pulled here and there
     if (wk < 22) {
@@ -111,6 +120,7 @@ function visit(S, style) {
     for (let x = b.x0; x <= b.x1; x++) if (cellAt(S, x, y).moist < 0.38) dry = true;
     if (ps.length && dry) PL.waterRow(S, b, y, 0.7);
   }
+  pests(S);
   // 2. weeds about to seed, and perennials, in the worked beds
   for (const w of [...S.weeds]) {
     if (PL.visitOver(S)) return;
@@ -139,7 +149,7 @@ function visit(S, style) {
   }
   // 5. clear and sow the plan's rows, in season
   for (const pl of PLAN) {
-    const b = BEDS[pl.bed - 1], k = CROPS[pl.crop];
+    const b = BEDS[pl.bed - 1], k = CROPS[D.seedCrop(pl.crop)];
     for (const y of pl.rows) {
       if (PL.visitOver(S)) return;
       const due = pl.tray ? C.inWindow(k.tray, wk + 3) : C.inWindow(k.sow, wk + 2);
@@ -155,9 +165,49 @@ function visit(S, style) {
   }
 }
 
+// The careful gardener's rounds against pests, and the shed and heap jobs.
+function pests(S) {
+  const wk = S.week;
+  for (const [w, id] of KIT_BUY) if (wk >= w && !(S.botKit = S.botKit || {})[`${id}${w}${KIT_BUY.filter((q) => q[1] === id && q[0] <= w).length}`] && S.coins >= D.KIT[id].price + 4) { S.botKit[`${id}${w}${KIT_BUY.filter((q) => q[1] === id && q[0] <= w).length}`] = 1; PE.buyKit(S, id); }
+  if (!S.wild.logs) PE.buildWild(S, 'logs');
+  if (!S.wild.pond && wk >= 8 && S.coins >= D.WILD.pond.price + 6) PE.buildWild(S, 'pond');
+  // slugs out on the soil: pick them off
+  for (const sl of [...S.slugsOut]) { if (PL.visitOver(S)) return; PE.pickSlug(S, sl); }
+  for (const p of [...S.plants]) {
+    if (PL.visitOver(S)) return;
+    if (p.cats) PE.pickCats(S, p);
+    if ((p.crop === 'bean' || p.crop === 'runner') && !p.pinched && C.stageIndex(p) >= C.indexOfStage(p.crop, 'flowering')) PE.pinch(S, p);
+    if (p.aph > 0.3) PE.squash(S, p);
+    if (p.sup === 0) { const b = PL.bedAt(Math.floor(p.x), p.y); if (b) PL.supportRow(S, b, p.y); }
+  }
+  // covers on the rows that need them; potatoes earthed up, blighted haulm cut
+  for (const pl of PLAN) for (const y of pl.rows) {
+    if (PL.visitOver(S)) return;
+    const b = BEDS[pl.bed - 1], ps = S.plants.filter((p) => p.y === y && p.x >= b.x0 && p.x < b.x1 + 1 && !p.dead);
+    const fam = CROPS[D.seedCrop(pl.crop)].family, cv = PE.coverAt(S, b.id, y);
+    if (ps.length && !cv) {
+      if (fam === 'Brassicas') PE.putCover(S, b, y, 'net');
+      else if (pl.crop === 'carrot') PE.putCover(S, b, y, 'fleece');
+      else if (pl.crop === 'lettuce' && !S.traps.some((t) => t.y === y)) PE.setTrap(S, b.x0 + 3, y);
+    }
+    if (!ps.length && cv) PE.takeCover(S, cv);
+    if (pl.crop === 'potato') {
+      if (ps.some((p) => C.stageIndex(p) >= 2 && (p.earthed || 0) < 2)) PE.earthUpRow(S, b, y);
+      if (ps.some((p) => p.blight > 0.15 && !p.cut)) PE.cutHaulmRow(S, b, y);
+    }
+  }
+  // top up traps that have run dry
+  for (const t of S.traps) if (t.beer <= 0 && !PL.visitOver(S)) PE.setTrap(S, t.x, t.y);
+  // the compost: browns when it is all greens, turn it when it can be
+  if (S.heap.g > 1 && SO.heapRatio(S.heap.g, S.heap.b) > 0.7 && S.kit.straw > 0) SO.addBrowns(S);
+  SO.collectLeaves(S);
+  if (S.heap.vol > 0.1 ? S.heap.turned >= 4 : S.heap.g + S.heap.b >= D.COMPOST.minTurn) SO.turnHeap(S);
+}
+
 // Play from the start of year one to the end of `weeks` weeks.
 export function playYear(seed = 1, style = 'good', weeks = 44) {
   const S = PL.newGame(seed);
+  const pest = {};
   const ready = new Map(), sown = {}, lost = { frost: 0, drought: 0, rot: 0, bolt: 0 }, cult = [];
   for (let i = 0; i < weeks; i++) {
     const careless = style === 'careless';
@@ -167,6 +217,7 @@ export function playYear(seed = 1, style = 'good', weeks = 44) {
     for (const p of S.plants) { if (!sown[p.crop]) sown[p.crop] = new Set(); sown[p.crop].add(p.id); if ((p.stage === 'ready' || (p.stage === 'over' && !p.bolt)) && !ready.has(p.id)) ready.set(p.id, { crop: p.crop, q: p.q ?? 0.5 }); }
     const gone = [...before].filter((id) => !S.plants.some((p) => p.id === id)).length;
     for (const l of r.lines) {
+      if (l.tone === 'bad' && /^(Slugs|Pigeons|Caterpillars|Carrot fly|Blackfly|Blight|Mildew|Mice|Clubroot)/.test(l.who)) { const n = parseInt(l.what.match(/\d+/)?.[0] || 1, 10); pest[l.who] = (pest[l.who] || 0) + n; }
       if (/frost$/.test(l.who) && /killed/.test(l.what)) lost.frost += parseInt(l.what.match(/\d+/)?.[0] || 1, 10);
       if (/died of thirst/.test(l.what)) lost.drought += parseInt(l.what, 10) || 1;
       if (/rotted/.test(l.what)) lost.rot += parseInt(l.what, 10) || 1;
@@ -181,7 +232,7 @@ export function playYear(seed = 1, style = 'good', weeks = 44) {
   for (const r of ready.values()) { crops[r.crop] = (crops[r.crop] || 0) + 1; yieldSum += r.q; }
   const sownN = Object.fromEntries(Object.entries(sown).map(([k, v]) => [k, v.size]));
   const bank = S.cells.filter((c) => c.kind === 'bed').reduce((a, c) => a + c.seed, 0) / 420;
-  return { harvest: ready.size, yield: Math.round(yieldSum), sown: sownN, crops, lost, weeds, cult, bank: Math.round(bank * 100) / 100, kinds: Object.keys(crops).length, S };
+  return { pest, harvest: ready.size, yield: Math.round(yieldSum), sown: sownN, crops, lost, weeds, cult, bank: Math.round(bank * 100) / 100, kinds: Object.keys(crops).length, S };
 }
 
 if (typeof process !== 'undefined' && import.meta.url === `file://${process.argv[1]}`) {
@@ -195,6 +246,7 @@ if (typeof process !== 'undefined' && import.meta.url === `file://${process.argv
     console.log(`  lost: frost ${avg((r) => r.lost.frost)}, drought ${avg((r) => r.lost.drought)}, rot ${avg((r) => r.lost.rot)}, bolted ${avg((r) => r.lost.bolt)}`);
     console.log(`  weeds left: ${avg((r) => r.weeds)}, seed bank ${(rs.reduce((a, r) => a + r.bank, 0) / n).toFixed(2)}, beds worked at walk-rounds: ${rs[0].cult.join(', ')}`);
     console.log('  crops:', JSON.stringify(rs[0].crops));
+    console.log('  pests (bad lines, summed numbers):', JSON.stringify(rs[0].pest));
     console.log('  sown:', JSON.stringify(rs[0].sown));
   }
 }

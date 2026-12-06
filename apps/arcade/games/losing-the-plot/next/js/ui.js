@@ -1,11 +1,13 @@
 // The DOM around the canvas: HUD chips, the inspect and seed cards, the
 // row card in the plan view, the pull meter, toasts and the week card.
-import { CROPS, CROP_ORDER, WEEDS, P, BEDS, WATER, TRAY } from './data.js';
+import { CROPS, CROP_ORDER, WEEDS, P, BEDS, WATER, TRAY, SEED_IDS, VARIETIES, seedCrop, KIT, KIT_ORDER, WILD, WILD_ORDER, COMPOST, FAMILIES } from './data.js';
 import { partOfMonth, clampWeek } from './weather.js';
 import { stageName, heightOf, weeksToNext, stageIndex, conditionWord, sowAdvice, windowText, indexOfStage } from './crops.js';
 import { couchNear, pullSpan, weedsNear, weedStageName, weedStageIndex, weedHeight } from './weeds.js';
 import { bedAt, bedState, crowdOf, trayStage, trayReady, trayLeggy } from './plot.js';
 import { toneColor } from './week.js';
+import { coverAt, flowersInBloom, hogAwake, bedPests } from './pests.js';
+import { heapWords, heapRatio, manureRotted, bedHistory, tired } from './soil.js';
 
 export const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -23,6 +25,7 @@ export function updateHud(S, mode, tool) {
   $('coins').textContent = S.coins.toFixed(2);
   $('canChip').classList.toggle('show', mode === 'side' && tool === 'can');
   $('canL').textContent = `${Math.round(S.can)} L`;
+  if (S.sandbox) $('date').textContent += ' · sandbox';
   $('buttL').textContent = `butt ${Math.round(S.butt * WATER.butt)} L`;
   $('viewPlan').classList.toggle('on', mode === 'plan'); $('viewSide').classList.toggle('on', mode === 'side');
   $('goHome').classList.toggle('nudge', v.day <= 0 || v.energy <= 0);
@@ -46,7 +49,21 @@ const kv = (rows) => `<div class="kv">${rows.map(([k, v, c]) => `<span><i style=
 const moistWord = (m) => (m < 0.15 ? 'parched' : m < 0.3 ? 'dry' : m < 0.82 ? 'moist' : 'waterlogged');
 const level = (v) => (v < 0.35 ? 'poor' : v < 0.6 ? 'fair' : 'good');
 
-export function plantCard(S, p) {
+// what is wrong with a plant, worst first: [tone, text]
+function troubles(S, p) {
+  const out = [], k = CROPS[p.crop];
+  if (p.blight > 0 && !p.cut) out.push(['bad', p.haulmDead ? 'Blight killed the tops' : `Blight: ${Math.round(p.blight * 100)}% of the leaves`]);
+  if (p.tuberRot) out.push(['bad', 'Tubers rotting from blight']);
+  if (p.club) out.push(['bad', 'Clubroot: swollen roots']);
+  if (p.fly > 0.1) out.push(['bad', 'Carrot fly tunnels in the root']);
+  if (p.hit > 0.15) out.push([p.hit > 0.45 ? 'bad' : 'warn', k.family === 'Brassicas' && p.hit > 0.4 ? 'Stripped to the ribs' : 'Holes in the leaves']);
+  if (p.cats) out.push(['warn', `${p.cats} caterpillar${p.cats > 1 ? 's' : ''} on it`]);
+  if (p.aph > 0.05) out.push([p.aph > 0.4 ? 'bad' : 'warn', p.aph > 0.4 ? 'Thick with blackfly' : 'Blackfly on the tips']);
+  if (p.mildew > 0.1) out.push(['warn', 'Powdery mildew']);
+  if (p.sup === 0 && k.support) out.push(['warn', `No ${k.support === 'poles' ? 'pole' : 'sticks'}: it sprawls`]);
+  return out;
+}
+export function plantCard(S, p, h = {}) {
   const k = CROPS[p.crop], cell = S.cells[p.y * 50 + Math.floor(p.x)], si = stageIndex(p);
   const airT = S.last ? S.last.days.reduce((a, d) => a + d.t, 0) / 7 : 6;
   const next = weeksToNext(p, si <= 1 ? S.soilT : airT);
@@ -72,8 +89,25 @@ export function plantCard(S, p) {
   else if (p.shock) tip = '<div class="tip">Just moved: it sulks a week before it grows on</div>';
   else if (p.nip) tip = '<div class="tip">Frost nipped the top; it will shoot again</div>';
   else if (si >= 3) tip = `<p>${esc(k.rootNote)}</p>`;
-  showCard(`${k.name} · ${k.variety}`, k.family, kv(rows) + tip);
+  const tr = troubles(S, p);
+  if (tr.length) rows.push(['Trouble', tr.map((t) => t[1]).join('; '), tr[0][0] === 'bad' ? P.bad : P.warn]);
+  const cv = coverAt(S, bedAt(Math.floor(p.x), p.y)?.id, p.y);
+  if (cv || p.collar || p.earthed || p.pinched) rows.push(['Guarded', [cv ? (cv.kind === 'net' ? 'netted' : 'under fleece') : '', p.collar ? 'slug collar' : '', p.earthed ? `earthed up${p.earthed > 1 ? ' twice' : ''}` : '', p.pinched ? 'tip pinched' : ''].filter(Boolean).join(', '), P.good]);
+  // the jobs this plant could do with, as buttons
+  const acts = [];
+  if (p.cats) acts.push(['cats', 'Pick off caterpillars']);
+  if ((p.crop === 'bean' || p.crop === 'runner') && !p.pinched && si >= indexOfStage(p.crop, 'flowering') && p.stage !== 'over') acts.push(['pinch', 'Pinch out the tip']);
+  if (p.crop === 'potato' && si >= 2 && !p.cut && p.stage !== 'over' && (p.earthed || 0) < 2) acts.push(['earth', 'Earth up the row']);
+  if (p.crop === 'potato' && si >= indexOfStage('potato', 'growing') && !p.cut) acts.push(['haulm', 'Cut the haulm']);
+  if (!p.collar && si >= 2 && p.stage !== 'over' && ['lettuce', 'cabbage', 'kale', 'courgette', 'runner', 'bean', 'pea', 'beet'].includes(p.crop)) acts.push(['collar', `Slug collar (${S.kit.collars || 0})`]);
+  if (p.sup === 0 && k.support) acts.push(['support', `Give it ${k.support === 'poles' ? 'a pole' : 'sticks'}`]);
+  let tail = '';
+  if (p.blight > 0 && !p.cut && p.crop === 'potato') tail = '<div class="tip bad">Cut the haulm now and the tubers stay sound</div>';
+  if (!tip && p.var) tip = `<p>${esc(VARIETIES[p.var].note)}</p>`;
+  const btns = acts.length ? `<div class="acts wrap">${acts.map(([id, t]) => `<button class="pill sm" type="button" data-pa="${id}">${esc(t)}</button>`).join('')}</div>` : '';
+  showCard(`${k.name} · ${p.var ? VARIETIES[p.var].variety : k.variety}`, k.family, kv(rows) + tail + tip + btns);
   $('card').dataset.kind = 'plant';
+  $('card').querySelectorAll('[data-pa]').forEach((b) => b.addEventListener('click', () => h.act?.(b.dataset.pa, p)));
 }
 
 export function weedCard(S, w) {
@@ -113,46 +147,59 @@ export function soilCard(S, x, y) {
     ['Crumb', level(cell.struct), P.soil],
     ['Soil temp', `${S.soilT.toFixed(1)}°C`, P.accent],
   ];
-  showCard(`Bed ${b.id} · row ${y - b.y0 + 1}`, `${Math.round((x - b.x0) * 50)}–${Math.round((x - b.x0 + 1) * 50)} cm along`, kv(rows) + (cell.moist > 0.85 ? '<div class="tip bad">Too wet to dig well: it spoils the crumb</div>' : ''));
+  if (cell.club > 0.05) rows.push(['Clubroot', cell.club > 0.3 ? 'spores thick in it' : 'a few spores', P.bad]);
+  if (cell.lime > 0) rows.push(['Limed', `${Math.ceil(cell.lime / 52)} yr left`, P.good]);
+  if (cell.fresh > 0) rows.push(['Manure', 'fresh: forks carrots', P.warn]);
+  const hist = bedHistory(S, b.id).filter((e) => e.year < S.year).slice(0, 2);
+  if (hist.length) rows.push(['Grew here', hist.map((e) => `${e.family} (${e.year === 0 ? 'before you' : e.year === S.year - 1 ? 'last year' : `year ${e.year}`})`).join(', ')]);
+  const bad = cell.moist > 0.85 ? '<div class="tip bad">Too wet to dig well: it spoils the crumb</div>' : cell.club > 0.2 ? '<div class="tip bad">Keep brassicas out of this bed, or lime it</div>' : '';
+  showCard(`Bed ${b.id} · row ${y - b.y0 + 1}`, `${Math.round((x - b.x0) * 50)}–${Math.round((x - b.x0 + 1) * 50)} cm along`, kv(rows) + bad);
   $('card').dataset.kind = 'soil';
 }
 
 // the sow tool's card: pick a seed from the tin, see if now is a good time
-export function seedCard(S, crop, h) {
-  const k = CROPS[crop], adv = sowAdvice(crop, S.week, S.soilT, false);
-  const have = CROP_ORDER.filter((c) => (S.inv[c] || 0) > 0 || c === crop);
-  const chips = have.map((c) => `<button type="button" class="seedChip${c === crop ? ' on' : ''}" data-crop="${c}"><i style="--c:${CROPS[c].col}"></i>${esc(CROPS[c].name)}</button>`).join('');
+const seedName = (id) => (VARIETIES[id] ? `${CROPS[seedCrop(id)].name} ${VARIETIES[id].variety}` : CROPS[id].name);
+export function seedCard(S, id, h, bed) {
+  const crop = seedCrop(id), k = CROPS[crop], adv = sowAdvice(crop, S.week, S.soilT, false);
+  const have = SEED_IDS.filter((c) => (S.inv[c] || 0) > 0 || c === id);
+  const chips = have.map((c) => `<button type="button" class="seedChip${c === id ? ' on' : ''}" data-crop="${c}"><i style="--c:${CROPS[seedCrop(c)].col}"></i>${esc(seedName(c))}</button>`).join('');
   const rows = [
     ['Sow', windowText(k.sow), toneColor(adv.tone)],
     ['Soil temp', `${S.soilT.toFixed(1)}°C, needs ${k.minSoil}°C`, S.soilT >= k.minSoil ? P.good : P.warn],
     ['Comes up', k.up],
     ['Crop', k.crop],
-    ['Family', `${k.family}: rotate`],
-    ['Seeds left', `${S.inv[crop] || 0}`, k.col],
+    ['Family', k.cover ? 'covers the soil' : bed && tired(S, bed.id, k.family) ? `${k.family}: here last year!` : `${k.family}: rotate`, bed && tired(S, bed.id, k.family) ? P.bad : undefined],
+    ['Seeds left', `${S.inv[id] || 0}`, k.col],
   ];
+  if (k.support) { const need = k.support === 'poles' ? 'poles' : 'sticks'; rows.push([k.support === 'poles' ? 'Poles' : 'Pea sticks', `${S.kit[need] || 0} in the shed`, (S.kit[need] || 0) > 0 ? P.good : P.bad]); }
   let body = `<div class="seeds">${chips}</div>` + kv(rows) + `<div class="tip ${adv.tone === 'good' ? 'ok' : adv.tone === 'bad' ? 'bad' : ''}">${esc(adv.text)}</div>`;
-  body += `<p class="note">${esc(k.sowNote)}</p>`;
+  body += `<p class="note">${esc(VARIETIES[id] ? VARIETIES[id].note : k.sowNote)}</p>`;
   if (k.tray) {
     const ta = sowAdvice(crop, S.week, S.soilT, true);
     body += `<div class="acts"><button class="pill" type="button" id="trayBtn">Sow a tray in the shed</button></div><p class="note">${esc(ta.text)} (shed: ${windowText(k.tray)})</p>`;
   }
-  showCard(`${k.name} · ${k.variety}`, `Drag along a dug row for a ${k.depth} cm drill, then again to sow`, body);
+  showCard(`${k.name} · ${VARIETIES[id] ? VARIETIES[id].variety : k.variety}`, `Drag along a dug row for a ${k.depth} cm drill, then again to sow`, body);
   $('card').dataset.kind = 'seed';
   $('card').querySelectorAll('.seedChip').forEach((b) => b.addEventListener('click', () => h.pick(b.dataset.crop)));
   $('trayBtn')?.addEventListener('click', () => h.tray(crop));
+  void CROP_ORDER;
 }
 
 // ---------- the side panel: the seed tin and the diary ----------
 export function openPanel(S, tab, h) {
   const el = $('panel');
-  const tabs = `<div class="tabs" role="tablist"><button type="button" role="tab" data-tab="seeds" class="${tab === 'seeds' ? 'on' : ''}">Seed tin</button><button type="button" role="tab" data-tab="diary" class="${tab === 'diary' ? 'on' : ''}">Diary</button><button class="x" type="button" aria-label="Close">✕</button></div>`;
-  el.innerHTML = tabs + `<div class="bd">${tab === 'seeds' ? seedTin(S) : diary(S)}</div>`;
+  const t = (id, name) => `<button type="button" role="tab" data-tab="${id}" class="${tab === id ? 'on' : ''}">${name}</button>`;
+  const tabs = `<div class="tabs" role="tablist">${t('seeds', 'Seed tin')}${t('shed', 'Shed')}${t('diary', 'Diary')}<button class="x" type="button" aria-label="Close">✕</button></div>`;
+  el.innerHTML = tabs + `<div class="bd">${tab === 'seeds' ? seedTin(S) : tab === 'shed' ? shed(S) : diary(S)}</div>`;
   el.classList.add('show'); el.dataset.tab = tab;
   el.querySelector('.x').addEventListener('click', closePanel);
   el.querySelectorAll('[data-tab]').forEach((b) => b.addEventListener('click', () => openPanel(S, b.dataset.tab, h)));
   el.querySelectorAll('[data-buy]').forEach((b) => b.addEventListener('click', () => { h.buy(b.dataset.buy); openPanel(S, 'seeds', h); }));
   el.querySelectorAll('[data-sow]').forEach((b) => b.addEventListener('click', () => h.sow(b.dataset.sow)));
   el.querySelectorAll('[data-out]').forEach((b) => b.addEventListener('click', () => h.plantOut(+b.dataset.out)));
+  el.querySelectorAll('[data-kit]').forEach((b) => b.addEventListener('click', () => { h.kit(b.dataset.kit); openPanel(S, 'shed', h); }));
+  el.querySelectorAll('[data-heap]').forEach((b) => b.addEventListener('click', () => { h.heap(b.dataset.heap); openPanel(S, 'shed', h); }));
+  el.querySelectorAll('[data-wild]').forEach((b) => b.addEventListener('click', () => h.wild(b.dataset.wild)));
 }
 export function closePanel() { $('panel').classList.remove('show'); }
 function seedTin(S) {
@@ -165,14 +212,44 @@ function seedTin(S) {
     }
   }
   html += '<h4>Packets</h4>';
-  for (const c of CROP_ORDER) {
-    const k = CROPS[c], adv = sowAdvice(c, S.week, S.soilT, false), n = S.inv[c] || 0;
+  for (const c of SEED_IDS) {
+    const crop = seedCrop(c), k = CROPS[crop], V_ = VARIETIES[c], price = V_ ? V_.price : k.price, adv = sowAdvice(crop, S.week, S.soilT, false), n = S.inv[c] || 0;
     const tone = adv.tone === 'good' ? 'Sow now' : adv.text.startsWith('Late') ? 'Late' : adv.text.startsWith('Frost') ? 'After frost' : 'Not yet';
-    html += `<div class="tin"><i style="--c:${k.col}"></i><span><b>${esc(k.name)}</b> · ${n}<small><em class="t ${adv.tone}">${tone}</em> ${windowText(k.sow)}${k.tray ? ` · tray ${windowText(k.tray)}` : ''}</small></span>`
+    html += `<div class="tin"><i style="--c:${k.col}"></i><span><b>${esc(seedName(c))}</b> · ${n}<small>${V_ ? `<em class="t good">${V_.resist === 'blight' ? 'Blight-resistant' : 'Resists carrot fly'}</em> ` : ''}<em class="t ${adv.tone}">${tone}</em> ${windowText(k.sow)}${k.tray && !V_ ? ` · tray ${windowText(k.tray)}` : ''}</small></span>`
       + (n > 0 ? `<button class="pill sm" type="button" data-sow="${c}">Sow</button>` : '')
-      + `<button class="pill sm" type="button" data-buy="${c}" ${S.coins < k.price ? 'disabled' : ''}>£${k.price.toFixed(2)}</button></div>`;
+      + `<button class="pill sm" type="button" data-buy="${c}" ${S.coins < price ? 'disabled' : ''}>£${price.toFixed(2)}</button></div>`;
   }
   return html;
+}
+// ---------- the shed: kit, the compost bays, the manure heap, the wild corners ----------
+function shed(S) {
+  const inUse = { net: S.covers.filter((c) => c.kind === 'net').length, fleece: S.covers.filter((c) => c.kind === 'fleece').length, collars: S.plants.filter((p) => p.collar).length, traps: S.traps.length, poles: S.plants.filter((p) => p.crop === 'runner' && p.sup !== 0 && stageIndex(p) >= 0).length, sticks: S.plants.filter((p) => p.crop === 'pea' && p.sup !== 0).length };
+  let html = `<p class="note">£${S.coins.toFixed(2)} to spend · fork, trowel, hoe, rake and can on the hooks</p>`;
+  // the compost bays
+  const hp = S.heap, ratio = heapRatio(hp.g, hp.b), filling = hp.g + hp.b;
+  html += '<h4>Compost bays</h4>';
+  html += `<div class="tin"><i style="--c:#7d8a42"></i><span><b>Bay 1</b> · filling<small>${filling < 0.05 ? 'Empty: weeds and thinnings go in here' : `${filling.toFixed(1)} barrows: ${Math.round(ratio * 100)}% greens${ratio > COMPOST.bestRatio[1] ? ', add browns' : ratio < COMPOST.bestRatio[0] ? ', add greens' : ', a good mix'}`}</small></span><button class="pill sm" type="button" data-heap="straw" ${(S.kit.straw || 0) < 1 ? 'disabled' : ''}>Straw (${S.kit.straw || 0})</button></div>`;
+  html += `<div class="tin"><i style="--c:#6a4a2a"></i><span><b>Bay 2</b> · rotting<small>${esc(heapWords(hp))}</small></span><button class="pill sm" type="button" data-heap="turn" ${hp.vol > 0.1 ? (hp.turned < 2 ? 'disabled' : '') : filling < COMPOST.minTurn ? 'disabled' : ''}>${hp.vol > 0.1 ? 'Turn it' : 'Fork bay 1 in'}</button></div>`;
+  html += `<div class="tin"><i style="--c:#4a3020"></i><span><b>Bay 3</b> · ready<small>${S.mulch} barrow${S.mulch === 1 ? '' : 's'} of compost: mulch a row from the plan view</small></span></div>`;
+  const wk = clampWeek(S.week);
+  if (wk >= COMPOST.leaves[0] && wk <= COMPOST.leaves[1]) html += `<div class="acts"><button class="pill sm" type="button" data-heap="leaves" ${S.visit.leaves ? 'disabled' : ''}>Rake up autumn leaves (browns)</button></div>`;
+  if (S.manure.n) html += `<div class="tin"><i style="--c:#7a5a2a"></i><span><b>Manure heap</b> · ${S.manure.n} barrow${S.manure.n === 1 ? '' : 's'}<small>${manureRotted(S) ? 'Well rotted: dig it into an empty row' : `Fresh: ${COMPOST.manureAge - S.manure.age} more weeks to rot`}</small></span></div>`;
+  // kit
+  html += '<h4>Kit</h4>';
+  for (const id of KIT_ORDER) {
+    const k = KIT[id], n = id === 'manure' ? null : S.kit[id] || 0, used = inUse[id];
+    html += `<div class="tin"><i style="--c:${{ net: '#4f7a5a', fleece: '#efe0bd', collars: '#c9a46a', traps: '#c98a2a', poles: '#c9a46a', sticks: '#7a4f2a', lime: '#f3f0e6', straw: '#e8c86a', manure: '#7a5a2a' }[id]}"></i><span><b>${esc(k.name)}</b>${n != null ? ` · ${n}${used ? ` (+${used} in use)` : ''}` : ''}<small>${esc(k.note)}</small></span><button class="pill sm" type="button" data-kit="${id}" ${S.coins < k.price ? 'disabled' : ''}>${k.pack > 1 ? `${k.pack} · ` : ''}£${k.price.toFixed(2)}</button></div>`;
+  }
+  // wild corners
+  html += '<h4>Wild corners</h4>';
+  for (const id of WILD_ORDER) html += `<div class="tin"><i style="--c:${id === 'pond' ? '#5f9ab0' : id === 'logs' ? '#a8743f' : '#f0a030'}"></i><span><b>${WILD[id].name}</b>${S.wild[id] ? ` · ${wildStatus(S, id)}` : ''}<small>${esc(WILD[id].note)}</small></span>${S.wild[id] ? '' : `<button class="pill sm" type="button" data-wild="${id}">Make one</button>`}</div>`;
+  void FAMILIES;
+  return html;
+}
+export function wildStatus(S, id) {
+  if (id === 'pond') return S.wild.frogs ? `${S.wild.frogs} frog${S.wild.frogs > 1 ? 's' : ''} living in it` : 'waiting for frogs (they come in spring)';
+  if (id === 'logs') return S.wild.hog ? (hogAwake(S) ? 'a hedgehog lives here' : 'the hedgehog is hibernating') : 'waiting for a hedgehog';
+  return flowersInBloom(S) ? 'in bloom: hoverflies and ladybirds' : 'growing; blooms from June';
 }
 function diary(S) {
   if (!S.log.length) return '<p class="note">Nothing written yet. Go home at the end of a visit and the week goes in here.</p>';
@@ -200,14 +277,65 @@ export function rowCard(S, sel, h) {
   if (weeds.length) bits.push(`${weeds.length} weed${weeds.length > 1 ? 's' : ''}`);
   if (dug > 0) bits.push(moistWord(moist));
   if (cells.some((c) => c.mulch > 0)) bits.push('mulched');
-  const worked = dug > 0;
-  el.innerHTML = `<div class="bd"><h3>Bed ${b.id} · row ${row}</h3><p>${esc(what)}${bits.length ? ` · ${esc(bits.join(' · '))}` : ''}</p><div class="acts">`
+  const cv = coverAt(S, b.id, sel.y);
+  if (cv) bits.push(cv.kind === 'net' ? 'netted' : 'under fleece');
+  const bp = bedPests(S, b);
+  if (bp.out >= 3) bits.push(`${bp.out} slugs out`);
+  const hist = bedHistory(S, b.id).filter((e) => e.year < S.year).slice(0, 2);
+  const rot = hist.length ? `<p class="rot">Grew here: ${hist.map((e) => `${esc(e.family)} (${e.year === 0 ? 'before you' : e.year === S.year - 1 ? 'last year' : `year ${e.year}`})`).join(', ')}</p>` : '';
+  const worked = dug > 0, potatoes = plants.some((p) => p.crop === 'potato' && stageIndex(p) >= 2 && !p.cut && p.stage !== 'over' && (p.earthed || 0) < 2);
+  const empty = !plants.some((p) => !CROPS[p.crop].cover);
+  el.innerHTML = `<div class="bd"><h3>Bed ${b.id} · row ${row}</h3><p>${esc(what)}${bits.length ? ` · ${esc(bits.join(' · '))}` : ''}</p>${rot}<div class="acts">`
     + (worked ? `<button class="pill sm" type="button" data-q="water">Water</button><button class="pill sm" type="button" data-q="hoe">Hoe</button><button class="pill sm" type="button" data-q="mulch" ${S.mulch < 1 ? 'disabled' : ''}>Mulch</button>` : '')
+    + (potatoes ? '<button class="pill sm" type="button" data-q="earth">Earth up</button>' : '')
+    + (worked && empty && S.manure.n > 0 ? '<button class="pill sm" type="button" data-q="manure">Manure</button>' : '')
+    + (worked && (S.kit.lime || 0) > 0 ? '<button class="pill sm" type="button" data-q="lime">Lime</button>' : '')
+    + (cv ? '<button class="pill sm" type="button" data-q="uncover">Uncover</button>' : worked ? `<button class="pill sm" type="button" data-q="net" ${(S.kit.net || 0) < 1 ? 'disabled' : ''}>Net</button><button class="pill sm" type="button" data-q="fleece" ${(S.kit.fleece || 0) < 1 ? 'disabled' : ''}>Fleece</button>` : '')
     + `<button class="pill go" type="button" id="toSide">Side view ▸</button></div></div>`;
   el.classList.add('show');
   $('toSide').addEventListener('click', h.side);
   el.querySelectorAll('[data-q]').forEach((q) => q.addEventListener('click', () => h.quick(q.dataset.q)));
   void st;
+}
+
+// ---------- the kit tool's card: choose what to put out ----------
+const KIT_TOOL = [
+  ['net', 'Netting', 'Drag along a row to unroll a net over hoops. Drag along it again to take it off.'],
+  ['fleece', 'Fleece', 'Drag along a row to lay fleece over it. Drag again to lift it.'],
+  ['collars', 'Slug collar', 'Tap a plant to put a wool collar round its stem.'],
+  ['traps', 'Beer trap', 'Tap the soil to sink a pot of beer. Tap a trap to top it up.'],
+];
+export function kitCard(S, pick, h) {
+  const chips = KIT_TOOL.map(([id, name]) => `<button type="button" class="seedChip${id === pick ? ' on' : ''}" data-k="${id}"><i style="--c:${{ net: '#4f7a5a', fleece: '#efe0bd', collars: '#c9a46a', traps: '#c98a2a' }[id]}"></i>${name} · ${S.kit[id] || 0}</button>`).join('');
+  const t = KIT_TOOL.find((k) => k[0] === pick);
+  const none = (S.kit[pick] || 0) < 1;
+  showCard('Protect', 'Kit from the shed', `<div class="seeds">${chips}</div><p>${esc(t[2])}</p><p class="note">${esc(KIT[pick].note)}</p>` + (none ? `<div class="tip bad">None left in the shed: buy more in the Shed tab</div><div class="acts"><button class="pill sm" type="button" id="kitBuy" ${S.coins < KIT[pick].price ? 'disabled' : ''}>Buy ${KIT[pick].pack > 1 ? `${KIT[pick].pack} ` : ''}for £${KIT[pick].price.toFixed(2)}</button></div>` : ''));
+  $('card').dataset.kind = 'kit';
+  $('card').querySelectorAll('[data-k]').forEach((b) => b.addEventListener('click', () => h.pick(b.dataset.k)));
+  $('kitBuy')?.addEventListener('click', () => h.buy(pick));
+}
+export function compostCard(S, h) {
+  const hp = S.heap, filling = hp.g + hp.b, ratio = heapRatio(hp.g, hp.b);
+  const rows = [
+    ['Bay 1', filling < 0.05 ? 'empty' : `${filling.toFixed(1)} barrows, ${Math.round(ratio * 100)}% greens`, '#7d8a42'],
+    ['Bay 2', heapWords(hp), '#6a4a2a'],
+    ['Bay 3', `${S.mulch} barrow${S.mulch === 1 ? '' : 's'} ready`, '#4a3020'],
+  ];
+  if (S.manure.n) rows.push(['Manure', `${S.manure.n} barrows, ${manureRotted(S) ? 'rotted' : 'fresh'}`, '#7a5a2a']);
+  const wk = clampWeek(S.week), leaves = wk >= COMPOST.leaves[0] && wk <= COMPOST.leaves[1];
+  const tip = ratio > COMPOST.bestRatio[1] && filling > 0.5 ? '<div class="tip">Too many greens: it will go slimy. Add straw or leaves.</div>' : ratio < COMPOST.bestRatio[0] && filling > 0.5 ? '<div class="tip">Too many browns: it sits dry. Weeds and thinnings will help.</div>' : '<p class="note">Weeds without seed, thinnings and spent crops go in bay 1. Fork it into bay 2 to rot; turn it for speed.</p>';
+  const acts = `<div class="acts wrap"><button class="pill sm" type="button" data-heap="turn" ${hp.vol > 0.1 ? (hp.turned < 2 ? 'disabled' : '') : filling < COMPOST.minTurn ? 'disabled' : ''}>${hp.vol > 0.1 ? 'Turn bay 2' : 'Fork bay 1 into bay 2'}</button><button class="pill sm" type="button" data-heap="straw" ${(S.kit.straw || 0) < 1 ? 'disabled' : ''}>Add straw (${S.kit.straw || 0})</button>${leaves ? `<button class="pill sm" type="button" data-heap="leaves" ${S.visit.leaves ? 'disabled' : ''}>Rake leaves</button>` : ''}</div>`;
+  showCard('Compost bays', 'Greens and browns, months to rot', kv(rows) + tip + acts);
+  $('card').dataset.kind = 'compost';
+  $('card').querySelectorAll('[data-heap]').forEach((b) => b.addEventListener('click', () => { h.heap(b.dataset.heap); compostCard(S, h); }));
+}
+export function wildCard(S, id, h) {
+  const w = WILD[id], built = S.wild[id];
+  const rows = built ? [['Made', `week ${built.week}${built.year !== S.year ? `, year ${built.year}` : ''}`], ['Now', wildStatus(S, id), P.good]] : [['Cost', w.price ? `£${w.price}` : 'free: old wood from the shed'], ['Work', `${w.day} min, ${w.energy} energy`]];
+  const acts = built ? '' : `<div class="acts"><button class="pill go sm" type="button" id="wildGo" ${S.coins < w.price ? 'disabled' : ''}>${id === 'pond' ? 'Dig the pond' : id === 'logs' ? 'Stack the logs' : 'Sow the strip'}</button></div>`;
+  showCard(w.name, built ? 'A wild corner' : 'A corner you could leave wild', kv(rows) + `<p>${esc(w.note)}</p>` + acts);
+  $('card').dataset.kind = 'wild';
+  $('wildGo')?.addEventListener('click', () => h.build(id));
 }
 
 // ---------- the pull meter ----------
