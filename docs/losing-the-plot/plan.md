@@ -392,4 +392,4 @@ giving the owner the URL to try.
 
 | Phase | Session | PR | Version | Try it |
 | --- | --- | --- | --- | --- |
-| Plan | 2026-12-06 | (this PR) | (none) | (no build) |
+| Plan | 2026-12-06 | #230 | (none) | (no build) |
