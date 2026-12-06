@@ -1,12 +1,16 @@
 // The DOM around the canvas: HUD chips, the inspect and seed cards, the
 // row card in the plan view, the pull meter, toasts and the week card.
-import { CROPS, CROP_ORDER, WEEDS, P, BEDS, WATER, TRAY, SEED_IDS, VARIETIES, seedCrop, KIT, KIT_ORDER, WILD, WILD_ORDER, COMPOST, FAMILIES } from './data.js';
+import { CROPS, CROP_ORDER, WEEDS, P, BEDS, WATER, TRAY, SEED_IDS, VARIETIES, seedCrop, KIT, KIT_ORDER, WILD, WILD_ORDER, COMPOST, FAMILIES, STRUCT } from './data.js';
 import { partOfMonth, clampWeek } from './weather.js';
 import { stageName, heightOf, weeksToNext, stageIndex, conditionWord, sowAdvice, windowText, indexOfStage } from './crops.js';
 import { couchNear, pullSpan, weedsNear, weedStageName, weedStageIndex, weedHeight } from './weeds.js';
 import { bedAt, bedState, crowdOf, trayStage, trayReady, trayLeggy } from './plot.js';
 import { toneColor } from './week.js';
 import { coverAt, flowersInBloom, hogAwake, bedPests } from './pests.js';
+import { buttCap, isRaised } from './build.js';
+import { kitchen, structures, harvestRow, harvestAct, harvestPages, yearPageHtml } from './ui-kitchen.js';
+import { basketTotal } from './kitchen.js';
+import { harvestable } from './harvest.js';
 import { heapWords, heapRatio, manureRotted, bedHistory, tired } from './soil.js';
 
 export const $ = (id) => document.getElementById(id);
@@ -23,10 +27,11 @@ export function updateHud(S, mode, tool) {
   $('dayFill').style.width = `${Math.round(dp * 100)}%`; $('dayFill').classList.toggle('low', dp < 0.15);
   $('enFill').style.width = `${Math.round(ep * 100)}%`; $('enFill').classList.toggle('low', ep < 0.15);
   $('coins').textContent = S.coins.toFixed(2);
+  const bt = basketTotal(S); $('basketN').textContent = bt > 0 ? (bt < 10 ? bt.toFixed(1).replace(/\.0$/, '') : Math.round(bt)) : ''; $('kitchenBtn').classList.toggle('full', bt > 0);
   $('canChip').classList.toggle('show', mode === 'side' && tool === 'can');
   $('canL').textContent = `${Math.round(S.can)} L`;
   if (S.sandbox) $('date').textContent += ' · sandbox';
-  $('buttL').textContent = `butt ${Math.round(S.butt * WATER.butt)} L`;
+  $('buttL').textContent = `butt ${Math.round(S.butt * buttCap(S))} L`;
   $('viewPlan').classList.toggle('on', mode === 'plan'); $('viewSide').classList.toggle('on', mode === 'side');
   $('goHome').classList.toggle('nudge', v.day <= 0 || v.energy <= 0);
 }
@@ -78,6 +83,7 @@ export function plantCard(S, p, h = {}) {
     ['Soil', `${moistWord(cell.moist)} · ${level(cell.fert)}`, cell.moist < WATER.wiltAt ? P.warn : P.water],
   ];
   if (cond && si >= 2) rows.push(['Doing', cond, p.q > 0.55 ? P.good : p.q > 0.35 ? P.warn : P.bad]);
+  const hr = harvestRow(S, p); if (hr) rows.push(hr);
   let tip = '';
   const crowd = crowdOf(S, p), weeds = weedsNear(S, p.x, p.y);
   if (si <= 1 && S.soilT < k.minSoil) tip = `<div class="tip">Soil ${S.soilT.toFixed(1)}°C: it waits for ${k.minSoil}°C to come up</div>`;
@@ -95,6 +101,8 @@ export function plantCard(S, p, h = {}) {
   if (cv || p.collar || p.earthed || p.pinched) rows.push(['Guarded', [cv ? (cv.kind === 'net' ? 'netted' : 'under fleece') : '', p.collar ? 'slug collar' : '', p.earthed ? `earthed up${p.earthed > 1 ? ' twice' : ''}` : '', p.pinched ? 'tip pinched' : ''].filter(Boolean).join(', '), P.good]);
   // the jobs this plant could do with, as buttons
   const acts = [];
+  const ha = harvestAct(S, p);
+  if (ha?.act) acts.push(ha.act);
   if (p.cats) acts.push(['cats', 'Pick off caterpillars']);
   if ((p.crop === 'bean' || p.crop === 'runner') && !p.pinched && si >= indexOfStage(p.crop, 'flowering') && p.stage !== 'over') acts.push(['pinch', 'Pinch out the tip']);
   if (p.crop === 'potato' && si >= 2 && !p.cut && p.stage !== 'over' && (p.earthed || 0) < 2) acts.push(['earth', 'Earth up the row']);
@@ -103,6 +111,7 @@ export function plantCard(S, p, h = {}) {
   if (p.sup === 0 && k.support) acts.push(['support', `Give it ${k.support === 'poles' ? 'a pole' : 'sticks'}`]);
   let tail = '';
   if (p.blight > 0 && !p.cut && p.crop === 'potato') tail = '<div class="tip bad">Cut the haulm now and the tubers stay sound</div>';
+  if (ha?.tip) tip = `<div class="tip ok">${esc(ha.tip)}</div>`;
   if (!tip && p.var) tip = `<p>${esc(VARIETIES[p.var].note)}</p>`;
   const btns = acts.length ? `<div class="acts wrap">${acts.map(([id, t]) => `<button class="pill sm" type="button" data-pa="${id}">${esc(t)}</button>`).join('')}</div>` : '';
   showCard(`${k.name} · ${p.var ? VARIETIES[p.var].variety : k.variety}`, k.family, kv(rows) + tail + tip + btns);
@@ -189,8 +198,8 @@ export function seedCard(S, id, h, bed) {
 export function openPanel(S, tab, h) {
   const el = $('panel');
   const t = (id, name) => `<button type="button" role="tab" data-tab="${id}" class="${tab === id ? 'on' : ''}">${name}</button>`;
-  const tabs = `<div class="tabs" role="tablist">${t('seeds', 'Seed tin')}${t('shed', 'Shed')}${t('diary', 'Diary')}<button class="x" type="button" aria-label="Close">✕</button></div>`;
-  el.innerHTML = tabs + `<div class="bd">${tab === 'seeds' ? seedTin(S) : tab === 'shed' ? shed(S) : diary(S)}</div>`;
+  const tabs = `<div class="tabs" role="tablist">${t('seeds', 'Seeds')}${t('kitchen', 'Kitchen')}${t('shed', 'Shed')}${t('diary', 'Diary')}<button class="x" type="button" aria-label="Close">✕</button></div>`;
+  el.innerHTML = tabs + `<div class="bd">${tab === 'seeds' ? seedTin(S) : tab === 'kitchen' ? kitchen(S) : tab === 'shed' ? shed(S) : diary(S)}</div>`;
   el.classList.add('show'); el.dataset.tab = tab;
   el.querySelector('.x').addEventListener('click', closePanel);
   el.querySelectorAll('[data-tab]').forEach((b) => b.addEventListener('click', () => openPanel(S, b.dataset.tab, h)));
@@ -200,6 +209,10 @@ export function openPanel(S, tab, h) {
   el.querySelectorAll('[data-kit]').forEach((b) => b.addEventListener('click', () => { h.kit(b.dataset.kit); openPanel(S, 'shed', h); }));
   el.querySelectorAll('[data-heap]').forEach((b) => b.addEventListener('click', () => { h.heap(b.dataset.heap); openPanel(S, 'shed', h); }));
   el.querySelectorAll('[data-wild]').forEach((b) => b.addEventListener('click', () => h.wild(b.dataset.wild)));
+  const k = (sel, fn) => el.querySelectorAll(sel).forEach((b) => b.addEventListener('click', () => { fn(b); openPanel(S, tab, h); })) ;
+  k('[data-put]', (b) => h.kitchen('put', b.dataset.put)); k('[data-back]', (b) => h.kitchen('back', b.dataset.back));
+  k('[data-store]', (b) => h.kitchen('store', b.dataset.store)); k('[data-sort]', () => h.kitchen('sort'));
+  k('[data-build]', (b) => h.build(b.dataset.build));
 }
 export function closePanel() { $('panel').classList.remove('show'); }
 function seedTin(S) {
@@ -213,11 +226,12 @@ function seedTin(S) {
   }
   html += '<h4>Packets</h4>';
   for (const c of SEED_IDS) {
+    if (VARIETIES[c]?.saved && !(S.inv[c] > 0)) continue;
     const crop = seedCrop(c), k = CROPS[crop], V_ = VARIETIES[c], price = V_ ? V_.price : k.price, adv = sowAdvice(crop, S.week, S.soilT, false), n = S.inv[c] || 0;
     const tone = adv.tone === 'good' ? 'Sow now' : adv.text.startsWith('Late') ? 'Late' : adv.text.startsWith('Frost') ? 'After frost' : 'Not yet';
-    html += `<div class="tin"><i style="--c:${k.col}"></i><span><b>${esc(seedName(c))}</b> · ${n}<small>${V_ ? `<em class="t good">${V_.resist === 'blight' ? 'Blight-resistant' : 'Resists carrot fly'}</em> ` : ''}<em class="t ${adv.tone}">${tone}</em> ${windowText(k.sow)}${k.tray && !V_ ? ` · tray ${windowText(k.tray)}` : ''}</small></span>`
+    html += `<div class="tin"><i style="--c:${k.col}"></i><span><b>${esc(seedName(c))}</b> · ${n}<small>${V_ ? `<em class="t good">${V_.saved ? 'Your own seed' : V_.resist === 'blight' ? 'Blight-resistant' : 'Resists carrot fly'}</em> ` : ''}<em class="t ${adv.tone}">${tone}</em> ${windowText(k.sow)}${k.tray && !V_ ? ` · tray ${windowText(k.tray)}` : ''}</small></span>`
       + (n > 0 ? `<button class="pill sm" type="button" data-sow="${c}">Sow</button>` : '')
-      + `<button class="pill sm" type="button" data-buy="${c}" ${S.coins < price ? 'disabled' : ''}>£${price.toFixed(2)}</button></div>`;
+      + (V_?.saved ? '' : `<button class="pill sm" type="button" data-buy="${c}" ${S.coins < price ? 'disabled' : ''}>£${price.toFixed(2)}</button>`) + '</div>';
   }
   return html;
 }
@@ -240,6 +254,7 @@ function shed(S) {
     const k = KIT[id], n = id === 'manure' ? null : S.kit[id] || 0, used = inUse[id];
     html += `<div class="tin"><i style="--c:${{ net: '#4f7a5a', fleece: '#efe0bd', collars: '#c9a46a', traps: '#c98a2a', poles: '#c9a46a', sticks: '#7a4f2a', lime: '#f3f0e6', straw: '#e8c86a', manure: '#7a5a2a' }[id]}"></i><span><b>${esc(k.name)}</b>${n != null ? ` · ${n}${used ? ` (+${used} in use)` : ''}` : ''}<small>${esc(k.note)}</small></span><button class="pill sm" type="button" data-kit="${id}" ${S.coins < k.price ? 'disabled' : ''}>${k.pack > 1 ? `${k.pack} · ` : ''}£${k.price.toFixed(2)}</button></div>`;
   }
+  html += structures(S);
   // wild corners
   html += '<h4>Wild corners</h4>';
   for (const id of WILD_ORDER) html += `<div class="tin"><i style="--c:${id === 'pond' ? '#5f9ab0' : id === 'logs' ? '#a8743f' : '#f0a030'}"></i><span><b>${WILD[id].name}</b>${S.wild[id] ? ` · ${wildStatus(S, id)}` : ''}<small>${esc(WILD[id].note)}</small></span>${S.wild[id] ? '' : `<button class="pill sm" type="button" data-wild="${id}">Make one</button>`}</div>`;
@@ -253,7 +268,7 @@ export function wildStatus(S, id) {
 }
 function diary(S) {
   if (!S.log.length) return '<p class="note">Nothing written yet. Go home at the end of a visit and the week goes in here.</p>';
-  return S.log.slice().reverse().map((e) => {
+  return harvestPages(S) + S.log.slice().reverse().map((e) => {
     const sp = e.spell === 'dry' ? ' · dry spell' : e.spell === 'wet' ? ' · wet spell' : '';
     const lines = e.lines.length ? e.lines.map((l) => `<li>${esc(l)}</li>`).join('') : '<li>A quiet week</li>';
     return `<div class="entry"><b>Week ${e.week} · ${esc(partOfMonth(e.week))}${e.year > 1 ? ` · year ${e.year}` : ''}</b><small>${e.t}°C · ${Math.round(e.rain)} mm rain${sp}</small><ul>${lines}</ul></div>`;
@@ -285,12 +300,17 @@ export function rowCard(S, sel, h) {
   const rot = hist.length ? `<p class="rot">Grew here: ${hist.map((e) => `${esc(e.family)} (${e.year === 0 ? 'before you' : e.year === S.year - 1 ? 'last year' : `year ${e.year}`})`).join(', ')}</p>` : '';
   const worked = dug > 0, potatoes = plants.some((p) => p.crop === 'potato' && stageIndex(p) >= 2 && !p.cut && p.stage !== 'over' && (p.earthed || 0) < 2);
   const empty = !plants.some((p) => !CROPS[p.crop].cover);
-  el.innerHTML = `<div class="bd"><h3>Bed ${b.id} · row ${row}</h3><p>${esc(what)}${bits.length ? ` · ${esc(bits.join(' · '))}` : ''}</p>${rot}<div class="acts">`
+  const pickable = plants.some((p) => { const hv = harvestable(S, p); return hv.ok && (hv.how === 'pick' || hv.how === 'cut') && !hv.young; });
+  const lift = !pickable && plants.some((p) => { const hv = harvestable(S, p); return hv.ok && (hv.how === 'pull' || hv.how === 'fork'); });
+  if (isRaised(S, b.id)) bits.push('raised bed');
+  el.innerHTML = `<div class="bd"><h3>Bed ${b.id} · row ${row}</h3><p>${esc(what)}${bits.length ? ` · ${esc(bits.join(' · '))}` : ''}</p>${rot}${lift ? '<p class="rot">Ready to lift: use the Harvest tool in Side view.</p>' : ''}<div class="acts">`
+    + (pickable ? '<button class="pill sm go" type="button" data-q="pick">Pick row</button>' : '')
     + (worked ? `<button class="pill sm" type="button" data-q="water">Water</button><button class="pill sm" type="button" data-q="hoe">Hoe</button><button class="pill sm" type="button" data-q="mulch" ${S.mulch < 1 ? 'disabled' : ''}>Mulch</button>` : '')
     + (potatoes ? '<button class="pill sm" type="button" data-q="earth">Earth up</button>' : '')
     + (worked && empty && S.manure.n > 0 ? '<button class="pill sm" type="button" data-q="manure">Manure</button>' : '')
     + (worked && (S.kit.lime || 0) > 0 ? '<button class="pill sm" type="button" data-q="lime">Lime</button>' : '')
     + (cv ? '<button class="pill sm" type="button" data-q="uncover">Uncover</button>' : worked ? `<button class="pill sm" type="button" data-q="net" ${(S.kit.net || 0) < 1 ? 'disabled' : ''}>Net</button><button class="pill sm" type="button" data-q="fleece" ${(S.kit.fleece || 0) < 1 ? 'disabled' : ''}>Fleece</button>` : '')
+    + (!isRaised(S, b.id) && dug >= 0.99 && empty ? `<button class="pill sm" type="button" data-q="raise" ${S.coins < STRUCT.raised.price ? 'disabled' : ''}>Raise bed £${STRUCT.raised.price}</button>` : '')
     + `<button class="pill go" type="button" id="toSide">Side view ▸</button></div></div>`;
   el.classList.add('show');
   $('toSide').addEventListener('click', h.side);
@@ -376,5 +396,11 @@ export function showWeek(r, onGo) {
   $('wkCommittee').innerHTML = `Committee walk-round ${wk}<small>${c.beds >= c.need ? `${c.beds} of ${c.of} beds worked: Gwen will nod` : `${c.beds} of ${c.of} beds worked: year one asks for ${c.need}`}</small>`;
   $('week').classList.add('show');
   $('wkGo').onclick = () => { $('week').classList.remove('show'); onGo(); };
+}
+export function showYear(pg, onGo) {
+  $('yrBody').innerHTML = yearPageHtml(pg, true);
+  $('yrTitle').textContent = `Year ${pg.year} in the harvest diary`;
+  $('year').classList.add('show');
+  $('yrGo').onclick = () => { $('year').classList.remove('show'); onGo(); };
 }
 export const bedsList = BEDS;

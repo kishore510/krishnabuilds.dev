@@ -8,7 +8,10 @@ import { couchWeek, weedsNear, otherWeedsWeek, weedCover } from './weeds.js';
 import { cultivation, newVisit, crowdOf, bedAt } from './plot.js';
 import { pestsWeek, slugsOut, coverOf, troubleFactor, flowersInBloom } from './pests.js';
 import { compostWeek, soilWeek, recordRotation, soilFactor, covered, newYear } from './soil.js';
-import { WILDLIFE } from './data.js';
+import { WILDLIFE, RAISED, VARIETIES, PRODUCE } from './data.js';
+import { kitchenWeek, closeYear } from './kitchen.js';
+import { harvestWeek } from './harvest.js';
+import { buttCap, roofOf } from './build.js';
 
 const DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const plural = (n, a, b = a + 's') => `${n} ${n === 1 ? a : b}`;
@@ -19,6 +22,8 @@ const bedsText = (ids) => { const u = [...new Set(ids)].sort((a, b) => a - b); r
 export function passWeek(S) {
   const fromWeek = S.week, wk = clampWeek(S.week + 1);
   S.weeds = S.weeds || []; S.trays = S.trays || [];
+  // the kitchen first: the swap table's honesty box, the basket home, the meals
+  const kit = kitchenWeek(S);
   const spell = advanceSpell(S, wk);
   const days = makeWeek(S, wk);
   // ---- how much each cell's plants and weeds drink ----
@@ -41,14 +46,14 @@ export function passWeek(S) {
       dry *= 0.3 + 0.7 * Math.min(1, c.moist / 0.7);
       c.moist = Math.max(0, Math.min(1, c.moist + d.rain * SOIL.rainWet * (c.mulch > 0 ? 0.85 : 1) - dry));
       // above field capacity it drains: quickly through good crumb, slowly through a pan
-      if (c.moist > SOIL.field) c.moist -= (c.moist - SOIL.field) * (0.12 + 0.3 * c.struct);
+      if (c.moist > SOIL.field) c.moist -= (c.moist - SOIL.field) * (0.12 + 0.3 * c.struct + (c.raised ? RAISED.drain : 0));
     }
     const wet = d.rain > 0;
     S.soilT += (d.t - S.soilT) * SOIL.soilLag * (wet ? SOIL.wetLag : 1);
     soilTs.push(Math.round(S.soilT * 10) / 10);
   }
   const buttWas = S.butt;
-  S.butt = Math.min(1, Math.max(0, S.butt + (rain * WATER.roof) / WATER.butt - 0.02));
+  S.butt = Math.min(1, Math.max(0, S.butt + (rain * roofOf(S)) / buttCap(S) - 0.02 * WATER.butt / buttCap(S)));
   // forked soil settles (rain settles it faster); mulch rots down; the carrots' scent fades
   for (const c of S.cells) {
     if (c.loose > 0) c.loose = Math.max(0, c.loose - (rain > 15 ? 2 : 1));
@@ -63,6 +68,8 @@ export function passWeek(S) {
     if (was < youngAt && t.gdd >= youngAt) trayReady.push(t);
   }
   // ---- crops ----
+  // raised beds drain and warm sooner in spring
+  const raisedTs = soilTs.map((t) => Math.round((t + RAISED.warm) * 10) / 10);
   const rowMap = new Map();
   for (const p of S.plants) { if (!rowMap.has(p.y)) rowMap.set(p.y, []); rowMap.get(p.y).push(p); }
   const by = {}; // crop -> { up, stages: {id: n}, killed: {why: n}, bolt, rot, nip, waiting, wilting, beds }
@@ -71,8 +78,8 @@ export function passWeek(S) {
     if (p.dead) continue;
     const c = S.cells[p.y * GRID.W + Math.floor(p.x)], k = CROPS[p.crop], r = get(p.crop);
     const crowd = crowdOf(S, p, rowMap);
-    const extra = troubleFactor(p) * soilFactor(S, p, c);
-    const ev = growWeek(p, days, soilTs, c, { weeds: weedsNear(S, p.x, p.y), crowd, rand: () => rnd(S), week: wk, fleece: coverOf(S, p) === 'fleece', extra });
+    const extra = troubleFactor(p) * soilFactor(S, p, c) * (VARIETIES[p.var]?.vigour || 1);
+    const ev = growWeek(p, days, c.raised ? raisedTs : soilTs, c, { weeds: weedsNear(S, p.x, p.y), crowd, rand: () => rnd(S), week: wk, fleece: coverOf(S, p) === 'fleece', extra });
     const bed = bedAt(Math.floor(p.x), p.y);
     // legumes in flower feed the soil a little (vetch in green manure too); hungry crops use it up
     if (k.family === 'Legumes' && ['flowering', 'pods', 'ready'].includes(p.stage)) c.fert = Math.min(1, c.fert + 0.005);
@@ -96,6 +103,7 @@ export function passWeek(S) {
   const pests = pestsWeek(S, days, wk);
   S.plants = S.plants.filter((p) => !p.dead);
   recordRotation(S);
+  const crop = harvestWeek(S, wk);
   // ---- weeds ----
   const couch = couchWeek(S, S.soilT, wk);
   const weeds = otherWeedsWeek(S, days, S.soilT, wk, { covered: (x, y) => covered(S, x, y) });
@@ -107,7 +115,8 @@ export function passWeek(S) {
   const barrows = compostWeek(S, meanT);
   // ---- the calendar ----
   S.week++;
-  if (S.week > 52) { S.week = 1; S.year++; newYear(S); }
+  let page = null;
+  if (S.week > 52) { page = closeYear(S); S.week = 1; S.year++; newYear(S); }
   newVisit(S);
   const out = slugsOut(S, days);
   // ---- the report: the worst news first ----
@@ -167,11 +176,23 @@ export function passWeek(S) {
   if (pests.caught >= 4) add('good', 'Beer traps', `caught about ${pests.caught} slugs`, 6);
   if (pests.trapsDry) add('info', 'Beer traps', `${plural(pests.trapsDry, 'trap')} dry: top up the beer`, 6);
   if (out >= 8 && days.slice(4).some((d) => d.rain)) add('info', 'Slugs', `${out} out on the beds this morning: pick them off`, 5);
+  // the harvest and the kitchen
+  const prodList = (o) => Object.entries(o).map(([p, n]) => `${Math.round(n * 10) / 10} ${PRODUCE[p].name.toLowerCase()}`).join(', ');
+  if (kit.coins > 0) add('good', 'Swap table', `£${kit.coins.toFixed(2)} in the honesty box for ${prodList(kit.sold)}${kit.glut.length ? ` (a glut of ${PRODUCE[kit.glut[0]].name.toLowerCase()}: half price after ${5})` : ''}`, 2);
+  if (kit.unsold >= 1) add('info', 'Swap table', `${Math.round(kit.unsold)} left over came back to the kitchen`, 6);
+  if (kit.meals) add('good', 'Kitchen', `${kit.meals} of ${kit.want} meals from the plot this week`, 5);
+  const spoiled = Object.keys(kit.spoiled);
+  if (spoiled.length) add('warn', 'Kitchen', `${prodList(kit.spoiled)} went over before it was eaten: onto the compost`, 3);
+  if (Object.keys(kit.storeGone).length) add('warn', 'The store', `${prodList(kit.storeGone)} past keeping: thrown out`, 3);
+  if (kit.rotting >= 0.3) add('bad', 'The store', 'something is rotting in a sack: sort it before it spreads', 1);
+  if (crop.marrows) add('warn', 'Courgette', `${crop.marrows === 1 ? 'one' : crop.marrows} left too long turned into a marrow`, 3);
+  if (crop.stopped) add('warn', 'Picking', `${crop.stopped} plants left unpicked set seed and stopped cropping`, 3);
+  if (crop.volunteers) add('info', 'Volunteers', `${crop.volunteers} potatoes came up where tubers were missed last summer`, 4);
   lines.sort((a, b) => a.pri - b.pri);
   const wr = nextWalkround(S.week), cult = cultivation(S);
   const until = (wr - clampWeek(S.week) + 52) % 52;
   const committee = { weeks: until, beds: cult.beds, of: cult.of, need: Math.ceil(cult.of / 3) };
-  const report = { from: fromWeek, to: S.week, year: S.year, days, rain, soilT: Math.round(S.soilT * 10) / 10, spell: S.spell ? { ...S.spell } : null, lines: lines.slice(0, 7).map(({ tone, who, what }) => ({ tone, who, what })), committee };
+  const report = { page, from: fromWeek, to: S.week, year: S.year, days, rain, soilT: Math.round(S.soilT * 10) / 10, spell: S.spell ? { ...S.spell } : null, lines: lines.slice(0, 7).map(({ tone, who, what }) => ({ tone, who, what })), committee };
   S.last = report;
   S.log.push({ week: S.week, year: S.year, rain, spell: S.spell?.kind || null, t: Math.round(days.reduce((a, d) => a + d.t, 0) / 7), lines: report.lines.map((l) => `${l.who}: ${l.what}`) });
   if (S.log.length > 60) S.log.shift();

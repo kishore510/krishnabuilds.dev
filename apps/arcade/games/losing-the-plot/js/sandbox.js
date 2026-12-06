@@ -1,10 +1,14 @@
-// A ready-made midsummer plot to try phase 3's pests, protection and soil
-// on without growing a year first. Saved under its own key, so the player's
+// A ready-made midsummer plot to try the pests, protection, soil and the
+// harvest on without growing a year first. Saved under its own key, so the player's
 // own plot is never touched. Pure: no DOM.
 import { BEDS, GRID, CROPS, KIT } from './data.js';
 import { newGame, addPlant } from './plot.js';
 import { passWeek } from './week.js';
 import { rnd } from './weather.js';
+import { stageAt } from './crops.js';
+
+// growing degree days a little past a stage, so a row is ripe in week 26
+const at = (crop, st, more = 15) => stageAt(crop, st) + more;
 
 const dig = (S, b) => { for (let y = b.y0; y <= b.y1; y++) for (let x = b.x0; x <= b.x1; x++) { const c = S.cells[y * GRID.W + x]; c.state = 'dug'; c.struct = 0.55; c.seed = 0.08; c.moist = 0.6; } };
 function row(S, crop, b, yo, gdd, o = {}) {
@@ -21,21 +25,21 @@ export function newSandbox(seed = 7) {
   // the last holder's beds 1-8 dug and growing; 9 and 10 still turf
   for (const b of BEDS.slice(0, 8)) dig(S, b);
   const [b1, b2, b3, b4, b5, b6, b7, b8] = BEDS;
-  // bed 1: broad beans in flower, blackfly on the tips of one row
-  row(S, 'bean', b1, 2, 450); row(S, 'bean', b1, 4, 450).forEach((p, i) => { if (i % 2) p.aph = 0.25; });
+  // bed 1: broad beans ready to pick, and a row in flower with blackfly on the tips
+  row(S, 'bean', b1, 2, at('bean', 'ready')); row(S, 'bean', b1, 4, 450).forEach((p, i) => { if (i % 2) p.aph = 0.25; });
   // bed 2: potatoes in flower, one row earthed up, blight just starting on the other
   row(S, 'potato', b2, 2, 400, { earthed: 1 }); row(S, 'potato', b2, 5, 400).forEach((p, i) => { if (i < 2) p.blight = 0.08; });
   // bed 3: brassicas; cabbages netted, the kale not, with caterpillars
-  row(S, 'cabbage', b3, 2, 600); row(S, 'kale', b3, 5, 600).forEach((p, i) => { if (i % 2 === 0) { p.cats = 2 + (i % 3); p.hit = 0.2; } });
+  row(S, 'cabbage', b3, 2, at('cabbage', 'ready')); row(S, 'kale', b3, 5, 600).forEach((p, i) => { if (i % 2 === 0) { p.cats = 2 + (i % 3); p.hit = 0.2; } });
   // bed 4: carrots under fleece, onions beside them
   row(S, 'carrot', b4, 2, 300); row(S, 'onion', b4, 5, 500);
   // bed 5: lettuces the slugs have found, and courgettes
-  row(S, 'lettuce', b5, 2, 250).forEach((p, i) => { if (i % 3 === 0) p.hit = 0.25; });
-  row(S, 'courgette', b5, 5, 200);
+  row(S, 'lettuce', b5, 2, at('lettuce', 'ready')).forEach((p, i) => { if (i % 3 === 0) p.hit = 0.25; });
+  row(S, 'courgette', b5, 5, at('courgette', 'ready'));
   // bed 6: runners up their poles, peas on sticks
-  row(S, 'runner', b6, 2, 200); row(S, 'pea', b6, 5, 420);
+  row(S, 'runner', b6, 2, 200); row(S, 'pea', b6, 5, at('pea', 'ready'));
   // bed 7: beetroot and parsnips
-  row(S, 'beet', b7, 3, 320); row(S, 'parsnip', b7, 5, 500);
+  row(S, 'beet', b7, 3, at('beet', 'ready')); row(S, 'parsnip', b7, 5, 500);
   // bed 8: green manure resting the soil
   for (let yo = 1; yo <= 5; yo += 2) row(S, 'greenman', b8, yo, 340);
   S.covers = [{ id: S.nextId++, kind: 'net', bed: b3.id, y: b3.y0 + 2 }, { id: S.nextId++, kind: 'fleece', bed: b4.id, y: b4.y0 + 2 }];

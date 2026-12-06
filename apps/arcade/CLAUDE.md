@@ -92,7 +92,7 @@ games/coral-drift/index.html  — Coral Drift (three.js 3D scuba dive; see "Cora
 games/coral-drift/models/     — its reduced CC0 / CC-BY models and scans, a sand texture, and LICENSE.txt (credits)
 games/forest-explorer/index.html — Forest Explorer (three.js third-person 3D adventure level; see "Forest Explorer notes")
 games/forest-explorer/models/ — its reduced CC0 / CC-BY models, Poly Haven textures and sky, and LICENSE.txt (credits)
-games/losing-the-plot/next/   — the Losing the Plot allotment rebuild's unlisted, noindex preview (ES modules in js/; see "Losing the Plot allotment notes")
+games/losing-the-plot/        — Losing the Plot (canvas allotment sim, a week per visit, landscape fullscreen; index.html, style.css and ES modules in js/; see "Losing the Plot allotment notes")
 games/drumfront/              — Drumfront (canvas rhythm-command march, landscape fullscreen; index.html, style.css and ES modules in js/; see "Drumfront notes")
 src/worker.js                 — the Worker: static assets, play counts, Wildcard table routes
 src/wildcard-room.js          — Wildcard online room rules (seats, host, bots, who is sent what), tested by scripts/wildcard-room.test.mjs
@@ -1715,10 +1715,12 @@ and polish, finished the rebuild.
 
 ## Losing the Plot allotment notes
 
-Losing the Plot is being rebuilt as an allotment sim in phases
-(`docs/losing-the-plot/plan.md`; design and build notes in
-`docs/losing-the-plot/design.md`). Until it swaps in, the rebuild lives at
-`games/losing-the-plot/next/`: noindex, no GAMES entry.
+Losing the Plot (`games/losing-the-plot/`) is being rebuilt as an
+allotment sim in six phases (`docs/losing-the-plot/plan.md`; design and
+build notes in `docs/losing-the-plot/design.md`). Phases 1-3 were an
+unlisted preview at `next/`; phase 4 (1.100.0) swapped it in for the old
+farm game, and `_redirects` sends `next/` to it. It is in GAMES under
+Strategy.
 
 - **Landscape** because a plot is wide: the plan view shows all ten beds
   across, and the side view walks along a row with the soil cut away below.
@@ -1726,15 +1728,23 @@ Losing the Plot is being rebuilt as an allotment sim in phases
 - **Files (`js/`):** pure rules `data.js`, `weather.js`, `plot.js`,
   `crops.js`, `weeds.js`, `pests.js` (pests, covers, traps, wild
   corners), `soil.js` (compost bays, manure, lime, green manure,
-  rotation), `week.js`, `save.js`, `sandbox.js` (the midsummer sandbox
-  plot); drawing and input `gfx.js`, `art.js` (broad bean, couch),
+  rotation), `harvest.js` (picking, cutting, pulling, lifting, seed
+  saving, marrows, volunteers), `kitchen.js` (basket, larder, store, the
+  swap table, meals, the year page), `build.js` (second butt, lean-to,
+  cold frame, raised beds), `week.js`, `save.js`, `sandbox.js` (the
+  midsummer sandbox plot); drawing and input `gfx.js`, `art.js` (broad
+  bean, couch), `art-build.js` (structures), `ui-kitchen.js` (the Kitchen
+  tab, Build, harvest pages),
   `art-crops.js` (the other crops), `art-weeds.js` (the five other weeds),
   `art-pests.js` (pest damage, critters, covers, wild corners),
   `gardener.js`, `scenery.js`, `sideview.js`, `planview.js`, `fx.js`,
-  `audio.js`, `ui.js`, `main.js`. Phase 2 (the growing year) and phase 3
-  (pests, protection and the soil) notes are in `design.md`.
+  `audio.js`, `ui.js`, `main.js`. Notes per phase (the growing year;
+  pests, protection and the soil; the harvest and the kitchen) are in
+  `design.md`.
 - **Tools:** Look, Fork, Sow, Pull, Hoe, Can, Kit (nets, fleece, collars,
-  traps), Pick (keys 1-8); S, K and D open the Seed tin, Shed and Diary.
+  traps), Pick, Harvest (keys 1-9); S, B, K and D open the Seed tin,
+  Kitchen, Shed and Diary. The gardener is drawn at `GS` (0.78) of his
+  rig's size: hand targets taken from world positions divide by it.
 - **Storage:** `localStorage` `losingThePlotSave` (versioned, `migrate()`
   and `validate()` in `save.js`), and `losingThePlotSandbox` for the
   "Try a summer plot" sandbox, so it never touches the real plot.
@@ -1750,8 +1760,9 @@ Losing the Plot is being rebuilt as an allotment sim in phases
   `week`, `goHome`, `toScreen`, `planToScreen`, `enterSandbox`,
   `leaveSandbox`, `setKit`, `startCover` / `moveCover` / `endCover`,
   `pigeon`, `shoo`, `heapJob`, `buildCorner`, `plantJob`, `card.kitCard`,
-  `card.compostCard`, `card.wildCard` and more. Nothing in the
-  game uses it.
+  `card.compostCard`, `card.wildCard`, `harvestHand`, `ripeAt`,
+  `startLift`, `kitchenJob`, `buildIt`, `showYear` and more. Nothing in
+  the game uses it.
 - **Chrome:** `data-fullscreen="landscape"`, `data-guide="off"`, the
   upright `#rotateHint` start screen; `body.playing` and
   `kbSetChromeHidden(true)` once started.

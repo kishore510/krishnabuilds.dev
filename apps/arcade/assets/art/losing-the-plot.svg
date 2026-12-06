@@ -1,65 +1,69 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 92" width="240" height="92">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#12200f"/>
-      <stop offset="0.55" stop-color="#2a4519"/>
-      <stop offset="1" stop-color="#4a7a2e"/>
+      <stop offset="0" stop-color="#5a3a22"/>
+      <stop offset="0.55" stop-color="#6d6a34"/>
+      <stop offset="1" stop-color="#7aa04a"/>
     </linearGradient>
     <linearGradient id="soil" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#6b4a2b"/>
-      <stop offset="1" stop-color="#4a3320"/>
+      <stop offset="0" stop-color="#7a5232"/>
+      <stop offset="1" stop-color="#4a3020"/>
     </linearGradient>
     <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" stop-color="#ffe28a" stop-opacity="0.3"/>
-      <stop offset="1" stop-color="#ffe28a" stop-opacity="0"/>
+      <stop offset="0" stop-color="#ffd166" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffd166" stop-opacity="0"/>
     </radialGradient>
-    <pattern id="rows" width="12" height="9" patternUnits="userSpaceOnUse">
-      <path d="M1 7 H8" stroke="#3a2a18" stroke-opacity="0.6" stroke-width="1.2" stroke-linecap="round"/>
-    </pattern>
-    <pattern id="grass" width="14" height="12" patternUnits="userSpaceOnUse">
-      <path d="M3 9 L4 5 M5 9 L7 5.5" stroke="#7cb342" stroke-opacity="0.14" stroke-width="1" stroke-linecap="round"/>
+    <pattern id="crumb" width="14" height="10" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.1" fill="#fbf3df" fill-opacity="0.12"/>
+      <circle cx="10" cy="7" r="0.8" fill="#fbf3df" fill-opacity="0.1"/>
     </pattern>
   </defs>
   <rect width="240" height="92" fill="url(#bg)"/>
-  <rect width="240" height="92" fill="url(#grass)"/>
-  <ellipse cx="110" cy="52" rx="64" ry="36" fill="url(#glow)"/>
-  <!-- three beds -->
-  <g>
-    <rect x="64" y="50" width="34" height="34" rx="4" fill="#3a2a18"/>
-    <rect x="103" y="50" width="34" height="34" rx="4" fill="#3a2a18"/>
-    <rect x="142" y="50" width="34" height="34" rx="4" fill="#3a2a18"/>
-    <rect x="64" y="48" width="34" height="34" rx="4" fill="url(#soil)"/>
-    <rect x="103" y="48" width="34" height="34" rx="4" fill="url(#soil)"/>
-    <rect x="142" y="48" width="34" height="34" rx="4" fill="url(#soil)"/>
-    <rect x="64" y="48" width="112" height="34" fill="url(#rows)"/>
+  <!-- the soil slice, cut away like the side view -->
+  <rect y="62" width="240" height="30" fill="url(#soil)"/>
+  <rect y="62" width="240" height="30" fill="url(#crumb)"/>
+  <path d="M0 62 H240" stroke="#2b1a10" stroke-width="2"/>
+  <ellipse cx="120" cy="44" rx="66" ry="34" fill="url(#glow)"/>
+  <!-- a row of carrots at the edges: feathery tops, orange shoulders -->
+  <g stroke="#2b1a10" stroke-width="1.2" stroke-linejoin="round">
+    <path d="M22 62 L18 48 M22 62 L24 46 M22 62 L29 50" fill="none" stroke="#5f8a34" stroke-width="2"/>
+    <path d="M19 62 Q22 82 23 84 Q25 80 26 62Z" fill="#e2753a"/>
+    <path d="M44 62 L40 50 M44 62 L46 47 M44 62 L50 51" fill="none" stroke="#5f8a34" stroke-width="2"/>
+    <path d="M41 62 Q44 80 45 82 Q47 78 48 62Z" fill="#e2753a"/>
+    <path d="M200 62 L196 49 M200 62 L202 46 M200 62 L207 50" fill="none" stroke="#5f8a34" stroke-width="2"/>
+    <path d="M197 62 Q200 81 201 83 Q203 79 204 62Z" fill="#e2753a"/>
+    <path d="M222 62 L218 50 M222 62 L224 48 M222 62 L229 52" fill="none" stroke="#5f8a34" stroke-width="2"/>
+    <path d="M219 62 Q222 79 223 81 Q225 77 226 62Z" fill="#e2753a"/>
   </g>
-  <!-- lettuce -->
-  <g transform="translate(81 66)">
-    <circle r="11" fill="#4a7a2e"/>
-    <path d="M-9 0 Q-6 -10 0 -11 Q6 -10 9 0 Q5 -4 0 -4 Q-5 -4 -9 0Z" fill="#7cb342"/>
-    <circle r="4.5" fill="#a8d86a"/>
+  <!-- the fork, pushed in -->
+  <g stroke="#2b1a10" stroke-linecap="round">
+    <path d="M74 20 L84 62" stroke-width="5"/>
+    <path d="M74 20 L84 62" stroke="#c9935a" stroke-width="3"/>
+    <path d="M69 17 H80" stroke-width="5"/>
+    <path d="M69 17 H80" stroke="#c9935a" stroke-width="3"/>
+    <path d="M78 60 L90 57 M80 61 L83 76 M84 60 L87 75 M88 59 L91 74" stroke="#b9bcc0" stroke-width="2.4"/>
   </g>
-  <!-- tomato plant -->
-  <g transform="translate(120 66)">
-    <path d="M0 12 V-10 M0 -2 L-7 -8 M0 4 L7 -3" stroke="#4a7a2e" stroke-width="2.4" stroke-linecap="round"/>
-    <path d="M-7 -8 Q-12 -12 -9 -15 Q-5 -13 -7 -8Z M7 -3 Q12 -7 11 -10 Q6 -9 7 -3Z M0 -10 Q-3 -15 0 -18 Q3 -15 0 -10Z" fill="#7cb342"/>
-    <circle cx="-6" cy="-2" r="4.2" fill="#ff6b5e"/><circle cx="6" cy="4" r="4.5" fill="#e8891a"/><circle cx="-3" cy="8" r="3.6" fill="#ff6b5e"/>
+  <!-- a carrot coming up, long and whole -->
+  <g stroke="#2b1a10" stroke-width="1.6" stroke-linejoin="round">
+    <path d="M118 30 L110 12 M118 30 L117 8 M118 30 L127 11 M118 30 L131 20" fill="none" stroke="#2b1a10" stroke-width="4" stroke-linecap="round"/>
+    <path d="M118 30 L110 12 M118 30 L117 8 M118 30 L127 11 M118 30 L131 20" fill="none" stroke="#6f9a3f" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M112 30 Q113 58 119 76 Q123 58 124 30 Q118 27 112 30Z" fill="#e2753a"/>
+    <path d="M115 38 H121 M116 48 H121 M117 58 H121" fill="none" stroke="#b9541f" stroke-width="1"/>
+    <path d="M114 33 Q115 46 117 55" fill="none" stroke="#f3a06a" stroke-width="1.6" stroke-linecap="round"/>
   </g>
-  <!-- pumpkin -->
-  <g transform="translate(159 70)">
-    <path d="M2 -9 Q6 -14 10 -12" fill="none" stroke="#4a7a2e" stroke-width="2" stroke-linecap="round"/>
-    <ellipse rx="12" ry="9" fill="#e07a1a"/>
-    <ellipse rx="5" ry="9" fill="none" stroke="#7a4a10" stroke-opacity="0.5" stroke-width="1.4"/>
-    <path d="M0 -9 V9" stroke="#7a4a10" stroke-opacity="0.5" stroke-width="1.2"/>
-    <rect x="-1.5" y="-12" width="3" height="4" rx="1" fill="#5b3d22"/>
+  <path d="M116 62 Q119 66 122 62" fill="none" stroke="#2b1a10" stroke-width="1.4"/>
+  <!-- the basket of the day's harvest -->
+  <ellipse cx="152" cy="86" rx="22" ry="3.5" fill="#2b1a10" fill-opacity="0.3"/>
+  <g stroke="#2b1a10" stroke-width="1.6" stroke-linejoin="round">
+    <path d="M136 56 Q152 34 168 56" fill="none" stroke="#2b1a10" stroke-width="4.4"/>
+    <path d="M136 56 Q152 34 168 56" fill="none" stroke="#d9a85a" stroke-width="2.4"/>
+    <circle cx="144" cy="56" r="6" fill="#d9b98a"/>
+    <circle cx="155" cy="53" r="6.5" fill="#a83a5a"/>
+    <path d="M155 47 L153 41 M155 47 L158 41" fill="none" stroke="#5f8a34" stroke-width="1.8"/>
+    <path d="M160 57 Q168 48 172 54 Q168 60 160 57Z" fill="#7d9b6a"/>
+    <path d="M133 58 H171 L167 84 H137Z" fill="#d9a85a"/>
+    <path d="M135 66 H169 M136 74 H168" fill="none" stroke="#a8743f" stroke-width="1.4"/>
+    <path d="M141 59 L142 83 M152 59 V83 M163 59 L162 83" fill="none" stroke="#a8743f" stroke-width="1.2"/>
   </g>
-  <!-- coins: the sale -->
-  <g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-weight="800" font-size="9" text-anchor="middle">
-    <circle cx="80" cy="38" r="8" fill="#a8791e"/>
-    <circle cx="80" cy="36.5" r="8" fill="#ffe28a"/>
-    <circle cx="80" cy="36.5" r="5.5" fill="none" stroke="#e8b44a" stroke-width="1.2"/>
-    <text x="80" y="39.8" fill="#7a4a10">$</text>
-    <circle cx="95" cy="33" r="5" fill="#ffe28a" fill-opacity="0.75"/>
-    <path d="M80 24 V20 M71 28 L68 25 M89 28 L92 25" stroke="#ffe28a" stroke-width="1.4" stroke-linecap="round"/>
-  </g>
+  <path d="M139 60 H150" stroke="#fbf3df" stroke-opacity="0.6" stroke-width="1.6" stroke-linecap="round"/>
 </svg>

@@ -111,7 +111,7 @@ TOPS.pea = (c, p, o) => {
       const fx = x - side * 5, fy = y - 2;
       ell(c, fx, fy, 5, 4, '#fbf7ee', 1.1, side * 0.4); ell(c, fx - side * 3.4, fy + 1.5, 3, 2.6, '#f2eedc', 1, side * 0.4);
     }
-    if (si >= 6 && i > n * 0.3 && i <= podTop && (i + p.v) % 3 !== 1) { // pods hang from the axils
+    if (si >= 6 && i > n * 0.3 && i <= podTop && (p.bare ? (i + p.v) % 3 === 0 : (i + p.v) % 3 !== 1)) { // pods hang from the axils
       const plump = si === 6 ? 0.6 + 0.4 * t : 1.1, L = (7 + 4 * plump) * U;
       c.save(); c.translate(x - side * 2, y + 2); c.rotate(side > 0 ? Math.PI / 2 + 0.5 : Math.PI / 2 - 0.5);
       c.beginPath(); c.moveTo(0, 0); c.bezierCurveTo(L * 0.2, -4.4 * plump, L * 0.8, -4.6 * plump, L, 0); c.bezierCurveTo(L * 0.8, 3.4 * plump, L * 0.2, 3.6 * plump, 0, 0);
@@ -158,7 +158,7 @@ TOPS.runner = (c, p, o) => {
       // scarlet flower sprays; pods take their place
       const fx = x - side * 10, fy = y - 4;
       if (si === 5 || (si === 6 && i > n * 0.6)) for (let j = 0; j < 4; j++) ell(c, fx - side * j * 3, fy - j * 4, 2.6, 2.2, j % 2 ? '#e2412e' : '#d8543a', 1);
-      else if (si >= 6) {
+      else if (si >= 6 && !(p.bare && (i + p.v) % 2)) {
         const L = (si === 6 ? 18 : 15) * U * (0.85 + hash(p.v * 3 + i) * 0.3);
         c.save(); c.translate(fx, fy); c.rotate(Math.PI / 2 + side * 0.12);
         c.beginPath(); c.moveTo(0, -1.8); c.lineTo(L, -2.2); c.quadraticCurveTo(L + 3, 0, L - 1, 2.4); c.lineTo(0, 2); c.closePath();
@@ -447,7 +447,7 @@ TOPS.courgette = (c, p, o) => {
   }
   if (si >= indexOfStage('courgette', 'ready')) {
     // if nobody picks them they swell into marrows
-    const big = clamp((p.gdd - k.stages.find((s) => s.id === 'ready').at) / 300, 0, 1), L = (16 + 20 * big) * U, R = (2.2 + 3.2 * big) * U;
+    const big = p.marrow ? 1 : p.bare ? 0 : clamp((p.gdd - k.stages.find((s) => s.id === 'ready').at) / 300, 0, 1), L = (16 + 20 * big) * U, R = (2.2 + 3.2 * big) * U;
     c.save(); c.translate(6, -4); c.rotate(0.12);
     c.beginPath(); c.ellipse(L / 2, 0, L / 2, R, 0, 0, TAU); c.fillStyle = big > 0.5 ? '#5f8a3a' : '#3f6b2a'; c.fill(); stroke(c, 1.4);
     for (let i = 0; i < 4; i++) { c.beginPath(); c.moveTo(L * 0.1, -R * 0.5 + i * R * 0.33); c.lineTo(L * 0.9, -R * 0.5 + i * R * 0.33); stroke(c, 0.6, big > 0.5 ? '#9ab86a' : '#5f8a4a'); }

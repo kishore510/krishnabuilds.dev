@@ -9,6 +9,7 @@ import { V, OUT, ell, stroke, clamp, hash, mix, canvas, text, rrect, pin } from 
 import { stageIndex, heightOf, indexOfStage } from './crops.js';
 import { bedState } from './plot.js';
 import { seasonOf } from './weather.js';
+import { structsAbove, raisedAbove } from './art-build.js';
 
 export const PU = 16, MARGIN = 26; // plan units per cell, and the margin round the plot
 export const MAP_W = GRID.W * PU + MARGIN * 2, MAP_H = GRID.H * PU + MARGIN * 2;
@@ -57,6 +58,7 @@ function paint(S, k) {
   for (const b of BEDS) {
     for (let y = b.y0; y <= b.y1; y++) for (let x = b.x0; x <= b.x1; x++) cellTop(c, S.cells[y * GRID.W + x], x, y, winter);
     c.beginPath(); c.rect(b.x0 * PU, b.y0 * PU, (b.x1 - b.x0 + 1) * PU, (b.y1 - b.y0 + 1) * PU); stroke(c, 2);
+    if (S.raised?.includes(b.id)) raisedAbove(c, b, PU);
   }
   // drills
   for (const d of S.drills) { c.beginPath(); c.moveTo(d.x0 * PU, (d.y + 0.5) * PU); c.lineTo(d.x1 * PU, (d.y + 0.5) * PU); stroke(c, 2.2, '#4a3020'); }
@@ -70,6 +72,7 @@ function paint(S, k) {
   for (const cv of S.covers || []) { const b = BEDS.find((q) => q.id === cv.bed); coverAbove(c, b.x0 * PU, cv.y * PU, (b.x1 - b.x0 + 1) * PU, PU, cv.kind); }
   // the shed, butt, compost and perennials
   for (const f of FEATURES) feature(c, f, S, season);
+  structsAbove(c, S, PU);
   // the wild corners, built or waiting
   for (const id of WILD_ORDER) {
     const w = WILD[id], x = w.x0 * PU, y = w.y0 * PU, ww = (w.x1 - w.x0 + 1) * PU, hh = (w.y1 - w.y0 + 1) * PU;

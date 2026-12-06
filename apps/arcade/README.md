@@ -58,7 +58,7 @@ array is the source of truth. As of 1.79.0, by category, oldest first:
 **Strategy** (7)
 
 - **Plot Defender** (`games/plot-defender/`, 2026-07-09): Pests are stealing your veg. Plant garden helpers, knock out the thieves and win ribbons at the show.
-- **Losing the Plot** (`games/losing-the-plot/`, 2026-07-11): Grow it, sell it, restock — run a real farm economy. Easy or Hard.
+- **Losing the Plot** (`games/losing-the-plot/`, 2026-07-11, rebuilt as an allotment sim 2026-12-06): Take on an overgrown allotment a year at a time: dig and sow it, fight off the slugs and the couch grass, then pick, store and swap your harvest.
 - **Trebuchet** (`games/trebuchet/`, 2026-07-11, rebuilt 2026-12-03): Read the host's plan, give your orders and hold the keep till dawn, one turn at a time.
 - **Salvo** (`games/salvo/`, 2026-07-11): Freely rearrange your fleet, then the enemy board takes over the screen. A CPU that actually targets back.
 - **Castle Hold** (`games/castle-hold/`, 2026-07-12): Seven nights under siege: man the walls, shove the ladders, rain volleys, build the keep. Rebuilt 2026-12-03.

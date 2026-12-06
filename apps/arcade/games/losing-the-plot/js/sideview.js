@@ -8,7 +8,8 @@ import { U, BU, CU, couchShoot, rhizome } from './art.js';
 import { cropTop, cropRoots, BOX, ROOTBOX } from './art-crops.js';
 import { weedTop, weedRoots, WBOX } from './art-weeds.js';
 import { farLayer, shed, butt, compost, perennial } from './scenery.js';
-import { drawGardener } from './gardener.js';
+import { structsSide, raisedSide } from './art-build.js';
+import { drawGardener, GS } from './gardener.js';
 import { stageIndex, heightOf } from './crops.js';
 import { seasonOf, clampWeek } from './weather.js';
 import { pestSkin, rootSkin, bugsOn, slug, cover, trap, pondSide, logsSide, flowersSide, hoverfly, butterfly, pigeon } from './art-pests.js';
@@ -54,7 +55,7 @@ function sprite(key, w, h, ox, oy, draw) {
 }
 export function clearSprites() { sprites.clear(); }
 const q4 = (v) => Math.round((v || 0) * 5);
-const topKey = (p, droop) => `t|${p.crop}|${Math.round(p.gdd / 12)}|${p.v % 8}|${p.nip ? 1 : 0}|${p.bolt ? 1 : 0}|${droop}|${q4(p.hit)}${q4(p.blight)}${q4(p.mildew)}|${p.cut ? 1 : 0}${p.earthed || 0}${p.sup === 0 ? 0 : 1}`;
+const topKey = (p, droop) => `t|${p.crop}|${Math.round(p.gdd / 12)}|${p.v % 8}|${p.nip ? 1 : 0}|${p.bolt ? 1 : 0}|${droop}|${q4(p.hit)}${q4(p.blight)}${q4(p.mildew)}|${p.cut ? 1 : 0}${p.earthed || 0}${p.sup === 0 ? 0 : 1}${p.bare ? 1 : 0}${p.marrow ? 1 : 0}`;
 const rootKey = (p) => `r|${p.crop}|${Math.round(p.gdd / 12)}|${p.v % 8}|${p.bolt ? 1 : 0}|${q4(p.fly)}${p.club ? 1 : 0}${p.tuberRot ? 1 : 0}`;
 // a climber with nothing to climb sprawls along the ground
 const sprawls = (p) => p.sup === 0 && CROPS[p.crop].support && stageIndex(p) >= 3;
@@ -201,11 +202,12 @@ export function drawSide(c, A) {
   c.fillStyle = P.turfSoil; c.fillRect(-2000, 0, 2000, 2000); c.fillRect(PLOT_W, 0, 2000, 2000);
   c.fillStyle = winter ? '#8a9a52' : P.grass; c.fillRect(-2000, -6, 2000, 8); c.fillRect(PLOT_W, -6, 2000, 8);
   // the plot's own big things behind the slice
-  if (y <= 8) { shed(c, 1 * CU, 6 * CU - 20); butt(c, 6.8 * CU, S.butt); }
+  if (y <= 8) { structsSide(c, S, CU); shed(c, 1 * CU, 6 * CU - 20); butt(c, 6.8 * CU, S.butt); if (S.built?.butt2) butt(c, 7.65 * CU, S.butt); }
   else compost(c, 1 * CU, 7 * CU, A.t);
   for (let x = 45; x <= 49; x += 2) perennial(c, x * CU + CU * 0.5, y <= 8 ? 'rhubarb' : 'currant', season);
   const bottom = (V.h - SV.gy) / z + 10;
   drawSoil(c, S, y, cx0, cx1, bottom);
+  for (const id of S.raised || []) { const b = BEDS[id - 1]; if (y >= b.y0 && y <= b.y1) raisedSide(c, b, CU); }
   if (S.wild?.pond && y >= WILD.pond.y0 && y <= WILD.pond.y1) pondSide(c, WILD.pond.x0 * CU, (WILD.pond.x1 + 1) * CU, A.t, S.wild.frogs, V.calm, winter);
   // worms below
   for (const w of A.worms) if (w.x > wx0 - 50 && w.x < wx1 + 50) worm(c, w, A.t);
@@ -323,13 +325,13 @@ function hoe(c, J, t) {
   c.save(); c.translate(x, d);
   c.beginPath(); c.moveTo(-14 * J.face, 0); c.lineTo(10 * J.face, 0); stroke(c, 5, OUT); stroke(c, 3, '#b9bcc0');
   c.beginPath(); c.moveTo(-14 * J.face, 0); c.lineTo(-18 * J.face, -10); c.moveTo(10 * J.face, 0); c.lineTo(14 * J.face, -10); stroke(c, 3, OUT);
-  c.rotate(a); c.beginPath(); c.moveTo(0, -10); c.lineTo(0, -190); stroke(c, 7, OUT); stroke(c, 4.4, P.wood);
+  c.rotate(a); c.beginPath(); c.moveTo(0, -10); c.lineTo(0, -190 * GS); stroke(c, 7, OUT); stroke(c, 4.4, P.wood);
   c.restore();
 }
 // the watering can at the hand, tipped to pour while the finger is down
 function can(c, J, t) {
-  const x = J.x * CU, y = -70, tip = J.pouring ? 0.55 : 0.1;
-  c.save(); c.translate(x - 34 * J.face, y); c.scale(J.face, 1); c.rotate(tip);
+  const x = J.x * CU, y = -70 * GS, tip = J.pouring ? 0.55 : 0.1;
+  c.save(); c.translate(x - 34 * J.face * GS, y); c.scale(J.face * GS, GS); c.rotate(tip);
   c.beginPath(); c.rect(-24, -18, 40, 34); c.fillStyle = '#4f8a6a'; c.fill(); stroke(c, 2);
   c.beginPath(); c.moveTo(14, 8); c.lineTo(42, -12); stroke(c, 6, OUT); stroke(c, 3.4, '#4f8a6a');
   ell(c, 43, -13, 5, 4, '#6aa080', 1.6);
@@ -361,24 +363,26 @@ export function fork(c, J) {
     for (let i = 0; i < 5; i++) ell(c, -16 + i * 8, 4 + hash(i) * 10, 2.4, 1.8, '#b98a5a');
     if (J.turf) { c.save(); c.translate(0, -8); c.beginPath(); for (let i = 0; i < 10; i++) { c.moveTo(-22 + i * 4.6, 0); c.lineTo(-22 + i * 4.6 + (hash(i) - 0.5) * 6, -8 - hash(i * 3) * 6); } stroke(c, 1.6, '#8a9a52'); c.restore(); }
     if (J.couch) { c.beginPath(); c.moveTo(-20, 8); c.quadraticCurveTo(0, 2, 24, 10); stroke(c, 3.4, OUT); stroke(c, 1.8, P.root); }
+    // a lift: the tubers tumble out of the clod (fewer if the fork went in far off)
+    if (J.lift) { const near = Math.abs(J.x - J.lift.x), n = near > 0.55 ? 2 : 4; for (let i = 0; i < n; i++) ell(c, -16 + i * 10, -10 + hash(i * 7) * 8, 6.5, 5.2, near < 0.18 && i === 1 ? '#c98a5a' : '#e2c896', 1.5, i * 0.7); }
     c.restore();
   }
   // tines and shaft
   c.beginPath(); for (const dx of [-12, -4, 4, 12]) { c.moveTo(dx, dIn); c.lineTo(dx * 0.9, -6); } stroke(c, 3.6, OUT); stroke(c, 2, '#b9bcc0');
   c.beginPath(); c.moveTo(-13, -6); c.quadraticCurveTo(0, -14, 13, -6); stroke(c, 4, OUT); stroke(c, 2.4, '#9a9ea4');
-  c.beginPath(); c.moveTo(0, -12); c.lineTo(0, -150 + dIn); stroke(c, 7, OUT); stroke(c, 4.4, P.wood);
-  c.beginPath(); c.ellipse(0, -160 + dIn, 10, 8, 0, 0, Math.PI * 2); stroke(c, 6, OUT); stroke(c, 3.4, P.woodDk);
+  c.beginPath(); c.moveTo(0, -12); c.lineTo(0, -150 * GS + dIn); stroke(c, 7, OUT); stroke(c, 4.4, P.wood);
+  c.beginPath(); c.ellipse(0, -160 * GS + dIn, 10 * GS, 8 * GS, 0, 0, Math.PI * 2); stroke(c, 6, OUT); stroke(c, 3.4, P.woodDk);
   c.restore();
 }
 export function forkGrip(J) {
   // the D handle and the shaft, in world coords, where the gardener holds it
   const a = -J.lever * 0.6 * J.face, x = J.x * CU, dIn = J.depth * 28 * BU * 0.55;
   const at = (l) => [x + Math.sin(-a) * -l, -Math.cos(a) * l];
-  return { top: at(160 - dIn), mid: at(112 - dIn) };
+  return { top: at(160 * GS - dIn), mid: at(112 * GS - dIn) };
 }
 // a hand gripping the tuft, the coat cuff above it
 function hand(c, x, y, J) {
-  c.save(); c.translate(x, y);
+  c.save(); c.translate(x, y); c.scale(GS, GS);
   c.beginPath(); c.rect(-11, -40, 22, 22); c.fillStyle = '#d99a2b'; c.fill(); stroke(c, 2);
   ell(c, 0, -8, 12, 12, '#e8b48f', 2);
   c.beginPath(); for (let i = 0; i < 4; i++) { c.moveTo(-8 + i * 5, -2); c.quadraticCurveTo(-8 + i * 5, 6, -5 + i * 5, 4); } stroke(c, 1.4);
@@ -386,7 +390,7 @@ function hand(c, x, y, J) {
   c.restore();
 }
 function seedHand(c, x, y, t) {
-  c.save(); c.translate(x, y + Math.sin(t * 9) * 1.5);
+  c.save(); c.translate(x, y + Math.sin(t * 9) * 1.5); c.scale(GS, GS);
   c.beginPath(); c.rect(-10, -34, 20, 20); c.fillStyle = '#d99a2b'; c.fill(); stroke(c, 2);
   ell(c, 0, -6, 11, 9, '#e8b48f', 2);
   ell(c, 2, 2, 2.6, 2, '#c9b98a', 1);

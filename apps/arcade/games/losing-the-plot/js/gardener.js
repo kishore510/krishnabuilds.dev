@@ -4,6 +4,9 @@
 // Poses blend, the walk is procedural, and the hands can be sent to a tool.
 import { OUT, ell, stroke, lerp, clamp } from './gfx.js';
 
+// GS: the gardener (and the tools in hand) drawn at this scale, so the
+// figure sits smaller beside the plants and leaves the screen to the plot
+export const GS = 0.78;
 const L = { thigh: 40, shin: 40, torso: 66, neck: 6, head: 17, upper: 32, fore: 30 };
 const COL = { coat: '#d99a2b', coatDk: '#b97e1f', trousers: '#3b4f6b', boot: '#3f6b3a', skin: '#e8b48f', cap: '#3f6f9a', capDk: '#2f5577', hair: '#5a3a24' };
 
@@ -50,7 +53,7 @@ function ik(ax, ay, tx, ty, a, b, bend) {
 export function drawGardener(c, g) {
   C = c;
   const p = g.pose, f = g.face;
-  c.save(); c.translate(g.x, 0); c.scale(f, 1);
+  c.save(); c.translate(g.x, 0); c.scale(f * GS, GS);
   const breathe = Math.sin(g.t * 2.2) * 1.2;
   const hip = [p.px, -p.ph];
   const sh = [hip[0] + Math.sin(p.lean) * L.torso, hip[1] - Math.cos(p.lean) * (L.torso + breathe * 0.4)];

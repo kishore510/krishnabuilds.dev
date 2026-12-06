@@ -173,9 +173,17 @@ export const FAMILIES = ['Legumes', 'Brassicas', 'Roots', 'Onions', 'Potatoes', 
 export const VARIETIES = {
   sarpo: { crop: 'potato', variety: 'Sarpo Mira', resist: 'blight', price: 4.8, packet: 10, note: 'Blight-resistant: the leaves stay green in a wet summer.' },
   flyaway: { crop: 'carrot', variety: 'Flyaway', resist: 'fly', price: 2.6, packet: 500, note: 'Carrot fly finds it less tasty: far fewer tunnels.' },
+  // seed you saved yourself (phase 4): never sold, a little more vigour, as
+  // seed saved year after year gets used to its own plot
+  bean14: { crop: 'bean', variety: 'Plot 14 Longpod', saved: true, vigour: 1.06, note: 'Saved from your own beans: used to this soil.' },
+  pea14: { crop: 'pea', variety: 'Plot 14 pea', saved: true, vigour: 1.06, note: 'Saved from your own peas: used to this soil.' },
+  runner14: { crop: 'runner', variety: 'Plot 14 Scarlet', saved: true, vigour: 1.06, note: 'Saved from your own runners: used to this soil.' },
+  lettuce14: { crop: 'lettuce', variety: 'Plot 14 Gem', saved: true, vigour: 1.06, note: 'Saved from a lettuce you let flower: used to this soil.' },
 };
 export const seedCrop = (id) => (VARIETIES[id] ? VARIETIES[id].crop : id);
-export const SEED_IDS = ['bean', 'pea', 'runner', 'kale', 'cabbage', 'carrot', 'flyaway', 'parsnip', 'beet', 'onion', 'potato', 'sarpo', 'courgette', 'lettuce', 'greenman'];
+export const SEED_IDS = ['bean', 'pea', 'runner', 'kale', 'cabbage', 'carrot', 'flyaway', 'parsnip', 'beet', 'onion', 'potato', 'sarpo', 'courgette', 'lettuce', 'greenman', 'bean14', 'pea14', 'runner14', 'lettuce14'];
+// the saved variety each seed crop's seed goes into
+export const SAVED_ID = { bean: 'bean14', pea: 'pea14', runner: 'runner14', lettuce: 'lettuce14' };
 
 // ---------- weeds ----------
 // Annuals come up from the seed bank in bare, disturbed soil, flower and set
@@ -334,6 +342,73 @@ export const JOBS = {
   walkPerM: 0.2, // daylight minutes per metre
 };
 export const WALKROUNDS = [13, 26, 39, 52];
+
+// ---------- the harvest (phase 4) ----------
+// How each crop comes in. `how`: pick (pods, leaves or fruit, again and
+// again), cut (a head, once), pull (a root, by hand), fork (potatoes, lifted
+// with the fork). `per`: produce from one plant (a pick, for pickers) at its
+// best. `young`: the stage it can first be taken small, at `youngF` of the
+// size. `hold`: degree days a pick takes off, so a picked plant keeps
+// cropping. `seed`: seeds saved from one plant left to go over. `snaps`: a
+// long root that breaks if pulled fast from firm soil.
+export const HARVEST = {
+  bean: { how: 'pick', per: 0.22, young: 'pods', youngF: 0.5, hold: 45, seed: 8 },
+  pea: { how: 'pick', per: 0.045, young: 'pods', youngF: 0.5, hold: 35, seed: 20 },
+  runner: { how: 'pick', per: 0.22, hold: 60, seed: 8 },
+  kale: { how: 'pick', per: 0.35, hold: 0 },
+  courgette: { how: 'pick', per: 1, hold: 25 },
+  cabbage: { how: 'cut', per: 1 },
+  lettuce: { how: 'cut', per: 1, young: 'growing', youngF: 0.5, seed: 150 },
+  carrot: { how: 'pull', per: 0.13, young: 'growing', youngF: 0.45, snaps: 0.8 },
+  parsnip: { how: 'pull', per: 0.3, young: 'growing', youngF: 0.45, snaps: 0.6, steady: true },
+  beet: { how: 'pull', per: 0.2, young: 'growing', youngF: 0.5 },
+  onion: { how: 'pull', per: 0.12, young: 'growing', youngF: 0.5 },
+  potato: { how: 'fork', per: 0.7, young: 'flowering', youngF: 0.6 },
+};
+// What the kitchen does with it. `unit` is about a meal's worth. `fresh`:
+// weeks it keeps in the kitchen before it goes over (onto the compost).
+// `store`: how it keeps longer (a sack, a plait, a box of sand, cured on a
+// shelf), `keeps` weeks in store, `cure` weeks drying first. `price`: what
+// the honesty box gives for one at the gate's swap table.
+export const PRODUCE = {
+  bean: { name: 'Broad beans', unit: 'bag', of: '500 g of pods', fresh: 1, price: 1.5, col: '#7d9b6a' },
+  pea: { name: 'Peas', unit: 'bag', of: '500 g of pods', fresh: 1, price: 1.6, col: '#86b05a' },
+  runner: { name: 'Runner beans', unit: 'bag', of: '500 g', fresh: 1, price: 1.2, col: '#6f9a48' },
+  kale: { name: 'Kale', unit: 'bunch', of: 'a bunch of leaves', fresh: 1, price: 1, col: '#5d8a7a' },
+  cabbage: { name: 'Cabbage', unit: 'head', of: 'a heart', fresh: 3, price: 1, col: '#9cc0a8' },
+  carrot: { name: 'Carrots', unit: 'bunch', of: 'eight roots', fresh: 2, store: 'box', keeps: 16, price: 1, col: '#e2753a' },
+  parsnip: { name: 'Parsnips', unit: 'kg', of: 'a kilo', fresh: 3, store: 'box', keeps: 16, price: 1, col: '#efe0bd' },
+  beet: { name: 'Beetroot', unit: 'bunch', of: 'five roots', fresh: 3, store: 'box', keeps: 14, price: 1, col: '#a83a5a' },
+  onion: { name: 'Onions', unit: 'kg', of: 'a kilo', fresh: 3, store: 'plait', keeps: 30, cure: 2, price: 1.2, col: '#c9a24a' },
+  potato: { name: 'Potatoes', unit: 'kg', of: 'a kilo', fresh: 3, store: 'sack', keeps: 26, price: 0.8, col: '#d9b98a' },
+  newpot: { name: 'New potatoes', unit: 'kg', of: 'a kilo, skins still soft', fresh: 2, price: 1.2, col: '#e8cfa0' },
+  courgette: { name: 'Courgettes', unit: 'courgette', of: 'one', fresh: 1, price: 0.6, col: '#3f7a3a' },
+  marrow: { name: 'Marrows', unit: 'marrow', of: 'one', fresh: 4, store: 'shelf', keeps: 12, cure: 2, price: 1, col: '#5f8a3a' },
+  lettuce: { name: 'Lettuce', unit: 'head', of: 'a head', fresh: 1, price: 0.8, col: '#9cc061' },
+};
+export const PRODUCE_ORDER = ['bean', 'pea', 'runner', 'kale', 'cabbage', 'carrot', 'parsnip', 'beet', 'onion', 'newpot', 'potato', 'courgette', 'marrow', 'lettuce'];
+export const STORE_HOW = { sack: 'in hessian sacks', plait: 'plaited and hung', box: 'in a box of damp sand', shelf: 'cured on a shelf' };
+// the household: meals a week it would like from the plot, no more than
+// `same` of one thing
+export const HOUSE = { want: 5, same: 2 };
+// the gate's swap table: plot-holders take what they like and drop coins in
+// the honesty box. After `glut` of one thing in a week the rest go at half.
+export const SWAP = { glut: 5, glutF: 0.5, demand: [6, 12] };
+// room in the store, in units: the shed's back wall, more with the lean-to
+export const STORE = { shed: 16, leanto: 30, rot: 0.2, sort: { day: 10, energy: 3 } };
+export const HARVEST_JOBS = { pick: { day: 0.6, energy: 0.2 }, cut: { day: 0.8, energy: 0.3 }, pull: { day: 0.8, energy: 0.5 }, fork: { day: 2.5, energy: 3 }, seed: { day: 1.5, energy: 0.3 }, store: { day: 3, energy: 1 } };
+
+// ---------- structures to build (phase 4) ----------
+// Each is bought, then a morning's work. Raised edging is per bed.
+export const STRUCT = {
+  butt2: { name: 'Second water butt', price: 20, day: 25, energy: 10, x0: 7, y0: 4, x1: 7, y1: 5, note: 'Another 200 litres off the shed roof: the dry spells last longer before the trough.' },
+  leanto: { name: 'Shed lean-to', price: 30, day: 90, energy: 40, x0: 6, y0: 1, x1: 8, y1: 2, note: 'A roof off the side of the shed: room to store 30 more, and its gutter fills the butts faster.' },
+  frame: { name: 'Cold frame', price: 35, day: 40, energy: 15, x0: 6, y0: 6, x1: 8, y1: 7, note: 'A glass box by the shed: room for a third tray, and seedlings harden off in it, so they never sulk when planted out.' },
+  raised: { name: 'Raised bed edging', price: 12, day: 45, energy: 25, perBed: true, note: 'Boards round a bed: it drains and warms quicker in spring, and is never trodden on.' },
+};
+export const STRUCT_ORDER = ['butt2', 'leanto', 'frame', 'raised'];
+export const RAISED = { warm: 1.2, drain: 0.15, struct: 0.45 };
+export const LEANTO_ROOF = 3; // litres into the butts per mm of rain
 
 // ---------- the palette (see design.md, Style guide) ----------
 export const P = {
