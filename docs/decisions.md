@@ -597,7 +597,7 @@ to rebuild it, like Safari Rescue, in six phases
 deployed. Phases 1-3 ship to a noindex preview at
 `/games/losing-the-plot/next/`; phase 4 swaps it in. To stay apart from
 Safari Rescue (a park map in real time) and Plot Defender (pests on a
-path, the village show), it is side-on with the soil cut away, played one
+path, the village show), it has a plan view of the whole plot and a side view of a row with the soil cut away, is played one
 visit at a time with the week passing between visits, with jobs done by
 hand, and the allotment committee's inspections as the stakes (the
 title). Same multi-file layout, the simulation in pure modules tested

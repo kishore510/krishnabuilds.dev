@@ -71,11 +71,17 @@ These are the owner's rules for this project. Every phase follows them.
 
 ## What makes it its own game
 
-- **Side-on, with the soil cut away.** The plot is drawn side-on, like a
-  cross-section: plants above the line, roots, tubers, worms and slugs'
-  hiding places below it. You see a carrot swell, a potato set tubers,
-  and bindweed's white roots creeping under the path. No other arcade
-  game shows what happens under the ground.
+- **Two views: the plan and the row.** From above, the **plan view**
+  shows the whole plot at once: beds, paths, shed, compost, pond and
+  perennials, what is in every bed and where the problems are. It is
+  where you lay out beds, plan rotation and do bed-wide jobs (water a
+  bed, net it, hoe it). Tap a row and **Side view** drops into it, drawn
+  side-on with the soil cut away: plants above the line, roots, tubers,
+  worms and slugs' hiding places below it. You see a carrot swell, a
+  potato set tubers, and bindweed's white roots creeping under the path.
+  Hand jobs (sowing a drill, thinning, pulling a weed, lifting potatoes)
+  happen there. No other arcade game shows what happens under the
+  ground, and the plan view keeps the side view from hiding the plot.
 - **Visits, not a clock.** You play one visit to the plot at a time (a
   weekend morning). A visit has limited daylight and energy, so you
   choose what matters most today. When you go home, the week passes: the
@@ -124,7 +130,14 @@ These are the owner's rules for this project. Every phase follows them.
 Phone landscape, 915 x 412. The style the game should hit, drawn for the
 plan (2026-12-06); phase 1 refines them in the design doc.
 
-A visit in early March: beans sown in autumn, a bed dug and being sown,
+The plan view in early June: the whole plot from above, ten beds in a
+rotation, the shed, water butts, pond and three compost bays, perennials
+at the far end, problem pins, and a row selected with its Side view
+button.
+
+![The plot from above](mockups/layout-phone.png)
+
+The side view, a visit in early March: beans sown in autumn, a bed dug and being sown,
 last year's weeds with their roots showing, the tool rail, and the card
 for the seed being sown.
 
@@ -139,7 +152,8 @@ Going home: the week passes, and the next visit opens on what happened.
 
 ![While you were away](mockups/week-phone.png)
 
-The SVG source is in `mockups/` (`plot.html`, `pull.html`, `lib.js`).
+The SVG source is in `mockups/` (`layout.html`, `plot.html`,
+`pull.html`, `lib.js`).
 Render with `node render.cjs plot.html out.png 915 412 2` from that
 folder (`plot.html#week` for the week summary).
 
@@ -190,15 +204,19 @@ on top of it.
 
 ## Phone rules
 
-- **Landscape** because the plot is a long strip seen side-on, scrolled
-  left to right, and the cross-section needs the width. Written down in
+- **Landscape** because the plot is a long strip, in the plan view and
+  side-on, and the cross-section needs the width. A switch in the HUD
+  (Plan / Side) moves between the views; the plan view fits the whole
+  plot on a phone, and the side view scrolls along one bed. Written down in
   the game's notes in `apps/arcade/CLAUDE.md` when it ships.
   `data-fullscreen="landscape"`, an upright start screen whose Start
   calls `kbEnterFullscreen`, `kbSetChromeHidden(true)` and `body.playing`
   during play. `game-embed.js` with `data-guide="off"` and no
   `data-coffee-url`.
-- Drag to scroll along the plot; pinch or buttons to zoom from the whole
-  plot to one bed close up (gestural jobs happen close up).
+- Plan view: tap a bed or row to select it, pinch to zoom. Side view:
+  drag to scroll along the bed, pinch or buttons to zoom to a close-up
+  for the hand jobs. Pinching out of the side view goes back to the
+  plan.
 - Pick a tool from a tool rail, then do the job by hand on the bed. Tap
   a plant or patch of soil to inspect it, never hover: a cream card on
   the right in landscape, a bottom sheet if narrow.
@@ -233,7 +251,10 @@ Build:
   915 x 412.
 - The preview page at `games/losing-the-plot/next/` with the module
   layout.
-- The plot side-on with the soil cross-section: scroll, zoom to a bed.
+- Both views: the plan view of the whole plot (beds, paths, shed,
+  compost), and the side view of a row with the soil cross-section,
+  with the switch between them (tap a row, Side view; pinch out to the
+  plan). The plot model is one grid that both views draw.
 - The gardener walking to a bed and doing three jobs by hand: dig (fork
   in, lever), sow a row (drag the drill, sprinkle seed), and pull a weed
   (slow drag, the root comes out whole or snaps).
