@@ -34,7 +34,10 @@ function menuMusic() { A.initAudio(); if (A.getSongMode() !== 'menu') A.startSon
 
 // a small picture of a window, drawn with the game's own art
 function windowPic(cv, w, state) {
-  const RES = 2, cw = +cv.getAttribute('width'), ch = +cv.getAttribute('height');
+  // The base size lives in data-w/h: setting cv.width rewrites the width
+  // attribute, so reading it back would double the picture on every call.
+  cv.dataset.w ||= cv.getAttribute('width'); cv.dataset.h ||= cv.getAttribute('height');
+  const RES = 2, cw = +cv.dataset.w, ch = +cv.dataset.h;
   cv.width = cw * RES; cv.height = ch * RES; cv.style.width = `calc(${cw}px * var(--s, 1))`; cv.style.height = `calc(${ch}px * var(--s, 1))`;
   const c = cv.getContext('2d'), save = V.ctx; V.ctx = c; c.scale(RES, RES);
   const hall = HALLS[w.hall], g = c.createLinearGradient(0, 0, 0, ch);
