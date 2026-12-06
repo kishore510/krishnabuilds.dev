@@ -1,88 +1,152 @@
-// Going home: a week passes in a moment. Weather, soil, growth and weeds,
-// then a report of what happened for the next visit's card. Pure.
-import { CROPS, SOIL, GRID, P } from './data.js';
-import { makeWeek, rnd, nextWalkround, clampWeek } from './weather.js';
-import { growWeek, heightOf, stageName } from './crops.js';
-import { couchWeek, couchNear } from './weeds.js';
-import { cultivation, newVisit } from './plot.js';
+// Going home: a week passes in a moment. Weather (with dry and wet spells),
+// soil, the water butt, trays, growth and weeds, then a report of what
+// happened for the next visit's card. Pure.
+import { CROPS, SOIL, GRID, P, WATER, WEEDS, BEDS, MULCH, TRAY } from './data.js';
+import { makeWeek, rnd, nextWalkround, clampWeek, advanceSpell } from './weather.js';
+import { growWeek, heightOf, stageAt, stageIndex } from './crops.js';
+import { couchWeek, weedsNear, otherWeedsWeek, weedCover } from './weeds.js';
+import { cultivation, newVisit, crowdOf, bedAt } from './plot.js';
 
 const DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const plural = (n, a, b = a + 's') => `${n} ${n === 1 ? a : b}`;
+const lower = (k) => CROPS[k].name.toLowerCase();
+const many = (k, n) => (n === 1 ? lower(k) : k === 'potato' ? 'potatoes' : k === 'bean' ? 'broad beans' : k === 'runner' ? 'runner beans' : `${lower(k)}s`);
+const bedsText = (ids) => { const u = [...new Set(ids)].sort((a, b) => a - b); return u.length === 1 ? `bed ${u[0]}` : u.length <= 3 ? `beds ${u.join(', ')}` : `${u.length} beds`; };
 
 export function passWeek(S) {
-  const fromWeek = S.week, days = makeWeek(S, S.week + 1);
+  const fromWeek = S.week, wk = clampWeek(S.week + 1);
+  S.weeds = S.weeds || []; S.trays = S.trays || [];
+  const spell = advanceSpell(S, wk);
+  const days = makeWeek(S, wk);
+  // ---- how much each cell's plants and weeds drink ----
+  const thirst = new Float32Array(GRID.W * GRID.H);
+  for (const p of S.plants) if (!p.dead && stageIndex(p) >= 2) thirst[p.y * GRID.W + Math.floor(p.x)] += 0.0007 * (CROPS[p.crop].thirst || 1) * Math.min(1.5, 0.2 + heightOf(p) / 40);
+  for (const w of S.weeds) if (w.top) thirst[w.y * GRID.W + Math.floor(w.x)] += 0.001 * weedCover(w);
   // ---- the soil, day by day ----
   const soilTs = [];
   let rain = 0;
   for (const d of days) {
     rain += d.rain;
-    for (const c of S.cells) {
+    for (let i = 0; i < S.cells.length; i++) {
+      const c = S.cells[i];
       if (c.kind !== 'bed' && c.kind !== 'grass') continue;
-      const dry = (SOIL.dryBase + SOIL.dryPerDeg * Math.max(0, d.t)) * (c.state === 'turf' || c.kind === 'grass' ? SOIL.turfDry : 1);
-      c.moist = Math.max(0, Math.min(1, c.moist + d.rain * SOIL.rainWet - dry));
+      let dry = (SOIL.dryBase + SOIL.dryPerDeg * Math.max(0, d.t)) * (c.state === 'turf' || c.kind === 'grass' ? SOIL.turfDry : 1);
+      if (d.sym === 'sun') dry *= 1.25;
+      dry += Math.min(0.008, thirst[i]);
+      if (c.mulch > 0) dry *= MULCH.dryCut;
+      // a dry surface crusts and slows the loss: soil never dries as fast as it wets
+      dry *= 0.3 + 0.7 * Math.min(1, c.moist / 0.7);
+      c.moist = Math.max(0, Math.min(1, c.moist + d.rain * SOIL.rainWet * (c.mulch > 0 ? 0.85 : 1) - dry));
+      // above field capacity it drains: quickly through good crumb, slowly through a pan
+      if (c.moist > SOIL.field) c.moist -= (c.moist - SOIL.field) * (0.12 + 0.3 * c.struct);
     }
     const wet = d.rain > 0;
     S.soilT += (d.t - S.soilT) * SOIL.soilLag * (wet ? SOIL.wetLag : 1);
     soilTs.push(Math.round(S.soilT * 10) / 10);
   }
-  S.butt = Math.min(1, Math.max(0, S.butt + rain * 0.012 - 0.03));
-  // forked soil settles; rain settles it faster
-  for (const c of S.cells) if (c.loose > 0) c.loose = Math.max(0, c.loose - (rain > 15 ? 2 : 1));
+  const buttWas = S.butt;
+  S.butt = Math.min(1, Math.max(0, S.butt + (rain * WATER.roof) / WATER.butt - 0.02));
+  // forked soil settles (rain settles it faster); mulch rots down; the carrots' scent fades
+  for (const c of S.cells) {
+    if (c.loose > 0) c.loose = Math.max(0, c.loose - (rain > 15 ? 2 : 1));
+    if (c.mulch > 0) { c.mulch--; if (!c.mulch) { c.fert = Math.min(1, c.fert + 0.02); c.struct = Math.min(1, c.struct + 0.02); } }
+    if (c.scent) c.scent--;
+  }
+  // ---- seed trays on the shed windowsill: a little warmer, never frosted ----
+  const trayReady = [];
+  for (const t of S.trays) {
+    const k = CROPS[t.crop], youngAt = stageAt(t.crop, 'young'), was = t.gdd;
+    for (const d of days) t.gdd += Math.max(0, d.t + TRAY.warm - k.base) * (t.gdd < stageAt(t.crop, 'seedling') ? 0.8 : 1);
+    if (was < youngAt && t.gdd >= youngAt) trayReady.push(t);
+  }
   // ---- crops ----
-  const stages = {}, ups = [], rotted = [], nipped = [], waiting = [];
+  const rowMap = new Map();
+  for (const p of S.plants) { if (!rowMap.has(p.y)) rowMap.set(p.y, []); rowMap.get(p.y).push(p); }
+  const by = {}; // crop -> { up, stages: {id: n}, killed: {why: n}, bolt, rot, nip, waiting, wilting, beds }
+  const get = (k) => (by[k] = by[k] || { up: 0, stages: {}, killed: {}, bolt: 0, rot: 0, nip: 0, waiting: 0, coldWait: 0, dryWait: 0, wilting: 0, beds: [], tall: 0, crowded: 0 });
   for (const p of S.plants) {
     if (p.dead) continue;
-    const c = S.cells[p.y * GRID.W + Math.floor(p.x)];
-    const ev = growWeek(p, days, soilTs, c, couchNear(S, p.x, p.y), () => rnd(S));
-    // legumes in flower feed the soil a little
-    if (CROPS[p.crop].family === 'Legumes' && ['flowering', 'pods', 'ready'].includes(p.stage)) c.fert = Math.min(1, c.fert + 0.005);
-    else c.fert = Math.max(0, c.fert - 0.002);
-    if (ev.rot) rotted.push(p);
-    if (ev.nip) nipped.push(p);
-    if (ev.up) ups.push(p);
-    else if (ev.stage) (stages[ev.stage] = stages[ev.stage] || []).push(p);
-    if (!p.dead && ['sown', 'sprout'].includes(p.stage)) waiting.push(p);
+    const c = S.cells[p.y * GRID.W + Math.floor(p.x)], k = CROPS[p.crop], r = get(p.crop);
+    const crowd = crowdOf(S, p, rowMap);
+    const ev = growWeek(p, days, soilTs, c, { weeds: weedsNear(S, p.x, p.y), crowd, rand: () => rnd(S), week: wk });
+    const bed = bedAt(Math.floor(p.x), p.y);
+    // legumes in flower feed the soil a little; hungry crops use it up
+    if (k.family === 'Legumes' && ['flowering', 'pods', 'ready'].includes(p.stage)) c.fert = Math.min(1, c.fert + 0.005);
+    else c.fert = Math.max(0, c.fert - 0.002 - (stageIndex(p) >= 2 ? k.hungry : 0));
+    if (ev.rot) r.rot++;
+    if (ev.killed) { r.killed[ev.killed] = (r.killed[ev.killed] || 0) + 1; if (bed) r.beds.push(bed.id); }
+    if (ev.nip) r.nip++;
+    if (ev.bolt) { r.bolt++; if (bed) r.beds.push(bed.id); }
+    if (ev.up) r.up++;
+    else if (ev.stage) r.stages[ev.stage] = (r.stages[ev.stage] || 0) + 1;
+    if (!p.dead && stageIndex(p) <= 1) {
+      r.waiting++;
+      if (S.soilT < k.minSoil) r.coldWait++; else if (c.moist <= 0.18) r.dryWait++;
+    }
+    if (!p.dead && stageIndex(p) >= 2 && c.moist < WATER.wiltAt && p.stage !== 'over') { r.wilting++; if (bed) r.beds.push(bed.id); }
+    if (!p.dead && crowd > 1.2 && stageIndex(p) >= 2 && stageIndex(p) <= 4) r.crowded++;
+    if (!p.dead) r.tall = Math.max(r.tall, heightOf(p));
   }
   S.plants = S.plants.filter((p) => !p.dead);
   // ---- weeds ----
-  const couch = couchWeek(S, S.soilT, S.week + 1);
+  const couch = couchWeek(S, S.soilT, wk);
+  const weeds = otherWeedsWeek(S, days, S.soilT, wk);
+  // the compost bays give a barrow of crumbly mulch every six weeks
+  S.mulchT = (S.mulchT || 0) + 1;
+  let barrow = false;
+  if (S.mulchT >= 6) { S.mulchT = 0; if (S.mulch < 8) { S.mulch++; barrow = true; } }
   // ---- the calendar ----
   S.week++;
   if (S.week > 52) { S.week = 1; S.year++; }
   newVisit(S);
-  // ---- the report ----
+  // ---- the report: the worst news first ----
   const lines = [];
-  const beans = S.plants.filter((p) => p.crop === 'bean');
-  const tall = beans.length ? Math.max(...beans.map(heightOf)) : 0;
-  if (ups.length) lines.push({ tone: 'good', who: 'Broad beans', what: `${ups.length} came up this week` });
-  for (const [st, ps] of Object.entries(stages)) {
-    const name = stageName(ps[0]).toLowerCase();
-    const what = st === 'flowering' ? `first flowers on ${ps.length} plant${ps.length > 1 ? 's' : ''}` : st === 'ready' ? `pods ready to pick on ${ps.length}` : st === 'over' ? `${ps.length} going over: pods blackening` : `${ps.length} now ${name}`;
-    lines.push({ tone: st === 'over' ? 'warn' : 'good', who: 'Broad beans', what });
+  const add = (tone, who, what, pri) => lines.push({ tone, who, what, pri });
+  if (spell?.started === 'dry') add('warn', 'Dry spell', 'high pressure has settled in: no rain likely for weeks', 3);
+  if (spell?.started === 'wet') add('info', 'Wet spell', 'a run of lows: rain most days', 5);
+  if (spell?.ended === 'dry') add('good', 'Dry spell', rain > 0 ? 'broken at last by rain' : 'easing off', 4);
+  for (const [kc, r] of Object.entries(by)) {
+    const name = CROPS[kc].name;
+    if (r.killed.frost) add('bad', `${DAY[(days.findIndex((d) => d.min <= 0) + 1) % 7]} frost`, `killed ${plural(r.killed.frost, lower(kc), many(kc, 2))}: too tender for the cold`, 0);
+    if (r.killed.drought) add('bad', name, `${r.killed.drought} died of thirst in ${bedsText(r.beds)}`, 0);
+    if (r.rot) add('bad', 'Seed sown', `${r.rot} ${lower(kc)} seed rotted in cold, wet soil`, 1);
+    if (r.bolt) add('bad', name, `${r.bolt} bolted, running to seed (${bedsText(r.beds)})`, 1);
+    if (r.nip) add('warn', 'Frost', `nipped the tops of ${plural(r.nip, lower(kc), many(kc, 2))}; they will shoot again`, 2);
+    if (r.wilting) add('warn', name, `wilting in ${bedsText(r.beds)}: the soil is dry, water them`, 2);
+    if (r.up) add('good', name, `${r.up} came up this week`, 4);
+    for (const [stg, n] of Object.entries(r.stages)) {
+      const what = stg === 'flowering' ? `first flowers on ${n}` : stg === 'ready' ? `${n} ready (${CROPS[kc].stages.find((s) => s.id === 'ready').name.toLowerCase()})` : stg === 'over' ? `${n} going over` : stg === 'pods' ? `pods setting on ${n}` : `${n} now ${CROPS[kc].stages.find((s) => s.id === stg).name.toLowerCase()}`;
+      add(stg === 'over' ? 'warn' : 'good', name, what, stg === 'ready' ? 3 : 5);
+    }
+    if (r.crowded >= 3) add('warn', name, `${r.crowded} too crowded: thin them out`, 3);
+    if (r.waiting && !r.up) add('info', 'Seed sown', r.coldWait ? `${r.waiting} ${lower(kc)} waiting: soil ${S.soilT.toFixed(1)}°C, it needs ${CROPS[kc].minSoil}°C` : r.dryWait ? `${r.waiting} ${lower(kc)} waiting for rain: the soil is too dry` : `${r.waiting} ${lower(kc)} not up yet (${CROPS[kc].up})`, 6);
+    if (!r.up && !Object.keys(r.stages).length && !r.wilting && !r.waiting && r.tall > 4 && !r.bolt) add('good', name, `growing on, up to ${Math.round(r.tall)} cm`, 7);
   }
-  if (!ups.length && !Object.keys(stages).length && beans.some((p) => p.gdd > 70)) lines.push({ tone: 'good', who: 'Broad beans', what: `growing on, up to ${Math.round(tall)} cm` });
-  if (waiting.length && !ups.length) {
-    const cold = S.soilT < CROPS.bean.minSoil;
-    lines.push({ tone: 'warn', who: 'Seed sown', what: cold ? `${waiting.length} not up yet: the soil is ${S.soilT.toFixed(1)}°C, beans need 5°C` : `${waiting.length} not up yet (beans take 2-3 weeks)` });
-  }
-  if (rotted.length) lines.push({ tone: 'bad', who: 'Seed sown', what: `${rotted.length} rotted in the cold, wet soil` });
-  if (nipped.length) {
-    const fd = days.findIndex((d) => d.min <= CROPS.bean.frostNip);
-    lines.push({ tone: 'bad', who: `${DAY[(fd + 1) % 7]} frost`, what: `nipped the tops of ${nipped.length} bean${nipped.length > 1 ? 's' : ''}; they will shoot again` });
-  }
-  if (couch.regrew) lines.push({ tone: 'bad', who: 'Couch grass', what: `new shoots from ${couch.regrew} snapped root${couch.regrew > 1 ? 's' : ''}` });
-  if (couch.crept > 0.3) lines.push({ tone: 'bad', who: 'Couch grass', what: `crept ${Math.round(couch.crept * 50)} cm under the beds${couch.branched ? `, into ${couch.branched} new row${couch.branched > 1 ? 's' : ''}` : ''}` });
-  else if (S.soilT < 5) lines.push({ tone: 'info', who: 'Couch grass', what: 'sitting still while the soil is cold' });
+  for (const t of trayReady) add('good', 'Seed tray', `${CROPS[t.crop].name.toLowerCase()} ready to plant out`, 3);
+  // weeds
+  const seeding = S.weeds.filter((w) => w.top && w.stage === 'seeding' && WEEDS[w.kind].annual);
+  if (seeding.length) { const bs = seeding.map((w) => bedAt(Math.floor(w.x), w.y)?.id).filter(Boolean); add('bad', WEEDS[seeding[0].kind].name, `${plural(seeding.length, 'weed')} setting seed in ${bedsText(bs)}: pull them now`, 1); }
+  if (weeds.clocks) add('bad', 'Dandelion', 'seed clocks blowing across the plot', 2);
+  if (weeds.up >= 4) { const top = Object.entries(weeds.upKinds).sort((a, b) => b[1] - a[1])[0][0]; add('warn', 'Weed seedlings', `${weeds.up} came up in the worked beds, mostly ${WEEDS[top].name.toLowerCase()}: hoe them while small`, 3); }
+  if (weeds.regrew) { const kinds = [...new Set(S.weeds.filter((w) => w.top && w.gdd < 1 && !WEEDS[w.kind].annual).map((w) => WEEDS[w.kind].name.toLowerCase()))]; add('bad', 'Roots left in', `${weeds.regrew} shooting again${kinds.length ? ` (${kinds.join(', ')})` : ''}`, 2); }
+  if (couch.regrew) add('bad', 'Couch grass', `new shoots from ${plural(couch.regrew, 'snapped root')}`, 2);
+  if (couch.crept > 0.3) add('bad', 'Couch grass', `crept ${Math.round(couch.crept * 50)} cm under the beds${couch.branched ? `, into ${plural(couch.branched, 'new row')}` : ''}`, 4);
+  else if (S.soilT < 5) add('info', 'Couch grass', 'sitting still while the soil is cold', 8);
   const wetDays = days.filter((d) => d.rain).length;
-  if (rain > 25) lines.push({ tone: 'info', who: 'Water butt', what: S.butt >= 0.99 ? `full after ${wetDays} days of rain` : `topped up by ${wetDays} wet days` });
-  else if (!wetDays) lines.push({ tone: 'warn', who: 'Dry week', what: 'no rain at all; the beds are drying out' });
+  if (rain > 25) add('info', 'Water butt', S.butt >= 0.99 ? `full after ${wetDays} days of rain` : `topped up by ${wetDays} wet days`, 7);
+  else if (!wetDays) add('warn', 'Dry week', `no rain at all; the beds are drying out${S.butt < 0.25 ? ', and the butt is low' : ''}`, 3);
+  if (S.butt < 0.05 && buttWas >= 0.05) add('warn', 'Water butt', 'empty: the trough by the gate is a long walk', 3);
+  if (barrow) add('info', 'Compost bays', 'a barrow of mulch is ready', 8);
+  lines.sort((a, b) => a.pri - b.pri);
   const wr = nextWalkround(S.week), cult = cultivation(S);
   const until = (wr - clampWeek(S.week) + 52) % 52;
   const committee = { weeks: until, beds: cult.beds, of: cult.of, need: Math.ceil(cult.of / 3) };
-  const report = { from: fromWeek, to: S.week, year: S.year, days, rain, soilT: Math.round(S.soilT * 10) / 10, lines: lines.slice(0, 6), committee };
+  const report = { from: fromWeek, to: S.week, year: S.year, days, rain, soilT: Math.round(S.soilT * 10) / 10, spell: S.spell ? { ...S.spell } : null, lines: lines.slice(0, 7).map(({ tone, who, what }) => ({ tone, who, what })), committee };
   S.last = report;
-  S.log.push({ week: S.week, year: S.year, lines: report.lines.map((l) => `${l.who}: ${l.what}`) });
+  S.log.push({ week: S.week, year: S.year, rain, spell: S.spell?.kind || null, t: Math.round(days.reduce((a, d) => a + d.t, 0) / 7), lines: report.lines.map((l) => `${l.who}: ${l.what}`) });
   if (S.log.length > 60) S.log.shift();
   return report;
 }
 
 export const toneColor = (t) => ({ good: P.good, warn: P.warn, bad: P.bad, info: P.water }[t] || P.ink);
+export const bedsOf = BEDS;

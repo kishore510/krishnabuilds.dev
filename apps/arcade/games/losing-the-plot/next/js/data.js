@@ -44,34 +44,125 @@ export const SOIL = {
   soilLag: 0.3,         // soil moves this share towards the air each day
   wetLag: 0.7,          // and slower when wet
   looseWeeks: 3,        // forked soil stays loose this long (rain settles it)
+  field: 0.78,          // above this, water drains away (faster in good crumb)
 };
 
 // ---------- crops ----------
-// Stages run on growing degree days (GDD) above `base`. `sprout` needs the
-// soil at `minSoil` or warmer. Heights in cm.
+// Stages run on growing degree days (GDD) above `base`. Below ground (sown,
+// sprouting) the seed counts the soil's warmth, and only once the soil is at
+// `minSoil` or warmer. Heights in cm. Positions and spacing in cells (0.5 m):
+// `gap` is how close seed is sown, `spacing` what each plant wants once
+// thinned. `wide` crops also want the next row clear ("every other row").
+// `tender` crops die in a frost once up; `nip` is the frost (°C) that
+// blackens a hardy crop's soft tops. `hungry` is fertility used a week.
+// `bolt` lists what makes it run to seed early: heat, drought, cold (a
+// cold spell while young), or nothing.
+const st = (rows) => rows.map(([id, at, name, h]) => ({ id, at, name, h }));
 export const CROPS = {
   bean: {
     name: 'Broad bean', variety: 'Longpod', family: 'Legumes', base: 3, minSoil: 5,
-    sow: [[7, 16], [42, 47]], spacing: 0.4, depth: 5, packet: 24, price: 2.2,
-    // GDD at which each stage starts
-    stages: [
-      { id: 'sown', at: 0, name: 'Sown', h: 0 },
-      { id: 'sprout', at: 25, name: 'Sprouting', h: 0 },
-      { id: 'seedling', at: 70, name: 'Seedling', h: 5 },
-      { id: 'young', at: 150, name: 'Young plant', h: 12 },
-      { id: 'growing', at: 280, name: 'Growing', h: 45 },
-      { id: 'flowering', at: 420, name: 'In flower', h: 80 },
-      { id: 'pods', at: 560, name: 'Pods setting', h: 95 },
-      { id: 'ready', at: 700, name: 'Pods ready', h: 100 },
-      { id: 'over', at: 880, name: 'Going over', h: 95 },
-    ],
-    frostNip: -4, frostFrom: 'growing',
-    sowNote: 'Sow 5 cm deep, 20 cm apart.',
-    rootNote: 'Nodules on the roots fix nitrogen.',
+    sow: [[7, 16], [42, 47]], gap: 0.4, spacing: 0.4, depth: 5, packet: 24, price: 2.2, direct: true,
+    stages: st([['sown', 0, 'Sown', 0], ['sprout', 25, 'Sprouting', 0], ['seedling', 70, 'Seedling', 5], ['young', 150, 'Young plant', 12], ['growing', 280, 'Growing', 45], ['flowering', 420, 'In flower', 80], ['pods', 560, 'Pods setting', 95], ['ready', 700, 'Pods ready', 100], ['over', 880, 'Going over', 95]]),
+    nip: -4, frostFrom: 'growing', hungry: 0, thirst: 1, bolt: [],
+    up: '2 – 3 weeks', crop: 'Jun – Jul (autumn: May)', col: '#7d9b6a',
+    sowNote: 'Sow 5 cm deep, 20 cm apart.', rootNote: 'Nodules on the roots fix nitrogen.',
+  },
+  pea: {
+    name: 'Pea', variety: 'Greenshaft', family: 'Legumes', base: 5, minSoil: 7,
+    sow: [[12, 24]], gap: 0.1, spacing: 0.1, depth: 4, packet: 150, price: 2.5, direct: true, support: 'sticks',
+    stages: st([['sown', 0, 'Sown', 0], ['sprout', 15, 'Sprouting', 0], ['seedling', 50, 'Seedling', 4], ['young', 120, 'Young plant', 15], ['growing', 250, 'Climbing', 50], ['flowering', 400, 'In flower', 75], ['pods', 490, 'Pods setting', 85], ['ready', 580, 'Pods ready', 90], ['over', 760, 'Going over', 85]]),
+    nip: -4, frostFrom: 'young', hungry: 0, thirst: 1.2, bolt: [],
+    up: '1 – 2 weeks', crop: 'Jun – Aug', col: '#86b05a',
+    sowNote: 'Sow 4 cm deep, 5 cm apart. Twiggy pea sticks go in as they come up.', rootNote: 'Nodules on the roots fix nitrogen.',
+  },
+  runner: {
+    name: 'Runner bean', variety: 'Scarlet', family: 'Legumes', base: 10, minSoil: 12,
+    sow: [[21, 25]], gap: 0.4, spacing: 0.4, depth: 5, packet: 30, price: 2.8, direct: true, tray: [[16, 22]], tender: true, support: 'poles',
+    stages: st([['sown', 0, 'Sown', 0], ['sprout', 12, 'Sprouting', 0], ['seedling', 45, 'Seedling', 8], ['young', 95, 'Young plant', 25], ['growing', 170, 'Climbing', 120], ['flowering', 290, 'In flower', 180], ['ready', 400, 'Beans ready', 190], ['over', 820, 'Going over', 185]]),
+    hungry: 0.002, thirst: 1.6, bolt: [],
+    up: '1 – 2 weeks', crop: 'Aug – Oct', col: '#6f9a48',
+    sowNote: 'Tender: sow or plant out after the last frost. Each one climbs a pole.', rootNote: 'Thirsty: flowers drop in a drought.',
+  },
+  kale: {
+    name: 'Kale', variety: 'Curly', family: 'Brassicas', base: 5, minSoil: 7,
+    sow: [[16, 24]], gap: 0.9, spacing: 0.9, depth: 1.5, packet: 200, price: 2, tray: [[14, 22]], direct: true, wide: true,
+    stages: st([['sown', 0, 'Sown', 0], ['sprout', 15, 'Sprouting', 0], ['seedling', 50, 'Seedling', 3], ['young', 160, 'Young plant', 12], ['growing', 420, 'Growing', 40], ['ready', 950, 'Ready to pick', 60], ['over', 1900, 'Running to seed', 90]]),
+    hungry: 0.004, thirst: 1, bolt: [],
+    up: '1 – 2 weeks', crop: 'Sep – Mar', col: '#5d8a7a',
+    sowNote: 'Sow thinly, or raise in a tray and plant out 45 cm apart, every other row.', rootNote: 'Firm the soil round it: brassicas like it tight.',
+  },
+  cabbage: {
+    name: 'Cabbage', variety: 'Summer', family: 'Brassicas', base: 5, minSoil: 7,
+    sow: [[10, 18]], gap: 0.9, spacing: 0.9, depth: 1.5, packet: 150, price: 2, tray: [[8, 16]], direct: true, wide: true,
+    stages: st([['sown', 0, 'Sown', 0], ['sprout', 15, 'Sprouting', 0], ['seedling', 50, 'Seedling', 3], ['young', 160, 'Young plant', 10], ['growing', 420, 'Hearting up', 22], ['ready', 900, 'Heart ready', 28], ['over', 1300, 'Splitting', 40]]),
+    hungry: 0.005, thirst: 1.2, bolt: ['drought'],
+    up: '1 – 2 weeks', crop: 'Jul – Sep', col: '#7ea89a',
+    sowNote: 'Raise in a tray, plant out 45 cm apart, every other row.', rootNote: 'Bolts if it goes dry while hearting.',
+  },
+  carrot: {
+    name: 'Carrot', variety: 'Early Nantes', family: 'Roots', base: 5, minSoil: 7,
+    sow: [[14, 27]], gap: 0.1, spacing: 0.2, depth: 1, packet: 500, price: 1.8, direct: true,
+    stages: st([['sown', 0, 'Sown', 0], ['sprout', 40, 'Sprouting', 0], ['seedling', 100, 'Seedling', 3], ['young', 220, 'Young plant', 10], ['growing', 420, 'Roots swelling', 25], ['ready', 750, 'Ready to pull', 32], ['over', 2200, 'Going woody', 34]]),
+    hungry: 0.001, thirst: 0.9, bolt: [],
+    up: '2 – 3 weeks', crop: 'Jul – Oct', col: '#e2753a',
+    sowNote: 'Sow thinly in a 1 cm drill, then thin to 10 cm.', rootNote: 'Thinning lets the scent out: carrot fly follows it.',
+  },
+  parsnip: {
+    name: 'Parsnip', variety: 'Gladiator', family: 'Roots', base: 5, minSoil: 7,
+    sow: [[9, 20]], gap: 0.15, spacing: 0.3, depth: 1.5, packet: 200, price: 2, direct: true,
+    stages: st([['sown', 0, 'Sown', 0], ['sprout', 70, 'Sprouting', 0], ['seedling', 150, 'Seedling', 3], ['young', 300, 'Young plant', 12], ['growing', 650, 'Roots swelling', 35], ['ready', 1500, 'Ready to lift', 45], ['over', 3200, 'Running to seed', 90]]),
+    hungry: 0.001, thirst: 0.8, bolt: [],
+    up: '3 – 4 weeks (slow)', crop: 'Oct – Feb', col: '#efe0bd',
+    sowNote: 'Slow and fickle to come up: sow thickly, thin to 15 cm.', rootNote: 'Sweeter after a frost.',
+  },
+  beet: {
+    name: 'Beetroot', variety: 'Boltardy', family: 'Roots', base: 5, minSoil: 8,
+    sow: [[15, 28]], gap: 0.2, spacing: 0.2, depth: 2.5, packet: 100, price: 1.8, direct: true,
+    stages: st([['sown', 0, 'Sown', 0], ['sprout', 25, 'Sprouting', 0], ['seedling', 65, 'Seedling', 4], ['young', 160, 'Young plant', 12], ['growing', 320, 'Roots swelling', 22], ['ready', 560, 'Ready to pull', 28], ['over', 1150, 'Going woody', 32]]),
+    hungry: 0.002, thirst: 1, bolt: ['cold', 'drought'], clusters: true,
+    up: '1 – 2 weeks', crop: 'Jun – Oct', col: '#a83a5a',
+    sowNote: 'Each "seed" is a cluster: thin each clump to one.', rootNote: 'Sown into cold soil it bolts.',
+  },
+  onion: {
+    name: 'Onion', variety: 'Sturon sets', family: 'Onions', base: 5, minSoil: 5,
+    sow: [[10, 15]], gap: 0.2, spacing: 0.2, depth: 2, packet: 50, price: 2.5, direct: true, sets: true, shallow: true,
+    stages: st([['sown', 0, 'Set planted', 0], ['sprout', 20, 'Rooting', 0], ['seedling', 60, 'Shooting', 6], ['young', 180, 'Young plant', 18], ['growing', 450, 'Bulbing up', 35], ['ready', 1050, 'Tops falling', 30], ['over', 1500, 'Sprouting again', 25]]),
+    hungry: 0.002, thirst: 0.8, bolt: ['cold'], weedHit: 1.6,
+    up: '1 – 2 weeks', crop: 'Jul – Aug', col: '#c9a24a',
+    sowNote: 'Push sets in 10 cm apart, tips just showing. Birds pull them out.', rootNote: 'Shallow roots: weeds hit onions hard. Hoe gently.',
+  },
+  potato: {
+    name: 'Potato', variety: 'Charlotte', family: 'Potatoes', base: 6, minSoil: 7,
+    sow: [[12, 16]], gap: 0.6, spacing: 0.6, depth: 12, packet: 10, price: 4, direct: true, sets: true, wide: true,
+    stages: st([['sown', 0, 'Planted', 0], ['sprout', 35, 'Sprouting', 0], ['seedling', 85, 'Shoots up', 8], ['young', 180, 'Young plant', 25], ['growing', 290, 'Tubers setting', 45], ['flowering', 390, 'In flower', 55], ['ready', 500, 'Ready to lift', 55], ['over', 780, 'Haulm dying back', 30]]),
+    nip: -1, frostFrom: 'seedling', hungry: 0.005, thirst: 1.2, bolt: [],
+    up: '3 – 4 weeks', crop: 'Jun – Jul', col: '#d9b98a',
+    sowNote: 'Plant 12 cm deep, 30 cm apart, every other row. Frost blackens the tops.', rootNote: 'Tubers form on stolons off the stem.',
+  },
+  courgette: {
+    name: 'Courgette', variety: 'Defender', family: 'Squash', base: 10, minSoil: 12,
+    sow: [[20, 24]], gap: 1.8, spacing: 1.8, depth: 2.5, packet: 10, price: 2.8, tray: [[16, 21]], direct: true, tender: true, wide: true,
+    stages: st([['sown', 0, 'Sown', 0], ['sprout', 12, 'Sprouting', 0], ['seedling', 45, 'Seed leaves', 5], ['young', 100, 'Young plant', 18], ['growing', 180, 'Growing', 35], ['flowering', 230, 'In flower', 45], ['ready', 290, 'Courgettes!', 50], ['over', 1000, 'Mildewed', 45]]),
+    hungry: 0.006, thirst: 1.8, bolt: [],
+    up: '1 week', crop: 'Jul – Sep', col: '#3f7a3a',
+    sowNote: 'Tender: raise in a pot, plant out after the last frost, 90 cm apart.', rootNote: 'Hungry and thirsty: water at the roots.',
+  },
+  lettuce: {
+    name: 'Lettuce', variety: 'Little Gem', family: 'Salads', base: 4, minSoil: 5,
+    sow: [[10, 34]], gap: 0.2, spacing: 0.5, depth: 1, packet: 500, price: 1.5, direct: true, tray: [[8, 34]],
+    stages: st([['sown', 0, 'Sown', 0], ['sprout', 15, 'Sprouting', 0], ['seedling', 45, 'Seedling', 2], ['young', 120, 'Young plant', 6], ['growing', 230, 'Hearting', 12], ['ready', 400, 'Ready to cut', 16], ['over', 620, 'Bolted', 55]]),
+    nip: -4, frostFrom: 'young', hungry: 0.001, thirst: 1.2, bolt: ['heat', 'drought'],
+    up: '1 week', crop: 'May – Oct', col: '#9cc061',
+    sowNote: 'Sow a little every few weeks, thin to 25 cm.', rootNote: 'Bolts in heat and drought. Slugs love it.',
   },
 };
+// The seed tin's order: by family, the rotation's order
+export const CROP_ORDER = ['bean', 'pea', 'runner', 'kale', 'cabbage', 'carrot', 'parsnip', 'beet', 'onion', 'potato', 'courgette', 'lettuce'];
+export const FAMILIES = ['Legumes', 'Brassicas', 'Roots', 'Onions', 'Potatoes', 'Squash', 'Salads'];
 
 // ---------- weeds ----------
+// Annuals come up from the seed bank in bare, disturbed soil, flower and set
+// seed if left. Perennials live on from their roots.
 export const WEEDS = {
   couch: {
     name: 'Couch grass', kind: 'Perennial · creeping rhizomes',
@@ -83,7 +174,67 @@ export const WEEDS = {
     regrow: [1, 2],      // weeks before a snapped piece shoots
     tip: 'Every white bit left behind grows back. Fork it loose first.',
   },
+  // annuals: GDD (base `base`) to each stage; `scatter` cells the seed
+  // travels; `seeds` added to the bank of each cell it lands in
+  groundsel: {
+    name: 'Groundsel', kind: 'Annual · seeds in 5 weeks', annual: true, base: 2, size: 0.45,
+    stages: st([['seedling', 0, 'Seedling', 2], ['young', 45, 'Young', 8], ['flowering', 150, 'In flower', 20], ['seeding', 210, 'White puffs: seeding!', 24], ['dead', 320, 'Spent', 18]]),
+    scatter: 3, seeds: 0.12, months: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.7, 0.6],
+    tip: 'Hoe it as a seedling; pull it before the white puffs.',
+  },
+  chickweed: {
+    name: 'Chickweed', kind: 'Annual · a sprawling mat', annual: true, base: 1, size: 0.7, coolLover: true,
+    stages: st([['seedling', 0, 'Seedling', 1], ['young', 40, 'Young', 3], ['flowering', 130, 'In flower', 6], ['seeding', 180, 'Seeding', 6], ['dead', 340, 'Spent', 4]]),
+    scatter: 1, seeds: 0.1, months: [1, 1, 1.2, 1, 0.7, 0.4, 0.3, 0.4, 0.8, 1.2, 1.2, 1],
+    tip: 'It pulls easily, but a mat smothers seedlings. Hoe it early.',
+  },
+  bittercress: {
+    name: 'Hairy bittercress', kind: 'Annual · popping pods', annual: true, base: 2, size: 0.35, pops: 2,
+    stages: st([['seedling', 0, 'Seedling', 1], ['young', 40, 'Rosette', 3], ['flowering', 120, 'In flower', 10], ['seeding', 170, 'Pods ripe: they pop!', 14], ['dead', 260, 'Spent', 10]]),
+    scatter: 1, seeds: 0.1, months: [0.6, 0.8, 1.3, 1.3, 0.8, 0.4, 0.3, 0.4, 1, 1.2, 0.9, 0.6],
+    tip: 'Pull it before the pods ripen: touch them and they fling seed a metre.',
+  },
+  dandelion: {
+    name: 'Dandelion', kind: 'Perennial · tap root', base: 3, size: 0.5, root: 22,
+    stages: st([['seedling', 0, 'Seedling', 2], ['young', 80, 'Rosette', 6], ['growing', 220, 'Big rosette', 10], ['flowering', 400, 'In flower', 22], ['seeding', 470, 'Seed clocks!', 30]]),
+    firmCm: 8, regrowWeeks: 3, minPiece: 2,
+    tip: 'Any bit of tap root over 2 cm grows back. Fork it loose, then pull slowly.',
+  },
+  bindweed: {
+    name: 'Bindweed', kind: 'Perennial · deep white roots', base: 6, size: 0.8, root: 45,
+    stages: st([['seedling', 0, 'New shoot', 4], ['young', 60, 'Twining', 20], ['growing', 180, 'Climbing', 60], ['flowering', 380, 'In flower', 80]]),
+    regrowWeeks: 2, weaken: 0.22,
+    tip: 'The roots snap and grow back, but each time it comes back weaker. Keep at it.',
+  },
 };
+export const WEED_ORDER = ['groundsel', 'chickweed', 'bittercress', 'dandelion', 'bindweed'];
+export const ANNUALS = ['groundsel', 'chickweed', 'bittercress'];
+
+// ---------- weather spells ----------
+// A dry spell is a high that sits for weeks (May-August most); a wet spell a
+// run of lows (October-January most). Chance a week of one starting, by month.
+export const SPELLS = {
+  dry: { start: [0, 0, 0.01, 0.03, 0.05, 0.07, 0.06, 0.04, 0.02, 0.01, 0, 0], weeks: [2, 4], wet: 0.12, warm: 2.2 },
+  wet: { start: [0.06, 0.05, 0.03, 0.02, 0.02, 0.02, 0.02, 0.03, 0.04, 0.06, 0.07, 0.06], weeks: [1, 3], wet: 2, warm: -1 },
+  rest: 4, // weeks of ordinary weather after a spell ends
+};
+
+// ---------- water ----------
+export const WATER = {
+  can: 10,            // litres a can holds
+  butt: 200,          // litres a water butt holds
+  perLitre: 0.04,     // moisture one litre gives a cell
+  cap: 0.9,           // a can can't waterlog a cell: the rest runs off
+  roof: 5,            // litres into the butt per mm of rain (the shed roof, 5 m²)
+  buttWalk: 1.5,      // minutes to the butt and back to fill a can
+  troughWalk: 6,      // minutes to the site trough when the butt is dry
+  wiltAt: 0.25,       // plants droop below this
+  parched: 0.12,      // and suffer below this
+};
+// mulch: a layer of old compost, straw or leaf mould on a cell
+export const MULCH = { weeks: 14, dryCut: 0.5, barrows: 6 };
+// a seed tray: modules on the shed's windowsill, frost-free and a little warmer
+export const TRAY = { cells: 12, warm: 4, max: 2 };
 
 // ---------- a visit ----------
 // daylight minutes by month (a Saturday morning on the plot)
@@ -96,6 +247,13 @@ export const JOBS = {
   seed: { day: 0.5, energy: 0.2 },
   pull: { day: 2, energy: 1.5 },
   pullPer10cm: { day: 0.5, energy: 0.5 },
+  pullAnnual: { day: 0.6, energy: 0.3 },
+  thin: { day: 0.25, energy: 0.1 },
+  hoeCell: { day: 0.7, energy: 0.5 },
+  waterLitre: { day: 0.25, energy: 0.2 },
+  mulchCell: { day: 1.2, energy: 1.5 },
+  plantOut: { day: 1, energy: 0.5 },
+  tray: { day: 6, energy: 2 },
   walkPerM: 0.2, // daylight minutes per metre
 };
 export const WALKROUNDS = [13, 26, 39, 52];

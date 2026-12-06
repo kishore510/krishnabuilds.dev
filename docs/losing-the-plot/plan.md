@@ -382,30 +382,32 @@ giving the owner the URL to try.
 
 ## Notes for the next phase
 
-- From phase 1, for phase 2: the module layout, units and numbers are in
-  `design.md`, "Phase 1 build notes". Keep the rules pure: `plot.js`,
-  `crops.js`, `weeds.js` and `week.js` take the state `S` and return
-  events; drawing never changes `S`.
-- The save is `losingThePlotSave`, `SAVE_VERSION` 1, with `migrate()` and
-  `validate()` in `save.js`. Phase 2 adds fields (tabs, more crops, a
-  watering can): bump the version and migrate, do not reset players.
-- Crops: `CROPS` in `data.js` has all eleven, but only the broad bean has
-  art (`art.js` `beanTop`, `beanRoots`) and a stage table the code uses.
-  Each new crop needs its own top and root drawing in the same detail, and
-  `growWeek` already handles any crop with `stages`, `base`, `minSoil`.
-- Weeds: couch is the full model (`weeds.js`). Annual weeds (phase 2) are
-  simpler: seedlings from the seed bank in disturbed soil, flower, set seed
-  if left. They can share the pull job with a lower snap risk.
-- The bot is still to write. Phase 2 should add one that plays visits
-  through `window.plot` (fork, drill, sow, pull, week) for whole seasons,
-  like the Safari Rescue season bot, before tuning money and time.
-- Loose ends: the gardener can start a pull while still walking, so the
-  pull pose snaps in late; the start hint toast can show over the first
-  card; the robin is small at default zoom; coins are static; the
-  committee box is only a count.
-- Perf: about 24 ms per side-view frame with a full bean row in headless
-  software rendering; plant sprites are cached, so keep new crops cached
-  the same way.
+- From phase 2, for phase 3: what was built and the numbers are in
+  `design.md`, "Phase 2 build notes". Rules stay pure (`plot.js`,
+  `crops.js`, `weeds.js`, `week.js`, `weather.js`); drawing never changes
+  `S`.
+- The save is `SAVE_VERSION` 2 (v1 saves migrate). Phase 3's pests, the
+  compost bay, rotation memory and the Shed tab need new fields: bump to 3
+  and migrate, never reset.
+- Hooks already in place for phase 3: thinning carrots sets a cell's
+  `scent` (carrot fly follows it, it fades in two weeks); `p.q` is a plant's
+  condition, which phase 4 can turn into harvest size; `S.notes` is empty
+  and free for diary notes; the compost heap makes a barrow of mulch every
+  6 weeks (up to 8), a stand-in for the real compost bay.
+- The good and careless gardeners (`scripts/losing-the-plot-bot.mjs`,
+  `playYear(seed, style)`) are how the year was tuned. Re-run them after
+  changing numbers in `data.js`: good about 270 good plants of 9 crops,
+  careless about 70 of 5, mostly lost to drought and bolting.
+- Ready crops just sit until they go over: harvesting is phase 4. The plan
+  view shows a green tick pin on beds with something ready.
+- Loose ends: the hoe's depth comes from the finger's height over the
+  soil, which is a narrow band at the default zoom (zooming in helps);
+  bean art is still phase 1's (it looks lighter than the new crops when
+  pods are ready); the gardener holds the can with a fixed pose; the
+  committee walk-round is still only a count.
+- Perf: a full midsummer row of mixed crops and weeds holds 60 fps in
+  headless Chromium at dpr 2; sprites are cached per crop, GDD bucket of
+  12, variant (`v % 8`), nip, bolt and droop (cache cap 600).
 
 ## Progress
 
@@ -413,3 +415,4 @@ giving the owner the URL to try.
 | --- | --- | --- | --- | --- |
 | Plan | 2026-12-06 | #230 | (none) | (no build) |
 | 1. Design and phone prototype | 2026-12-06 | #231 | (preview) | [/games/losing-the-plot/next/](https://arcade.krishnabuilds.dev/games/losing-the-plot/next/) |
+| 2. The growing year | 2026-12-06 | #232 | (preview) | [/games/losing-the-plot/next/](https://arcade.krishnabuilds.dev/games/losing-the-plot/next/) |

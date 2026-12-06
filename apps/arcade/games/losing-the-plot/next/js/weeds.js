@@ -1,7 +1,11 @@
-// Couch grass: white rhizomes along a row that creep, branch into the next
-// row and shoot every half metre; pulled out whole from loosened soil, or
-// snapped (and regrowing) from firm. Pure. Phase 2 adds the other weeds.
-import { WEEDS, BEDS, GRID } from './data.js';
+// The weeds. Couch grass: white rhizomes along a row that creep, branch
+// into the next row and shoot every half metre; pulled out whole from
+// loosened soil, or snapped (and regrowing) from firm. The annuals
+// (groundsel, chickweed, hairy bittercress) come up from the seed bank in
+// bare soil and set seed if left. Dandelion: a tap root that regrows from
+// any piece left. Bindweed: brittle white roots that snap every time, but
+// weaken. Pure.
+import { WEEDS, BEDS, GRID, ANNUALS, MONTH_START } from './data.js';
 import { rnd } from './weather.js';
 
 const W = WEEDS.couch;
@@ -78,13 +82,14 @@ export function couchWeek(S, soilT, week) {
     if (k.snapped) { k.snapped--; if (!k.snapped) { k.shoots.push(Math.round(((k.x0 + k.x1) / 2) * 100) / 100); out.regrew++; } continue; }
     const bed = bedOf((k.x0 + k.x1) / 2, k.y);
     const lo = bed ? bed.x0 : 0, hi = bed ? bed.x1 + 1 : GRID.W;
-    const step = W.creep * warmth * (0.5 + rnd(S) * 0.5);
+    const mulched = (S.cells[k.y * GRID.W + Math.floor(Math.min(GRID.W - 1, (k.x0 + k.x1) / 2))]?.mulch || 0) > 0;
+    const step = W.creep * warmth * (0.5 + rnd(S) * 0.5) * (mulched ? 0.4 : 1);
     const ox0 = k.x0, ox1 = k.x1;
     if (rnd(S) < 0.6) k.x1 = Math.min(hi, k.x1 + step);
     if (rnd(S) < 0.6) k.x0 = Math.max(lo, k.x0 - step);
     out.crept += (ox0 - k.x0) + (k.x1 - ox1);
     // a new shoot at an end that has crept clear of the last one
-    const near = (x) => k.shoots.some((s) => Math.abs(s - x) < W.shootGap);
+    const near = (x) => k.shoots.some((s) => Math.abs(s - x) < W.shootGap) || (S.cells[k.y * GRID.W + Math.floor(x)]?.mulch || 0) > 0;
     if (!near(k.x1 - 0.1) && k.x1 - k.x0 > 0.3) { k.shoots.push(Math.round((k.x1 - 0.1) * 100) / 100); out.shoots++; }
     else if (!near(k.x0 + 0.1) && k.x1 - k.x0 > 0.3) { k.shoots.push(Math.round((k.x0 + 0.1) * 100) / 100); out.shoots++; }
     // in spring and summer, a branch into the next row of the bed
@@ -105,3 +110,184 @@ export function couchWeek(S, soilT, week) {
   }
   return out;
 }
+
+// a couch shoot cut off by the hoe: the rhizome stays, and shoots again
+export function hoeCouchShoot(S, k, sx) {
+  k.shoots = k.shoots.filter((s) => Math.abs(s - sx) > 0.01);
+  if (!k.shoots.length && !k.snapped) k.snapped = 2;
+}
+
+// ---------- the other weeds ----------
+// A weed: { id, kind, x, y, gdd, stage, root (cm of root left), vigor 0-1,
+// regrow (weeks until a perennial shoots again), top (a shoot showing) }
+export function weedStageIndex(w) {
+  const st = WEEDS[w.kind].stages;
+  let i = 0;
+  while (i + 1 < st.length && w.gdd >= st[i + 1].at) i++;
+  return i;
+}
+export const weedStage = (w) => WEEDS[w.kind].stages[weedStageIndex(w)].id;
+export const weedStageName = (w) => (w.top ? WEEDS[w.kind].stages[weedStageIndex(w)].name : 'Root only: will shoot');
+export function weedHeight(w) {
+  const st = WEEDS[w.kind].stages, i = weedStageIndex(w), a = st[i], b = st[i + 1];
+  if (!b) return a.h;
+  return a.h + (b.h - a.h) * Math.min(1, Math.max(0, (w.gdd - a.at) / (b.at - a.at)));
+}
+export function addWeed(S, kind, x, y, o = {}) {
+  const K = WEEDS[kind];
+  const w = { id: S.nextId++, kind, x: Math.round(x * 100) / 100, y, gdd: 0, root: K.root || 3, vigor: 1, regrow: 0, top: true, v: Math.floor(rnd(S) * 1000), ...o };
+  w.stage = weedStage(w);
+  S.weeds.push(w);
+  return w;
+}
+// cover 0-1: how much of its patch a weed takes (its share of the light, water, food)
+export function weedCover(w) {
+  if (!w.top) return 0;
+  const K = WEEDS[w.kind], maxH = Math.max(...K.stages.map((s) => s.h));
+  return K.size * Math.min(1, 0.15 + weedHeight(w) / maxH) * (w.kind === 'bindweed' ? 0.6 + 0.6 * w.vigor : 1);
+}
+// how much weed competes with a plant at x on row y: couch and the rest
+export function weedsNear(S, x, y) {
+  let n = couchNear(S, x, y);
+  for (const w of S.weeds) if (w.y === y && w.top) { const d = Math.abs(w.x - x); if (d < 0.7) n += weedCover(w) * 1.6 * (1 - d / 0.7); }
+  return Math.min(2, n);
+}
+export function nearestWeed(S, x, y, reach = 0.35) {
+  let best = null, bd = reach;
+  for (const w of S.weeds) if (w.y === y && w.top) { const d = Math.abs(w.x - x); if (d < bd) { bd = d; best = w; } }
+  return best;
+}
+const cellOf = (S, x, y) => S.cells[y * GRID.W + Math.max(0, Math.min(GRID.W - 1, Math.floor(x)))];
+const isBedCell = (x, y) => !!bedOf(x, y);
+// seed landing round (x, y): adds to the seed bank of the cells it reaches
+function scatter(S, x, y, radius, amount, bedsOnly = true) {
+  let n = 0;
+  for (let dy = -Math.min(1, radius); dy <= Math.min(1, radius); dy++) for (let dx = -radius; dx <= radius; dx++) {
+    const cx = Math.floor(x) + dx, cy = y + dy;
+    if (cx < 0 || cy < 0 || cx >= GRID.W || cy >= GRID.H || (bedsOnly && !isBedCell(cx + 0.5, cy))) continue;
+    const c = S.cells[cy * GRID.W + cx], fall = 1 / (1 + Math.abs(dx) + Math.abs(dy));
+    c.seed = Math.min(1, c.seed + amount * fall); n++;
+  }
+  return n;
+}
+
+// Pull a weed by hand. q (0-1): how cleanly (1 = slow and steady). A
+// perennial's root comes out whole only from loosened soil; what is left
+// regrows. Returns { whole, cm, popped, gone }.
+export function pullWeed(S, w, q = 1) {
+  const K = WEEDS[w.kind], st = weedStage(w), loose = cellOf(S, w.x, w.y).loose > 0;
+  const out = { whole: true, cm: 0, popped: false, gone: false, kind: w.kind };
+  if (K.annual) {
+    // bittercress pods fling their seed when touched; groundsel puffs drop some
+    if (st === 'seeding') {
+      if (K.pops) { scatter(S, w.x, w.y, K.pops, K.seeds * 1.5); out.popped = true; }
+      else scatter(S, w.x, w.y, 0, K.seeds * 0.4);
+    }
+    S.weeds = S.weeds.filter((o) => o !== w);
+    out.cm = 3; out.gone = true;
+    return out;
+  }
+  if (w.kind === 'dandelion') {
+    const reach = loose ? w.root : K.firmCm;
+    const got = Math.min(w.root, reach * Math.max(0.15, q));
+    out.cm = Math.round(got);
+    const left = w.root - got;
+    if (left < K.minPiece) { S.weeds = S.weeds.filter((o) => o !== w); out.gone = true; return out; }
+    out.whole = false;
+    Object.assign(w, { root: Math.round(left * 10) / 10, top: false, gdd: 0, regrow: K.regrowWeeks, stage: 'seedling' });
+    return out;
+  }
+  // bindweed: brittle; it always snaps, but each time it comes back weaker
+  out.whole = false;
+  out.cm = Math.round((loose ? 16 : 7) * Math.max(0.3, q));
+  w.vigor = Math.round((w.vigor - K.weaken * (loose ? 1.4 : 1) * Math.max(0.5, q)) * 100) / 100;
+  if (w.vigor <= 0.05) { S.weeds = S.weeds.filter((o) => o !== w); out.gone = true; out.whole = true; return out; }
+  Object.assign(w, { top: false, gdd: 0, regrow: K.regrowWeeks, stage: 'seedling' });
+  return out;
+}
+
+// The hoe slices a weed off at the surface. Annual seedlings die (unless the
+// soil is wet: then some re-root); perennials lose their top and shoot
+// again. Returns 'killed' | 'rerooted' | 'topped'.
+export function hoeWeed(S, w) {
+  const K = WEEDS[w.kind], st = weedStage(w), cell = cellOf(S, w.x, w.y);
+  if (K.annual) {
+    if (st === 'seeding') scatter(S, w.x, w.y, 0, K.seeds * 0.5);
+    if (cell.moist > 0.8 && rnd(S) < 0.3 && weedStageIndex(w) <= 1) { w.gdd *= 0.5; w.stage = weedStage(w); return 'rerooted'; }
+    S.weeds = S.weeds.filter((o) => o !== w);
+    return 'killed';
+  }
+  w.vigor = Math.max(0.1, w.vigor - (w.kind === 'bindweed' ? 0.08 : 0.04));
+  Object.assign(w, { top: false, gdd: 0, regrow: K.regrowWeeks, stage: 'seedling' });
+  return 'topped';
+}
+
+// ---------- a week of the other weeds ----------
+// germination from the seed bank, growth, flowering and seeding, perennials
+// shooting again and bindweed dying back in winter. Returns counts.
+export function otherWeedsWeek(S, days, soilT, week) {
+  const out = { up: 0, seeded: 0, flowering: 0, regrew: 0, clocks: 0, upKinds: {} };
+  const m = monthOf(week), meanT = days.reduce((a, d) => a + d.t, 0) / days.length;
+  // ---- seedlings from the seed bank: bare, worked soil, not mulched or turf ----
+  if (soilT > 3) {
+    const warm = Math.min(1, (soilT - 3) / 8);
+    const kinds = ANNUALS.map((k) => [k, WEEDS[k].months[m]]), tot = kinds.reduce((a, [, f]) => a + f, 0);
+    for (const b of BEDS) for (let y = b.y0; y <= b.y1; y++) for (let x = b.x0; x <= b.x1; x++) {
+      const c = S.cells[y * GRID.W + x];
+      if (c.state === 'turf' || c.mulch > 0 || c.moist < 0.2 || c.seed < 0.02) continue;
+      const here = S.weeds.filter((w) => w.y === y && w.x >= x && w.x < x + 1).length;
+      if (here >= 3) continue;
+      const lam = c.seed * 1.1 * warm * (c.loose > 0 ? 1.4 : 1) * (tot / ANNUALS.length);
+      let n = Math.floor(lam); if (rnd(S) < lam - n) n++;
+      n = Math.min(n, 3 - here);
+      for (let i = 0; i < n; i++) {
+        let r = rnd(S) * tot, kind = kinds[0][0];
+        for (const [k, f] of kinds) { r -= f; if (r <= 0) { kind = k; break; } }
+        addWeed(S, kind, x + 0.08 + rnd(S) * 0.84, y);
+        c.seed = Math.max(0, c.seed - 0.035);
+        out.up++; out.upKinds[kind] = (out.upKinds[kind] || 0) + 1;
+      }
+    }
+  }
+  // ---- growth ----
+  for (const w of [...S.weeds]) {
+    const K = WEEDS[w.kind], cell = cellOf(S, w.x, w.y);
+    // perennials with no top: shoot again when it is time
+    if (!w.top) {
+      if (w.kind === 'bindweed' && (week < 18 || week > 40 || soilT < 8)) continue;
+      if (w.regrow > 0) { w.regrow -= cell.mulch > 0 ? 0.5 : 1; continue; }
+      if (soilT < 4) continue;
+      w.top = true; w.gdd = 0; out.regrew++;
+      continue;
+    }
+    // bindweed dies back in autumn, its roots wait in the ground
+    if (w.kind === 'bindweed' && (week > 41 || week < 16)) { w.top = false; w.gdd = 0; w.regrow = 0; continue; }
+    const before = weedStageIndex(w);
+    let g = 0;
+    for (const d of days) g += Math.max(0, d.t - K.base);
+    if (K.coolLover && meanT > 17) g *= 0.4;
+    if (cell.moist < 0.15) g *= 0.5;
+    if (w.kind === 'bindweed') g *= 0.5 + w.vigor * 0.7;
+    // dandelions flower in spring: the rest of the year they sit as a rosette
+    if (w.kind === 'dandelion' && (week < 13 || week > 30)) w.gdd = Math.min(w.gdd + g, WEEDS.dandelion.stages[3].at - 1);
+    else w.gdd += g;
+    w.stage = weedStage(w);
+    if (w.kind === 'dandelion') w.root = Math.min(K.root, w.root + g * 0.02);
+    const after = weedStageIndex(w);
+    if (w.stage === 'flowering' && after > before) out.flowering++;
+    // seeding: annuals feed the seed bank round them every week they stand
+    if (K.annual && w.stage === 'seeding') { scatter(S, w.x, w.y, K.scatter, K.seeds); out.seeded++; }
+    if (K.annual && w.stage === 'dead') { scatter(S, w.x, w.y, K.scatter, K.seeds); S.weeds = S.weeds.filter((o) => o !== w); }
+    // dandelion clocks blow across the plot and seed new dandelions in bare soil
+    if (w.kind === 'dandelion' && w.stage === 'seeding') {
+      out.clocks++;
+      for (let i = 0; i < 3; i++) {
+        const b = BEDS[Math.floor(rnd(S) * BEDS.length)], x = b.x0 + rnd(S) * 6, y = b.y0 + Math.floor(rnd(S) * 7), c = S.cells[y * GRID.W + Math.floor(x)];
+        if (c.state !== 'turf' && !c.mulch && rnd(S) < 0.35) addWeed(S, 'dandelion', x, y, { root: 3 });
+      }
+      w.gdd = WEEDS.dandelion.stages[2].at; w.stage = weedStage(w);
+    }
+  }
+  return out;
+}
+function monthOf(week) { let m = 11; while (m > 0 && week < MONTH_START[m]) m--; return m; }

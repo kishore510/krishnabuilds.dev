@@ -1725,15 +1725,23 @@ Losing the Plot is being rebuilt as an allotment sim in phases
   **No levels**: one plot through the years, a week per visit.
 - **Files (`js/`):** pure rules `data.js`, `weather.js`, `plot.js`,
   `crops.js`, `weeds.js`, `week.js`, `save.js`; drawing and input `gfx.js`,
-  `art.js`, `gardener.js`, `scenery.js`, `sideview.js`, `planview.js`,
-  `fx.js`, `audio.js`, `ui.js`, `main.js`.
+  `art.js` (broad bean, couch), `art-crops.js` (the other eleven crops),
+  `art-weeds.js` (the five other weeds), `gardener.js`, `scenery.js`,
+  `sideview.js`, `planview.js`, `fx.js`, `audio.js`, `ui.js`, `main.js`.
+  Phase 2 (the growing year) notes are in `design.md`.
 - **Storage:** `localStorage` `losingThePlotSave` (versioned, `migrate()`
   and `validate()` in `save.js`).
 - **Testing:** `node --test scripts/losing-the-plot.test.mjs` (in the
-  package's test script). `window.plot` exposes `app`, `S`, `G`, `SV`,
-  `PV`, `start`, `newGame(seed)`, `setMode`, `goSide`, `selectRow`,
-  `setTool`, `fork`, `drill`, `sow`, `pull`, `week`, `goHome`,
-  `toScreen`, `planToScreen` and more. Nothing in the game uses it.
+  package's test script). The gardener bot
+  `scripts/losing-the-plot-bot.mjs` (`playYear(seed, 'good'|'careless',
+  weeks)`) plays a year headless (`node --no-warnings
+  scripts/losing-the-plot-bot.mjs 4`) and also loads in the page, so a
+  screenshot script can set `plot.S = playYear(...).S` for a midsummer
+  plot. `window.plot` exposes `app`, `S`, `G`, `SV`, `PV`, `start`,
+  `newGame(seed)`, `setMode`, `goSide`, `selectRow`, `setTool`, `fork`,
+  `drill`, `sow`, `pull`, `hoe`, `waterRow`, `mulchRow`, `openTab`,
+  `week`, `goHome`, `toScreen`, `planToScreen` and more. Nothing in the
+  game uses it.
 - **Chrome:** `data-fullscreen="landscape"`, `data-guide="off"`, the
   upright `#rotateHint` start screen; `body.playing` and
   `kbSetChromeHidden(true)` once started.
