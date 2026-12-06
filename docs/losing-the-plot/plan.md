@@ -435,4 +435,4 @@ giving the owner the URL to try.
 | Plan | 2026-12-06 | #230 | (none) | (no build) |
 | 1. Design and phone prototype | 2026-12-06 | #231 | (preview) | [/games/losing-the-plot/next/](https://arcade.krishnabuilds.dev/games/losing-the-plot/next/) |
 | 2. The growing year | 2026-12-06 | #232 | (preview) | [/games/losing-the-plot/next/](https://arcade.krishnabuilds.dev/games/losing-the-plot/next/) |
-| 3. Pests, protection and the soil | 2026-12-06 | #PR | (preview) | [/games/losing-the-plot/next/](https://arcade.krishnabuilds.dev/games/losing-the-plot/next/) |
+| 3. Pests, protection and the soil | 2026-12-06 | #233 | (preview) | [/games/losing-the-plot/next/](https://arcade.krishnabuilds.dev/games/losing-the-plot/next/) |
