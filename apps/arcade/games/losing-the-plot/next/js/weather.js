@@ -1,6 +1,6 @@
 // The calendar and the weather: which month a week falls in, how it is
 // named, and a week of days drawn from the climate table. Pure.
-import { MONTHS, MONTH_START, CLIMATE, DAYLIGHT, WALKROUNDS } from './data.js';
+import { MONTHS, MONTH_START, CLIMATE, DAYLIGHT, WALKROUNDS, SPELLS, LAST_FROST, FIRST_FROST } from './data.js';
 
 export const clampWeek = (w) => ((w - 1) % 52 + 52) % 52 + 1;
 export function monthOf(week) {
@@ -44,19 +44,44 @@ export function rnd(S) {
   return S.rs / 4294967296;
 }
 
-// Seven days of weather for a week: each { t, min, rain, sym }.
-export function makeWeek(S, week) {
+// Dry spells and wet spells: a run of weeks under one kind of weather.
+// S.spell is { kind: 'dry' | 'wet', left } or null. Called once a week,
+// before the week's days are drawn. Returns { started } | { ended } | null.
+export function advanceSpell(S, week) {
   const m = monthOf(week);
-  const base = meanTemp(week) + (rnd(S) - 0.5) * 2 * CLIMATE.noise;
-  const wetP = CLIMATE.wet[m] / 7, frostP = CLIMATE.frost[m] / 7;
+  if (S.spell) {
+    S.spell.left--;
+    if (S.spell.left <= 0) { const k = S.spell.kind; S.spell = null; S.spellRest = SPELLS.rest; return { ended: k }; }
+    return null;
+  }
+  if (S.spellRest > 0) { S.spellRest--; return null; }
+  for (const kind of ['dry', 'wet']) {
+    const sp = SPELLS[kind];
+    if (rnd(S) < sp.start[m]) {
+      S.spell = { kind, left: sp.weeks[0] + Math.floor(rnd(S) * (sp.weeks[1] - sp.weeks[0] + 1)) };
+      return { started: kind };
+    }
+  }
+  return null;
+}
+
+// frost risk for tender crops: the weeks a gardener would call risky
+export const frostRisk = (week) => { const w = clampWeek(week); return w < LAST_FROST + 2 || w > FIRST_FROST - 1; };
+
+// Seven days of weather for a week: each { t, min, rain, sym }. A dry
+// spell brings warm, rainless sunny days; a wet one, rain most days.
+export function makeWeek(S, week) {
+  const m = monthOf(week), sp = S.spell ? SPELLS[S.spell.kind] : null;
+  const base = meanTemp(week) + (rnd(S) - 0.5) * 2 * CLIMATE.noise + (sp ? sp.warm : 0);
+  const wetP = Math.min(0.9, (CLIMATE.wet[m] / 7) * (sp ? sp.wet : 1)), frostP = CLIMATE.frost[m] / 7;
   const days = [];
   for (let d = 0; d < 7; d++) {
     const wet = rnd(S) < wetP;
     const t = Math.round((base + (rnd(S) - 0.5) * 4 - (wet ? 1 : 0)) * 10) / 10;
-    let min = t - 3 - rnd(S) * 3;
+    let min = t - 3 - rnd(S) * 3 - (S.spell?.kind === 'dry' ? 1.5 : 0);
     if (rnd(S) < frostP) min = Math.min(min, -0.5 - rnd(S) * 4.5);
-    const rain = wet ? Math.round(2 + rnd(S) * 10) : 0;
-    const sym = rain ? 'rain' : min <= 0 ? 'frost' : rnd(S) < 0.45 ? 'sun' : 'cloud';
+    const rain = wet ? Math.round((2 + rnd(S) * 10) * (S.spell?.kind === 'wet' ? 1.4 : 1)) : 0;
+    const sym = rain ? 'rain' : min <= 0 ? 'frost' : rnd(S) < (S.spell?.kind === 'dry' ? 0.85 : 0.45) ? 'sun' : 'cloud';
     days.push({ t, min: Math.round(min * 10) / 10, rain, sym });
   }
   return days;
