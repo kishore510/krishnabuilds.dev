@@ -382,14 +382,34 @@ giving the owner the URL to try.
 
 ## Notes for the next phase
 
-- Phase 1: the mock-ups' palette and helpers in `mockups/lib.js` are a
-  starting point for the style guide, not production art. Read the old game only to know what not to keep. Nothing from
-  it carries over except the name and the slug. Check Plot Defender's
-  crops and pests art (`games/plot-defender/js/art.js`) so the two games'
-  veg look like the same arcade but not the same game; reuse nothing.
+- From phase 1, for phase 2: the module layout, units and numbers are in
+  `design.md`, "Phase 1 build notes". Keep the rules pure: `plot.js`,
+  `crops.js`, `weeds.js` and `week.js` take the state `S` and return
+  events; drawing never changes `S`.
+- The save is `losingThePlotSave`, `SAVE_VERSION` 1, with `migrate()` and
+  `validate()` in `save.js`. Phase 2 adds fields (tabs, more crops, a
+  watering can): bump the version and migrate, do not reset players.
+- Crops: `CROPS` in `data.js` has all eleven, but only the broad bean has
+  art (`art.js` `beanTop`, `beanRoots`) and a stage table the code uses.
+  Each new crop needs its own top and root drawing in the same detail, and
+  `growWeek` already handles any crop with `stages`, `base`, `minSoil`.
+- Weeds: couch is the full model (`weeds.js`). Annual weeds (phase 2) are
+  simpler: seedlings from the seed bank in disturbed soil, flower, set seed
+  if left. They can share the pull job with a lower snap risk.
+- The bot is still to write. Phase 2 should add one that plays visits
+  through `window.plot` (fork, drill, sow, pull, week) for whole seasons,
+  like the Safari Rescue season bot, before tuning money and time.
+- Loose ends: the gardener can start a pull while still walking, so the
+  pull pose snaps in late; the start hint toast can show over the first
+  card; the robin is small at default zoom; coins are static; the
+  committee box is only a count.
+- Perf: about 24 ms per side-view frame with a full bean row in headless
+  software rendering; plant sprites are cached, so keep new crops cached
+  the same way.
 
 ## Progress
 
 | Phase | Session | PR | Version | Try it |
 | --- | --- | --- | --- | --- |
 | Plan | 2026-12-06 | #230 | (none) | (no build) |
+| 1. Design and phone prototype | 2026-12-06 | #PRNUM | (preview) | [/games/losing-the-plot/next/](https://arcade.krishnabuilds.dev/games/losing-the-plot/next/) |

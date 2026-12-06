@@ -1,0 +1,162 @@
+// The plan view: the whole plot from straight above, drawn from the same
+// grid as the side view. The plot is painted into a cached canvas whenever
+// it changes; the selection, the gardener and the pins are drawn live.
+import { GRID, P, BEDS, FEATURES, CROPS } from './data.js';
+import { V, OUT, ell, stroke, clamp, hash, mix, canvas, text, rrect, pin } from './gfx.js';
+import { stageIndex, heightOf } from './crops.js';
+import { bedState } from './plot.js';
+import { seasonOf } from './weather.js';
+
+export const PU = 16, MARGIN = 26; // plan units per cell, and the margin round the plot
+export const MAP_W = GRID.W * PU + MARGIN * 2, MAP_H = GRID.H * PU + MARGIN * 2;
+export const PV = { x: MAP_W / 2, y: MAP_H / 2, z: 1, top: 46, left: 0 };
+
+export function fitZoom() { return Math.min((V.w - PV.left - 20 * V.s) / MAP_W, (V.h - PV.top - 16 * V.s) / MAP_H); }
+export function clampPlan() {
+  const zf = fitZoom();
+  PV.z = clamp(PV.z, zf, zf * 3);
+  const vw = (V.w - PV.left) / PV.z, vh = (V.h - PV.top) / PV.z;
+  PV.x = vw >= MAP_W ? MAP_W / 2 : clamp(PV.x, vw / 2, MAP_W - vw / 2);
+  PV.y = vh >= MAP_H ? MAP_H / 2 : clamp(PV.y, vh / 2, MAP_H - vh / 2);
+}
+const cx = () => PV.left + (V.w - PV.left) / 2, cy = () => PV.top + (V.h - PV.top) / 2;
+export const planToScreen = (mx, my) => ({ x: (mx - PV.x) * PV.z + cx(), y: (my - PV.y) * PV.z + cy() });
+export const screenToPlan = (sx, sy) => ({ x: (sx - cx()) / PV.z + PV.x, y: (sy - cy()) / PV.z + PV.y });
+export function screenToCell(sx, sy) {
+  const m = screenToPlan(sx, sy);
+  const x = Math.floor((m.x - MARGIN) / PU), y = Math.floor((m.y - MARGIN) / PU);
+  return x >= 0 && y >= 0 && x < GRID.W && y < GRID.H ? { x, y, fx: (m.x - MARGIN) / PU } : null;
+}
+export function zoomPlanAt(z, sx, sy) {
+  const before = screenToPlan(sx, sy);
+  PV.z = z; clampPlan();
+  const after = screenToPlan(sx, sy);
+  PV.x += before.x - after.x; PV.y += before.y - after.y;
+  clampPlan();
+}
+
+let cache = null, cacheKey = '';
+export function invalidatePlan() { cacheKey = ''; }
+
+function paint(S, k) {
+  const c = k.getContext('2d'), q = k.width / MAP_W, season = seasonOf(S.week), winter = season === 'winter';
+  c.setTransform(q, 0, 0, q, 0, 0);
+  // the grass round and between everything, mown in stripes
+  c.fillStyle = winter ? '#8a9a52' : P.grass; c.fillRect(0, 0, MAP_W, MAP_H);
+  for (let x = 0; x < MAP_W; x += 24) { c.fillStyle = 'rgba(255,255,255,.05)'; c.fillRect(x, 0, 12, MAP_H); }
+  c.save(); c.translate(MARGIN, MARGIN);
+  // the boundary: a dashed line round the plot
+  c.setLineDash([6, 5]); c.strokeStyle = 'rgba(251,243,223,.8)'; c.lineWidth = 2; c.strokeRect(-6, -6, GRID.W * PU + 12, GRID.H * PU + 12); c.setLineDash([]);
+  // the main path, worn
+  c.fillStyle = mix(winter ? '#8a9a52' : P.grass, P.path, 0.55); c.fillRect(0, 9 * PU + 2, GRID.W * PU, 2 * PU - 4);
+  for (let i = 0; i < 60; i++) ell(c, hash(i) * GRID.W * PU, 9 * PU + 4 + hash(i * 3) * (2 * PU - 8), 1.6, 1.1, P.pathDk);
+  // beds, cell by cell
+  for (const b of BEDS) {
+    for (let y = b.y0; y <= b.y1; y++) for (let x = b.x0; x <= b.x1; x++) cellTop(c, S.cells[y * GRID.W + x], x, y, winter);
+    c.beginPath(); c.rect(b.x0 * PU, b.y0 * PU, (b.x1 - b.x0 + 1) * PU, (b.y1 - b.y0 + 1) * PU); stroke(c, 2);
+  }
+  // drills
+  for (const d of S.drills) { c.beginPath(); c.moveTo(d.x0 * PU, (d.y + 0.5) * PU); c.lineTo(d.x1 * PU, (d.y + 0.5) * PU); stroke(c, 2.2, '#4a3020'); }
+  // couch shoots: tufts of grass
+  for (const kk of S.couch) for (const s of kk.shoots) tuft(c, s * PU, (kk.y + 0.5) * PU + (hash(s * 7) - 0.5) * 6, winter, s);
+  // plants from above
+  for (const p of S.plants) beanAbove(c, p);
+  // the shed, butt, compost and perennials
+  for (const f of FEATURES) feature(c, f, S, season);
+  c.restore();
+}
+
+function cellTop(c, cell, x, y, winter) {
+  const x0 = x * PU, y0 = y * PU;
+  let col = cell.state === 'turf' ? (winter ? '#7b8a48' : P.grassDk) : cell.state === 'rough' ? mix(P.turfSoil, P.soil, 0.5) : P.soil;
+  if (cell.state === 'dug' && cell.loose > 0) col = mix(col, P.tilth, 0.4);
+  if (cell.state !== 'turf' && cell.moist < 0.3) col = mix(col, P.dry, 0.5);
+  c.fillStyle = col; c.fillRect(x0, y0, PU, PU);
+  if (cell.state === 'turf') {
+    c.beginPath(); for (let i = 0; i < 6; i++) { const px = x0 + hash(x * 7 + y * 13 + i) * PU, py = y0 + hash(x * 3 + y * 5 + i * 9) * PU; c.moveTo(px, py); c.lineTo(px + 2, py - 4); } stroke(c, 1.3, winter ? '#9aa65a' : P.grass);
+  } else for (let i = 0; i < 3; i++) ell(c, x0 + hash(x * 5 + y * 3 + i) * PU, y0 + hash(x + y * 7 + i * 3) * PU, 1.8, 1.4, mix(col, '#c09060', 0.35));
+}
+function tuft(c, x, y, winter, seed) {
+  c.beginPath();
+  for (let i = 0; i < 6; i++) { const a = (i / 6) * Math.PI * 2 + hash(seed + i); c.moveTo(x, y); c.lineTo(x + Math.cos(a) * 5, y + Math.sin(a) * 5); }
+  c.lineCap = 'round'; c.lineWidth = 3.4; c.strokeStyle = OUT; c.stroke(); c.lineWidth = 1.8; c.strokeStyle = winter ? '#a8b462' : P.couch; c.stroke();
+}
+function beanAbove(c, p) {
+  const x = p.x * PU, y = (p.y + 0.5) * PU, si = stageIndex(p);
+  if (si <= 1) { ell(c, x, y, 1.6, 1.3, '#c9b98a', 0.8); return; }
+  const r = 2 + Math.min(1, heightOf(p) / 90) * 6;
+  const over = si >= 8, col = over ? '#5a4a32' : P.bean, lt = over ? '#8a7a3a' : P.beanLt;
+  for (let i = 0; i < 6; i++) { const a = i * 1.05 + p.v; ell(c, x + Math.cos(a) * r * 0.55, y + Math.sin(a) * r * 0.55, r * 0.55, r * 0.3, i % 2 ? col : lt, 0.9, a); }
+  if (si === 5 || si === 6) for (let i = 0; i < 3; i++) ell(c, x + Math.cos(i * 2 + p.v) * r * 0.4, y + Math.sin(i * 2 + p.v) * r * 0.4, 1.3, 1.3, '#fbf7ee', 0.6);
+}
+function feature(c, f, S, season) {
+  const x0 = f.x0 * PU, y0 = f.y0 * PU, w = (f.x1 - f.x0 + 1) * PU, h = (f.y1 - f.y0 + 1) * PU;
+  if (f.kind === 'shed') {
+    c.fillStyle = 'rgba(0,0,0,.18)'; c.fillRect(x0 + 4, y0 + 4, w, h);
+    c.beginPath(); c.rect(x0, y0, w, h); c.fillStyle = '#4a4248'; c.fill(); stroke(c, 2);
+    c.beginPath(); c.moveTo(x0, y0 + h / 2); c.lineTo(x0 + w, y0 + h / 2); stroke(c, 2, '#6a6068');
+    for (let x = x0 + 8; x < x0 + w; x += 8) { c.beginPath(); c.moveTo(x, y0 + 2); c.lineTo(x, y0 + h - 2); stroke(c, 0.8, '#5a5258'); }
+    label(c, x0 + w / 2, y0 - 9, 'Plot 14');
+  } else if (f.kind === 'butt') {
+    ell(c, x0 + PU / 2, y0 + PU, 8, 8, '#3f6b4a', 2); ell(c, x0 + PU / 2, y0 + PU, 5, 5, mix('#3f6b4a', P.water, S.butt), 1.2);
+  } else if (f.kind === 'compost') {
+    const bw = w / 3;
+    for (let i = 0; i < 3; i++) {
+      c.beginPath(); c.rect(x0 + i * bw + 2, y0 + 4, bw - 4, h - 8); c.fillStyle = ['#7d8a42', '#6a4a2a', '#4a3020'][i]; c.fill(); stroke(c, 2.4, P.woodDk); stroke(c, 1);
+      for (let j = 0; j < 5; j++) { const px = x0 + i * bw + 6 + hash(i * 5 + j) * (bw - 12), py = y0 + 8 + hash(j * 3 + i) * (h - 16); c.beginPath(); c.moveTo(px, py); c.lineTo(px + 3, py - 3); stroke(c, 1.4, i ? '#8a6a44' : '#a8c060'); }
+    }
+    label(c, x0 + w / 2, y0 + h + 8, 'Compost');
+  } else if (f.kind === 'perennial') {
+    const top = f.y0 < 9;
+    if (top) { for (const [dx, dy] of [[0.3, 0.3], [0.65, 0.7]]) { const px = x0 + w * dx, py = y0 + h * dy; for (let i = 0; i < 5; i++) ell(c, px + Math.cos(i * 1.3) * 9, py + Math.sin(i * 1.3) * 9, season === 'winter' ? 3 : 10, season === 'winter' ? 3 : 8, season === 'winter' ? '#b0485a' : i % 2 ? '#5f8a34' : '#6f9a3f', 1.4); } label(c, x0 + w / 2, y0 - 9, 'Rhubarb'); }
+    else { for (const [dx, dy] of [[0.3, 0.25], [0.7, 0.5], [0.35, 0.78]]) { const px = x0 + w * dx, py = y0 + h * dy; ell(c, px, py, 13, 13, season === 'winter' ? '#7a5a3a' : '#5f8a34', 1.6); if (season !== 'winter') for (let i = 0; i < 4; i++) ell(c, px + Math.cos(i * 1.6) * 6, py + Math.sin(i * 1.6) * 6, 5, 4, '#79a64e'); } label(c, x0 + w / 2, y0 + h + 8, 'Currants'); }
+  }
+}
+function label(c, x, y, s) {
+  c.font = '800 9px system-ui, sans-serif';
+  const w = c.measureText(s).width + 12;
+  rrect(c, x - w / 2, y - 7, w, 14, 7); c.fillStyle = P.cream; c.fill(); stroke(c, 1.4);
+  text(c, s, x, y + 0.5, 9, OUT, 'center', 800);
+}
+
+// ---------- draw ----------
+export function drawPlan(c, A) {
+  const { S } = A, z = PV.z, dpr = V.dpr;
+  const q = Math.min(4, Math.max(1, Math.ceil(z * dpr * 2) / 2));
+  const key = `${A.ver}|${q}|${S.week}`;
+  if (key !== cacheKey) { cache = cache && cache.width === Math.ceil(MAP_W * q) ? cache : canvas(MAP_W * q, MAP_H * q); paint(S, cache); cacheKey = key; }
+  c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  c.fillStyle = '#5f7a3a'; c.fillRect(0, 0, V.w, V.h);
+  const o = planToScreen(0, 0);
+  c.drawImage(cache, o.x, o.y, MAP_W * z, MAP_H * z);
+  // bed names and their pins
+  c.save(); c.translate(o.x, o.y); c.scale(z, z); c.translate(MARGIN, MARGIN);
+  for (const b of BEDS) {
+    const st = bedState(S, b), plants = S.plants.filter((p) => p.x >= b.x0 && p.x < b.x1 + 1 && p.y >= b.y0 && p.y <= b.y1);
+    const name = plants.length ? CROPS[plants[0].crop].name.replace('Broad bean', 'Beans') : st.dug > 0.5 ? 'Dug' : st.dug > 0 ? 'Started' : 'Uncleared';
+    const top = b.y0 < 9, lx = (b.x0 + b.x1 + 1) / 2 * PU, ly = top ? (b.y1 + 1) * PU + 1 : b.y0 * PU - 1;
+    label(c, lx, ly, `${b.id} · ${name}`);
+  }
+  // the selected row
+  if (A.sel) {
+    const b = A.sel.bed;
+    c.setLineDash([4, 3]); c.lineWidth = 2.2; c.strokeStyle = P.cream;
+    c.strokeRect(b.x0 * PU - 1, A.sel.y * PU + 1, (b.x1 - b.x0 + 1) * PU + 2, PU - 2); c.setLineDash([]);
+    c.strokeStyle = OUT; c.lineWidth = 1; c.strokeRect(b.x0 * PU - 2.5, A.sel.y * PU - 0.5, (b.x1 - b.x0 + 1) * PU + 5, PU + 1);
+  }
+  // the gardener, from above: a cap on shoulders
+  const gx = (A.gx ?? S.visit.x) * PU, gy = 9.9 * PU;
+  ell(c, gx, gy + 2, 7, 5, 'rgba(0,0,0,.2)');
+  ell(c, gx, gy, 7, 5.5, '#d99a2b', 1.6); ell(c, gx + 1, gy, 4.2, 4.2, '#3f6f9a', 1.4); ell(c, gx + 4.6, gy, 2.2, 3, '#2f5577', 1);
+  c.restore();
+  // pins over beds with trouble
+  for (const b of BEDS) {
+    const st = bedState(S, b);
+    const waiting = S.plants.some((p) => p.x >= b.x0 && p.x < b.x1 + 1 && p.y >= b.y0 && p.y <= b.y1 && stageIndex(p) <= 1);
+    const snapped = S.couch.some((k) => k.snapped && k.x0 >= b.x0 && k.x0 <= b.x1 + 1 && k.y >= b.y0 && k.y <= b.y1);
+    const p = planToScreen(MARGIN + ((b.x0 + b.x1 + 1) / 2) * PU, MARGIN + (b.y0 + 2) * PU);
+    if (st.weedy >= 1 / 3 && st.dug > 0.2) pin(c, p.x, p.y, P.bad, '!', V.s * 0.85);
+    else if (snapped) pin(c, p.x, p.y, P.bad, 'root', V.s * 0.85);
+    else if (waiting) pin(c, p.x, p.y, P.warn, 'seed', V.s * 0.85);
+  }
+}

@@ -1,0 +1,348 @@
+// The side view: one row of the plot side-on with the soil cut away. A
+// camera along the slice, the soil cross-section, the plants (cached as
+// sprites per stage), the couch's rhizomes, the gardener, the robin and the
+// hand jobs as they happen.
+import { GRID, P, BEDS } from './data.js';
+import { V, OUT, ell, stroke, clamp, lerp, hash, mix, canvas, text, rrect, pin } from './gfx.js';
+import { U, BU, CU, beanTop, beanRoots, couchShoot, rhizome } from './art.js';
+import { farLayer, shed, butt, compost, perennial } from './scenery.js';
+import { drawGardener } from './gardener.js';
+import { stageIndex } from './crops.js';
+import { seasonOf } from './weather.js';
+
+export const PLOT_W = GRID.W * CU;
+export const SV = { x: 1500, z: 0.6, gy: 250, row: 3 };
+export const zBase = () => (V.h / 412) * 0.85;
+export const gyBase = () => V.h * 0.62;
+export const toWorld = (sx, sy) => ({ x: SV.x + (sx - V.w / 2) / SV.z, y: (sy - SV.gy) / SV.z });
+export const toScreen = (wx, wy) => ({ x: (wx - SV.x) * SV.z + V.w / 2, y: SV.gy + wy * SV.z });
+
+export function clampSide() {
+  const zb = zBase();
+  SV.z = clamp(SV.z, zb * 0.7, zb * 3.2);
+  const half = V.w / 2 / SV.z;
+  SV.x = half * 2 > PLOT_W + 200 ? PLOT_W / 2 : clamp(SV.x, half - 100, PLOT_W + 100 - half);
+  const k = Math.max(0, SV.z / zb - 1);
+  SV.gy = clamp(SV.gy, gyBase() - k * V.h * 0.55, gyBase() + k * V.h * 0.22);
+  if (SV.z <= zb) SV.gy = gyBase();
+}
+export function zoomSideAt(z, sx, sy) {
+  const w = toWorld(sx, sy);
+  SV.z = z; clampSide();
+  SV.x = w.x - (sx - V.w / 2) / SV.z; SV.gy = sy - w.y * SV.z;
+  clampSide();
+}
+export function centreOn(wx) { SV.x = wx; clampSide(); }
+
+// ---------- sprites for plants ----------
+const sprites = new Map();
+function zq() { return Math.pow(2, Math.round(Math.log2(SV.z * V.dpr) * 2) / 2); }
+function sprite(key, w, h, ox, oy, draw) {
+  const q = zq(), k = `${key}|${q}`;
+  let s = sprites.get(k);
+  if (!s) {
+    if (sprites.size > 260) sprites.clear();
+    const cv = canvas(w * q, h * q), c = cv.getContext('2d');
+    c.scale(q, q); c.translate(ox, oy); draw(c);
+    s = { cv, w, h, ox, oy }; sprites.set(k, s);
+  }
+  return s;
+}
+export function clearSprites() { sprites.clear(); }
+const topKey = (p, droop) => `t|${p.crop}|${Math.round(p.gdd / 6)}|${p.v}|${p.nip ? 1 : 0}|${droop}`;
+const rootKey = (p) => `r|${p.crop}|${Math.round(p.gdd / 10)}|${p.v}`;
+
+// ---------- the soil ----------
+const cellColor = (cell) => {
+  let col = cell.state === 'turf' ? P.turfSoil : cell.state === 'rough' ? mix(P.turfSoil, P.soil, 0.5) : P.soil;
+  if (cell.kind !== 'bed') col = P.turfSoil;
+  if (cell.moist < 0.3) col = mix(col, P.dry, (0.3 - cell.moist) / 0.3 * 0.8);
+  else if (cell.moist > 0.82) col = mix(col, P.wet, (cell.moist - 0.82) / 0.18 * 0.8);
+  if (cell.state === 'dug' && cell.loose > 0) col = mix(col, P.tilth, 0.35);
+  return col;
+};
+
+function drawSoil(c, S, y, cx0, cx1, bottom) {
+  // the deep subsoil, then the subsoil band with a wavy top
+  c.fillStyle = P.soilDeep; c.fillRect(cx0 * CU, 0, (cx1 - cx0 + 1) * CU, bottom);
+  c.beginPath(); c.moveTo(cx0 * CU, 60 * BU);
+  for (let x = cx0 * CU; x <= (cx1 + 1) * CU; x += 30) c.lineTo(x, 58 * BU + Math.sin(x * 0.02) * 6 + hash(Math.floor(x / 30)) * 6);
+  c.lineTo((cx1 + 1) * CU, 0); c.lineTo(cx0 * CU, 0); c.closePath(); c.fillStyle = P.soilDk; c.fill();
+  // the topsoil, cell by cell
+  for (let x = cx0; x <= cx1; x++) {
+    const cell = S.cells[y * GRID.W + x];
+    c.beginPath(); c.moveTo(x * CU, 0); c.lineTo(x * CU + CU, 0);
+    for (let k = 4; k >= 0; k--) c.lineTo(x * CU + (k / 4) * CU, 30 * BU + Math.sin((x * CU + k * CU / 4) * 0.03) * 5);
+    c.closePath(); c.fillStyle = cellColor(cell); c.fill();
+    // crumbs and stones
+    for (let i = 0; i < 7; i++) {
+      const h = hash(x * 31 + y * 7 + i), px = x * CU + h * CU, py = 6 + hash(x * 13 + i * 3) * 160;
+      const deep = py > 30 * BU;
+      ell(c, px, py, 2 + h * 4, 1.4 + h * 2.4, deep ? '#5b3c25' : mix(cellColor(cell), '#c09060', 0.3), i % 3 === 0 ? 1 : 0);
+    }
+    if (hash(x * 17 + y) < 0.35) ell(c, x * CU + hash(x + y) * CU, 120 + hash(x * 5) * 160, 7, 5, '#9a8c80', 1.4);
+    // a turf's mat of fine roots
+    if (cell.kind === 'bed' && cell.state === 'turf') for (let i = 0; i < 9; i++) { const px = x * CU + (i + 0.5) * CU / 9; c.beginPath(); c.moveTo(px, 2); c.lineTo(px + (hash(i + x) - 0.5) * 8, 10 + hash(i * 3 + x) * 14); stroke(c, 0.8, '#d8c9a2'); }
+  }
+}
+
+function drawSurface(c, S, y, cx0, cx1, t, winter) {
+  for (let x = cx0; x <= cx1; x++) {
+    const cell = S.cells[y * GRID.W + x], x0 = x * CU;
+    if (cell.kind === 'bed' && cell.state !== 'turf') {
+      // dug soil: lumps and clods, finer where it is loose
+      const fine = cell.loose > 0;
+      c.beginPath(); c.moveTo(x0, 0);
+      for (let k = 0; k <= 9; k++) c.lineTo(x0 + (k / 9) * CU, -2 - hash(x * 9 + k) * (cell.state === 'rough' ? 9 : fine ? 4 : 6));
+      c.lineTo(x0 + CU, 4); c.lineTo(x0, 4); c.closePath(); c.fillStyle = mix(cellColor(cell), P.tilth, 0.4); c.fill();
+      c.beginPath(); c.moveTo(x0, 0); for (let k = 0; k <= 9; k++) c.lineTo(x0 + (k / 9) * CU, -2 - hash(x * 9 + k) * (cell.state === 'rough' ? 9 : fine ? 4 : 6)); stroke(c, 1.6);
+      for (let i = 0; i < (cell.state === 'rough' ? 4 : 3); i++) ell(c, x0 + hash(x * 5 + i) * CU, -3 - hash(i + x) * 4, 3 + hash(i * 7 + x) * 3, 2.4, mix(P.tilth, '#a07040', 0.3), 1.1);
+      if (cell.state === 'rough') grassBlades(c, x0, x0 + CU, 3, 14, winter ? '#8a9a52' : P.grassDk, x * 7);
+    } else if (cell.kind === 'bed') {
+      // neglected turf: a matted, tussocky sward
+      c.beginPath(); c.rect(x0, -4, CU, 6); c.fillStyle = winter ? '#7b8a48' : P.grassDk; c.fill();
+      grassBlades(c, x0, x0 + CU, 13, 22, winter ? '#9aa65a' : P.grass, x * 13);
+      c.beginPath(); c.moveTo(x0, -4); c.lineTo(x0 + CU, -4); stroke(c, 1.4);
+    } else {
+      // mown grass strips, paths and the ground by the shed
+      c.beginPath(); c.rect(x0, -6, CU, 8); c.fillStyle = winter ? '#8a9a52' : P.grass; c.fill();
+      c.beginPath(); c.moveTo(x0, -6); c.lineTo(x0 + CU, -6); stroke(c, 1.6);
+      grassBlades(c, x0, x0 + CU, 9, 7, winter ? '#7b8a48' : P.grassDk, x * 5);
+    }
+    // the cut edge where a bed meets the grass
+    const next = x < GRID.W - 1 ? S.cells[y * GRID.W + x + 1] : null;
+    if (next && (next.kind === 'bed') !== (cell.kind === 'bed')) { c.beginPath(); c.moveTo(x0 + CU, -6); c.lineTo(x0 + CU, 10); stroke(c, 2); }
+  }
+}
+function grassBlades(c, x0, x1, n, h, col, seed) {
+  c.beginPath();
+  for (let i = 0; i < n; i++) { const x = lerp(x0, x1, (i + hash(seed + i)) / n), bh = h * (0.5 + hash(seed * 3 + i) * 0.6); c.moveTo(x, 0); c.quadraticCurveTo(x + 1, -bh * 0.5, x + (hash(i + seed) - 0.5) * 6, -bh); }
+  stroke(c, 1.6, col);
+}
+
+// ---------- the drill: a groove along the row ----------
+function drawDrill(c, x0, x1) {
+  c.beginPath(); c.moveTo(x0, -1);
+  for (let x = x0; x <= x1; x += 8) c.lineTo(x, 3 + Math.sin(x * 0.4) * 0.6);
+  c.lineTo(x1, -1); stroke(c, 5, '#4a3020'); stroke(c, 2.4, '#6b4426');
+}
+
+// ---------- the whole view ----------
+// ctx: { S, g (gardener), job, robin, worms, fx, t, wind, droop }
+export function drawSide(c, A) {
+  const { S } = A, y = SV.row, season = seasonOf(S.week), winter = season === 'winter';
+  const z = SV.z, dpr = V.dpr;
+  // the far layers, with a little parallax
+  const far = farLayer(season, V.w, V.h, Math.round(gyBase()));
+  const farH = far.height / dpr, ox = -(SV.x / PLOT_W) * 880 - (V.w / 2) * (z / zBase() - 1) * 0.2;
+  c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  if (SV.gy - farH > 0) { c.fillStyle = '#c7dde2'; c.fillRect(0, 0, V.w, SV.gy - farH + 2); }
+  c.drawImage(far, ox, SV.gy - farH, far.width / dpr, farH);
+  // into the world
+  c.setTransform(dpr * z, 0, 0, dpr * z, dpr * (V.w / 2 - SV.x * z), dpr * SV.gy);
+  const wx0 = SV.x - V.w / 2 / z, wx1 = SV.x + V.w / 2 / z;
+  const cx0 = clamp(Math.floor(wx0 / CU) - 1, 0, GRID.W - 1), cx1 = clamp(Math.floor(wx1 / CU) + 1, 0, GRID.W - 1);
+  // grass beyond the plot's ends
+  c.fillStyle = P.turfSoil; c.fillRect(-2000, 0, 2000, 2000); c.fillRect(PLOT_W, 0, 2000, 2000);
+  c.fillStyle = winter ? '#8a9a52' : P.grass; c.fillRect(-2000, -6, 2000, 8); c.fillRect(PLOT_W, -6, 2000, 8);
+  // the plot's own big things behind the slice
+  if (y <= 8) { shed(c, 1 * CU, 6 * CU - 20); butt(c, 6.8 * CU, S.butt); }
+  else compost(c, 1 * CU, 7 * CU, A.t);
+  for (let x = 45; x <= 49; x += 2) perennial(c, x * CU + CU * 0.5, y <= 8 ? 'rhubarb' : 'currant', season);
+  const bottom = (V.h - SV.gy) / z + 10;
+  drawSoil(c, S, y, cx0, cx1, bottom);
+  // worms below
+  for (const w of A.worms) if (w.x > wx0 - 50 && w.x < wx1 + 50) worm(c, w, A.t);
+  // drills
+  for (const d of S.drills) if (d.y === y) drawDrill(c, d.x0 * CU, d.x1 * CU);
+  if (A.job && A.job.kind === 'drill') drawDrill(c, Math.min(A.job.a, A.job.b) * CU, Math.max(A.job.a, A.job.b) * CU);
+  // couch rhizomes, below ground
+  const pull = A.job && A.job.kind === 'pull' ? A.job : null;
+  for (const k of S.couch) {
+    if (k.y !== y || k.x1 * CU < wx0 - 60 || k.x0 * CU > wx1 + 60) continue;
+    const liftAt = (x) => { const cell = S.cells[y * GRID.W + clamp(Math.floor(x / CU), 0, GRID.W - 1)]; return cell.loose > 0 ? 0.65 : 0; };
+    if (pull && pull.k === k) { drawPulling(c, k, pull, liftAt); continue; }
+    rhizome(c, k.x0 * CU, k.x1 * CU, k.depth * BU, k.shoots.map((s) => s * CU), { liftAt, snapped: !!k.snapped, brokenA: k.snapEnd === 'a', brokenB: k.snapEnd === 'b', seed: k.id });
+  }
+  // the beans' roots and seeds
+  const plants = S.plants.filter((p) => p.y === y && p.x * CU > wx0 - 100 && p.x * CU < wx1 + 100);
+  for (const p of plants) {
+    const s = sprite(rootKey(p), 150, 170, 75, 6, (k) => beanRoots(k, p));
+    c.drawImage(s.cv, p.x * CU - s.ox, -s.oy, s.w, s.h);
+  }
+  surfaceAndAbove(c, A, S, y, cx0, cx1, plants, winter, pull);
+  // feedback in the world
+  A.fx.drawWorld(c);
+  // screen-space labels
+  c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  labels(c, A, S, y, wx0, wx1);
+}
+
+function surfaceAndAbove(c, A, S, y, cx0, cx1, plants, winter, pull) {
+  drawSurface(c, S, y, cx0, cx1, A.t, winter);
+  for (const d of S.drills) if (d.y === y) { c.beginPath(); c.moveTo(d.x0 * CU, 0); c.lineTo(d.x1 * CU, 0); stroke(c, 2, '#4a3020'); }
+  // couch shoots
+  const wind = V.calm ? 0 : A.wind;
+  for (const k of S.couch) {
+    if (k.y !== y) continue;
+    for (const s of k.shoots) {
+      if (pull && pull.k === k && Math.abs(s - pull.sx) < 0.01) continue;
+      couchShoot(c, s * CU, 0.55 + hash(k.id + s) * 0.45, winter, Math.floor(s * 100), Math.sin(A.t * 1.7 + s) * wind);
+    }
+  }
+  // the gardener behind or in front: behind the row's plants when beside them
+  const gBehind = A.g && !A.job;
+  if (gBehind) drawGardener(c, A.g);
+  for (const p of plants) {
+    if (stageIndex(p) < 1) continue;
+    const droop = Math.round((A.droop?.(p) || 0) * 3) / 3;
+    const s = sprite(topKey(p, droop), 170, 230, 85, 220, (k) => beanTop(k, p, { droop }));
+    const sw = wind * Math.sin(A.t * 1.4 + p.x * 1.3) * 0.05 * Math.min(1, p.gdd / 400);
+    c.save(); c.translate(p.x * CU, 0); c.transform(1, 0, sw, 1, 0, 0);
+    c.drawImage(s.cv, -s.ox, -s.oy, s.w, s.h);
+    c.restore();
+  }
+  if (A.job) drawJob(c, A, A.job);
+  if (A.g && !gBehind) drawGardener(c, A.g);
+  if (A.job) drawJobFront(c, A, A.job);
+  if (A.robin) robin(c, A.robin, A.t);
+}
+
+// a couch piece being pulled: the run lifts out of the ground with the hand
+function drawPulling(c, k, J, liftAt) {
+  const a = J.span.a, b = J.span.b, rise = J.prog * 60;
+  // the parts that stay in the ground
+  if (a > k.x0 + 0.02) rhizome(c, k.x0 * CU, a * CU, k.depth * BU, k.shoots.filter((s) => s < a).map((s) => s * CU), { liftAt, brokenB: true, seed: k.id });
+  if (b < k.x1 - 0.02) rhizome(c, b * CU, k.x1 * CU, k.depth * BU, k.shoots.filter((s) => s > b).map((s) => s * CU), { liftAt, brokenA: true, seed: k.id + 1 });
+  // the pulled run, arching up towards the hand
+  const sx = J.sx * CU, hy = -rise;
+  const pts = [];
+  for (let i = 0; i <= 16; i++) {
+    const x = lerp(a, b, i / 16) * CU, d = Math.abs(x - sx) / Math.max(1, (b - a) * CU);
+    const base = k.depth * BU * (1 - (liftAt(x) || 0) * 0.75);
+    pts.push([x + (sx - x) * J.prog * 0.35, lerp(base, hy + 10, J.prog * (1 - d * 1.2)) + d * 6]);
+  }
+  c.beginPath(); c.moveTo(sx, hy); c.lineTo(sx, base0(pts, sx)); stroke(c, 4, OUT); stroke(c, 2, P.root);
+  c.beginPath(); c.moveTo(pts[0][0], pts[0][1]); for (const q of pts.slice(1)) c.lineTo(q[0], q[1]);
+  stroke(c, 4.6, OUT); stroke(c, 2.6, P.root);
+  for (const s of k.shoots.filter((q) => q >= a && q <= b && Math.abs(q - J.sx) > 0.01)) {
+    const q = pts[Math.round((s - a) / Math.max(0.001, b - a) * 16)];
+    if (q) couchShoot(c, q[0], 0.4, false, Math.floor(s * 100));
+  }
+  // the gripped tuft
+  c.save(); c.translate(0, hy); couchShoot(c, sx, 0.8, false, Math.floor(J.sx * 100), J.wob); c.restore();
+}
+const base0 = (pts, x) => { let best = pts[0]; for (const q of pts) if (Math.abs(q[0] - x) < Math.abs(best[0] - x)) best = q; return best[1]; };
+
+// ---------- the jobs in progress ----------
+function drawJob(c, A, J) {
+  if (J.kind === 'fork') fork(c, J);
+}
+function drawJobFront(c, A, J) {
+  if (J.kind === 'pull') hand(c, J.sx * CU, -J.prog * 60 - 26, J);
+  if (J.kind === 'sow' && J.hand) seedHand(c, J.hand.x * CU, -34, A.t);
+  if (J.kind === 'drill' && J.hand != null) { c.save(); c.translate(J.hand * CU, -2); c.rotate(-0.5); c.beginPath(); c.rect(-2, -50, 4, 50); c.fillStyle = P.wood; c.fill(); stroke(c, 1.4); c.restore(); }
+}
+// the fork: tines into the soil by `depth`, then levered back with a clod
+export function fork(c, J) {
+  const x = J.x * CU, tine = 28 * BU * 0.55, dIn = J.depth * tine;
+  c.save(); c.translate(x, 0); c.rotate(-J.lever * 0.6 * J.face);
+  // the clod comes up on the tines as it levers
+  if (J.lever > 0.05) {
+    c.save(); c.translate(0, dIn * 0.6 - J.lever * (dIn * 0.6 + 26)); c.rotate(J.lever * 1.3);
+    c.beginPath(); c.moveTo(-26, -6); c.quadraticCurveTo(-30, 14, -12, 22); c.lineTo(18, 20); c.quadraticCurveTo(30, 6, 22, -8); c.quadraticCurveTo(0, -14, -26, -6);
+    c.fillStyle = J.turf ? '#7d5634' : '#9a6a40'; c.fill(); stroke(c, 2);
+    for (let i = 0; i < 5; i++) ell(c, -16 + i * 8, 4 + hash(i) * 10, 2.4, 1.8, '#b98a5a');
+    if (J.turf) { c.save(); c.translate(0, -8); c.beginPath(); for (let i = 0; i < 10; i++) { c.moveTo(-22 + i * 4.6, 0); c.lineTo(-22 + i * 4.6 + (hash(i) - 0.5) * 6, -8 - hash(i * 3) * 6); } stroke(c, 1.6, '#8a9a52'); c.restore(); }
+    if (J.couch) { c.beginPath(); c.moveTo(-20, 8); c.quadraticCurveTo(0, 2, 24, 10); stroke(c, 3.4, OUT); stroke(c, 1.8, P.root); }
+    c.restore();
+  }
+  // tines and shaft
+  c.beginPath(); for (const dx of [-12, -4, 4, 12]) { c.moveTo(dx, dIn); c.lineTo(dx * 0.9, -6); } stroke(c, 3.6, OUT); stroke(c, 2, '#b9bcc0');
+  c.beginPath(); c.moveTo(-13, -6); c.quadraticCurveTo(0, -14, 13, -6); stroke(c, 4, OUT); stroke(c, 2.4, '#9a9ea4');
+  c.beginPath(); c.moveTo(0, -12); c.lineTo(0, -150 + dIn); stroke(c, 7, OUT); stroke(c, 4.4, P.wood);
+  c.beginPath(); c.ellipse(0, -160 + dIn, 10, 8, 0, 0, Math.PI * 2); stroke(c, 6, OUT); stroke(c, 3.4, P.woodDk);
+  c.restore();
+}
+export function forkGrip(J) {
+  // the D handle and the shaft, in world coords, where the gardener holds it
+  const a = -J.lever * 0.6 * J.face, x = J.x * CU, dIn = J.depth * 28 * BU * 0.55;
+  const at = (l) => [x + Math.sin(-a) * -l, -Math.cos(a) * l];
+  return { top: at(160 - dIn), mid: at(112 - dIn) };
+}
+// a hand gripping the tuft, the coat cuff above it
+function hand(c, x, y, J) {
+  c.save(); c.translate(x, y);
+  c.beginPath(); c.rect(-11, -40, 22, 22); c.fillStyle = '#d99a2b'; c.fill(); stroke(c, 2);
+  ell(c, 0, -8, 12, 12, '#e8b48f', 2);
+  c.beginPath(); for (let i = 0; i < 4; i++) { c.moveTo(-8 + i * 5, -2); c.quadraticCurveTo(-8 + i * 5, 6, -5 + i * 5, 4); } stroke(c, 1.4);
+  if (J.snapT > 0) text(c, 'SNAP', 22, -30, 13, '#fbf3df', 'left', 900, 3);
+  c.restore();
+}
+function seedHand(c, x, y, t) {
+  c.save(); c.translate(x, y + Math.sin(t * 9) * 1.5);
+  c.beginPath(); c.rect(-10, -34, 20, 20); c.fillStyle = '#d99a2b'; c.fill(); stroke(c, 2);
+  ell(c, 0, -6, 11, 9, '#e8b48f', 2);
+  ell(c, 2, 2, 2.6, 2, '#c9b98a', 1);
+  c.restore();
+}
+
+// ---------- small life ----------
+function worm(c, w, t) {
+  const wig = V.calm ? 0 : Math.sin(t * 3 + w.x) * 3;
+  c.beginPath(); c.moveTo(w.x, w.y);
+  for (let i = 1; i <= 4; i++) c.lineTo(w.x + i * 7 * w.dir, w.y + Math.sin(i * 1.3 + t * 2 + w.x) * (2 + wig * 0.3));
+  stroke(c, 5.4, OUT); stroke(c, 3.2, P.worm);
+}
+function robin(c, r, t) {
+  c.save(); c.translate(r.x, r.y - (r.hop || 0)); c.scale(r.face, 1);
+  const peck = r.peck || 0;
+  c.rotate(peck * 0.5);
+  ell(c, 0, -9, 9, 8, '#8a6a4a', 1.8);
+  ell(c, 4, -8, 5, 5.5, '#e2753a');
+  ell(c, 6, -17, 5.5, 5.2, '#8a6a4a', 1.8);
+  ell(c, 8, -16, 3.4, 3.4, '#e2753a');
+  ell(c, 7.5, -18.5, 1, 1, OUT);
+  c.beginPath(); c.moveTo(11, -17); c.lineTo(15, -16); c.lineTo(11, -15); c.closePath(); c.fillStyle = OUT; c.fill();
+  c.beginPath(); c.moveTo(-8, -10); c.lineTo(-15, -14 + Math.sin(t * 6) * (V.calm ? 0 : 1.2)); stroke(c, 3.4, OUT); stroke(c, 1.6, '#6a4a3a');
+  c.beginPath(); c.moveTo(-1, -2); c.lineTo(-2, 3); c.moveTo(2, -2); c.lineTo(2, 3); stroke(c, 1.2);
+  c.restore();
+}
+
+// labels for snapped roots and seeds waiting to come up
+function labels(c, A, S, y, wx0, wx1) {
+  const s = V.s;
+  let n = 0;
+  for (const k of S.couch) {
+    if (k.y !== y || !k.snapped || n >= 2) continue;
+    const mx = (k.x0 + k.x1) / 2 * CU;
+    if (mx < wx0 || mx > wx1) continue;
+    const p = toScreen(mx, k.depth * BU);
+    pill(c, p.x, p.y + 26 * s, 'Snapped root: will regrow', s);
+    n++;
+  }
+  if (A.marks) for (const m of A.marks) { const p = toScreen(m.x * CU, m.y); pin(c, p.x, p.y, m.color, m.icon, s * 0.9); }
+}
+export function pill(c, x, y, str, s = 1) {
+  c.font = `800 ${12 * s}px system-ui, sans-serif`;
+  const w = c.measureText(str).width + 20 * s, h = 22 * s;
+  x = clamp(x, w / 2 + 8, V.w - w / 2 - 8);
+  rrect(c, x - w / 2 + 2 * s, y - h / 2 + 2 * s, w, h, h / 2); c.fillStyle = OUT; c.fill();
+  rrect(c, x - w / 2, y - h / 2, w, h, h / 2); c.fillStyle = P.cream; c.fill(); stroke(c, 2);
+  text(c, str, x, y + 0.5, 12 * s, OUT, 'center', 800);
+}
+
+// ---------- hit tests (world coords) ----------
+export function cellAtWorld(wx) { return clamp(Math.floor(wx / CU), 0, GRID.W - 1); }
+export function plantAt(S, wx, wy) {
+  let best = null, bd = 40;
+  for (const p of S.plants) {
+    if (p.y !== SV.row) continue;
+    const dx = Math.abs(p.x * CU - wx);
+    const top = -Math.max(30, (stageIndex(p) >= 2 ? 1 : 0) * 200);
+    if (wy < top || wy > 140) continue;
+    if (dx < bd) { bd = dx; best = p; }
+  }
+  return best;
+}
+export const bedOfRow = (x, y) => BEDS.find((b) => x >= b.x0 && x <= b.x1 && y >= b.y0 && y <= b.y1);

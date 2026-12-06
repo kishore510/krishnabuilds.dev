@@ -92,6 +92,7 @@ games/coral-drift/index.html  — Coral Drift (three.js 3D scuba dive; see "Cora
 games/coral-drift/models/     — its reduced CC0 / CC-BY models and scans, a sand texture, and LICENSE.txt (credits)
 games/forest-explorer/index.html — Forest Explorer (three.js third-person 3D adventure level; see "Forest Explorer notes")
 games/forest-explorer/models/ — its reduced CC0 / CC-BY models, Poly Haven textures and sky, and LICENSE.txt (credits)
+games/losing-the-plot/next/   — the Losing the Plot allotment rebuild's unlisted, noindex preview (ES modules in js/; see "Losing the Plot allotment notes")
 games/drumfront/              — Drumfront (canvas rhythm-command march, landscape fullscreen; index.html, style.css and ES modules in js/; see "Drumfront notes")
 src/worker.js                 — the Worker: static assets, play counts, Wildcard table routes
 src/wildcard-room.js          — Wildcard online room rules (seats, host, bots, who is sent what), tested by scripts/wildcard-room.test.mjs
@@ -1711,6 +1712,31 @@ and polish, finished the rebuild.
 - **Chrome:** `data-fullscreen="landscape"`, `data-guide="off"`, an upright
   `#rotateHint` start screen; `body.playing` and `kbSetChromeHidden(true)`
   once started.
+
+## Losing the Plot allotment notes
+
+Losing the Plot is being rebuilt as an allotment sim in phases
+(`docs/losing-the-plot/plan.md`; design and build notes in
+`docs/losing-the-plot/design.md`). Until it swaps in, the rebuild lives at
+`games/losing-the-plot/next/`: noindex, no GAMES entry.
+
+- **Landscape** because a plot is wide: the plan view shows all ten beds
+  across, and the side view walks along a row with the soil cut away below.
+  **No levels**: one plot through the years, a week per visit.
+- **Files (`js/`):** pure rules `data.js`, `weather.js`, `plot.js`,
+  `crops.js`, `weeds.js`, `week.js`, `save.js`; drawing and input `gfx.js`,
+  `art.js`, `gardener.js`, `scenery.js`, `sideview.js`, `planview.js`,
+  `fx.js`, `audio.js`, `ui.js`, `main.js`.
+- **Storage:** `localStorage` `losingThePlotSave` (versioned, `migrate()`
+  and `validate()` in `save.js`).
+- **Testing:** `node --test scripts/losing-the-plot.test.mjs` (in the
+  package's test script). `window.plot` exposes `app`, `S`, `G`, `SV`,
+  `PV`, `start`, `newGame(seed)`, `setMode`, `goSide`, `selectRow`,
+  `setTool`, `fork`, `drill`, `sow`, `pull`, `week`, `goHome`,
+  `toScreen`, `planToScreen` and more. Nothing in the game uses it.
+- **Chrome:** `data-fullscreen="landscape"`, `data-guide="off"`, the
+  upright `#rotateHint` start screen; `body.playing` and
+  `kbSetChromeHidden(true)` once started.
 
 ## Mobile-first constraints learned the hard way
 

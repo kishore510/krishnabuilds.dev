@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Losing the Plot (preview) · Arcade · krishnabuilds</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="rotateHint">
+  <div class="plogo">LOSING<br>THE PLOT</div>
+  <div class="ptag">An allotment, a year at a time 🥕</div>
+  <button class="btn go" id="portraitGo" type="button">Start</button>
+  <p id="portraitMsg">The game turns sideways when you start.</p>
+  <div class="icon">📱</div>
+</div>
+
+<canvas id="cv"></canvas>
+
+<div id="hud">
+  <span class="chip" id="dateChip"><b id="date">Sat · Week 8</b></span>
+  <span class="chip" id="wxChip"><i id="wxIcon"></i><b id="wx">5°C</b></span>
+  <span class="chip bar" id="dayChip" title="Daylight"><svg class="ico" viewBox="0 0 20 20"><circle cx="10" cy="10" r="4.5" fill="#f6c64a"/><path d="M10 1.5v2.5M10 16v2.5M1.5 10h2.5M16 10h2.5M4 4l1.8 1.8M14.2 14.2L16 16M4 16l1.8-1.8M14.2 5.8L16 4"/></svg><em>Daylight</em><span class="track"><span class="fill" id="dayFill"></span></span></span>
+  <span class="chip bar" id="enChip" title="Energy"><svg class="ico" viewBox="0 0 20 20"><path d="M11 2L4 11h5l-1 7 7-9h-5z" fill="#8cc063"/></svg><em>Energy</em><span class="track en"><span class="fill" id="enFill"></span></span></span>
+  <span class="chip" id="coinChip"><i class="coin">£</i><b id="coins">24</b></span>
+  <span class="views" role="group" aria-label="View">
+    <button type="button" id="viewPlan">Plan</button><button type="button" id="viewSide">Side</button>
+  </span>
+  <button type="button" class="chip round" id="menuBtn" aria-label="Menu">☰</button>
+</div>
+
+<nav id="rail" aria-label="Tools">
+  <button type="button" data-tool="look" aria-label="Look"><svg viewBox="0 0 32 32"><circle cx="13" cy="13" r="8"/><path d="M19 19l8 8"/></svg><span>Look</span></button>
+  <button type="button" data-tool="fork" aria-label="Fork"><svg viewBox="0 0 32 32"><path d="M16 3v14M9 17h14M9 17v12M14 17v12M18 17v12M23 17v12M12 3h8"/></svg><span>Fork</span></button>
+  <button type="button" data-tool="sow" aria-label="Sow"><svg viewBox="0 0 32 32"><rect x="8" y="4" width="16" height="22" rx="2"/><path d="M8 11h16"/><ellipse cx="16" cy="18" rx="3" ry="4" class="f"/></svg><span>Sow</span></button>
+  <button type="button" data-tool="pull" aria-label="Pull"><svg viewBox="0 0 32 32"><path d="M11 28V14a2 2 0 0 1 4 0v-6a2 2 0 0 1 4 0v8a2 2 0 0 1 4 0v4c0 5-3 8-6 8z"/></svg><span>Pull</span></button>
+</nav>
+
+<div id="zoomBar"><button type="button" id="zoomOut" aria-label="Zoom out">−</button><span>zoom</span><button type="button" id="zoomIn" aria-label="Zoom in">+</button></div>
+<button type="button" id="goHome"><svg viewBox="0 0 32 32"><path d="M4 16L16 5l12 11M8 13v14h16V13"/></svg><b>Go home</b><small>the week passes</small></button>
+
+<aside id="card" class="card" aria-live="polite"></aside>
+<div id="rowCard" class="card"></div>
+<div id="meter" class="card">
+  <b>Steady does it</b><small>Keep a slow, even pull</small>
+  <div class="mtrack"><i></i><span id="mNeedle"></span></div>
+  <div class="mrow"><span>Root out</span><span class="ten">tension</span><b id="mPct">0%</b></div>
+</div>
+<div id="toast" role="status"></div>
+
+<div class="screen dim" id="week">
+  <div class="tcard wk">
+    <div class="wkhead"><h2>While you were away</h2><span id="wkWeeks"></span></div>
+    <div id="wkDays"></div>
+    <div id="wkLines"></div>
+    <div class="wkfoot"><div id="wkCommittee"></div><button class="btn go" id="wkGo" type="button">Start visit</button></div>
+  </div>
+</div>
+
+<div class="screen" id="title">
+  <div class="tcard">
+    <h1 class="logo">LOSING<br>THE PLOT</h1>
+    <div class="tag">An allotment, a year at a time</div>
+    <p class="small">Plot 14 has been empty for two years. Dig it, sow it, keep the couch grass down, and keep the committee happy.</p>
+    <div class="row"><button class="btn go" id="startBtn" type="button" data-kb-play>Start</button></div>
+    <div class="row"><button class="btn alt sm" id="newBtn" type="button">New plot</button></div>
+    <p class="small preview">Preview: phase 1 of the rebuild. Broad beans and couch grass, digging, sowing and weeding.</p>
+  </div>
+</div>
+
+<div class="screen dim" id="menu">
+  <div class="tcard">
+    <h2>Paused</h2>
+    <label class="tog"><input type="checkbox" id="calmTog"> Calm effects</label>
+    <label class="tog"><input type="checkbox" id="soundTog"> Sound</label>
+    <div class="howto">
+      <p><b>Plan</b>: tap a bed to pick a row, then <b>Side view</b>.</p>
+      <p><b>Fork</b>: drag down to push it in, then up to lever the soil over.</p>
+      <p><b>Sow</b>: drag along a dug row to draw a drill, then drag along it again to drop the seed.</p>
+      <p><b>Pull</b>: hold a weed and drag up slowly. Fork it loose first and the root comes out whole.</p>
+    </div>
+    <div class="row">
+      <button class="btn alt sm" id="resetBtn" type="button">New plot</button>
+      <button class="btn go" id="resumeBtn" type="button">Resume</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="js/main.js"></script>
+<script src="../../../assets/version.js"></script>
+<script src="../../../assets/game-embed.js" data-guide="off" data-fullscreen="landscape"></script>
+</body>
+</html>
