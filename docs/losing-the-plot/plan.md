@@ -458,4 +458,4 @@ giving the owner the URL to try.
 | 1. Design and phone prototype | 2026-12-06 | #231 | (preview) | [/games/losing-the-plot/next/](https://arcade.krishnabuilds.dev/games/losing-the-plot/next/) |
 | 2. The growing year | 2026-12-06 | #232 | (preview) | [/games/losing-the-plot/next/](https://arcade.krishnabuilds.dev/games/losing-the-plot/next/) |
 | 3. Pests, protection and the soil | 2026-12-06 | #233 | (preview) | [/games/losing-the-plot/next/](https://arcade.krishnabuilds.dev/games/losing-the-plot/next/) |
-| 4. The harvest, the kitchen, and the swap | 2026-12-06 | #PRNUM | 1.100.0 | [/games/losing-the-plot/](https://arcade.krishnabuilds.dev/games/losing-the-plot/) |
+| 4. The harvest, the kitchen, and the swap | 2026-12-06 | #234 | 1.100.0 | [/games/losing-the-plot/](https://arcade.krishnabuilds.dev/games/losing-the-plot/) |
