@@ -1,6 +1,6 @@
 // The plot: one grid of cells (kind and soil) with the beds, plants, drills
 // and weeds on it, and the hand jobs that change it. Pure: no DOM.
-import { GRID, BEDS, FEATURES, PATH, CROPS, JOBS, SOIL, START_WEEK, WATER, MULCH, TRAY, WEEDS, VARIETIES, seedCrop, SEED_IDS, COMPOST } from './data.js';
+import { GRID, BEDS, ALL_BEDS, HALF, MAIN_H, FEATURES, PATH, CROPS, JOBS, SOIL, START_WEEK, WATER, MULCH, TRAY, WEEDS, VARIETIES, seedCrop, SEED_IDS, COMPOST } from './data.js';
 import { pestFields } from './pests.js';
 import { kitchenFields } from './kitchen.js';
 import { buttCap, trayMax } from './build.js';
@@ -8,17 +8,24 @@ import { newHeap, digInGreen } from './soil.js';
 import { rnd, daylightFor } from './weather.js';
 import { addCouch, addWeed, weedStageIndex, hoeWeed, hoeCouchShoot } from './weeds.js';
 import { stageOf, stageIndex, indexOfStage } from './crops.js';
+import { siteFields } from './site.js';
+import { hello } from './folk.js';
 
 export const idx = (x, y) => y * GRID.W + x;
 export const inGrid = (x, y) => x >= 0 && y >= 0 && x < GRID.W && y < GRID.H;
 export function bedAt(x, y) {
-  return BEDS.find((b) => x >= b.x0 && x <= b.x1 && y >= b.y0 && y <= b.y1) || null;
+  return ALL_BEDS.find((b) => x >= b.x0 && x <= b.x1 && y >= b.y0 && y <= b.y1) || null;
 }
+// the beds you hold: plot 14's ten, and the half plot's three once taken on
+export const bedsOf = (S) => (S && S.half ? ALL_BEDS : BEDS);
+export const rowsOf = (S) => (S && S.half ? GRID.H : MAIN_H);
 export function featureAt(x, y) {
   return FEATURES.find((f) => x >= f.x0 && x <= f.x1 && y >= f.y0 && y <= f.y1) || null;
 }
-export function kindAt(x, y) {
+// `half`: the half plot next door is yours (else its ground is 'wild')
+export function kindAt(x, y, half = false) {
   if (!inGrid(x, y)) return 'out';
+  if (y >= HALF.y0) return y === HALF.y0 ? 'grass' : !half ? 'wild' : bedAt(x, y) ? 'bed' : 'grass';
   if (bedAt(x, y)) return 'bed';
   const f = featureAt(x, y);
   if (f) return f.kind;
@@ -36,15 +43,15 @@ export function newCell(kind) {
 // beans in November to get you started.
 export function newGame(seed = 1) {
   const S = {
-    v: 4, seed, rs: seed >>> 0 || 1, year: 1, week: START_WEEK, nextId: 1,
+    v: 5, seed, rs: seed >>> 0 || 1, year: 1, week: START_WEEK, nextId: 1,
     cells: [], plants: [], drills: [], couch: [], weeds: [], trays: [],
     soilT: 4.5, butt: 0.8, can: 0, mulch: MULCH.barrows, coins: 24, inv: { ...Object.fromEntries(SEED_IDS.map((k) => [k, 0])), bean: 24 },
     spell: null, visit: null, last: null, log: [], notes: [],
     heap: newHeap(), manure: { n: 0, age: 0 },
   };
   for (let y = 0; y < GRID.H; y++) for (let x = 0; x < GRID.W; x++) S.cells.push(newCell(kindAt(x, y)));
-  // the soil varies a little across the plot
-  S.cells.forEach((c) => { c.fert = 0.4 + rnd(S) * 0.2; c.struct = c.kind === 'bed' ? 0.35 + rnd(S) * 0.15 : 0.5; c.moist = 0.65 + rnd(S) * 0.15; });
+  // the soil varies a little across the plot (the half plot's is set when it is taken on)
+  S.cells.slice(0, GRID.W * MAIN_H).forEach((c) => { c.fert = 0.4 + rnd(S) * 0.2; c.struct = c.kind === 'bed' ? 0.35 + rnd(S) * 0.15 : 0.5; c.moist = 0.65 + rnd(S) * 0.15; });
   // Ada's bed: dug, with a row of autumn-sown beans
   const b1 = BEDS[0];
   // years of weeds have seeded the neglected beds
@@ -76,8 +83,30 @@ export function newGame(seed = 1) {
   }
   pestFields(S);
   kitchenFields(S); S.raised = [];
+  siteFields(S); hello(S);
   newVisit(S);
   return S;
+}
+
+// Take on the half plot next door: three beds of matted turf, couch and
+// dandelions, as neglected as plot 14 was.
+export function takeHalf(S) {
+  if (S.half) return { ok: false, why: 'already' };
+  S.half = { year: S.year, week: S.week };
+  for (let y = HALF.y0; y < GRID.H; y++) for (let x = 0; x < GRID.W; x++) {
+    const c = newCell(kindAt(x, y, true));
+    c.fert = 0.4 + rnd(S) * 0.2; c.moist = 0.65 + rnd(S) * 0.15;
+    if (c.kind === 'bed') { c.struct = 0.35 + rnd(S) * 0.15; c.seed = 0.4 + rnd(S) * 0.25; }
+    S.cells[idx(x, y)] = c;
+  }
+  for (const b of HALF.beds) {
+    for (let i = 0; i < 5; i++) {
+      const y = b.y0 + Math.floor(rnd(S) * 7), len = 0.8 + rnd(S) * 2.4, x0 = b.x0 + rnd(S) * (6 - len);
+      addCouch(S, y, Math.max(b.x0, x0), Math.min(b.x1 + 1, x0 + len), 6 + rnd(S) * 8);
+    }
+    for (let i = 0; i < 2; i++) addWeed(S, 'dandelion', b.x0 + 0.2 + rnd(S) * 5.6, b.y0 + Math.floor(rnd(S) * 7), { gdd: 120 + rnd(S) * 100, root: 14 + rnd(S) * 8 });
+  }
+  return { ok: true };
 }
 
 export function addPlant(S, crop, x, y, o = {}) {
@@ -365,19 +394,26 @@ export function buySeed(S, id) {
 // What share of a bed is worked (dug and under one third weeds): the
 // committee's measure, per bed.
 export function bedState(S, b) {
-  let dug = 0, cells = 0, weedy = 0;
+  let dug = 0, cells = 0, weedy = 0, good = 0;
   for (let y = b.y0; y <= b.y1; y++) for (let x = b.x0; x <= b.x1; x++) {
     cells++;
     const c = S.cells[idx(x, y)];
     if (c.state === 'dug') dug++;
-    if (S.couch.some((k) => k.y === y && k.x0 < x + 1 && k.x1 > x && k.shoots.some((s) => s >= x && s < x + 1))
-      || S.weeds.some((w) => w.y === y && w.top && w.x >= x && w.x < x + 1 && weedStageIndex(w) >= 1)) weedy++;
+    const w = S.couch.some((k) => k.y === y && k.x0 < x + 1 && k.x1 > x && k.shoots.some((s) => s >= x && s < x + 1))
+      || S.weeds.some((ww) => ww.y === y && ww.top && ww.x >= x && ww.x < x + 1 && weedStageIndex(ww) >= 1);
+    if (w) weedy++;
+    // a cell the committee counts as worked: dug, or under a crop
+    if (c.state === 'dug' || (c.state === 'rough' && S.plants.some((p) => p.y === y && p.x >= x && p.x < x + 1))) good++;
   }
+  // the bed's share in the committee's eyes: what is worked, halved if weeds
+  // cover a third of it, and nothing once they cover two thirds
+  const wf = weedy / cells < 1 / 3 ? 1 : weedy / cells < 2 / 3 ? 0.5 : 0;
+  good = good * wf;
   const plants = S.plants.filter((p) => p.x >= b.x0 && p.x < b.x1 + 1 && p.y >= b.y0 && p.y <= b.y1);
   const seedlings = S.weeds.filter((w) => w.top && w.x >= b.x0 && w.x < b.x1 + 1 && w.y >= b.y0 && w.y <= b.y1).length;
-  return { dug: dug / cells, weedy: weedy / cells, plants: plants.length, weeds: seedlings, worked: dug / cells >= 0.5 && weedy / cells < 1 / 3 };
+  return { id: b.id, dug: dug / cells, weedy: weedy / cells, good: good / cells, plants: plants.length, weeds: seedlings, worked: dug / cells >= 0.5 && weedy / cells < 1 / 3 };
 }
 export function cultivation(S) {
-  const st = BEDS.map((b) => bedState(S, b));
-  return { beds: st.filter((s) => s.worked).length, of: BEDS.length, each: st };
+  const beds = bedsOf(S), st = beds.map((b) => bedState(S, b));
+  return { beds: st.filter((s) => s.worked).length, of: beds.length, each: st };
 }

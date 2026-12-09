@@ -5,11 +5,11 @@
 // bare soil and set seed if left. Dandelion: a tap root that regrows from
 // any piece left. Bindweed: brittle white roots that snap every time, but
 // weaken. Pure.
-import { WEEDS, BEDS, GRID, ANNUALS, MONTH_START, COMPOST } from './data.js';
+import { WEEDS, BEDS, ALL_BEDS, GRID, ANNUALS, MONTH_START, COMPOST } from './data.js';
 import { rnd } from './weather.js';
 
 const W = WEEDS.couch;
-const bedOf = (x, y) => BEDS.find((b) => x >= b.x0 && x < b.x1 + 1 && y >= b.y0 && y <= b.y1) || null;
+const bedOf = (x, y) => ALL_BEDS.find((b) => x >= b.x0 && x < b.x1 + 1 && y >= b.y0 && y <= b.y1) || null;
 const MIN_PIECE = 0.08; // 4 cm: one node is enough to grow again
 
 // A rhizome piece along row y from x0 to x1 (cells), `depth` cm down, with
@@ -234,7 +234,7 @@ export function otherWeedsWeek(S, days, soilT, week, o = {}) {
   if (soilT > 3) {
     const warm = Math.min(1, (soilT - 3) / 8);
     const kinds = ANNUALS.map((k) => [k, WEEDS[k].months[m]]), tot = kinds.reduce((a, [, f]) => a + f, 0);
-    for (const b of BEDS) for (let y = b.y0; y <= b.y1; y++) for (let x = b.x0; x <= b.x1; x++) {
+    for (const b of (S.half ? ALL_BEDS : BEDS)) for (let y = b.y0; y <= b.y1; y++) for (let x = b.x0; x <= b.x1; x++) {
       const c = S.cells[y * GRID.W + x];
       if (c.state === 'turf' || c.mulch > 0 || c.moist < 0.2 || c.seed < 0.02 || (o.covered && o.covered(x, y))) continue;
       const here = S.weeds.filter((w) => w.y === y && w.x >= x && w.x < x + 1).length;

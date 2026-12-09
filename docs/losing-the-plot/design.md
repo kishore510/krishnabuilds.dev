@@ -701,3 +701,123 @@ lot (known produce, positive amounts, at most 60 a list, 80 in store),
 the year stats and pages, structures, raised beds (and sets their cells),
 `cell.vol`, and the plant marks `lastPick`, `picks`, `readyWk`, `overWk`,
 `marrow`, `vol`, `bare`. Trays may now number 3 (with a cold frame).
+
+## Phase 5 build notes
+
+The committee, the neighbours, and the years (1.101.0).
+
+### What was added
+
+- **The walk-round** (`site.js`, pure; `COMMITTEE`, `WALKROUNDS` in
+  `data.js`). Gwen walks round in weeks 13, 26, 39 and 52, judging the
+  plot as the visit left it (`passWeek` runs `walkDue` / `walkRound`
+  first). The score (`siteScore`) is each bed's `good` share from
+  `bedState` (cells dug, or rough under a crop, times 1, 0.5 or 0 for weed
+  cover under a third, under two thirds, or more), plus 0.25 a bed for
+  each weeded perennial (at most 1.5), over the number of beds. The bar is
+  a fifth at the first walk of all, then a third in year one, 45% in year
+  two and 55% after, with a 2-point allowance. `S.com.step` is the ladder:
+  0 clear, 1 a friendly note, 2 a warning letter, 3 a notice to quit, 4 the
+  plot lost. A miss at a walk-round from clear is a note; from a note it is
+  a warning with a re-inspection (`due`) six weeks on, which asks for 90%
+  of the bar; failing that is a notice (another six weeks), and failing
+  that loses the plot. Passing a re-inspection withdraws the letter (back
+  to a note); a good walk-round takes one step off. Each letter
+  (`{kind, year, week, score, bar, step, worst, text}`) is in Gwen's words
+  and names the worst beds; the last 12 are kept in `S.com.letters`.
+- **The way back**: a lost plot shows Gwen's letter and offers "Start the
+  year again" (the copy saved as the year started, in `localStorage`
+  `losingThePlotYear`, with the letters wiped) or a fresh plot.
+- **Rent** (`payRent`, at the year's end): £30, plus £15 with the half
+  plot. Short of it, the committee waives it once; after that what is
+  missing is owed, and half of what is in hand each week goes towards it
+  (`settleOwed`) until it is paid.
+- **Goals by year** (`GOALS`, `checkGoals`, `goalList`, `briefing`): four
+  a year, from "Make a start" (a third worked, a first harvest, 30 meals,
+  £10 at the gate) through "The whole plot", "Perennials and a
+  greenhouse" to "Keep it going" (a nod at every walk-round, asparagus,
+  apples, 80 meals), repeated from year four. Each year opens with a
+  briefing card (Gwen's portrait, the year's text, goals, last year's
+  tally and the rent); the Diary shows this year's goals and the letters.
+- **The neighbours** (`folk.js`, pure; `FOLK`): Ada (plot 13, the
+  tutorial's voice), Tomasz (plot 15, keen and in a hurry), Gwen and Ravi
+  the beekeeper. `folkWeek` runs as the calendar moves on and leaves chat
+  lines in `S.folk.chat` (at most 6) for the gate card at the next visit:
+  hellos, tips at the right moment (the last frost, the dry spell, with two
+  barrows of leaf mould), Ada's onion sets, Tomasz's lesson about cold
+  soil, his favour (water plot 15 on two visits for £10, then a tray of
+  four courgettes the next spring), Ada's autumn seed swap (two of your
+  plenty for a packet you lack), Ravi's bees (10% more beans, runners and
+  courgettes the year they find your flower strip; `BEE_CROPS`), Gwen
+  offering the half plot after a good walk-round from year two, Ada
+  nudging towards perennials and the greenhouse, and Gwen bringing any
+  letter. `answer(S, id, act)` takes a choice.
+- **Perennials** (`perennials.js`, pure; `PERENNIALS`, `PER_SLOTS`): six
+  beds at the far end for two rhubarb crowns, two blackcurrants, a row of
+  asparagus and a family apple tree, planted while dormant (weeks 44-12).
+  Each settles for `first` years (counted from the next spring if planted
+  in autumn): rhubarb and currants a year, asparagus and the apple two.
+  `perStage` gives the season's look; once settled they crop in season
+  (rhubarb and asparagus each visit, lightly in their first cropping year,
+  currants and apples once). Weeds creep in through the growing season
+  (`PER_WEEDS`: 0.07 a week, 0.3 of that under mulch); over 0.6 they cost
+  health, which costs yield. Pulling rhubarb more than 10 times a year
+  tires the crown.
+- **The greenhouse** (`greenhouse.js`, pure; `STRUCT.greenhouse`,
+  `TOMATO`): £65, one more seed tray, and four tomatoes in the border (bought
+  for £4 or from your own seed) between weeks 17 and 24. They grow on
+  degree days 6°C warmer than outside, need watering every visit (20 L
+  from the butt, or the trough walk); a dry week halves growth and splits
+  fruit. They crop from 420 degree days, go over at 1150 and die at the
+  first hard frost from week 45. Leave a plant to ripen two pickings and
+  save 20 seeds, once a year.
+- **The half plot next door** (plot 14a): rows 20-27 of the grid
+  (`HALF`), wild until Gwen's offer is taken; then `takeHalf` makes beds
+  11-13 (overgrown with couch and dandelions), the plan view grows to show
+  them, and they count at walk-rounds. `bedsOf(S)` and `rowsOf(S)` give
+  the beds and rows you hold.
+- **The tutorial** (`tutorial.js`, pure): ten steps (plan, fork, couch,
+  sow, home, seeds, water, hoe, harvest, kitchen), each shown by Ada in a
+  bubble when its moment comes (`when`) and ticked off by doing it
+  (`tutEvent`), or skipped with ✕. Toasts that say the same thing are held
+  back while it runs. A menu toggle turns it off.
+- **Music** (`music.js`): an eighth-note lookahead scheduler on the sound
+  effects' output. Each season has a tempo, key, pentatonic scale and four
+  chords (`SEASON_MUSIC`); a bar is a pad chord and a bass note under a
+  plucked tune that wanders the scale. As the visit's daylight runs down
+  the filter closes, the tune thins out and drops an octave at dusk.
+  Winter is slow and bell-like. A menu toggle turns it off.
+- **Drawing** (`art-site.js`): each perennial in both views through its
+  stages (dormant buds, shoots, leaves, spears and ferns, flowers, green
+  and ripe fruit, autumn colour), smaller while settling, with weeds
+  showing round it; empty beds are pegged out with a + in the plan; the
+  greenhouse from above and as glass you see into side-on, with the
+  tomatoes on canes. The old static rhubarb and currant scenery is gone.
+- **UI** (`ui-site.js`): SVG portraits; the gate card (one visitor at a
+  time, their choices as buttons, Gwen's letters on paper); the briefing
+  and plot-lost cards; Ada's tip bubble; the perennial and greenhouse
+  cards (tap them in the plan, or at the far end in Side view, where the
+  Harvest tool picks a perennial directly); the week card's committee
+  line now gives the walk-round or re-inspection and the score against
+  the bar.
+
+### Balance
+
+Run `node --no-warnings scripts/losing-the-plot-bot.mjs` or `playYear`.
+The good bot now plants perennials when it can spare the money, hoes
+first from year two, clears spent rows and digs out couch in every row.
+Over three years ten seeds keep their plots (some get a note and clear
+it); the careless bot goes note, warning, notice, lost in year one. The
+later-year economy is weak (see the plan's notes for phase 6).
+
+### Save
+
+`SAVE_VERSION` 5. The grid grows from 20 rows to 28 (`MAIN_H` 20 plus the
+half plot); `migrate()` appends the wild rows and gives a v4 save the
+committee, goals, neighbours (Ada's hello already said), tutorial (all
+done if the diary has three weeks or more), perennials, greenhouse and
+half-plot fields. `validate()` checks the cells against the half plot,
+every bed list against `ALL_BEDS`, and the new fields (letter kinds,
+goal keys, known people and choices, perennial slots and kinds, tomato
+plants). Year one's numbers are unchanged: the new beds and the soil's
+random variation never touch the existing random sequence.

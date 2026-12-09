@@ -2,12 +2,13 @@
 // camera along the slice, the soil cross-section, the plants (cached as
 // sprites per stage), the couch's rhizomes, the gardener, the robin and the
 // hand jobs as they happen.
-import { GRID, P, BEDS, WILD, CROPS, PESTS } from './data.js';
+import { GRID, P, BEDS, ALL_BEDS, WILD, CROPS, PESTS } from './data.js';
 import { V, OUT, ell, stroke, clamp, lerp, hash, mix, canvas, text, rrect, pin } from './gfx.js';
 import { U, BU, CU, couchShoot, rhizome } from './art.js';
 import { cropTop, cropRoots, BOX, ROOTBOX } from './art-crops.js';
 import { weedTop, weedRoots, WBOX } from './art-weeds.js';
-import { farLayer, shed, butt, compost, perennial } from './scenery.js';
+import { farLayer, shed, butt, compost } from './scenery.js';
+import { perennialsSide, greenhouseSide } from './art-site.js';
 import { structsSide, raisedSide } from './art-build.js';
 import { drawGardener, GS } from './gardener.js';
 import { stageIndex, heightOf } from './crops.js';
@@ -203,11 +204,11 @@ export function drawSide(c, A) {
   c.fillStyle = winter ? '#8a9a52' : P.grass; c.fillRect(-2000, -6, 2000, 8); c.fillRect(PLOT_W, -6, 2000, 8);
   // the plot's own big things behind the slice
   if (y <= 8) { structsSide(c, S, CU); shed(c, 1 * CU, 6 * CU - 20); butt(c, 6.8 * CU, S.butt); if (S.built?.butt2) butt(c, 7.65 * CU, S.butt); }
-  else compost(c, 1 * CU, 7 * CU, A.t);
-  for (let x = 45; x <= 49; x += 2) perennial(c, x * CU + CU * 0.5, y <= 8 ? 'rhubarb' : 'currant', season);
+  else if (y < 20) compost(c, 1 * CU, 7 * CU, A.t);
+  perennialsSide(c, S, y, S.week, A.t, V.calm); greenhouseSide(c, S, y, A.t, V.calm);
   const bottom = (V.h - SV.gy) / z + 10;
   drawSoil(c, S, y, cx0, cx1, bottom);
-  for (const id of S.raised || []) { const b = BEDS[id - 1]; if (y >= b.y0 && y <= b.y1) raisedSide(c, b, CU); }
+  for (const id of S.raised || []) { const b = ALL_BEDS[id - 1]; if (y >= b.y0 && y <= b.y1) raisedSide(c, b, CU); }
   if (S.wild?.pond && y >= WILD.pond.y0 && y <= WILD.pond.y1) pondSide(c, WILD.pond.x0 * CU, (WILD.pond.x1 + 1) * CU, A.t, S.wild.frogs, V.calm, winter);
   // worms below
   for (const w of A.worms) if (w.x > wx0 - 50 && w.x < wx1 + 50) worm(c, w, A.t);
@@ -263,7 +264,7 @@ function surfaceAndAbove(c, A, S, y, cx0, cx1, plants, winter, pull, weeds, lift
   // slugs and snails out on the soil this morning
   for (const sl of S.slugsOut || []) if (sl.y === y && (!A.picked || A.picked.id !== sl.id)) slug(c, sl.x * CU, 0, sl, A.t, V.calm);
   // nets and fleece over their rows (and the one being unrolled)
-  for (const cv of S.covers || []) if (cv.y === y) { const b = BEDS.find((q) => q.id === cv.bed); cover(c, b.x0 * CU + 4, (b.x1 + 1) * CU - 4, cv.kind, cv.kind === 'net' ? 130 : 70, A.t, V.calm); }
+  for (const cv of S.covers || []) if (cv.y === y) { const b = ALL_BEDS.find((q) => q.id === cv.bed); cover(c, b.x0 * CU + 4, (b.x1 + 1) * CU - 4, cv.kind, cv.kind === 'net' ? 130 : 70, A.t, V.calm); }
   if (A.job && A.job.kind === 'cover' && Math.abs(A.job.b - A.job.a) > 0.1) cover(c, Math.min(A.job.a, A.job.b) * CU, Math.max(A.job.a, A.job.b) * CU, A.job.cover, A.job.cover === 'net' ? 130 : 70, A.t, V.calm);
   // visitors: hoverflies to the flowers, cabbage whites over open brassicas, a pigeon
   critters(c, A, S, y, plants, bloom);
@@ -465,4 +466,4 @@ export function weedAt(S, wx, wy) {
   }
   return best;
 }
-export const bedOfRow = (x, y) => BEDS.find((b) => x >= b.x0 && x <= b.x1 && y >= b.y0 && y <= b.y1);
+export const bedOfRow = (x, y) => ALL_BEDS.find((b) => x >= b.x0 && x <= b.x1 && y >= b.y0 && y <= b.y1);

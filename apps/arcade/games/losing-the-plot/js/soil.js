@@ -2,13 +2,13 @@
 // ready in months), horse manure that must rot before it goes on, lime,
 // green manure dug in, and the rotation the plot remembers from year to
 // year. Pure: no DOM.
-import { BEDS, GRID, CROPS, COMPOST, JOBS, PESTS, TIRED } from './data.js';
+import { BEDS, ALL_BEDS, GRID, CROPS, COMPOST, JOBS, PESTS, TIRED } from './data.js';
 import { clampWeek } from './weather.js';
 import { stageIndex } from './crops.js';
 import { spend } from './plot.js';
 
 const r2 = (v) => Math.round(v * 100) / 100;
-export const bedOf = (x, y) => BEDS.find((b) => x >= b.x0 && x < b.x1 + 1 && y >= b.y0 && y <= b.y1) || null;
+export const bedOf = (x, y) => ALL_BEDS.find((b) => x >= b.x0 && x < b.x1 + 1 && y >= b.y0 && y <= b.y1) || null;
 
 // ---------- the compost bays ----------
 // S.heap: { g, b } in bay 1 (barrows of greens and browns), { vol, p, r,

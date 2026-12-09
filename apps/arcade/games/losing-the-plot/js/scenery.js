@@ -1,7 +1,7 @@
 // The side view's scenery: the sky and the far layers (neighbours' plots,
 // sheds, the hedge and trees) painted once into offscreen strips per
 // season and screen size, and the plot's own big things (shed, butt,
-// compost bays, perennials) drawn side-on behind the slice.
+// compost bays) drawn side-on behind the slice.
 import { P } from './data.js';
 import { V, OUT, ell, stroke, rrect, canvas, hash, mix } from './gfx.js';
 
@@ -128,20 +128,4 @@ export function compost(c, x0, x1, t) {
   }
   c.beginPath(); c.rect(x1 - 8, -90, 8, 90); c.fillStyle = P.woodDk; c.fill(); stroke(c, 1.6);
   if (t != null && !V.calm) for (let i = 0; i < 2; i++) { const s = (t * 0.3 + i * 0.5) % 1; c.beginPath(); c.moveTo(x0 + w * 0.5 + Math.sin(t + i) * 4, -70 - s * 40); c.quadraticCurveTo(x0 + w * 0.5 + 8, -80 - s * 40, x0 + w * 0.5, -90 - s * 40); stroke(c, 2, `rgba(255,255,255,${0.5 * (1 - s)})`); }
-}
-// rhubarb (a big crown of leaves) or a currant bush, at the far end
-export function perennial(c, x, kind, season) {
-  const bare = season === 'winter';
-  if (kind === 'rhubarb') {
-    if (bare) { ell(c, x, -6, 26, 10, '#b0485a', 1.6); for (let i = 0; i < 3; i++) ell(c, x - 12 + i * 12, -14, 5, 7, '#d0606a', 1.2); return; }
-    for (let i = 0; i < 5; i++) {
-      const a = -1.2 + i * 0.6, l = 70 + hash(i + x) * 20;
-      c.beginPath(); c.moveTo(x, 0); c.quadraticCurveTo(x + Math.sin(a) * l * 0.4, -l * 0.6, x + Math.sin(a) * l * 0.7, -l * 0.85); stroke(c, 6, OUT); stroke(c, 4, '#c0485a');
-      ell(c, x + Math.sin(a) * l * 0.8, -l * 0.95, 30, 18, i % 2 ? '#5f8a34' : '#6f9a3f', 2, a * 0.5);
-    }
-    return;
-  }
-  c.beginPath(); for (let i = 0; i < 7; i++) { const a = -1 + i * 0.33; c.moveTo(x, 0); c.lineTo(x + Math.sin(a) * 70, -Math.cos(a) * 90); } stroke(c, 3.6, OUT); stroke(c, 2, '#7a5a3a');
-  if (!bare) for (let i = 0; i < 14; i++) ell(c, x + (hash(i * 3 + x) - 0.5) * 110, -30 - hash(i * 7 + x) * 60, 11, 9, i % 2 ? '#5f8a34' : '#79a64e', 1.4);
-  if (season === 'summer') for (let i = 0; i < 6; i++) ell(c, x + (hash(i * 5 + x) - 0.5) * 80, -26 - hash(i * 11) * 50, 3, 3, '#c0303a', 1);
 }

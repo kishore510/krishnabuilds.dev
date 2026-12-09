@@ -1720,7 +1720,9 @@ allotment sim in six phases (`docs/losing-the-plot/plan.md`; design and
 build notes in `docs/losing-the-plot/design.md`). Phases 1-3 were an
 unlisted preview at `next/`; phase 4 (1.100.0) swapped it in for the old
 farm game, and `_redirects` sends `next/` to it. It is in GAMES under
-Strategy.
+Strategy. Phase 5 (1.101.0) added the committee's walk-rounds and
+letters, rent, goals by year, the neighbours, perennials, the greenhouse,
+the half plot, Ada's tutorial and the music.
 
 - **Landscape** because a plot is wide: the plan view shows all ten beds
   across, and the side view walks along a row with the soil cut away below.
@@ -1731,23 +1733,39 @@ Strategy.
   rotation), `harvest.js` (picking, cutting, pulling, lifting, seed
   saving, marrows, volunteers), `kitchen.js` (basket, larder, store, the
   swap table, meals, the year page), `build.js` (second butt, lean-to,
-  cold frame, raised beds), `week.js`, `save.js`, `sandbox.js` (the
+  cold frame, raised beds, greenhouse), `site.js` (walk-rounds, letters,
+  rent, goals, briefing), `folk.js` (the neighbours and their chat),
+  `perennials.js`, `greenhouse.js` (tomatoes), `tutorial.js` (Ada's
+  steps), `week.js`, `save.js`, `sandbox.js` (the
   midsummer sandbox plot); drawing and input `gfx.js`, `art.js` (broad
-  bean, couch), `art-build.js` (structures), `ui-kitchen.js` (the Kitchen
-  tab, Build, harvest pages),
+  bean, couch), `art-build.js` (structures), `art-site.js` (perennials,
+  the greenhouse), `ui-kitchen.js` (the Kitchen
+  tab, Build, harvest pages), `ui-site.js` (portraits, the gate, letters,
+  briefing, plot lost, the tip bubble, perennial and greenhouse cards),
+  `music.js` (the seasonal score),
   `art-crops.js` (the other crops), `art-weeds.js` (the five other weeds),
   `art-pests.js` (pest damage, critters, covers, wild corners),
   `gardener.js`, `scenery.js`, `sideview.js`, `planview.js`, `fx.js`,
   `audio.js`, `ui.js`, `main.js`. Notes per phase (the growing year;
-  pests, protection and the soil; the harvest and the kitchen) are in
-  `design.md`.
+  pests, protection and the soil; the harvest and the kitchen; the
+  committee, the neighbours and the years) are in `design.md`.
+- **The grid** is 50 x 28: rows 0-19 are plot 14 (`MAIN_H`), rows 20-27
+  the half plot next door (`HALF`, beds 11-13, wild until taken). Loop
+  over `bedsOf(S)` (beds you hold) or `ALL_BEDS` (lookups), not `BEDS`;
+  the plan view's height follows `rowsOf(S)`.
+- **A visit opens** with the plot-lost card (if `S.com.step` is 4), the
+  year's briefing (if `S.brief < S.year`), then the gate card for
+  `S.folk.chat`. Going home: the week card, the year page, then the same.
+  The sandbox skips all of it.
 - **Tools:** Look, Fork, Sow, Pull, Hoe, Can, Kit (nets, fleece, collars,
   traps), Pick, Harvest (keys 1-9); S, B, K and D open the Seed tin,
   Kitchen, Shed and Diary. The gardener is drawn at `GS` (0.78) of his
   rig's size: hand targets taken from world positions divide by it.
 - **Storage:** `localStorage` `losingThePlotSave` (versioned, `migrate()`
-  and `validate()` in `save.js`), and `losingThePlotSandbox` for the
-  "Try a summer plot" sandbox, so it never touches the real plot.
+  and `validate()` in `save.js`, now version 5), `losingThePlotSandbox` for the
+  "Try a summer plot" sandbox, so it never touches the real plot, and
+  `losingThePlotYear`, a copy of the plot as the year started, for "Start
+  the year again" after losing it. Settings now include `music` and `tips`.
 - **Testing:** `node --test scripts/losing-the-plot.test.mjs` (in the
   package's test script). The gardener bot
   `scripts/losing-the-plot-bot.mjs` (`playYear(seed, 'good'|'careless',
@@ -1761,8 +1779,12 @@ Strategy.
   `leaveSandbox`, `setKit`, `startCover` / `moveCover` / `endCover`,
   `pigeon`, `shoo`, `heapJob`, `buildCorner`, `plantJob`, `card.kitCard`,
   `card.compostCard`, `card.wildCard`, `harvestHand`, `ripeAt`,
-  `startLift`, `kitchenJob`, `buildIt`, `showYear` and more. Nothing in
-  the game uses it.
+  `startLift`, `kitchenJob`, `buildIt`, `showYear`, and for phase 5
+  `gate`, `siteOpen`, `lostCard`, `yearSnapshot`, `answer(id, act)`,
+  `per(q, slot)`, `gh(q)`, `card2.perCard(slot)`, `card2.ghCard()`,
+  `refreshTip`, `tut(ev)`, `musicState` and more. Nothing in
+  the game uses it. The tests also parse every module as an ES module
+  (`node --check` alone reads them as CommonJS and misses errors).
 - **Chrome:** `data-fullscreen="landscape"`, `data-guide="off"`, the
   upright `#rotateHint` start screen; `body.playing` and
   `kbSetChromeHidden(true)` once started.

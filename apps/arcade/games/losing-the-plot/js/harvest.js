@@ -8,6 +8,7 @@ import { spend, addPlant, bedAt } from './plot.js';
 import { addToBasket } from './kitchen.js';
 import { rnd, clampWeek } from './weather.js';
 
+export const BEE_CROPS = ['bean', 'runner', 'courgette'];
 export const absWeek = (S) => (S.year - 1) * 52 + S.week;
 const r2 = (v) => Math.round(v * 100) / 100;
 const cellOf = (S, p) => S.cells[p.y * GRID.W + Math.max(0, Math.min(GRID.W - 1, Math.floor(p.x)))];
@@ -61,7 +62,8 @@ export function harvestPlant(S, p, o = {}) {
   if (!h.ok) return h;
   if (h.how === 'seed') return saveSeed(S, p);
   const H = HARVEST[p.crop], size = sizeOf(p);
-  let f = size * (h.young ? H.youngF : 1);
+  // Ravi's bees work the flowers of the beans and courgettes (phase 5)
+  let f = size * (h.young ? H.youngF : 1) * (S.folk?.bees === S.year && BEE_CROPS.includes(p.crop) ? 1.1 : 1);
   const out = { ok: true, how: h.how, crop: p.crop, young: h.young, over: h.over };
   if (h.how === 'pick') {
     const since = p.lastPick ? absWeek(S) - p.lastPick : Math.max(1, absWeek(S) - (p.readyWk || absWeek(S)) + 1);

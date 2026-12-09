@@ -450,6 +450,32 @@ giving the owner the URL to try.
   (bed 7's rows), an old quirk kept so the numbers compare; the bot
   never saves seed; the swap table's demand doesn't depend on the season.
 
+- From phase 5, for phase 6: what was built and the numbers are in
+  `design.md`, "Phase 5 build notes". New pure modules: `site.js` (walk-
+  rounds, letters, rent, goals, briefing), `folk.js` (the neighbours),
+  `perennials.js`, `greenhouse.js`, `tutorial.js`; drawing and DOM in
+  `art-site.js`, `ui-site.js`, `music.js`. The save is `SAVE_VERSION` 5.
+- **The multi-year economy is the main job for phase 6.** Year one works:
+  the good bot meets all four goals with 65-96 meals and ends with £30-70
+  in hand. From year two its meals fall to 20-50 a year, coins run down to
+  nothing, rent ends up owed, and it meets 0-2 of each later year's goals;
+  it never affords the greenhouse (£65) or the apple tree. Part of that is
+  the bot (it replans badly once year one's beds are spent, and couch and
+  weeds come back), part is the game (rent £30 against a thin gate). Look
+  at both: the bot's later years first, then rent, gate prices and the
+  greenhouse price.
+- Numbers that are guesses: the walk-round bars (a third, 45%, 55%, with
+  a 2-point allowance; a re-inspection asks for 90% of the bar, six weeks
+  on), rent £30 (+£15 for the half plot), the perennial prices and yields,
+  the greenhouse at £65 and the tomato numbers. With these, ten good-bot
+  seeds keep their plots over three years (a few notes, all cleared) and
+  the careless bot loses its plot in year one.
+- Loose ends: the half plot's three beds are not in the bot's plan; the
+  plan view's label pins can sit on bed names in the lower row; the
+  asparagus ferns are simple; Tomasz's watering favour is a button at the
+  gate, not a walk to plot 15; the music has no ambience (birdsong, rain)
+  under it yet.
+
 ## Progress
 
 | Phase | Session | PR | Version | Try it |
@@ -459,3 +485,4 @@ giving the owner the URL to try.
 | 2. The growing year | 2026-12-06 | #232 | (preview) | [/games/losing-the-plot/next/](https://arcade.krishnabuilds.dev/games/losing-the-plot/next/) |
 | 3. Pests, protection and the soil | 2026-12-06 | #233 | (preview) | [/games/losing-the-plot/next/](https://arcade.krishnabuilds.dev/games/losing-the-plot/next/) |
 | 4. The harvest, the kitchen, and the swap | 2026-12-06 | #234 | 1.100.0 | [/games/losing-the-plot/](https://arcade.krishnabuilds.dev/games/losing-the-plot/) |
+| 5. The committee, the neighbours, and the years | 2026-12-09 | #235 | 1.101.0 | [/games/losing-the-plot/](https://arcade.krishnabuilds.dev/games/losing-the-plot/) |

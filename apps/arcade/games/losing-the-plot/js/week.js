@@ -12,6 +12,11 @@ import { WILDLIFE, RAISED, VARIETIES, PRODUCE } from './data.js';
 import { kitchenWeek, closeYear } from './kitchen.js';
 import { harvestWeek } from './harvest.js';
 import { buttCap, roofOf } from './build.js';
+import { walkDue, walkRound, settleOwed, payRent, checkGoals, committeeLine, briefing, goalList } from './site.js';
+import { perennialsWeek, perennialsNewYear } from './perennials.js';
+import { greenhouseWeek, greenhouseNewYear } from './greenhouse.js';
+import { folkWeek } from './folk.js';
+import { PERENNIALS } from './data.js';
 
 const DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const plural = (n, a, b = a + 's') => `${n} ${n === 1 ? a : b}`;
@@ -22,8 +27,12 @@ const bedsText = (ids) => { const u = [...new Set(ids)].sort((a, b) => a - b); r
 export function passWeek(S) {
   const fromWeek = S.week, wk = clampWeek(S.week + 1);
   S.weeds = S.weeds || []; S.trays = S.trays || [];
+  // Gwen walks round (or comes back to re-inspect) the plot as the visit left it
+  const walkKind = S.com ? walkDue(S) : null;
+  const walk = walkKind ? walkRound(S, walkKind) : null;
   // the kitchen first: the swap table's honesty box, the basket home, the meals
   const kit = kitchenWeek(S);
+  const owedPaid = S.com ? settleOwed(S) : 0;
   const spell = advanceSpell(S, wk);
   const days = makeWeek(S, wk);
   // ---- how much each cell's plants and weeds drink ----
@@ -104,6 +113,9 @@ export function passWeek(S) {
   S.plants = S.plants.filter((p) => !p.dead);
   recordRotation(S);
   const crop = harvestWeek(S, wk);
+  // ---- the perennials and the greenhouse ----
+  const per = perennialsWeek(S, S.soilT);
+  const gh = greenhouseWeek(S, days);
   // ---- weeds ----
   const couch = couchWeek(S, S.soilT, wk);
   const weeds = otherWeedsWeek(S, days, S.soilT, wk, { covered: (x, y) => covered(S, x, y) });
@@ -115,9 +127,21 @@ export function passWeek(S) {
   const barrows = compostWeek(S, meanT);
   // ---- the calendar ----
   S.week++;
-  let page = null;
-  if (S.week > 52) { page = closeYear(S); S.week = 1; S.year++; newYear(S); }
+  let page = null, rent = null, brief = null, metEnd = [];
+  if (S.week > 52) {
+    if (S.com) { metEnd = checkGoals(S, true); if (S.com.step < 4) rent = payRent(S); }
+    const goals = S.goals ? goalList(S) : null;
+    page = closeYear(S);
+    if (goals) page.goals = { title: goals.title, done: goals.goals.filter((g) => g.done).length, of: goals.goals.length, list: goals.goals.filter((g) => g.done).map((g) => g.text) };
+    S.week = 1; S.year++; newYear(S);
+    perennialsNewYear(S); greenhouseNewYear(S);
+    if (S.com) { S.com.best = 0; S.com.bad = 0; }
+  }
   newVisit(S);
+  const met = S.com ? [...metEnd, ...checkGoals(S)] : [];
+  if (page && S.com) brief = briefing(S);
+  const frostKill = Object.entries(by).some(([kc, r]) => r.killed.frost && CROPS[kc].tender);
+  if (S.folk) folkWeek(S, { dryStart: spell?.started === 'dry', frostKill, walk });
   const out = slugsOut(S, days);
   // ---- the report: the worst news first ----
   const lines = [];
@@ -188,11 +212,21 @@ export function passWeek(S) {
   if (crop.marrows) add('warn', 'Courgette', `${crop.marrows === 1 ? 'one' : crop.marrows} left too long turned into a marrow`, 3);
   if (crop.stopped) add('warn', 'Picking', `${crop.stopped} plants left unpicked set seed and stopped cropping`, 3);
   if (crop.volunteers) add('info', 'Volunteers', `${crop.volunteers} potatoes came up where tubers were missed last summer`, 4);
+  // the perennials, the greenhouse, the site
+  const perName = (p) => PERENNIALS[p.kind].name;
+  for (const p of per.ready) add('good', perName(p), p.kind === 'asparagus' ? 'spears up: ready to cut' : p.kind === 'rhubarb' ? 'stalks ready to pull' : p.kind === 'currant' ? 'the strings of currants are black: pick them' : 'apples ready to pick', 2);
+  for (const p of per.weedy) add('warn', perName(p), 'weeds are taking over: weed it, then mulch', 3);
+  if (gh.frost) add('bad', 'Greenhouse', 'a hard frost finished the tomatoes', 2);
+  else if (gh.dry) add('warn', 'Greenhouse', 'the tomatoes went dry all week: water them every visit', 2);
+  if (gh.ripe) add('good', 'Greenhouse', 'the first tomatoes are turning red', 2);
+  for (const g of met) add('good', 'Goal', `${g.text.charAt(0).toLowerCase()}${g.text.slice(1)}: done!`, 1);
+  if (owedPaid > 0) add('info', 'Rent', `£${owedPaid.toFixed(2)} of the rent owed came out of the honesty box`, 6);
+  if (walk) add(walk.kind === 'nod' || walk.kind === 'cleared' || walk.kind === 'withdrawn' ? 'good' : 'bad', walk.kind === 'recheck' ? 'Re-inspection' : 'Walk-round', { nod: `Gwen walked round: ${Math.round(walk.score * 100)}% worked, a nod`, cleared: 'Gwen walked round: the letter is off your file', note: 'Gwen left a friendly note', warning: 'a warning letter from the committee', withdrawn: 'the re-inspection passed: letter withdrawn', notice: 'a notice to quit from the committee', lost: 'plot 14 has gone back to the committee' }[walk.kind], 0);
   lines.sort((a, b) => a.pri - b.pri);
   const wr = nextWalkround(S.week), cult = cultivation(S);
   const until = (wr - clampWeek(S.week) + 52) % 52;
-  const committee = { weeks: until, beds: cult.beds, of: cult.of, need: Math.ceil(cult.of / 3) };
-  const report = { page, from: fromWeek, to: S.week, year: S.year, days, rain, soilT: Math.round(S.soilT * 10) / 10, spell: S.spell ? { ...S.spell } : null, lines: lines.slice(0, 7).map(({ tone, who, what }) => ({ tone, who, what })), committee };
+  const committee = { weeks: until, beds: cult.beds, of: cult.of, need: Math.ceil(cult.of / 3), ...(S.com ? committeeLine(S, until) : {}) };
+  const report = { page, from: fromWeek, to: S.week, year: S.year, days, rain, soilT: Math.round(S.soilT * 10) / 10, spell: S.spell ? { ...S.spell } : null, lines: lines.slice(0, 8).map(({ tone, who, what }) => ({ tone, who, what })), committee, walk, rent, brief, lost: walk?.kind === 'lost' };
   S.last = report;
   S.log.push({ week: S.week, year: S.year, rain, spell: S.spell?.kind || null, t: Math.round(days.reduce((a, d) => a + d.t, 0) / 7), lines: report.lines.map((l) => `${l.who}: ${l.what}`) });
   if (S.log.length > 60) S.log.shift();
