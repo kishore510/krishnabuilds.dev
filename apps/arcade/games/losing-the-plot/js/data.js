@@ -2,7 +2,10 @@
 // weeds, and what jobs cost. Pure: no DOM.
 
 // ---------- the plot: one grid of 0.5 m cells that both views draw ----------
-export const GRID = { W: 50, H: 20, M: 0.5 };
+// rows 0-19 are plot 14; rows 20-27 the half plot next door (phase 5),
+// grass until it is taken on
+export const GRID = { W: 50, H: 28, M: 0.5 };
+export const MAIN_H = 20;
 // ten beds of 6 x 7 cells, five above the path and five below
 const BED_XS = [10, 17, 24, 31, 38];
 export const BEDS = [
@@ -18,6 +21,10 @@ export const FEATURES = [
   { kind: 'perennial', x0: 45, y0: 12, x1: 49, y1: 18 },
 ];
 export const PATH = { y0: 9, y1: 10 };
+// the half plot next door (plot 14a): three beds the old holder gave up.
+// Gwen offers it from year two; it adds rent and beds to the walk-round.
+export const HALF = { y0: 20, y1: 27, beds: [17, 24, 31].map((x, i) => ({ id: 11 + i, x0: x, y0: 21, x1: x + 5, y1: 27 })), rent: 15, offer: 2 };
+export const ALL_BEDS = [...BEDS, ...HALF.beds];
 
 // ---------- the calendar ----------
 export const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -343,6 +350,76 @@ export const JOBS = {
 };
 export const WALKROUNDS = [13, 26, 39, 52];
 
+// ---------- the committee, the years and the site (phase 5) ----------
+// The walk-round scores the share of the plot that is cultivated: each bed
+// cell dug (or rough under a crop) and free of weeds counts, and planted,
+// weeded perennials add a little. The bar rises with the years; the first
+// walk-round of all is gentler, as Gwen knows you only started in February.
+export const COMMITTEE = {
+  bar: [1 / 3, 1 / 2, 0.6], first: 0.2, recheck: 4, rent: 30, perennial: 0.25,
+  steps: ['clear', 'note', 'warning', 'notice', 'lost'],
+};
+// the year's goals; each year's briefing shows them and the Diary ticks them off
+export const GOALS = {
+  1: { title: 'Make a start', goals: [
+    ['third', 'Get a third of the plot worked by a walk-round'], ['firstPick', 'Bring home your first harvest'],
+    ['meals30', 'Feed the household 30 meals from the plot'], ['swap10', 'Take £10 at the swap table'],
+  ] },
+  2: { title: 'The whole plot', goals: [
+    ['whole', 'Get three quarters of the plot worked by a walk-round'], ['families', 'Grow all five rotation families'],
+    ['perennial', 'Plant a perennial: rhubarb, asparagus, currants or an apple'], ['meals60', 'Feed the household 60 meals'],
+  ] },
+  3: { title: 'Perennials and a greenhouse', goals: [
+    ['greenhouse', 'Build the greenhouse'], ['tomato', 'Pick your own tomatoes'],
+    ['fruit', 'Pick rhubarb or currants'], ['allPer', 'Plant all four perennials'],
+  ] },
+  4: { title: 'Keep it going', goals: [
+    ['nods', 'A nod from Gwen at every walk-round'], ['asparagus', 'Cut your first asparagus'],
+    ['apples', 'Pick the apple tree\'s first crop'], ['meals80', 'Feed the household 80 meals'],
+  ] },
+};
+// the people on the site (all original)
+export const FOLK = {
+  ada: { name: 'Ada', role: 'Plot 13 · forty years on the site', col: '#b0607a' },
+  tomasz: { name: 'Tomasz', role: 'Plot 15 · keen, and in a hurry', col: '#3f7ab5' },
+  gwen: { name: 'Gwen', role: 'Site secretary', col: '#5f8a3a' },
+  ravi: { name: 'Ravi', role: 'Beekeeper by the top hedge', col: '#d9a030' },
+};
+// perennials: planted while dormant, cropping only once they have settled.
+// `first` is years after planting before the first crop; `pick` the weeks
+// it crops; `per` produce a pick (once a visit, or `once` a year).
+export const PERENNIALS = {
+  rhubarb: { name: 'Rhubarb', what: 'a crown', price: 8, first: 1, pick: [14, 30], per: 1, produce: 'rhubarb', note: 'Leave it be in its first year. Pull the stalks from April to July, never after, and it comes back every spring.' },
+  asparagus: { name: 'Asparagus', what: 'a row of ten crowns', price: 15, first: 2, pick: [16, 25], per: 0.8, produce: 'asparagus', note: 'No cutting for two years while the crowns build up. Then spears every spring for twenty years.' },
+  currant: { name: 'Blackcurrant', what: 'a bush', price: 9, first: 1, pick: [27, 31], per: 3, once: true, produce: 'currants', note: 'Fruit on last year\'s wood, from its second summer. Pick the strings in July.' },
+  apple: { name: 'Apple tree', what: 'a family tree (three kinds on one)', price: 25, first: 2, pick: [36, 43], per: 6, once: true, produce: 'apple', note: 'Three kinds grafted on one small tree, so they pollinate each other. Apples from its third autumn; they keep on a rack.' },
+};
+export const PER_ORDER = ['rhubarb', 'asparagus', 'currant', 'apple'];
+// where each goes, at the far end of the plot
+export const PER_SLOTS = [
+  { id: 'r1', kind: 'rhubarb', x0: 45, y0: 1, x1: 46, y1: 2 }, { id: 'r2', kind: 'rhubarb', x0: 48, y0: 1, x1: 49, y1: 2 },
+  { id: 'c1', kind: 'currant', x0: 45, y0: 4, x1: 46, y1: 5 }, { id: 'c2', kind: 'currant', x0: 48, y0: 4, x1: 49, y1: 5 },
+  { id: 'as', kind: 'asparagus', x0: 45, y0: 7, x1: 49, y1: 7 },
+  { id: 'ap', kind: 'apple', x0: 46, y0: 12, x1: 48, y1: 13 },
+];
+// planting while dormant: November to mid March
+export const PER_PLANT = [[44, 52], [1, 12]];
+export const PER_JOBS = { plant: { day: 30, energy: 15 }, pick: { day: 3, energy: 1 }, weed: { day: 12, energy: 7 }, mulch: { day: 6, energy: 4 } };
+// weeds creep into the perennials a week in the growing season; mulch slows them
+export const PER_WEEDS = { rise: 0.07, mulch: 0.3, harm: 0.6 };
+// the greenhouse's tomatoes: four plants in the border, unheated
+export const TOMATO = {
+  plants: 4, price: 4, plant: [17, 24], warm: 6, base: 10, ripe: 420, flower: 140, fruit: 260, over: 1150, perPick: 0.7,
+  dryHit: 0.5, seed: 20, frostWeek: 45, water: { day: 6, energy: 4, litres: 20 },
+};
+// music: one gentle tune per season (BPM, scale steps, chord roots)
+export const SEASON_MUSIC = {
+  spring: { bpm: 84, root: 62, scale: [0, 2, 4, 7, 9], chords: [0, 5, 9, 7] },
+  summer: { bpm: 76, root: 67, scale: [0, 2, 4, 7, 9], chords: [0, 9, 5, 7] },
+  autumn: { bpm: 70, root: 57, scale: [0, 2, 3, 7, 10], chords: [0, 8, 3, 10] },
+  winter: { bpm: 60, root: 64, scale: [0, 3, 5, 7, 10], chords: [0, 8, 5, 3] },
+};
+
 // ---------- the harvest (phase 4) ----------
 // How each crop comes in. `how`: pick (pods, leaves or fruit, again and
 // again), cut (a head, once), pull (a root, by hand), fork (potatoes, lifted
@@ -385,9 +462,15 @@ export const PRODUCE = {
   courgette: { name: 'Courgettes', unit: 'courgette', of: 'one', fresh: 1, price: 0.6, col: '#3f7a3a' },
   marrow: { name: 'Marrows', unit: 'marrow', of: 'one', fresh: 4, store: 'shelf', keeps: 12, cure: 2, price: 1, col: '#5f8a3a' },
   lettuce: { name: 'Lettuce', unit: 'head', of: 'a head', fresh: 1, price: 0.8, col: '#9cc061' },
+  // phase 5: the perennials and the greenhouse
+  rhubarb: { name: 'Rhubarb', unit: 'bunch', of: 'a bunch of stalks', fresh: 1, price: 1.5, col: '#c0485a' },
+  asparagus: { name: 'Asparagus', unit: 'bunch', of: 'a bunch of spears', fresh: 1, price: 3, col: '#7a9a5a' },
+  currants: { name: 'Blackcurrants', unit: 'punnet', of: 'a punnet', fresh: 1, price: 2, col: '#3a2a4a' },
+  apple: { name: 'Apples', unit: 'kg', of: 'a kilo', fresh: 3, store: 'rack', keeps: 20, price: 1.2, col: '#c8a040' },
+  tomato: { name: 'Tomatoes', unit: 'punnet', of: 'a punnet', fresh: 1, price: 1.5, col: '#d84a3a' },
 };
-export const PRODUCE_ORDER = ['bean', 'pea', 'runner', 'kale', 'cabbage', 'carrot', 'parsnip', 'beet', 'onion', 'newpot', 'potato', 'courgette', 'marrow', 'lettuce'];
-export const STORE_HOW = { sack: 'in hessian sacks', plait: 'plaited and hung', box: 'in a box of damp sand', shelf: 'cured on a shelf' };
+export const PRODUCE_ORDER = ['bean', 'pea', 'runner', 'kale', 'cabbage', 'carrot', 'parsnip', 'beet', 'onion', 'newpot', 'potato', 'courgette', 'marrow', 'lettuce', 'tomato', 'rhubarb', 'asparagus', 'currants', 'apple'];
+export const STORE_HOW = { sack: 'in hessian sacks', plait: 'plaited and hung', box: 'in a box of damp sand', shelf: 'cured on a shelf', rack: 'on a slatted rack' };
 // the household: meals a week it would like from the plot, no more than
 // `same` of one thing
 export const HOUSE = { want: 5, same: 2 };
@@ -405,8 +488,9 @@ export const STRUCT = {
   leanto: { name: 'Shed lean-to', price: 30, day: 90, energy: 40, x0: 6, y0: 1, x1: 8, y1: 2, note: 'A roof off the side of the shed: room to store 30 more, and its gutter fills the butts faster.' },
   frame: { name: 'Cold frame', price: 35, day: 40, energy: 15, x0: 6, y0: 6, x1: 8, y1: 7, note: 'A glass box by the shed: room for a third tray, and seedlings harden off in it, so they never sulk when planted out.' },
   raised: { name: 'Raised bed edging', price: 12, day: 45, energy: 25, perBed: true, note: 'Boards round a bed: it drains and warms quicker in spring, and is never trodden on.' },
+  greenhouse: { name: 'Greenhouse', price: 65, day: 150, energy: 55, x0: 45, y0: 15, x1: 49, y1: 18, note: 'A small second-hand greenhouse at the far end: tomatoes in the border, and a warm shelf for one more seed tray.' },
 };
-export const STRUCT_ORDER = ['butt2', 'leanto', 'frame', 'raised'];
+export const STRUCT_ORDER = ['butt2', 'leanto', 'frame', 'raised', 'greenhouse'];
 export const RAISED = { warm: 1.2, drain: 0.15, struct: 0.45 };
 export const LEANTO_ROOF = 3; // litres into the butts per mm of rain
 

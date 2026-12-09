@@ -27,6 +27,9 @@ const SO = await import(base + 'soil.js');
 const HV = await import(base + 'harvest.js');
 const KI = await import(base + 'kitchen.js');
 const BU = await import(base + 'build.js');
+const PR = await import(base + 'perennials.js');
+const GH = await import(base + 'greenhouse.js');
+const FO = await import(base + 'folk.js');
 
 const { BEDS, CROPS, GRID } = D;
 const cellAt = (S, x, y) => S.cells[y * GRID.W + x];
@@ -41,6 +44,26 @@ const PLAN = [
   { bed: 7, crop: 'runner', rows: [13, 15, 17] },
   { bed: 8, crop: 'courgette', rows: [13, 16], tray: true },
 ];
+// From year two the careful gardener works all ten beds in a rotation: each
+// bed moves on one group a year (rows are relative to the bed's top row).
+const GROUPS = [
+  [{ crop: 'pea', rows: [0, 6] }, { crop: 'bean', rows: [2, 4] }],
+  [{ crop: 'runner', rows: [1, 3, 5] }],
+  [{ crop: 'cabbage', rows: [0, 2], tray: true }, { crop: 'kale', rows: [4, 6], tray: true }],
+  [{ crop: 'carrot', rows: [0, 1, 2] }, { crop: 'beet', rows: [4, 5, 6] }],
+  [{ crop: 'parsnip', rows: [0, 1, 2] }, { crop: 'flyaway', rows: [4, 5] }],
+  [{ crop: 'onion', rows: [0, 1, 2] }, { crop: 'lettuce', rows: [4, 5, 6] }],
+  [{ crop: 'potato', rows: [0, 2, 4, 6] }],
+  [{ crop: 'courgette', rows: [1, 4], tray: true }],
+  [{ crop: 'lettuce', rows: [0, 1] }, { crop: 'beet', rows: [3, 4] }, { crop: 'pea', rows: [6] }],
+  [{ crop: 'potato', rows: [1, 3, 5] }],
+];
+function planFor(S) {
+  if (S.year === 1) return PLAN;
+  const out = [];
+  BEDS.forEach((b, i) => { for (const g of GROUPS[(i + S.year) % GROUPS.length]) out.push({ bed: b.id, crop: g.crop, rows: g.rows.map((r) => b.y0 + r), tray: g.tray }); });
+  return out;
+}
 const BUY = ['potato', 'onion', 'carrot', 'pea', 'beet', 'lettuce', 'cabbage', 'runner', 'courgette', 'parsnip', 'kale'];
 // the careful gardener's shopping in the shed, and when
 const KIT_BUY = [[10, 'traps'], [12, 'sticks'], [18, 'poles'], [18, 'poles']];
@@ -69,6 +92,11 @@ function pullRow(S, b, y, careless) {
     if (PL.visitOver(S)) break;
     K.pullWeed(S, w, q); PL.spend(S, D.JOBS.pull);
   }
+}
+// Ready a row for this year's crop: spent plants pulled, green manure dug in.
+function readyRow(S, b, y) {
+  for (const p of S.plants.filter((q) => q.y === y && q.x >= b.x0 && q.x < b.x1 + 1 && !CROPS[q.crop].cover && (q.stage === 'over' || q.bolt || q.sown < S.week - 40 || (q.year && q.year < S.year)))) { if (PL.visitOver(S)) return; PL.pullCrop(S, p); }
+  if (S.plants.some((p) => p.y === y && p.x >= b.x0 && p.x < b.x1 + 1 && CROPS[p.crop].cover)) for (let x = b.x0; x <= b.x1 && !PL.visitOver(S); x++) PL.forkCell(S, x, y, 1);
 }
 function sowRow(S, b, y, crop) {
   const k = CROPS[D.seedCrop(crop)];
@@ -122,10 +150,12 @@ function harvest(S, careless) {
 // One visit by a gardener of the given style.
 function visit(S, style) {
   const careless = style === 'careless';
-  const wk = S.week;
+  const wk = S.week, PLAN = planFor(S);
   // the seed tin: buy what the plan needs, once
   // a careful gardener budgets for a couple of nets and fleeces before seed
   if (!S.bought) { if (!careless) for (const id of ['net', 'net', 'fleece', 'fleece']) PE.buyKit(S, id); for (const c of BUY) PL.buySeed(S, c); if (!careless) PL.buySeed(S, 'flyaway'); S.bought = 1; }
+  // a new year's seed, bought in late winter for what has run out
+  else if (!careless && S.year > 1 && S.bought < S.year && wk >= 6) { S.bought = S.year; for (const c of [...BUY, 'flyaway']) if ((S.inv[c] || 0) < 6) PL.buySeed(S, c); }
   if (careless) {
     // spring enthusiasm: dig and sow; after that, a weed pulled here and there
     if (wk < 22) {
@@ -144,6 +174,9 @@ function visit(S, style) {
   }
   harvest(S, false);
   // ---- the good gardener ----
+  // 0. the neighbours: say yes to Tomasz, Ada's swaps and gifts; water plot 15 when away
+  for (const c of [...S.folk.chat]) FO.answer(S, c.id, ['gwen_half', 'ada_sets'].includes(c.id) ? 'no' : c.acts ? (c.acts[0][0]) : 'ok');
+  perennials(S);
   // 1. water any row of growing plants that is drying out
   for (const pl of PLAN) for (const y of pl.rows) {
     const b = BEDS[pl.bed - 1];
@@ -152,6 +185,11 @@ function visit(S, style) {
     let dry = false;
     for (let x = b.x0; x <= b.x1; x++) if (cellAt(S, x, y).moist < 0.38) dry = true;
     if (ps.length && dry) PL.waterRow(S, b, y, 0.7);
+  }
+  // from year two, with every bed in work, the hoe comes first: it is cheap
+  if (S.year > 1) for (const b of BEDS) for (let y = b.y0; y <= b.y1; y++) {
+    if (PL.visitOver(S)) return;
+    if (S.weeds.some((w) => w.y === y && w.top && w.x >= b.x0 && w.x < b.x1 + 1 && D.WEEDS[w.kind].annual)) PL.hoeRange(S, y, b.x0, b.x1 + 0.99, 0.4);
   }
   pests(S);
   // 2. weeds about to seed, and perennials, in the worked beds
@@ -177,7 +215,11 @@ function visit(S, style) {
     const t = S.trays.find((tt) => tt.crop === pl.crop);
     if (t && PL.trayReady(t) && !(k.tender && wk < 22)) {
       const b = BEDS[pl.bed - 1];
-      for (const y of pl.rows) { if (!rowDug(S, b, y)) clearRow(S, b, y); if (t.n > 0) plantRow(S, b, y, t); }
+      for (const y of pl.rows) {
+        if (!rowDug(S, b, y)) clearRow(S, b, y);
+        if (S.year > 1) readyRow(S, b, y);
+        if (t.n > 0) plantRow(S, b, y, t);
+      }
     }
   }
   // 5. clear and sow the plan's rows, in season
@@ -187,10 +229,20 @@ function visit(S, style) {
       if (PL.visitOver(S)) return;
       const due = pl.tray ? C.inWindow(k.tray, wk + 3) : C.inWindow(k.sow, wk + 2);
       if (!rowDug(S, b, y) && (due || wk < 20)) clearRow(S, b, y);
+      // last year's spent plants are cleared, and green manure dug in, when the crop is due
+      if (due && S.year > 1) readyRow(S, b, y);
       if (!pl.tray && C.inWindow(k.sow, wk) && !(k.tender && wk < 21) && S.soilT >= k.minSoil - 1.5) sowRow(S, b, y, pl.crop);
     }
   }
-  // 6. mulch rows of established crops while there is mulch to spare
+  // 6. autumn (and from year two all season): dig over any bed not yet worked, pull couch
+  if (wk >= 36 || S.year > 1) for (const b of BEDS) for (let y = b.y0; y <= b.y1; y++) {
+    if (PL.visitOver(S) || S.visit.day < 40) break;
+    if (S.year > 1 || !PLAN.some((pl) => pl.bed === b.id && pl.rows.includes(y)) || wk >= 36) {
+      if (!rowDug(S, b, y) && bedRowEmpty(S, b, y)) clearRow(S, b, y);
+      else pullRow(S, b, y);
+    }
+  }
+  // 7. mulch rows of established crops while there is mulch to spare
   for (const pl of PLAN) for (const y of pl.rows) {
     if (PL.visitOver(S) || S.mulch < 2) return;
     const b = BEDS[pl.bed - 1];
@@ -198,9 +250,26 @@ function visit(S, style) {
   }
 }
 
+// The perennials and the greenhouse, from the first autumn on.
+function perennials(S) {
+  const wk = S.week;
+  if (PR.canPlantNow(S)) for (const sl of D.PER_SLOTS) {
+    if (PR.perIn(S, sl.id) || S.coins < D.PERENNIALS[sl.kind].price + 25) continue;
+    if (PR.plantPerennial(S, sl.id).ok) break;
+  }
+  for (const p of S.per) {
+    if (PR.perPickable(S, p).ok) PR.pickPerennial(S, p);
+    if (p.weeds > 0.4) PR.weedPerennial(S, p);
+    if (p.weeds < 0.1 && !p.mulch && S.mulch > 2 && wk > 12 && wk < 40) PR.mulchPerennial(S, p);
+  }
+  if (!S.built.greenhouse && S.year >= 2 && S.coins >= D.STRUCT.greenhouse.price + 15) BU.build(S, 'greenhouse');
+  if (GH.canPlantTomatoes(S)) GH.plantTomatoes(S, (S.gh?.seed || 0) >= 4);
+  if (S.gh?.plants.length) { GH.waterGreenhouse(S); GH.pickTomatoes(S); if (S.gh.saved !== S.year) GH.saveTomatoSeed(S); }
+}
+
 // The careful gardener's rounds against pests, and the shed and heap jobs.
 function pests(S) {
-  const wk = S.week;
+  const wk = S.week, PLAN = planFor(S);
   for (const [w, id] of KIT_BUY) if (wk >= w && !(S.botKit = S.botKit || {})[`${id}${w}${KIT_BUY.filter((q) => q[1] === id && q[0] <= w).length}`] && S.coins >= D.KIT[id].price + 4) { S.botKit[`${id}${w}${KIT_BUY.filter((q) => q[1] === id && q[0] <= w).length}`] = 1; PE.buyKit(S, id); }
   if (!S.wild.logs) PE.buildWild(S, 'logs');
   if (!S.wild.pond && wk >= 8 && S.coins >= D.WILD.pond.price + 6) PE.buildWild(S, 'pond');
@@ -244,6 +313,7 @@ export function playYear(seed = 1, style = 'good', weeks = 44) {
   const ready = new Map(), sown = {}, lost = { frost: 0, drought: 0, rot: 0, bolt: 0 }, cult = [];
   for (let i = 0; i < weeks; i++) {
     const careless = style === 'careless';
+    if (S.com.step >= 4) break;
     if (!careless || S.week < 22 || S.week % 3 === 0) visit(S, style);
     const before = new Set(S.plants.map((p) => p.id));
     const r = WK.passWeek(S);
@@ -266,8 +336,9 @@ export function playYear(seed = 1, style = 'good', weeks = 44) {
   const sownN = Object.fromEntries(Object.entries(sown).map(([k, v]) => [k, v.size]));
   const bank = S.cells.filter((c) => c.kind === 'bed').reduce((a, c) => a + c.seed, 0) / 420;
   const y = S.yr, picked = Object.entries(y.picked);
+  const letters = S.com.letters.filter((l) => l.kind !== 'rent').map((l) => l.kind);
   const kitchen = { meals: y.meals, coins: Math.round(y.coins * 100) / 100, sold: y.sold, spoiled: Math.round(y.spoiled), worth: Math.round(picked.reduce((a, [p, n]) => a + n * D.PRODUCE[p].price, 0)), store: Math.round(KI.storeUsed(S)), built: Object.keys(S.built) };
-  return { pest, harvest: ready.size, yield: Math.round(yieldSum), sown: sownN, crops, lost, weeds, cult, bank: Math.round(bank * 100) / 100, kinds: Object.keys(crops).length, kitchen, S };
+  return { letters, step: S.com.step, goals: Object.keys(S.goals), pest, harvest: ready.size, yield: Math.round(yieldSum), sown: sownN, crops, lost, weeds, cult, bank: Math.round(bank * 100) / 100, kinds: Object.keys(crops).length, kitchen, S };
 }
 
 if (typeof process !== 'undefined' && import.meta.url === `file://${process.argv[1]}`) {
@@ -284,5 +355,6 @@ if (typeof process !== 'undefined' && import.meta.url === `file://${process.argv
     console.log('  crops:', JSON.stringify(rs[0].crops));
     console.log('  pests (bad lines, summed numbers):', JSON.stringify(rs[0].pest));
     console.log('  sown:', JSON.stringify(rs[0].sown));
+    console.log('  committee:', rs.map((r) => r.letters.join(' ')).join(' / '));
   }
 }

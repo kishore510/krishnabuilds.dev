@@ -4,13 +4,13 @@
 // out, earthing up and cutting the haulm; and the wildlife that helps (frogs
 // in a pond, a hedgehog in a log pile, hoverflies and ladybirds on a flower
 // strip). Pure: no DOM.
-import { BEDS, GRID, CROPS, PESTS, SLUG_TASTE, KIT, COVERS, JOBS, WILD, WILDLIFE, SUPPORT, VARIETIES } from './data.js';
+import { BEDS, ALL_BEDS, GRID, CROPS, PESTS, SLUG_TASTE, KIT, COVERS, JOBS, WILD, WILDLIFE, SUPPORT, VARIETIES } from './data.js';
 import { rnd, clampWeek } from './weather.js';
 import { stageIndex, indexOfStage, stageAt, stageOf } from './crops.js';
-import { spend } from './plot.js';
+import { spend, bedsOf } from './plot.js';
 
 const cellOf = (S, x, y) => S.cells[y * GRID.W + Math.max(0, Math.min(GRID.W - 1, Math.floor(x)))];
-export const bedIndex = (x, y) => BEDS.findIndex((b) => x >= b.x0 && x < b.x1 + 1 && y >= b.y0 && y <= b.y1);
+export const bedIndex = (x, y) => ALL_BEDS.findIndex((b) => x >= b.x0 && x < b.x1 + 1 && y >= b.y0 && y <= b.y1);
 const inWeeks = (wk, ranges) => ranges.some(([a, b]) => wk >= a && wk <= b);
 const brassica = (p) => CROPS[p.crop].family === 'Brassicas';
 const plantsIn = (S, b) => S.plants.filter((p) => p.x >= b.x0 && p.x < b.x1 + 1 && p.y >= b.y0 && p.y <= b.y1);
@@ -18,7 +18,7 @@ const r2 = (v) => Math.round(v * 100) / 100;
 
 // ---------- the new fields a phase 3 plot carries ----------
 export function pestFields(S) {
-  S.slugs = BEDS.map(() => PESTS.slug.start);
+  S.slugs = ALL_BEDS.map(() => PESTS.slug.start);
   S.slugsOut = [];
   S.kit = Object.fromEntries(Object.entries(KIT).map(([k, v]) => [k, v.start]));
   S.covers = []; S.traps = [];
@@ -34,7 +34,7 @@ export function pestFields(S) {
 // ---------- covers: netting and fleece over a whole row of a bed ----------
 export const coverAt = (S, bedId, y) => S.covers.find((c) => c.bed === bedId && c.y === y) || null;
 export function coverOf(S, p) {
-  const b = BEDS[bedIndex(p.x, p.y)];
+  const b = ALL_BEDS[bedIndex(p.x, p.y)];
   return b ? coverAt(S, b.id, p.y)?.kind || null : null;
 }
 export function putCover(S, b, y, kind) {
@@ -208,7 +208,7 @@ export function pestsWeek(S, days, wk) {
   if (bloom && !S.bloomSeen) { out.bloom = true; S.bloomSeen = S.year; }
   if (S.bloomSeen && S.bloomSeen !== S.year && !bloom) S.bloomSeen = 0;
   // ---- slugs: a population in each bed ----
-  BEDS.forEach((b, i) => {
+  bedsOf(S).forEach((b, i) => {
     let s = S.slugs[i];
     const cells = [];
     for (let y = b.y0; y <= b.y1; y++) for (let x = b.x0; x <= b.x1; x++) cells.push(S.cells[y * GRID.W + x]);
@@ -231,30 +231,30 @@ export function pestsWeek(S, days, wk) {
   });
   for (const t of S.traps) if (t.beer > 0) { t.beer--; if (!t.beer) out.trapsDry++; }
   // ---- each plant ----
-  const pigeonGo = BEDS.map(() => rnd(S) < P_.pigeon.chance * P_.pigeon.months[m]);
+  const pigeonGo = bedsOf(S).map(() => rnd(S) < P_.pigeon.chance * P_.pigeon.months[m]);
   const fliesOut = inWeeks(wk, P_.fly.flights);
   const blightWeek = wk >= P_.blight.from && wk <= P_.blight.to && ((wet >= P_.blight.wet && meanT >= P_.blight.warm) || (wet >= 2 && meanT >= P_.blight.warm - 1 && rnd(S) < 0.15));
   for (const p of S.plants) {
     if (p.dead) continue;
-    const k = CROPS[p.crop], si = stageIndex(p), bi = bedIndex(p.x, p.y), cov = bi >= 0 ? coverAt(S, BEDS[bi].id, p.y)?.kind : null;
+    const k = CROPS[p.crop], si = stageIndex(p), bi = bedIndex(p.x, p.y), cov = bi >= 0 ? coverAt(S, ALL_BEDS[bi].id, p.y)?.kind : null;
     const cell = cellOf(S, p.x, p.y), over = p.stage === 'over';
     // slugs: seedlings eaten whole on a wet week; holes in older leaves
     if (bi >= 0 && si >= 2 && !over && meanT > 5) {
       const taste = SLUG_TASTE[p.crop] ?? 0.6, guard = p.collar ? P_.slug.collar : 1, s = S.slugs[bi], wetF = Math.min(1.4, wet / 2.5);
-      if (si <= 3 && rnd(S) < s * P_.slug.eat * taste * guard * wetF) { p.dead = 'slugs'; out.eaten[p.crop] = (out.eaten[p.crop] || 0) + 1; out.eatenBeds.push(BEDS[bi].id); continue; }
+      if (si <= 3 && rnd(S) < s * P_.slug.eat * taste * guard * wetF) { p.dead = 'slugs'; out.eaten[p.crop] = (out.eaten[p.crop] || 0) + 1; out.eatenBeds.push(ALL_BEDS[bi].id); continue; }
       if (si >= 3 && rnd(S) < s * taste * wetF) { p.hit = r2(Math.min(1, (p.hit || 0) + P_.slug.holes * s * guard * (1 + rnd(S)))); if (p.hit > 0.1) out.holes++; }
     }
     // pigeons strip brassicas that are not netted
     if (brassica(p) && si >= 3 && !over && cov !== 'net' && bi >= 0 && pigeonGo[bi] && rnd(S) < 0.6) {
       p.hit = r2(Math.min(1, (p.hit || 0) + P_.pigeon.hit[0] + rnd(S) * (P_.pigeon.hit[1] - P_.pigeon.hit[0])));
-      out.pigeons++; out.pigeonBeds.push(BEDS[bi].id);
+      out.pigeons++; out.pigeonBeds.push(ALL_BEDS[bi].id);
     }
     // cabbage white caterpillars
     if (brassica(p)) {
       if (p.cats) { p.hit = r2(Math.min(1, (p.hit || 0) + P_.whites.hit * p.cats)); p.cats = Math.floor(p.cats * (1 - P_.whites.leave)); if (bloom) p.cats = Math.floor(p.cats * 0.85); }
       if (wk >= P_.whites.from && wk <= P_.whites.to && si >= 3 && !over && cov !== 'net' && rnd(S) < P_.whites.chance) {
         p.cats = (p.cats || 0) + P_.whites.eggs[0] + Math.floor(rnd(S) * (P_.whites.eggs[1] - P_.whites.eggs[0] + 1));
-        out.cats++; if (bi >= 0) out.catBeds.push(BEDS[bi].id);
+        out.cats++; if (bi >= 0) out.catBeds.push(ALL_BEDS[bi].id);
       }
     }
     // carrot fly: a low-flying fly that follows the scent of bruised leaves
@@ -306,7 +306,7 @@ export function slugsOut(S, days) {
   const damp = days.slice(4).some((d) => d.rain > 0), meanT = days.reduce((a, d) => a + d.t, 0) / 7;
   S.slugsOut = [];
   if (meanT < 4) return 0;
-  BEDS.forEach((b, i) => {
+  bedsOf(S).forEach((b, i) => {
     const ps = plantsIn(S, b).filter((p) => stageIndex(p) >= 2);
     if (!ps.length) return;
     const n = Math.min(6, Math.round(S.slugs[i] * (damp ? 5 : 1.6) + (rnd(S) - 0.5)));
@@ -326,7 +326,7 @@ export function nearestSlug(S, x, y, reach = 0.3) {
 
 // how a bed is doing for pests, for the plan view's pins and the row card
 export function bedPests(S, b) {
-  const i = BEDS.indexOf(b), ps = plantsIn(S, b).filter((p) => !p.dead);
+  const i = ALL_BEDS.indexOf(b), ps = plantsIn(S, b).filter((p) => !p.dead);
   return {
     slugs: S.slugs[i] || 0,
     out: S.slugsOut.filter((s) => bedIndex(s.x, s.y) === i).length,

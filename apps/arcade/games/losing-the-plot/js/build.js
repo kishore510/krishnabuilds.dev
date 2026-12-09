@@ -6,7 +6,7 @@ import { spend } from './plot.js';
 const r2 = (v) => Math.round(v * 100) / 100;
 export const buttCap = (S) => WATER.butt * (S.built?.butt2 ? 2 : 1);
 export const roofOf = (S) => WATER.roof + (S.built?.leanto ? LEANTO_ROOF : 0);
-export const trayMax = (S) => TRAY.max + (S.built?.frame ? 1 : 0);
+export const trayMax = (S) => TRAY.max + (S.built?.frame ? 1 : 0) + (S.built?.greenhouse ? 1 : 0);
 export const isRaised = (S, bedId) => !!S.raised?.includes(bedId);
 
 // Build one: `bedId` for raised edging. Costs coins, then most of a morning.
@@ -29,6 +29,7 @@ export function build(S, id, bedId) {
   } else {
     // the butt's water is a share of what it holds: keep the litres when it grows
     if (id === 'butt2') S.butt = r2(S.butt / 2);
+    if (id === 'greenhouse') S.gh = S.gh || { plants: [], water: 1, seed: 0, saved: 0 };
     S.built[id] = { week: S.week, year: S.year };
   }
   spend(S, { day: k.day, energy: k.energy });

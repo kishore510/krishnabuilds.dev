@@ -539,7 +539,7 @@ test('a phase 2 save migrates on: pests, kit, compost and the history of bed 9',
   v2.mulchT = 3; v2.inv = { bean: 10, carrot: 300 };
   const back = SV.validate(SV.migrate(v2));
   assert.equal(back.v, SV.SAVE_VERSION);
-  assert.equal(back.slugs.length, 10);
+  assert.equal(back.slugs.length, 13);
   assert.equal(back.kit.net, D.KIT.net.start); assert.deepEqual(back.covers, []);
   assert.equal(back.inv.carrot, 300); assert.equal(back.inv.sarpo, 0); assert.equal(back.inv.greenman, 0);
   assert.ok(back.heap && back.manure, 'compost bays and manure heap');
@@ -969,14 +969,14 @@ test('the year turns with a page in the harvest diary', () => {
   assert.deepEqual(S.yr.picked, {});
 });
 
-test('a phase 3 save migrates to version 4 and the kitchen survives a round trip', () => {
+test('a phase 3 save migrates on and the kitchen survives a round trip', () => {
   const S = PL.newGame(46);
   const v3 = JSON.parse(JSON.stringify(S));
   v3.v = 3;
   for (const k of ['basket', 'larder', 'table', 'store', 'pages', 'yr', 'built', 'raised']) delete v3[k];
   for (const k of ['bean14', 'pea14', 'runner14', 'lettuce14']) delete v3.inv[k];
   const back = SV.validate(SV.migrate(v3));
-  assert.equal(back.v, 4);
+  assert.equal(back.v, SV.SAVE_VERSION);
   assert.deepEqual(back.basket, []); assert.deepEqual(back.built, {}); assert.deepEqual(back.raised, []);
   assert.equal(back.inv.bean14, 0); assert.equal(back.yr.meals, 0);
   // a v4 save keeps its lots, pages, structures and the harvest marks on plants
@@ -1004,4 +1004,224 @@ test('the gardener bot: the careful gardener feeds the house and earns at the ga
   assert.ok(good.kitchen.coins >= 30 && good.kitchen.coins <= 150, `good coins ${good.kitchen.coins}`);
   assert.ok(bad.kitchen.meals < good.kitchen.meals / 3 && bad.kitchen.coins < 5, `careless ${JSON.stringify(bad.kitchen)}`);
   assert.ok(good.kitchen.built.includes('butt2'), 'the careful gardener builds a second butt');
+});
+
+// ---------- phase 5: the committee, the neighbours and the years ----------
+const SI = await import(base + 'site.js');
+const PR = await import(base + 'perennials.js');
+const GH = await import(base + 'greenhouse.js');
+const FO = await import(base + 'folk.js');
+const TU = await import(base + 'tutorial.js');
+// work a bed: dug all over and free of weeds
+function workBed(S, id) {
+  const b = D.ALL_BEDS[id - 1];
+  for (let y = b.y0; y <= b.y1; y++) for (let x = b.x0; x <= b.x1; x++) cell(S, x, y).state = 'dug';
+  S.couch = S.couch.filter((k) => !(k.y >= b.y0 && k.y <= b.y1 && k.x1 > b.x0 && k.x0 < b.x1 + 1));
+  S.weeds = S.weeds.filter((w) => !(w.y >= b.y0 && w.y <= b.y1 && w.x >= b.x0 && w.x < b.x1 + 1));
+}
+
+test('the walk-round: a nod, a note, a warning, a notice, and a fair way back', () => {
+  const S = PL.newGame(51);
+  // the first walk-round of all is gentle: a fifth of the plot will do
+  for (const id of [1, 2]) workBed(S, id);
+  S.week = 13;
+  assert.equal(SI.walkDue(S), 'walk');
+  let l = SI.walkRound(S); assert.equal(l.kind, 'nod'); assert.equal(S.com.step, 0);
+  // the next asks a third: two beds is a friendly note
+  S.week = 26; l = SI.walkRound(S); assert.equal(l.kind, 'note'); assert.equal(S.com.step, 1);
+  assert.match(l.text, /friendly note/);
+  // still short at the next: a warning, with a re-inspection in four weeks
+  S.week = 39; l = SI.walkRound(S); assert.equal(l.kind, 'warning'); assert.equal(S.com.due, SI.absOf(S) + 4);
+  S.week = 40; assert.equal(SI.walkDue(S), null);
+  S.week = 43; assert.equal(SI.walkDue(S), 'recheck');
+  // short again: a notice to quit; put right in time, it is withdrawn
+  l = SI.walkRound(S, 'recheck'); assert.equal(l.kind, 'notice'); assert.equal(S.com.step, 3);
+  for (const id of [3, 4]) workBed(S, id);
+  S.week = 47; l = SI.walkRound(S, 'recheck'); assert.equal(l.kind, 'withdrawn'); assert.equal(S.com.step, 1); assert.equal(S.com.due, 0);
+  // a good walk-round clears the note off the file
+  S.week = 52; l = SI.walkRound(S); assert.equal(l.kind, 'cleared'); assert.equal(S.com.step, 0);
+  // and a notice not put right loses the plot
+  const T = PL.newGame(52); T.com.walks = 1; T.week = 26; SI.walkRound(T); T.week = 39; SI.walkRound(T); T.week = 43; SI.walkRound(T, 'recheck'); T.week = 47;
+  assert.equal(SI.walkRound(T, 'recheck').kind, 'lost'); assert.equal(T.com.step, 4); assert.equal(SI.walkDue(T), null);
+  // the bar rises with the years
+  T.year = 2; assert.equal(SI.barFor(T), 0.5); T.year = 5; assert.equal(SI.barFor(T), D.COMMITTEE.bar[2]);
+});
+
+test('the score: worked beds count, weeds halve them, and weeded perennials add a little', () => {
+  const S = PL.newGame(53);
+  const before = SI.siteScore(S).score;
+  workBed(S, 3);
+  const after = SI.siteScore(S).score;
+  assert.ok(Math.abs(after - before - 0.1) < 0.02, `one bed is a tenth: ${before} -> ${after}`);
+  // weeds over a third of the bed halve it
+  const b = bed(3);
+  for (let y = b.y0; y <= b.y0 + 2; y++) for (let x = b.x0; x <= b.x1; x++) K.addWeed(S, 'dandelion', x + 0.5, y, { gdd: 200, root: 14 });
+  assert.ok(SI.siteScore(S).beds.find((q) => q.id === 3).good <= 0.5);
+  S.per = [{ slot: 'r1', kind: 'rhubarb', weeds: 0.1 }, { slot: 'r2', kind: 'rhubarb', weeds: 0.9 }];
+  assert.ok(SI.siteScore(S).score > SI.siteScore({ ...S, per: [] }).score);
+});
+
+test('rent: paid at the year end, waived once in hardship, then owed from the honesty box', () => {
+  const S = PL.newGame(54);
+  S.coins = 40; let l = SI.payRent(S); assert.equal(S.coins, 10); assert.match(l.text, /paid/);
+  S.coins = 5; l = SI.payRent(S); assert.equal(S.coins, 5); assert.equal(S.com.waived, S.year); assert.match(l.text, /waives/);
+  S.year++; l = SI.payRent(S); assert.equal(S.coins, 0); assert.equal(S.com.owed, 25);
+  S.coins = 12; assert.equal(SI.settleOwed(S), 12); assert.equal(S.com.owed, 13); assert.equal(S.coins, 0);
+  // the half plot adds its share
+  S.half = { year: 2, week: 13 }; assert.equal(SI.rentDue(S), D.COMMITTEE.rent + D.HALF.rent);
+});
+
+test('goals: each year has its own, ticked off as they are met, with a briefing as it starts', () => {
+  const S = PL.newGame(55);
+  const br = SI.briefing(S);
+  assert.equal(br.year, 1); assert.equal(br.goals.length, 4); assert.equal(br.title, D.GOALS[1].title);
+  assert.deepEqual(SI.checkGoals(S), []);
+  S.yr.picked.bean = 2; S.yr.meals = 31; S.yr.coins = 12;
+  const met = SI.checkGoals(S).map((g) => g.id);
+  assert.deepEqual(met.sort(), ['firstPick', 'meals30', 'swap10']);
+  assert.deepEqual(SI.checkGoals(S), [], 'a goal is met once');
+  S.com.best = 0.4; assert.deepEqual(SI.checkGoals(S).map((g) => g.id), ['third']);
+  S.year = 2; S.yr.meals = 0;
+  const b2 = SI.briefing(S); assert.equal(b2.last.done, 4); assert.equal(b2.title, D.GOALS[2].title);
+  assert.equal(SI.goalsFor(9), D.GOALS[4]);
+});
+
+test('perennials: planted while dormant, cropping once settled, and weeds creep in', () => {
+  const S = PL.newGame(56); fresh(S); S.coins = 100;
+  S.week = 20; assert.equal(PR.plantPerennial(S, 'r1').why, 'season');
+  S.week = 46; assert.ok(PR.plantPerennial(S, 'r1').ok); assert.equal(S.coins, 92);
+  assert.equal(PR.plantPerennial(S, 'r1').why, 'taken');
+  fresh(S); assert.ok(PR.plantPerennial(S, 'as').ok);
+  const rh = PR.perIn(S, 'r1'), as = PR.perIn(S, 'as');
+  // planted in autumn of year 1: rhubarb is left alone in year 2, pulled in year 3
+  S.year = 2; S.week = 20; fresh(S);
+  assert.equal(PR.perPickable(S, rh).why, 'young');
+  S.year = 3; assert.ok(PR.perPickable(S, rh).ok);
+  const r = PR.pickPerennial(S, rh); assert.ok(r.ok && r.prod === 'rhubarb' && r.n > 0);
+  assert.equal(PR.perPickable(S, rh).why, 'picked', 'once a visit');
+  // asparagus: no cutting for two years
+  assert.equal(PR.perPickable(S, as).why, 'young'); S.year = 4; assert.ok(PR.perPickable(S, as).ok);
+  // never after midsummer
+  S.week = 33; assert.equal(PR.perPickable(S, rh).why, 'season');
+  // weeds creep in through the growing season and pull its health down; weeding clears them
+  rh.weeds = 0; for (let i = 0; i < 12; i++) PR.perennialsWeek(S, 12);
+  assert.ok(rh.weeds > 0.6 && rh.health < 1, `weeds ${rh.weeds}, health ${rh.health}`);
+  fresh(S); assert.ok(PR.weedPerennial(S, rh).ok); assert.equal(rh.weeds, 0);
+  // a mulch slows them
+  S.mulch = 2; assert.ok(PR.mulchPerennial(S, rh).ok); for (let i = 0; i < 6; i++) PR.perennialsWeek(S, 12);
+  assert.ok(rh.weeds < 0.2);
+});
+
+test('the greenhouse: tomatoes go in after mid-April, need water every visit, ripen and give seed', () => {
+  const S = PL.newGame(57); fresh(S); S.coins = 200;
+  S.week = 18; assert.equal(GH.plantTomatoes(S).why, 'greenhouse');
+  assert.ok(BU.build(S, 'greenhouse').ok); assert.equal(BU.trayMax(S), D.TRAY.max + 1);
+  fresh(S); assert.ok(GH.plantTomatoes(S).ok); assert.equal(S.gh.plants.length, 4);
+  // a warm summer: they flower, set, then ripen; dry weeks slow them
+  const days = Array.from({ length: 7 }, () => ({ t: 17, min: 11, rain: 0, sym: 'sun' }));
+  const T = JSON.parse(JSON.stringify(S));
+  for (let i = 0; i < 6; i++) { GH.greenhouseWeek(S, days); S.gh.water = 1; GH.greenhouseWeek(T, days); }
+  assert.ok(S.gh.plants[0].gdd > T.gh.plants[0].gdd, 'the dry ones fell behind');
+  assert.ok(T.gh.plants[0].dry > 0);
+  for (let i = 0; i < 4; i++) { GH.greenhouseWeek(S, days); S.gh.water = 1; }
+  assert.equal(GH.tomatoStage(S.gh.plants[0]).id, 'ripe');
+  fresh(S); S.week = 32; const r = GH.pickTomatoes(S); assert.ok(r.ok && r.n > 2);
+  assert.equal(GH.pickTomatoes(S).why, 'none', 'once a visit');
+  assert.equal(GH.saveTomatoSeed(S).why, 'ripe', 'seed from a truss left to ripen fully');
+  S.week = 33; GH.pickTomatoes(S); assert.ok(GH.saveTomatoSeed(S).ok); assert.equal(S.gh.seed, D.TOMATO.seed);
+  // unheated: a hard autumn frost finishes them
+  S.week = 46; GH.greenhouseWeek(S, days.map((d) => ({ ...d, t: 3, min: -4 })));
+  assert.ok(S.gh.plants.every((t) => t.dead));
+  GH.greenhouseNewYear(S); S.week = 18; fresh(S);
+  assert.ok(GH.plantTomatoes(S, true).ok, 'next year from your own seed'); assert.equal(S.gh.seed, D.TOMATO.seed - 4);
+});
+
+test('the half plot next door: wild until taken on, then three more beds of couch to clear', () => {
+  const S = PL.newGame(58); fresh(S);
+  const b = D.HALF.beds[0];
+  assert.equal(cell(S, b.x0, b.y0).kind, 'wild');
+  assert.equal(PL.forkCell(S, b.x0, b.y0).ok, false);
+  assert.equal(PL.cultivation(S).of, 10);
+  const couch = S.couch.length;
+  assert.ok(PL.takeHalf(S).ok); assert.equal(PL.takeHalf(S).why, 'already');
+  assert.equal(cell(S, b.x0, b.y0).kind, 'bed'); assert.equal(cell(S, b.x0, b.y0).state, 'turf');
+  assert.ok(S.couch.length > couch, 'it came with couch');
+  assert.equal(PL.cultivation(S).of, 13); assert.equal(PL.rowsOf(S), D.GRID.H);
+  fresh(S); assert.ok(PL.forkCell(S, b.x0, b.y0).ok);
+  // Gwen offers it in year two after a good walk-round
+  const T = PL.newGame(59); T.year = 2; T.week = 14;
+  FO.folkWeek(T, { walk: { kind: 'nod' } });
+  assert.ok(T.folk.chat.some((c) => c.id === 'gwen_half'));
+  assert.ok(FO.answer(T, 'gwen_half', 'yes').ok); assert.ok(T.half);
+  // and the save keeps it
+  const back = SV.validate(SV.migrate(JSON.parse(JSON.stringify(T))));
+  assert.equal(back.cells[b.y0 * 50 + b.x0].kind, 'bed'); assert.ok(back.half);
+});
+
+test('the neighbours: tips, gifts, a swap and a favour, answered at the next visit', () => {
+  const S = PL.newGame(60);
+  assert.equal(S.folk.chat[0].who, 'ada', 'Ada says hello first');
+  FO.answer(S, 'ada_hi'); assert.equal(S.folk.chat.length, 0);
+  S.week = 10; FO.folkWeek(S);
+  const ids = S.folk.chat.map((c) => c.id);
+  assert.ok(ids.includes('tomasz_hi') && ids.includes('ada_sets'));
+  const on = S.inv.onion; FO.answer(S, 'ada_sets', 'yes'); assert.equal(S.inv.onion, on + 25);
+  // a favour: water Tomasz's plot on two visits and he pays you back
+  S.week = 31; S.folk.chat = []; FO.folkWeek(S);
+  assert.ok(S.folk.chat.some((c) => c.id === 'tomasz_holiday'));
+  FO.answer(S, 'tomasz_holiday', 'yes');
+  const coins = S.coins;
+  for (let i = 0; i < 2; i++) { S.week++; FO.folkWeek(S); fresh(S); assert.ok(FO.answer(S, 'tomasz_water', 'water').ok); }
+  S.week++; FO.folkWeek(S);
+  assert.equal(S.coins, coins + FO.FAVOUR.coins); assert.equal(S.folk.owe.tomasz, 1);
+  // Ada's autumn swap: two of your plenty for a packet of her seed
+  S.week = 36; S.inv.parsnip = 0; KI.addToBasket(S, 'carrot', 4); FO.folkWeek(S);
+  const sw = S.folk.chat.find((c) => c.id === 'ada_swap'); assert.ok(sw);
+  assert.ok(FO.answer(S, 'ada_swap', 'yes').ok); assert.ok(S.inv.parsnip > 0);
+  // Ravi's bees, once there is a flower strip
+  S.week = 25; S.wild.flowers = { week: 10, year: 1 }; FO.folkWeek(S); assert.equal(S.folk.bees, S.year);
+});
+
+test('the tutorial: Ada teaches one thing at a time, when it matters', () => {
+  const S = PL.newGame(61);
+  assert.equal(TU.tutStep(S).id, 'plan');
+  TU.tutEvent(S, 'goSide'); assert.equal(TU.tutStep(S).id, 'fork');
+  TU.tutEvent(S, 'fork');
+  // the couch step waits for loosened couch; until then, sowing comes next
+  assert.ok(['couch', 'sow'].includes(TU.tutStep(S).id));
+  TU.tutEvent(S, 'couch'); TU.tutEvent(S, 'sow'); assert.equal(TU.tutStep(S).id, 'home');
+  TU.tutEvent(S, 'home');
+  assert.equal(TU.tutStep(S), null, 'the seed tin waits for week 10');
+  S.week = 10; assert.equal(TU.tutStep(S).id, 'seeds');
+  assert.equal(TU.tutEvent(S, 'buy'), true); assert.equal(TU.tutEvent(S, 'buy'), false);
+});
+
+test('a phase 4 save migrates to version 5: the half plot rows, the committee and a tutorial already done', () => {
+  const S = PL.newGame(62);
+  for (let i = 0; i < 4; i++) WK.passWeek(S);
+  const v4 = JSON.parse(JSON.stringify(S));
+  v4.v = 4; v4.cells = v4.cells.slice(0, 50 * D.MAIN_H);
+  for (const k of ['com', 'goals', 'folk', 'tut', 'per', 'gh', 'half', 'brief']) delete v4[k];
+  const back = SV.validate(SV.migrate(v4));
+  assert.equal(back.v, 5); assert.equal(back.cells.length, 50 * D.GRID.H);
+  assert.equal(back.cells[22 * 50 + 20].kind, 'wild');
+  assert.equal(back.com.step, 0); assert.deepEqual(back.per, []); assert.equal(back.half, 0);
+  assert.ok(back.tut.done.fork, 'a plot under way skips the tutorial');
+  // a v5 save keeps its letters, goals, perennials and greenhouse
+  S.coins = 200; fresh(S); BU.build(S, 'greenhouse'); S.week = 18; fresh(S); GH.plantTomatoes(S);
+  S.week = 46; fresh(S); PR.plantPerennial(S, 'c1');
+  S.week = 26; SI.walkRound(S); S.goals['1:firstPick'] = 20;
+  S.folk.chat.push({ id: 'x', who: 'nobody', text: 'hi' });
+  const v5 = SV.validate(SV.migrate(JSON.parse(JSON.stringify(S))));
+  assert.equal(v5.gh.plants.length, 4); assert.equal(v5.per[0].kind, 'currant');
+  assert.equal(v5.com.letters.length, 1); assert.equal(v5.goals['1:firstPick'], 20);
+  assert.ok(!v5.folk.chat.some((c) => c.who === 'nobody'), 'unknown people are dropped');
+});
+
+test('the years: a careful gardener keeps the plot; a careless one is warned, then loses it', () => {
+  const good = BOT.playYear(7919, 'good', 96), bad = BOT.playYear(7919, 'careless', 96);
+  assert.ok(!good.letters.includes('lost') && good.step < 3, `good: ${good.letters.join(' ')}`);
+  assert.ok(good.goals.includes('1:third') && good.goals.includes('1:firstPick'));
+  assert.deepEqual(bad.letters.slice(-4), ['note', 'warning', 'notice', 'lost']);
+  assert.equal(bad.step, 4);
 });
