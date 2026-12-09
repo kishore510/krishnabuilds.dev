@@ -1,5 +1,5 @@
-// A small Web Audio synth for the jobs and the interface. Music and the
-// plot's ambience (birdsong, wind, rain) come in later phases.
+// A small Web Audio synth for the jobs and the interface. The score is in
+// music.js and plays through the same output.
 let ac = null, out = null, muted = false, creak = null;
 
 export function initAudio() {
@@ -8,6 +8,8 @@ export function initAudio() {
   if (!C) return;
   ac = new C(); out = ac.createGain(); out.gain.value = muted ? 0 : 0.55; out.connect(ac.destination);
 }
+// the context and output, for the music
+export const audioOut = () => (ac ? { ac, out } : null);
 export function setMuted(m) { muted = m; if (out) out.gain.value = m ? 0 : 0.55; }
 
 function tone(f0, f1, dur, type = 'sine', vol = 0.3, delay = 0) {

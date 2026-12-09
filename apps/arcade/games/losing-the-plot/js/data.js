@@ -356,7 +356,9 @@ export const WALKROUNDS = [13, 26, 39, 52];
 // weeded perennials add a little. The bar rises with the years; the first
 // walk-round of all is gentler, as Gwen knows you only started in February.
 export const COMMITTEE = {
-  bar: [1 / 3, 1 / 2, 0.6], first: 0.2, recheck: 4, rent: 30, perennial: 0.25,
+  bar: [1 / 3, 0.45, 0.55], first: 0.2, recheck: 6, rent: 30, perennial: 0.25,
+  // a little allowance for rounding at a walk-round; a re-inspection asks for 90% of the bar
+  slack: 0.02, recheckF: 0.9,
   steps: ['clear', 'note', 'warning', 'notice', 'lost'],
 };
 // the year's goals; each year's briefing shows them and the Diary ticks them off

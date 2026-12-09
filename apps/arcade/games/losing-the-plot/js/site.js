@@ -37,14 +37,16 @@ export function barFor(S) {
   if (firstWalk(S)) return COMMITTEE.first;
   return COMMITTEE.bar[Math.min(S.year, COMMITTEE.bar.length) - 1];
 }
+// what a re-inspection asks for: most of the way back to the bar
+export const recheckBar = (S) => barFor(S) * COMMITTEE.recheckF;
 export const STEP_NAMES = ['clear', 'a friendly note', 'a warning letter', 'a notice to quit', 'plot lost'];
 const bedList = (ids) => (ids.length === 1 ? `Bed ${ids[0]} is` : `Beds ${ids.slice(0, 4).join(', ')}${ids.length > 4 ? ' and more' : ''} are`);
 
 // Gwen walks round (kind 'walk'), or comes back to re-inspect ('recheck').
 // Called with the plot as the visit left it. Returns the letter.
 export function walkRound(S, kind = 'walk') {
-  const c = S.com, { score, worst } = siteScore(S), bar = barFor(S), first = firstWalk(S);
-  const pass = score >= bar - 1e-9, was = c.step, wk = clampWeek(S.week);
+  const c = S.com, { score, worst } = siteScore(S), bar = kind === 'recheck' ? recheckBar(S) : barFor(S), first = firstWalk(S);
+  const pass = score >= bar - COMMITTEE.slack, was = c.step, wk = clampWeek(S.week);
   let res;
   if (kind === 'walk') {
     c.walks++;
@@ -62,7 +64,7 @@ export function walkRound(S, kind = 'walk') {
       : score >= 0.85 ? `A lovely plot: ${P}% of it worked and clean. I wish they were all like this.` : `Walked round plot 14: ${P}% worked (we ask for ${B}%). Nicely kept. Carry on.`,
     cleared: `Much better: ${P}% of plot 14 is worked now. I have taken ${STEP_NAMES[was]} off your file.`,
     note: `A friendly note. Only ${P}% of plot 14 is worked, and the site asks for ${B}%${S.year === 1 ? ' in a first year' : ''}.${bad} Fork them over and get something growing before the next walk-round in week ${next}.`,
-    warning: `I am afraid this is a warning letter. Still only ${P}% of plot 14 is worked; we ask for ${B}%.${bad} I will walk round again in four weeks, in week ${dueWk}.`,
+    warning: `I am afraid this is a warning letter. Still only ${P}% of plot 14 is worked; we ask for ${B}%.${bad} I will walk round again in ${COMMITTEE.recheck} weeks, in week ${dueWk}, and will want to see at least ${pct(barFor(S) * COMMITTEE.recheckF)}%.`,
     withdrawn: `Re-inspection: ${P}% worked now. That will do, and thank you. The ${was === 3 ? 'notice' : 'warning'} is withdrawn, though a note stays on file until the next walk-round.`,
     notice: `Notice to quit. I am sorry to send it. Only ${P}% is worked; we ask for ${B}%.${bad} If that is put right by week ${dueWk}, the notice is withdrawn. If not, plot 14 goes to the next name on the waiting list.`,
     lost: `Plot 14 has gone to the next name on the waiting list: only ${P}% of it was worked. I am sorry. You would be welcome to try again.`,
@@ -81,7 +83,7 @@ export function walkDue(S) {
 }
 // the committee line on the week card
 export function committeeLine(S, untilWeeks) {
-  const c = S.com, { score } = siteScore(S), bar = barFor(S), P = pct(score), B = pct(bar);
+  const c = S.com, { score } = siteScore(S), bar = c.step >= 2 && c.due ? recheckBar(S) : barFor(S), P = pct(score), B = pct(bar);
   if (c.step >= 2 && c.due) {
     const left = c.due - absOf(S);
     return { head: `${c.step === 3 ? 'Notice to quit' : 'Warning letter'}: re-inspection ${left <= 0 ? 'this week' : `in ${left} week${left > 1 ? 's' : ''}`}`, sub: `${P}% worked; Gwen asks for ${B}%`, tone: P >= B ? 'good' : 'bad' };
@@ -102,11 +104,12 @@ export function payRent(S) {
   c.letters = [...c.letters, letter].slice(-12);
   return letter;
 }
-// rent still owed comes out of the honesty box first
+// rent still owed comes out of the honesty box: half of what is in hand
+// each week, so there is always something left for seed
 export function settleOwed(S) {
   const c = S.com;
   if (!c?.owed || S.coins <= 0) return 0;
-  const n = r2(Math.min(c.owed, S.coins));
+  const n = r2(Math.min(c.owed, S.coins * 0.5));
   S.coins = r2(S.coins - n); c.owed = r2(c.owed - n);
   return n;
 }
@@ -156,10 +159,10 @@ export function briefing(S) {
   const done = last ? last.goals.filter((g) => g.done).length : 0;
   const lines = {
     1: 'Plot 14 has been empty two years: couch grass, dandelions and bindweed. Clear a bed at a time, sow in season, and keep Gwen happy at her walk-rounds in weeks 13, 26, 39 and 52.',
-    2: 'Year two. The beds you cleared remember last year: rotate the families round them. Gwen wants half the plot worked at every walk-round now.',
-    3: 'Year three: the plot should be in full swing. Gwen asks for three fifths worked. Time for things that take years: perennials, and a greenhouse.',
+    2: 'Year two. The beds you cleared remember last year: rotate the families round them. Gwen wants nearly half the plot worked at every walk-round now.',
+    3: 'Year three: the plot should be in full swing. Gwen asks for more than half of it worked. Time for things that take years: perennials, and a greenhouse.',
   };
-  return { ...now, last: last ? { done, of: last.goals.length, title: last.title } : null, text: lines[Math.min(S.year, 3)] || `Year ${S.year}. Three fifths worked at every walk-round, and the plot keeps getting better.`, rent: rentDue(S), step: S.com.step };
+  return { ...now, last: last ? { done, of: last.goals.length, title: last.title } : null, text: lines[Math.min(S.year, 3)] || `Year ${S.year}. More than half worked at every walk-round, and the plot keeps getting better.`, rent: rentDue(S), step: S.com.step };
 }
 export const weekWords = (week) => partOfMonth(week);
 void PERENNIALS;

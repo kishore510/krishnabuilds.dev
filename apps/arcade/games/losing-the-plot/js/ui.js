@@ -11,6 +11,7 @@ import { buttCap, isRaised } from './build.js';
 import { kitchen, structures, harvestRow, harvestAct, harvestPages, yearPageHtml } from './ui-kitchen.js';
 import { basketTotal } from './kitchen.js';
 import { harvestable } from './harvest.js';
+import { diarySite } from './ui-site.js';
 import { heapWords, heapRatio, manureRotted, bedHistory, tired } from './soil.js';
 
 export const $ = (id) => document.getElementById(id);
@@ -267,8 +268,8 @@ export function wildStatus(S, id) {
   return flowersInBloom(S) ? 'in bloom: hoverflies and ladybirds' : 'growing; blooms from June';
 }
 function diary(S) {
-  if (!S.log.length) return '<p class="note">Nothing written yet. Go home at the end of a visit and the week goes in here.</p>';
-  return harvestPages(S) + S.log.slice().reverse().map((e) => {
+  if (!S.log.length) return diarySite(S) + '<p class="note">Nothing written yet. Go home at the end of a visit and the week goes in here.</p>';
+  return diarySite(S) + harvestPages(S) + S.log.slice().reverse().map((e) => {
     const sp = e.spell === 'dry' ? ' · dry spell' : e.spell === 'wet' ? ' · wet spell' : '';
     const lines = e.lines.length ? e.lines.map((l) => `<li>${esc(l)}</li>`).join('') : '<li>A quiet week</li>';
     return `<div class="entry"><b>Week ${e.week} · ${esc(partOfMonth(e.week))}${e.year > 1 ? ` · year ${e.year}` : ''}</b><small>${e.t}°C · ${Math.round(e.rain)} mm rain${sp}</small><ul>${lines}</ul></div>`;
@@ -393,7 +394,8 @@ export function showWeek(r, onGo) {
   const lines = r.lines.length ? r.lines : [{ tone: 'info', who: 'A quiet week', what: 'nothing much changed' }];
   $('wkLines').innerHTML = lines.map((l) => `<div class="ln"><i class="${l.tone}" style="--c:${toneColor(l.tone)}"></i><b>${esc(l.who)}</b><span>${esc(l.what)}</span></div>`).join('');
   const c = r.committee, wk = c.weeks === 0 ? 'this week' : `in ${c.weeks} week${c.weeks > 1 ? 's' : ''}`;
-  $('wkCommittee').innerHTML = `Committee walk-round ${wk}<small>${c.beds >= c.need ? `${c.beds} of ${c.of} beds worked: Gwen will nod` : `${c.beds} of ${c.of} beds worked: year one asks for ${c.need}`}</small>`;
+  $('wkCommittee').innerHTML = c.head ? `${esc(c.head)}<small>${esc(c.sub)}</small>` : `Committee walk-round ${wk}<small>${c.beds >= c.need ? `${c.beds} of ${c.of} beds worked: Gwen will nod` : `${c.beds} of ${c.of} beds worked: year one asks for ${c.need}`}</small>`;
+  $('wkCommittee').className = c.tone || '';
   $('week').classList.add('show');
   $('wkGo').onclick = () => { $('week').classList.remove('show'); onGo(); };
 }

@@ -89,7 +89,7 @@ export function structures(S) {
       html += `<div class="tin"><i style="--c:#a8743f"></i><span><b>${esc(k.name)}</b> · £${k.price} a bed${n ? ` · ${n} raised` : ''}<small>${esc(k.note)} Raise a bed from its row card.</small></span></div>`;
       continue;
     }
-    html += `<div class="tin"><i style="--c:${{ butt2: '#4f6f7a', leanto: '#8a6a4a', frame: '#9fc6c9' }[id]}"></i><span><b>${esc(k.name)}</b>${b ? ` · built week ${b.week}${b.year !== S.year ? `, year ${b.year}` : ''}` : ''}<small>${esc(k.note)}</small></span>${b ? '' : `<button class="pill sm" type="button" data-build="${id}" ${S.coins < k.price ? 'disabled' : ''}>£${k.price}</button>`}</div>`;
+    html += `<div class="tin"><i style="--c:${{ butt2: '#4f6f7a', leanto: '#8a6a4a', frame: '#9fc6c9', greenhouse: '#cfe6ea' }[id]}"></i><span><b>${esc(k.name)}</b>${b ? ` · built week ${b.week}${b.year !== S.year ? `, year ${b.year}` : ''}` : ''}<small>${esc(k.note)}</small></span>${b ? '' : `<button class="pill sm" type="button" data-build="${id}" ${S.coins < k.price ? 'disabled' : ''}>£${k.price}</button>`}</div>`;
   }
   return html;
 }

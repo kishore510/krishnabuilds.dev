@@ -1,16 +1,16 @@
 // Losing the Plot: layout, the loop, input, the hand jobs, the
 // gardener, robin and worms, saving, and the test handle `window.plot`.
-import { GRID, BEDS, CROPS, JOBS, P, WATER, WEEDS, WILD, WILD_ORDER, KIT, FEATURES, PESTS, seedCrop, VARIETIES, HARVEST, PRODUCE, STRUCT } from './data.js';
+import { GRID, BEDS, CROPS, JOBS, P, WATER, WEEDS, WILD, WILD_ORDER, KIT, FEATURES, PESTS, seedCrop, VARIETIES, HARVEST, PRODUCE, STRUCT, PERENNIALS, PER_SLOTS, FOLK } from './data.js';
 import { harvestable, harvestPlant, pickRow } from './harvest.js';
 import { putOut, takeBack, toStore, sortStore } from './kitchen.js';
 import { build } from './build.js';
 import { qty, amount } from './ui-kitchen.js';
 import { V, clamp, lerp, hash } from './gfx.js';
-import { newGame, forkCell, drawDrill, sowSeed, drillAt, spend, visitOver, walkTo, bedAt, kindAt, pullCrop, hoeRange, fillCan, pour, waterRow, mulchRow, sowTray, plantOut, buySeed, supportRow, featureAt } from './plot.js';
+import { newGame, forkCell, drawDrill, sowSeed, drillAt, spend, visitOver, walkTo, bedAt, kindAt, pullCrop, hoeRange, fillCan, pour, waterRow, mulchRow, sowTray, plantOut, buySeed, supportRow, featureAt, bedsOf, rowsOf } from './plot.js';
 import { coverAt, putCover, takeCover, collar, setTrap, pickSlug, pickCats, pinch as pinchTip, squash, earthUpRow, cutHaulmRow, buyKit, buildWild, nearestSlug } from './pests.js';
 import { turnHeap, addBrowns, collectLeaves, manureRow, limeRow } from './soil.js';
 import { newSandbox } from './sandbox.js';
-import { monthOf } from './weather.js';
+import { monthOf, seasonOf } from './weather.js';
 import { nearestShoot, pullSpan, pullCouch, couchInCell, nearestWeed, pullWeed } from './weeds.js';
 import { passWeek } from './week.js';
 import { stageIndex, indexOfStage, sowAdvice } from './crops.js';
@@ -21,6 +21,13 @@ import { PV, clampPlan, fitZoom, zoomPlanAt, screenToCell, drawPlan, invalidateP
 import { POSES, blendPose, copyPose, walkPose, GS } from './gardener.js';
 import { fx } from './fx.js';
 import * as A from './audio.js';
+import { showGate, showBrief, showLost, showTip, perCard, ghCard } from './ui-site.js';
+import { slotAt, perIn, plantPerennial, pickPerennial, weedPerennial, mulchPerennial, perPickable } from './perennials.js';
+import { plantTomatoes, waterGreenhouse, pickTomatoes, saveTomatoSeed, clearTomatoes } from './greenhouse.js';
+import { answer } from './folk.js';
+import { tutStep, tutEvent, tutLeft } from './tutorial.js';
+import { briefing } from './site.js';
+import { startMusic, setMusic, musicMood, musicState } from './music.js';
 import { $, updateHud as hud, toast, showCard, closeCard, plantCard, couchCard, weedCard, soilCard, seedCard, rowCard, meter, showWeek, showYear, openPanel, closePanel, kitCard, compostCard, wildCard } from './ui.js';
 
 const cv = $('cv'), ctx = cv.getContext('2d');
@@ -164,9 +171,22 @@ function applySettings() {
   V.calm = app.settings.calm || prefReduced;
   A.setMuted(app.settings.muted);
   $('calmTog').checked = app.settings.calm; $('soundTog').checked = !app.settings.muted;
+  $('musicTog').checked = app.settings.music !== false; $('tipsTog').checked = app.settings.tips !== false;
+  setMusic(app.settings.music !== false);
+  refreshTip();
 }
 const changed = () => { app.ver++; invalidatePlan(); };
-function hint(key, msg, ms = 3800) { if (app.hints[key]) return; app.hints[key] = 1; setTimeout(() => toast(msg, false, ms), 300); }
+// toasts that Ada's tutorial says in her own words, while it runs
+const TUT_SAYS = new Set(['start', 'side', 'fork', 'sow', 'hoe', 'can', 'harvest', 'lifted', 'week']);
+const tutOn = () => app.settings.tips !== false && !app.sandbox && S.tut && tutLeft(S) > 0;
+function hint(key, msg, ms = 3800) { if (app.hints[key] || (TUT_SAYS.has(key) && tutOn())) return; app.hints[key] = 1; setTimeout(() => toast(msg, false, ms), 300); }
+
+// ---------- Ada's tutorial: one tip at a time, gone once you have done it ----------
+function refreshTip() {
+  const on = app.playing && app.settings.tips !== false && !app.sandbox && S.tut && !document.querySelector('.screen.show');
+  showTip(on ? tutStep(S) : null, { skip: (id) => { S.tut.done[id] = 1; refreshTip(); save(); } });
+}
+function tut(ev) { if (S.tut && tutEvent(S, ev)) { refreshTip(); A.sfx.pluck(); } }
 
 // ---------- modes ----------
 function setMode(mode) {
@@ -192,6 +212,7 @@ function goSide() {
   comeOver(SV.x); G.tx = app.sel.bed.x0 * CU - 30;
   A.sfx.open();
   setMode('side');
+  tut('goSide');
 }
 function selectRow(x, y) {
   const b = bedAt(x, y);
@@ -236,7 +257,7 @@ const seedH = {
   },
 };
 const panelH = {
-  buy: (c) => { const r = buySeed(S, c); if (r.ok) { A.sfx.coin(); const k = VARIETIES[c] || CROPS[c]; toast(`A packet of ${VARIETIES[c] ? `${k.variety} ${CROPS[k.crop].name.toLowerCase()}` : k.name.toLowerCase()}: ${k.packet} ${seedCrop(c) === 'potato' ? 'seed potatoes' : 'seeds'}.`); save(); updateHud(); } else { A.sfx.no(); toast('Not enough money.', true); } },
+  buy: (c) => { const r = buySeed(S, c); if (r.ok) { A.sfx.coin(); tut('buy'); const k = VARIETIES[c] || CROPS[c]; toast(`A packet of ${VARIETIES[c] ? `${k.variety} ${CROPS[k.crop].name.toLowerCase()}` : k.name.toLowerCase()}: ${k.packet} ${seedCrop(c) === 'potato' ? 'seed potatoes' : 'seeds'}.`); save(); updateHud(); } else { A.sfx.no(); toast('Not enough money.', true); } },
   kit: (k) => { const r = buyKit(S, k); if (r.ok) { A.sfx.coin(); toast(k === 'manure' ? 'A load of horse manure on the heap. Let it rot before it goes on.' : `${KIT[k].name}: ${KIT[k].pack > 1 ? `${KIT[k].pack} more` : 'one more'} in the shed.`); save(); updateHud(); } else { A.sfx.no(); toast('Not enough money.', true); } },
   heap: (q) => heapJob(q),
   wild: (id) => { closePanel(); wildCard(S, id, wildH); },
@@ -266,13 +287,14 @@ function kitchenJob(q, p) {
     if (r.ok) { A.sfx.squish(); toast(`Sorted the sacks: ${r.n.toFixed(1)} rotten thrown out before it spread.`); }
   }
   if (r && !r.ok && q !== 'store') { A.sfx.no(); return; }
+  tut('kitchen');
   changed(); afterJob();
 }
 function buildIt(id, bedId) {
   const r = build(S, id, bedId);
   if (!r.ok) { A.sfx.no(); toast(r.why === 'coins' ? 'Not enough money.' : r.why === 'tired' ? 'Not enough day left for that: come back fresh.' : 'Already built.', true); return false; }
   A.sfx.plant();
-  toast(id === 'butt2' ? 'A second butt beside the first, joined at the top: 400 litres now.' : id === 'leanto' ? 'A lean-to on the shed: room in the store, and more rain into the butts.' : id === 'frame' ? 'A cold frame by the shed: a third tray, and seedlings go out hardened off.' : 'Boards round the bed: it drains and warms sooner.', false, 4000);
+  toast(id === 'butt2' ? 'A second butt beside the first, joined at the top: 400 litres now.' : id === 'leanto' ? 'A lean-to on the shed: room in the store, and more rain into the butts.' : id === 'frame' ? 'A cold frame by the shed: a third tray, and seedlings go out hardened off.' : id === 'greenhouse' ? 'A greenhouse at the far end: tomatoes in the border from late April, and a warm shelf for one more tray.' : 'Boards round the bed: it drains and warms sooner.', false, 4000);
   changed(); afterJob();
   return true;
 }
@@ -426,6 +448,7 @@ function finishFork(J) {
     setTimeout(() => A.sfx.chirp(), 400);
   }
   if (r.couch) hint('lifted', 'The couch roots are loose now: pull them and they come out whole.');
+  tut('fork');
   changed(); afterJob();
 }
 function endFork(J) {
@@ -489,6 +512,7 @@ function endSow(J) {
     fx.word(J.hand.x * CU, -80, `${J.n} sown`, P.cream);
     const adv = sowAdvice(seedCrop(app.seed), S.week, S.soilT, false);
     if (adv.tone !== 'good') toast(adv.text, adv.tone === 'bad', 3600);
+    tut('sow');
     changed(); afterJob();
     if (app.tool === 'sow' && $('card').dataset.kind === 'seed') seedCard(S, app.seed, seedH, app.sel?.bed);
   }
@@ -521,6 +545,7 @@ function harvestHand(p, o = {}) {
   }
   const x = p.x * CU;
   comeOver(x); G.tx = standX(x, G.x <= x ? 1 : -1, 40);
+  tut('harvest');
   if (r.how === 'seed') { A.sfx.seed(); fx.word(x, -130, `${r.n} seeds saved`, P.cream); toast(`Seed saved: ${r.n} ${r.variety} in the seed tin. Your own variety, used to this soil.`, false, 4200); }
   else {
     A.sfx.basket(); fx.puff(x, -40, 6, PRODUCE[r.prod].col);
@@ -623,6 +648,7 @@ function finishPull(J, q) {
   if (r.whole) { A.sfx.pop(); fx.word(J.sx * CU, -110, 'Whole root!', '#bfe39a'); toast(`Out whole: ${r.cm} cm of couch root.`); }
   else if (q < 1) { A.sfx.snap(); fx.word(J.sx * CU, -110, 'Snapped!', '#ffb4a0'); toast('Too fast: it snapped, and the bit left in will regrow.', true, 3200); }
   else { A.sfx.pop(); A.sfx.snap(); fx.word(J.sx * CU, -110, `${r.cm} cm`, P.cream); toast(`${r.cm} cm came up; the rest snapped off in the firm soil. Fork it loose first.`, false, 3600); }
+  tut('couch');
   changed(); afterJob();
 }
 function finishPullOther(J, q) {
@@ -681,6 +707,7 @@ function endHoe(J) {
   if (r.missed && !r.killed && !r.couch) toast('Too shallow: the blade skimmed over the weeds. Drag a little lower.', true, 3400);
   else toast(hoeWords(r), r.cut.length > 0, 3400);
   if (r.cut.length) hint('hoeDeep', 'Keep the blade just under the surface: deeper cuts the crop and onion roots.');
+  if (r.killed) tut('hoe');
   changed(); afterJob();
 }
 
@@ -713,7 +740,7 @@ function canTick(J, dt) {
 }
 function endCan(J) {
   app.job = null;
-  if (J.litres > 0.5) { toast(`${Math.round(J.litres)} L poured${J.wet > J.litres * 0.4 ? ': a lot ran off already-wet soil' : ''}. ${Math.round(S.can)} L left in the can.`); changed(); afterJob(); }
+  if (J.litres > 0.5) { tut('pour'); toast(`${Math.round(J.litres)} L poured${J.wet > J.litres * 0.4 ? ': a lot ran off already-wet soil' : ''}. ${Math.round(S.can)} L left in the can.`); changed(); afterJob(); }
 }
 
 function endPull(J) {
@@ -774,8 +801,98 @@ function goHome() {
   save();
   setTimeout(() => A.sfx.week(), 250);
   app.armPull = null;
+  tut('home');
+  if (r.page && !app.sandbox) yearSnapshot();
   const go = () => { updateHud(); if (app.mode === 'side') makeWorms(); hint('week', 'Each visit: daylight and energy run down as you work.'); };
-  showWeek(r, () => (r.page ? showYear(r.page, go) : go()));
+  const site = () => { if (app.sandbox) { go(); return; } if (r.lost) { lostCard(); return; } if (r.brief) showBrief(r.brief, () => { S.brief = S.year; save(); gate(go); }); else gate(go); };
+  showWeek(r, () => (r.page ? showYear(r.page, site) : site()));
+}
+
+// ---------- the site: the gate, the briefing, the plot lost ----------
+const YEAR_KEY = 'losingThePlotYear';
+// a copy of the plot as each year starts, so a lost plot can try the year again
+function yearSnapshot() { try { store?.setItem(YEAR_KEY, JSON.stringify({ ...S, v: SV_.SAVE_VERSION })); } catch { /* full or blocked */ } }
+const gateH = {
+  answer: (id, act) => {
+    const was = !!S.half, r = answer(S, id, act);
+    if (r.ok) A.sfx[act === 'no' || act === 'later' ? 'tap' : 'coin']();
+    changed(); updateHud(); save();
+    return r;
+  },
+  say: (t, bad) => toast(t, bad, 3200),
+};
+function gate(then) { showGate(S, gateH, () => { refreshTip(); then?.(); }); }
+// as a visit opens: the plot lost, the year's briefing, then the gate
+function siteOpen() {
+  if (app.sandbox || !S.com) { refreshTip(); return; }
+  try { if (store && !store.getItem(YEAR_KEY)) yearSnapshot(); } catch { /* blocked */ }
+  if (S.com.step >= 4) { lostCard(); return; }
+  if ((S.brief || 0) < S.year) { showBrief(briefing(S), () => { S.brief = S.year; save(); gate(); }); return; }
+  gate();
+}
+function lostCard() {
+  showTip(null);
+  let snap = null; try { snap = store && store.getItem(YEAR_KEY); } catch { snap = null; }
+  showLost(S, !!snap, {
+    retry: () => {
+      const L = SV_.load({ getItem: () => snap });
+      if (!L) { toast('That copy would not load: a fresh plot instead.', true); freshPlot(); return; }
+      S = unpack(L);
+      // the slate wiped: no letters on file, no visitors waiting
+      S.com.step = 0; S.com.due = 0; S.folk.chat = []; S.brief = 0;
+      resetView(); changed(); clearSprites(); save(); setMode('plan'); siteOpen();
+    },
+    fresh: () => freshPlot(),
+  });
+}
+function freshPlot() {
+  S = newGame((Date.now() % 100000) + 1);
+  try { store?.removeItem(YEAR_KEY); } catch { /* blocked */ }
+  resetView(); changed(); clearSprites(); save(); yearSnapshot(); setMode('plan'); siteOpen();
+}
+
+// ---------- the perennials and the greenhouse ----------
+const perH = {
+  per: (q, id) => {
+    let r;
+    if (q === 'plant') {
+      r = plantPerennial(S, id);
+      if (r.ok) { A.sfx.plant(); const k = PERENNIALS[r.per.kind]; toast(`${k.name} planted. ${k.first > 1 ? `No picking for ${k.first} years while it settles.` : 'Leave it be this year while it settles.'}`, false, 3800); }
+      else { A.sfx.no(); toast({ season: 'Plant while it is dormant: November to mid March.', coins: 'Not enough money.', tired: 'Not enough day left: come back fresh.' }[r.why] || 'Not now.', true); }
+    } else {
+      const p = perIn(S, id); if (!p) return;
+      if (!canWork()) return;
+      r = q === 'pick' ? pickPerennial(S, p) : q === 'weed' ? weedPerennial(S, p) : mulchPerennial(S, p);
+      if (r.ok) {
+        if (q === 'pick') { A.sfx.basket(); tut('harvest'); toast(`${amount(r.prod, r.n)} of ${PRODUCE[r.prod].name.toLowerCase()} in the basket.`); }
+        else if (q === 'weed') { A.sfx.chop(); toast('Weeded round it.'); } else { A.sfx.cover(); toast('Mulched: the weeds will be slower now.'); }
+      } else { A.sfx.no(); toast({ young: 'Leave it: it is still settling in.', season: 'Not in season.', picked: 'Picked already this visit.', done: 'Picked for this year.', none: 'No compost in bay 3.', mulched: 'Still mulched.', clean: 'Nothing to weed.' }[r.why] || 'Not now.', true); }
+    }
+    changed(); afterJob(); updateHud();
+    if (app.playing) perCard(S, id, perH);
+  },
+};
+const ghH = {
+  gh: (q) => {
+    if (q === 'build') { buildIt('greenhouse'); ghCard(S, ghH); return; }
+    if (!canWork()) return;
+    const r = q === 'plant' || q === 'own' ? plantTomatoes(S, q === 'own') : q === 'water' ? waterGreenhouse(S) : q === 'pick' ? pickTomatoes(S) : q === 'seed' ? saveTomatoSeed(S) : clearTomatoes(S);
+    if (r.ok) {
+      ({ plant: () => { A.sfx.plant(); toast('Four tomatoes in the border, tied to canes. Water them every visit.'); }, own: () => { A.sfx.plant(); toast('Four of your own tomatoes in the border.'); },
+        water: () => { A.sfx.pour(); toast(r.trough ? 'The butt was low: a long walk to the trough.' : 'The border is soaked.', r.trough); }, pick: () => { A.sfx.basket(); tut('harvest'); toast(`${amount('tomato', r.n)} of tomatoes in the basket.`); },
+        seed: () => { A.sfx.seed(); toast(`${r.n} tomato seeds saved for next year.`); }, clear: () => { A.sfx.chop(); toast('Cleared the border.'); } })[q]();
+    } else { A.sfx.no(); toast({ season: 'Tomatoes go in from late April to early June.', coins: 'Not enough money.', seed: 'Not enough of your own seed.', ripe: 'Leave a plant to ripen two pickings first.', done: 'Seed saved already this year.', wet: 'Still moist.', none: 'Nothing ripe.' }[r.why] || 'Not now.', true); }
+    changed(); afterJob(); updateHud();
+    ghCard(S, ghH);
+  },
+};
+const inGH = (x, y) => { const k = STRUCT.greenhouse; return x >= k.x0 && x <= k.x1 && y >= k.y0 && y <= k.y1; };
+// the far end in Side view: the slot in this row nearest the tap
+function farEnd(wx) {
+  const x = wx / CU, row = PER_SLOTS.filter((sl) => SV.row >= sl.y0 && SV.row <= sl.y1);
+  if (row.length) return { slot: row.sort((a, b) => Math.abs((a.x0 + a.x1 + 1) / 2 - x) - Math.abs((b.x0 + b.x1 + 1) / 2 - x))[0].id };
+  if (inGH(Math.floor(x), SV.row)) return { gh: true };
+  return null;
 }
 
 // ---------- input ----------
@@ -901,8 +1018,10 @@ function tap(sx, sy) {
     if (c && selectRow(c.x, c.y)) { A.sfx.tap(); return; }
     app.sel = null; rowCard(S, null);
     if (c) {
-      const wd = wildAt(c.x, c.y), f = featureAt(c.x, c.y);
+      const wd = wildAt(c.x, c.y), f = featureAt(c.x, c.y), sl = slotAt(c.x, c.y);
       if (wd) { A.sfx.tap(); wildCard(S, wd, wildH); return; }
+      if (sl) { A.sfx.tap(); perCard(S, sl.id, perH); return; }
+      if (inGH(c.x, c.y)) { A.sfx.tap(); ghCard(S, ghH); return; }
       if (f?.kind === 'compost') { A.sfx.tap(); compostCard(S, heapH); return; }
       if (f?.kind === 'shed') { openTab('shed'); return; }
     }
@@ -911,6 +1030,16 @@ function tap(sx, sy) {
   const w = toWorld(sx, sy);
   // a pigeon on the row: shoo it
   if (app.pigeon && Math.abs(w.x - app.pigeon.x) < 70 && w.y < -app.pigeon.h + 40 && w.y > -app.pigeon.h - 90) { shoo(); return; }
+  // the far end: perennials and the greenhouse
+  if (w.x >= 44.6 * CU && w.y < 30) {
+    const fe = farEnd(w.x);
+    if (fe?.slot) {
+      const p = perIn(S, fe.slot);
+      if (p && app.tool === 'harvest' && perPickable(S, p).ok) { perH.per('pick', fe.slot); return; }
+      A.sfx.tap(); perCard(S, fe.slot, perH); return;
+    }
+    if (fe?.gh) { A.sfx.tap(); ghCard(S, ghH); return; }
+  }
   if (app.tool === 'pick' && w.y > -60 && w.y < 60) {
     const s_ = nearestSlug(S, w.x / CU, SV.row, Math.max(0.25, 30 / SV.z / CU));
     if (s_ && canWork()) {
@@ -989,7 +1118,7 @@ window.addEventListener('keydown', (e) => {
   else if (e.key === 'ArrowDown' && app.mode === 'side') { const y = nextRow(1); if (y != null) { SV.row = y; makeWorms(); } }
 });
 const TOOLS = ['look', 'fork', 'sow', 'pull', 'hoe', 'can', 'kit', 'pick', 'harvest'];
-function nextRow(d) { for (let y = SV.row + d; y >= 0 && y < GRID.H; y += d) if (BEDS.some((b) => y >= b.y0 && y <= b.y1)) return y; return null; }
+function nextRow(d) { for (let y = SV.row + d; y >= 0 && y < rowsOf(S); y += d) if (bedsOf(S).some((b) => y >= b.y0 && y <= b.y1)) return y; return null; }
 
 // ---------- buttons ----------
 document.querySelectorAll('#rail [data-tool]').forEach((b) => b.addEventListener('click', () => { A.initAudio(); A.sfx.tap(); setTool(b.dataset.tool); }));
@@ -1010,6 +1139,8 @@ $('menuBtn').addEventListener('click', () => { A.sfx.tap(); pause(); });
 $('resumeBtn').addEventListener('click', resume);
 $('calmTog').addEventListener('change', (e) => { app.settings.calm = e.target.checked; applySettings(); save(); });
 $('soundTog').addEventListener('change', (e) => { app.settings.muted = !e.target.checked; applySettings(); save(); });
+$('musicTog').addEventListener('change', (e) => { app.settings.music = e.target.checked; applySettings(); save(); });
+$('tipsTog').addEventListener('change', (e) => { app.settings.tips = e.target.checked; applySettings(); save(); });
 
 function pause() { if (!app.playing) return; if (app.job) cancelJob(); $('menu').classList.add('show'); save(); }
 function resume() { $('menu').classList.remove('show'); }
@@ -1020,7 +1151,9 @@ function start() {
   window.kbSetChromeHidden?.(true);
   app.playing = true;
   setMode(app.mode);
-  if (!app.hints.start) { app.hints.start = 1; setTimeout(() => toast('Plot 14: tap a bed to choose a row, then Side view.', false, 4200), 500); }
+  startMusic(); setMusic(app.settings.music !== false);
+  if (!tutOn() && !app.hints.start) { app.hints.start = 1; setTimeout(() => toast('Plot 14: tap a bed to choose a row, then Side view.', false, 4200), 500); }
+  siteOpen();
 }
 const coarse = () => matchMedia('(pointer: coarse)').matches;
 $('startBtn').addEventListener('click', () => { if (coarse()) window.kbEnterFullscreen?.(document.documentElement); start(); });
@@ -1032,7 +1165,7 @@ function askNew(btn) {
   S = newGame((Date.now() % 100000) + 1);
   app.sel = null; app.job = null; app.robin = null; SV.row = 3; app.mode = 'plan';
   G.x = G.tx = 4.5 * CU;
-  changed(); clearSprites(); save();
+  changed(); clearSprites(); save(); yearSnapshot();
   return true;
 }
 $('newBtn').addEventListener('click', (e) => { if (askNew(e.currentTarget)) start(); });
@@ -1084,7 +1217,7 @@ function frame(now) {
     gardenerStep(dt); robinStep(dt); wormsStep(dt); pigeonStep(dt); fx.step(dt);
     if (app.job?.kind === 'pull') pullTick(app.job, dt);
     if (app.job?.kind === 'can') canTick(app.job, dt);
-    app.hudT -= dt; if (app.hudT <= 0) { app.hudT = 0.3; updateHud(); }
+    app.hudT -= dt; if (app.hudT <= 0) { app.hudT = 0.3; updateHud(); refreshTip(); musicMood(seasonOf(S.week), S.visit.dayMax ? Math.max(0, S.visit.day / S.visit.dayMax) : 1); }
   }
   if (app.mode === 'side' && app.playing) drawSide(ctx, { S, g: G, job: app.job, robin: app.robin, worms: app.worms, fx, t: app.t, wind: app.wind, droop, pigeon: app.pigeon ? { x: app.pigeon.x, h: app.pigeon.h, y: app.pigeon.y, face: app.pigeon.face, peck: app.pigeon.peck } : null });
   else drawPlan(ctx, { S, ver: app.ver, sel: app.sel, gx: G.x / CU });
@@ -1119,4 +1252,7 @@ window.plot = {
   job: (j) => { app.job = j; }, startFork, moveFork, finishFork, startPull, movePull, finishPull, startSow, moveSow, endSow,
   card: { plantCard: (p) => plantCard(S, p, plantH), couchCard: (k) => couchCard(S, k), weedCard: (w) => weedCard(S, w), seedCard: (c = 'bean') => seedCard(S, c, seedH, app.sel?.bed), soilCard: (x, y) => soilCard(S, x, y), kitCard: (k = app.kit) => kitCard(S, k, kitH), compostCard: () => compostCard(S, heapH), wildCard: (id) => wildCard(S, id, wildH), showCard, closeCard },
   stageIndex, harvestHand, ripeAt, startLift, finishLift, kitchenJob, buildIt, showYear,
+  // phase 5: the site, the perennials, the greenhouse, the tutorial and the music
+  gate, siteOpen, lostCard, yearSnapshot, answer: gateH.answer, refreshTip, tut, musicState, FOLK,
+  per: perH.per, gh: ghH.gh, card2: { perCard: (id) => perCard(S, id, perH), ghCard: () => ghCard(S, ghH) },
 };

@@ -1030,21 +1030,21 @@ test('the walk-round: a nod, a note, a warning, a notice, and a fair way back', 
   // the next asks a third: two beds is a friendly note
   S.week = 26; l = SI.walkRound(S); assert.equal(l.kind, 'note'); assert.equal(S.com.step, 1);
   assert.match(l.text, /friendly note/);
-  // still short at the next: a warning, with a re-inspection in four weeks
-  S.week = 39; l = SI.walkRound(S); assert.equal(l.kind, 'warning'); assert.equal(S.com.due, SI.absOf(S) + 4);
+  // still short at the next: a warning, with a re-inspection in six weeks
+  S.week = 39; l = SI.walkRound(S); assert.equal(l.kind, 'warning'); assert.equal(S.com.due, SI.absOf(S) + D.COMMITTEE.recheck);
   S.week = 40; assert.equal(SI.walkDue(S), null);
-  S.week = 43; assert.equal(SI.walkDue(S), 'recheck');
+  S.week = 45; assert.equal(SI.walkDue(S), 'recheck');
   // short again: a notice to quit; put right in time, it is withdrawn
   l = SI.walkRound(S, 'recheck'); assert.equal(l.kind, 'notice'); assert.equal(S.com.step, 3);
   for (const id of [3, 4]) workBed(S, id);
-  S.week = 47; l = SI.walkRound(S, 'recheck'); assert.equal(l.kind, 'withdrawn'); assert.equal(S.com.step, 1); assert.equal(S.com.due, 0);
+  S.week = 51; l = SI.walkRound(S, 'recheck'); assert.equal(l.kind, 'withdrawn'); assert.equal(S.com.step, 1); assert.equal(S.com.due, 0);
   // a good walk-round clears the note off the file
   S.week = 52; l = SI.walkRound(S); assert.equal(l.kind, 'cleared'); assert.equal(S.com.step, 0);
   // and a notice not put right loses the plot
-  const T = PL.newGame(52); T.com.walks = 1; T.week = 26; SI.walkRound(T); T.week = 39; SI.walkRound(T); T.week = 43; SI.walkRound(T, 'recheck'); T.week = 47;
+  const T = PL.newGame(52); T.com.walks = 1; T.week = 26; SI.walkRound(T); T.week = 39; SI.walkRound(T); T.week = 45; SI.walkRound(T, 'recheck'); T.week = 51;
   assert.equal(SI.walkRound(T, 'recheck').kind, 'lost'); assert.equal(T.com.step, 4); assert.equal(SI.walkDue(T), null);
   // the bar rises with the years
-  T.year = 2; assert.equal(SI.barFor(T), 0.5); T.year = 5; assert.equal(SI.barFor(T), D.COMMITTEE.bar[2]);
+  T.year = 2; assert.equal(SI.barFor(T), 0.45); assert.ok(SI.recheckBar(T) < SI.barFor(T)); T.year = 5; assert.equal(SI.barFor(T), D.COMMITTEE.bar[2]);
 });
 
 test('the score: worked beds count, weeds halve them, and weeded perennials add a little', () => {
@@ -1066,7 +1066,8 @@ test('rent: paid at the year end, waived once in hardship, then owed from the ho
   S.coins = 40; let l = SI.payRent(S); assert.equal(S.coins, 10); assert.match(l.text, /paid/);
   S.coins = 5; l = SI.payRent(S); assert.equal(S.coins, 5); assert.equal(S.com.waived, S.year); assert.match(l.text, /waives/);
   S.year++; l = SI.payRent(S); assert.equal(S.coins, 0); assert.equal(S.com.owed, 25);
-  S.coins = 12; assert.equal(SI.settleOwed(S), 12); assert.equal(S.com.owed, 13); assert.equal(S.coins, 0);
+  // what is owed comes out half of what is in hand at a time, leaving some for seed
+  S.coins = 12; assert.equal(SI.settleOwed(S), 6); assert.equal(S.com.owed, 19); assert.equal(S.coins, 6);
   // the half plot adds its share
   S.half = { year: 2, week: 13 }; assert.equal(SI.rentDue(S), D.COMMITTEE.rent + D.HALF.rent);
 });
@@ -1224,4 +1225,14 @@ test('the years: a careful gardener keeps the plot; a careless one is warned, th
   assert.ok(good.goals.includes('1:third') && good.goals.includes('1:firstPick'));
   assert.deepEqual(bad.letters.slice(-4), ['note', 'warning', 'notice', 'lost']);
   assert.equal(bad.step, 4);
+});
+
+test('every module of the game parses as an ES module', async () => {
+  const { readdirSync, readFileSync } = await import('node:fs');
+  const { execFileSync } = await import('node:child_process');
+  const dir = new URL('../games/losing-the-plot/js/', import.meta.url);
+  for (const f of readdirSync(dir).filter((n) => n.endsWith('.js'))) {
+    // throws with the file's syntax error if it does not parse
+    execFileSync(process.execPath, ['--input-type=module', '--check'], { input: readFileSync(new URL(f, dir)), stdio: ['pipe', 'pipe', 'pipe'] });
+  }
 });
