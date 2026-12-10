@@ -1,40 +1,51 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 92" width="240" height="92">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#3fa8d4"/>
-      <stop offset="0.6" stop-color="#4db6e0"/>
-      <stop offset="1" stop-color="#2a86ad"/>
+      <stop offset="0" stop-color="#0f9bb0"/>
+      <stop offset="0.55" stop-color="#2a86ad"/>
+      <stop offset="1" stop-color="#1f3f6a"/>
     </linearGradient>
-    <pattern id="sea" width="28" height="28" x="64" y="30" patternUnits="userSpaceOnUse">
-      <rect width="14" height="14" fill="#ffffff" fill-opacity="0.07"/><rect x="14" y="14" width="14" height="14" fill="#ffffff" fill-opacity="0.07"/>
+    <pattern id="waves" width="32" height="16" patternUnits="userSpaceOnUse">
+      <path d="M2 10q4-4 8 0t8 0" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1.6" fill="none" stroke-linecap="round"/>
     </pattern>
-    <pattern id="grid" width="14" height="14" x="64" y="30" patternUnits="userSpaceOnUse">
-      <path d="M.5 0V14M0 .5H14" stroke="#ffffff" stroke-opacity="0.3" fill="none"/>
+    <pattern id="grid" width="16" height="16" x="64" y="28" patternUnits="userSpaceOnUse">
+      <path d="M.5 0V16M0 .5H16" stroke="#e8f7ff" stroke-opacity="0.14" fill="none"/>
     </pattern>
     <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" stop-color="#ffb703" stop-opacity="0.45"/>
-      <stop offset="1" stop-color="#ffb703" stop-opacity="0"/>
+      <stop offset="0" stop-color="#ffd166" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#ffd166" stop-opacity="0"/>
     </radialGradient>
   </defs>
   <rect width="240" height="92" fill="url(#bg)"/>
-  <rect width="240" height="92" fill="url(#sea)"/>
+  <rect width="240" height="92" fill="url(#waves)"/>
   <rect width="240" height="92" fill="url(#grid)"/>
-  <!-- ship: 3 cells, one hit -->
-  <rect x="80.5" y="46.5" width="39" height="11" rx="4.5" fill="#1c4a5e"/>
-  <rect x="80.5" y="46.5" width="39" height="4.6" rx="3.6" fill="#ffffff" fill-opacity="0.22"/>
-  <circle cx="113" cy="52" r="4.6" fill="#ff5a4d"/>
-  <path d="M110.8 49.8 L115.2 54.2 M115.2 49.8 L110.8 54.2" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
-  <!-- second ship, upright -->
-  <rect x="150.5" y="60.5" width="11" height="25" rx="4.5" fill="#3a6b82"/>
-  <rect x="150.5" y="60.5" width="4.6" height="25" rx="3.6" fill="#ffffff" fill-opacity="0.22"/>
-  <!-- misses -->
-  <g fill="#eaf6ff" stroke="#1c4a5e" stroke-opacity="0.35">
-    <circle cx="71" cy="37" r="2"/><circle cx="99" cy="65" r="2"/><circle cx="141" cy="37" r="2"/><circle cx="169" cy="51" r="2"/><circle cx="85" cy="79" r="2"/>
+  <ellipse cx="120" cy="62" rx="62" ry="30" fill="url(#glow)"/>
+  <!-- the shell's arc and the shell -->
+  <path d="M70 80Q104 18 150 50" stroke="#ffffff" stroke-opacity="0.5" stroke-width="2" stroke-dasharray="3 4" fill="none"/>
+  <circle cx="141" cy="41" r="4.2" fill="#2a2030" stroke="#2a0f2c" stroke-width="1.5"/>
+  <circle cx="140" cy="40" r="1.3" fill="#ffffff" fill-opacity="0.6"/>
+  <!-- a splash -->
+  <g fill="#eaf8ff">
+    <ellipse cx="168" cy="44" rx="2" ry="2.8"/><ellipse cx="174" cy="38" rx="1.8" ry="2.4"/><ellipse cx="162" cy="37" rx="1.6" ry="2.2"/><ellipse cx="170" cy="31" rx="1.4" ry="1.9"/>
   </g>
-  <!-- the next shot: a reticle on the cell beside the hit -->
-  <circle cx="127" cy="52" r="16" fill="url(#glow)"/>
-  <rect x="120.5" y="45.5" width="13" height="13" rx="2.5" fill="#ffb703" fill-opacity="0.25" stroke="#ffb703" stroke-width="1.8"/>
-  <path d="M127 41 V45 M127 59 V63 M116 52 H120 M134 52 H138" stroke="#ffb703" stroke-width="1.8" stroke-linecap="round"/>
-  <!-- incoming splash -->
-  <path d="M127 34 Q123 40 127 44 Q131 40 127 34Z" fill="#ffffff" fill-opacity="0.6"/>
+  <ellipse cx="168" cy="52" rx="9" ry="3" fill="none" stroke="#ffffff" stroke-width="1.6"/>
+  <!-- your flagship, from above -->
+  <ellipse cx="114" cy="72" rx="46" ry="5" fill="#0c1a34" fill-opacity="0.35"/>
+  <path d="M74 60H140Q156 61 162 68Q156 75 140 76H74Q66 76 66 68Q66 60 74 60Z" fill="#f4f1e8" stroke="#2a0f2c" stroke-width="2.5"/>
+  <path d="M77 63H139Q151 64 155 68Q151 72 139 73H77Q71 73 71 68Q71 63 77 63Z" fill="#d9a066"/>
+  <path d="M77 63H139Q151 64 155 68" stroke="#e63946" stroke-width="1.8" fill="none"/>
+  <rect x="94" y="64.5" width="26" height="7" rx="2" fill="#ffffff" stroke="#2a0f2c" stroke-width="1.5"/>
+  <circle cx="100" cy="68" r="3" fill="#e63946" stroke="#2a0f2c" stroke-width="1.3"/>
+  <circle cx="111" cy="68" r="3" fill="#e63946" stroke="#2a0f2c" stroke-width="1.3"/>
+  <rect x="125" y="65.5" width="8" height="5" rx="1.5" fill="#e63946" stroke="#2a0f2c" stroke-width="1.3"/>
+  <!-- a fire where they hit you -->
+  <path d="M84 66Q83 58 87 54Q88 59 91 60Q92 64 90 66Q87 68 84 66Z" fill="#ff6b35"/>
+  <path d="M86 66Q86 61 88 58Q89 62 90 63Q90 66 86 66Z" fill="#ffd166"/>
+  <!-- a captured flag -->
+  <path d="M190 84V40" stroke="#6b3a20" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M190 41Q199 38 209 42V56Q199 52 190 55Z" fill="#ff5d3a" stroke="#2a0f2c" stroke-width="1.8"/>
+  <circle cx="199" cy="48" r="3" fill="#ffffff" stroke="#2a0f2c" stroke-width="1.2"/>
+  <!-- a sonar badge -->
+  <circle cx="52" cy="50" r="8" fill="#ffd166" stroke="#2a0f2c" stroke-width="2"/>
+  <text x="52" y="54" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-weight="800" font-size="11" text-anchor="middle" fill="#2a0f2c">3</text>
 </svg>

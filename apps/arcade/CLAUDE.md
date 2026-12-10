@@ -87,6 +87,7 @@ games/brick-breaker/index.html — Brick Breaker (canvas, drag-steered paddle, c
 games/safari-rescue/          — Safari Rescue (canvas wildlife sanctuary sim with rescue missions, landscape fullscreen; index.html, style.css and ES modules in js/; see "Safari Rescue sanctuary notes")
 games/lane-racer/             — Lane Racer (canvas road trip across a five-leg atlas, held upright; index.html, style.css and ES modules in js/; see "Lane Racer notes")
 games/chomp-alley/            — Chomp Alley (canvas stealth maze chase through five night blocks, held upright; index.html, style.css and ES modules in js/; see "Chomp Alley notes")
+games/salvo/                  — Salvo (canvas fleet battle against a ladder of five admirals, held upright; index.html, style.css and ES modules in js/; see "Salvo notes")
 games/globe-quiz/index.html   — Globe Quiz (DOM, timed multiple-choice trivia: capitals/flags, no Easy/Hard — see note below)
 games/fuseblock/index.html    — Fuseblock (canvas, bomb-placement grid arena: 5 bot tiers, roguelike level progression, power-ups)
 games/mosaica/index.html      — Mosaica (canvas, drag-to-column/rotate tetromino stacker, ceramic-tile visual theme; Phase 1 core loop only)
@@ -1919,6 +1920,100 @@ that open six coats, the best night, and starting at any block reached.
   night), `SAVE`, `R`, `A`, `BLOCKS`, `HUNTERS`, `ITEMS`, `KEEPSAKES`,
   `COATS`, `begin(block)`, `openTitle`, `openDen`, `pauseGame`,
   `resumeGame`, `persist`. Nothing in the game uses it.
+
+## Salvo notes
+
+A fleet battle against a ladder of rival admirals (`games/salvo/`, rebuilt in
+1.106.0; the July version was a letterboxed checkerboard with pill-shaped
+ships, Easy/Hard, beeps, no music, the guide link and a per-tab "fewest
+shots" best). Same file layout as Hoops. Original fleet, admirals, names,
+art and music; nothing from the grid-battle classics (no grey warships, no
+carrier/battleship/cruiser/submarine/destroyer set, no red and white pegs).
+Shaped apart from the other refreshes (`docs/arcade-refresh.md`, 2a):
+**held upright** (a turn-based board game for one thumb; the height stacks
+enemy waters over your own); **a ladder of five admirals** at the
+Admirals' Table, each opened by beating the one before, not a map with stars
+or a run; its own mechanic is **orders**: besides the shell you bring
+orders that load turn by turn, carried by your flagship, frigate and gunboat,
+so sinking a ship silences its order (both ways). The reasons to come back
+are **flags** (each beaten admiral adds an order or a slot to your loadout),
+a **dare** medal per admiral and a best (fewest turns) per admiral. No
+Easy/Hard: the ladder ramps.
+
+- **Files (`js/`):** `data.js` (every table: `SHIPS`, `ORDERS`, `pattern`,
+  `ADMIRALS`, `SEAS`, `LINES`, `HINTS`, `RANKS`; pure), `battle.js` (the
+  rules, fleets and the admirals' aim; pure, tested by
+  `scripts/salvo.test.mjs`), `audio.js` (synth, cannons, splashes, blasts,
+  sonar, torpedoes, each admiral's babble, a song per admiral with layers),
+  `gfx.js`, `fx.js` (adds splashes, smoke, bubbles, snow), `art.js` (the five
+  ships from above, the admirals' faces and moods, order icons, flags,
+  medals, marks), `scenery.js` (cached wave tiles per sea, the board and its
+  rim, the deck, weather), `save.js`, `world.js` (the harbour, a battle's
+  timeline, the admiral's turn, banter, hints, HUD, the title's sea), `ui.js`
+  (DOM screens: title, Admirals' Table, harbour panel, pause, settings,
+  result), `main.js` (layout, loop, input, test handle).
+- **Rules (`battle.js`):** a battle is two sides, `p` and `e`; each side's
+  `known` grid is what the other has learned (0 unknown, 1 clear, 2 hit,
+  3 sunk). `newBattle({seed, admiral, fleet, loadout})`, then
+  `act(B, who, order, x, y, dir, targets)` (or `play(B, who, move)`), which
+  returns the move's events (`order`, `miss`, `hit`, `sunk`, `silenced`,
+  `torpedo`, `sonar`, `loaded`, `win`). `check` says why a move is refused.
+  Every carried order gains a charge each turn and empties when used; the
+  admirals' `charge` bonus (Gusto) shortens theirs. The fleet is 5, 4, 3, 3,
+  2 (17 cells); order slots ride on the flagship, frigate and gunboat.
+- **Orders (`ORDERS`):** sonar (2: counts unhit ship parts in a 3 x 3, a 0
+  clears the patch, fires nothing), broadside (4: three in a line, turns),
+  twin (3: two anywhere), torpedo (5: runs a row from the left or a column
+  from the bottom, marks its wake clear, strikes the first unhit ship part),
+  mortar (5: a cross of five). You start with sonar and broadside and two
+  slots; Pebble gives twin, Clatter the torpedo, Murk a third slot, Gusto
+  the mortar.
+- **The admirals (`ADMIRALS`):** placement style (`loose`, `edges`,
+  `spread`, `cluster`, `smart`), aim (`hunt` random / parity / density,
+  `follow` the chance a hit is chased, `jitter` the chance of a wild shot)
+  and their orders. `choose(B, who, skill)` picks a move for either side
+  from a density map (placements of the ships still afloat, weighted over
+  hits and sonar readings); the bots use it with their own skill.
+- **Balance (`scripts/salvo-bot.mjs`):** `sharp`, `fair` and `sloppy`
+  player bots against each admiral with the loadout they'd have by then
+  (`node --no-warnings scripts/salvo-bot.mjs 80`): sharp wins about 95, 80,
+  70, 60 and 40%, fair 85, 75, 50, 50 and 30%, sloppy 50, 30, 5, 0, 0%.
+  Dares: three afloat (Pebble), sink the flagship first (Clatter), 38 turns
+  or fewer (Murk), half your shots on target (Gusto), two afloat (Bulwark).
+- **Pacing:** a move's results stay hidden until its shell lands
+  (`S.pend`); shells fly 0.55-0.8 s, a torpedo runs at 11 cells a second,
+  sonar pings then counts. The admiral thinks for about half a second and
+  announces an order before firing it. `S.speed` (handle only) runs it
+  faster for headless checks.
+- **Music:** a song per admiral plus the harbour and title (`SONGS`): kick,
+  pad and root always; hats and the bass line once you've hit; keys once
+  you lead; a lead line when they're down to one ship; a low pulse when
+  you're down to two. Levels measured offline: music peaks about 0.31-0.34,
+  actions 0.3-0.7, a sinking 0.9.
+- **Layout:** logical width 360, height 640-800 following the screen: the
+  admiral's strip (52), enemy waters (320, 32 px cells) on their sea, then
+  the deck of your ship with the order plates, your waters (cells 14-20)
+  and their fleet panel (each ship, the order it carries, pulsing red when
+  loaded). The harbour uses the same board for placing and a DOM panel on
+  the deck. A phone held sideways gets the turn-it-upright card and pauses.
+- **Input:** touch enemy waters to aim (the order's pattern shows), let go
+  to fire, slide off to cancel; tap an order plate to pick it, again to
+  turn it. In the harbour drag a ship to move it, tap to turn it. Keys:
+  arrows / WASD move a cursor, Space / Enter fire, 1-4 pick an order,
+  P / Escape pause, M mute.
+- **Chrome:** portrait fullscreen like Hoops (`data-fullscreen="portrait"`,
+  `data-guide="off"`); every play button calls `kbEnterFullscreen`; in the
+  harbour and a battle `kbSetChromeHidden(true)` and `body.playing`.
+- **Storage:** `localStorage` `salvoSave` (flags, dares, best turns per
+  admiral, last admiral, loadout, your harbour layout, totals, settings,
+  hints seen; validated in `save.js`, which carries over the old
+  `salvoMuted` session key once; the old per-tab best counted a different
+  game and is not carried).
+- **Testing:** `node --test scripts/salvo.test.mjs` (in the package's test
+  script). `window.salvo` exposes `app`, `S` (`S.B` is the rules' battle),
+  `L`, `SAVE`, `R`, `A`, `ADMIRALS`, `ORDERS`, `SHIPS`, `openTitle`,
+  `openTable`, `openHarbour`, `begin`, `pauseGame`, `resumeGame`, `persist`,
+  `pickOrder`, `fireAt`, `myTurn`. Nothing in the game uses it.
 
 ## Safari Rescue sanctuary notes
 

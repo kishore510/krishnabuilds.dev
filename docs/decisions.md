@@ -628,3 +628,22 @@ portrait `kbSetChromeHidden(true)` also hides the corner back button, which
 would otherwise sit on the play area (the pause menu leads back to the
 title, where it shows again). Hoops is the first. The portrait games
 refreshed earlier keep the nav bar until each is brought in line.
+
+## 2026-12-10 — Arcade: Salvo rebuilt as a ladder of admirals with orders
+
+Salvo was a letterboxed checkerboard with pill-shaped ships, Easy/Hard, thin
+beeps, no music, the guide link and a per-tab best counted in shots. It was
+the next game in the refresh queue (wave 2, size M, flagged as close to the
+grid-battle classics), so it keeps the genre's grid and alternating shots
+and drops everything else: its own fleet (flagship, frigate, ketch, gunboat,
+skiff, drawn from above as painted cartoon boats), five animal admirals with
+faces, banter and habits of their own, and **orders** as the game's own
+mechanic: sonar, broadsides, twin shells, torpedoes and mortars that load
+turn by turn and ride on a ship, so sinking it silences them. It stays
+**upright** (a turn-based board for one thumb) and goes fullscreen.
+Shaped apart from the other refreshes: a **ladder of rivals** (beat one to
+open the next) where each **captured flag adds an order or a slot** to your
+loadout, plus a dare medal per admiral; no map, no stars, no run. Same
+multi-file layout as Hoops, with the rules and the admirals' aim in a pure
+`battle.js` tested by `scripts/salvo.test.mjs` and played by
+`scripts/salvo-bot.mjs`.

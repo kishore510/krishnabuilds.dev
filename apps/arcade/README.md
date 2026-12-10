@@ -60,7 +60,7 @@ array is the source of truth. As of 1.79.0, by category, oldest first:
 - **Plot Defender** (`games/plot-defender/`, 2026-07-09): Pests are stealing your veg. Plant garden helpers, knock out the thieves and win ribbons at the show.
 - **Losing the Plot** (`games/losing-the-plot/`, 2026-07-11, rebuilt as an allotment sim 2026-12-06): Take on an overgrown allotment a year at a time: dig and sow it, fight off the slugs and the couch grass, then pick, store and swap your harvest.
 - **Trebuchet** (`games/trebuchet/`, 2026-07-11, rebuilt 2026-12-03): Read the host's plan, give your orders and hold the keep till dawn, one turn at a time.
-- **Salvo** (`games/salvo/`, 2026-07-11): Freely rearrange your fleet, then the enemy board takes over the screen. A CPU that actually targets back.
+- **Salvo** (`games/salvo/`, 2026-07-11): Out-shoot five rival admirals: sonar, broadsides and torpedoes, and every flag you take adds an order to your fleet.
 - **Castle Hold** (`games/castle-hold/`, 2026-07-12): Seven nights under siege: man the walls, shove the ladders, rain volleys, build the keep. Rebuilt 2026-12-03.
 - **Safari Rescue** (`games/safari-rescue/`, 2026-07-06, rebuilt 2026-12-03): Run a wildlife sanctuary: answer rescue calls, nurse the animals back to health, and give them a home or a send-off.
 - **Wildcard** (`games/wildcard/`, 2026-11-23): Match the colour or the number, then empty your hand first. Play 1, 2 or 3 bots, or friends online.
