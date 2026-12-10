@@ -88,6 +88,7 @@ games/safari-rescue/          — Safari Rescue (canvas wildlife sanctuary sim w
 games/lane-racer/             — Lane Racer (canvas road trip across a five-leg atlas, held upright; index.html, style.css and ES modules in js/; see "Lane Racer notes")
 games/chomp-alley/            — Chomp Alley (canvas stealth maze chase through five night blocks, held upright; index.html, style.css and ES modules in js/; see "Chomp Alley notes")
 games/salvo/                  — Salvo (canvas fleet battle against a ladder of five admirals, held upright; index.html, style.css and ES modules in js/; see "Salvo notes")
+games/word-circle/            — Word Circle (canvas word circles on a road that never repeats, held upright; index.html, style.css and ES modules in js/, with a generated dictionary; see "Word Circle notes")
 games/globe-quiz/index.html   — Globe Quiz (DOM, timed multiple-choice trivia: capitals/flags, no Easy/Hard — see note below)
 games/fuseblock/index.html    — Fuseblock (canvas, bomb-placement grid arena: 5 bot tiers, roguelike level progression, power-ups)
 games/mosaica/index.html      — Mosaica (canvas, drag-to-column/rotate tetromino stacker, ceramic-tile visual theme; Phase 1 core loop only)
@@ -2014,6 +2015,113 @@ Easy/Hard: the ladder ramps.
   `L`, `SAVE`, `R`, `A`, `ADMIRALS`, `ORDERS`, `SHIPS`, `openTitle`,
   `openTable`, `openHarbour`, `begin`, `pauseGame`, `resumeGame`, `persist`,
   `pickOrder`, `fireAt`, `myTurn`. Nothing in the game uses it.
+
+## Word Circle notes
+
+A swipe-the-letters word game (`games/word-circle/`, rebuilt in 1.107.0; the
+July version was a letterboxed circle at the top of the screen, picking at
+random from 29 hand-written puzzles, so circles kept repeating, with a clue
+per word, three hints then Give Up, beeps and a per-tab best time). Same file
+layout as Hoops. Original look, names, scenery and music; no crossword grid
+(the board is plain columns of boxes), nothing from the genre's best-known
+apps. Shaped apart from the other refreshes (`docs/arcade-refresh.md`, 2a):
+**held upright** (one thumb swipes the circle, which sits at the bottom
+within reach); **one endless road, never the same circle twice**: circles
+grow from four letters to seven, eight to a stop, through eight places, then
+round again; no stars, no timer, no score. Its own hooks are **bonus words**
+(any real word the letters spell counts, and fills the ink jar; rare ones
+earn extra) and the **Word Book**, every word you have ever found, which
+opens tile sets as it grows. Plus a daily circle with a streak.
+
+- **Files (`js/`):** `words.js` (the dictionary, generated, see below),
+  `data.js` (every table: `specFor(n)` circle sizes, `DAILY_SPEC`, `PLACES`,
+  `ECON`, `TILESETS`, `BOOK_MARKS`, `HINTS`; pure), `circle.js` (the rules:
+  dictionary lookups, roots, making a circle, the road's order, the daily,
+  playing a circle, the board layout; pure, tested by
+  `scripts/word-circle.test.mjs`), `audio.js` (synth, letter plucks that climb
+  a pentatonic scale, chimes, a gentle song per place with layers), `gfx.js`,
+  `fx.js`, `scenery.js` (each place's backdrop cached once per screen height,
+  the weather), `save.js`, `world.js` (input, the swipe, words flying into
+  their boxes, bonus words into the jar, hints, HUD, the title's turning
+  circle), `ui.js` (DOM screens: title, stop card, Word Book, pause,
+  settings, result), `main.js` (layout, loop, input, test handle).
+- **The dictionary** comes from SCOWL (by way of the `wordlist-english` npm
+  package, MIT; SCOWL's own permissive notice is copied into `words.js`).
+  `scripts/word-circle-words.mjs` builds it; it is not a repo dependency
+  (the script's header says how to fetch the package). `FAMILIAR` is SCOWL
+  sizes 10-20 (about 6,000 everyday words, 3-7 letters, every English
+  spelling): board words and roots only come from it. `EXTRA` is sizes 35-50
+  (about 18,000): bonus words only, and "rare". A blocklist (rot13 in the
+  script) keeps rude, cruel and adult words out of both; `DEMOTE` moves odd
+  short words ("hes", "ugh") to `EXTRA`. Change the lists there and rerun,
+  never by hand. About 166 KB, 62 KB gzipped.
+- **Circles (`circle.js`):** a root is a familiar word of the circle's
+  length, one per set of letters (anagrams share a circle); plurals and -s
+  verbs whose singular is familiar are skipped. `makeCircle(root, spec,
+  seed)` puts the root and every other full-length anagram on the board,
+  then takes other familiar words a length at a time, longest first, up to
+  a count between `spec.min` and `spec.max`; every other word the letters
+  spell (familiar or extra) is a bonus word. `wordsFrom` finds them with a
+  letter-mask prefilter, then letter counts. About 2,900 roots make fair
+  circles (272 of four letters, 601 of five, 1,061 of six, 948 of seven).
+- **Never twice:** each save has a `seed`; `order(L, seed)` is a fixed
+  shuffle of the roots of length L, and `SAVE.cursor[L]` is how far down it
+  the road has gone. `roadCircle(n, seed, cursor)` takes the next root that
+  fits the spec and moves the cursor on, so no root comes back until its
+  length is used up (then the next lap reshuffles). The circle in play is
+  saved by its root (`SAVE.cur`) and rebuilt with `makeCircle(root,
+  specFor(n), seed + n)`, which gives the same board and letters.
+- **Daily:** `dailyCircle(date)` walks a day at a time through a fixed
+  shuffle of the fair 7-letter roots (`DAILY_SPEC`: 10-13 words), so it is
+  the same for everyone and doesn't come back for years. Building that list
+  takes about 0.2 s, so `main.js` warms it in idle time on the title.
+- **Board (`layoutBoard`):** words sorted by length in columns of boxes;
+  it picks the most columns whose boxes are within 10% of the biggest
+  possible (up to 40 px). The card hugs the words so the scenery shows round
+  it. The tests check every board fits the shortest screen with boxes of
+  15 px or more.
+- **Ink (`ECON`):** start 20; a bonus word new to the Word Book pays 1 (3 if
+  rare), the jar pays 4 for every 8 bonus words, a road circle 2, the daily
+  6 plus the streak (up to 6). Board words pay nothing (you need them
+  anyway). 💡 Hint (3) shows the next letter of the picked word (tap its
+  boxes) or of the word with the fewest letters hidden; showing the last
+  letter finds it. 🔍 Lens (8) finds a whole word. ⟲ Shuffle is free. Hinted
+  and lensed words don't go into the Word Book.
+- **Word Book:** `SAVE.book` (space-separated, every word found by swiping,
+  board or bonus) and `SAVE.rare`; `BOOK` / `RARE` are the sets.
+  `TILESETS` open at 0, 150, 400, 800, 1,500 and 3,000 words.
+- **Music:** a song per place plus the title and the daily: pad and a bell
+  on the bar always; bass from a quarter of the board found; a music-box,
+  harp or pluck arpeggio and a soft pulse from half; the tune from four
+  fifths. Levels measured offline: music peaks about 0.13-0.32, actions
+  0.27-0.62.
+- **Layout:** logical width 360, height 600-800 following the screen (fixed
+  during a circle). The HUD strip (44), the board card from 50 down to
+  `H - 318`, the word being spelled at `H - 300`, the medallion centred at
+  `H - 154`, and four round buttons in the corners round it (jar, lens,
+  shuffle, hint). A phone held sideways gets the turn-it-upright card and
+  pauses.
+- **Input:** press a letter and swipe through the others (sliding back onto
+  the previous letter takes it off), let go to try the word; tap a word's
+  boxes to pick it for hints. Keys: type the letters, Enter tries, Backspace,
+  Space shuffles, 1 hint, 2 lens, Escape pauses, 0 mutes.
+- **Chrome:** portrait fullscreen like Hoops (`data-fullscreen="portrait"`,
+  `data-guide="off"`); every play button calls `kbEnterFullscreen`; during a
+  circle `kbSetChromeHidden(true)` and `body.playing`.
+- **Storage:** `localStorage` `wordCircleSave` (seed, road position and
+  cursor, the circle in play, ink, jar, Word Book, daily date / done /
+  streak / circle in play, tile set, totals, settings, hints seen;
+  validated in `save.js`, which carries over the old `wordcircleMuted`
+  session key once; the old per-tab best times are not carried).
+- **Testing:** `node --test scripts/word-circle.test.mjs` (in the package's
+  test script): the dictionary's tiers and blocklist, 240 road circles on
+  three seeds (no repeats, fair, every word spellable), roads per seed, a
+  month of dailies, every board fitting the shortest screen, and playing a
+  circle. `window.wordCircle` exposes `app`, `S` (`S.p` is the rules' play),
+  `SAVE`, `BOOK`, `C`, `A`, `PLACES`, `TILESETS`, `ECON`, `persist`,
+  `beginRoad`, `beginDaily`, `openTitle`, `openBook`, `openStop`,
+  `pauseGame`, `resumeGame`, `press`, `fit`. A headless bot can play by
+  typing `S.p.c.words` on the keyboard. Nothing in the game uses it.
 
 ## Safari Rescue sanctuary notes
 
