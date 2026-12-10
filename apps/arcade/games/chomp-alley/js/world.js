@@ -8,7 +8,7 @@ import * as A from './audio.js';
 import * as FX from './fx.js';
 import { SAVE, persist, coatDef } from './save.js';
 import { mazeLayer, backdrop, drawBin, gateOf } from './scenery.js';
-import { drawNib, drawPeek, drawDog, drawWarden, drawCat, drawMagpie, drawHunterMarks, drawItem, drawSnack, drawKeepsake, drawNibHead, spring } from './art.js';
+import { drawNib, drawPeek, drawDog, drawWarden, drawCat, drawMagpie, drawHunterMarks, drawItem, drawSnack, drawKeepsake, drawNibHead, spring, HUNTER_COLOR } from './art.js';
 
 export const S = { n: null, acc: 0, shake: 0, flash: 0, banner: null, draw: {}, nib: null, onEnd: null, endT: -1, musicL: 0, musicHold: 0, mazeY: 100, res: 2, demo: null, demoT: 0, pocketPulse: 0, chaseT: 0 };
 const $ = (id) => document.getElementById(id);
@@ -37,6 +37,7 @@ export function startNight(start) {
 function newDraw() { return { x: 0, y: 0, step: 0, tail: { a: Math.PI / 2, v: 0 }, squash: 0, lastDir: -1, munch: 0 }; }
 function musicLevel() {
   const n = S.n; if (!n) return { L: 0, chase: 0 };
+  if (n.boldT > 0) return { L: 3, chase: 0 };
   return { L: S.musicL, chase: S.chaseT > 0 ? Math.min(1, S.chaseT * 2) : 0 };
 }
 
@@ -70,8 +71,9 @@ function handle(e) {
       if (e.chain === 6) hint('chain', 200);
       break;
     }
-    case 'snack': A.sfx.snack(); FX.popText(px(e.c), py(e.r) - 14, '+' + e.pts, '#ffd166', 15); FX.comic(px(e.c), py(e.r) - 34, 'CRUNCH!', '#ff9f1c', false); FX.burst(px(e.c), py(e.r), '#ffd166', 10, 0.8); hint('snack', 400); break;
-    case 'heard': { const h = hunterAt(e.id); FX.popText(h.x, h.y - 26, '?', '#ffd166', 16); break; }
+    case 'snack': A.sfx.snack(); FX.popText(px(e.c), py(e.r) - 14, '+' + e.pts, '#ffd166', 15); FX.burst(px(e.c), py(e.r), '#ffd166', 16, 1); break;
+    case 'feast': A.sfx.feast(); FX.comic(S.nib.x, S.nib.y - 36, 'FEAST!', '#ffd166', true); S.flash = 0.25; S.shake = Math.max(S.shake, 4); hint('snack', 200); break;
+    case 'feastEnd': A.sfx.feastEnd(); break;
     case 'keepsakeShow': A.sfx.keepsakeShow(); hint('keepsake', 200); FX.ring(px(e.c), py(e.r), '#ffffff', true); break;
     case 'keepsake': {
       const ks = KEEPSAKES.find((k) => k.id === e.id);
@@ -277,12 +279,25 @@ function lantern(n, h, t) {
   c.restore();
 }
 
+const HUNTER_SCALE = 1.25;
 function drawHunter(h, t) {
-  const d = S.draw[h.id]; d.t = t + h.id;
-  if (h.state === 'home') V.ctx.globalAlpha = 0.75;
+  const d = S.draw[h.id], c = V.ctx; d.t = t + h.id;
+  const n = S.n, scared = h.state === 'scared';
+  // a ring on the ground in the hunter's colour: red and pulsing in a
+  // chase, gold while Nib is bold (flickering as the feast runs out)
+  let ring = HUNTER_COLOR[h.kind], a = 0.75, pulse = 0;
+  if (h.state === 'chase' || h.state === 'crouch' || h.state === 'pounce') { ring = '#ff3b4e'; pulse = 0.5 + 0.5 * Math.sin(t * 14); a = 0.95; }
+  if (scared) { ring = n.boldT < 2 && Math.floor(t * 8) % 2 ? HUNTER_COLOR[h.kind] : '#ffd166'; a = 0.95; }
+  if (h.state === 'home' || h.state === 'stunned') a = 0.35;
+  c.save(); c.globalAlpha = a * (scared ? 0.6 : 0.35); ell(d.x, d.y + 8, (scared ? 16 : 14) + pulse * 2, (scared ? 7 : 6) + pulse, ring);
+  c.globalAlpha = a; c.lineWidth = 2.2; c.strokeStyle = ring; c.beginPath(); c.ellipse(d.x, d.y + 8, (scared ? 16 : 14) + pulse * 2, (scared ? 7 : 6) + pulse, 0, 0, Math.PI * 2); c.stroke(); c.restore();
+  c.save();
+  if (h.state === 'home') c.globalAlpha = 0.6;
+  const j = scared ? Math.sin(t * 50 + h.id) * 1.2 : 0;
+  c.translate(d.x + j, d.y + 8); c.scale(HUNTER_SCALE, HUNTER_SCALE); c.translate(-d.x, -d.y - 8);
   if (h.kind === 'dog') drawDog(h, d); else if (h.kind === 'warden') drawWarden(h, d); else drawCat(h, d);
-  V.ctx.globalAlpha = 1;
-  drawHunterMarks(h, d.x, d.y, t);
+  c.restore();
+  drawHunterMarks(h, d.x, d.y - 4, t);
 }
 
 function drawNibNow(n, t) {
@@ -296,6 +311,13 @@ function drawNibNow(n, t) {
     V.ctx.restore();
     for (let i = 0; i < 3; i++) { const a = t * 5 + (i * Math.PI * 2) / 3; star4(d.x + Math.cos(a) * 11, d.y - 16 + Math.sin(a) * 4, 3.6, '#ffe66d', a); }
     return;
+  }
+  if (n.boldT > 0) {
+    // bold: a gold glow, and a ring that runs down with the feast
+    const c = V.ctx, k = n.boldT / R.boldTime(n), warn = n.boldT < 2 && Math.floor(t * 8) % 2;
+    glow(d.x, d.y, 30, '#ffd166', warn ? 0.25 : 0.55);
+    c.save(); c.lineWidth = 3; c.lineCap = 'round'; c.strokeStyle = warn ? '#ffffff' : '#ffd166';
+    c.beginPath(); c.arc(d.x, d.y, 17, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * k); c.stroke(); c.restore();
   }
   if (n.invulnT > 0 && n.phase === 'play' && Math.floor(t * 12) % 2) V.ctx.globalAlpha = 0.55;
   drawNib({ x: d.x, y: d.y, face: p.face, moving: p.moving, step: d.step, t, squash: d.squash, coat: coatDef(), pepper: n.pepperT > 0, brolly: n.brollyT > 0, tail: d.tail, munch: d.munch, scared: n.hunters.some((h) => h.state === 'chase' && h.sees) && Math.floor(t * 3) % 4 === 0 });
@@ -351,7 +373,7 @@ function drawHUD(n, def) {
 }
 
 // the lookout: each hunter out tonight and what it's up to
-const MOOD = { wait: 'waiting', patrol: 'on patrol', sniff: 'sniffing', chase: 'CHASING', search: 'searching', tired: 'puffed out', stunned: 'dazed', home: 'sulking home', rest: 'resting', bait: 'smells food', eat: 'munching', crouch: 'crouching', pounce: 'POUNCE', perch: 'perched', mark: 'DIVING', ground: 'landed', leave: 'flying off' };
+const MOOD = { scared: 'RUNNING!', wait: 'waiting', patrol: 'on patrol', sniff: 'sniffing', chase: 'CHASING', search: 'searching', tired: 'puffed out', stunned: 'dazed', home: 'sulking home', rest: 'resting', bait: 'smells food', eat: 'munching', crouch: 'crouching', pounce: 'POUNCE', perch: 'perched', mark: 'DIVING', ground: 'landed', leave: 'flying off' };
 function lookout(n, def, y, h) {
   const c = V.ctx, list = n.hunters, P = def.pal;
   roundRect(8, y, W - 16, h - 8, 14); c.fillStyle = hexA('#000000', 0.35); c.fill(); c.lineWidth = 2; c.strokeStyle = hexA('#ffffff', 0.15); c.stroke();
@@ -360,13 +382,14 @@ function lookout(n, def, y, h) {
   list.forEach((hh, i) => {
     const x = 16 + cw * i + cw / 2, def2 = HUNTERS[hh.kind], hot = ['chase', 'crouch', 'pounce', 'mark'].includes(hh.state);
     if (hot) glow(x, cy - 4, 26, '#ff4d4d', 0.35 + 0.2 * Math.sin(n.time * 10));
+    if (hh.kind !== 'magpie') { c.save(); c.globalAlpha = 0.9; c.lineWidth = 2; c.strokeStyle = hh.state === 'scared' ? '#ffd166' : HUNTER_COLOR[hh.kind]; c.beginPath(); c.ellipse(x, cy + 3, 13, 5, 0, 0, Math.PI * 2); c.stroke(); c.restore(); }
     const d = { x, y: cy - 4, t: n.time + i, step: 0, moving: false, tail: null };
     const fake = Object.assign({}, hh, { dir: 2, state: hh.state === 'stunned' ? 'stunned' : hh.state === 'crouch' ? 'crouch' : 'patrol' });
     c.save(); c.translate(x, cy - 4); c.scale(0.8, 0.8); c.translate(-x, -(cy - 4));
     if (hh.kind === 'dog') drawDog(fake, d); else if (hh.kind === 'warden') drawWarden(fake, d); else if (hh.kind === 'cat') drawCat(fake, d); else drawMagpie(x, cy, 0, n.time, 'perch', false);
     c.restore();
     label(def2.name, x, cy + 18, 10, '#fff7e8', 'center', 900);
-    label(MOOD[hh.state] || hh.state, x, cy + 31, 9, hot ? '#ff8fab' : hexA('#ffffff', 0.65), 'center', 800);
+    label(MOOD[hh.state] || hh.state, x, cy + 31, 9, hot ? '#ff8fab' : hh.state === 'scared' ? '#ffd166' : hexA('#ffffff', 0.65), 'center', 800);
   });
 }
 

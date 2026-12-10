@@ -1835,18 +1835,21 @@ whichever way you go.
 A stealth maze chase (`games/chomp-alley/`, rebuilt in 1.104.0; the July
 version was a letterboxed maze with classic-looking ghosts, tiny tiles, a
 joystick band, beeps and a per-tab best). Same file layout as Hoops.
-Original raccoon, hunters, names, art and music; nothing from the maze-chase
-classics (no round yellow hero, no ghosts, no power pellet that turns the
-hunters blue, no fruit). Shaped apart from the other refreshes
+Original raccoon, hunters, names, art and music; nothing that looks like
+the maze-chase classics (no round yellow hero, no ghosts, no blue hunters,
+no fruit). The owner asked for the genre's corner power-up (1.105.0), so the
+four corner feasts turn the tables, in the game's own look. Shaped apart from the other refreshes
 (`docs/arcade-refresh.md`, 2a): **held upright** (a maze of 15 x 18 tiles
 fits a phone's width, one thumb swipes); **one night through five blocks**
 (Fish Row, Bakery Lane, Lantern Market, Chimney Tops, Carnival Lot), then
 Encore rounds of all five, faster each loop, with lives carried (the gate
 gives one back) and a score to beat; no level map or stars. Its own
 mechanic is **being seen**: hunters only know where Nib is by sight (a clear
-straight lane within range; the warden only along his lantern), by hearing a
-snack crunch, or (the dog) by scent; out of sight they search where they
-last saw him. The reasons to come back are the **Den** (a keepsake per
+straight lane within range; the warden only along his lantern) or (the dog)
+by scent; out of sight they search where they last saw him. **Corner
+feasts** (one in each corner of every block) make Nib bold for `feastT` s
+(shorter with the heat, never under `feastMin`): every hunter on the ground
+turns `scared` and runs from him, and a bump pinches its hat. The reasons to come back are the **Den** (a keepsake per
 block, shown at half the crumbs), **Notoriety** ranks from lifetime haul
 that open six coats, the best night, and starting at any block reached.
 
@@ -1863,7 +1866,7 @@ that open six coats, the best night, and starting at any block reached.
   `save.js`, `world.js` (runs a night, turns events into sound, pictures
   and hints; the HUD, the lookout panel and the title's demo), `ui.js` (DOM
   screens), `main.js` (layout, loop, input, test handle).
-- **Maps:** 15 x 18 strings in `BLOCKS` (`#` roof, `.` crumb, `o` snack,
+- **Maps:** 15 x 18 strings in `BLOCKS` (`#` roof, `.` crumb, `o` a corner feast,
   `B` bin, `a`/`b` a drainpipe pair, `G` the gate). Bins are the only dead
   ends (a one-tile nook); the tests check every map is connected, has no
   other dead end, and that starts, posts, item spots and keepsakes are on
@@ -1873,20 +1876,29 @@ that open six coats, the best night, and starting at any block reached.
   Phases `ready`, `play`, `caught`, `clear`, `over`. Nib turns at the next
   opening after a swipe and reverses at once. Hunter states: `wait`,
   `patrol`, `sniff`, `chase`, `search`, `tired`, `stunned`, `home`, `rest`,
-  `bait`, `eat`, `crouch`, `pounce`; the magpie `perch`, `mark`, `ground`,
+  `bait`, `eat`, `crouch`, `pounce`, `scared` (Nib is bold: it flees along
+  the way that leaves the most path between them, at `scaredSpeed`, and
+  ignores sight; pinched, it rests at its post until the feast is over); the magpie `perch`, `mark`, `ground`,
   `leave` (only its landing is harmful). A bin hides Nib for `hideMax` s,
   then pops him out and stays shut for `binCool`; chasers that saw him go in
   wait at its mouth. Bumping a dazed hunter pinches its hat (200, 400, 800,
-  1600 in a row) and sends it home.
+  1600 in a row; the run restarts at each feast) and sends it home. While
+  bold, the magpie stays perched.
 - **Fairness:** chase speed is capped at `pSpeed * CHASE_CAP` (0.9) at any
   heat, so a chaser never gains on Nib in a straight lane; heat grows
   `ENCORE_HEAT` a loop up to `HEAT_CAP`. Every pounce crouches first and
   every dive is marked `warn` s ahead.
 - **Balance (`scripts/chomp-alley-bot.mjs`):** `careful`, `decent` and
   `sloppy` bots (think time, how much berth they give hunters, whether they
-  hide and use items). On 10 seeds careful clears 1-4 blocks, decent
-  usually 1, sloppy none (`node --no-warnings
+  hide, use items and go for a feast when hunters are near). On 10 seeds
+  careful clears 1-7 blocks, decent 0-7, sloppy none (`node --no-warnings
   scripts/chomp-alley-bot.mjs 10 careful,decent,sloppy`).
+- **Reading the hunters:** each is drawn at 1.25x with a ground ring in its
+  own colour (`HUNTER_COLOR` in `art.js`: orange dog, pale blue warden, pink
+  cat), red and pulsing in a chase, gold while scared (flickering in the
+  last 2 s), faint when dazed or going home; the lookout portraits carry the
+  same rings. Duchess is cream so she never reads as Nib. Bold Nib has a
+  gold glow and a ring that runs down with the feast.
 - **Layout:** logical width 360, height 600-800 following the screen; the
   HUD (58) on top, the maze (432) under it, the lookout panel (hunter
   portraits and what each is doing) in any spare height, and the bottom bar
