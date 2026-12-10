@@ -185,7 +185,7 @@ gentle music, themes to unlock and daily challenges with streaks.
 | Inkgrid (`inkgrid`) | Fill the grid, reveal a picture | Picture packs and reveal animation, daily puzzle | S |
 | Word Search (`word-search`) | Find every word | Themed packs, swipe juice, daily puzzle | S |
 | Lexigrid (`lexigrid`) | A word a day | Flag: daily-word classics (it already avoids their tile colours). Keyboard feel, streak and stats, share card | S |
-| Word Circle (`word-circle`) | Swipe the circle | Themed levels on a map, hints economy, gentle music | S |
+| Word Circle (`word-circle`) | Swipe the circle | A real dictionary so circles never repeat, a road of places, bonus words and an ink economy, a Word Book, gentle music. Rebuilt upright (see 2a) | M |
 | Globe Quiz (`globe-quiz`) | Capitals or flags | Animated globe, more categories, map progression, streaks | S |
 | Losing the Plot (`losing-the-plot`) | Tap tiles before their timers run out | Rebuilt as an allotment sim of the whole growing year, in six phases: see `docs/losing-the-plot/plan.md` | L+ |
 
@@ -243,3 +243,4 @@ Or name a game to jump the queue. The long form, if you want to spell it out
 | Lane Racer (jumped the queue at the owner's request) | 2026-12-10 | #237 | 1.103.0 |
 | Chomp Alley | 2026-12-10 | #238 | 1.104.0 |
 | Salvo | 2026-12-10 | #240 | 1.106.0 |
+| Word Circle (jumped the queue at the owner's request) | 2026-12-10 | #PR | 1.107.0 |
