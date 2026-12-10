@@ -83,9 +83,8 @@ export function openTown(trip) {
   const last = trip.leg, bits = [];
   if (!first && last) {
     bits.push(`<div><b>${fmt(trip.score)}</b>score</div>`);
-    const stop = trip.lastStop || { fuelAdd: 0, fixed: 0 };
-    bits.push(`<div><b>Full tank</b>${Math.round(stop.fuelAdd)}% filled</div>`);
-    bits.push(`<div><b>${stop.fixed ? 'Mended' : 'No dents'}</b>${stop.fixed ? `${stop.fixed} ${stop.fixed === 1 ? 'dent' : 'dents'} fixed` : 'a clean car'}</div>`);
+    bits.push(`<div><b>${Math.round(trip.fuel)}%</b>fuel${trip.fuel > 0 ? ' (topped up)' : ''}</div>`);
+    bits.push(`<div><b>${trip.dents}/${trip.maxDents}</b>dents left</div>`);
     bits.push(`<div><b>${trip.stats.near + trip.stats.sling}</b>near misses &amp; slingshots</div>`);
   }
   $('townStats').innerHTML = bits.join('');
@@ -199,7 +198,7 @@ function mapText(text, x, y, got, align) {
   c.font = `${got ? 800 : 700} 9.5px system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif`;
   c.textAlign = align; c.textBaseline = 'middle'; c.lineJoin = 'round';
   c.lineWidth = 3.5; c.strokeStyle = '#f6ecd2'; c.strokeText(text, x, y);
-  c.fillStyle = got ? OUT : '#8a806e'; c.fillText(text, x, y);
+  c.fillStyle = got ? OUT : '#4a4036'; c.fillText(text, x, y);
 }
 
 // ---------- the garage ----------

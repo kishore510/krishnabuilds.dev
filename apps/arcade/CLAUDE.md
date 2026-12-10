@@ -1784,10 +1784,8 @@ whichever way you go.
   plus 15% a tier (`legMult`). Slicks skid you (no steering, slower) above
   `SLICK.safe` of vMax, marked on the speedo; bumps slow you and cost a
   little fuel but never dent. A crash costs a dent, `CRASH.invuln` of grace
-  and the chain; no dents left is a wreck. Every town fills the tank
-  (`FUEL.town`, a share of the tank) and mends every dent (1.107.1, after
-  the owner kept stopping at the second town), so each leg is its own go;
-  `trip.lastStop` says what the stop did. An empty tank coasts to a stop.
+  and the chain; no dents left is a wreck. A town gives `FUEL.town` and
+  fixes one dent; an empty tank coasts to a stop.
 - **Fairness:** slow vehicles always drive at vMin + `SLOW_OVER`, so the
   brake answers anything that moves. Only things the brake can't answer
   (roadworks, stopped or queued vehicles: `unbrakeable`) count for the
@@ -1797,14 +1795,11 @@ whichever way you go.
   a clear lane, never the last open one. Everything spawns at `SPAWN_D`,
   beyond the top of the tallest screen. The tests drive 16 routes and check
   every step.
-- **Balance (`scripts/lane-racer-bot.mjs`):** `careful`, `decent`,
-  `casual`, `slow` and `sloppy` drivers (think time, lane-leaving
-  distance, slick and can handling, slipstream use, blunders a second).
-  Over 48 trips (16 routes x 3 seeds) careful reaches the sea on about 42,
-  decent 36, casual 34, slow (looks up every 0.4 s, like a person) 30 and
-  sloppy 24; a few of every driver's trips run dry, the rest end in
-  wrecks, mostly into ordinary cars. Bots see perfectly, so tune for the
-  slow one: the tests check it averages 3.5 legs or more. `node --no-warnings
+- **Balance (`scripts/lane-racer-bot.mjs`):** `careful`, `decent` and
+  `sloppy` drivers (think time, lane-leaving distance, slick and can
+  handling, slipstream use, blunders a second). On the 16 routes a careful
+  bot reaches the sea on 13-14, decent 11-12, sloppy 5-7; most failed
+  trips are wrecks, a few run dry. `node --no-warnings
   scripts/lane-racer-bot.mjs 8 careful,decent,sloppy` prints a balance run.
 - **Road Atlas screen:** each road is drawn in its region's accent
   (dashed until driven) with a key under the map; town names sit outside
