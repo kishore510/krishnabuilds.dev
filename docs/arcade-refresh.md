@@ -243,4 +243,4 @@ Or name a game to jump the queue. The long form, if you want to spell it out
 | Lane Racer (jumped the queue at the owner's request) | 2026-12-10 | #237 | 1.103.0 |
 | Chomp Alley | 2026-12-10 | #238 | 1.104.0 |
 | Salvo | 2026-12-10 | #240 | 1.106.0 |
-| Word Circle (jumped the queue at the owner's request) | 2026-12-10 | #PR | 1.107.0 |
+| Word Circle (jumped the queue at the owner's request) | 2026-12-10 | #241 | 1.107.0 |
