@@ -5,7 +5,7 @@ import { app, SAVE, persist, postcards, roadsDriven, carOpen } from './save.js';
 import * as A from './audio.js';
 import * as R from './trip.js';
 import { S, startTrip, startLeg, hint } from './world.js';
-import { V, OUT, ell, line, roundRect, label, hexA } from './gfx.js';
+import { V, OUT, ell, line, roundRect, hexA } from './gfx.js';
 import { drawPostcard, drawCar } from './art.js';
 
 const $ = (id) => document.getElementById(id);
@@ -162,33 +162,43 @@ export function openAtlas(from) {
   atlasFrom = from || 'title'; showScreen('atlas');
   $('atlasCount').textContent = `${roadsDriven(SAVE)}/${ROADS.length} roads · ${postcards(SAVE)}/9 postcards`;
   paint($('atlasMap'), drawAtlas);
+  $('atlasKey').innerHTML = Object.values(REGIONS).map((r) => `<span style="--a:${r.look.accent}"><i></i>${r.name}${r.night ? ' (night)' : ''}</span>`).join('');
   $('pcList').innerHTML = TOWNS.filter((t) => !t.home).map((t) => `<div class="pc ${SAVE.towns[t.id] ? '' : 'locked'}"><canvas width="74" height="50" data-pc="${t.id}"></canvas><span>${SAVE.towns[t.id] ? t.name : '???'}</span></div>`).join('');
   $('pcList').querySelectorAll('canvas').forEach((cv) => paint(cv, (w, h) => drawPostcard(cv.dataset.pc, 1, 1, w - 2, h - 2, !!SAVE.towns[cv.dataset.pc])));
 }
 $('atlasBack').addEventListener('click', () => { A.sfx.ui(); atlasFrom === 'result' ? showScreen('result') : openTitle(); });
 function drawAtlas(w, h) {
-  const c = V.ctx, pos = (t) => ({ x: 16 + t.x * (w - 32), y: h - 30 - (t.layer / 5) * (h - 50) });
+  const c = V.ctx, pos = (t) => ({ x: w * 0.5 + (t.x - 0.5) * (w - 150), y: h - 26 - (t.layer / 5) * (h - 62) });
   // paper
   roundRect(1, 1, w - 2, h - 2, 10); c.fillStyle = '#f6ecd2'; c.fill(); c.lineWidth = 2.5; c.strokeStyle = OUT; c.stroke();
   c.save(); roundRect(1, 1, w - 2, h - 2, 10); c.clip();
   c.fillStyle = '#9fd8ff'; c.beginPath(); c.moveTo(0, 0); c.lineTo(w, 0); c.lineTo(w, 22); c.quadraticCurveTo(w / 2, 34, 0, 20); c.fill(); // the sea at the top
   for (let i = 0; i < 6; i++) line(20 + i * 50, 10 + (i % 2) * 5, 34 + i * 50, 10 + (i % 2) * 5, 1.5, hexA('#ffffff', 0.8));
   c.restore();
+  // every road in its region's colour: solid once driven, dashed until then
   for (const r of ROADS) {
     const a = pos(townById[r.from]), b = pos(townById[r.to]), reg = REGIONS[r.region], done = SAVE.roads[r.id];
-    c.save(); if (!done) c.setLineDash([4, 4]);
-    line(a.x, a.y, b.x, b.y, done ? 5 : 2.5, done ? OUT : hexA(OUT, 0.35));
-    if (done) line(a.x, a.y, b.x, b.y, 3, reg.look.accent);
+    c.save(); if (!done) c.setLineDash([5, 4]);
+    line(a.x, a.y, b.x, b.y, done ? 6 : 4, done ? OUT : hexA(OUT, 0.25));
+    line(a.x, a.y, b.x, b.y, done ? 3.5 : 2.4, done ? reg.look.accent : hexA(reg.look.accent, 0.75));
     c.restore();
   }
   for (const t of TOWNS) {
     const p = pos(t), got = t.home || SAVE.towns[t.id];
     ell(p.x, p.y, t.end ? 8 : 6, t.end ? 8 : 6, got ? (t.end ? '#ffd166' : '#ffffff') : '#d8cfbc', 2.2);
-    // names sit beside the dot, on the outside, clear of the roads
+    // names sit beside the dot on the outside of the map, clear of the roads
     const side = t.x < 0.5 ? -1 : t.x > 0.5 ? 1 : 0;
-    if (side) label(t.name, p.x - side * 10, p.y + 12, 8.5, got ? OUT : '#9a8f7c', side < 0 ? 'left' : 'right', 800);
-    else label(t.name, p.x, p.y + (t.layer === 0 ? 15 : 14), 8.5, got ? OUT : '#9a8f7c', 'center', 800);
+    if (side) mapText(t.name, p.x + side * 10, p.y, got, side < 0 ? 'right' : 'left');
+    else mapText(t.name, p.x, p.y + (t.end ? -15 : 15), got, 'center');
   }
+}
+// dark ink on a paper-coloured halo, so names read over the roads
+function mapText(text, x, y, got, align) {
+  const c = V.ctx;
+  c.font = `${got ? 800 : 700} 9.5px system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif`;
+  c.textAlign = align; c.textBaseline = 'middle'; c.lineJoin = 'round';
+  c.lineWidth = 3.5; c.strokeStyle = '#f6ecd2'; c.strokeText(text, x, y);
+  c.fillStyle = got ? OUT : '#4a4036'; c.fillText(text, x, y);
 }
 
 // ---------- the garage ----------

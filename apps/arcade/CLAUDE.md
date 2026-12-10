@@ -1801,6 +1801,11 @@ whichever way you go.
   bot reaches the sea on 13-14, decent 11-12, sloppy 5-7; most failed
   trips are wrecks, a few run dry. `node --no-warnings
   scripts/lane-racer-bot.mjs 8 careful,decent,sloppy` prints a balance run.
+- **Road Atlas screen:** each road is drawn in its region's accent
+  (dashed until driven) with a key under the map; town names sit outside
+  the map on a paper halo. The night roads (Neon Strip) are Brightwater to
+  Ashford Cross, Ashford Cross to Glimmerton and Glimmerton to Lighthouse
+  Point.
 - **Regions (`REGIONS`):** Orchard Lanes, Saltflat Highway (few cans),
   Cliff Road (puddles), Pine Pass (ice, logs), The Motorway (four
   lanes, roadworks) and Neon Strip (night, headlights, roadworks). Each has its own
