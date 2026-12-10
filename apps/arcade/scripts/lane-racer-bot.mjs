@@ -13,6 +13,9 @@ export const SKILLS = {
 // (blunder: random swerves per second)
   careful: { think: 0.06, leave: 0.55, slick: 1, can: 1, draft: true, blunder: 0 },
   decent: { think: 0.14, leave: 0.45, slick: 0.85, can: 0.8, draft: true, blunder: 0.01 },
+  // a person: slower to look up, misses some cans and slicks, never slipstreams
+  casual: { think: 0.22, leave: 0.4, slick: 0.6, can: 0.5, draft: false, blunder: 0.02 },
+  slow: { think: 0.4, leave: 0.6, slick: 0.6, can: 0.5, draft: false, blunder: 0 },
   sloppy: { think: 0.3, leave: 0.32, slick: 0.35, can: 0.35, draft: false, blunder: 0.04 },
 };
 

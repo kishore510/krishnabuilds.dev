@@ -32,7 +32,7 @@ export const START_V = 0.55;       // a leg starts at this share of top speed (p
 
 // Fuel is the trip's clock: it burns by the second (a little more at speed,
 // more with the brake on), so pace saves it. Drafting halves the burn.
-export const FUEL = { tank: 100, base: 1.15, speed: 0.6, brake: 1.0, draft: 0.5, can: 22, town: 35, low: 25 };
+export const FUEL = { tank: 100, base: 1.7, speed: 0.6, brake: 1.0, draft: 0.5, can: 22, town: 100, low: 25 };
 
 // a slick (oil, ice, a puddle) is safe below this share of top speed; above it you skid
 export const SLICK = { safe: 0.62, skid: 0.85, slow: 0.86 };
@@ -178,5 +178,5 @@ export const HINTS = {
   works: 'Roadworks: one lane is always open.',
   bump: 'Bumps cost a little speed and fuel, never a dent.',
   night: 'Night: tail lights and hazard lamps show what\'s coming.',
-  town: 'Each town tops up your fuel and fixes a dent.',
+  town: 'Each town fills your tank and mends every dent. Then pick the next road.',
 };

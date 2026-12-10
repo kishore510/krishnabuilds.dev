@@ -144,15 +144,15 @@ test('fuel burns by the second, a can tops it up, and an empty tank coasts to a 
   assert.equal(trip.reason, 'fuel');
 });
 
-test('a town tops up fuel and fixes a dent; Lighthouse Point ends the trip', () => {
+test('a town fills the tank and mends every dent; Lighthouse Point ends the trip', () => {
   const trip = quiet('r1'), leg = trip.leg;
-  trip.fuel = 30; trip.dents = 2;
+  trip.fuel = 30; trip.dents = 1;
   leg.dist = leg.len - 1;
   run(trip, 0.1);
   const e = events(trip, 'arrive')[0];
   assert.equal(e.town, 'haybridge'); assert.equal(trip.town, 'haybridge');
-  assert.ok(trip.fuel > 30 + FUEL.town - 2); assert.equal(trip.dents, 3); assert.equal(e.fixed, 1);
-  assert.ok(e.clean > 0, 'a clean leg pays');
+  assert.equal(trip.fuel, trip.tank); assert.equal(trip.dents, 3); assert.equal(e.fixed, 2); assert.equal(trip.lastStop.fixed, 2); assert.ok(trip.lastStop.fuelAdd > 69);
+  assert.ok(e.clean > 0, 'a leg without a crash pays');
   assert.equal(trip.over, false);
   const end = quiet('r15'); end.leg.dist = end.leg.len - 1; run(end, 0.1);
   assert.ok(end.over && end.won); assert.equal(end.reason, 'arrived'); assert.ok(events(end, 'arrive')[0].fuelBonus > 0);
@@ -218,6 +218,9 @@ test('bots: a careful driver reaches the sea on most routes; a sloppy one rarely
   assert.ok(careful >= 12, `careful ${careful}/16`);
   assert.ok(decent >= 8 && decent <= careful, `decent ${decent}/16`);
   assert.ok(sloppy <= 8 && sloppy < decent, `sloppy ${sloppy}/16`);
+  // a person who reacts slowly and skips the slipstream still gets well past the first towns
+  let legs = 0; for (let i = 0; i < routes.length; i++) legs += drive('slow', 400 + i, routes[i]).route.length;
+  assert.ok(legs / routes.length >= 3.5, `slow driver averages ${(legs / routes.length).toFixed(1)} legs`);
 });
 
 test('a careful trip earns style: near misses, slingshots and clean legs', () => {

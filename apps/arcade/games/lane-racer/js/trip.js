@@ -378,10 +378,11 @@ function arrive(trip) {
     fuelBonus = Math.round(trip.fuel) * POINTS.fuelLeft; trip.score += fuelBonus;
     trip.over = true; trip.won = true; trip.reason = 'arrived';
   } else {
-    fuelAdd = Math.min(FUEL.town, trip.tank - trip.fuel); trip.fuel += fuelAdd;
-    if (trip.dents < trip.maxDents) { trip.dents++; fixed = 1; }
+    // every town fills the tank and mends the car, so each leg is its own fair go
+    fuelAdd = Math.min(trip.tank * FUEL.town / 100, trip.tank - trip.fuel); trip.fuel += fuelAdd;
+    fixed = trip.maxDents - trip.dents; trip.dents = trip.maxDents;
   }
-  trip.score = Math.round(trip.score);
+  trip.score = Math.round(trip.score); trip.lastStop = { fuelAdd, fixed };
   trip.events.push({ type: 'arrive', town: town.id, road: road.id, clean, fuelAdd, fixed, fuelBonus, end: !!town.end });
   if (town.end) trip.events.push({ type: 'over', reason: 'arrived', won: true });
 }
