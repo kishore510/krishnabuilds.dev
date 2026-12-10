@@ -9,8 +9,9 @@
 // way to the next tile along `dir`. Hunters choose a way at each tile by a
 // breadth-first distance map to their target. They only know where Nib is
 // when they see him (a straight clear line within their sight; the
-// warden's only along his lantern), hear a snack, or (the dog) smell a
-// fresh trail. Out of sight they search where he was last seen.
+// warden's only along his lantern) or (the dog) smell a fresh trail. Out
+// of sight they search where he was last seen. A corner feast turns the
+// tables for a few seconds: the hunters run, and a bump pinches a hat.
 import { STEP, COLS, ROWS, TUNE, HUNTERS, BLOCKS, ITEMS, KEEPSAKES, ENCORE_HEAT, HEAT_CAP, CHASE_CAP } from './data.js';
 
 export const DR = [-1, 0, 1, 0], DC = [0, 1, 0, -1];
@@ -105,7 +106,7 @@ function resetActors(n) {
   n.p = { r: sr, c: sc, dir: 3, t: 0, moving: false, want: null, wantT: 0, hidden: false, hideT: 0, exitDir: 0, face: 3 };
   n.hunters = def.hunters.map(([kind, r, c], i) => newHunter(n, kind, r, c, i));
   n.chain = 0; n.chainT = 99; n.invulnT = TUNE.invuln;
-  n.pepperT = 0; n.brollyT = 0; n.bang = null; n.bait = null;
+  n.pepperT = 0; n.brollyT = 0; n.boldT = 0; n.bang = null; n.bait = null;
   n.scent.fill(-99);
 }
 // hunters wait a moment before setting off, the later ones longer
@@ -142,7 +143,7 @@ export function useItem(n) {
 export function pos(a) { return { x: a.c + DC[a.dir] * a.t, y: a.r + DR[a.dir] * a.t }; }
 // the tile an actor is mostly on
 const near = (a) => (a.t > 0.5 ? [a.r + DR[a.dir], a.c + DC[a.dir]] : [a.r, a.c]);
-const harmful = (h) => !['stunned', 'home', 'eat'].includes(h.state);
+const harmful = (h) => !['stunned', 'home', 'eat', 'scared'].includes(h.state);
 export function isHarmful(h) { return h.kind === 'magpie' ? h.state === 'ground' : harmful(h); }
 
 // ---------- sight ----------
@@ -206,6 +207,7 @@ export function step(n, dt = STEP) {
   if (n.invulnT > 0) n.invulnT -= dt;
   if (n.pepperT > 0) n.pepperT -= dt;
   if (n.brollyT > 0) n.brollyT -= dt;
+  if (n.boldT > 0) { n.boldT -= dt; if (n.boldT <= 0) endFeast(n); }
   n.chainT += dt;
   if (n.chainT > TUNE.chainGap && n.chain) { n.chain = 0; }
   stepItems(n, dt);
@@ -258,7 +260,7 @@ function arrive(n) {
     } else {
       const pts = Math.round(TUNE.snack * n.heat / 10) * 10; add(n, pts); n.stats.snacks++;
       n.events.push({ type: 'snack', r: p.r, c: p.c, pts });
-      hear(n, p.r, p.c);
+      feast(n);
     }
     if (!n.keepsakeShown && n.left <= n.total / 2) {
       n.keepsakeShown = true;
@@ -328,14 +330,23 @@ function clearBlock(n) {
 
 function add(n, pts) { n.score += pts; n.blockScore += pts; }
 
-// a crunchy snack: hunters near enough (by path) come to look
-function hear(n, r, c) {
-  const dm = distMap(n, r, c);
+// a corner feast: Nib goes bold, and every hunter on the ground runs
+export function boldTime(n) { return Math.max(TUNE.feastMin, TUNE.feastT / Math.max(1, n.heat)); }
+function feast(n) {
+  n.boldT = boldTime(n); n.pinchChain = 0;
   for (const h of n.hunters) {
-    if (h.kind === 'magpie' || !['patrol', 'search', 'sniff'].includes(h.state)) continue;
-    const d = dm[key(h.r, h.c)];
-    if (d >= 0 && d <= TUNE.hearRange) { setState(h, 'search'); h.lastSeen = huntTile(n, [r, c]); h.camp = false; n.events.push({ type: 'heard', id: h.id }); }
+    if (h.kind === 'magpie') { if (h.state === 'mark' || h.state === 'ground') { h.state = 'leave'; h.stateT = 0.5; } continue; }
+    if (['home', 'wait', 'stunned', 'eat'].includes(h.state)) continue;
+    setState(h, 'scared'); h.lastSeen = null;
+    // turn tail at once
+    if (h.t > 0 && h.moving) { h.r += DR[h.dir]; h.c += DC[h.dir]; h.dir = opp(h.dir); h.t = 1 - h.t; }
   }
+  n.events.push({ type: 'feast', t: n.boldT });
+}
+function endFeast(n) {
+  n.boldT = 0;
+  for (const h of n.hunters) if (h.state === 'scared') setState(h, 'patrol');
+  n.events.push({ type: 'feastEnd' });
 }
 
 // ---------- items on the ground ----------
@@ -378,7 +389,7 @@ function stepBait(n, dt) {
 // ---------- the hunters ----------
 function speedOf(n, h) {
   const def = HUNTERS[h.kind];
-  let s = def.speed[h.state] || def.speed.patrol;
+  let s = h.state === 'scared' ? TUNE.scaredSpeed : def.speed[h.state] || def.speed.patrol;
   s *= n.heat;
   if (h.state === 'chase' || h.state === 'sniff') s = Math.min(s, TUNE.pSpeed * CHASE_CAP);
   return s;
@@ -397,7 +408,7 @@ function stepHunter(n, h, dt) {
   if (h.state === 'eat') return;
 
   // sight
-  const sees = h.state !== 'home' && h.state !== 'pounce' && h.state !== 'bait' && canSee(n, h);
+  const sees = !['home', 'pounce', 'bait', 'scared'].includes(h.state) && canSee(n, h);
   if (sees) {
     h.lastSeen = huntTile(n, near(n.p)); h.lostT = 0;
     if (h.state !== 'chase' && h.state !== 'tired') {
@@ -438,7 +449,7 @@ function stepHunter(n, h, dt) {
 
 function arriveHunter(n, h) {
   const def = HUNTERS[h.kind];
-  if (h.state === 'home' && h.r === h.post[0] && h.c === h.post[1]) { setState(h, 'rest', 1.5); h.lastSeen = null; h.moving = false; }
+  if (h.state === 'home' && h.r === h.post[0] && h.c === h.post[1]) { setState(h, 'rest', Math.max(1.5, n.boldT + 0.5)); h.lastSeen = null; h.moving = false; }
   if (h.state === 'bait' && n.bait && h.r === n.bait.r && h.c === n.bait.c) { setState(h, 'eat'); h.moving = false; n.events.push({ type: 'eat', id: h.id }); }
   if (h.state === 'bait' && !n.bait) setState(h, 'patrol');
   if (h.state === 'search' && !h.searching && h.lastSeen && h.r === h.lastSeen[0] && h.c === h.lastSeen[1]) {
@@ -463,7 +474,7 @@ function decide(n, h) {
   if (!opts.length) { h.moving = false; return; }
   const fwd = opts.filter((d) => d !== opp(h.dir));
   const choices = fwd.length ? fwd : opts;
-  let target = null;
+  let target = null, dir;
   const s = h.state;
   if (s === 'chase') {
     target = near(n.p);
@@ -473,8 +484,14 @@ function decide(n, h) {
   } else if (s === 'home') target = h.post;
   else if (s === 'bait' && n.bait) target = [n.bait.r, n.bait.c];
   else if (s === 'patrol' || s === 'sniff') target = patrolTarget(n, h, choices);
+  else if (s === 'scared') {
+    // run: the way that leaves the most path between it and Nib
+    const [pr, pc] = near(n.p), dm = distMap(n, pr, pc);
+    let best = -1;
+    for (const d of choices) { const v = dm[key(h.r + DR[d], h.c + DC[d])] + n.rand() * 0.5; if (v > best) { best = v; dir = d; } }
+    h.dir = dir; h.moving = true; return;
+  }
   if (target === 'picked') { h.moving = true; return; }
-  let dir;
   if (target) {
     const dm = distMap(n, target[0], target[1]);
     let best = 1e9;
@@ -535,7 +552,7 @@ function stepMagpie(n, h, dt) {
   if (h.state === 'perch') {
     h.x += (h.perch - h.x) * Math.min(1, dt * 3); h.y += (-0.9 - h.y) * Math.min(1, dt * 3);
     if (h.coolT > 0) { h.coolT -= dt; return; }
-    if (h.stateT > 0 || p.hidden || n.invulnT > 0) return;
+    if (h.stateT > 0 || p.hidden || n.invulnT > 0 || n.boldT > 0) return;
     // a spot two tiles ahead of Nib, never in a bin or the gate
     let r = p.r, c = p.c;
     const d = p.moving ? p.dir : p.face;
@@ -568,7 +585,7 @@ function checkContact(n) {
   for (const h of n.hunters) {
     const b = h.kind === 'magpie' ? { x: h.x, y: h.y } : pos(h);
     if (Math.hypot(a.x - b.x, a.y - b.y) >= TUNE.catchDist) continue;
-    if (h.kind !== 'magpie' && h.state === 'stunned') { pinch(n, h); continue; }
+    if (h.kind !== 'magpie' && (h.state === 'stunned' || h.state === 'scared')) { pinch(n, h); continue; }
     if (!isHarmful(h) || n.invulnT > 0) continue;
     if (n.brollyT > 0) {
       n.brollyT = 0; n.invulnT = 1;

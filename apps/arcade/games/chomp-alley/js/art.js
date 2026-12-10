@@ -109,6 +109,18 @@ export function drawPeek(x, y, t, hideT, max) {
 }
 
 // ---------- the hunters ----------
+// each hunter's own colour: its ground ring, its lookout portrait
+export const HUNTER_COLOR = { dog: '#ff9f1c', warden: '#8fd8ff', cat: '#ff6bd6', magpie: '#3fb6c8' };
+// wide, trembling eyes while Nib is bold
+function frightEyes(x, y, dx, dy, r, t) {
+  const j = Math.sin(t * 40) * 0.4;
+  for (const s of [-1, 1]) {
+    const ex = x + s * r * 1.3 * (dy !== 0 ? 1 : 0.75), ey = y;
+    ell(ex, ey, r * 1.35, r * 1.5, '#fff', 1.4);
+    ell(ex + j, ey + 0.3, r * 0.35, r * 0.4, OUT);
+  }
+}
+const frightened = (h) => h.state === 'scared';
 // h: the rules' hunter, plus draw state { x, y, step, t, tail, squash }
 function stunStars(x, y, t) { for (let i = 0; i < 3; i++) { const a = t * 4 + (i * TAU) / 3; star4(x + Math.cos(a) * 9, y + Math.sin(a) * 3.5, 3.6, '#ffe66d', a); } }
 function alertMark(x, y, kind, t) {
@@ -119,7 +131,11 @@ function alertMark(x, y, kind, t) {
   c.restore();
 }
 export function drawHunterMarks(h, x, y, t) {
-  if (h.state === 'stunned') stunStars(x, y - 16, t);
+  if (h.state === 'scared') {
+    for (let i = 0; i < 2; i++) { const p = (t * 1.8 + i / 2) % 1; V.ctx.globalAlpha = 1 - p; ell(x + (i ? 12 : -12), y - 18 + p * 10, 2.4, 3.4, '#9fe3ff', 1.2); }
+    V.ctx.globalAlpha = 1;
+    if (!h.hatless) star4(x, y - 30 + Math.sin(t * 6) * 2, 4 + Math.sin(t * 12), '#ffe66d', t * 3);
+  } else if (h.state === 'stunned') stunStars(x, y - 16, t);
   else if (h.state === 'chase' || h.state === 'crouch') alertMark(x, y - 24, '!', t);
   else if (h.state === 'search' && !h.searching) alertMark(x, y - 22, '?', t);
   else if (h.state === 'search' && h.searching) alertMark(x + Math.sin(t * 3) * 3, y - 22, '?', t);
@@ -155,6 +171,7 @@ export function drawDog(h, d) {
   ell(hx + dx * 7, hy + 2 + dy * 4 + sniff, 2.2, 1.8, OUT);
   if (run || h.state === 'tired') { ell(hx + dx * 5 + 1, hy + 7 + dy * 3, 1.8, 3 + Math.sin(t * 20), '#ff6b8a', 1.2); }
   if (h.state === 'stunned') { for (const s of [-1, 1]) { line(hx + s * 3 - 1.4, hy - 2.4, hx + s * 3 + 1.4, hy + 0.4, 1.6); line(hx + s * 3 + 1.4, hy - 2.4, hx + s * 3 - 1.4, hy + 0.4, 1.6); } }
+  else if (frightened(h)) frightEyes(hx + dx * 1.5, hy - 1 + dy, dx, dy, 1.9, t);
   else eyes(hx + dx * 1.5, hy - 1 + dy, dx, dy, 1.9, t, h.id, null);
   // a red collar with a tag
   c.strokeStyle = '#e63946'; c.lineWidth = 3; c.beginPath(); c.arc(hx - dx * 4, hy + 4 - dy * 3, 5, 0.3, Math.PI - 0.3); c.stroke();
@@ -190,6 +207,7 @@ export function drawWarden(h, d) {
   const hx = dx * 3, hy = dy * 3 - 9;
   ell(hx, hy, 6.5, 6, '#f2c9a0', 2.2);
   if (h.state === 'stunned') { for (const s of [-1, 1]) { line(hx + s * 2.5 - 1.2, hy - 1.6, hx + s * 2.5 + 1.2, hy + 0.6, 1.4); line(hx + s * 2.5 + 1.2, hy - 1.6, hx + s * 2.5 - 1.2, hy + 0.6, 1.4); } }
+  else if (frightened(h)) frightEyes(hx + dx * 1.6, hy - 0.5 + dy, dx, dy, 1.5, t);
   else eyes(hx + dx * 1.6, hy - 0.5 + dy, dx, dy, 1.5, t, h.id + 2, null);
   c.strokeStyle = '#6b4a2a'; c.lineWidth = 2.4; c.beginPath(); c.moveTo(hx - 4 + dx * 2, hy + 3 + dy); c.quadraticCurveTo(hx + dx * 2, hy + 1 + dy, hx + 4 + dx * 2, hy + 3 + dy); c.stroke();
   // a whistle on a cord, and the peaked cap
@@ -199,6 +217,7 @@ export function drawWarden(h, d) {
   c.restore();
 }
 
+const CAT_FUR = '#f3e6cf', CAT_STRIPE = '#d9b98a';
 export function drawCat(h, d) {
   const c = V.ctx, f = h.dir, dx = DX[f], dy = DY[f], t = d.t;
   const crouch = h.state === 'crouch', pounce = h.state === 'pounce';
@@ -213,17 +232,18 @@ export function drawCat(h, d) {
   const ta = d.tail ? d.tail.a : Math.atan2(-dy, -dx);
   c.save(); c.rotate(ta); c.strokeStyle = OUT; c.lineWidth = 6.5; c.lineCap = 'round';
   c.beginPath(); c.moveTo(5, 0); c.quadraticCurveTo(12, Math.sin(t * 3) * 6 + (crouch ? Math.sin(t * 30) * 4 : 0), 16, -4); c.stroke();
-  c.strokeStyle = '#8e8a9e'; c.lineWidth = 3.6; c.stroke(); c.restore();
-  ell(-dx * 2, 1 - dy * 2, 8.5, 7.5, '#8e8a9e', 2.4);
+  c.strokeStyle = CAT_FUR; c.lineWidth = 3.6; c.stroke(); c.restore();
+  ell(-dx * 2, 1 - dy * 2, 8.5, 7.5, CAT_FUR, 2.4);
   // tabby stripes
-  for (let i = -1; i <= 1; i++) line(-dx * 2 + i * 3.5 * (dy ? 1 : 0) - 1.5 * (dx ? 1 : 0), -3 + i * 3.5 * (dx ? 1 : 0), -dx * 2 + i * 3.5 * (dy ? 1 : 0) + 1.5 * (dx ? 1 : 0), 1 + i * 3.5 * (dx ? 1 : 0), 1.6, '#5e5a70');
+  for (let i = -1; i <= 1; i++) line(-dx * 2 + i * 3.5 * (dy ? 1 : 0) - 1.5 * (dx ? 1 : 0), -3 + i * 3.5 * (dx ? 1 : 0), -dx * 2 + i * 3.5 * (dy ? 1 : 0) + 1.5 * (dx ? 1 : 0), 1 + i * 3.5 * (dx ? 1 : 0), 1.6, CAT_STRIPE);
   ell(-dx * 1, 3 - dy, 4, 3, '#f4f0f8');
   const hx = dx * 7, hy = dy * 6 - 5;
-  for (const s of [-1, 1]) poly([[hx + s * 7, hy - 1], [hx + s * 5, hy - 9 + (crouch ? 3 : 0)], [hx + s * 1.5, hy - 4]], '#8e8a9e', 1.8);
-  ell(hx, hy, 7.5, 6.5, '#8e8a9e', 2.4);
+  for (const s of [-1, 1]) poly([[hx + s * 7, hy - 1], [hx + s * 5, hy - 9 + (crouch ? 3 : 0)], [hx + s * 1.5, hy - 4]], CAT_FUR, 1.8);
+  ell(hx, hy, 7.5, 6.5, CAT_FUR, 2.4);
   ell(hx + dx * 3, hy + 2.5 + dy * 2, 3.8, 2.6, '#f4f0f8');
   ell(hx + dx * 5, hy + 1.6 + dy * 3, 1.4, 1, '#ff8fb1');
   if (h.state === 'stunned') { for (const s of [-1, 1]) { line(hx + s * 3 - 1.3, hy - 2.4, hx + s * 3 + 1.3, hy + 0.4, 1.5); line(hx + s * 3 + 1.3, hy - 2.4, hx + s * 3 - 1.3, hy + 0.4, 1.5); } }
+  else if (frightened(h)) frightEyes(hx + dx * 1.6, hy - 1 + dy, dx, dy, 1.7, t);
   else {
     // slit pupils, wide when hunting
     for (const s of [-1, 1]) {
@@ -292,9 +312,14 @@ export function drawItem(kind, x, y, s = 1, t = 0) {
 }
 
 export function drawSnack(kind, x, y, t) {
-  const c = V.ctx, b = Math.sin(t * 4) * 1.2;
-  c.save(); c.translate(x, y + b);
-  glow(0, 0, 13, '#ffe6a0', 0.35);
+  const c = V.ctx, b = Math.sin(t * 4) * 1.2, pu = 0.5 + 0.5 * Math.sin(t * 5);
+  // a corner feast: a gold plate that pulses, with sparkles going round
+  c.save(); c.translate(x, y);
+  glow(0, 0, 20 + pu * 4, '#ffd166', 0.45 + pu * 0.2);
+  ell(0, 5, 11, 4.5, '#fff4d6', 2); ell(0, 4.4, 8, 2.8, '#ffd166');
+  for (let i = 0; i < 3; i++) { const a = t * 2.4 + (i * TAU) / 3; star4(Math.cos(a) * 13, Math.sin(a) * 6 - 2, 2.4 + pu, '#fff7c2', a * 2); }
+  c.restore();
+  c.save(); c.translate(x, y + b - 2); c.scale(1.2, 1.2);
   if (kind === 'fish') {
     poly([[6, 0], [10, -4], [10, 4]], '#7ec8e3', 1.6);
     ell(-1, 0, 7.5, 4.5, '#7ec8e3', 1.8); ell(-5, -1, 1, 1, OUT); line(-1, -3, 1, 3, 1, '#4a8fb0');

@@ -82,7 +82,7 @@ test('Nib moves, remembers a turn, reverses at once, and stops at walls', () => 
   assert.equal(R.tileAt(m.m, m.p.r + R.DR[m.p.dir], m.p.c + R.DC[m.p.dir]) === '#' || !R.canGo(m, m.p.r, m.p.c, m.p.dir, 'p'), true);
 });
 
-test('crumbs score, the munch chain doubles them, a snack is heard', () => {
+test('crumbs score, and the munch chain doubles them', () => {
   const n = empty();
   const left = n.left;
   R.setWant(n, 1); run(n, 1.5);
@@ -142,6 +142,38 @@ test('a banger dazes nearby hunters, and bumping one pinches its hat', () => {
   assert.equal(d.state, 'home'); assert.ok(d.hatless);
   assert.equal(n.score - s0 >= TUNE.pinch[0], true);
   assert.equal(n.phase, 'play', 'not caught');
+});
+
+test('a corner feast makes Nib bold: the hunters run, and a bump pinches a hat', () => {
+  const n = R.newNight({ seed: 5 }); toPlay(n);
+  const d = n.hunters.find((h) => h.kind === 'dog'), w = n.hunters.find((h) => h.kind === 'warden');
+  for (const h of [d, w]) { h.state = 'patrol'; h.stateT = 0; }
+  // walk Nib onto the corner feast at (1, 1) in Fish Row
+  assert.equal(n.crumbs[1 * COLS + 1], 2);
+  n.p.r = 1; n.p.c = 2; n.p.dir = 3; n.p.moving = true; n.p.t = 0.98; n.events.length = 0;
+  R.step(n);
+  assert.ok(n.boldT > 0, 'bold');
+  assert.ok(n.events.some((e) => e.type === 'feast'));
+  assert.equal(d.state, 'scared'); assert.equal(w.state, 'scared');
+  assert.equal(R.isHarmful(d), false);
+  // a scared hunter runs away from Nib
+  d.r = 12; d.c = 6; d.t = 0; d.moving = false; d.dir = 1;
+  n.p.r = 12; n.p.c = 4; n.p.t = 0; n.p.moving = false; n.p.want = null;
+  run(n, 0.3);
+  { const q = R.pos(d); assert.ok(Math.abs(q.x - 4) + Math.abs(q.y - 12) > 2, 'ran further off'); }
+  // a bump pinches the hat and sends it home
+  const s0 = n.score; n.invulnT = 0;
+  d.r = n.p.r; d.c = n.p.c; d.t = 0; d.moving = false;
+  R.step(n);
+  assert.equal(d.state, 'home'); assert.ok(d.hatless); assert.ok(n.score - s0 >= TUNE.pinch[0]);
+  assert.equal(n.phase, 'play');
+  // the feast runs out and they are hunters again
+  run(n, R.boldTime(n) + 0.2, () => n.boldT <= 0);
+  assert.equal(n.boldT <= 0, true);
+  assert.ok(n.events.some((e) => e.type === 'feastEnd'));
+  assert.ok(!n.hunters.some((h) => h.state === 'scared'));
+  // and it never lasts less than feastMin, however hot the Encore
+  n.heat = 1.3; assert.ok(R.boldTime(n) >= TUNE.feastMin);
 });
 
 test('the gate opens when the crumbs are gone, and leads to the next block', () => {

@@ -110,6 +110,8 @@ export const sfx = {
   clear() { if (!AC) return; const t = T() + 0.05; duck(2.2); [0, 4, 7, 12, 7, 12, 16, 19, 24].forEach((s, i) => bell(t + i * 0.08, hz(s + 7), 0.22, i === 8 ? 1 : 0.3, sfxBus, 0.4)); },
   keepsake() { if (!AC) return; const t = T() + 0.05; [0, 4, 7, 11, 14, 19, 23].forEach((s, i) => osc(t + i * 0.05, 'sine', hz(s + 24), 0, 0, 0.13, 0.002, 0.5, sfxBus, { send: 0.5 })); },
   keepsakeShow() { if (!AC) return; const t = T(); for (let i = 0; i < 5; i++) bell(t + i * 0.06, hz(31 + (i % 2) * 5), 0.06, 0.4, sfxBus, 0.6); },
+  feast() { if (!AC) return; const t = T() + 0.02; duck(0.6); [0, 7, 12, 16, 19, 24].forEach((s, i) => osc(t + i * 0.06, 'square', hz(s + 12), 0, 0, 0.13, 0.004, 0.22, sfxBus, { lp: 3200, send: 0.3 })); osc(t, 'sawtooth', 120, 480, 0.35, 0.12, 0.01, 0.35, sfxBus, { lp: 1500 }); },
+  feastEnd() { if (!AC) return; const t = T(); [12, 7, 3].forEach((s, i) => osc(t + i * 0.09, 'triangle', hz(s + 12), 0, 0, 0.14, 0.004, 0.16, sfxBus, { send: 0.2 })); },
   pepper() { if (!AC) return; const t = T(); noise(t, 'bandpass', 2500, 1, 0.5, 0.05, 0.5, sfxBus, 0.2, 5000); osc(t, 'sawtooth', 200, 600, 0.4, 0.08, 0.02, 0.4, sfxBus, { lp: 2000 }); },
   brolly() { if (!AC) return; const t = T(); noise(t, 'bandpass', 1500, 1, 0.5, 0.01, 0.15, sfxBus, 0.2, 400); bell(t + 0.1, hz(19), 0.15, 0.3, sfxBus, 0.3); },
   brollyPop() { if (!AC) return; const t = T(); noise(t, 'lowpass', 4000, 0.7, 1, 0.001, 0.12, sfxBus, 0.3); osc(t, 'sine', 600, 200, 0.1, 0.4, 0.002, 0.12, sfxBus); },

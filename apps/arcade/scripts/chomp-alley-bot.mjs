@@ -113,6 +113,9 @@ export function think(n, sk, rand) {
     if (n.keepsake && n.keepsake.r === r && n.keepsake.c === c) v += 50;
     if (sk.items && !n.pocket && n.items.some((i) => i.r === r && i.c === c)) v += 45;
     if (n.hunters.some((h) => h.state === 'stunned' && h.stunT > nm.d[k] / speed + 0.3 && near(h)[0] === r && near(h)[1] === c)) v += 80;
+    // a corner feast is worth more with hunters about; scared ones are prey
+    if (n.crumbs[k] === 2 && !n.boldT && (closest <= 6 || chased.length)) v += 40;
+    if (n.boldT > nm.d[k] / speed + 0.4 && n.hunters.some((h) => h.state === 'scared' && near(h)[0] === r && near(h)[1] === c)) v += 70;
     if (ch === 'B') v += sk.hide && chased.length && ht[k] < 3 ? 60 : -100;
     v += Math.min(ht[k], 3) * 2; // prefer room
     if (v > best) { best = v; bestK = k; }

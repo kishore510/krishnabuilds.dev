@@ -20,7 +20,6 @@ export const TUNE = {
   catchDist: 0.62,
   invuln: 1.2,          // after a fresh start
   readyT: 1.7, caughtT: 1.5, clearT: 2.6,
-  hearRange: 8,         // a crunchy snack is heard this far (by path)
   scentLife: 6,         // the dog can follow a trail this fresh
   bangFuse: 0.35, bangRadius: 3.6, stunT: 4.2,
   pinch: [200, 400, 800, 1600],
@@ -28,6 +27,8 @@ export const TUNE = {
   brollyT: 10,
   baitRange: 11, baitEat: 3.5,
   itemFirst: 4, itemRespawn: 11,
+  feastT: 7, feastMin: 4.5,   // a corner feast makes Nib bold this long (shorter as the heat rises)
+  scaredSpeed: 3.1,     // bold Nib's hunters run away this fast
   crumb: 10, snack: 100, keepsake: 500, gateBonus: 500, lifeBonus: 300,
   lives: 3, maxLives: 3,
 };
@@ -56,7 +57,7 @@ export const ITEMS = {
 };
 
 // The five blocks of the night, in order. Mazes are 15 x 18: '#' a
-// building, '.' a crumb, 'o' a snack, 'B' a bin (hide in it), 'a'/'b' a
+// building, '.' a crumb, 'o' a corner feast (Nib goes bold), 'B' a bin (hide in it), 'a'/'b' a
 // drainpipe pair, 'G' the gate out (opens when every crumb is eaten).
 export const BLOCKS = [
   { id: 'fish', name: 'Fish Row', note: 'Crates, nets and the yard dog', song: 'fish',
@@ -224,7 +225,7 @@ export const HINTS = {
   warden: 'Mr Pell only sees what his lantern lights.',
   cat: 'Duchess crouches, then pounces in a straight line. Turn a corner.',
   magpie: 'Jinx marks a spot ahead of you, then dives. Do not be there.',
-  snack: 'Snacks are crunchy: hunters nearby hear it.',
+  snack: 'A corner feast! Nib is bold for a few seconds: chase the hunters and bump them to pinch their hats.',
   chain: 'Keep munching without a pause: the chain doubles your crumbs.',
   gate: 'Every crumb gone: the gate is open! Get to the top.',
   pipe: 'Drainpipes: in one side, out the other.',
