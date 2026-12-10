@@ -166,7 +166,7 @@ extra care.
 | Slice Master (`slice-master`) | Keep the knife airborne, slice fruit | Fruit splatter juice, knife skins, stages, sound design | S |
 | Air Hockey (`air-hockey`) | Best of 7 vs CPU | Table themes, puck trails and goal celebrations, CPU personalities, a tournament ladder | S |
 | Hoops (`hoops`) | Flick to shoot | Court themes, crowd and swish sounds, challenges with stars, trick shots | S |
-| Salvo (`salvo`) | Fleet battle vs CPU | Flag: grid-battle classics. Animated sea and ships, shot effects, CPU personalities, campaign of admirals | M |
+| Salvo (`salvo`) | Fleet battle vs CPU | Flag: grid-battle classics. Animated sea and ships, shot effects, CPU personalities, campaign of admirals. Rebuilt upright as a ladder of five admirals with orders (see 2a) | M |
 
 ### Wave 3: puzzles and word games
 
@@ -242,3 +242,4 @@ Or name a game to jump the queue. The long form, if you want to spell it out
 | Hoops (jumped the queue at the owner's request) | 2026-12-10 | #236 | 1.102.0 |
 | Lane Racer (jumped the queue at the owner's request) | 2026-12-10 | #237 | 1.103.0 |
 | Chomp Alley | 2026-12-10 | #238 | 1.104.0 |
+| Salvo | 2026-12-10 | #240 | 1.106.0 |
