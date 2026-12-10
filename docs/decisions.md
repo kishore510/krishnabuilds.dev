@@ -661,3 +661,19 @@ shuffle of the roots so none repeats (about 2,900 fair circles). The clue per
 word went: it can't be written for generated words, and hints now show
 letters. Shaped as one endless road through eight places with a Word Book
 and bonus words, held upright and fullscreen; same multi-file layout as Hoops.
+
+## 2026-12-10 — Arcade: Burrow Bash rebuilt as a day in the garden
+
+Burrow Bash was a DOM page: a flat green box with nine brown ovals, one kind
+of mole, a "+1", beeps, no music, Easy/Hard, a 30 s round, the guide link and
+a per-tab best. The owner asked for it next (wave 2, size S). It is rebuilt
+on a canvas with the same multi-file layout as Hoops, held **upright** (one
+thumb, a 3 x 3 garden) and fullscreen. Shaped apart from the other
+refreshes: **one round is a whole day in a minute**, dawn to the night rush,
+with a best day rather than levels; its own mechanic is **the tunnels** (a
+soil bump runs to the hole a critter will pop from) and **five critters with
+their own rules** (two bonks for Tinhat, leave Prickle alone, Skip hops on,
+Gilt is rare); and the reason to come back is the **Shed**, where turnips
+banked from every round buy mallets and ornaments that appear in the garden
+you play in. No Easy/Hard: the day ramps. Rules in a pure `rules.js` tested
+by `scripts/burrow-bash.test.mjs` and played by `scripts/burrow-bash-bot.mjs`.

@@ -75,7 +75,7 @@ games/star-salvo/            — Star Salvo (canvas vertical shooter, held uprig
 games/castle-hold/           — Castle Hold (canvas siege defence, landscape fullscreen; index.html, style.css and ES modules in js/; see "Castle Hold notes")
 games/trebuchet/             — Trebuchet (canvas turn-based siege tactics, held upright; index.html, style.css and ES modules in js/; see "Trebuchet notes")
 games/fin-dash/              — Fin Dash (canvas one-tap swimmer through five reefs, landscape fullscreen; index.html, style.css and ES modules in js/; see "Fin Dash notes")
-games/burrow-bash/index.html  — Burrow Bash (DOM/CSS game, no canvas)
+games/burrow-bash/            — Burrow Bash (canvas critter-bonking day in a garden, held upright; index.html, style.css and ES modules in js/; see "Burrow Bash notes")
 games/air-hockey/index.html   — Air Hockey (canvas, drag-controlled mallet vs. tunable-difficulty AI)
 games/jungle-runner/         — Jungle Runner (canvas side-scrolling runner, landscape fullscreen; index.html, style.css and ES modules in js/; see "Jungle Runner notes")
 games/koala-climb/            — Koala Climb (canvas one-tree climber, held upright; index.html, style.css and ES modules in js/; see "Koala Climb notes")
@@ -162,7 +162,7 @@ That's the whole process for a new game.
 layout space rather than floating transparently over the game. Any game
 that sizes its play area against `window.innerHeight` — a `<canvas>` via
 `fitCanvas()` (Brick Breaker) or a plain sized `<div>` via an equivalent
-`fitField()` (Burrow Bash) — **must** reserve room for both or they'll
+fit function — **must** reserve room for both or they'll
 encroach on the game on mobile. The embed script publishes both measured
 heights once it's actually in the DOM (it loads after the game's own
 inline script, so the game can't assume these are known at first paint):
@@ -177,8 +177,8 @@ inline script, so the game can't assume these are known at first paint):
   set (and again on resize) — listen for it and re-run your fit function,
   since the real heights aren't known until after your first fit call.
 
-Both `games/brick-breaker/index.html` (canvas) and `games/burrow-bash/index.html`
-(DOM) implement this the same way: a fixed logical size (e.g. 360x480),
+`games/brick-breaker/index.html` (canvas) implements this (Burrow Bash did
+too, as a DOM game, until its rebuild went fullscreen): a fixed logical size (e.g. 360x480),
 a fit function that computes `scale = min(innerWidth/W, availH/H)` and
 sets the play area's pixel width/height from it, and a shared
 `--game-scale` CSS custom property (set on the `#wrap` element) that
@@ -2127,6 +2127,86 @@ opens tile sets as it grows. Plus a daily circle with a streak.
   `beginRoad`, `beginDaily`, `openTitle`, `openBook`, `openStop`,
   `pauseGame`, `resumeGame`, `press`, `fit`. A headless bot can play by
   typing `S.p.c.words` on the keyboard. Nothing in the game uses it.
+
+## Burrow Bash notes
+
+A critter-bonking game in a garden (`games/burrow-bash/`, rebuilt in 1.108.0;
+the July version was a DOM page: a flat green box with nine brown ovals, one
+kind of mole, "+1", beeps, no music, Easy/Hard, a 30 s round, the guide link
+and a per-tab best). Same file layout as Hoops. Original critters, names, art
+and music. Shaped apart from the other refreshes (`docs/arcade-refresh.md`,
+2a): **held upright** (one thumb, and a 3 x 3 garden of holes wants height,
+not width); **one round is a whole day in a minute** (dawn, morning, noon,
+dusk, then the night rush), with a best day and no levels, map or stars;
+its own mechanic is **the tunnels**: every critter is telegraphed by a soil
+bump that runs along a tunnel from a neighbouring hole to the one it will
+pop from, and each critter has its own rule. The reason to come back is the
+**Shed**: every round banks turnips (one per 40 points) for five more mallets
+(each its own look, sound and comic word) and eight **ornaments that appear
+in the garden you play in** and react to the game. No Easy/Hard: the day
+ramps.
+
+- **Files (`js/`):** `data.js` (holes, tunnels, critters, the day, pace,
+  combo tiers, the Shed, hints; pure), `rules.js` (a round: the spawn
+  schedule, each hole's state, bonks, combos, score, `hitTest`; pure, tested
+  by `scripts/burrow-bash.test.mjs`), `audio.js` (synth: a bonk per mallet,
+  pops, clangs, yelps, raspberries, the day's calls, a garden shuffle with
+  layers), `gfx.js`, `fx.js` (adds dirt clods, a flying bucket, fireflies,
+  bees, butterflies), `art.js` (holes and their lips, the soil bump, the five
+  critters with faces and moods, mallets, ornaments, bunting, lanterns),
+  `scenery.js` (the sky through the day; hills and the garden cached once
+  per screen size; the night dimming), `save.js`, `world.js` (runs a round,
+  turns events into sound, pictures and hints; HUD; the title's demo garden),
+  `ui.js` (DOM screens: title, Shed, who's who, pause, settings, result),
+  `main.js` (layout, loop, input, test handle).
+- **Rules (`rules.js`):** `newRound({seed})`, then `step(R, dt)` and
+  `bash(R, i)`, which return events (`tunnel`, `pop`, `hop`, `land`,
+  `escape`, `spared`, `bonk`, `clang`, `ouch`, `stuck`, `whiff`, `early`,
+  `phase`, `end`). A hole is `empty`, `tunnel` (the bump, `TELE` 0.42 s),
+  `up`, `duck`, `bonked` or `hop`. A tap on an empty or ducking hole is a
+  whiff; a tap on a bump, a bonked critter or Skip mid-air does nothing.
+  Bonks within `QUICK` of the pop score half as much again; the combo gives
+  x2 at 5, x3 at 12, x4 at 22; a whiff, an escape or bonking Prickle ends it.
+- **Critters (`CRITTERS`):** Dig (10, one bonk), Tinhat (25, two: the
+  bucket flies off and it stays up a little longer), Prickle (the hedgehog:
+  leave it; a bonk ends the combo and sticks the mallet for `STUN` 0.6 s),
+  Skip (20, hops once to a free neighbouring hole if missed; +10 caught
+  there), Gilt (60, short stay, at most one out). Each part of the day
+  (`DAY`) adds critters to the mix; `PACE` ramps the interval (0.85 to
+  0.44 s, 0.32 s at night), how many are out (2 to 5) and how long they stay,
+  all capped.
+- **Balance (`scripts/burrow-bash-bot.mjs`):** bots with a reaction time,
+  thumb travel, least gap between taps and a chance of bonking Prickle
+  anyway (`node --no-warnings scripts/burrow-bash-bot.mjs 40`): sharp
+  scores about 6,000, good 4,200, fair 2,400, sloppy 1,000. The Shed costs
+  2,950 turnips in all, so a fair player fills it in about fifty rounds and
+  buys something after their first.
+- **Music:** one garden shuffle (`SONGS.day`), faster through the day
+  (108 to 128 bpm, 140 at night, when it turns minor, `SONGS.night`). Kick
+  and bass always; a banjo from the first bonk of a combo; marimba and
+  tambourine at x2; a whistle at x3; a walking bass and doubled hats at x4.
+  Levels measured offline: music peaks about 0.26-0.31, actions 0.4-0.6.
+- **Input:** tap a critter (on `pointerdown`; the target covers the critter
+  and the front of its mound). Keys: Q W E / A S D / Z X C or the number pad
+  for the holes, P / Escape pause, M mute. A phone held sideways gets the
+  turn-it-upright card and pauses.
+- **Layout:** logical width 360, height 600-780 following the screen; the
+  garden frame (540 tall: fence band, lawn with nine holes, the soil strip
+  with the combo and turnips) sits at the bottom, so taller phones get more
+  sky. The score and the day dial sit at the top.
+- **Chrome:** portrait fullscreen like Hoops (`data-fullscreen="portrait"`,
+  `data-guide="off"`); every play button calls `kbEnterFullscreen`; during a
+  round `kbSetChromeHidden(true)` and `body.playing`.
+- **Storage:** `localStorage` `burrowBashSave` (best day, turnips, totals,
+  the mallet in hand, mallets owned, ornaments placed, settings, hints seen;
+  validated by `sanitize` in `save.js`, which carries over the old
+  `burrowBashMuted` session key once; the old per-tab bests counted a
+  different game and are not carried).
+- **Testing:** `node --test scripts/burrow-bash.test.mjs` (in the package's
+  test script). `window.burrowBash` exposes `app`, `S` (`S.R` is the rules'
+  round), `SAVE`, `Rules`, `A`, `V`, `HOLES`, `CRITTERS`, `MALLETS`,
+  `ORNAMENTS`, `begin`, `openTitle`, `openShed`, `showScreen`, `pauseGame`,
+  `resumeGame`, `persist`, `tap`. Nothing in the game uses it.
 
 ## Safari Rescue sanctuary notes
 

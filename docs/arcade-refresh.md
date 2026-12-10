@@ -244,3 +244,4 @@ Or name a game to jump the queue. The long form, if you want to spell it out
 | Chomp Alley | 2026-12-10 | #238 | 1.104.0 |
 | Salvo | 2026-12-10 | #240 | 1.106.0 |
 | Word Circle (jumped the queue at the owner's request) | 2026-12-10 | #241 | 1.107.0 |
+| Burrow Bash (jumped the queue at the owner's request) | 2026-12-10 | #243 | 1.108.0 |
