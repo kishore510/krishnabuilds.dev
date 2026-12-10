@@ -5,7 +5,7 @@
 // BALL_Y and the rim rests at HOOP_Y. The page draws this frame lower on a
 // taller phone (the extra height becomes sky, crowd and scoreboard), so
 // every shot feels the same on every screen.
-export const W = 360, H_MIN = 560, H_MAX = 760;
+export const W = 360, H_MIN = 560, H_MAX = 820;
 export const FRAME_H = 540;           // the physics frame's height
 export const STEP = 1 / 120;          // fixed rules step
 export const GRAVITY = 1500;

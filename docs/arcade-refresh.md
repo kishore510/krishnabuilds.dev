@@ -92,8 +92,11 @@ This applies to every arcade game, new or refreshed, not only this list.
   returns whether it did), and `kbSetChromeHidden(true)` plus
   `body.playing` during play so the guide link, pill and back button never
   cover controls.
-- Portrait games: follow the nav-bar space contract in
-  `apps/arcade/CLAUDE.md`.
+- Portrait games go fullscreen too (owner's rule, 2026-12-10, for the
+  room): `data-fullscreen="portrait"`, `kbEnterFullscreen` from every play
+  button, the stage filling the safe area, and `kbSetChromeHidden(true)`
+  during play, which in portrait also hides the corner back button. Hoops
+  is the example.
 - On-screen controls sit where nothing important is drawn; tap targets 44 px
   or more; nothing relies on hover.
 - **No guide link in the game.** The "Want to build your own? Get the guide"

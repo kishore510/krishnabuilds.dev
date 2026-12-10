@@ -30,6 +30,13 @@ A standing rule from the owner for every game, new or refreshed (details in
 - **No two games alike.** Before picking structure, the reason to come back
   and the signature mechanic, check what the other games already do and
   choose something different.
+- **Fullscreen either way** (owner's rule, 2026-12-10). Portrait games go
+  fullscreen too, for the room: `data-fullscreen="portrait"` on the embed
+  (or `"landscape"`), `kbEnterFullscreen` from every button that starts a
+  play, and the stage filling the safe area instead of sitting under the
+  nav bar. Hoops is the portrait example. The portrait games refreshed
+  before this rule (Star Salvo, Trebuchet, Koala Climb, Plot Defender,
+  Shard Rush) still use the nav bar until they are brought in line.
 
 ## Commands
 
@@ -1717,7 +1724,12 @@ ever).
 - **Input:** a swipe anywhere (pointerdown, pointerup): the aim shows a
   dotted start of the arc and a strength bar. Keys: P / Escape pause, M
   mute. A phone held sideways gets the turn-it-upright card and pauses.
-  During play `kbSetChromeHidden(true)` and `body.playing`.
+- **Chrome:** portrait fullscreen (`data-fullscreen="portrait"`,
+  `data-guide="off"`): no nav bar, `#wrap` fills the safe area and the
+  stage is fitted to it (height 560-820 following the screen's shape).
+  Every play button calls `kbEnterFullscreen`, which locks portrait on
+  Android. During play `kbSetChromeHidden(true)` hides the site pill and
+  the corner back button too; the way out is Pause, then Leave.
 - **Storage:** `localStorage` `hoopsSave` (best per court, courts open,
   stickers, totals, last court, settings, hints seen; validated in
   `save.js`, which carries over the old `hoopsMuted` session key once; the

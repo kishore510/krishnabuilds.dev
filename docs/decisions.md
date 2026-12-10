@@ -618,3 +618,13 @@ to come back. The time bonuses are gone: sixty seconds is sixty seconds.
 Same multi-file layout as Koala Climb (no build step), with the rules in a
 pure `shot.js` tested by `scripts/hoops.test.mjs` and played by
 `scripts/hoops-bot.mjs`.
+
+## 2026-12-10 — Arcade: portrait games go fullscreen too
+
+The owner wants every game to use the whole screen, portrait ones
+included, for the room. `game-embed.js` gains `data-fullscreen="portrait"`:
+the same no-navbar mode as landscape, locking portrait instead, and in
+portrait `kbSetChromeHidden(true)` also hides the corner back button, which
+would otherwise sit on the play area (the pause menu leads back to the
+title, where it shows again). Hoops is the first. The portrait games
+refreshed earlier keep the nav bar until each is brought in line.

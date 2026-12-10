@@ -26,6 +26,9 @@ export function setPlayUI(on) {
   window.kbSetChromeHidden?.(on);
   if (!on) { $('hint').classList.remove('show'); $('toast').classList.remove('show'); }
 }
+// portrait fullscreen (owner's rule: every game takes the whole screen);
+// must run inside the click, before anything async
+function goFullscreen() { if (!document.fullscreenElement) window.kbEnterFullscreen?.(document.documentElement); }
 function menuMusic() { A.initAudio(); A.crowdOff(); if (A.getSongMode() !== 'menu') A.startSong('title', 'menu'); }
 
 function sticker(cv, id, owned) {
@@ -46,7 +49,7 @@ export function openTitle() {
   $('cardBtn').querySelector('small').textContent = `${stickerCount()}/${STICKERS.length}`;
   $('courtsBtn').querySelector('small').textContent = `${SAVE.open}/${COURTS.length} open`;
 }
-$('playBtn').addEventListener('click', () => { A.initAudio(); wipe(() => begin(SAVE.ci)); });
+$('playBtn').addEventListener('click', () => { goFullscreen(); A.initAudio(); wipe(() => begin(SAVE.ci)); });
 $('courtsBtn').addEventListener('click', () => { menuMusic(); A.sfx.ui(); openCourts(); });
 $('cardBtn').addEventListener('click', () => { menuMusic(); A.sfx.ui(); openCard('title'); });
 $('settingsBtn').addEventListener('click', () => { menuMusic(); buildSliders($('settings').querySelector('.sliders')); showScreen('settings'); });
@@ -73,7 +76,7 @@ export function openCourts() {
 }
 $('courtList').addEventListener('click', (e) => {
   const b = e.target.closest('.court'); if (!b || b.disabled) return;
-  const ci = +b.dataset.ci; SAVE.ci = ci; persist(); A.initAudio(); wipe(() => begin(ci));
+  const ci = +b.dataset.ci; SAVE.ci = ci; persist(); goFullscreen(); A.initAudio(); wipe(() => begin(ci));
 });
 $('courtsBack').addEventListener('click', () => { A.sfx.ui(); openTitle(); });
 
@@ -128,7 +131,7 @@ function endGame(g) {
   showScreen('result');
   void TIME;
 }
-$('resAgain').addEventListener('click', () => { A.initAudio(); wipe(() => begin(app.ci)); });
-$('resNext').addEventListener('click', () => { SAVE.ci = app.ci + 1; persist(); A.initAudio(); wipe(() => begin(SAVE.ci)); });
+$('resAgain').addEventListener('click', () => { goFullscreen(); A.initAudio(); wipe(() => begin(app.ci)); });
+$('resNext').addEventListener('click', () => { SAVE.ci = app.ci + 1; persist(); goFullscreen(); A.initAudio(); wipe(() => begin(SAVE.ci)); });
 $('resCourts').addEventListener('click', () => { A.sfx.ui(); S.g = null; menuMusic(); setPlayUI(false); openCourts(); });
 $('resCard').addEventListener('click', () => { A.sfx.ui(); openCard('result'); });

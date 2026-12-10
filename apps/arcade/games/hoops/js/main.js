@@ -18,7 +18,7 @@ A.setVolumes(SAVE.music, SAVE.sfx); A.setMuted(SAVE.muted);
 let SCALE = 1, DPR = 1;
 
 function fit() {
-  const aw = window.innerWidth, ah = window.innerHeight - (window.kbNavbarHeight || 0) - (window.kbBottomReserve || 0);
+  const wrap = $('wrap'), aw = wrap.clientWidth || window.innerWidth, ah = wrap.clientHeight || window.innerHeight;
   // the height follows the screen's shape, so tall phones aren't letterboxed
   const H = Math.round(Math.max(H_MIN, Math.min(H_MAX, (W * ah) / aw)));
   if (!(app.screen === 'play' || app.screen === 'pause')) { V.H = H; V.oy = H - FRAME_H; }

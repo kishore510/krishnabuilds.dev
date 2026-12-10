@@ -12,10 +12,13 @@
 //   data-guide      - set to "off" to leave the guide link out entirely (the
 //     landing page already has it). Refreshed and new games use this and
 //     drop data-coffee-url; see docs/arcade-refresh.md.
-//   data-fullscreen - set to "landscape" to opt a game into fullscreen mode:
-//     no navbar at all (replaced by a small floating circular back button,
-//     top-left), and kbNavbarHeight/kbBottomReserve both report ~0. Pair
-//     with window.kbEnterFullscreen(el) / window.kbExitFullscreen() below.
+//   data-fullscreen - set to "landscape" or "portrait" to opt a game into
+//     fullscreen mode: no navbar at all (replaced by a small floating
+//     circular back button, bottom-left), and kbNavbarHeight/kbBottomReserve
+//     both report 0. Pair with window.kbEnterFullscreen(el) /
+//     window.kbExitFullscreen() below; the value is the orientation they
+//     lock. Every refreshed game uses one or the other (owner's rule,
+//     2026-12-10: portrait games go fullscreen too, for the room).
 //
 // The nav bar (top) and support link (bottom) take real screen space
 // rather than floating over the game, so games that size a canvas to the
@@ -33,7 +36,7 @@
 // Fullscreen mode also exposes:
 //   window.kbEnterFullscreen(el) - call from inside a user-gesture click
 //     handler (e.g. a Start button), before doing anything async. Requests
-//     fullscreen on `el` and tries to lock landscape orientation. Both are
+//     fullscreen on `el` and tries to lock the game's orientation. Both are
 //     feature-detected and silently no-op where unsupported (iOS Safari
 //     has no Fullscreen API at all - the game just runs as normal there).
 //     Returns a promise of whether landscape got locked (the lock waits
@@ -48,12 +51,16 @@
 //     site-links pill (never the back button or navbar); false shows them
 //     again. Nothing changes unless a game calls it, and it doesn't change
 //     kbBottomReserve. Dojo Duel calls it to clear the floor during a fight.
+//     In portrait fullscreen it also hides the corner back button, which
+//     would otherwise sit on the play area (the game's pause menu leads
+//     back to its title, where the button shows again).
 
 (function () {
   const script = document.currentScript;
   const gamesUrl = (script && script.dataset.gamesUrl) || '../../';
   const coffeeUrl = (script && script.dataset.coffeeUrl) || 'https://kishorecraft88.gumroad.com/l/abuoox';
-  const fullscreenMode = !!(script && script.dataset.fullscreen === 'landscape');
+  const fsOrient = script && ['landscape', 'portrait'].includes(script.dataset.fullscreen) ? script.dataset.fullscreen : null;
+  const fullscreenMode = !!fsOrient;
   const guideOff = !!(script && script.dataset.guide === 'off');
 
   // The landscape lock is only allowed once fullscreen is actually on, so it
@@ -61,7 +68,7 @@
   // (always false on iOS Safari, which has neither).
   window.kbEnterFullscreen = function (el) {
     const lock = () => {
-      try { return screen.orientation?.lock?.('landscape').then(() => true, () => false) || Promise.resolve(false); } catch (e) { return Promise.resolve(false); }
+      try { return screen.orientation?.lock?.(fsOrient || 'landscape').then(() => true, () => false) || Promise.resolve(false); } catch (e) { return Promise.resolve(false); }
     };
     try {
       if (document.fullscreenElement) return lock();
@@ -199,10 +206,10 @@
   document.head.appendChild(style);
 
   const arrowSvg = '<svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3L4 8l6 5"/></svg>';
-  let navbar = null;
+  let navbar = null, fsBack = null;
 
   if (fullscreenMode) {
-    const fsBack = document.createElement('a');
+    fsBack = document.createElement('a');
     fsBack.href = gamesUrl;
     fsBack.className = 'kb-fs-back';
     fsBack.innerHTML = arrowSvg;
@@ -241,6 +248,7 @@
   window.kbSetChromeHidden = function (hidden) {
     chromeHidden = !!hidden;
     if (coffee) coffee.style.visibility = chromeHidden ? 'hidden' : '';
+    if (fsBack && fsOrient === 'portrait') fsBack.style.display = chromeHidden ? 'none' : '';
     window.kbSiteLinks?.setHidden?.(chromeHidden);
   };
 
