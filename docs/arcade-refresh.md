@@ -236,3 +236,4 @@ Or name a game to jump the queue. The long form, if you want to spell it out
 | Regatta (jumped the queue at the owner's request) | 2026-12-05 | #226 | 1.97.0 |
 | Plot Defender | 2026-12-05 | #227 | 1.98.0 |
 | Shard Rush (jumped the queue at the owner's request) | 2026-12-05 | #228 | 1.99.0 |
+| Hoops (jumped the queue at the owner's request) | 2026-12-10 | #PR | 1.102.0 |
