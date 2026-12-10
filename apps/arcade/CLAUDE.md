@@ -76,6 +76,7 @@ games/castle-hold/           — Castle Hold (canvas siege defence, landscape fu
 games/trebuchet/             — Trebuchet (canvas turn-based siege tactics, held upright; index.html, style.css and ES modules in js/; see "Trebuchet notes")
 games/fin-dash/              — Fin Dash (canvas one-tap swimmer through five reefs, landscape fullscreen; index.html, style.css and ES modules in js/; see "Fin Dash notes")
 games/burrow-bash/            — Burrow Bash (canvas critter-bonking day in a garden, held upright; index.html, style.css and ES modules in js/; see "Burrow Bash notes")
+games/garden-snake/           — Garden Snake (canvas caterpillar's life in a raised bed, held upright; index.html, style.css and ES modules in js/; see "Garden Snake notes")
 games/air-hockey/index.html   — Air Hockey (canvas, drag-controlled mallet vs. tunable-difficulty AI)
 games/jungle-runner/         — Jungle Runner (canvas side-scrolling runner, landscape fullscreen; index.html, style.css and ES modules in js/; see "Jungle Runner notes")
 games/koala-climb/            — Koala Climb (canvas one-tree climber, held upright; index.html, style.css and ES modules in js/; see "Koala Climb notes")
@@ -2207,6 +2208,93 @@ ramps.
   round), `SAVE`, `Rules`, `A`, `V`, `HOLES`, `CRITTERS`, `MALLETS`,
   `ORNAMENTS`, `begin`, `openTitle`, `openShed`, `showScreen`, `pauseGame`,
   `resumeGame`, `persist`, `tap`. Nothing in the game uses it.
+
+## Garden Snake notes
+
+A caterpillar's life in a raised bed (`games/garden-snake/`, rebuilt in
+1.109.0; the July version was a flat brown 360x540 box under the nav bar:
+three green dots, one kind of leaf, Easy/Hard, beeps, no music, a per-tab
+best, the guide link, and "Munched itself!" even after hitting the wall).
+Same file layout as Hoops and Burrow Bash. Flag: snake classics; the art,
+names and music are its own, and the shape is far from them. Shaped apart
+from the other refreshes (`docs/arcade-refresh.md`, 2a): **held upright**
+(a tall bed of 15 x 21 cells, one thumb swipes); **one run is one life**:
+hatch, eat, molt through five instars (skins), then crawl onto a twig to
+pupate, with no levels, map or stars; it ends early at the fence, in a knot
+or in the robin's beak. Its own mechanics: **you become what you eat** (the
+plant eaten at least half the time decides the butterfly: real British
+food-plant pairs; a mixed diet makes the Angle Shades moth), **the robin**
+(a telegraphed shadow; under it the head ends the life, the body loses its
+tail) and **the twig** as an exit you choose: pupate early and safe, or
+stay out for bigger wings. The reason to come back is **the Meadow**: ten
+to raise, the best wingspan of each, and each new kind of butterfly opens a
+new plant to lay an egg on (the egg's plant always has a leaf out). No
+Easy/Hard: the instars ramp.
+
+- **Files (`js/`):** `data.js` (the bed, instars, plants and butterflies,
+  wings, the robin, hints; pure), `rules.js` (a life: steering with a
+  two-turn queue, leaves, molts, the twig, the robin, the outcome; pure,
+  tested by `scripts/garden-snake.test.mjs`), `audio.js` (synth: munches
+  pitched by plant, molts, the robin's chirp and peck, the chrysalis and the
+  butterfly; a garden waltz with layers), `gfx.js`, `fx.js` (adds leaf
+  crumbs, feathers, bees), `art.js` (nine leaves that wilt, the caterpillar
+  with its egg's skin, spots and spines richer each instar, ten butterflies
+  from above, the robin, the twig, the chrysalis), `scenery.js` (a sky and
+  tint per instar, dawn to evening; the hedge and the bed cached once per
+  scale), `save.js`, `world.js` (runs a life, turns events into sound,
+  pictures and hints; HUD; the pupation scene; the title's garden with your
+  butterflies over it), `ui.js` (DOM screens: title with the egg picker,
+  Meadow, pause, settings, result), `main.js` (layout, loop, input, test
+  handle).
+- **Rules (`rules.js`):** `newLife({seed, plant, open})`, then `turn(R, x,
+  y)` and `step(R, dt)`, which return events (`sprout`, `wilt`, `eat`,
+  `molt`, `twig`, `shadow`, `peck`, `flyoff`, `pupate`, `end`). A life
+  waits, still, for the first swipe. Molts at 6, 13, 21 and 30 leaves, each
+  a little faster (0.19 to 0.126 s a cell, capped); the twig comes with the
+  4th instar on an edge cell away from the head. Leaves last 15 s (brown
+  over the last 4), and a leaf eaten within 3.5 s of sprouting scores half
+  as much again; cabbage grows two. Leaves never sprout within a cell of the
+  head. Pupating scores 10 a segment plus 200 for a butterfly; wings are
+  Small, Fine from 28 segments, Grand from 36.
+- **The robin (`ROBIN`):** from the 3rd instar, every 9-12 s (6-8 s by the
+  5th). Its 3 x 3 shadow centres on a body segment at least three cells from
+  the head and shows for 1.6 s; then the head under it ends the life, or the
+  first segment under it and everything behind is pecked off (it always
+  leaves three).
+- **Balance (`scripts/garden-snake-bot.mjs`):** BFS bots that avoid
+  trapping themselves (`node --no-warnings scripts/garden-snake-bot.mjs 40`):
+  sharp holds out for Grand wings (about 100 s a life, seven pecks), good
+  for Fine (about 45 s), fair pupates at once and sometimes misses the
+  robin, sloppy is greedy, ignores the robin and turns late (a moth or the
+  fence half the time). Tests check a careful bot raises its butterfly and a
+  sloppy one often does not.
+- **Music:** a 3/4 garden waltz (`SONGS.garden`), 94 bpm plus 4 each instar.
+  Bass and a brush always; harp from the 2nd instar; glockenspiel from the
+  3rd; flute from the 4th; strings and a shaker at the 5th. The robin's
+  shadow muffles it. Levels measured offline: music peaks about 0.21-0.26,
+  actions 0.36-0.77.
+- **Input:** swipe anywhere; a turn fires as soon as the thumb has moved
+  16 px (scaled), and one swipe can carry on into the next turn. Arrow keys
+  or WASD; P / Escape pause, M mute; a tap skips the end of the pupation
+  scene. A phone held sideways gets the turn-it-upright card and pauses.
+- **Layout:** logical width 360, height 600-780 following the screen; the
+  frame (540 tall: the bed and the strip under it with the diet bar, length
+  and wings) sits at the bottom, so taller phones get more sky and hedge.
+  The score and the five skin pips sit at the top.
+- **Chrome:** portrait fullscreen like Hoops (`data-fullscreen="portrait"`,
+  `data-guide="off"`); every play button calls `kbEnterFullscreen`; during a
+  life `kbSetChromeHidden(true)` and `body.playing`.
+- **Storage:** `localStorage` `gardenSnakeSave` (best, lives, pupae, leaves,
+  each butterfly raised with its count and best wings, the last twelve for
+  the title's garden, the egg's plant, settings, hints seen; validated by
+  `sanitize` in `save.js`, which carries over the old `gardenSnakeMuted`
+  session key once; the old per-tab bests scored a different game and are
+  not carried).
+- **Testing:** `node --test scripts/garden-snake.test.mjs` (in the package's
+  test script). `window.gardenSnake` exposes `app`, `S` (`S.R` is the
+  rules' life), `SAVE`, `Rules`, `A`, `V`, `PLANTS`, `BUGS`, `begin`,
+  `openTitle`, `openMeadow`, `showScreen`, `pauseGame`, `resumeGame`,
+  `persist`, `steer`, `update`. Nothing in the game uses it.
 
 ## Safari Rescue sanctuary notes
 
