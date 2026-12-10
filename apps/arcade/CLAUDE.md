@@ -85,7 +85,7 @@ games/shard-rush/             — Shard Rush (canvas match-3 that lights stained
 games/hoops/                  — Hoops (canvas flick-to-shoot street tour of five courts, held upright; index.html, style.css and ES modules in js/; see "Hoops notes")
 games/brick-breaker/index.html — Brick Breaker (canvas, drag-steered paddle, classic 3-lives breakout)
 games/safari-rescue/          — Safari Rescue (canvas wildlife sanctuary sim with rescue missions, landscape fullscreen; index.html, style.css and ES modules in js/; see "Safari Rescue sanctuary notes")
-games/lane-racer/index.html   — Lane Racer (canvas, lane-changing traffic/potholes/roadblocks dodge with fuel management)
+games/lane-racer/             — Lane Racer (canvas road trip across a five-leg atlas, held upright; index.html, style.css and ES modules in js/; see "Lane Racer notes")
 games/globe-quiz/index.html   — Globe Quiz (DOM, timed multiple-choice trivia: capitals/flags, no Easy/Hard — see note below)
 games/fuseblock/index.html    — Fuseblock (canvas, bomb-placement grid arena: 5 bot tiers, roguelike level progression, power-ups)
 games/mosaica/index.html      — Mosaica (canvas, drag-to-column/rotate tetromino stacker, ceramic-tile visual theme; Phase 1 core loop only)
@@ -1739,6 +1739,95 @@ ever).
   `SAVE`, `R`, `A`, `COURTS`, `STICKERS`, `begin`, `openTitle`,
   `openCourts`, `openCard`, `pauseGame`, `resumeGame`, `persist`. Nothing in
   the game uses it.
+
+## Lane Racer notes
+
+A lane-changing road trip (`games/lane-racer/`, rebuilt in 1.103.0; the July
+version was a letterboxed one-screen traffic dodge with Easy/Hard, beeps and a
+per-tab best). It jumped the refresh queue at the owner's request. Same file
+layout as Hoops. Original towns, cars, names, art and music. Shaped apart
+from the other refreshes (`docs/arcade-refresh.md`, 2a): **held upright**
+(the height is look-ahead, and one thumb taps the halves); **one road trip
+across a Road Atlas**, not a level map with stars: ten towns in six layers
+from Millbrook to Lighthouse Point, sixteen roads, and at each town you pick
+one of two roads (sixteen routes, five legs each). **Fuel is the trip's
+clock**: it burns by the second, cans and towns top it up. Its own mechanics
+are the **slipstream** (sit behind a car until the meter fills, then pull
+out to slingshot) and **near misses** building a style chain (x2 from 3,
+up to x4). The reasons to come back are the atlas (roads driven, nine
+postcards, one per town) and six cars with traits opened by postcards (no
+currency), plus a best trip score. No Easy/Hard: later legs are faster
+whichever way you go.
+
+- **Files (`js/`):** `data.js` (every table, pure), `trip.js` (the rules:
+  legs, speed, steering, spawning, fairness, slicks, bumps, cans, crashes,
+  the slipstream, near misses, fuel, towns; pure, tested by
+  `scripts/lane-racer.test.mjs`), `audio.js` (synth, a geared engine, sfx,
+  a song per region with layers), `gfx.js`, `art.js` (the car rig with
+  roll, steer, squash, brake lights, blinkers, dents and boost flames; slow
+  vehicles, roadworks, slicks, bumps, cans, the town gate, postcards),
+  `scenery.js` (a cached road tile per region, roadside props, night with
+  headlight cones), `fx.js`, `save.js`, `world.js` (runs a leg, turns
+  events into sound, pictures, toasts and hints; HUD with the fuel bar,
+  dents, style pill, progress, and the brake pedal with its speedo),
+  `ui.js` (DOM screens: title, town with the road choice, atlas, garage,
+  pause, settings, result), `main.js` (layout, loop, input, test handle).
+- **Rules (`trip.js`):** fixed 1/120 s step. `newTrip({car, seed})`, then
+  `startLeg(trip, roadId)` (one of `choices(trip)`), `steer(trip, -1|1)`,
+  `setBrake(trip, on)`, `step(trip)`; read and clear `trip.events`. Road
+  space: an item's `d` is px ahead of your car; it closes at your speed
+  minus its `v`. The tier is the town's layer (`TIERS`: vMax, vMin, accel,
+  traffic speeds, gaps, `react`); points per metre are the region's `mult`
+  plus 15% a tier (`legMult`). Slicks skid you (no steering, slower) above
+  `SLICK.safe` of vMax, marked on the speedo; bumps slow you and cost a
+  little fuel but never dent. A crash costs a dent, `CRASH.invuln` of grace
+  and the chain; no dents left is a wreck. A town gives `FUEL.town` and
+  fixes one dent; an empty tank coasts to a stop.
+- **Fairness:** slow vehicles always drive at vMin + `SLOW_OVER`, so the
+  brake answers anything that moves. Only things the brake can't answer
+  (roadworks, stopped or queued vehicles: `unbrakeable`) count for the
+  backstop: if every lane holds one arriving within `react` x
+  `FAIR.horizon`, the furthest gives way. Traffic queues behind roadworks
+  with hazards on; merging cars blink for `MERGE.warn` s and only move into
+  a clear lane, never the last open one. Everything spawns at `SPAWN_D`,
+  beyond the top of the tallest screen. The tests drive 16 routes and check
+  every step.
+- **Balance (`scripts/lane-racer-bot.mjs`):** `careful`, `decent` and
+  `sloppy` drivers (think time, lane-leaving distance, slick and can
+  handling, slipstream use, blunders a second). On the 16 routes a careful
+  bot reaches the sea on 13-14, decent 11-12, sloppy 5-7; most failed
+  trips are wrecks, a few run dry. `node --no-warnings
+  scripts/lane-racer-bot.mjs 8 careful,decent,sloppy` prints a balance run.
+- **Regions (`REGIONS`):** Orchard Lanes, Saltflat Highway (few cans),
+  Cliff Road (puddles), Pine Pass (ice, logs), The Motorway (four
+  lanes, roadworks) and Neon Strip (night, headlights, roadworks). Each has its own
+  palette, props, weather, slow vehicle and song.
+- **Cars (`CARS`):** Pip (all-round), Buggy (shrugs off bumps), Camper
+  (bigger tank, slower lane changes), Roadster (faster, thirstier), Estate
+  (four dents), Comet (fills the slipstream faster, longer slingshot),
+  opened at 1, 3, 5, 7 and 9 postcards.
+- **Music:** a song per region (plus the title and town): kick and bass
+  always, hats above 60% speed, keys above 85%, the lead while boosting or
+  at style x2+; a low-pass on the music opens with speed. The engine is a
+  geared synth that follows speed.
+- **Input:** tap the left or right half to change lane; hold the pedal
+  strip along the bottom (`PEDAL_H`) to brake, with another finger free to
+  steer. Keys Left / A, Right / D, Down / S / Space brake, P / Escape
+  pause, M mute. A phone held sideways gets the turn-it-upright card and
+  pauses.
+- **Chrome:** portrait fullscreen like Hoops (`data-fullscreen="portrait"`,
+  `data-guide="off"`); every play button calls `kbEnterFullscreen`; during
+  a leg `kbSetChromeHidden(true)` and `body.playing`.
+- **Storage:** `localStorage` `laneRacerSave` (best score and route, trips,
+  arrivals, roads driven, towns reached, chosen car, totals, settings,
+  hints seen; validated in `save.js`, which carries over the old
+  `laneRacerMuted` session key once; the old per-tab best scored
+  differently and is not carried).
+- **Testing:** `node --test scripts/lane-racer.test.mjs` (in the package's
+  test script). `window.laneRacer` exposes `app`, `S`, `SAVE`, `R`, `A`,
+  `CARS`, `TOWNS`, `ROADS`, `REGIONS`, `persist`, `beginTrip`, `openTown`,
+  `openAtlas`, `openGarage`, `openTitle`, `endTrip`, `pauseGame`,
+  `resumeGame`, `carDef`. Nothing in the game uses it.
 
 ## Safari Rescue sanctuary notes
 
