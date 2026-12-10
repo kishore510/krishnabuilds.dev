@@ -30,6 +30,13 @@ A standing rule from the owner for every game, new or refreshed (details in
 - **No two games alike.** Before picking structure, the reason to come back
   and the signature mechanic, check what the other games already do and
   choose something different.
+- **Fullscreen either way** (owner's rule, 2026-12-10). Portrait games go
+  fullscreen too, for the room: `data-fullscreen="portrait"` on the embed
+  (or `"landscape"`), `kbEnterFullscreen` from every button that starts a
+  play, and the stage filling the safe area instead of sitting under the
+  nav bar. Hoops is the portrait example. The portrait games refreshed
+  before this rule (Star Salvo, Trebuchet, Koala Climb, Plot Defender,
+  Shard Rush) still use the nav bar until they are brought in line.
 
 ## Commands
 
@@ -75,6 +82,7 @@ games/koala-climb/            — Koala Climb (canvas one-tree climber, held upr
 games/regatta/                — Regatta (canvas sailing race against three rivals, landscape fullscreen; index.html, style.css and ES modules in js/; see "Regatta notes")
 games/plot-defender/          — Plot Defender (canvas garden tower defence, held upright; index.html, style.css and ES modules in js/; see "Plot Defender notes")
 games/shard-rush/             — Shard Rush (canvas match-3 that lights stained-glass windows, held upright; index.html, style.css and ES modules in js/; see "Shard Rush notes")
+games/hoops/                  — Hoops (canvas flick-to-shoot street tour of five courts, held upright; index.html, style.css and ES modules in js/; see "Hoops notes")
 games/brick-breaker/index.html — Brick Breaker (canvas, drag-steered paddle, classic 3-lives breakout)
 games/safari-rescue/          — Safari Rescue (canvas wildlife sanctuary sim with rescue missions, landscape fullscreen; index.html, style.css and ES modules in js/; see "Safari Rescue sanctuary notes")
 games/lane-racer/index.html   — Lane Racer (canvas, lane-changing traffic/potholes/roadblocks dodge with fuel management)
@@ -1651,6 +1659,86 @@ play. **Rush** keeps the old score chase as a 75 s mode.
   `pauseGame`, `resumeGame`; the bot module also loads in the page
   (`import('/scripts/shard-rush-bot.mjs')`) for screenshots. Nothing in the
   game uses it.
+
+## Hoops notes
+
+A flick-to-shoot basketball game (`games/hoops/`, rebuilt in 1.102.0; the
+July version was one 60 s shootaround on a flat teal box with time bonuses,
+thin beeps, no music and a per-tab best). It jumped the refresh queue at the
+owner's request. Same file layout as Koala Climb. Original courts, crowd,
+names, art and music. Shaped apart from the other refreshes
+(`docs/arcade-refresh.md`, 2a): **held upright** (one thumb, and the arc
+needs height); **a street tour of five courts opened by score keys**, not a
+map with stars; **around the world**: five spots across the floor, a make
+moves you on (back and forth), corners are worth 3; **the Call** is its own
+mechanic: a chalkboard names a trick and you have three shots to land it;
+the reason to come back is the **Trick Card** (twelve stickers, won once,
+on any court) and a best per court. No Easy/Hard: the courts ramp. No time
+bonuses: a shootaround is sixty seconds (they let a good player go on for
+ever).
+
+- **Files (`js/`):** `data.js` (every tuning table, pure), `shot.js` (the
+  rules: the flick, the ball, rim and board, scoring, streaks, calls, the
+  buzzer, the hoop's motion and the wind; pure, tested by
+  `scripts/hoops.test.mjs`), `audio.js` (synth, ball/rim/net sounds, the
+  crowd murmur, cheers, groans and oohs, a groove per court with layers),
+  `gfx.js`, `fx.js`, `scenery.js` (each court's backdrop cached once per
+  screen height; the wind flag), `art.js` (ball, stand, board, rim, a net
+  that kicks, the crowd with cheer and ooh poses, sticker badges, the call
+  board), `save.js`, `world.js` (runs a shootaround, turns events into
+  sound, pictures and hints; HUD; the title's demo court), `ui.js` (DOM
+  screens), `main.js` (layout, loop, input, test handle).
+- **Physics (`shot.js`):** fixed 1/120 s step, a fixed frame (360 wide,
+  ball at `BALL_Y` 472, rim at `HOOP_Y` 220) that the page draws lower on
+  taller phones, so every shot is the same on every screen. Front-on 2D:
+  the rim is two round points with open air between them; the board is
+  solid only outside the rim's opening (`BOARD.corridor`); collisions only
+  on the way down; a basket is a downward crossing of the rim line inside
+  the gap. A flick's upward length is a power ratio (`FLICK.ref` px = 1.0,
+  clamped 0.65-1.5) applied through a square root so the rise scales
+  linearly; sideways length times `FLICK.sensX` is the ball's sideways
+  speed. Wind is a sideways acceleration while the ball flies.
+- **Scoring:** spot points (2, corners 3) plus 1 for a swish, times the
+  streak multiplier (x2 from the 3rd make in a row, x3 from the 6th); a
+  landed call adds `CALL_BONUS` x the multiplier. Tricks: swish, rainbow
+  (apex 170+ px over the rim), laser (32 px or less), rattler (touched the
+  rim), corner (a swish from a corner), moving (the hoop moving 38+ px/s),
+  wind (70+), buzzer (in the air at the buzzer: the ball finishes).
+- **Courts (`COURTS`):** Chalk Yard (still), Tar Roof (wind up to 120),
+  Pier End (the hoop sways side to side), Old Hall (side to side and up and
+  down), Neon Night (both, plus gusty wind and rain; no key). The hoop
+  stays still for `MOVE_AFTER` makes on a court, then eases in and grows
+  over `MOVE_RAMP` makes up to the caps; the wind changes with each ball.
+  Keys: 45, 60, 65, 70.
+- **Balance (`scripts/hoops-bot.mjs`):** the bot searches flicks with
+  `trial()` (a copy of the game played forward); `fair` and `sloppy` add
+  thumb wobble and allow for only half or none of the wind and the hoop's
+  motion (`node --no-warnings scripts/hoops-bot.mjs 6 sharp,good,fair,sloppy`).
+  A sharp bot scores several times every key, a fair one usually opens
+  each court, a sloppy one rarely gets past Tar Roof. The tests also check
+  that every spot can score on every court with the hoop at full swing.
+- **Music:** a groove per court (`SONGS`): kick, clap and a sparse bass;
+  hats and full bass from one make; keys at x2; a lead at x3. Crowd level
+  per court. Levels measured offline (`scheduleTo` is for that): music
+  peaks about 0.3-0.35, actions 0.35-0.7.
+- **Input:** a swipe anywhere (pointerdown, pointerup): the aim shows a
+  dotted start of the arc and a strength bar. Keys: P / Escape pause, M
+  mute. A phone held sideways gets the turn-it-upright card and pauses.
+- **Chrome:** portrait fullscreen (`data-fullscreen="portrait"`,
+  `data-guide="off"`): no nav bar, `#wrap` fills the safe area and the
+  stage is fitted to it (height 560-820 following the screen's shape).
+  Every play button calls `kbEnterFullscreen`, which locks portrait on
+  Android. During play `kbSetChromeHidden(true)` hides the site pill and
+  the corner back button too; the way out is Pause, then Leave.
+- **Storage:** `localStorage` `hoopsSave` (best per court, courts open,
+  stickers, totals, last court, settings, hints seen; validated in
+  `save.js`, which carries over the old `hoopsMuted` session key once; the
+  old per-tab best scored differently and is not carried).
+- **Testing:** `node --test scripts/hoops.test.mjs` (in the package's test
+  script). `window.hoops` exposes `app`, `S` (`S.g` is the rules' game),
+  `SAVE`, `R`, `A`, `COURTS`, `STICKERS`, `begin`, `openTitle`,
+  `openCourts`, `openCard`, `pauseGame`, `resumeGame`, `persist`. Nothing in
+  the game uses it.
 
 ## Safari Rescue sanctuary notes
 

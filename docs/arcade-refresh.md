@@ -92,8 +92,11 @@ This applies to every arcade game, new or refreshed, not only this list.
   returns whether it did), and `kbSetChromeHidden(true)` plus
   `body.playing` during play so the guide link, pill and back button never
   cover controls.
-- Portrait games: follow the nav-bar space contract in
-  `apps/arcade/CLAUDE.md`.
+- Portrait games go fullscreen too (owner's rule, 2026-12-10, for the
+  room): `data-fullscreen="portrait"`, `kbEnterFullscreen` from every play
+  button, the stage filling the safe area, and `kbSetChromeHidden(true)`
+  during play, which in portrait also hides the corner back button. Hoops
+  is the example.
 - On-screen controls sit where nothing important is drawn; tap targets 44 px
   or more; nothing relies on hover.
 - **No guide link in the game.** The "Want to build your own? Get the guide"
@@ -236,3 +239,4 @@ Or name a game to jump the queue. The long form, if you want to spell it out
 | Regatta (jumped the queue at the owner's request) | 2026-12-05 | #226 | 1.97.0 |
 | Plot Defender | 2026-12-05 | #227 | 1.98.0 |
 | Shard Rush (jumped the queue at the owner's request) | 2026-12-05 | #228 | 1.99.0 |
+| Hoops (jumped the queue at the owner's request) | 2026-12-10 | #236 | 1.102.0 |

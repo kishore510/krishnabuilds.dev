@@ -602,3 +602,29 @@ visit at a time with the week passing between visits, with jobs done by
 hand, and the allotment committee's inspections as the stakes (the
 title). Same multi-file layout, the simulation in pure modules tested
 with `node:test`.
+
+## 2026-12-10 — Arcade: Hoops rebuilt as a street tour with trick calls
+
+Hoops was a single 60 s shootaround on a flat teal box, with thin beeps,
+no music, time bonuses that a good player could ride and a best kept per
+tab. It jumped the refresh queue at the owner's request (wave 2, size S,
+but the diagnosis asked for more than a polish). It stays **upright** (one thumb, the arc
+needs height) and keeps the front-on flick physics. Shaped apart from the
+other refreshes: **a tour of five courts opened by score keys**, not a map
+with stars; **the Call** as its own mechanic (a chalkboard names a trick,
+land it in three shots for a bonus); **around the world** spots that move
+you after every make; and a **Trick Card** of twelve stickers as the reason
+to come back. The time bonuses are gone: sixty seconds is sixty seconds.
+Same multi-file layout as Koala Climb (no build step), with the rules in a
+pure `shot.js` tested by `scripts/hoops.test.mjs` and played by
+`scripts/hoops-bot.mjs`.
+
+## 2026-12-10 — Arcade: portrait games go fullscreen too
+
+The owner wants every game to use the whole screen, portrait ones
+included, for the room. `game-embed.js` gains `data-fullscreen="portrait"`:
+the same no-navbar mode as landscape, locking portrait instead, and in
+portrait `kbSetChromeHidden(true)` also hides the corner back button, which
+would otherwise sit on the play area (the pause menu leads back to the
+title, where it shows again). Hoops is the first. The portrait games
+refreshed earlier keep the nav bar until each is brought in line.
