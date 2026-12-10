@@ -86,6 +86,7 @@ games/hoops/                  — Hoops (canvas flick-to-shoot street tour of fi
 games/brick-breaker/index.html — Brick Breaker (canvas, drag-steered paddle, classic 3-lives breakout)
 games/safari-rescue/          — Safari Rescue (canvas wildlife sanctuary sim with rescue missions, landscape fullscreen; index.html, style.css and ES modules in js/; see "Safari Rescue sanctuary notes")
 games/lane-racer/             — Lane Racer (canvas road trip across a five-leg atlas, held upright; index.html, style.css and ES modules in js/; see "Lane Racer notes")
+games/chomp-alley/            — Chomp Alley (canvas stealth maze chase through five night blocks, held upright; index.html, style.css and ES modules in js/; see "Chomp Alley notes")
 games/globe-quiz/index.html   — Globe Quiz (DOM, timed multiple-choice trivia: capitals/flags, no Easy/Hard — see note below)
 games/fuseblock/index.html    — Fuseblock (canvas, bomb-placement grid arena: 5 bot tiers, roguelike level progression, power-ups)
 games/mosaica/index.html      — Mosaica (canvas, drag-to-column/rotate tetromino stacker, ceramic-tile visual theme; Phase 1 core loop only)
@@ -1828,6 +1829,84 @@ whichever way you go.
   `CARS`, `TOWNS`, `ROADS`, `REGIONS`, `persist`, `beginTrip`, `openTown`,
   `openAtlas`, `openGarage`, `openTitle`, `endTrip`, `pauseGame`,
   `resumeGame`, `carDef`. Nothing in the game uses it.
+
+## Chomp Alley notes
+
+A stealth maze chase (`games/chomp-alley/`, rebuilt in 1.104.0; the July
+version was a letterboxed maze with classic-looking ghosts, tiny tiles, a
+joystick band, beeps and a per-tab best). Same file layout as Hoops.
+Original raccoon, hunters, names, art and music; nothing from the maze-chase
+classics (no round yellow hero, no ghosts, no power pellet that turns the
+hunters blue, no fruit). Shaped apart from the other refreshes
+(`docs/arcade-refresh.md`, 2a): **held upright** (a maze of 15 x 18 tiles
+fits a phone's width, one thumb swipes); **one night through five blocks**
+(Fish Row, Bakery Lane, Lantern Market, Chimney Tops, Carnival Lot), then
+Encore rounds of all five, faster each loop, with lives carried (the gate
+gives one back) and a score to beat; no level map or stars. Its own
+mechanic is **being seen**: hunters only know where Nib is by sight (a clear
+straight lane within range; the warden only along his lantern), by hearing a
+snack crunch, or (the dog) by scent; out of sight they search where they
+last saw him. The reasons to come back are the **Den** (a keepsake per
+block, shown at half the crumbs), **Notoriety** ranks from lifetime haul
+that open six coats, the best night, and starting at any block reached.
+
+- **Files (`js/`):** `data.js` (every table: `TUNE`, `HUNTERS`, `ITEMS`,
+  `BLOCKS` with their maps, `KEEPSAKES`, `RANKS`, `COATS`, `HINTS`; pure),
+  `alley.js` (the rules: movement, crumbs and the munch chain, sight,
+  hearing, scent, hunter states, bins, pipes, items, pinching, the gate,
+  catching, Encore heat; pure, tested by `scripts/chomp-alley.test.mjs`),
+  `audio.js` (synth, sfx, a swung song per block plus the title, with
+  layers and a muffled filter while hidden), `gfx.js`, `fx.js`, `art.js`
+  (Nib with his ringed spring tail, the four hunters and their hats, marks,
+  items, snacks, keepsakes), `scenery.js` (the maze layer cached per block:
+  roofs, wall faces with windows, bins, pipes, the gate; sky and skyline),
+  `save.js`, `world.js` (runs a night, turns events into sound, pictures
+  and hints; the HUD, the lookout panel and the title's demo), `ui.js` (DOM
+  screens), `main.js` (layout, loop, input, test handle).
+- **Maps:** 15 x 18 strings in `BLOCKS` (`#` roof, `.` crumb, `o` snack,
+  `B` bin, `a`/`b` a drainpipe pair, `G` the gate). Bins are the only dead
+  ends (a one-tile nook); the tests check every map is connected, has no
+  other dead end, and that starts, posts, item spots and keepsakes are on
+  lanes.
+- **Rules (`alley.js`):** fixed 1/120 s step. `newNight({seed, start,
+  have})`, `setWant(n, dir)`, `useItem(n)`, `step(n)`; read `n.events`.
+  Phases `ready`, `play`, `caught`, `clear`, `over`. Nib turns at the next
+  opening after a swipe and reverses at once. Hunter states: `wait`,
+  `patrol`, `sniff`, `chase`, `search`, `tired`, `stunned`, `home`, `rest`,
+  `bait`, `eat`, `crouch`, `pounce`; the magpie `perch`, `mark`, `ground`,
+  `leave` (only its landing is harmful). A bin hides Nib for `hideMax` s,
+  then pops him out and stays shut for `binCool`; chasers that saw him go in
+  wait at its mouth. Bumping a dazed hunter pinches its hat (200, 400, 800,
+  1600 in a row) and sends it home.
+- **Fairness:** chase speed is capped at `pSpeed * CHASE_CAP` (0.9) at any
+  heat, so a chaser never gains on Nib in a straight lane; heat grows
+  `ENCORE_HEAT` a loop up to `HEAT_CAP`. Every pounce crouches first and
+  every dive is marked `warn` s ahead.
+- **Balance (`scripts/chomp-alley-bot.mjs`):** `careful`, `decent` and
+  `sloppy` bots (think time, how much berth they give hunters, whether they
+  hide and use items). On 10 seeds careful clears 1-4 blocks, decent
+  usually 1, sloppy none (`node --no-warnings
+  scripts/chomp-alley-bot.mjs 10 careful,decent,sloppy`).
+- **Layout:** logical width 360, height 600-800 following the screen; the
+  HUD (58) on top, the maze (432) under it, the lookout panel (hunter
+  portraits and what each is doing) in any spare height, and the bottom bar
+  (74: munch chain, pocket button). A phone held sideways gets the
+  turn-it-upright card and pauses.
+- **Input:** swipe anywhere (14 px, re-anchoring so you can keep steering
+  without lifting); keys arrows / WASD, Space / E use the pocket item,
+  P / Escape pause, M mute.
+- **Chrome:** portrait fullscreen like Hoops (`data-fullscreen="portrait"`,
+  `data-guide="off"`); every play button calls `kbEnterFullscreen`; during
+  a night `kbSetChromeHidden(true)` and `body.playing`.
+- **Storage:** `localStorage` `chompAlleySave` (best night, blocks reached,
+  lifetime haul, nights, keepsakes, coat, start block, totals, settings,
+  hints seen; validated in `save.js`, which carries over the old
+  `chompAlleyMuted` session key once).
+- **Testing:** `node --test scripts/chomp-alley.test.mjs` (in the package's
+  test script). `window.chompAlley` exposes `app`, `S` (`S.n` is the rules'
+  night), `SAVE`, `R`, `A`, `BLOCKS`, `HUNTERS`, `ITEMS`, `KEEPSAKES`,
+  `COATS`, `begin(block)`, `openTitle`, `openDen`, `pauseGame`,
+  `resumeGame`, `persist`. Nothing in the game uses it.
 
 ## Safari Rescue sanctuary notes
 
