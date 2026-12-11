@@ -73,7 +73,7 @@ array is the source of truth. As of 1.79.0, by category, oldest first:
 
 **Trivia** (1)
 
-- **Globe Quiz** (`games/globe-quiz/`, 2026-07-07): Capitals or flags — 15 quick questions, 10 seconds each.
+- **Globe Quiz** (`games/globe-quiz/`, 2026-07-07): Fly round a hand-painted globe naming capitals, flags and places. Every right answer paints a country in your Atlas.
 
 ## Structure
 
