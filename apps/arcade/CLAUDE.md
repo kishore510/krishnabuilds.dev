@@ -107,10 +107,11 @@ games/forest-explorer/index.html — Forest Explorer (three.js third-person 3D a
 games/forest-explorer/models/ — its reduced CC0 / CC-BY models, Poly Haven textures and sky, and LICENSE.txt (credits)
 games/losing-the-plot/        — Losing the Plot (canvas allotment sim, a week per visit, landscape fullscreen; index.html, style.css and ES modules in js/; see "Losing the Plot allotment notes")
 games/drumfront/              — Drumfront (canvas rhythm-command march, landscape fullscreen; index.html, style.css and ES modules in js/; see "Drumfront notes")
-src/worker.js                 — the Worker: static assets, play counts, Wildcard table routes
+src/worker.js                 — the Worker: static assets, play counts, Wildcard table routes, Lexigrid's tally
 src/wildcard-room.js          — Wildcard online room rules (seats, host, bots, who is sent what), tested by scripts/wildcard-room.test.mjs
 src/wildcard-table.js         — the WildcardTable Durable Object around wildcard-room.js (WebSockets, storage, alarms)
 src/wildcard-limiter.js       — the WildcardLimiter Durable Object: new tables per IP per day and site-wide, tested by scripts/wildcard-limiter.test.mjs
+src/lexigrid-tally.js         — the LexigridTally Durable Object: how everyone did on each day's Lexigrid word, tested by scripts/lexigrid-tally.test.mjs
 games/<slug>/index.html       — next game goes here
 ```
 
@@ -2486,6 +2487,19 @@ by words printed. Each weekday has its own wall ink and song. No Easy/Hard;
   next eight days' and keeps it in `SAVE.practice` (`practice: true`, day
   0), with its own `SAVE.pstats`; it never touches `SAVE.days`, the streak
   or tile finishes. The HUD and result card say "not counted".
+- **Everyone's tally (1.112.0):** a daily sheet finished on its own day is
+  POSTed once to `/api/lexigrid/tally` (`{day, g}`; `sheet.sent` marks it),
+  and the result card shows `#resWorld` ("N printed it today · average ·
+  you beat X%", from `R.compare`) and an Everyone tab (`#distTabs`) on the
+  guess chart. Late editions only read `GET /api/lexigrid/tally/<day>`;
+  practice sends nothing. Offline, or under `python3 -m http.server`, the
+  card just shows your own record (`wrangler dev` serves the API). The
+  Worker side is `src/lexigrid-tally.js`: the `LexigridTally` Durable
+  Object (one, named `global`) keeps `t<day>` = `{players, dist, lost}`
+  for good. `check` only counts a real finished sheet for a day within one
+  of the server's UTC day, replayed with the game's own `rules.js`; four
+  per IP a UTC day, IPs hashed with a daily salt and never stored. Tested
+  by `scripts/lexigrid-tally.test.mjs`.
 - **Accessibility:** each revealed row is read out through the `#sr`
   live region (`say`), toasts and hints are live regions, and every mark
   has a shape. Setting a word already on the sheet is refused.

@@ -710,3 +710,22 @@ but every daily-word game ships its list, and a Worker for this alone is
 over-engineering. Rebuilt with the same multi-file layout as Word Circle
 (print-room look, Proof Book with late editions and tile finishes, Strict
 press), with rules in a pure `rules.js` tested by `scripts/lexigrid.test.mjs`.
+
+## 2026-12-11 — Arcade: Lexigrid counts how everyone did, in a Durable Object
+
+The owner asked for "how everyone else did today" on Lexigrid's result
+card, and to see whether more people are playing. A finished daily sheet is
+sent once to `POST /api/lexigrid/tally`, and the card shows how many printed
+the word that day, their average and the share you beat, with an Everyone
+tab on the guess chart. The counts live in one SQLite-backed Durable Object,
+`LexigridTally` (`src/lexigrid-tally.js`), the same shape as Wildcard's
+limiter: KV's read-modify-write would lose counts when two people finish at
+once, and D1 would be a new database to create by hand. It deploys with the
+Worker (migration `v3`), so there is nothing to set up. Only a real sheet
+counts: the Worker imports the game's own `rules.js`, checks the day is
+today somewhere in the world, and replays the guesses against that day's
+answer. Each IP may send four a UTC day, hashed with a salt that is thrown
+away daily; no IP and nothing about the player is stored. A day's counts
+are kept for good (eight numbers a day), so `GET /api/lexigrid/tally/<day>`
+shows how play grows over time.
+

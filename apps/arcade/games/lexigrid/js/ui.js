@@ -101,7 +101,11 @@ export function openResult(sh, fresh) {
   $('resWord').innerHTML = [...sh.w].map((c) => `<span class="mt ${won ? 'hit' : 'miss'}">${c}</span>`).join('');
   const ps = SAVE.pstats;
   $('resStats').innerHTML = pr ? `<div><b>${fmt(ps.played)}</b>practised</div><div><b>${ps.played ? Math.round((ps.won / ps.played) * 100) : 0}%</b>won</div><div class="wide3"><b>${s.current}</b>daily streak, untouched</div>` : statsHtml(s);
-  $('resDist').innerHTML = distHtml(pr ? ps : s, won ? sh.g.length : 0);
+  distMe = distHtml(pr ? ps : s, won ? sh.g.length : 0); distAll = '';
+  $('resDist').innerHTML = distMe;
+  setDistTab('me');
+  $('distTabs').classList.remove('show'); $('resWorld').textContent = '';
+  if (!pr) tallyFor(sh, day);
   const an = R.analyse(sh);
   $('resProof').innerHTML = `Proofreader's notes<small>Skill ${an.skill} · Luck ${an.luck}</small>`;
   // a new tile finish?
@@ -126,6 +130,39 @@ function distHtml(s, mine) {
   const top = Math.max(1, ...s.dist);
   return s.dist.map((n, i) => `<div class="drow${mine === i + 1 ? ' me' : ''}"><span>${i + 1}</span><i style="width:${Math.max(8, (n / top) * 100)}%">${n}</i></div>`).join('');
 }
+// ---------- everyone's tally ----------
+// A daily sheet finished on its own day is sent once (sheet.sent); the
+// result card then shows how everyone did that day. Offline or on a server
+// without the API, the card just shows your own record.
+let distMe = '', distAll = '', distTab = 'me';
+function setDistTab(d) {
+  distTab = d;
+  document.querySelectorAll('#distTabs button').forEach((b) => b.classList.toggle('on', b.dataset.d === d));
+  $('resDist').innerHTML = d === 'all' && distAll ? distAll : distMe;
+}
+$('distTabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b && b.dataset.d !== distTab) { A.sfx.ui(); setDistTab(b.dataset.d); } });
+async function tallyFor(sh, day) {
+  let t = null;
+  try {
+    if (!sh.late && !sh.sent) {
+      const res = await fetch('/api/lexigrid/tally', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ day, g: sh.g }) });
+      if (res.status === 200 || res.status === 400) { sh.sent = true; persist(); }
+      if (res.ok) t = (await res.json()).tally;
+    }
+    if (!t) { const res = await fetch('/api/lexigrid/tally/' + day); if (res.ok) t = await res.json(); }
+  } catch (e) { return; }
+  if (!t || !Array.isArray(t.dist) || !t.players || resultSheet !== sh || app.screen !== 'result') return;
+  const tries = sh.st === 'won' ? sh.g.length : 0, c = R.compare(t, tries);
+  const when = day === today() ? 'today' : 'that day';
+  const you = sh.late ? '' : c.beat === null ? ' · you were first' : tries ? ` · you beat ${c.beat}%` : ` · ${c.solved}% set it`;
+  $('resWorld').textContent = `${fmt(c.players)} printed it ${when}${c.won ? ` · average ${c.avg.toFixed(1)}` : ''}${you}`;
+  const top = Math.max(1, t.lost, ...t.dist), pc = (n) => Math.round((n / t.players) * 100) + '%';
+  distAll = t.dist.map((n, i) => `<div class="drow${tries === i + 1 ? ' me' : ''}"><span>${i + 1}</span><i style="width:${Math.max(8, (n / top) * 100)}%">${pc(n)}</i></div>`).join('') +
+    `<div class="drow x${!tries && sh.st === 'lost' ? ' me' : ''}"><span>✕</span><i style="width:${Math.max(8, (t.lost / top) * 100)}%">${pc(t.lost)}</i></div>`;
+  $('distTabs').classList.add('show');
+  if (distTab === 'all') setDistTab('all');
+}
+
 $('shareBtn').addEventListener('click', async () => {
   if (!resultSheet) return;
   const text = R.shareText(S.day, resultSheet);

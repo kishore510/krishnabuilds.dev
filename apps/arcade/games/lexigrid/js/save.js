@@ -24,6 +24,7 @@ function sheet(v) {
   const s = { w: v.w, g, st };
   if (v.late) s.late = true;
   if (v.strict) s.strict = true;
+  if (v.sent) s.sent = true; // counted in everyone's tally
   return s;
 }
 export function sanitize(v) {

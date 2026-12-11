@@ -202,3 +202,17 @@ export function shareText(day, sheet) {
 
 // A comic word for a win, by how many guesses it took.
 export const PRAISE = ['Hole in one!', 'Brilliant!', 'Splendid!', 'Neatly set!', 'Phew!', 'By a whisker!'];
+
+// ---------- everyone's tally ----------
+// `t` is the server's tally for a day ({ players, dist: [6], lost }, see
+// src/lexigrid-tally.js); `tries` is this sheet's (0 if lost). `beat` is the
+// share of the other players who took more tries or lost (null if nobody
+// else has printed it yet); `avg` is the winners' average tries.
+export function compare(t, tries) {
+  const won = t.dist.reduce((a, b) => a + b, 0);
+  const avg = won ? t.dist.reduce((a, n, i) => a + n * (i + 1), 0) / won : 0;
+  const others = t.players - 1;
+  let worse = 0;
+  if (tries) { worse = t.lost; for (let i = tries; i < ROWS; i++) worse += t.dist[i]; }
+  return { players: t.players, won, avg, solved: t.players ? Math.round((won / t.players) * 100) : 0, beat: others > 0 ? Math.round((Math.min(worse, others) / others) * 100) : null };
+}
