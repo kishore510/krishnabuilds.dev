@@ -181,7 +181,7 @@ gentle music, themes to unlock and daily challenges with streaks.
 | Slide (`slide`) | Sliding tile puzzle | Picture packs, slide sounds, move-count stars | S |
 | Comet Watch (`comet-watch`) | Clear the sky patch by patch | Night-sky art and twinkle, satisfying reveals, daily board, streaks | S |
 | Solitaire (`solitaire`) | Klondike | Card backs and tables to unlock, smooth card flights, daily deal, win animation | S |
-| Sudoku (`sudoku`) | Number logic | Calm themes, pencil marks polish, daily puzzle and streak | S |
+| Sudoku (`sudoku`) | Number logic | Calm themes, pencil marks polish, daily puzzle and streak. Rebuilt upright as a belfry: grids graded by a human-style solver, and a tower of nine technique bells cast and tuned by the logic you use (see 2a) | S |
 | Inkgrid (`inkgrid`) | Fill the grid, reveal a picture | Picture packs and reveal animation, daily puzzle | S |
 | Word Search (`word-search`) | Find every word | Themed packs, swipe juice, daily puzzle | S |
 | Lexigrid (`lexigrid`) | A word a day | Flag: daily-word classics (the old one used their green / yellow / grey). Keyboard feel, streak and stats, share card. Rebuilt upright as a print room: a shuffled daily order (the old one was alphabetical), marks with shapes, a Proof Book with late editions and tile finishes (see 2a) | S |
@@ -250,3 +250,4 @@ Or name a game to jump the queue. The long form, if you want to spell it out
 | Lexigrid (jumped the queue at the owner's request) | 2026-12-11 | #246 | 1.111.0 |
 | Globe Quiz (jumped the queue at the owner's request) | 2026-12-11 | #248 | 1.113.0 |
 | Solitaire (jumped the queue at the owner's request) | 2026-12-11 | #249 | 1.114.0 |
+| Sudoku (jumped the queue at the owner's request) | 2026-12-11 | #250 | 1.115.0 |

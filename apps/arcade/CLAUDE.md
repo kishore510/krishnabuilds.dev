@@ -95,6 +95,7 @@ games/fuseblock/index.html    — Fuseblock (canvas, bomb-placement grid arena: 
 games/mosaica/               — Mosaica (canvas tile kiln: drag pieces to columns, fire full rows, lay them in a Courtyard; held upright; index.html, style.css and ES modules in js/; see "Mosaica notes")
 games/lexigrid/              — Lexigrid (canvas daily word in a print room: set type, stamp it in ink, keep a Proof Book; held upright; index.html, style.css and ES modules in js/; see "Lexigrid notes")
 games/solitaire/             — Solitaire (canvas Klondike where every deal can be won, and a deck you paint card by card; held upright; index.html, style.css and ES modules in js/; see "Solitaire notes")
+games/sudoku/                — Sudoku (canvas belfry: grids graded by a human-style solver, a tower of nine technique bells; held upright; index.html, style.css and ES modules in js/, with a generated puzzle bank; see "Sudoku notes")
 games/dojo-duel/index.html    — Dojo Duel (canvas, landscape fullscreen 1v1 fighter vs CPU; see "Dojo Duel notes" below for its layout and tuning tables)
 games/tennis/index.html       — Tennis (canvas, landscape fullscreen like Dojo Duel: left-thumb stick, right-thumb swipes; World Tour, quick match, practice; page, rendering, sound and input)
 games/tennis/engine.js        — Tennis's pure logic (physics, swing, swipe gestures, rules, CPU, surfaces, tour; CONFIG tables at the top), tested by scripts/tennis.test.js
@@ -2710,6 +2711,125 @@ Your deck. A painted suit opens a table (with its own song) and a card back.
   `A`, `V`, `T`, `U`, `solve`, `persist`, `fit`, `newDeal`, `dailyDeal`,
   `resume`, `openTitle`, `openDeck`, `openResult`, `autoplay(n)`. Nothing in
   the game uses it.
+
+## Sudoku notes
+
+A belfry (`games/sudoku/`, rebuilt in 1.115.0; the July version was a grey
+360x540 box under the nav bar with the guide link, beeps, no music, bests in
+`sessionStorage` that went with the tab, and Easy / Medium / Hard that only
+meant fewer clues, so a Hard could need a guess or be trivial). It jumped
+the refresh queue at the owner's request. Same file layout as Solitaire.
+Shaped apart from the other refreshes (`docs/arcade-refresh.md`, 2a):
+**held upright** (a 9 x 9 grid wants the phone's width, and the keypad sits
+under the thumb); **five grades, no map, no daily**: a grade opens after two
+solves of the one before. Its own hooks are **graded by logic, never a
+guess** (a human-style solver with nine techniques grades every grid and
+can finish all of them) and **the tower**: one bell per technique, hanging
+above the grid. Each digit you place is credited with the technique it
+needed; the first credit casts that bell, and more tune it from iron to
+bronze, silver and gold. Every digit is a handbell (a note and a colour of
+its own), so the grid is an instrument. No Easy/Hard: the grade is the
+difficulty.
+
+- **Files (`js/`):** `logic.js` (cells, houses, candidates, a brute-force
+  counter, the human solver and its nine techniques, grading, `creditFor`,
+  `hintFrom`, the shuffles; pure), `bank.js` (60 grids per grade, generated
+  by `scripts/sudoku-bank.mjs`, do not edit), `puzzle.js` (a grid in play:
+  place, clash, finished houses, notes, undo, hints, the save record; pure),
+  `data.js` (techniques and their bell tiers, grades with their hour, sky
+  and song, digit colours, hints), `save.js`, `audio.js` (Solitaire's synth
+  engine: handbells, tower bells, a song per grade plus the title), `gfx.js`,
+  `fx.js` (Solitaire's), `board.js` (layout, the belfry and its bells, the
+  grid, the keypad, input, look / why / do hints, the effects of each move),
+  `ui.js` (DOM screens: title with the grades, How to play, result, the
+  tower with worked examples, menu, settings), `main.js` (fit, loop, keys,
+  test handle).
+- **The solver (`logic.js`):** candidates are bitmasks (bit d for digit d).
+  `nextStep` tries a hidden single in a box first (how people scan), then
+  the techniques in order: 1 Single, 2 Hidden single (boxes first), 3 Pointing,
+  4 Claiming, 5 Pair, 6 Hidden pair, 7 Triple, 8 X-Wing, 9 Y-Wing. Each
+  returns a step: a placement or eliminations, plus what it points at
+  (`house`, `houses`, `cells`, `digits`) for hints and the tower's examples.
+  `humanSolve` takes the easiest step each time; a grid's grade comes from
+  its hardest (`GRADE_OF_TECH`: I singles, II + Pointing / Claiming, III +
+  pairs, IV + Triple / X-Wing, V + Y-Wing).
+- **The bank (`scripts/sudoku-bank.mjs`):** seeded; full grid, then dig
+  clue pairs in 180-degree symmetry, keeping a pair out only while the grid
+  stays unique and no harder than the grade it's dug for; kept only when the
+  solver finishes it, it leans on its own grade's techniques (two steps or
+  more), and a Grade I grid keeps 32 clues or more. About 94,000 tries and
+  two minutes for 60 a grade (IV and V are the rare ones). Each play shuffles
+  its bank grid by a seed (`transform`: digits relabelled, bands, stacks,
+  rows and columns within them reordered, maybe transposed), which keeps the
+  grade; the save holds grade, bank index and seed. `SAVE.next` walks each
+  grade's bank in a seeded shuffled order, lap after lap.
+- **Credit (`creditFor`):** from the grid of correct digits before the
+  move: the only place for the digit in its box (Hidden single), else the
+  only digit the cell can take (Single), else the only place on its row or
+  column (Hidden single); otherwise the hardest technique of the easiest line
+  that reaches that cell (singles alone first, then one more technique at a
+  time). 0 means no line of ours reaches it (a hunch): it rings no tower
+  bell. Wrong digits earn nothing; hinted digits earn nothing (`noCredit`).
+- **Bells (`TECH[t].tiers`):** uses to cast, then bronze, silver, gold, set
+  from the bot's rates: a player placing singles in their own order (the
+  `scanner`) rings about 9 Singles and 40 Hidden singles a grid, and one or
+  two of a grade's own technique, so gold takes roughly 20-30 grids
+  of a grade. The tower screen draws a worked example of each technique
+  from the first bank grid that uses it (`exampleFor`).
+- **Hints (`hint` in `board.js`):** a wrong digit comes first (look in its
+  box, then which digit, then erase it). Otherwise `hintFrom` runs the
+  solver to its next placement; the hint explains its hardest step (`key`):
+  tap 1 lights the house to look at, tap 2 says why (`stepText`) and draws
+  the pattern cells, the eliminated candidates crossed in red and the target
+  glowing, tap 3 places the digit.
+- **Input:** tap a cell, then a digit; or, with no empty cell selected, tap
+  a digit to hold it (its key lifts) and tap every cell it goes in. Notes
+  toggles pencil marks; holding Notes (or the menu) pencils in every
+  candidate; placing clears that digit from the peers' notes (a setting).
+  Tap a tower bell for its technique and tier. Keys: 1-9, arrows, N, U / Z,
+  Backspace / Delete / 0 erase, H hint, Escape menu, M sound.
+- **Feel:** each digit rings its handbell (a major pentatonic in the song's
+  key, 1 lowest); a clash is a muffled bell with a clank and a shake; a
+  credited move swings its tower bell (Singles very softly); a finished
+  house lights its cells in their digit colours as the nine ring in order; a
+  solve rings every row in turn, swings every cast bell, then "Rung!" and
+  paper slips. Music per grade (dawn, morning, noon, dusk, night; `SONGS`)
+  layers with how much of the grid is filled (bass from 22%, arpeggio and
+  percussion from 50%, the tune from 80%). Levels measured offline: music
+  peaks about 0.23-0.28, digits and clashes 0.42, a peal 0.4, a cast 0.92,
+  a solve 0.79, small ticks 0.1-0.22. Calm effects (or
+  `prefers-reduced-motion`) drops the shake, most swinging and particles.
+- **Layout:** logical width 360, height 600-800 following the screen. HUD
+  44, the belfry (what is left: two beams on 168 px or more, the four
+  trebles above the five bigger bells; one row of small bells below that),
+  the grid (38 px cells, 342 square), the tool bar (DOM, 50), the keypad
+  (54-60 tall, each key with what's left of its digit). A phone held
+  sideways gets the turn-it-upright card.
+- **Chrome:** portrait fullscreen like Hoops (`data-fullscreen="portrait"`,
+  `data-guide="off"`); every play button calls `kbEnterFullscreen`; in a
+  grid `kbSetChromeHidden(true)` and `body.playing`, kept through the solve
+  until the result card. The hidden `#playPing` carries `data-kb-play`.
+- **Storage:** `localStorage` `sudokuSave` (uses per technique, solves and
+  bests per grade, the bank walk, clean streak, bells not yet seen, settings,
+  hints seen, and the grid in progress; validated by `sanitize` in
+  `save.js`, which carries over the old per-tab `sudokuMuted` once).
+- **Balance (`scripts/sudoku-bot.mjs`):** a logician (the solver's next
+  placement each move, as a player following hints), a scanner (any cell
+  that is a single now, in random order) and a spotter (singles only,
+  guessing when stuck).
+  Singles alone finish Grade I and fill only a quarter to two fifths of the
+  others before a stall; the logician solves every grid with no hunches,
+  about 0.1 ms a move including credit.
+- **Testing:** `node --test scripts/sudoku.test.mjs` (in the package's test
+  script): houses, the bank (unique, symmetric, graded, solvable), every
+  solver step of all 300 grids checked against the solution, each technique
+  on a hand-made position, shuffles, credit (a Y-Wing moment credits 9),
+  hints, a grid in play, resume, bots, tiers, the save. `window.sudoku`
+  exposes `app`, `S`, `SAVE`, `L`, `Pz`, `A`, `V`, `B`, `U`, `BANK`,
+  `persist`, `fit`, `newGrid(grade, idx, tf)`, `resume`, `openTitle`,
+  `openTower`, `openResult`, `openMenu`, `right(i)` (place cell i's digit as
+  a player would) and `step(n)` (the solver's next placements, by hand).
+  Nothing in the game uses it.
 
 ## Safari Rescue sanctuary notes
 
