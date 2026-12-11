@@ -99,10 +99,11 @@ This applies to every arcade game, new or refreshed, not only this list.
   is the example.
 - On-screen controls sit where nothing important is drawn; tap targets 44 px
   or more; nothing relies on hover.
-- **No guide link in the game.** The "Want to build your own? Get the guide"
-  link lives on the arcade landing page only. Every refreshed game loads
-  `game-embed.js` with `data-guide="off"` and without `data-coffee-url`.
-  Do this in every refresh, whatever its size.
+- **Only a back button to the arcade.** No "Get the guide" link and no
+  krishnabuilds pill or site switcher in any game (owner's rule,
+  2026-12-11): both live on the arcade landing page only, and
+  `game-embed.js` leaves them out of every game. Don't add links out of a
+  game of its own either.
 
 ### 8. Structure
 - A rebuild may split into `index.html` + `style.css` + ES modules in
@@ -125,7 +126,7 @@ This applies to every arcade game, new or refreshed, not only this list.
   the `GAMES` entry and `README.md` tagline, the card art
   (`assets/art/<slug>.svg`, checked by `scripts/card-art-check.mjs`), and
   bump `assets/version.js`.
-- Check the embed tag has `data-guide="off"` and no `data-coffee-url`.
+- Check the game links nowhere but back to the arcade (no guide link, no site pill).
 - Strip the game page's old head tags and re-run `node scripts/seo.mjs --inject`
   if the tagline changed.
 - Run the package tests, then branch, PR, wait for CI, squash merge, and watch
@@ -181,7 +182,7 @@ gentle music, themes to unlock and daily challenges with streaks.
 | Slide (`slide`) | Sliding tile puzzle | Picture packs, slide sounds, move-count stars | S |
 | Comet Watch (`comet-watch`) | Clear the sky patch by patch | Night-sky art and twinkle, satisfying reveals, daily board, streaks | S |
 | Solitaire (`solitaire`) | Klondike | Card backs and tables to unlock, smooth card flights, daily deal, win animation | S |
-| Sudoku (`sudoku`) | Number logic | Calm themes, pencil marks polish, daily puzzle and streak | S |
+| Sudoku (`sudoku`) | Number logic | Calm themes, pencil marks polish, daily puzzle and streak. Rebuilt upright as a belfry: grids graded by a human-style solver, and a tower of nine technique bells cast and tuned by the logic you use (see 2a) | S |
 | Inkgrid (`inkgrid`) | Fill the grid, reveal a picture | Picture packs and reveal animation, daily puzzle | S |
 | Word Search (`word-search`) | Find every word | Themed packs, swipe juice, daily puzzle | S |
 | Lexigrid (`lexigrid`) | A word a day | Flag: daily-word classics (the old one used their green / yellow / grey). Keyboard feel, streak and stats, share card. Rebuilt upright as a print room: a shuffled daily order (the old one was alphabetical), marks with shapes, a Proof Book with late editions and tile finishes (see 2a) | S |
@@ -250,3 +251,4 @@ Or name a game to jump the queue. The long form, if you want to spell it out
 | Lexigrid (jumped the queue at the owner's request) | 2026-12-11 | #246 | 1.111.0 |
 | Globe Quiz (jumped the queue at the owner's request) | 2026-12-11 | #248 | 1.113.0 |
 | Solitaire (jumped the queue at the owner's request) | 2026-12-11 | #249 | 1.114.0 |
+| Sudoku (jumped the queue at the owner's request) | 2026-12-11 | #250 | 1.115.0 |

@@ -1,38 +1,54 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 92" width="240" height="92">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#2d3748"/>
-      <stop offset="0.55" stop-color="#4a5568"/>
-      <stop offset="1" stop-color="#2b6cb0"/>
+      <stop offset="0" stop-color="#a5577a"/>
+      <stop offset="0.5" stop-color="#6e3a62"/>
+      <stop offset="1" stop-color="#2e1d4a"/>
     </linearGradient>
     <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" stop-color="#ffb703" stop-opacity="0.5"/>
-      <stop offset="1" stop-color="#ffb703" stop-opacity="0"/>
+      <stop offset="0" stop-color="#ffd166" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#ffd166" stop-opacity="0"/>
     </radialGradient>
-    <pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse">
-      <path d="M.5 0V18M0 .5H18" stroke="#edf0f4" stroke-opacity="0.07" fill="none"/>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8a5a00"/>
+      <stop offset="0.35" stop-color="#fff0a8"/>
+      <stop offset="0.65" stop-color="#f0b429"/>
+      <stop offset="1" stop-color="#8a5a00"/>
+    </linearGradient>
+    <pattern id="brick" width="26" height="13" patternUnits="userSpaceOnUse">
+      <path d="M0 0 H26 M0 0 V13 M13 6.5 V13 M0 6.5 H26" stroke="#fff3dd" stroke-width="1" fill="none"/>
     </pattern>
   </defs>
   <rect width="240" height="92" fill="url(#bg)"/>
-  <rect width="240" height="92" fill="url(#grid)"/>
-  <rect x="70" y="27" width="100" height="62" rx="3" fill="#1a202c" fill-opacity="0.45"/>
-  <!-- 6 x 3 cells of a board, a box edge after the third column -->
-  <rect x="73" y="30" width="94" height="56" fill="#f4f1ea"/>
-  <rect x="120.3" y="48.7" width="15.6" height="18.6" fill="#ffb703" fill-opacity="0.35"/>
-  <rect x="73" y="48.7" width="94" height="18.6" fill="#2b6cb0" fill-opacity="0.08"/>
-  <path d="M88.7 30V86M104.3 30V86M135.9 30V86M151.5 30V86M73 48.7H167M73 67.3H167" stroke="#c7cdd6" stroke-width="1"/>
-  <path d="M120 30V86" stroke="#2d3748" stroke-width="2.2"/>
-  <rect x="73" y="30" width="94" height="56" fill="none" stroke="#2d3748" stroke-width="2.2"/>
-  <ellipse cx="128" cy="58" rx="22" ry="16" fill="url(#glow)"/>
-  <rect x="120.3" y="48.7" width="15.6" height="18.6" fill="none" stroke="#ffb703" stroke-width="2"/>
-  <g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-weight="800" font-size="11" text-anchor="middle" fill="#2d3748">
-    <text x="80.9" y="43.5">5</text><text x="112.2" y="43.5">8</text><text x="143.7" y="43.5">1</text>
-    <text x="96.5" y="62">3</text><text x="159.3" y="62">6</text>
-    <text x="80.9" y="80.5">9</text><text x="112.2" y="80.5">4</text><text x="143.7" y="80.5">7</text><text x="159.3" y="80.5">2</text>
-    <text x="128.1" y="62" fill="#2b6cb0">7</text>
+  <rect width="240" height="92" fill="url(#brick)" opacity="0.09"/>
+  <ellipse cx="140" cy="52" rx="62" ry="38" fill="url(#glow)"/>
+  <ellipse cx="102" cy="87" rx="40" ry="3.5" fill="#1a0c18" opacity="0.4"/>
+  <!-- a box of the grid, digits in their bell colours -->
+  <g transform="rotate(-6 100 58)" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-weight="800" font-size="13" text-anchor="middle">
+    <rect x="72" y="33" width="54" height="54" rx="4" fill="#2a0f2c"/>
+    <rect x="70" y="30" width="54" height="54" rx="4" fill="#fff7e8" stroke="#2a0f2c" stroke-width="2"/>
+    <path d="M88 31 V83 M106 31 V83 M71 48 H123 M71 66 H123" stroke="#2a0f2c" stroke-opacity="0.3" stroke-width="1"/>
+    <rect x="89" y="49" width="16" height="16" fill="#f0b429" opacity="0.45"/>
+    <text x="79" y="44" fill="#2a0f2c">5</text>
+    <text x="115" y="44" fill="#2a6fd6">6</text>
+    <text x="97" y="62" fill="#3d9a2f">4</text>
+    <text x="79" y="80" fill="#a23cc2">8</text>
+    <text x="115" y="62" fill="#2a0f2c">2</text>
+    <text x="115" y="80" fill="#d1343f">1</text>
   </g>
-  <g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-weight="800" font-size="5" text-anchor="middle" fill="#4a5568" fill-opacity="0.8">
-    <text x="92.5" y="37">2</text><text x="100.5" y="37">6</text><text x="92.5" y="45">7</text>
-    <text x="155.5" y="37">3</text><text x="163.5" y="45">9</text>
+  <!-- the beam and a gold bell mid-swing, ringing -->
+  <rect x="120" y="22" width="76" height="6" rx="1" fill="#341c40" stroke="#2a0f2c" stroke-width="1.5"/>
+  <g transform="rotate(-16 154 28)">
+    <rect x="148" y="27" width="12" height="3" fill="#2a0f2c"/>
+    <circle cx="154" cy="73" r="4" fill="#8a5a00" stroke="#2a0f2c" stroke-width="1.2"/>
+    <path d="M149 32 Q154 29 159 32 C166 40 165 58 169 66 Q172 69 173 70 L135 70 Q136 69 139 66 C143 58 142 40 149 32 Z" fill="url(#gold)" stroke="#2a0f2c" stroke-width="2"/>
+    <rect x="139" y="63" width="30" height="2.4" fill="#8a5a00" opacity="0.7"/>
+    <ellipse cx="148" cy="46" rx="1.8" ry="7" fill="#ffffff" opacity="0.7" transform="rotate(10 148 46)"/>
   </g>
+  <!-- the ring of it -->
+  <g fill="none" stroke="#fff0a8" stroke-linecap="round" stroke-width="2.2">
+    <path d="M181 44 Q187 52 181 60"/>
+    <path d="M188 39 Q197 52 188 65" stroke-opacity="0.6"/>
+  </g>
+  <g fill="#ffd166"><circle cx="66" cy="30" r="2.4"/><circle cx="60" cy="40" r="1.4"/><circle cx="194" cy="76" r="1.8"/></g>
 </svg>
