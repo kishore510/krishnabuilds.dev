@@ -41,9 +41,8 @@ array is the source of truth. As of 1.79.0, by category, oldest first:
 - **Lane Racer** (`games/lane-racer/`, 2026-07-07): A road trip to the sea: pick your roads, watch your fuel, and slingshot the traffic.
 - **Regatta** (`games/regatta/`, 2026-07-11): Race three rival skippers on the wind: tack, ride the gusts and win the season.
 
-**Puzzle** (11)
+**Puzzle** (10)
 
-- **Veg Merge** (`games/veg-merge/`, 2026-07-08): Slide and merge veg from seed to giant pumpkin, 2048-style.
 - **Slide** (`games/slide/`, 2026-07-11): Classic sliding tile puzzle — numbers or a picture. 3×3 to 5×5.
 - **Shard Rush** (`games/shard-rush/`, 2026-07-19): Match shards to light twelve stained-glass windows, then race the clock in Rush.
 - **Mosaica** (`games/mosaica/`, 2026-07-26): Drop glazed tiles, fire full rows, and lay every row you fire in your own courtyard.
@@ -65,11 +64,12 @@ array is the source of truth. As of 1.79.0, by category, oldest first:
 - **Safari Rescue** (`games/safari-rescue/`, 2026-07-06, rebuilt 2026-12-03): Run a wildlife sanctuary: answer rescue calls, nurse the animals back to health, and give them a home or a send-off.
 - **Wildcard** (`games/wildcard/`, 2026-11-23): Match the colour or the number, then empty your hand first. Play 1, 2 or 3 bots, or friends online.
 
-**Sports** (3)
+**Sports** (4)
 
 - **Air Hockey** (`games/air-hockey/`, 2026-07-06): Best of 7 against the CPU. Easy or Hard.
 - **Hoops** (`games/hoops/`, 2026-07-11): Flick to shoot on a street tour of five courts. Land the chalkboard's trick calls and fill your Trick Card.
 - **Tennis** (`games/tennis/`, 2026-11-08): Landscape, full screen. Run with the left thumb, swipe with the right to hit (topspin, flat, lob, drop, curveball). World Tour of seven opponents on hard, clay and grass, quick matches, and a ball-machine practice mode.
+- **Willow** (`games/willow/`, 2026-12-11): Swipe to bat a village summer of run chases. Read the bowler, find the gaps and win the County Cup. Replaced Veg Merge, a 2048 reskin, whose old address now redirects here.
 
 **Trivia** (1)
 
