@@ -27,7 +27,7 @@ array is the source of truth. As of 1.79.0, by category, oldest first:
 - **Garden Snake** (`games/garden-snake/`, 2026-07-08): Hatch, munch and molt, dodge the robin, then pupate. What you eat decides which butterfly you become.
 - **Crate Stack** (`games/crate-stack/`, 2026-07-08): Stack the ship's cargo on the quay. Lean it, balance it, and build named shapes before the tower topples.
 - **Star Salvo** (`games/star-salvo/`, 2026-07-11): Brush past their shots to charge the salvo: four sectors, four bosses, one run.
-- **Fuseblock** (`games/fuseblock/`, 2026-07-15): Plant bombs, crack the arena open, dodge your own blast, find the door.
+- **Fuseblock** (`games/fuseblock/`, 2026-07-15): Blast your way down an old mine, roll boulders onto its critters, and free the twelve miners trapped below.
 - **Chomp Alley** (`games/chomp-alley/`, 2026-07-15): Sneak a hungry raccoon through five night blocks. Eat every crumb, hide in bins, pinch hats and slip out the gate.
 - **Drumfront** (`games/drumfront/`, 2026-07-17): Drum four-beat commands and your tribe sings them back. March, hunt and battle to the music across nine missions.
 - **Slice Master** (`games/slice-master/`, 2026-09-13): Tap to keep the knife airborne, slice fruit, then gamble it on the multiplier tower.

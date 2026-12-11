@@ -254,3 +254,4 @@ Or name a game to jump the queue. The long form, if you want to spell it out
 | Sudoku (jumped the queue at the owner's request) | 2026-12-11 | #250 | 1.115.0 |
 | Crate Stack (jumped the queue at the owner's request) | 2026-12-11 | #251 | 1.116.0 |
 | Brick Breaker (jumped the queue at the owner's request) | 2026-12-11 | #252 | 1.117.0 |
+| Fuseblock | 2026-12-11 | #255 | 1.120.0 |
