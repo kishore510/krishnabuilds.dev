@@ -1,17 +1,16 @@
 // Krishnabuilds shared game chrome.
-// Drop this one line into any game page to get a consistent top nav bar
-// (with a "back to games" link) and a support link, with no per-game
-// CSS or markup needed:
+// Drop this one line into any game page to get a consistent way back to the
+// arcade, with no per-game CSS or markup needed:
 //
-//   <script src="../../assets/game-embed.js" data-coffee-url="https://kishorecraft88.gumroad.com/l/abuoox"></script>
+//   <script src="../../assets/game-embed.js"></script>
+//
+// A game page carries a back button to the arcade and nothing else: no
+// "Get the guide" link and no krishnabuilds site switcher (owner's rule,
+// 2026-12-11; both live on the arcade's landing page). The old
+// data-coffee-url and data-guide attributes are ignored.
 //
 // Optional data attributes on the <script> tag:
-//   data-games-url  - where "All games" points (default: ../../)
-//   data-coffee-url - the "get the guide" link (see CLAUDE.md "Adding a new
-//     game" - copy the URL above verbatim, don't invent a new one per game)
-//   data-guide      - set to "off" to leave the guide link out entirely (the
-//     landing page already has it). Refreshed and new games use this and
-//     drop data-coffee-url; see docs/arcade-refresh.md.
+//   data-games-url  - where the back button points (default: ../../)
 //   data-fullscreen - set to "landscape" or "portrait" to opt a game into
 //     fullscreen mode: no navbar at all (replaced by a small floating
 //     circular back button, bottom-left), and kbNavbarHeight/kbBottomReserve
@@ -20,11 +19,12 @@
 //     lock. Every refreshed game uses one or the other (owner's rule,
 //     2026-12-10: portrait games go fullscreen too, for the room).
 //
-// The nav bar (top) and support link (bottom) take real screen space
-// rather than floating over the game, so games that size a canvas to the
-// viewport need to reserve room for both instead of measuring against the
-// full window height. This script publishes both heights so a game can
-// pick whichever's convenient:
+// The nav bar (top) takes real screen space rather than floating over the
+// game, so games that size a canvas to the viewport need to reserve room
+// for it instead of measuring against the full window height. This script
+// publishes its height (and a bottom reserve, now always 0, kept so older
+// games' fit functions need no change) so a game can pick whichever's
+// convenient:
 //   - window.kbNavbarHeight / window.kbBottomReserve   (number, px)
 //     read these in fitCanvas() and subtract both from window.innerHeight
 //   - --kb-navbar-h / --kb-bottom-reserve               (CSS vars on <html>)
@@ -47,21 +47,17 @@
 //     orientation lock never gets stuck.
 //
 // Opt-in, for any game:
-//   window.kbSetChromeHidden(bool) - true hides the guide link and the
-//     site-links pill (never the back button or navbar); false shows them
-//     again. Nothing changes unless a game calls it, and it doesn't change
-//     kbBottomReserve. Dojo Duel calls it to clear the floor during a fight.
-//     In portrait fullscreen it also hides the corner back button, which
-//     would otherwise sit on the play area (the game's pause menu leads
-//     back to its title, where the button shows again).
+//   window.kbSetChromeHidden(bool) - in portrait fullscreen, true hides the
+//     corner back button, which would otherwise sit on the play area (the
+//     game's pause menu leads back to its title, where the button shows
+//     again); false shows it. Elsewhere it does nothing now (it used to hide
+//     the guide link and site pill, which games no longer carry).
 
 (function () {
   const script = document.currentScript;
   const gamesUrl = (script && script.dataset.gamesUrl) || '../../';
-  const coffeeUrl = (script && script.dataset.coffeeUrl) || 'https://kishorecraft88.gumroad.com/l/abuoox';
   const fsOrient = script && ['landscape', 'portrait'].includes(script.dataset.fullscreen) ? script.dataset.fullscreen : null;
   const fullscreenMode = !!fsOrient;
-  const guideOff = !!(script && script.dataset.guide === 'off');
 
   // The landscape lock is only allowed once fullscreen is actually on, so it
   // waits for the fullscreen request. Returns a promise of whether it locked
@@ -139,26 +135,6 @@
       color: rgba(238,242,245,0.5);
       white-space: nowrap;
     }
-    .kb-coffee {
-      position: fixed;
-      z-index: 999;
-      bottom: 10px; right: 10px;
-      display: inline-flex;
-      align-items: center;
-      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-      font-size: 13px;
-      font-weight: 600;
-      text-decoration: none;
-      color: #eef2f5;
-      background: rgba(255,183,3,0.16);
-      border: 1px solid rgba(255,183,3,0.55);
-      backdrop-filter: blur(4px);
-      padding: 6px 13px;
-      border-radius: 999px;
-      transition: background 0.15s ease, transform 0.15s ease;
-      line-height: 1.4;
-    }
-    .kb-coffee:hover { background: rgba(255,183,3,0.32); transform: translateY(-1px); }
     @media (max-width: 480px) {
       .kb-navbar { height: 68px; }
       .kb-navbar::after { height: 64px; }
@@ -233,52 +209,11 @@
     document.body.appendChild(navbar);
   }
 
-  let coffee = null;
-  if (!guideOff) {
-    coffee = document.createElement('a');
-    coffee.href = coffeeUrl;
-    coffee.target = '_blank';
-    coffee.rel = 'noopener';
-    coffee.className = 'kb-coffee';
-    coffee.textContent = 'Want to build your own? Get the guide';
-    document.body.appendChild(coffee);
-  }
-
   let chromeHidden = false;
   window.kbSetChromeHidden = function (hidden) {
     chromeHidden = !!hidden;
-    if (coffee) coffee.style.visibility = chromeHidden ? 'hidden' : '';
     if (fsBack && fsOrient === 'portrait') fsBack.style.display = chromeHidden ? 'none' : '';
-    window.kbSiteLinks?.setHidden?.(chromeHidden);
   };
-
-  // Site links (home + app switcher) from site-links.js, as a collapsed
-  // pill. Normal games get it inside the navbar, which already has its own
-  // reserved space, so it can't cover the game. Fullscreen-mode games have
-  // no navbar and their corners are taken by game UI (Castle Hold's wall
-  // slots and gold HUD, Drumfront's drum buttons and HP bar) or by the back
-  // button and guide link, so they get it floating bottom-centre.
-  const PILL_SPOTS = {
-    'castle-hold': 'bottom-center',
-    'drumfront': 'bottom-center',
-  };
-  const slugMatch = location.pathname.match(/\/games\/([a-z0-9-]+)\//);
-  const pillSpot = (slugMatch && PILL_SPOTS[slugMatch[1]]) || (fullscreenMode ? 'bottom-center' : 'navbar');
-  const siteLinksScript = document.createElement('script');
-  siteLinksScript.src = new URL('site-links.js', script ? script.src : location.href).href;
-  siteLinksScript.onload = () => {
-    if (!window.kbSiteLinks) return;
-    if (pillSpot === 'navbar' && navbar) {
-      window.kbSiteLinks.pill(navbar);
-    } else {
-      const pill = window.kbSiteLinks.pill(document.body, { up: true, align: 'center' });
-      pill.style.cssText = 'position:fixed;z-index:999;left:50%;transform:translateX(-50%);' +
-        'bottom:calc(4px + env(safe-area-inset-bottom, 0px));';
-    }
-    // a game that hid the chrome before this script loaded
-    if (chromeHidden) window.kbSiteLinks.setHidden(true);
-  };
-  document.head.appendChild(siteLinksScript);
 
   function publishChromeMetrics() {
     if (fullscreenMode) {
@@ -293,18 +228,13 @@
     }
     // Landscape games are typically much shorter viewports where the
     // portrait-tuned chrome sizes would crush the canvas scale - shrink the
-    // navbar to a slim strip and let the coffee link float free with no
-    // reserved space at all (it's already pointer-events-safe over the
-    // game). Set the class before measuring so offsetHeight reflects it.
+    // navbar to a slim strip. Set the class before measuring so
+    // offsetHeight reflects it.
     const isLandscape = window.matchMedia('(orientation: landscape)').matches;
     navbar.classList.toggle('kb-navbar--landscape', isLandscape);
 
     const navH = navbar.offsetHeight;
-    // Coffee link floats bottom:10px with its own height - reserve that
-    // plus its offset plus a little breathing room, so it gets real space
-    // below the game instead of overlapping whatever renders there. In
-    // landscape it just floats over the game as a small corner badge.
-    const bottomReserve = isLandscape || !coffee ? 0 : (coffee.offsetHeight + 24);
+    const bottomReserve = 0; // nothing sits below the game any more
     window.kbNavbarHeight = navH;
     window.kbBottomReserve = bottomReserve;
     document.documentElement.style.setProperty('--kb-navbar-h', navH + 'px');

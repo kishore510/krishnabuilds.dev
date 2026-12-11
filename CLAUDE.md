@@ -23,6 +23,7 @@ To refresh an older arcade game, follow `docs/arcade-refresh.md` (one game per s
 Safari Rescue is being rebuilt as a sanctuary sim in phases: follow `docs/safari-rescue/plan.md` (one phase per session, each merged and released).
 Losing the Plot is being rebuilt as an allotment sim in phases: follow `docs/losing-the-plot/plan.md` (one phase per session, each merged and released).
 For every arcade game, new or refreshed: landscape and levels only where they help the play, and no two games alike (see `apps/arcade/CLAUDE.md`).
+Every arcade game links back to the arcade and nowhere else: no guide link and no krishnabuilds pill or site switcher in a game; those live on the arcade's landing page only (`apps/arcade/assets/game-embed.js` enforces it).
 
 ## Stack
 

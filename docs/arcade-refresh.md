@@ -99,10 +99,11 @@ This applies to every arcade game, new or refreshed, not only this list.
   is the example.
 - On-screen controls sit where nothing important is drawn; tap targets 44 px
   or more; nothing relies on hover.
-- **No guide link in the game.** The "Want to build your own? Get the guide"
-  link lives on the arcade landing page only. Every refreshed game loads
-  `game-embed.js` with `data-guide="off"` and without `data-coffee-url`.
-  Do this in every refresh, whatever its size.
+- **Only a back button to the arcade.** No "Get the guide" link and no
+  krishnabuilds pill or site switcher in any game (owner's rule,
+  2026-12-11): both live on the arcade landing page only, and
+  `game-embed.js` leaves them out of every game. Don't add links out of a
+  game of its own either.
 
 ### 8. Structure
 - A rebuild may split into `index.html` + `style.css` + ES modules in
@@ -125,7 +126,7 @@ This applies to every arcade game, new or refreshed, not only this list.
   the `GAMES` entry and `README.md` tagline, the card art
   (`assets/art/<slug>.svg`, checked by `scripts/card-art-check.mjs`), and
   bump `assets/version.js`.
-- Check the embed tag has `data-guide="off"` and no `data-coffee-url`.
+- Check the game links nowhere but back to the arcade (no guide link, no site pill).
 - Strip the game page's old head tags and re-run `node scripts/seo.mjs --inject`
   if the tagline changed.
 - Run the package tests, then branch, PR, wait for CI, squash merge, and watch

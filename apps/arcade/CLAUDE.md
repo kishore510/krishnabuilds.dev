@@ -67,7 +67,7 @@ node -e "new Function(require('fs').readFileSync('index.html','utf8').match(/<sc
 ```
 index.html                    — landing page; lists every game as a "cartridge" card
 assets/game-embed.js          — shared chrome every game page includes (nav bar, support link)
-assets/site-links.js          — link home + app switcher (bar on the landing page, pill via game-embed.js); app list must match packages/ui. Opt-in `kbSetChromeHidden(bool)` (game-embed.js) hides the guide link and pill; only Dojo Duel calls it
+assets/site-links.js          — link home + app switcher, on the landing page only (games carry no site links, see "Adding a new game"); app list must match packages/ui. `kbSetChromeHidden(bool)` (game-embed.js) now only hides the corner back button in portrait fullscreen
 assets/version.js             — single source of truth for the displayed version string
 _redirects                    — 301s so each page has one address for search engines (`/games/<slug>/index.html` → `/games/<slug>/`, `/index.html` → `/`); link to folders, never to `index.html`
 assets/art/<slug>.svg         — optional card pictures for the landing page (see "Card art")
@@ -126,16 +126,16 @@ of truth, and `README.md` lists all 40 with their folders and taglines.
 2. Before `</body>`, include the shared chrome:
    ```html
    <script src="../../assets/version.js"></script>
-   <script src="../../assets/game-embed.js" data-guide="off"></script>
+   <script src="../../assets/game-embed.js"></script>
    ```
-   This injects a top nav bar ("← All games" + brand/version text) with no
-   per-game CSS/markup needed. **Games carry no "Get the guide" link**
-   (owner's rule, 2026-12-02): the landing page already has it, so new and
-   refreshed games pass `data-guide="off"` and leave out `data-coffee-url`.
-   Older games still show it until they are refreshed (see
-   `docs/arcade-refresh.md`). For those, the one valid `data-coffee-url` is
-   `https://kishorecraft88.gumroad.com/l/abuoox`; never the stale
-   `https://buymeacoffee.com/Krishnabuilds`.
+   This injects a top nav bar ("← All games" + brand/version text), or with
+   `data-fullscreen` a small corner back button, with no per-game CSS/markup
+   needed. **A game links back to the arcade and nowhere else** (owner's
+   rule, 2026-12-11, for every game): no "Get the guide" link and no
+   krishnabuilds pill or site switcher in a game. Both live on the arcade's
+   landing page only. `game-embed.js` enforces it for every game; don't add
+   either back, and don't add links out of the game of its own. The old
+   `data-guide` and `data-coffee-url` attributes are ignored.
 3. Add one entry to the `GAMES` array near the bottom of `index.html`'s
    inline script (name, tagline, emoji, gradient `color`, `tags`, `path`).
    The card on the landing page is generated entirely from this array.

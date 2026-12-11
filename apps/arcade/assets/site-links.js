@@ -10,7 +10,8 @@
 //                                     to `parent`. The landing page gets it
 //                                     with <script ... data-render="bar">
 //                                     at the top of <body>.
-//   window.kbSiteLinks.pill(parent) - small "krishnabuilds" pill that
+//   window.kbSiteLinks.pill(parent) - (no game uses it now: games link only
+//   back to the arcade) small "krishnabuilds" pill that
 //                                     expands to the links when tapped
 //                                     (game pages, via game-embed.js)
 //   window.kbSiteLinks.setHidden(bool) - hide or show every pill (closing
