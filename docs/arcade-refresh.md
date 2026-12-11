@@ -252,3 +252,4 @@ Or name a game to jump the queue. The long form, if you want to spell it out
 | Globe Quiz (jumped the queue at the owner's request) | 2026-12-11 | #248 | 1.113.0 |
 | Solitaire (jumped the queue at the owner's request) | 2026-12-11 | #249 | 1.114.0 |
 | Sudoku (jumped the queue at the owner's request) | 2026-12-11 | #250 | 1.115.0 |
+| Crate Stack (jumped the queue at the owner's request) | 2026-12-11 | #251 | 1.116.0 |
