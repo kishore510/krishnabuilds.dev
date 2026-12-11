@@ -742,3 +742,21 @@ in `flags/LICENSE.txt`) for the 193 UN members, about 1.2 MB in all, but
 each is a separate file loaded only when its question comes up. Both were
 fetched once and are committed; nothing loads from a CDN. The game asks
 only about UN members, and disputed places are plain land.
+
+
+## 2026-12-11 — Arcade: Veg Merge retired, Willow takes its place
+
+Veg Merge was next in the refresh queue. It was a 2048 reskin, and a
+refresh would still have been 2048 with veg on it. The Puzzle shelf had
+eleven games and the garden theme was already used by Plot Defender,
+Burrow Bash and Garden Snake, so the owner chose to retire it rather than
+refresh it. In its place is Willow, a cricket batting game, because the
+owner loves cricket and the Sports shelf had only three games. It is
+inspired by the swipe-to-bat genre but everything is our own: the club,
+grounds, players, names, art and music. It plays as one-thumb chases held
+upright, with the bowler's tells and a daily Super Over (see "Willow
+notes" in `apps/arcade/CLAUDE.md`). `/games/veg-merge` now redirects to
+`/games/willow/`, and Veg Merge's files and card art are deleted (they
+stay in git history). A shark game ("Lifeguard") came up at the same time
+and went to `apps/arcade/IDEAS.md` instead: the ocean is already Fin
+Dash's and Coral Drift's.
