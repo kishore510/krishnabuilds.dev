@@ -677,3 +677,19 @@ Gilt is rare); and the reason to come back is the **Shed**, where turnips
 banked from every round buy mallets and ornaments that appear in the garden
 you play in. No Easy/Hard: the day ramps. Rules in a pure `rules.js` tested
 by `scripts/burrow-bash.test.mjs` and played by `scripts/burrow-bash-bot.mjs`.
+
+## 2026-12-11 — Arcade: Mosaica rebuilt as a tile kiln with a Courtyard
+
+Mosaica was one inline page marked "Phase 1 core loop only": a muddy brown
+box under the nav bar, an 8 x 12 board whose top three rows ended the run on
+touch (about ten drops for a new player), a 220 ms flash for a clear, beeps,
+no music and a per-tab best. The owner asked for it next (wave 3, size M,
+flagged for falling-block classics). It is rebuilt with the same multi-file
+layout as Hoops, held **upright** and fullscreen, keeping its ceramic look
+and its own drop-down-a-column play. Shaped apart from the other refreshes:
+**one firing is one run**, heating from Warm to Blaze; its own mechanics are
+**gold seams** (mend a nearly full row) and **ash** rising on a visible
+count; and the reason to come back is **the Courtyard**, where every row
+you fire is laid in its own glazes and each finished room opens the next of
+five kilns. Rules in a pure `rules.js` tested by `scripts/mosaica.test.mjs`
+and played by `scripts/mosaica-bot.mjs`.
