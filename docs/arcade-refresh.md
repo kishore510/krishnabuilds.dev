@@ -162,7 +162,7 @@ extra care.
 | Brick Breaker (`brick-breaker`) | Classic breakout | Flag: brick-breaker classics. Themed level packs, power-ups, impact juice, level map with stars | M |
 | Burrow Bash (`burrow-bash`) | Whack the moles | Animated critters with personalities, combo and rhythm feel, garden themes, unlockable mallets | S |
 | Crate Stack (`crate-stack`) | Time the drop | Juicy drops and wobble physics feel, themed towers, height milestones and skins | S |
-| Garden Snake (`garden-snake`) | Caterpillar munching leaves | Flag: snake classics. Animated caterpillar that grows into a butterfly, garden levels, music layers with length | M |
+| Garden Snake (`garden-snake`) | Caterpillar munching leaves | Flag: snake classics. Animated caterpillar that grows into a butterfly, music layers. Rebuilt upright as one life per run: molts, a robin, a twig to pupate on, and you become what you eat; the Meadow collects ten (see 2a) | M |
 | Slice Master (`slice-master`) | Keep the knife airborne, slice fruit | Fruit splatter juice, knife skins, stages, sound design | S |
 | Air Hockey (`air-hockey`) | Best of 7 vs CPU | Table themes, puck trails and goal celebrations, CPU personalities, a tournament ladder | S |
 | Hoops (`hoops`) | Flick to shoot | Court themes, crowd and swish sounds, challenges with stars, trick shots | S |
@@ -245,3 +245,4 @@ Or name a game to jump the queue. The long form, if you want to spell it out
 | Salvo | 2026-12-10 | #240 | 1.106.0 |
 | Word Circle (jumped the queue at the owner's request) | 2026-12-10 | #241 | 1.107.0 |
 | Burrow Bash (jumped the queue at the owner's request) | 2026-12-10 | #243 | 1.108.0 |
+| Garden Snake (jumped the queue at the owner's request) | 2026-12-10 | #244 | 1.109.0 |

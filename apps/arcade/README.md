@@ -24,7 +24,7 @@ array is the source of truth. As of 1.79.0, by category, oldest first:
 - **Jungle Runner** (`games/jungle-runner/`, 2026-07-06): Run, jump, slide and swing through five jungles: ten trails to three-star, plus endless and daily runs.
 - **Koala Climb** (`games/koala-climb/`, 2026-07-06): Climb one old gum tree: swap sides, leap branches, munch leaves and meet its friends.
 - **Brick Breaker** (`games/brick-breaker/`, 2026-07-06): Clear every brick with a paddle and ball. 3 lives. Easy or Hard.
-- **Garden Snake** (`games/garden-snake/`, 2026-07-08): Glide a caterpillar around the allotment, munching leaves. Easy or Hard.
+- **Garden Snake** (`games/garden-snake/`, 2026-07-08): Hatch, munch and molt, dodge the robin, then pupate. What you eat decides which butterfly you become.
 - **Crate Stack** (`games/crate-stack/`, 2026-07-08): Time each drop to keep the tower aligned as it climbs. Easy or Hard.
 - **Star Salvo** (`games/star-salvo/`, 2026-07-11): Brush past their shots to charge the salvo: four sectors, four bosses, one run.
 - **Fuseblock** (`games/fuseblock/`, 2026-07-15): Plant bombs, crack the arena open, dodge your own blast, find the door.
