@@ -3083,7 +3083,7 @@ ball's shadow).
   leather, the bounce, stumps, gloves, a village crowd, birdsong, a song
   per sky with layers), `gfx.js`, `fx.js`, `view.js` (the camera behind
   the striker, the ground cached per sky and height, fielders, the bowler,
-  the umpire, our batter from behind, the ball and its shadow, the
+  the umpire, our batter side-on as a batter stands (hands in front, a real backlift and follow-through), the ball and its shadow, the
   pitching ring, the tell bubble, the field map), `save.js`, `world.js`
   (runs a chase ball by ball: run-up, flight, swipe, the shot's path,
   fielding, reveal; HUD and hints; the title's demo), `ui.js` (DOM

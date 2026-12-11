@@ -163,73 +163,94 @@ export function person(at, s, o) {
   c.restore();
 }
 
-// ---------- our batter, from behind, big ----------
-// pose: stance, lift, swing (u 0-1, toward angle a), leave, out, cheer.
-// Positions in screen px from the feet; s px per metre.
+// ---------- our batter: side-on, as a batter stands ----------
+// A right-hander from behind the stumps: chest to the off side (screen
+// right), head turned down the pitch, hands in front of the body. pose:
+// stance, lift (k 0-1, the backlift), swing (u 0-1, toward angle a),
+// leave, out, cheer. Built in metres (y up) from the back foot; s px per
+// metre. phi is the bat's angle from hanging straight down (+ swings it
+// forward, toward the off side).
+const BAT_POSE = {
+  stance: { x: 0.27, y: 0.9, phi: -0.12 },
+  back: { x: 0.14, y: 1.34, phi: -2.5 },
+  leave: { x: 0.1, y: 1.72, phi: -2.95 },
+  cheer: { x: 0.12, y: 2.02, phi: -3.1 },
+  out: { x: 0.22, y: 0.8, phi: 0.5 },
+  // where the swing meets the ball, and where it finishes
+  drive: { hit: { x: 0.44, y: 0.92, phi: 0.25 }, end: { x: 0.2, y: 1.62, phi: 3.9 } },
+  cut: { hit: { x: 0.46, y: 1.12, phi: 1.35 }, end: { x: 0.36, y: 1.36, phi: 2.3 } },
+  pull: { hit: { x: 0.34, y: 1.16, phi: 1.7 }, end: { x: 0.02, y: 1.46, phi: 4.9 } },
+};
+const mixPose = (p, q, k) => ({ x: lerp(p.x, q.x, k), y: lerp(p.y, q.y, k), phi: lerp(p.phi, q.phi, k) });
+const ease = (k) => k * k * (3 - 2 * k);
 export function batter(at, s, o) {
   const c = V.ctx, lw = Math.max(2, s * 0.03), b = o.who;
-  const kit = '#fbfaf4', helmet = '#2f6b3a';
-  c.save(); c.translate(at.x, at.y);
-  const pose = o.pose || 'stance', u = o.u || 0;
-  const sag = pose === 'out' ? 0.06 : 0;
-  ell(0.05 * s, 0.02 * s, 0.5 * s, 0.1 * s, 'rgba(0,0,0,0.25)');
-  // the bat's angle (0 hangs down; + points right; - left) and the hands
-  let phi, hx, hy;
-  const stanceTap = Math.sin((o.t || 0) * 5) * 0.05;
-  if (pose === 'stance') { phi = 0.18 + stanceTap; hx = 0.16; hy = 0.95; }
-  else if (pose === 'lift') { const k = clamp(o.k || 1, 0, 1); phi = lerp(0.2, 2.6, k); hx = lerp(0.16, 0.3, k); hy = lerp(0.95, 1.38, k); }
+  const kit = '#fbfaf4', helmet = '#2f6b3a', skin = (b && b.skin) || '#c98a5a';
+  const pose = o.pose || 'stance', u = clamp(o.u || 0, 0, 1), t = o.t || 0, a = o.a || 0;
+  const shot = BAT_POSE[a < -0.6 ? 'pull' : a > 0.9 ? 'cut' : 'drive'];
+  let G, stride = 0, lean = 0.1;
+  if (pose === 'lift') G = mixPose(BAT_POSE.stance, BAT_POSE.back, ease(clamp(o.k == null ? 1 : o.k, 0, 1)));
   else if (pose === 'swing') {
-    const side = clamp(o.a || 0, -2.6, 2.6); // + off side
-    const mid = side < -0.6 ? 1.3 : side > 0.8 ? 0.55 : 0.15; // contact: a pull is flat, a drive straight down
-    const endPhi = side < -0.6 ? -1.6 : -2.45;
-    phi = u < 0.45 ? lerp(2.6, mid, u / 0.45) : lerp(mid, endPhi, (u - 0.45) / 0.55);
-    hx = u < 0.45 ? lerp(0.3, 0.32, u / 0.45) : lerp(0.32, -0.12, (u - 0.45) / 0.55);
-    hy = u < 0.45 ? lerp(1.38, 0.92, u / 0.45) : lerp(0.92, 1.5, (u - 0.45) / 0.55);
-  }
-  else if (pose === 'leave') { phi = 2.9; hx = 0.05; hy = 1.62; }
-  else if (pose === 'cheer') { phi = 3.1 + Math.sin((o.t || 0) * 8) * 0.15; hx = 0.25; hy = 1.95; }
-  else { phi = 0.05; hx = 0.1; hy = 0.8; } // out: bat dropped
-  const turn = pose === 'swing' ? clamp(u * 1.4, 0, 1) * (o.a < -0.6 ? 0.08 : 0.04) : 0;
-  c.rotate(turn);
-  // legs and pads (front leg on the left as we look)
-  const step = pose === 'swing' ? clamp(u * 2, 0, 1) * (o.a > 0.8 ? 0.12 : o.a < -0.6 ? -0.06 : 0.05) : 0;
-  for (const [lx, ext] of [[-0.17 - step, 0], [0.17, 0]]) {
-    roundRect((lx - 0.1) * s, -0.62 * s, 0.2 * s, 0.6 * s, 0.07 * s); c.fillStyle = '#ffffff'; c.fill(); c.lineWidth = lw; c.strokeStyle = OUT; c.stroke();
-    line((lx - 0.05) * s, -0.55 * s, (lx - 0.05) * s, -0.08 * s, lw * 0.7, '#d8d4c6'); line((lx + 0.05) * s, -0.55 * s, (lx + 0.05) * s, -0.08 * s, lw * 0.7, '#d8d4c6');
-    roundRect((lx - 0.1) * s, -0.05 * s, 0.22 * s, 0.07 * s, 0.03 * s); c.fillStyle = '#ece8dc'; c.fill(); c.stroke(); void ext;
-  }
-  // trousers and shirt
-  roundRect(-0.3 * s, -(0.98 + sag) * s, 0.6 * s, 0.42 * s, 0.1 * s); c.fillStyle = kit; c.fill(); c.stroke();
-  roundRect(-0.27 * s, -(1.5 + sag) * s, 0.54 * s, 0.6 * s, 0.14 * s); c.fillStyle = kit; c.fill(); c.stroke();
-  // the number and name on the back
-  c.font = `900 ${0.22 * s}px system-ui, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = helmet;
-  c.fillText(String(o.no || 7), 0, -(1.2 + sag) * s);
-  c.font = `800 ${0.07 * s}px system-ui, sans-serif`; c.fillText((b && b.name || '').toUpperCase(), 0, -(1.38 + sag) * s);
-  // arms to the hands
-  const H = { x: hx * s, y: -hy * s };
-  const sL = { x: -0.22 * s, y: -(1.42 + sag) * s }, sR = { x: 0.22 * s, y: -(1.42 + sag) * s };
-  const skin = (b && b.skin) || '#c98a5a';
-  for (const sp of [sL, sR]) { line(sp.x, sp.y, H.x, H.y, 0.12 * s, OUT); line(sp.x, sp.y, H.x, H.y, 0.12 * s - lw * 1.4, kit); }
-  // helmet from behind with the neck guard
-  const hd = { x: 0, y: -(1.7 + sag) * s };
-  ell(hd.x, hd.y + 0.12 * s, 0.09 * s, 0.07 * s, skin, lw);
-  ell(hd.x, hd.y, 0.17 * s, 0.17 * s, helmet, lw);
-  c.beginPath(); c.ellipse(hd.x, hd.y + 0.02 * s, 0.17 * s, 0.1 * s, 0, 0, Math.PI); c.fillStyle = mix(helmet, '#000000', 0.25); c.fill();
-  line(hd.x - 0.15 * s, hd.y + 0.04 * s, hd.x + 0.15 * s, hd.y + 0.04 * s, lw, OUT);
-  ell(hd.x - 0.06 * s, hd.y - 0.09 * s, 0.04 * s, 0.025 * s, hexA('#ffffff', 0.35));
-  // the bat: a blade from the hands
-  const L = 0.86 * s, bw = 0.11 * s;
-  c.save(); c.translate(H.x, H.y); c.rotate(-phi);
-  roundRect(-0.025 * s, -0.05 * s, 0.05 * s, 0.3 * s, 0.02 * s); c.fillStyle = '#2a0f2c'; c.fill(); // grip
-  roundRect(-bw / 2, 0.22 * s, bw, L - 0.22 * s, 0.03 * s); c.fillStyle = '#ead1a0'; c.fill(); c.lineWidth = lw; c.strokeStyle = OUT; c.stroke();
-  line(0, 0.3 * s, 0, L - 0.05 * s, lw * 0.6, '#c9a870');
+    G = u < 0.45 ? mixPose(BAT_POSE.back, shot.hit, ease(u / 0.45)) : mixPose(shot.hit, shot.end, ease((u - 0.45) / 0.55));
+    stride = clamp(u * 2.2, 0, 1) * (a < -0.6 ? -0.04 : 0.14); lean = 0.1 + clamp(u * 2, 0, 1) * (a < -0.6 ? -0.02 : 0.06);
+  } else if (BAT_POSE[pose] && pose !== 'drive') G = { ...BAT_POSE[pose] };
+  else G = { ...BAT_POSE.stance };
+  if (pose === 'stance') G.phi += Math.sin(t * 5) * 0.05;
+  if (pose === 'cheer') G.phi += Math.sin(t * 8) * 0.15;
+  if (pose === 'out') lean = 0.16;
+  const X = (x) => x * s, Y = (y) => -y * s;
+  const limb = (x1, y1, x2, y2, w, fill) => { line(X(x1), Y(y1), X(x2), Y(y2), w * s, OUT); line(X(x1), Y(y1), X(x2), Y(y2), w * s - lw * 1.6, fill); };
+  c.save(); c.translate(at.x, at.y);
+  ell(X(0.1), 0.02 * s, 0.55 * s, 0.1 * s, 'rgba(0,0,0,0.25)');
+  // legs in pads: the front (far) leg first, then the back leg nearest us
+  const hipY = 0.9, sag = pose === 'out' ? 0.06 : 0;
+  const leg = (hx, fx, fy, shade) => {
+    const kx = (hx + fx) / 2 + 0.07, ky = (hipY + fy) / 2 + 0.02;
+    limb(hx, hipY - sag, kx, ky, 0.19, shade); limb(kx, ky, fx, fy + 0.06, 0.19, shade);
+    line(X(kx - 0.03), Y(ky + 0.12), X(fx - 0.02), Y(fy + 0.14), lw * 0.7, '#d8d4c6');
+    ell(X(fx + 0.07), Y(fy + 0.03), 0.13 * s, 0.05 * s, '#ece8dc', lw);
+  };
+  leg(0.06, 0.2 + stride, 0.05, '#efece2');
+  leg(-0.02, -0.06, 0, '#ffffff');
+  // the far (top-hand) arm, behind the body
+  const sh = { x: 0.06 + lean, y: 1.43 - sag };
+  const dir = { x: Math.sin(G.phi), y: -Math.cos(G.phi) }; // up is +y
+  const top = { x: G.x, y: G.y }, bot = { x: G.x + dir.x * 0.11, y: G.y + dir.y * 0.11 };
+  const arm = (hand, fill) => {
+    const dx = hand.x - sh.x, dy = hand.y - sh.y, d = Math.hypot(dx, dy) || 1e-6, L = 0.31;
+    const h = Math.sqrt(Math.max(0, L * L - (d / 2) * (d / 2)));
+    let nx = -dy / d, ny = dx / d; if (ny > 0) { nx = -nx; ny = -ny; } // elbows drop
+    const ex = sh.x + dx / 2 + nx * h, ey = sh.y + dy / 2 + ny * h;
+    limb(sh.x, sh.y, ex, ey, 0.12, fill); limb(ex, ey, hand.x, hand.y, 0.11, fill);
+  };
+  arm(top, '#efece2');
+  // body: trousers, then the shirt leaning toward the off side
+  poly([[X(-0.15), Y(0.98 - sag)], [X(0.19), Y(0.98 - sag)], [X(0.2), Y(0.8 - sag)], [X(-0.14), Y(0.8 - sag)]], kit, lw);
+  poly([[X(-0.15), Y(0.92 - sag)], [X(0.2), Y(0.92 - sag)], [X(sh.x + 0.15), Y(sh.y + 0.02)], [X(sh.x - 0.14), Y(sh.y + 0.04)]], kit, lw);
+  line(X(-0.12), Y(1.0 - sag), X(sh.x - 0.11), Y(sh.y - 0.02), lw * 0.8, '#d8d4c6');
+  // the name across the back of the shirt
+  if (b && s > 40) { c.font = `800 ${0.075 * s}px system-ui, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = helmet; c.fillText(b.name.toUpperCase(), X(sh.x - 0.02), Y(sh.y - 0.12)); }
+  // helmet, peak and grille toward the off side, head turned down the pitch
+  const hd = { x: sh.x + 0.07 + (pose === 'out' ? 0.04 : 0), y: sh.y + 0.24 - (pose === 'out' ? 0.08 : 0) };
+  ell(X(hd.x - 0.02), Y(hd.y - 0.14), 0.07 * s, 0.06 * s, skin, lw);
+  ell(X(hd.x), Y(hd.y), 0.16 * s, 0.16 * s, helmet, lw);
+  c.beginPath(); c.moveTo(X(hd.x + 0.06), Y(hd.y + 0.04)); c.lineTo(X(hd.x + 0.24), Y(hd.y + 0.0)); c.lineTo(X(hd.x + 0.14), Y(hd.y - 0.04)); c.closePath();
+  c.fillStyle = mix(helmet, '#000000', 0.2); c.fill(); c.lineWidth = lw * 0.8; c.strokeStyle = OUT; c.stroke();
+  for (let i = 0; i < 3; i++) line(X(hd.x + 0.1 + i * 0.03), Y(hd.y - 0.02), X(hd.x + 0.12 + i * 0.03), Y(hd.y - 0.15), lw * 0.6, '#c9ccd2');
+  ell(X(hd.x - 0.06), Y(hd.y + 0.08), 0.045 * s, 0.028 * s, hexA('#ffffff', 0.35));
+  // the bat, from the hands
+  const L = 0.86, bw = 0.11;
+  c.save(); c.translate(X(top.x), Y(top.y)); c.rotate(-G.phi);
+  roundRect(-0.025 * s, -0.05 * s, 0.05 * s, 0.3 * s, 0.02 * s); c.fillStyle = OUT; c.fill();
+  roundRect(-bw * s / 2, 0.22 * s, bw * s, (L - 0.22) * s, 0.03 * s); c.fillStyle = '#ead1a0'; c.fill(); c.lineWidth = lw; c.strokeStyle = OUT; c.stroke();
+  line(0, 0.3 * s, 0, (L - 0.05) * s, lw * 0.6, '#c9a870');
   c.restore();
-  // gloves
-  ell(H.x, H.y, 0.09 * s, 0.08 * s, '#ffffff', lw); ell(H.x + 0.02 * s, H.y + 0.03 * s, 0.05 * s, 0.03 * s, helmet);
+  // the near (bottom-hand) arm and both gloves
+  arm(bot, kit);
+  for (const hnd of [top, bot]) { ell(X(hnd.x), Y(hnd.y), 0.075 * s, 0.07 * s, '#ffffff', lw); ell(X(hnd.x) + 0.02 * s, Y(hnd.y) + 0.025 * s, 0.04 * s, 0.025 * s, helmet); }
   c.restore();
   // where the bat's middle is, for effects
-  const mx = at.x + H.x * Math.cos(turn) + Math.sin(phi) * L * 0.7, my = at.y + H.y + Math.cos(phi) * L * 0.7;
-  return { mx, my };
+  return { mx: at.x + X(top.x + dir.x * L * 0.7), my: at.y + Y(top.y + dir.y * L * 0.7) };
 }
 
 // ---------- stumps ----------

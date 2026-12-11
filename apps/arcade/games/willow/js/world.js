@@ -272,7 +272,7 @@ export function draw() {
   const bp = ballPos();
   if (bp) items.push({ z: bp.z, ball: true, draw: () => drawBall(bp.x, bp.y, bp.z, S.clock * 20) });
   items.push({ z: 0, draw: () => stumps(0, S.bails, S.stumpsOut) });
-  items.push({ z: BAT_AT.z, draw: () => { const p = proj(BAT_AT.x, 0, BAT_AT.z); S.batMid = batter(p, p.s, batPose()); } });
+  items.push({ z: BAT_AT.z, draw: () => { const p = proj(BAT_AT.x, 0, BAT_AT.z); S.batMid = batter(p, p.s * 1.15, batPose()); } });
   items.sort((a, b) => b.z - a.z);
   // the pitching mark, under everything standing
   if (m.ball && S.phase === 'flight' && m.fx.ring > 0) {
