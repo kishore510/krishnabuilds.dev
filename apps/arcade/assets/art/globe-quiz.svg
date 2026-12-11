@@ -1,49 +1,56 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 92" width="240" height="92">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0f1a33"/>
-      <stop offset="0.55" stop-color="#16213e"/>
-      <stop offset="1" stop-color="#1a7a73"/>
+      <stop offset="0" stop-color="#2b1d6b"/>
+      <stop offset="0.55" stop-color="#4a3aa8"/>
+      <stop offset="1" stop-color="#e8789a"/>
     </linearGradient>
     <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" stop-color="#22b8a0" stop-opacity="0.45"/>
-      <stop offset="1" stop-color="#22b8a0" stop-opacity="0"/>
+      <stop offset="0" stop-color="#7fd8ff" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#7fd8ff" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="sea" cx="0.35" cy="0.3" r="0.8">
-      <stop offset="0" stop-color="#1d4f86"/>
-      <stop offset="1" stop-color="#0a2342"/>
+    <radialGradient id="sea" cx="0.32" cy="0.28" r="0.85">
+      <stop offset="0" stop-color="#3fb6d9"/>
+      <stop offset="0.55" stop-color="#1a6fa8"/>
+      <stop offset="1" stop-color="#0d3f73"/>
     </radialGradient>
-    <clipPath id="ball"><circle cx="112" cy="58" r="24"/></clipPath>
-    <pattern id="stars" width="30" height="23" patternUnits="userSpaceOnUse">
-      <circle cx="4" cy="5" r="0.9" fill="#eef2f5" fill-opacity="0.35"/><circle cx="19" cy="16" r="0.6" fill="#eef2f5" fill-opacity="0.25"/>
-    </pattern>
+    <radialGradient id="shade" cx="0.3" cy="0.25" r="0.95">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.3"/>
+      <stop offset="0.4" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="0.8" stop-color="#0a0a32" stop-opacity="0"/>
+      <stop offset="1" stop-color="#0a0a32" stop-opacity="0.45"/>
+    </radialGradient>
+    <clipPath id="disc"><circle cx="112" cy="58" r="27"/></clipPath>
   </defs>
   <rect width="240" height="92" fill="url(#bg)"/>
-  <rect width="240" height="92" fill="url(#stars)"/>
+  <g fill="#fff" opacity="0.5">
+    <circle cx="14" cy="12" r="1"/><circle cx="40" cy="30" r="0.8"/><circle cx="28" cy="62" r="1"/><circle cx="52" cy="8" r="0.7"/>
+    <circle cx="196" cy="14" r="1"/><circle cx="222" cy="34" r="0.8"/><circle cx="206" cy="60" r="1"/><circle cx="232" cy="8" r="0.7"/>
+    <circle cx="150" cy="10" r="0.8"/><circle cx="84" cy="16" r="0.7"/>
+  </g>
+  <g fill="#fff" opacity="0.14">
+    <ellipse cx="30" cy="80" rx="22" ry="6"/><ellipse cx="212" cy="78" rx="24" ry="6"/><ellipse cx="196" cy="40" rx="14" ry="4"/>
+  </g>
   <circle cx="112" cy="58" r="40" fill="url(#glow)"/>
-  <!-- answer pills either side -->
-  <g fill="#eef2f5" fill-opacity="0.1" stroke="#eef2f5" stroke-opacity="0.2">
-    <rect x="8" y="36" width="40" height="10" rx="5"/><rect x="8" y="51" width="40" height="10" rx="5"/><rect x="8" y="66" width="40" height="10" rx="5"/>
-    <rect x="192" y="36" width="40" height="10" rx="5"/><rect x="192" y="66" width="40" height="10" rx="5"/>
+  <ellipse cx="114" cy="88" rx="22" ry="3" fill="#140a2e" opacity="0.35"/>
+  <circle cx="112" cy="58" r="27" fill="url(#sea)"/>
+  <g clip-path="url(#disc)" stroke="#2a0f2c" stroke-width="1.2" stroke-linejoin="round">
+    <path d="M86 40 L100 34 L108 38 L104 48 L96 52 L90 50 Z" fill="#06d6a0"/>
+    <path d="M110 34 L124 31 L128 38 L119 42 L112 41 Z" fill="#ffd166"/>
+    <path d="M112 45 L126 44 L132 54 L128 68 L120 78 L114 70 L112 58 Z" fill="#ff9f1c"/>
+    <path d="M128 36 L142 34 L144 48 L134 47 Z" fill="#f4e4c1"/>
+    <path d="M98 60 L104 62 L102 74 L96 82 L92 72 Z" fill="#b5179e"/>
+    <circle cx="112" cy="58" r="27" fill="url(#shade)" stroke="none"/>
   </g>
-  <rect x="192" y="51" width="40" height="10" rx="5" fill="#22b8a0" fill-opacity="0.55"/>
-  <!-- timer ring -->
-  <circle cx="112" cy="58" r="29" fill="none" stroke="#eef2f5" stroke-opacity="0.12" stroke-width="3"/>
-  <path d="M112 29 A29 29 0 1 1 86.9 72.5" fill="none" stroke="#ffd166" stroke-width="3" stroke-linecap="round"/>
-  <!-- globe -->
-  <circle cx="112" cy="58" r="24" fill="url(#sea)"/>
-  <g clip-path="url(#ball)">
-    <path d="M92 44 Q99 37 108 40 Q113 45 108 51 Q101 50 99 56 Q94 58 90 52Z" fill="#22b8a0"/>
-    <path d="M113 55 Q122 50 129 55 Q134 63 128 72 Q123 79 118 74 Q119 66 113 63Z" fill="#22b8a0"/>
-    <path d="M118 37 Q126 36 131 42 Q127 46 121 44Z" fill="#22b8a0"/>
-    <path d="M97 66 Q103 64 104 71 Q100 76 96 72Z" fill="#22b8a0"/>
-    <g fill="none" stroke="#eef2f5" stroke-opacity="0.2" stroke-width="0.8">
-      <ellipse cx="112" cy="58" rx="10" ry="24"/><path d="M88 58H136M91 46H133M91 70H133"/>
-    </g>
+  <circle cx="112" cy="58" r="27" fill="none" stroke="#2a0f2c" stroke-width="2.5"/>
+  <path d="M100 46 Q126 18 158 34" fill="none" stroke="#fff" stroke-width="1.8" stroke-dasharray="3 3"/>
+  <circle cx="100" cy="46" r="2.2" fill="#fff" stroke="#2a0f2c" stroke-width="1"/>
+  <g transform="translate(160 36) rotate(18) scale(1.15)">
+    <path d="M11 0 Q9 -2.6 4 -2.6 L1 -2.6 L-3 -11 L-6.5 -11 L-4.5 -2.6 L-8.5 -2.4 L-11 -6 L-13 -6 L-11.5 0 L-13 6 L-11 6 L-8.5 2.4 L-4.5 2.6 L-6.5 11 L-3 11 L1 2.6 L4 2.6 Q9 2.6 11 0 Z" fill="#fff7e8" stroke="#2a0f2c" stroke-width="1.8" stroke-linejoin="round"/>
+    <ellipse cx="5" cy="0" rx="2.6" ry="1.7" fill="#4cc9f0"/>
   </g>
-  <circle cx="104" cy="49" r="7" fill="#ffffff" fill-opacity="0.08"/>
-  <!-- question badge -->
-  <circle cx="141" cy="38" r="11" fill="#ffd166"/>
-  <path d="M141 50 L136 46 L146 46Z" fill="#ffd166"/>
-  <text x="141" y="42.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-weight="800" font-size="13" text-anchor="middle" fill="#16213e">?</text>
+  <g transform="translate(150 70) rotate(-8)">
+    <rect x="-13" y="-8" width="26" height="16" rx="3" fill="#ffd166" stroke="#2a0f2c" stroke-width="1.8"/>
+    <text x="0" y="4.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-weight="800" font-size="11" text-anchor="middle" fill="#2a0f2c">×2</text>
+  </g>
 </svg>

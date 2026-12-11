@@ -729,3 +729,16 @@ away daily; no IP and nothing about the player is stored. A day's counts
 are kept for good (eight numbers a day), so `GET /api/lexigrid/tally/<day>`
 shows how play grows over time.
 
+
+## 2026-12-11 — Arcade: Globe Quiz ships real map shapes and flag SVGs
+
+Globe Quiz's rebuild draws a real globe and real flags. The old emoji flags
+showed as two letters on Windows, and a globe of blobs can't ask "which
+country is this?". The shapes are Natural Earth's 1:110m countries (public
+domain), taken from world-atlas 2 (ISC) into `js/world.js` (96 KB) by
+`scripts/globe-quiz-world.mjs`. The game decodes the TopoJSON itself in
+`geo.js`, with no d3 or other library. The flags are flag-icons' 4x3 SVGs (MIT, licence
+in `flags/LICENSE.txt`) for the 193 UN members, about 1.2 MB in all, but
+each is a separate file loaded only when its question comes up. Both were
+fetched once and are committed; nothing loads from a CDN. The game asks
+only about UN members, and disputed places are plain land.
