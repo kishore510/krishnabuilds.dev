@@ -94,6 +94,7 @@ games/globe-quiz/            — Globe Quiz (canvas globe and DOM answers: capit
 games/fuseblock/index.html    — Fuseblock (canvas, bomb-placement grid arena: 5 bot tiers, roguelike level progression, power-ups)
 games/mosaica/               — Mosaica (canvas tile kiln: drag pieces to columns, fire full rows, lay them in a Courtyard; held upright; index.html, style.css and ES modules in js/; see "Mosaica notes")
 games/lexigrid/              — Lexigrid (canvas daily word in a print room: set type, stamp it in ink, keep a Proof Book; held upright; index.html, style.css and ES modules in js/; see "Lexigrid notes")
+games/solitaire/             — Solitaire (canvas Klondike where every deal can be won, and a deck you paint card by card; held upright; index.html, style.css and ES modules in js/; see "Solitaire notes")
 games/dojo-duel/index.html    — Dojo Duel (canvas, landscape fullscreen 1v1 fighter vs CPU; see "Dojo Duel notes" below for its layout and tuning tables)
 games/tennis/index.html       — Tennis (canvas, landscape fullscreen like Dojo Duel: left-thumb stick, right-thumb swipes; World Tour, quick match, practice; page, rendering, sound and input)
 games/tennis/engine.js        — Tennis's pure logic (physics, swing, swipe gestures, rules, CPU, surfaces, tour; CONFIG tables at the top), tested by scripts/tennis.test.js
@@ -2627,6 +2628,88 @@ ramp is inside the flight.
   `window.globeQuiz` (`app`, `S`, `SAVE`, `R`, `choose(i)`, `right()`,
   `skip`, `startFlight(deck, seed)`, `openTitle`, `openAtlas`,
   `openResult`, `pickCountry`). Nothing in the game uses the handle.
+
+## Solitaire notes
+
+Klondike (`games/solitaire/`, rebuilt in 1.114.0; the July version was a
+standard green-felt Klondike with small cards, beeps, no music and per-tab
+bests). It jumped the refresh queue at the
+owner's request. Same file layout as Globe Quiz. Our own card faces, court
+busts, tables, names and music; no green felt and no bouncing-card cascade
+on a win. Shaped apart from the other refreshes (`docs/arcade-refresh.md`,
+2a): **held upright** (seven columns fit a phone's width, one thumb taps);
+**no levels**: one deal at a time plus a Deal of the day. Its own hooks are
+**every deal can be won** (a solver checks it before it is dealt, and gives
+a par) and **your own deck**: all 52 cards start as pencil sketches, each
+has its own feat, and doing it paints that card for good, in play and in
+Your deck. A painted suit opens a table (with its own song) and a card back.
+
+- **Files (`js/`):** `rules.js` (cards as ints 0-51: suit `floor(c/13)` in
+  the order hearts, diamonds, clubs, spades, rank `c%13+1`; the deal, moves,
+  stats, undo; pure), `solver.js` (pure), `feats.js` (`findDeal`, par, the
+  52 `FEATS`, `TABLES`, `BACKS`; pure), `save.js`, `audio.js` (Globe
+  Quiz's synth: paper sfx, a note per card home that climbs with rank, a
+  song per table plus the title), `gfx.js`, `fx.js`, `art.js` (card faces
+  drawn as vector suits, pips, aces with a motif and court busts, sketch or
+  painted, cached as sprites per pixel ratio; backs; tables), `table.js`
+  (layout, sprites with fly / flip / paint, input, hint, finish, the win
+  rosette, HUD), `ui.js` (DOM screens: title, How to play, result, Your
+  deck, menu, settings), `main.js` (fit, loop, input, keys, test handle).
+- **Rules (`rules.js`):** a game is `{seed, draw, log}`; the log is move
+  strings: `D` draw, `R` turn the stock over, `<from>><to>:<n>` with places
+  `w`, `t0`-`t6`, `f0`-`f3` (foundation i holds suit i). Undo replays the
+  log without its last move, so it is unlimited and exact. `bestMoveFor`
+  is the tap: home first, then a column move that turns a card over, then
+  any column move, never a whole column into an empty one. Draw 1 or
+  Draw 3, unlimited passes.
+- **Solver (`solver.js`):** depth-first with safe moves home made at once,
+  pruning (a run is only split if the card it uncovers can go home; a king
+  already at the bottom of a column never moves; only the first empty column
+  is tried) and a visited set, `limit` nodes. `findDeal(seed, draw)` rerolls
+  the seed (`seed + i*7919`) until the solver wins within `SOLVE_LIMIT`
+  (40,000); par is the solver's line rounded up to a multiple of 5. About
+  three deals in four solve at once, median about 1 ms. Hint runs it from
+  the current position (or says the deal can't be won from here); Finish
+  plays its line once every card is face up.
+- **Daily:** seed from an FNV hash of `solitaire:` + the date, always
+  Draw 1, the same for everyone.
+- **Feats (`FEATS`):** one per card, checked `live` (after each move),
+  `win`, or `paint` (counts of painted cards). Hearts teach the first steps,
+  diamonds are the clock and the daily, clubs Draw 3 and table craft, spades
+  streaks. The tens are paint 10/20/30/40 and the king of spades is "Paint
+  the other 51 cards". A first win paints roughly 8-12 cards for a person
+  (21 for the perfect bot).
+- **Tables and backs:** studio (start), rose, lantern, ivy, tide; backs
+  lattice (start), trellis, sunburst, acorn, stars and gilt (all 52).
+- **Layout:** logical width 360, height 600-800 following the screen; HUD
+  44 px, foundations in columns 0-3, waste in 5 (Draw 3 fans 14 px left),
+  stock in 6; columns spread on tall screens (face-up step up to 27 px) or
+  squeeze to fit; the button bar (Undo, Hint, Finish) is 66 px. A phone held
+  sideways gets the turn-it-upright card.
+- **Input:** tap a card to send it to its best place, or drag it; tap the
+  stock to draw. Keys: U / Z / Backspace undo, H hint, F finish, Space / D
+  draw, 1-7 tap a column, W the waste, Escape menu, 0 mute.
+- **Music:** a song per table; layers follow flow (moves in a row without
+  touching the stock). Levels measured offline: music peaks about 0.23-0.28,
+  actions 0.23-0.67.
+- **Chrome:** portrait fullscreen like Hoops (`data-fullscreen="portrait"`,
+  `data-guide="off"`); every play button calls `kbEnterFullscreen`; during a
+  deal `kbSetChromeHidden(true)` and `body.playing`. The hidden `#playPing`
+  carries `data-kb-play`.
+- **Storage:** `localStorage` `solitaireSave` (painted cards, wins per draw,
+  dailies won, streak, bests per draw, table, back, settings, hints seen,
+  and the deal in progress as seed and log, so a reload resumes it;
+  validated by `sanitize` in `save.js`, which carries over the old
+  `solitaireMuted` session key once).
+- **Balance (`scripts/solitaire-bot.mjs`):** solver, careful, casual and
+  sloppy players over 100 deals. Draw 1: solver 100%, careful 63% (nearly
+  all its wins at or under par), casual 36%, sloppy 66% but about 70 moves
+  over par. Draw 3: careful 23%, casual 14%, sloppy 26%.
+- **Testing:** `node --test scripts/solitaire.test.mjs` (in the package's
+  test script). `window.solitaire` exposes `app`, `S`, `SAVE`, `R`, `F`,
+  `A`, `V`, `T`, `U`, `solve`, `persist`, `fit`, `newDeal`, `dailyDeal`,
+  `resume`, `openTitle`, `openDeck`, `openResult`, `autoplay(n)`. Nothing in
+  the game uses it.
 
 ## Safari Rescue sanctuary notes
 
