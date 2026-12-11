@@ -760,3 +760,15 @@ notes" in `apps/arcade/CLAUDE.md`). `/games/veg-merge` now redirects to
 stay in git history). A shark game ("Lifeguard") came up at the same time
 and went to `apps/arcade/IDEAS.md` instead: the ocean is already Fin
 Dash's and Coral Drift's.
+
+
+## 2026-12-11 — Arcade: Willow withdrawn
+
+Willow shipped in 1.118.0 and came out again in 1.119.0 at the owner's
+call: the batter and the scene looked too crude next to the rebuilt games.
+A cricket game needs a strong engine and art (a convincing batter in
+motion, a camera that follows the ball), which is more than one session
+can build to the arcade's current bar. Veg Merge stays retired, so the
+arcade has 39 games. Both `/games/veg-merge` and `/games/willow` now
+redirect to the landing page. Willow's code is in git history (PR #253)
+if cricket is tried again with a fuller plan.
