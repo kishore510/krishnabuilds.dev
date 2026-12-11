@@ -93,6 +93,7 @@ games/word-circle/            — Word Circle (canvas word circles on a road tha
 games/globe-quiz/index.html   — Globe Quiz (DOM, timed multiple-choice trivia: capitals/flags, no Easy/Hard — see note below)
 games/fuseblock/index.html    — Fuseblock (canvas, bomb-placement grid arena: 5 bot tiers, roguelike level progression, power-ups)
 games/mosaica/               — Mosaica (canvas tile kiln: drag pieces to columns, fire full rows, lay them in a Courtyard; held upright; index.html, style.css and ES modules in js/; see "Mosaica notes")
+games/lexigrid/              — Lexigrid (canvas daily word in a print room: set type, stamp it in ink, keep a Proof Book; held upright; index.html, style.css and ES modules in js/; see "Lexigrid notes")
 games/dojo-duel/index.html    — Dojo Duel (canvas, landscape fullscreen 1v1 fighter vs CPU; see "Dojo Duel notes" below for its layout and tuning tables)
 games/tennis/index.html       — Tennis (canvas, landscape fullscreen like Dojo Duel: left-thumb stick, right-thumb swipes; World Tour, quick match, practice; page, rendering, sound and input)
 games/tennis/engine.js        — Tennis's pure logic (physics, swing, swipe gestures, rules, CPU, surfaces, tour; CONFIG tables at the top), tested by scripts/tennis.test.js
@@ -2404,6 +2405,95 @@ are the harder ones.
   `persist`, `update`, `keySel`, `keyMove`, `keyTurn`, `keyDrop`, `armMend`,
   `mendRow`; the bot module also loads in the page
   (`import('/scripts/mosaica-bot.mjs')`). Nothing in the game uses it.
+
+## Lexigrid notes
+
+A daily five-letter word game (`games/lexigrid/`, rebuilt in 1.111.0; the
+July version was one inline page: a 360x540 box under the nav bar in the
+genre's own green / yellow / grey, beeps, the guide link, and a daily word
+that stepped down an alphabetical list, so after one game you could guess
+roughly what came next; the owner asked for it next for that reason). Same
+file layout as Word Circle. Flag: daily-word classics. Its names, marks,
+look and music are its own: a **print room**, where a guess is set in
+wooden type and stamped in ink. Shaped apart from the other refreshes
+(`docs/arcade-refresh.md`, 2a): **held upright** (a 5 x 6 grid over a
+keyboard is a phone held in one hand); **one sheet a day**, no levels or
+score; the reason to come back is the **Proof Book**, a calendar of every
+sheet with stats, **late editions** (print any of the last 30 days you
+missed; they don't count towards the streak) and **tile finishes** opened
+by words printed. Each weekday has its own wall ink and song. No Easy/Hard;
+**Strict press** (hits stay put, nears must be reused) is a setting.
+
+- **Files (`js/`):** `words.js` (`ANSWERS`, 892 everyday words, and
+  `VALID`, 4,710 guessable words; built once from SCOWL, see its header),
+  `rules.js` (days, the daily order, scoring, keyboard marks, Strict press,
+  progress for the music, stats and streaks, the share card; pure, tested
+  by `scripts/lexigrid.test.mjs`), `data.js` (the marks' colours, the
+  week's inks, tile finishes, hints), `audio.js` (Word Circle's synth engine
+  with wooden key clacks, a press thunk per stamped tile, and a song per
+  weekday with layers), `gfx.js`, `fx.js` (ink spatters, comic words,
+  paper slips), `save.js`, `world.js` (the board, the stamp reveal, the
+  keyboard, the HUD, hints, toasts, the title's demo row), `ui.js` (DOM
+  screens: title, How to play, result with share, Proof Book, menu,
+  settings), `main.js` (layout, loop, input, test handle).
+- **The daily order (`rules.js`):** day 1 is 1 January 2024 on the
+  player's own calendar (`dayNumber`, via UTC midnights so a clock change
+  never moves a day). `answerFor(day)` takes lap `floor((day - 1) / 892)`
+  and a fixed seeded shuffle of `ANSWERS` for that lap (`order`), the same
+  for everyone; the next lap is shuffled afresh and never repeats a word
+  across the seam. **`ANSWERS` is frozen:** adding, removing or reordering
+  a word changes every past and future day. The tests pin its size and a
+  few days. The words are in the page's source, as in every daily-word
+  game; that is accepted.
+- **Marks:** `hit` (teal, a bar under the letter), `near` (vermilion, a
+  dot in the corner), `miss` (slate). Each has a shape as well as a colour,
+  on the tiles, the keys, How to play and the result. Never the genre's
+  green / yellow / grey.
+- **A sheet** (`SAVE.days[n]`): `{ w, g, st, late?, strict? }`. The
+  answer is stored with it, so a sheet always scores against the word it
+  was played with. `st` is worked out again from the guesses on load.
+  Strict press is fixed at a sheet's first guess. Stats (`R.stats`) count
+  finished sheets; the streak counts consecutive days won on their own day,
+  through yesterday if today isn't done yet, and joins the old game's
+  streak (`SAVE.legacy`) where the history runs out.
+- **Reveal:** each tile lifts and slams `STAMP_GAP` (0.26 s) after the
+  last; on the slam the mark's ink floods in from the centre, with a thunk,
+  a bell that climbs along the row on hits, ink spatter and a little
+  shake. Calm effects (or `prefers-reduced-motion`) drops the lift, shake
+  and most particles.
+- **Music:** a song per weekday (`WEEK_SONGS`); `musicLevel` follows
+  `R.progress` (hits count 1, known letters not yet placed a half): pad and
+  bell, then bass from 1, the arpeggio and a soft pulse from 2.5, the tune
+  from 4 and on a win. Levels measured offline: music peaks about 0.14-0.23,
+  actions 0.3-0.6, the win 0.9.
+- **Layout:** logical width 360, height 600-800 following the screen. The
+  HUD (50), then the sheet (tiles 46-60 px, sized to what is left), then
+  three rows of keys (46-54 px tall) at the bottom. A phone held sideways
+  gets the turn-it-upright card.
+- **Input:** on-screen keys answer on `pointerdown`; physical keys type,
+  Enter sets, Backspace, Escape opens the menu, 0 mutes.
+- **Plays:** a play is counted at a sheet's first guess, by clicking the
+  hidden `#playPing` (`data-kb-play`), so opening a finished sheet or the
+  Proof Book never counts.
+- **Chrome:** portrait fullscreen like Hoops (`data-fullscreen="portrait"`,
+  `data-guide="off"`); the play button and calendar days call
+  `kbEnterFullscreen`; on a sheet `kbSetChromeHidden(true)` and
+  `body.playing`.
+- **Storage:** `localStorage` `lexigridSave` (sheets by day, the old
+  streak, finish, Strict press, settings, hints seen; validated by
+  `sanitize` in `save.js`). The first load carries over the old
+  `lexigrid_stats` streak, today's old sheet if it was won (with its own
+  answer, as the old order gave a different word), and the per-tab
+  `lexigridMuted` / `lexigridSeenHelp` keys.
+- **Testing:** `node --test scripts/lexigrid.test.mjs` (in the package's
+  test script): the frozen list, day numbers across clock changes, the
+  shuffle (one lap uses every word once, not alphabetical, pinned days),
+  scoring with repeated letters, Strict press, stats and streaks, the share
+  card, the save and the migration, and bots (a sharp bot that only guesses
+  words that fit wins over 96% of all 892 answers). `window.lexigrid`
+  exposes `app`, `S` (`S.sheet` is the day's sheet), `SAVE`, `R`, `A`,
+  `V`, `geo`, `key`, `type(word)`, `beginDay(n)`, `openTitle`,
+  `openBook`, `openResult`, `today`. Nothing in the game uses it.
 
 ## Safari Rescue sanctuary notes
 

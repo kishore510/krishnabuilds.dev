@@ -693,3 +693,20 @@ count; and the reason to come back is **the Courtyard**, where every row
 you fire is laid in its own glazes and each finished room opens the next of
 five kilns. Rules in a pure `rules.js` tested by `scripts/mosaica.test.mjs`
 and played by `scripts/mosaica-bot.mjs`.
+
+## 2026-12-11 — Arcade: Lexigrid's daily word comes from a frozen, shuffled list
+
+Lexigrid picked the day's word by stepping down an alphabetical list of 505
+words, so once you had played a day you knew roughly where tomorrow's word
+sat in the alphabet. The owner asked for it to be refreshed next for that
+reason. The day's word is now `ANSWERS[order(lap)[k]]`: a seeded shuffle of
+the whole list per lap of 892 days, the same for every player, with no
+server. The list grew from the old 505 to 892 by adding the five-letter
+everyday words of Word Circle's SCOWL dictionary, less plurals, past
+tenses, American-only spellings and a few unkind words. Because any change
+to the list reshuffles every day, `ANSWERS` is frozen and the tests pin it.
+A server-side word of the day would hide the list from the page's source,
+but every daily-word game ships its list, and a Worker for this alone is
+over-engineering. Rebuilt with the same multi-file layout as Word Circle
+(print-room look, Proof Book with late editions and tile finishes, Strict
+press), with rules in a pure `rules.js` tested by `scripts/lexigrid.test.mjs`.
