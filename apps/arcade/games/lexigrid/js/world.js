@@ -74,7 +74,11 @@ function submit() {
   if (!sh.g.length) { sh.strict = SAVE.strict || undefined; if (!sh.strict) delete sh.strict; $('playPing').click(); }
   sh.g.push(S.cur); S.cur = '';
   sh.st = R.status(sh.g, sh.w);
-  SAVE.days[S.day] = sh; persist();
+  if (sh.practice) {
+    SAVE.practice = sh;
+    if (sh.st !== 'playing') { const p = SAVE.pstats; p.played++; if (sh.st === 'won') { p.won++; p.dist[sh.g.length - 1]++; } }
+  } else SAVE.days[S.day] = sh;
+  persist();
   S.reveal = { row: sh.g.length - 1, t0: S.t, done: [] };
   hideHint();
 }
@@ -98,9 +102,13 @@ export function update(dt) {
     if (S.t - rv.t0 >= (R.LETTERS - 1) * STAMP_GAP + STAMP_LEN) endRow(res);
   }
 }
+const SAY = { hit: 'right place', near: 'elsewhere', miss: 'not in word' };
+export function say(text) { const el = $('sr'); el.textContent = ''; setTimeout(() => { el.textContent = text; }, 30); }
 function endRow(res) {
   S.reveal = null; S.shown = S.sheet.g.length; S.keys = R.keyState(S.sheet.g, S.sheet.w);
-  const g = geo(), sh = S.sheet;
+  const g = geo(), sh = S.sheet, word = sh.g[sh.g.length - 1];
+  say(`Row ${sh.g.length}, ${word}: ` + [...word].map((ch, i) => `${ch.toUpperCase()} ${SAY[res[i]]}`).join(', ') +
+    (sh.st === 'won' ? '. Solved!' : sh.st === 'lost' ? `. Out of rows. The word was ${sh.w}.` : `. ${R.ROWS - sh.g.length} rows left.`));
   if (sh.st === 'won') {
     S.ended = true; S.bounce = S.t;
     const n = sh.g.length, mid = tileAt(g, n - 1, 2);
@@ -315,7 +323,7 @@ function drawHud(g, pu, streak) {
   c.fillStyle = 'rgba(0,0,0,.28)'; c.fillRect(0, 0, W, g.hud); c.fillStyle = OUT; c.fillRect(0, g.hud - 3, W, 3);
   label('LEXIGRID', 12, 18, 19, wk.accent, 'left');
   c.font = '800 11.5px system-ui, sans-serif'; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillStyle = CREAM;
-  c.fillText(`${S.sheet && S.sheet.late ? 'Late edition · ' : ''}No. ${S.day} · ${shortDate(S.day)}`, 13, 38);
+  c.fillText(S.sheet && S.sheet.practice ? 'Practice press · not counted' : `${S.sheet && S.sheet.late ? 'Late edition · ' : ''}No. ${S.day} · ${shortDate(S.day)}`, 13, 38);
   if (streak > 0) {
     // the streak sits beside the name, clear of the buttons on the right
     const x = 148, s = 1 + pu * 0.06;

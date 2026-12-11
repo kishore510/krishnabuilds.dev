@@ -164,3 +164,33 @@ test('bots: a sharp player nearly always prints the word; every answer can be so
   const srate = sloppy.filter(Boolean).length / sloppy.length;
   assert.ok(srate < rate, `sloppy bot wins less (${Math.round(srate * 100)}%)`);
 });
+
+test('the Proofreader: codes match the marks, the opener is the best, notes add up', () => {
+  const val = { hit: 2, near: 1, miss: 0 };
+  for (const [g, t] of [['allot', 'hello'], ['sassy', 'basis'], ['abbey', 'babes'], ['crane', 'crane'], ['speed', 'abide']]) {
+    assert.equal(R.code(g, t), R.score(g, t).reduce((s, m) => s * 3 + val[m], 0));
+  }
+  assert.equal(R.code('crane', 'crane'), R.ALL_HIT);
+  // ARISE is the best first guess among the answers (checked against all of them)
+  let best = Infinity;
+  for (const g of ANSWERS) best = Math.min(best, R.expected(g, ANSWERS));
+  assert.equal(Math.round(best * 100) / 100, R.OPENER.e);
+  assert.equal(Math.round(R.expected(R.OPENER.word, ANSWERS) * 100) / 100, R.OPENER.e);
+  const an = R.analyse({ w: 'crane', g: ['arise', 'crate', 'crane'], st: 'won' });
+  assert.equal(an.rows.length, 3);
+  assert.equal(an.rows[0].before, ANSWERS.length);
+  assert.equal(an.rows[0].skill, 99, 'the best opener scores full skill');
+  for (let i = 1; i < 3; i++) assert.equal(an.rows[i].before, an.rows[i - 1].after);
+  assert.equal(an.rows[2].after, 0);
+  for (const r of an.rows) { assert.ok(r.skill >= 0 && r.skill <= 99); assert.ok(r.luck >= 0 && r.luck <= 99); }
+  // with one word left, guessing anything else is a skill of 0
+  const lost = R.analyse({ w: 'reply', g: ['crane', 'moist', 'plumb', 'fight', 'dwelt', 'jazzy'], st: 'lost' });
+  assert.equal(lost.rows[3].before, 1); assert.equal(lost.rows[3].skill, 0); assert.equal(lost.rows[3].best, 'reply');
+  assert.equal(R.refuse('stone', ['stone'], 'crane', false), 'Already set that one');
+});
+
+test('practice sheets are kept apart from the days', () => {
+  const s = sanitize({ practice: { w: 'crane', g: ['stone'], st: 'playing' }, pstats: { played: 3, won: 2, dist: [0, 1, 1] } });
+  assert.equal(s.practice.practice, true); assert.deepEqual(s.days, {});
+  assert.deepEqual(s.pstats, { played: 3, won: 2, dist: [0, 1, 1, 0, 0, 0] });
+});

@@ -7,7 +7,7 @@ import { app, init, SAVE, persist } from './save.js';
 import * as R from './rules.js';
 import * as A from './audio.js';
 import { S, update, drawScene, drawMenuScene, key, keyAt, geo, canType } from './world.js';
-import { openTitle, beginDay, openBook, openResult, openMenu, showScreen, today } from './ui.js';
+import { openTitle, beginDay, beginPractice, openBook, openResult, openProof, openMenu, showScreen, today } from './ui.js';
 
 const $ = (id) => document.getElementById(id);
 init(R.dayNumber());
@@ -74,5 +74,5 @@ openTitle();
 requestAnimationFrame(frame);
 
 // Test handle for headless checks; nothing in the game uses it.
-window.lexigrid = { app, S, get SAVE() { return SAVE; }, R, A, V, geo, key, canType, beginDay, openTitle, openBook, openResult, today, fit, persist,
+window.lexigrid = { app, S, get SAVE() { return SAVE; }, R, A, V, geo, key, canType, beginDay, beginPractice, openProof, openTitle, openBook, openResult, today, fit, persist,
   type(word) { for (const c of word) key(c); key('enter'); } };

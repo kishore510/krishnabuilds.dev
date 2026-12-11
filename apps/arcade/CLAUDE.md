@@ -2472,6 +2472,23 @@ by words printed. Each weekday has its own wall ink and song. No Easy/Hard;
   gets the turn-it-upright card.
 - **Input:** on-screen keys answer on `pointerdown`; physical keys type,
   Enter sets, Backspace, Escape opens the menu, 0 mutes.
+- **Proofreader's notes (1.111.0):** `R.analyse(sheet)` replays a sheet
+  against the 892 answers: for each guess, the answers still possible
+  before and after it, what it was expected to leave (`expected`: the sum
+  of squared partition sizes over the set, a correct guess leaving none),
+  the best pick among `ANSWERS` (`bestGuess`; the first turn's is the
+  constant `OPENER`, ARISE at 19.32, checked by the test), a skill (0-99,
+  how far the guess's expected leftover sits between none-narrowed and the
+  best pick, on a log scale) and a luck (0-99, 50 even, actual left against
+  expected). `code(g, t)` is the marks as one base-3 number for speed. The
+  notes open from the result card (`#proof`).
+- **Practice press (1.111.0):** `beginPractice` picks any answer except the
+  next eight days' and keeps it in `SAVE.practice` (`practice: true`, day
+  0), with its own `SAVE.pstats`; it never touches `SAVE.days`, the streak
+  or tile finishes. The HUD and result card say "not counted".
+- **Accessibility:** each revealed row is read out through the `#sr`
+  live region (`say`), toasts and hints are live regions, and every mark
+  has a shape. Setting a word already on the sheet is refused.
 - **Plays:** a play is counted at a sheet's first guess, by clicking the
   hidden `#playPing` (`data-kb-play`), so opening a finished sheet or the
   Proof Book never counts.

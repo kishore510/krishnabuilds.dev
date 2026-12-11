@@ -77,11 +77,63 @@ export function progress(guesses, target) {
   return Math.min(LETTERS, hits.size + loose * 0.5);
 }
 
+// The marks as one number (base 3, hit 2 / near 1 / miss 0): fast enough
+// to compare thousands of guesses against hundreds of answers.
+export function code(guess, target) {
+  const r = [0, 0, 0, 0, 0], left = {};
+  for (let i = 0; i < LETTERS; i++) { if (guess[i] === target[i]) r[i] = 2; else left[target[i]] = (left[target[i]] || 0) + 1; }
+  for (let i = 0; i < LETTERS; i++) if (r[i] !== 2 && left[guess[i]] > 0) { r[i] = 1; left[guess[i]]--; }
+  return r[0] * 81 + r[1] * 27 + r[2] * 9 + r[3] * 3 + r[4];
+}
+export const ALL_HIT = 242;
+
 // The words in `list` that agree with everything the guesses so far said
-// (the title's demo and the bots solve with it).
+// (the title's demo, the Proofreader and the bots solve with it).
 export function candidates(list, guesses, target) {
-  const told = guesses.map((g) => [g, score(g, target).join()]);
-  return list.filter((w) => told.every(([g, r]) => score(g, w).join() === r));
+  const told = guesses.map((g) => [g, code(g, target)]);
+  return list.filter((w) => told.every(([g, c]) => code(g, w) === c));
+}
+
+// ---------- the Proofreader ----------
+// How many answers a guess leaves on average, if each answer in `set` is
+// equally likely (guessing the word itself leaves none).
+export function expected(g, set) {
+  const m = new Map();
+  for (const t of set) { const k = code(g, t); m.set(k, (m.get(k) || 0) + 1); }
+  let s = 0; for (const [k, v] of m) s += k === ALL_HIT ? 0 : v * v;
+  return s / set.length;
+}
+// The best first guess over every answer, worked out once (the test checks it).
+export const OPENER = { word: 'arise', e: 19.32 };
+export function bestGuess(set) {
+  if (set.length === ANSWERS.length) return OPENER;
+  if (set.length <= 2) return { word: set[0], e: (set.length - 1) / set.length };
+  let word = set[0], e = Infinity;
+  for (const g of ANSWERS) { const x = expected(g, set); if (x < e - 1e-9 || (Math.abs(x - e) < 1e-9 && set.includes(g) && !set.includes(word))) { e = x; word = g; } }
+  return { word, e };
+}
+const clamp01 = (x) => Math.max(0, Math.min(1, x));
+// For each guess: how many answers could still be the word before and after
+// it, what it was expected to leave, the Proofreader's own pick, and a skill
+// (how close to the best pick, 0-99) and luck (how much better or worse the
+// marks fell than expected, 0-99, 50 even).
+export function analyse(sheet) {
+  let set = ANSWERS.slice();
+  const rows = [];
+  sheet.g.forEach((g, i) => {
+    const before = set.length, eYou = expected(g, set), best = bestGuess(set);
+    const told = code(g, sheet.w), next = set.filter((w) => code(g, w) === told && w !== g);
+    // a word outside the answers (a practice or old sheet) still has to stay possible
+    if (!next.includes(sheet.w) && g !== sheet.w) next.push(sheet.w);
+    const span = Math.log(before + 1) - Math.log(best.e + 1);
+    const skill = before <= 1 ? (g === sheet.w ? 99 : 0) : Math.round(99 * clamp01(span > 0 ? (Math.log(before + 1) - Math.log(eYou + 1)) / span : 1));
+    const left = g === sheet.w ? 0 : next.length;
+    const luck = before <= 1 ? 50 : Math.round(99 * clamp01(0.5 + 0.25 * Math.log2((eYou + 1) / (left + 1))));
+    rows.push({ g, before, after: left, eYou, best: best.word, eBest: best.e, skill, luck, fits: set.includes(g) });
+    set = next;
+  });
+  const avg = (k) => Math.round(rows.reduce((s, r) => s + r[k], 0) / Math.max(1, rows.length));
+  return { rows, skill: avg('skill'), luck: avg('luck') };
 }
 
 // Strict press: every hit stays where it is and every near is used again.
@@ -101,6 +153,7 @@ export function strictProblem(guess, guesses, target) {
 // What a guess would be told, in order of checks. null means it can be set.
 export function refuse(guess, guesses, target, strict) {
   if (guess.length < LETTERS) return 'Five letters, please';
+  if (guesses.includes(guess)) return 'Already set that one';
   if (!VALID.has(guess)) return 'Not in the word list';
   if (strict) return strictProblem(guess, guesses, target);
   return null;

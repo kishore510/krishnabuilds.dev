@@ -10,7 +10,7 @@ export const app = { screen: 'title', day: 0, today: 0 };
 const KEY = 'lexigridSave';
 
 export function fresh() {
-  return { days: {}, legacy: null, finish: 'maple', strict: false, music: 0.5, sfx: 0.85, reduced: false, muted: false, howto: false, hintsSeen: {}, shares: 0 };
+  return { days: {}, practice: null, pstats: { played: 0, won: 0, dist: [0, 0, 0, 0, 0, 0] }, legacy: null, finish: 'maple', strict: false, music: 0.5, sfx: 0.85, reduced: false, muted: false, howto: false, hintsSeen: {}, shares: 0 };
 }
 const int = (v, lo, hi) => Math.max(lo, Math.min(hi, Math.floor(+v || 0)));
 const word = (w) => typeof w === 'string' && /^[a-z]{5}$/.test(w);
@@ -34,6 +34,10 @@ export function sanitize(v) {
       const n = int(k, 0, 1e6), d = sheet(v.days[k]);
       if (n >= 1 && d) s.days[n] = d;
     }
+  }
+  const pr = sheet(v.practice); if (pr) { pr.practice = true; s.practice = pr; }
+  if (v.pstats && typeof v.pstats === 'object') {
+    s.pstats = { played: int(v.pstats.played, 0, 1e6), won: int(v.pstats.won, 0, 1e6), dist: Array.from({ length: ROWS }, (_, i) => int(Array.isArray(v.pstats.dist) ? v.pstats.dist[i] : 0, 0, 1e6)) };
   }
   if (v.legacy && typeof v.legacy === 'object') s.legacy = { streak: int(v.legacy.streak, 0, 1e5), last: int(v.legacy.last, 0, 1e6), max: int(v.legacy.max, 0, 1e5) };
   if (FINISHES.some((f) => f.id === v.finish)) s.finish = v.finish;

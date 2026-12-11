@@ -20,7 +20,8 @@
 <div id="rotateHint"><div class="icon">📱</div><div>Lexigrid is played upright.<br>Turn your phone to portrait.</div></div>
 <div id="wrap">
   <div id="stage">
-    <canvas id="cv"></canvas>
+    <canvas id="cv" role="img" aria-label="The Lexigrid board. Type with your keyboard; each row is read out when it is stamped."></canvas>
+    <div id="sr" class="sr" aria-live="polite"></div>
     <div id="topBtns">
       <button id="resultBtn" type="button" aria-label="Result" style="display:none">★</button>
       <button id="muteBtn" type="button" aria-label="Sound">♪</button>
@@ -38,6 +39,7 @@
       <div class="tag">One word a day. Six tries to set it in type.</div>
       <p class="date" id="titleDate"></p>
       <div class="row"><button class="btn go" id="playBtn" type="button">Set today's word<small></small></button></div>
+      <div class="row"><button class="btn alt" id="practiceBtn" type="button">Practice press<small></small></button></div>
       <div class="row">
         <button class="btn alt" id="bookBtn" type="button">Proof Book<small></small></button>
         <button class="btn alt" id="howBtn" type="button">How to play<small>&nbsp;</small></button>
@@ -66,17 +68,32 @@
         <h2 id="resTitle"></h2>
         <p id="resLine"></p>
         <div class="ex big" id="resWord"></div>
+        <a class="look" id="resLook" target="_blank" rel="noopener">Look it up ↗</a>
         <div class="stats" id="resStats"></div>
         <div class="dist" id="resDist"></div>
         <p class="small next" id="resNext"></p>
         <div class="unlock" id="resUnlock"></div>
         <div class="row">
           <button class="btn go" id="shareBtn" type="button">Share</button>
+          <button class="btn go" id="resAgain" type="button">Another word</button>
           <button class="btn alt" id="resSheet" type="button">See the sheet</button>
         </div>
+        <div class="row"><button class="btn alt proofbtn" id="resProof" type="button">Proofreader's notes<small></small></button></div>
         <div class="row">
           <button class="btn alt sm" id="resBook" type="button">Proof Book</button>
           <button class="btn alt sm" id="resHome" type="button">Home</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen dim" id="proof">
+      <div class="card wide">
+        <div class="tabs"><h2>Proofreader's notes</h2><span class="spacer"></span><button class="btn alt sm" id="proofBack" type="button">Back</button></div>
+        <div class="scroll">
+          <div class="stats two" id="proofSum"></div>
+          <p class="remark" id="proofRemark"></p>
+          <div id="proofRows"></div>
+          <p class="small">Skill: how close each guess came to the Proofreader's pick for narrowing down the 892 everyday answers. Luck: how the marks fell compared with what that guess usually leaves.</p>
         </div>
       </div>
     </div>
