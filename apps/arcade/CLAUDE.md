@@ -84,7 +84,7 @@ games/regatta/                — Regatta (canvas sailing race against three riv
 games/plot-defender/          — Plot Defender (canvas garden tower defence, held upright; index.html, style.css and ES modules in js/; see "Plot Defender notes")
 games/shard-rush/             — Shard Rush (canvas match-3 that lights stained-glass windows, held upright; index.html, style.css and ES modules in js/; see "Shard Rush notes")
 games/hoops/                  — Hoops (canvas flick-to-shoot street tour of five courts, held upright; index.html, style.css and ES modules in js/; see "Hoops notes")
-games/brick-breaker/index.html — Brick Breaker (canvas, drag-steered paddle, classic 3-lives breakout)
+games/brick-breaker/         — Brick Breaker (canvas firework-festival breakout: fuses, charms between walls, twenty walls to a finale; held upright; index.html, style.css and ES modules in js/; see "Brick Breaker notes")
 games/safari-rescue/          — Safari Rescue (canvas wildlife sanctuary sim with rescue missions, landscape fullscreen; index.html, style.css and ES modules in js/; see "Safari Rescue sanctuary notes")
 games/lane-racer/             — Lane Racer (canvas road trip across a five-leg atlas, held upright; index.html, style.css and ES modules in js/; see "Lane Racer notes")
 games/chomp-alley/            — Chomp Alley (canvas stealth maze chase through five night blocks, held upright; index.html, style.css and ES modules in js/; see "Chomp Alley notes")
@@ -167,7 +167,7 @@ That's the whole process for a new game.
 `game-embed.js`'s nav bar (top) and support link (bottom) take real
 layout space rather than floating transparently over the game. Any game
 that sizes its play area against `window.innerHeight` — a `<canvas>` via
-`fitCanvas()` (Brick Breaker) or a plain sized `<div>` via an equivalent
+`fitCanvas()` or a plain sized `<div>` via an equivalent
 fit function — **must** reserve room for both or they'll
 encroach on the game on mobile. The embed script publishes both measured
 heights once it's actually in the DOM (it loads after the game's own
@@ -183,8 +183,9 @@ inline script, so the game can't assume these are known at first paint):
   set (and again on resize) — listen for it and re-run your fit function,
   since the real heights aren't known until after your first fit call.
 
-`games/brick-breaker/index.html` (canvas) implements this (Burrow Bash did
-too, as a DOM game, until its rebuild went fullscreen): a fixed logical size (e.g. 360x480),
+The old Brick Breaker (canvas) and Burrow Bash (DOM) implemented this
+until their rebuilds went fullscreen (the pre-1.117.0 Brick Breaker is in
+git history): a fixed logical size (e.g. 360x480),
 a fit function that computes `scale = min(innerWidth/W, availH/H)` and
 sets the play area's pixel width/height from it, and a shared
 `--game-scale` CSS custom property (set on the `#wrap` element) that
@@ -2937,6 +2938,119 @@ trolley speeds up with height (capped) and wind joins from the Cloud Line.
   run), `SAVE`, `Rules`, `A`, `V`, `CARGO`, `SHAPES`, `begin`, `openTitle`,
   `openShapes`, `showScreen`, `pauseGame`, `resumeGame`, `persist`, `tap`,
   `update`. Nothing in the game uses it.
+
+## Brick Breaker notes
+
+A festival night of firework crates (`games/brick-breaker/`, rebuilt in
+1.117.0; the July version was a letterboxed 360x540 box under the nav bar:
+one wall of flat rectangles, beeps, no music, no power-ups, Easy/Hard and a
+per-tab best). Same file layout as Crate Stack. Flag: brick-breaker
+classics. Its crates, fuses, charms, characters, towns, wall layouts and
+music are its own. Shaped apart from the other refreshes
+(`docs/arcade-refresh.md`, 2a): **held upright** (the ember needs room to
+fall, and one thumb steers); **one night per run**, twenty hand-made walls
+through four towns (Harbour Fair, Lantern Lane, Hill Fort, Starfall Park),
+ending in a finale. Its structure is a **roguelite run**: after every
+second wall a stall offers **three charms, pick one** for the rest of the
+night (no other refresh does this). The reasons to come back are **charms
+unlocked by feats** (the Charm Hall), the furthest wall, a best score, and
+the **Encore** night after your first win (mirrored walls, twine for paper
+in a pattern, faster embers). Its own mechanic is **fuses**: fuse crates
+blast their four neighbours when they break and light any fuse beside them,
+so lines of fuses chain; iron only breaks to a blast. No Easy/Hard: the
+ember speeds up wall by wall (capped), and the Encore is the hard mode.
+
+- **Files (`js/`):** `data.js` (every tuning table: the stage, `EMBER`,
+  `BOARD`, `CRATES`, `LAST`, `HEAT`, `GIFTS`, `CHARMS`, `PTS`, `TOWNS`,
+  `WALLS`, `HINTS`; pure), `rules.js` (the rules: serving and launching,
+  the ember's physics, crates, fuses and blasts, heat, gifts, the candle,
+  the wick, lives, clearing, charms; pure, tested by
+  `scripts/brick-breaker.test.mjs`), `audio.js` (synth: the board's knock,
+  paper, twine, pots, iron, fuses, blasts, gifts, the falling whistle; a
+  fairground waltz with layers and a key per town), `gfx.js`, `fx.js`
+  (adds paper scraps, pot shards, smoke, firework shells and rockets),
+  `art.js` (the six crates, fuse cords, Wick and the board, the ember and
+  its trail, gifts, candle sparks), `scenery.js` (each town's sky, stars and
+  moon, a skyline cached once per town and scale, bunting, the crowd, the
+  rails' fairground bulbs), `save.js`, `world.js` (runs a night, turns
+  events into sound, pictures and hints; HUD, wall banner, the title's
+  rockets and Wick keeping an ember up), `ui.js` (DOM screens: title, Charm
+  Hall, the stall, pause, settings, the end of the night), `main.js`
+  (layout, loop, input, test handle).
+- **Rules (`rules.js`):** fixed 1/120 s step. `newRun({seed, H, encore,
+  wall, charms})`, then `setBoard(r, x)`, `launch(r)` and `step(r)`; read
+  and clear `r.events` (`wall`, `launch`, `rail`, `board`, `hit`,
+  `clank`, `break`, `fuse`, `blast`, `drop`, `gift`, `miss`, `candle`,
+  `stick`, `powerEnd`, `fall`, `lost`, `heat`, `net`, `wick`, `wickEnd`,
+  `clear`, `charm`, `end`). A 9 x 12 grid; `layout(i)` gives wall i
+  (mirrored on odd encores). The ember bounces off the rails, the board
+  (angle by where it lands, up to `maxBounce`) and the crate it overlaps
+  most; it never runs flatter than `minAngle`, and after `stale` s without
+  a break or a board touch its bounces wander a little, so it can't loop.
+  Speed is `speed0` plus `perWall` a wall (to `wallCap`), plus a rally that
+  grows with board touches, never past `cap`. Crates: paper 1 hit, twine
+  2, pot 3, iron (only blasts), fuse (blasts after `FUSE_DELAY`; Star Fuse
+  adds the corners), gift (always drops one). When `LAST.n` crates are left
+  a wick on the top rail burns for `LAST.t` s and then they go up on their
+  own, so nobody hunts the last crate. Wall bonus `PTS.wall + perWall * i`,
+  plus `flawless`.
+- **Heat:** each break adds 1 heat (a blast 0.5); each board touch keeps
+  `HEAT.keep` of it (Warm Hands: `keepHands`). Hot (5) doubles points;
+  Blaze (12) trebles them and the ember burns through one-hit crates
+  without turning. The music adds a layer at Hot, Blaze and with three
+  embers.
+- **Gifts (`GIFTS`):** Long board, Three embers (cap `maxEmbers`), Sticky
+  board (the ember waits; it goes after `catchHold` s), Roman candle,
+  Slow match, Spare ember (rare). `GIFT.chance` a break, doubled per Lucky
+  Wrap.
+- **Charms (`CHARMS`):** six from the start (Long Board, Lucky Wrap, Star
+  Fuse, Warm Hands, Long Wick, Spare Ember) and four by feat: Heavy Ember
+  (reach Lantern Lane), Safety Net (a flawless wall), Lodestone (25 gifts
+  caught, over any nights), Sparkler (a chain of six fuses). The stall
+  comes after walls 2, 4, ... 18 (`stallAfter`); `charmsOffered` draws
+  three unlocked charms not at their `max`.
+- **Balance (`scripts/brick-breaker-bot.mjs`):** bots predict where the
+  lowest falling ember meets the board (`landingX`) and aim it at what is
+  left; skill is how often they look, a normal error that grows with speed
+  and sideways motion, and lapses. `node --no-warnings
+  scripts/brick-breaker-bot.mjs 8`: sharp and good finish the night every
+  time (about 16 minutes), fair about half (5/8), sloppy reaches wall 3;
+  in the Encore good finishes 7/8, fair reaches wall 2-3. Add `walls` for
+  each wall's clear time with the sharp bot (30-130 s; Gatehouse is the
+  slowest).
+- **Music:** a fairground waltz in 3/4 (`SONGS`, a key and chords per town,
+  138 bpm rising a little each wall): tuba-ish bass on one and organ
+  chords on two and three, always; the glockenspiel tune at Hot or with
+  three embers; a calliope counter-line and tambourine at Blaze; the tune
+  an octave up and a twinkle at the top. Levels measured offline: music
+  peaks about 0.19, breaks and the board 0.2-0.3, blasts, gifts and the
+  falling whistle 0.25-0.5, the clear 0.75. Don't send noise bursts into
+  the reverb: the convolver turns their onset into a spike (the falling
+  whistle measured 1.7 before that was taken out).
+- **Input:** drag anywhere and the board follows the drag, 1.25x (so the
+  thumb never covers it); let go to launch a held ember. A mouse steers by
+  hovering and launches on click; arrows or A/D steer, Space / Enter / Up
+  launch, P / Escape pause, M mute. A phone held sideways gets the
+  turn-it-upright card and pauses.
+- **Layout:** logical width 360, height 600-780 following the screen
+  (fixed during a run). HUD strip (`HUD_H`, 58): score, embers, the wall
+  and town, the heat bar. Crates from `WALL_TOP`, the board
+  `BOARD_FROM_BOTTOM` above the bottom with Wick under it.
+- **Chrome:** portrait fullscreen like Hoops (`data-fullscreen="portrait"`);
+  every play button calls `kbEnterFullscreen`; during a night
+  `kbSetChromeHidden(true)` and `body.playing`.
+- **Storage:** `localStorage` `brickBreakerSave` (best, Encore best,
+  furthest wall, nights, wins, crates and gifts over all nights, feats, the
+  night in progress, kept at the start of each wall for Carry on; settings,
+  hints seen; validated by `sanitize` in `save.js`, which carries over the
+  old `brickBreakerMuted` session key once; the old per-tab Easy/Hard bests
+  scored a different game and are not carried).
+- **Testing:** `node --test scripts/brick-breaker.test.mjs` (in the
+  package's test script). `window.brickBreaker` exposes `app`, `S` (`S.r`
+  is the rules' run), `SAVE`, `Rules`, `A`, `V`, `CHARMS`, `WALLS`,
+  `begin`, `openTitle`, `openHall`, `showScreen`, `pauseGame`,
+  `resumeGame`, `persist`, `update`, `aim`, `letGo`, `fit`. Nothing in the
+  game uses it.
 
 ## Safari Rescue sanctuary notes
 
