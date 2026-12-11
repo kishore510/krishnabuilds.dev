@@ -52,7 +52,7 @@ array is the source of truth. As of 1.79.0, by category, oldest first:
 - **Sudoku** (`games/sudoku/`, 2026-07-31): Classic number logic, one grid at a time.
 - **Inkgrid** (`games/inkgrid/`, 2026-07-31): Fill the grid, reveal the picture.
 - **Word Search** (`games/word-search/`, 2026-08-01): Find every word, one sweep at a time.
-- **Lexigrid** (`games/lexigrid/`, 2026-08-03): One word a day. Six guesses to find it.
+- **Lexigrid** (`games/lexigrid/`, 2026-08-03): A new word a day, in a shuffled order. Six tries to set it in type.
 - **Word Circle** (`games/word-circle/`, 2026-08-04): A road of word circles that never repeat. Swipe, spell and fill your Word Book.
 
 **Strategy** (7)

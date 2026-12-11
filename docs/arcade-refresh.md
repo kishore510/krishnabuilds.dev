@@ -184,7 +184,7 @@ gentle music, themes to unlock and daily challenges with streaks.
 | Sudoku (`sudoku`) | Number logic | Calm themes, pencil marks polish, daily puzzle and streak | S |
 | Inkgrid (`inkgrid`) | Fill the grid, reveal a picture | Picture packs and reveal animation, daily puzzle | S |
 | Word Search (`word-search`) | Find every word | Themed packs, swipe juice, daily puzzle | S |
-| Lexigrid (`lexigrid`) | A word a day | Flag: daily-word classics (it already avoids their tile colours). Keyboard feel, streak and stats, share card | S |
+| Lexigrid (`lexigrid`) | A word a day | Flag: daily-word classics (the old one used their green / yellow / grey). Keyboard feel, streak and stats, share card. Rebuilt upright as a print room: a shuffled daily order (the old one was alphabetical), marks with shapes, a Proof Book with late editions and tile finishes (see 2a) | S |
 | Word Circle (`word-circle`) | Swipe the circle | A real dictionary so circles never repeat, a road of places, bonus words and an ink economy, a Word Book, gentle music. Rebuilt upright (see 2a) | M |
 | Globe Quiz (`globe-quiz`) | Capitals or flags | Animated globe, more categories, map progression, streaks | S |
 | Losing the Plot (`losing-the-plot`) | Tap tiles before their timers run out | Rebuilt as an allotment sim of the whole growing year, in six phases: see `docs/losing-the-plot/plan.md` | L+ |
@@ -247,3 +247,4 @@ Or name a game to jump the queue. The long form, if you want to spell it out
 | Burrow Bash (jumped the queue at the owner's request) | 2026-12-10 | #243 | 1.108.0 |
 | Garden Snake (jumped the queue at the owner's request) | 2026-12-10 | #244 | 1.109.0 |
 | Mosaica (jumped the queue at the owner's request) | 2026-12-11 | #245 | 1.110.0 |
+| Lexigrid (jumped the queue at the owner's request) | 2026-12-11 | #246 | 1.111.0 |
