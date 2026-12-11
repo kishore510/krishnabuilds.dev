@@ -249,3 +249,4 @@ Or name a game to jump the queue. The long form, if you want to spell it out
 | Mosaica (jumped the queue at the owner's request) | 2026-12-11 | #245 | 1.110.0 |
 | Lexigrid (jumped the queue at the owner's request) | 2026-12-11 | #246 | 1.111.0 |
 | Globe Quiz (jumped the queue at the owner's request) | 2026-12-11 | #248 | 1.113.0 |
+| Solitaire (jumped the queue at the owner's request) | 2026-12-11 | #PR | 1.114.0 |

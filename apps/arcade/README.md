@@ -48,7 +48,7 @@ array is the source of truth. As of 1.79.0, by category, oldest first:
 - **Shard Rush** (`games/shard-rush/`, 2026-07-19): Match shards to light twelve stained-glass windows, then race the clock in Rush.
 - **Mosaica** (`games/mosaica/`, 2026-07-26): Drop glazed tiles, fire full rows, and lay every row you fire in your own courtyard.
 - **Comet Watch** (`games/comet-watch/`, 2026-07-30): Clear the night sky, one patch at a time.
-- **Solitaire** (`games/solitaire/`, 2026-07-30): Classic Klondike, one card at a time.
+- **Solitaire** (`games/solitaire/`, 2026-07-30): Klondike where every deal can be won. Each feat paints a card in your own deck, from pencil sketch to colour.
 - **Sudoku** (`games/sudoku/`, 2026-07-31): Classic number logic, one grid at a time.
 - **Inkgrid** (`games/inkgrid/`, 2026-07-31): Fill the grid, reveal the picture.
 - **Word Search** (`games/word-search/`, 2026-08-01): Find every word, one sweep at a time.
