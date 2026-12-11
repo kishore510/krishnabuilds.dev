@@ -4,7 +4,7 @@
 // a toppling tower, wind and gulls; and a dockside stomp that adds a layer
 // as the snug streak grows and changes key and tempo with each band of sky.
 export let AC = null;
-const SFX_BOOST = 2.3, MUSIC_TRIM = 0.85; // effects sit above the music (peaks measured offline)
+const SFX_BOOST = 3.4, MUSIC_TRIM = 0.85; // effects sit above the music (peaks measured offline)
 let outGain, musicBus, musicLP, sfxBus, verbIn, noiseBuf;
 let musicVol = 0.5, sfxVol = 0.85, muted = false, suspendedByGame = false;
 
@@ -71,7 +71,7 @@ const PENTA = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24, 26, 28];
 function thump(t, v, low) { osc(t, 'sine', low ? 120 : 170, low ? 45 : 70, 0.09, v, 0.002, 0.14, sfxBus); noise(t, 'lowpass', low ? 500 : 900, 0.7, v * 0.55, 0.002, 0.09, sfxBus, 0.05); }
 export const sfx = {
   hook() { if (!AC) return; const t = T(); for (let i = 0; i < 3; i++) noise(t + i * 0.035, 'bandpass', 4200 + i * 500, 6, 0.06, 0.001, 0.03, sfxBus); },
-  drop() { if (!AC) return; const t = T(); osc(t, 'square', 900, 500, 0.04, 0.06, 0.001, 0.05, sfxBus, { lp: 2500 }); noise(t + 0.03, 'bandpass', 1400, 1, 0.08, 0.02, 0.16, sfxBus, 0, 500); },
+  drop() { if (!AC) return; const t = T(); osc(t, 'square', 900, 500, 0.04, 0.12, 0.001, 0.05, sfxBus, { lp: 2500 }); noise(t + 0.03, 'bandpass', 1400, 1, 0.08, 0.02, 0.16, sfxBus, 0, 500); },
   // a landing, by what the crate is made of; `n` (the tower's height) lifts a little tone
   land(sound, n, snug) {
     if (!AC) return; const t = T();
@@ -93,19 +93,20 @@ export const sfx = {
   // wood straining: a rasp gliding down
   creak(hard) {
     if (!AC) return; const t = T();
-    osc(t, 'sawtooth', hard ? 92 : 120, hard ? 62 : 90, 0.5, hard ? 0.18 : 0.12, 0.05, 0.45, sfxBus, { lp: 900, bp: true, q: 6, vib: true, vibF: 31, vibD: 0.08 });
+    osc(t, 'sawtooth', hard ? 92 : 120, hard ? 62 : 90, 0.5, hard ? 0.9 : 0.65, 0.05, 0.45, sfxBus, { lp: 900, bp: true, q: 3, vib: true, vibF: 31, vibD: 0.08 });
+    noise(t, 'bandpass', 700, 4, hard ? 0.25 : 0.16, 0.08, 0.4, sfxBus, 0, 350);
   },
   overboard() {
     if (!AC) return; const t = T(); duck(1.2);
     osc(t, 'sine', 600, 140, 0.4, 0.16, 0.01, 0.4, sfxBus);
-    noise(t + 0.45, 'lowpass', 1600, 0.6, 0.6, 0.005, 0.5, sfxBus, 0.3, 300); osc(t + 0.45, 'sine', 160, 60, 0.15, 0.5, 0.002, 0.2, sfxBus);
+    noise(t + 0.45, 'lowpass', 1600, 0.6, 0.3, 0.005, 0.5, sfxBus, 0.3, 300); osc(t + 0.45, 'sine', 160, 60, 0.15, 0.25, 0.002, 0.2, sfxBus);
     [3, 0].forEach((s, i) => osc(t + 0.75 + i * 0.16, 'triangle', hz(s), 0, 0, 0.12, 0.004, 0.22, sfxBus, { send: 0.3 }));
   },
   topple(n) {
     if (!AC) return; const t = T(); duck(3);
     sfx.creak(true);
-    for (let i = 0; i < Math.min(9, 2 + n); i++) thump(t + 0.35 + i * 0.09 + Math.random() * 0.04, 0.7 - i * 0.04, true);
-    noise(t + 0.9, 'lowpass', 1800, 0.5, 0.8, 0.01, 1, sfxBus, 0.4, 250);
+    for (let i = 0; i < Math.min(9, 2 + n); i++) thump(t + 0.35 + i * 0.11 + Math.random() * 0.04, 0.32 - i * 0.02, true);
+    noise(t + 0.9, 'lowpass', 1800, 0.5, 0.3, 0.01, 1, sfxBus, 0.4, 250);
     [7, 4, 0, -5].forEach((s, i) => osc(t + 1.3 + i * 0.17, 'triangle', hz(s), 0, 0, 0.16, 0.004, i === 3 ? 0.7 : 0.18, sfxBus, { send: 0.3 }));
   },
   band() { if (!AC) return; const t = T(); [0, 4, 7, 12, 16].forEach((s, i) => osc(t + i * 0.08, 'square', hz(s + 12), 0, 0, 0.08, 0.004, 0.3, sfxBus, { lp: 3500, send: 0.4 })); [0, 7].forEach((s) => osc(t + 0.4, 'triangle', hz(s), 0, 0, 0.12, 0.05, 0.9, sfxBus, { send: 0.4 })); },

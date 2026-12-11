@@ -6,7 +6,7 @@
 export const W = 360, H_MIN = 600, H_MAX = 780;
 export const DT = 1 / 120;           // the rules' fixed step
 export const QUAY_FROM_BOTTOM = 112; // the quay's top edge sits this far above the bottom of the screen at the start
-export const TOP_SCREEN_Y = 262;     // once tall, the camera keeps the tower's top here
+export const TOP_SCREEN_Y = 330;     // once tall, the camera keeps the tower's top here
 export const HUD_H = 58;
 
 // ---------- the crane ----------

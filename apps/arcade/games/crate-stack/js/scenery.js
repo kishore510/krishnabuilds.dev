@@ -62,7 +62,7 @@ export function drawBackdrop(camY, f, groundY, beat) {
   c.globalAlpha = 1;
   // the sun sets as the tower climbs; the moon rises over the stars
   const sunY = 150 + f * 120 + camY * 0.02;
-  if (f < 2.9) { glow(270, sunY, 80 + beat * 6, '#fff1a8', 0.6 * (1 - night)); ell(270, sunY, 26 + beat * 1.5, 26 + beat * 1.5, mix('#fff1a8', '#ff7b39', clamp(f / 2.6, 0, 1)), 2.5); }
+  if (f < 2.9) { glow(270, sunY, 80 + beat * 6, '#fff1a8', 0.6 * (1 - night)); ell(270, sunY, 26 + beat * 1.5, 26 + beat * 1.5, mix('#ffe066', '#ff5d2e', clamp(f / 2.4, 0, 1)), 2.5); ell(262, sunY - 8, 8, 6, 'rgba(255,255,255,0.55)'); }
   if (night > 0) { c.globalAlpha = night; glow(90, 150, 70, '#dfe4ff', 0.4); ell(90, 150, 20, 20, '#f4f1ff', 2.5); ell(97, 144, 16, 16, skyAt(f, 0)); c.globalAlpha = 1; }
   // far town, harbour water and the steamer (parallax)
   const townY = groundY - 40 - camY * (1 - 0.35);
@@ -111,7 +111,7 @@ function steamer(x, y, night, beat) {
   roundRect(x + 2, y - 48, 12, 18, 2); c.fillStyle = '#ffb703'; c.fill(); c.lineWidth = 2; c.stroke();
   c.fillStyle = OUT; c.fillRect(x + 2, y - 48, 12, 4);
   if (!V.reduced) for (let i = 0; i < 4; i++) { const t = (V.clock * 0.6 + i / 4) % 1; c.globalAlpha = (1 - t) * 0.5; ell(x + 8 - t * 40, y - 54 - t * 40, 5 + t * 12, 4 + t * 9, night ? '#8a86c0' : '#ffffff'); }
-  c.globalAlpha = 1; void beat;
+  c.globalAlpha = 1;
 }
 
 // the quay the plinth stands on, and the harbour in front of it

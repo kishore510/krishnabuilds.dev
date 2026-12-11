@@ -69,13 +69,11 @@ function handle(evs) {
         break;
       }
       case 'overboard': {
-        const C = CARGO[e.k];
         A.sfx.overboard(); S.shake = Math.max(S.shake, 3);
         S.debris.push({ k: e.k, x: e.x, y: e.y, vx: e.side * 90, vy: 60, rot: 0, vr: e.side * 3.2, face: 'scared' });
         FX.comic(clamp(e.x, 60, W - 60), sy(e.y) - 30, 'OVERBOARD!', '#3f8fd0', true);
         if (e.lives > 0) { toast(e.lives === 1 ? 'Last crate to lose!' : `${e.lives} crates left to lose`); if (e.lives === 1) A.sfx.lastLife(); }
         hint('overboard', 400);
-        void C;
         break;
       }
       case 'topple': {
@@ -130,7 +128,7 @@ export function update(dt) {
   // a gust blows streaks across the sky
   if (r.wind.state === 'blow' && Math.random() < dt * 14) FX.streak(W, HUD_H + 20, V.H - 40, r.wind.dir);
   // tumbling crates
-  for (const d of S.debris) { d.vy -= 900 * dt; d.x += d.vx * dt; d.y += d.vy * dt; d.rot += d.vr * dt; if (!d.splashed && sy(d.y) > V.H + 30) { d.splashed = true; } }
+  for (const d of S.debris) { d.vy -= 900 * dt; d.x += d.vx * dt; d.y += d.vy * dt; d.rot += d.vr * dt; }
   S.debris = S.debris.filter((d) => sy(d.y) < V.H + 120);
   // the end: let the crash play out, then the result
   if (r.over && !S.ended) {
@@ -153,7 +151,6 @@ function windFill(r) {
 }
 export function drawScene(dt) {
   const r = S.r, c = V.ctx; if (!r) return;
-  if (dt === 0) V.clock += 0; // paused: the picture holds
   const beat = A.pulse(), f = S.bf, night = clamp(f - 2.2, 0, 1);
   c.save();
   if (S.shake > 0 && !V.reduced) c.translate((Math.random() - 0.5) * S.shake, (Math.random() - 0.5) * S.shake);
@@ -216,7 +213,7 @@ function drawHud(r, beat) {
   label(fmt(r.score), 12, 22, 22, '#ffd166', 'left');
   label(SAVE.best ? `BEST ${fmt(Math.max(SAVE.best, r.score))}` : 'FIRST TOWER', 12, 45, 10, '#fff7e8', 'left', 800);
   // height in crates, in the middle
-  const n = Rules.stacked(r);
+  const n = Rules.built(r);
   label(String(n), 150, 22, 24 + beat * 1.5, '#fff7e8');
   label('CRATES', 150, 45, 9.5, '#c8f7a8', 'center', 800);
   // crates you can still lose
@@ -247,7 +244,7 @@ function drawHud(r, beat) {
 // ---------- the title: your towers on the quay ----------
 export function drawMenuScene(dt) {
   V.clock += dt;
-  const c = V.ctx, g = V.H - 236, beat = A.pulse();
+  const g = V.H - 236, beat = A.pulse();
   drawBackdrop(0, 0.9, g, beat);
   drawQuay(g, 0.9, beat);
   const towers = SAVE.recent.slice(-4).map((t) => ({ t, best: false }));
@@ -268,5 +265,4 @@ export function drawMenuScene(dt) {
     if (o.best) label(`${o.t.n} crates`, pos[i], g + 16, 11, '#ffd166');
   });
   S.blinkT -= dt; if (S.blinkT < 0) { S.blink = 0.12; S.blinkT = 2.5 + Math.random() * 3; } S.blink = Math.max(0, S.blink - dt);
-  void c;
 }

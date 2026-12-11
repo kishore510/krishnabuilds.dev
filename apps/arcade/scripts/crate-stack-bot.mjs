@@ -12,14 +12,14 @@ export const LEVELS = {
   sloppy: { sigma: 0.05, exact: false, balance: false },
 };
 function gauss(rng) { let u = 0, v = 0; while (!u) u = rng(); while (!v) v = rng(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
-function mulberry(a) { return () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+export function mulberry(a) { return () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 
-function aim(r, L) {
+export function aim(r, L) {
   if (!L.balance || r.weak.m > 0.5 || r.weak.j === 0) return 0;
   const js = joints(r.crates), J = js[r.weak.j], dir = Math.sign(J.com - (J.L + J.R) / 2);
   return -dir * topOf(r).w * 0.3;
 }
-function plan(r, L, rng) {
+export function plan(r, L, rng) {
   const target = aim(r, L), c = structuredClone(r);
   let best = null;
   for (let i = 0; i < 400; i++) {
@@ -33,6 +33,17 @@ function plan(r, L, rng) {
   }
   return r.t + Math.max(0.05, best.i * DT + gauss(rng) * L.sigma);
 }
+// play a run on to `n` crates (for screenshots; the page's own loop then draws it)
+export function forward(r, n, level = 'sharp', seed = 1) {
+  const L = LEVELS[level], rng = mulberry(seed);
+  let at = null;
+  while (!r.over && stacked(r) < n && r.t < 2000) {
+    if (r.hook && !r.fall && at === null) at = plan(r, L, rng);
+    if (at !== null && r.t >= at) { drop(r); at = null; }
+    step(r); r.events.length = 0;
+  }
+  return r;
+}
 export function play(level, seed, max = 140) {
   const L = LEVELS[level], rng = mulberry(seed * 7 + 3), r = newRun({ seed });
   let at = null;
@@ -44,7 +55,7 @@ export function play(level, seed, max = 140) {
   return { n: stacked(r), score: r.score, why: r.why, lost: r.stats.lost, snugs: r.stats.snugs, shapes: r.shapes, t: r.t };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (typeof process !== "undefined" && import.meta.url === `file://${process.argv[1]}`) {
   const N = +process.argv[2] || 10, levels = (process.argv[3] || 'sharp,good,fair,sloppy').split(',');
   for (const lv of levels) {
     const res = []; for (let s = 1; s <= N; s++) res.push(play(lv, s));

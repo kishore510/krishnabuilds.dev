@@ -117,11 +117,12 @@ function endGame({ r, news }) {
   setPlayUI(false);
   if (news.best && news.prev) A.sfx.best();
   $('resTitle').textContent = r.why === 'topple' ? 'Timber!' : 'All overboard!';
-  towerPic($('resPic'), unpackTower({ c: r.crates.slice(1).map((c) => [Math.round(c.x), CARGO_IDS.indexOf(c.k)]) }), { flag: news.best, face: true });
+  const built = (r.toppled || r.crates).length - 1;
+  towerPic($('resPic'), unpackTower({ c: (r.toppled || r.crates).slice(1).map((c) => [Math.round(c.x), CARGO_IDS.indexOf(c.k)]) }), { flag: news.best, face: true });
   $('resScore').textContent = fmt(r.score);
   $('resBest').textContent = news.best ? (news.prev ? `New best! The old one was ${fmt(news.prev)}` : 'Your first tower') : `Best ${fmt(news.prev)}`;
   const lines = [];
-  if (news.tallest && news.prevN) lines.push(`<b>Your tallest tower yet</b>: ${r.crates.length - 1} crates.`);
+  if (news.tallest && news.prevN) lines.push(`<b>Your tallest tower yet</b>: ${built} crates.`);
   news.shapes.forEach((id) => lines.push(`<b>New shape: ${SHAPE[id].name}!</b>`));
   if (!news.shapes.length) {
     const next = SHAPES.find((s) => !SAVE.shapes[s.id]);
@@ -130,7 +131,7 @@ function endGame({ r, news }) {
   if (r.why === 'topple') lines.push('Too much weight past an edge. When a joint glows, lean the next crates the other way.');
   else lines.push('Three crates went over the side. A crate stays only if its middle is over the crate below.');
   $('resNotes').innerHTML = lines.map((l) => `<p>${l}</p>`).join('');
-  $('resStats').innerHTML = `<div><b>${r.crates.length - 1}</b>crates</div><div><b>${r.stats.snugs}</b>snug</div><div><b>${r.bestStreak}</b>best streak</div><div><b>${r.stats.daring}</b>daring</div>`;
+  $('resStats').innerHTML = `<div><b>${built}</b>crates</div><div><b>${r.stats.snugs}</b>snug</div><div><b>${r.bestStreak}</b>best streak</div><div><b>${r.stats.daring}</b>daring</div>`;
   showScreen('result');
 }
 $('resAgain').addEventListener('click', () => { goFullscreen(); A.initAudio(); wipe(begin); });

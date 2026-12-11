@@ -26,6 +26,7 @@ function rand(r) {
 const range = (r, [a, b]) => a + rand(r) * (b - a);
 
 export const stacked = (r) => r.crates.length - 1;           // crates on the plinth
+export const built = (r) => (r.toppled || r.crates).length - 1; // the most it held (counting the crate that toppled it)
 export const topOf = (r) => r.crates[r.crates.length - 1];
 export const topY = (r) => { const t = topOf(r); return t.y + t.h; };
 export const speedAt = (n) => Math.min(CRANE.vMax, CRANE.v0 + CRANE.perCrate * n);
@@ -53,7 +54,8 @@ export function newRun({ seed = 1 } = {}) {
 // reached, never three of a kind or three heavy ones in a row
 export function nextCargo(r) {
   const band = bandAt(stacked(r) + r.queue.length);
-  const recent = [...r.crates.slice(-2).map((c) => c.k), ...r.queue].slice(-2);
+  // what comes before it: the tower's top, the crate falling or on the hook, then the queue
+  const recent = [...r.crates.slice(-2).map((c) => c.k), r.fall && r.fall.k, r.hook, ...r.queue].filter(Boolean).slice(-2);
   const ok = CARGO_IDS.filter((id) => {
     const C = CARGO[id];
     if (C.from > band) return false;
@@ -167,6 +169,7 @@ function land(r) {
   for (let j = 1; j < r.crates.length; j++) {
     if (js[j].margin < 0) {
       const fallen = r.crates.slice(j), pivot = js[j];
+      r.toppled = r.crates; // the tower as it stood, for the result and the skyline
       r.crates = r.crates.slice(0, j);
       r.weak = weakest(r.crates);
       r.events.push({ type: 'topple', j, fallen, dir: pivot.com > (pivot.L + pivot.R) / 2 ? 1 : -1, sway: s });

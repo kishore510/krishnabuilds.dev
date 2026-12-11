@@ -19,7 +19,7 @@ function cleanTower(t) {
   if (!c.length) return null;
   return { n: Math.max(c.length, int(t.n, 0, 1e5)), score: int(t.score, 0, 1e8), c };
 }
-export function packTower(r) { return { n: r.crates.length - 1, score: r.score, c: r.crates.slice(1, MAX_CRATES + 1).map((c) => [Math.round(c.x), CARGO_IDS.indexOf(c.k)]) }; }
+export function packTower(r) { const cs = r.toppled || r.crates; return { n: cs.length - 1, score: r.score, c: cs.slice(1, MAX_CRATES + 1).map((c) => [Math.round(c.x), CARGO_IDS.indexOf(c.k)]) }; }
 export function unpackTower(t) {
   let y = PLINTH.h; const out = [];
   for (const [x, i] of t.c) { const k = CARGO_IDS[i], C = CARGO[k]; out.push({ k, x, y, w: C.w, h: C.h }); y += C.h; }

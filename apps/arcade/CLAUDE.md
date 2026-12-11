@@ -95,6 +95,7 @@ games/fuseblock/index.html    — Fuseblock (canvas, bomb-placement grid arena: 
 games/mosaica/               — Mosaica (canvas tile kiln: drag pieces to columns, fire full rows, lay them in a Courtyard; held upright; index.html, style.css and ES modules in js/; see "Mosaica notes")
 games/lexigrid/              — Lexigrid (canvas daily word in a print room: set type, stamp it in ink, keep a Proof Book; held upright; index.html, style.css and ES modules in js/; see "Lexigrid notes")
 games/solitaire/             — Solitaire (canvas Klondike where every deal can be won, and a deck you paint card by card; held upright; index.html, style.css and ES modules in js/; see "Solitaire notes")
+games/crate-stack/           — Crate Stack (canvas cargo tower on a quay with real balance, held upright; index.html, style.css and ES modules in js/; see "Crate Stack notes")
 games/sudoku/                — Sudoku (canvas belfry: grids graded by a human-style solver, a tower of nine technique bells; held upright; index.html, style.css and ES modules in js/, with a generated puzzle bank; see "Sudoku notes")
 games/dojo-duel/index.html    — Dojo Duel (canvas, landscape fullscreen 1v1 fighter vs CPU; see "Dojo Duel notes" below for its layout and tuning tables)
 games/tennis/index.html       — Tennis (canvas, landscape fullscreen like Dojo Duel: left-thumb stick, right-thumb swipes; World Tour, quick match, practice; page, rendering, sound and input)
@@ -2830,6 +2831,112 @@ difficulty.
   `openTower`, `openResult`, `openMenu`, `right(i)` (place cell i's digit as
   a player would) and `step(n)` (the solver's next placements, by hand).
   Nothing in the game uses it.
+
+## Crate Stack notes
+
+A cargo tower on a quay (`games/crate-stack/`, rebuilt in 1.116.0; the July
+version was a letterboxed pale box under the nav bar: three near-identical
+tan rectangles that slid and were sliced off where they overhung, beeps, no
+music, Easy/Hard and a per-tab best). It jumped the refresh queue at the
+owner's request. Same file layout as Garden Snake. Original crane, cargo,
+names, art and music; nothing is sliced off (that is the genre's best-known
+mechanic) and the crane runs a trolley along a jib rather than swinging a
+crate on a rope. Shaped apart from the other refreshes
+(`docs/arcade-refresh.md`, 2a): **held upright** (a tower needs height, and
+one thumb taps); **one tower per run**, no levels, map or stars, climbing
+through four bands of sky (The Quay, Over the Roofs, The Cloud Line, Star
+Freight), each with its own palette and key. Its own mechanic is **real
+balance**: crates of different sizes and weights, overhangs allowed, and
+the tower stands while the weight above every joint sits over where the two
+crates touch. The reasons to come back are **Shapes** (ten named towers to
+build, each won once: the Needle, Staircase, Zigzag, Lean-to, Ledge,
+Mushroom, Piano on Top, Knife Edge, Storm Stack, Among the Stars), a best
+score and tallest tower, and **the skyline**: your last towers and your best
+stand on the quay on the title screen, as you built them. No Easy/Hard: the
+trolley speeds up with height (capped) and wind joins from the Cloud Line.
+
+- **Files (`js/`):** `data.js` (every tuning table: the stage, `CRANE`,
+  `CARGO`, `PLINTH`, `BANDS`, `SWAY`, scoring, `SHAPES`, `HINTS`; pure),
+  `tower.js` (the rules: the trolley, the queue of cargo, falling, landing,
+  the statics, sway, wind, scoring, shapes, `predict`; pure, tested by
+  `scripts/crate-stack.test.mjs`), `audio.js` (synth: a landing per
+  material, the snug chime up a pentatonic scale, creaks, splashes, the
+  topple, wind, gulls; a dockside stomp with layers and a key per band),
+  `gfx.js`, `fx.js` (adds dust, splinters, spray, wind streaks), `art.js`
+  (seven cargo crates with faces for the top crate and the one on the hook,
+  the plinth, the climbing crane and its windsock, gulls, `drawTower`),
+  `scenery.js` (the sky blended through the bands, sun and moon, stars, the
+  far town cached once per scale in a day and a night copy, the steamer,
+  clouds, the quay and harbour), `save.js`, `world.js` (runs a tower, turns
+  events into sound, pictures and hints; camera, HUD, the weak-joint marker,
+  the topple; the title's skyline), `ui.js` (DOM screens: title, Shapes,
+  pause, settings, result with a picture of your tower), `main.js` (layout,
+  loop, input, test handle).
+- **Rules (`tower.js`):** fixed 1/120 s step. `newRun({seed})`, then
+  `drop(r)` and `step(r)`; read and clear `r.events` (`hook`, `drop`,
+  `land`, `overboard`, `topple`, `band`, `shape`, `windWarn`, `gust`,
+  `calm`, `end`). Crate 0 is the stone plinth; x is a crate's centre at
+  rest, y its bottom above the quay. The jib climbs with the tower, so every
+  crate falls the same `CRANE.gap` (about 0.31 s). On landing the crate's
+  place is its release x less the sway at the top (`swayAt`). Its own middle
+  must be over the crate below, or it goes **overboard** (one of `LIVES`,
+  3). Then every joint is checked (`joints`): the centre of mass of crates
+  j..top against the overlap of crates j and j-1, as a margin (1 centred, 0
+  at the edge); any below 0 **topples** the tower from the lowest such joint
+  and ends the run (`r.toppled` keeps the tower as it stood, for the result
+  and the skyline). A drop within `SNUG` px of the centre below snaps true
+  and builds the streak (x2 from 3, x3 from 6, x4 from 10); an overhang of
+  `DARING` of the crate's own width scores extra; a band reached pays
+  `PTS.band`.
+- **Sway and wind:** the top is a damped spring (`SWAY`), kicked by
+  off-centre and heavy landings, damped less while the weakest joint is
+  near its edge, plus a small idle sway on tall towers; capped at
+  `SWAY.max` px. From the Cloud Line the wind warns for `WIND_WARN` s (the
+  windsock fills and flaps), then a gust pushes falling crates sideways and
+  the tower with them; a dotted line from the hook shows where it would
+  carry the crate. The trolley's speed is `CRANE.v0` plus `perCrate` a
+  crate, capped at `vMax`, and its travel covers the whole jib.
+- **Cargo (`CARGO`):** tea chest, orange crate, wool bale (light, wide),
+  fish box (flat), iron box (heavy, narrow; from the roofs), piano crate
+  (heavy, widest; from the clouds), lamp crate (light, glows at night; at
+  the stars). `nextCargo` weights them, never sends three alike or three
+  heavy in a row, and the HUD shows the next one.
+- **Balance (`scripts/crate-stack-bot.mjs`):** bots plan each drop by
+  looking ahead with `predict` (or, sloppy, at where the top is now),
+  then let go with a timing error (`sigma`); good bots lean the next crate
+  against a weak joint. `node --no-warnings scripts/crate-stack-bot.mjs 10`:
+  sharp reaches the 140-crate cap every time, good about 70 (35-120), fair
+  about 45, sloppy about 20. `forward(r, n)` plays a run on to n crates and
+  loads in the page, for screenshots.
+- **Music:** a dockside stomp in 4/4 (`SONGS`, a key per band, 100 bpm plus
+  6 a band): bass and a foot stomp and clap always; squeezebox off-beat
+  chords from the first snug or the roofs; the whistle tune at x2; steel
+  bells at x3; tambourine and the whistle an octave up at x4. Levels
+  measured offline: music peaks about 0.25, landings 0.3-0.5, the band
+  fanfare, overboard and topple 0.6-0.8.
+- **Input:** tap anywhere (pointerdown); Space / Enter / Down drop, P /
+  Escape pause, M mute. A phone held sideways gets the turn-it-upright card
+  and pauses.
+- **Layout:** logical width 360, height 600-780 following the screen
+  (fixed during a run). The quay starts `QUAY_FROM_BOTTOM` above the bottom;
+  once tall, the camera keeps the tower's top at `TOP_SCREEN_Y` (330), so
+  the jib rides about 140 px below the HUD and the tower fills the rest. HUD
+  strip (`HUD_H`, 58): score and best, crates, spares; under it the next
+  crate and the snug badge.
+- **Chrome:** portrait fullscreen like Hoops (`data-fullscreen="portrait"`,
+  `data-guide="off"`); every play button calls `kbEnterFullscreen`; during
+  a run `kbSetChromeHidden(true)` and `body.playing`.
+- **Storage:** `localStorage` `crateStackSave` (best, tallest, runs,
+  totals, shapes won, the last five towers and the best tower as
+  `[x, cargo index]` per crate, settings, hints seen; validated by
+  `sanitize` in `save.js`, which carries over the old `crateStackMuted`
+  session key once; the old per-tab bests scored a different game and are
+  not carried).
+- **Testing:** `node --test scripts/crate-stack.test.mjs` (in the package's
+  test script). `window.crateStack` exposes `app`, `S` (`S.r` is the rules'
+  run), `SAVE`, `Rules`, `A`, `V`, `CARGO`, `SHAPES`, `begin`, `openTitle`,
+  `openShapes`, `showScreen`, `pauseGame`, `resumeGame`, `persist`, `tap`,
+  `update`. Nothing in the game uses it.
 
 ## Safari Rescue sanctuary notes
 
