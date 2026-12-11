@@ -772,3 +772,17 @@ can build to the arcade's current bar. Veg Merge stays retired, so the
 arcade has 39 games. Both `/games/veg-merge` and `/games/willow` now
 redirect to the landing page. Willow's code is in git history (PR #253)
 if cricket is tried again with a fuller plan.
+
+
+## 2026-12-11 — Arcade: Air Hockey rebuilt as a league, with timed matches
+
+Air Hockey jumped the refresh queue at the owner's request. The refresh
+table suggested a tournament ladder, but Salvo already climbs a ladder of
+admirals and Tennis has a tour, so it became a league season instead: you
+and five rivals play everyone once, with a live standings table, and topping
+it wins a cup and promotion through four tiers. Matches are two minutes
+rather than first to N goals: when both sides defend well a first-to-five
+match could run for many minutes, and a clock keeps every match short and
+lets draws count in the table. It is split into `index.html`, `style.css`
+and ES modules in `js/` like the other rebuilds, with the rules, the AI and
+the league pure and tested (`scripts/air-hockey.test.mjs`).
