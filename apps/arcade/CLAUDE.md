@@ -92,7 +92,7 @@ games/salvo/                  — Salvo (canvas fleet battle against a ladder of
 games/word-circle/            — Word Circle (canvas word circles on a road that never repeats, held upright; index.html, style.css and ES modules in js/, with a generated dictionary; see "Word Circle notes")
 games/globe-quiz/index.html   — Globe Quiz (DOM, timed multiple-choice trivia: capitals/flags, no Easy/Hard — see note below)
 games/fuseblock/index.html    — Fuseblock (canvas, bomb-placement grid arena: 5 bot tiers, roguelike level progression, power-ups)
-games/mosaica/index.html      — Mosaica (canvas, drag-to-column/rotate tetromino stacker, ceramic-tile visual theme; Phase 1 core loop only)
+games/mosaica/               — Mosaica (canvas tile kiln: drag pieces to columns, fire full rows, lay them in a Courtyard; held upright; index.html, style.css and ES modules in js/; see "Mosaica notes")
 games/dojo-duel/index.html    — Dojo Duel (canvas, landscape fullscreen 1v1 fighter vs CPU; see "Dojo Duel notes" below for its layout and tuning tables)
 games/tennis/index.html       — Tennis (canvas, landscape fullscreen like Dojo Duel: left-thumb stick, right-thumb swipes; World Tour, quick match, practice; page, rendering, sound and input)
 games/tennis/engine.js        — Tennis's pure logic (physics, swing, swipe gestures, rules, CPU, surfaces, tour; CONFIG tables at the top), tested by scripts/tennis.test.js
@@ -2295,6 +2295,115 @@ Easy/Hard: the instars ramp.
   rules' life), `SAVE`, `Rules`, `A`, `V`, `PLANTS`, `BUGS`, `begin`,
   `openTitle`, `openMeadow`, `showScreen`, `pauseGame`, `resumeGame`,
   `persist`, `steer`, `update`. Nothing in the game uses it.
+
+## Mosaica notes
+
+A tile kiln (`games/mosaica/`, rebuilt in 1.110.0; the July version was a
+muddy brown 360x540 box under the nav bar: an 8 x 12 board whose top three
+rows ended the run on touch (about ten drops for a new player), a 220 ms
+flash for a clear, beeps, no music, a per-tab best, the guide link and a
+"Phase 1 core loop only" note). Same file layout as Hoops and Garden Snake.
+Flag: falling-block classics. Its pieces drop straight down a column you
+choose, there is no falling timer, and nothing borrows their names, colours
+or music; the look is its own glazed ceramic. Shaped apart from the other
+refreshes (`docs/arcade-refresh.md`, 2a): **held upright** (a tall kiln,
+and one thumb drags from the tray at the bottom); **one firing is one run**,
+with the kiln heating from Warm to Blaze as you fire rows, a best per kiln
+and no levels, map or stars; its own mechanics are **gold seams** (mend a
+nearly full row: gold fills its gaps and it fires) and **ash** that rises
+from the grate on a visible count. The reason to come back is **the
+Courtyard**: every row you fire is laid, in its actual glazes, into a floor
+of five rooms, ring by ring from the edge, and each finished room opens the
+next kiln (with its own glazes, piece bag, pace and song) and sets a
+medallion in its middle. No Easy/Hard: the heat ramps, and the later kilns
+are the harder ones.
+
+- **Files (`js/`):** `data.js` (every table: board, pieces, glazes with
+  their motifs, kilns, heat, ash, scoring, gold, the Courtyard's rooms,
+  hints; pure), `rules.js` (a firing: landing, drops, fired rows, heat,
+  ash, gold, the end; pure, tested by `scripts/mosaica.test.mjs`),
+  `audio.js` (synth: ceramic clacks pitched by height, the firing chord,
+  gold, ash, heat; a song per kiln with layers), `gfx.js`, `fx.js` (adds
+  glaze shards, motes, embers, ash puffs, gold dust), `art.js` (tiles drawn
+  once per glaze into sprites, the white-hot overlay, icons, Courtyard rooms
+  and their centrepieces), `scenery.js` (each kiln's sky and skyline, the
+  brick dome, the board's back wall, the grate and the bench, cached once;
+  the fire glow, coals and smoke live), `save.js`, `world.js` (runs a firing:
+  the held piece, events into a queue of acts, hints, HUD; the title's kiln
+  tiling itself), `ui.js` (DOM screens: title with the kiln picker,
+  Courtyard, pause, settings, result), `main.js` (layout, loop, input, test
+  handle).
+- **Rules (`rules.js`):** `newFiring({seed, kiln})`, then `drop(F, slot,
+  col, rot)`, `rotate` and `mend(F, row)`, which return events (`land`,
+  `fire`, `gold`, `heat`, `ashOn`, `ash`, `mend`, `stuck`, `end`); each that
+  changes the board carries the board `after` it, and the view plays them in
+  turn. A piece lands where its lowest cell in each column meets the stack;
+  one that would stick out of the top is refused. The tray always holds
+  three, dealt from a shuffled bag of the kiln's pieces with a random glaze.
+  Points: 100 / 300 / 600 / 1000 for 1-4 rows (+500 each beyond), +250 a
+  Set (six or more tiles of one glaze in a fired row), +50 a step of streak
+  (drops in a row that each fire), +40 a gold tile, all times the heat
+  (1, 1.5, 2, 2.5, 3) and the kiln's own multiplier; +1 a tile placed.
+- **Heat and ash:** a heat step every `heatEvery` rows (8; 6 in Moon
+  Porcelain). Ash starts at the kiln's `ashFrom` heat (Ember from the first
+  drop) and then rises every 12 / 10 / 9 / 8 / 7 drops by heat, with one gap
+  (two from White Hot). Past Blaze the fire keeps building: every
+  `heatEvery` rows more it comes one drop sooner (down to 2), and from the
+  second step past it, with three gaps. Ash pushing a tile out of the top
+  ends the firing ("overflow").
+- **Gold seams (`GOLD`):** one to start, one more each 5 rows fired, two at
+  most. A row can be mended with 5 or more tiles and up to 3 gaps. The
+  firing ends ("stuck") only when no tray piece fits in any turn or column
+  and no row can be mended; if a seam can help, a toast says so instead.
+- **Balance (`scripts/mosaica-bot.mjs`):** `good` weighs rows, holes,
+  height and bumps over every place and turn; `mid` plays one of its three
+  best (and any legal drop 6% of the time); `sloppy` any legal drop without
+  turning 30% of the time and only mends when stuck. `node --no-warnings
+  scripts/mosaica-bot.mjs 16` prints rows, score and how each kiln ends:
+  good fires about 90-110 rows a firing in every kiln, mid 25-50, sloppy
+  under 15. Tests check good passes 60 and stays under 400. Re-run it after
+  changing pieces, ash or heat.
+- **The Courtyard (`ROOMS`):** Gate Path 14 rows (opens Harbour Blue),
+  Fountain Court 30 (Olive Grove), Cloister Walk 48 (Ember Kiln), Bath House
+  64 (Moon Porcelain), Moon Terrace 96: 252 rows in all. Each room is `w` x
+  `h` tiles (8 a row), laid by `ringOrder` from the edge in. Rows fired once
+  it is full only count in the totals (`extra`). The result card shows the
+  room with this firing's tiles popping in.
+- **Music:** a song per kiln (`SONGS`: Terracotta marimba in D, Harbour
+  flute, Olive Grove mandolin waltz, Ember minor reed, Moon dorian glass
+  bells). Bass and a hand drum always; chords from Hot; the tune from
+  Fierce; a counter-line and fuller drums from White Hot; a pad and shaker
+  at Blaze; a streak adds one layer. Levels measured offline: music peaks
+  about 0.25-0.30, actions 0.44-0.79, small UI ticks about 0.17.
+- **Input:** drag a piece from the tray (it floats above the finger and
+  snaps to a column, with a ghost where it will land); let go over the board
+  to drop it, over the tray to put it back. Tap a tray piece to turn it.
+  Mend arms gold (the rows that can take it glow); tap one, or anywhere else
+  to cancel. Keys: 1 / 2 / 3 pick a piece, arrows or A / D move it, Up / W /
+  R turn, Down / Space / Enter drop, G mend (then Up / Down and Enter), P /
+  Escape pause, M mute. A phone held sideways gets the turn-it-upright card
+  and pauses.
+- **Layout:** logical width 360, height 600-780 following the screen; the
+  frame (548 tall: the 8 x 12 board of 36 px cells, the grate strip with the
+  ash count, gold and Mend, and the tray) sits at the bottom, so taller
+  phones get more of the dome and sky. The score card and the heat gauge sit
+  at the top.
+- **Chrome:** portrait fullscreen like Hoops (`data-fullscreen="portrait"`,
+  `data-guide="off"`); every play button calls `kbEnterFullscreen`; during
+  a firing `kbSetChromeHidden(true)` and `body.playing`. Leave on the pause
+  card lets the fire go out: the rows fired are still laid.
+- **Storage:** `localStorage` `mosaicaSave` (best per kiln, firings, rows,
+  Sets, the Courtyard's rows as 8-letter glaze strings, the kiln picked,
+  settings, hints seen; validated by `sanitize` in `save.js`, which carries
+  the old per-tab `mosaica_best` over once as the Terracotta Yard best, and
+  `mosaicaMuted`).
+- **Testing:** `node --test scripts/mosaica.test.mjs` (in the package's
+  test script). `window.mosaica` exposes `app`, `S` (`S.F` is the rules'
+  firing), `SAVE`, `Rules`, `A`, `V`, `KILNS`, `GLAZES`, `begin`,
+  `openTitle`, `openCourt`, `showScreen`, `pauseGame`, `resumeGame`,
+  `persist`, `update`, `keySel`, `keyMove`, `keyTurn`, `keyDrop`, `armMend`,
+  `mendRow`; the bot module also loads in the page
+  (`import('/scripts/mosaica-bot.mjs')`). Nothing in the game uses it.
 
 ## Safari Rescue sanctuary notes
 

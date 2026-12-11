@@ -177,7 +177,7 @@ gentle music, themes to unlock and daily challenges with streaks.
 | --- | --- | --- | --- |
 | Veg Merge (`veg-merge`) | Merge veg to a pumpkin | Characterful veg, merge pops and sounds, garden themes, daily board | S |
 | Shard Rush (`shard-rush`) | Match shards, cascades | Flag: match-3 classics. Gem shine and cascade juice, level map with goals, boosters | M |
-| Mosaica (`mosaica`) | Stack and clear tiles | Flag: falling-block classics (keep its ceramic look, never their look or name). Kiln themes, effects, music that layers with lines | M |
+| Mosaica (`mosaica`) | Stack and clear tiles | Flag: falling-block classics (keep its ceramic look, never their look or name). Kiln themes, effects, music that layers with lines. Rebuilt upright as one firing per run with gold seams and ash; the Courtyard lays every row you fire (see 2a) | M |
 | Slide (`slide`) | Sliding tile puzzle | Picture packs, slide sounds, move-count stars | S |
 | Comet Watch (`comet-watch`) | Clear the sky patch by patch | Night-sky art and twinkle, satisfying reveals, daily board, streaks | S |
 | Solitaire (`solitaire`) | Klondike | Card backs and tables to unlock, smooth card flights, daily deal, win animation | S |
@@ -246,3 +246,4 @@ Or name a game to jump the queue. The long form, if you want to spell it out
 | Word Circle (jumped the queue at the owner's request) | 2026-12-10 | #241 | 1.107.0 |
 | Burrow Bash (jumped the queue at the owner's request) | 2026-12-10 | #243 | 1.108.0 |
 | Garden Snake (jumped the queue at the owner's request) | 2026-12-10 | #244 | 1.109.0 |
+| Mosaica (jumped the queue at the owner's request) | 2026-12-11 | #245 | 1.110.0 |
