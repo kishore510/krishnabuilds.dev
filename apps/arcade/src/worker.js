@@ -20,10 +20,18 @@
 //                                           there is no such table)
 // Both need the request's Origin to be this site's own.
 //
+// Lexigrid's everyone-today tally (one LexigridTally Durable Object):
+//   POST /api/lexigrid/tally        { day, g } -> { tally, counted } once a
+//                                     daily sheet is finished; same-origin
+//                                     only, and PLAY_LIMITER applies
+//   GET  /api/lexigrid/tally/<day>  -> { players, dist: [6], lost }
+//
 // Anything else falls through to the static assets.
 
 export { WildcardTable } from './wildcard-table.js';
 export { WildcardLimiter } from './wildcard-limiter.js';
+export { LexigridTally } from './lexigrid-tally.js';
+import { TALLY_NAME } from './lexigrid-tally.js';
 import { LIMITER_NAME } from './wildcard-limiter.js';
 
 const COUNTS_KEY = 'counts';
@@ -142,6 +150,26 @@ function handleRoomSocket(code, request, env) {
   return stub.fetch('https://table/ws', request);
 }
 
+// ---------- Lexigrid's tally ----------
+
+const TALLY_ROUTE = /^\/api\/lexigrid\/tally\/(\d{1,6})$/;
+const tally = (env) => env.LEXIGRID_TALLY.get(env.LEXIGRID_TALLY.idFromName(TALLY_NAME));
+
+async function handleTallyPost(request, env) {
+  if (!originOk(request)) return json({ error: 'origin' }, 403);
+  if (await isRateLimited(request, env)) return json({ error: 'busy' }, 429, { 'retry-after': '60' });
+  const body = await request.text();
+  if (body.length > 400) return json({ error: 'body' }, 400);
+  const ip = request.headers.get('cf-connecting-ip') || 'unknown';
+  const out = await (await tally(env).fetch('https://tally/add', { method: 'POST', body, headers: { 'x-ip': ip } })).json();
+  return json(out, out.error ? 400 : 200);
+}
+
+async function handleTallyGet(day, env) {
+  const t = await (await tally(env).fetch('https://tally/day?day=' + day)).json();
+  return json(t, 200, { 'cache-control': 'public, max-age=60' });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -166,6 +194,13 @@ export default {
       return handleRoomSocket(roomMatch[1], request, env);
     }
     if (url.pathname.startsWith('/api/wildcard/')) return notFound();
+
+    if (url.pathname === '/api/lexigrid/tally' && request.method === 'POST') {
+      return handleTallyPost(request, env);
+    }
+    const tallyMatch = url.pathname.match(TALLY_ROUTE);
+    if (tallyMatch && request.method === 'GET') return handleTallyGet(+tallyMatch[1], env);
+    if (url.pathname.startsWith('/api/lexigrid/')) return notFound();
 
     return env.ASSETS.fetch(request);
   }

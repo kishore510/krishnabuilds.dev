@@ -194,3 +194,15 @@ test('practice sheets are kept apart from the days', () => {
   assert.equal(s.practice.practice, true); assert.deepEqual(s.days, {});
   assert.deepEqual(s.pstats, { played: 3, won: 2, dist: [0, 1, 1, 0, 0, 0] });
 });
+
+test('everyone\'s tally: average, share solved, and who you beat', () => {
+  const t = { players: 11, dist: [1, 2, 3, 2, 1, 1], lost: 1 };
+  const c = R.compare(t, 3);
+  assert.equal(c.won, 10);
+  assert.equal(c.avg, (1 + 4 + 9 + 8 + 5 + 6) / 10);
+  assert.equal(c.solved, 91);
+  assert.equal(c.beat, 50, 'beat 2 + 1 + 1 + 1 lost of 10 others');
+  assert.equal(R.compare(t, 1).beat, 100);
+  assert.equal(R.compare(t, 0).beat, 0);
+  assert.equal(R.compare({ players: 1, dist: [0, 0, 1, 0, 0, 0], lost: 0 }, 3).beat, null, 'first to print it');
+});

@@ -42,12 +42,15 @@
   "durable_objects": {
     "bindings": [
       { "name": "WILDCARD_TABLE", "class_name": "WildcardTable" },
-      { "name": "WILDCARD_LIMITER", "class_name": "WildcardLimiter" }
+      { "name": "WILDCARD_LIMITER", "class_name": "WildcardLimiter" },
+      // Lexigrid's everyone-today tally (src/lexigrid-tally.js).
+      { "name": "LEXIGRID_TALLY", "class_name": "LexigridTally" }
     ]
   },
   "migrations": [
     { "tag": "v1", "new_sqlite_classes": ["WildcardTable"] },
-    { "tag": "v2", "new_sqlite_classes": ["WildcardLimiter"] }
+    { "tag": "v2", "new_sqlite_classes": ["WildcardLimiter"] },
+    { "tag": "v3", "new_sqlite_classes": ["LexigridTally"] }
   ],
   "routes": [{ "pattern": "arcade.krishnabuilds.dev", "custom_domain": true }]
 }
