@@ -91,7 +91,7 @@ games/chomp-alley/            — Chomp Alley (canvas stealth maze chase through
 games/salvo/                  — Salvo (canvas fleet battle against a ladder of five admirals, held upright; index.html, style.css and ES modules in js/; see "Salvo notes")
 games/word-circle/            — Word Circle (canvas word circles on a road that never repeats, held upright; index.html, style.css and ES modules in js/, with a generated dictionary; see "Word Circle notes")
 games/globe-quiz/            — Globe Quiz (canvas globe and DOM answers: capitals, flags and places, a flight per run and an Atlas to paint; held upright; index.html, style.css, ES modules in js/, flag SVGs in flags/; see "Globe Quiz notes")
-games/fuseblock/index.html    — Fuseblock (canvas, bomb-placement grid arena: 5 bot tiers, roguelike level progression, power-ups)
+games/fuseblock/             — Fuseblock (canvas blast-and-dodge descent through an old mine, landscape fullscreen; index.html, style.css and ES modules in js/; see "Fuseblock notes")
 games/mosaica/               — Mosaica (canvas tile kiln: drag pieces to columns, fire full rows, lay them in a Courtyard; held upright; index.html, style.css and ES modules in js/; see "Mosaica notes")
 games/lexigrid/              — Lexigrid (canvas daily word in a print room: set type, stamp it in ink, keep a Proof Book; held upright; index.html, style.css and ES modules in js/; see "Lexigrid notes")
 games/solitaire/             — Solitaire (canvas Klondike where every deal can be won, and a deck you paint card by card; held upright; index.html, style.css and ES modules in js/; see "Solitaire notes")
@@ -3051,6 +3051,133 @@ ember speeds up wall by wall (capped), and the Encore is the hard mode.
   `begin`, `openTitle`, `openHall`, `showScreen`, `pauseGame`,
   `resumeGame`, `persist`, `update`, `aim`, `letGo`, `fit`. Nothing in the
   game uses it.
+
+## Fuseblock notes
+
+A blast-and-dodge descent (`games/fuseblock/`, rebuilt in 1.120.0; the July
+version was a letterboxed 360x540 box under the nav bar: flat brown tiles,
+blob characters labelled with their tier, a random checkerboard with the
+exit hidden under a brick, letter power-ups, beeps and a per-tab best).
+Same file layout as Brick Breaker. Flag: the bomb-arena classics. Nothing of
+theirs: no door under a brick, no letter or icon power-ups, no bomber
+characters, no level layouts; the hero is Pip, a sapper in a hard hat with
+a red scarf, and the setting is a mine. Shaped apart from the other
+refreshes (`docs/arcade-refresh.md`, 2a): **landscape** (the arena is a
+wide 15 x 11 grid, and both thumbs are busy: a stick on the left, the charge
+button on the right, with the arena between them); **one descent through
+four seams**, each three hand-made chambers and a boss, then the endless
+Deep; no level map or stars. Its own mechanics are **boulders** (a blast
+sends them rolling; they flatten critters for double points and can hurt
+Pip) and **the crew**: twelve miners are trapped, one in each normal
+chamber; blast one free and reach them and they join **the camp** for good
+and lend their kit to later descents (one slot, two once six are home). The
+other reasons to come back are **shaft stops** (beating a seam's boss lets
+you start the next seam, with a little more gear), a best score and the
+deepest chamber. No Easy/Hard: the seams ramp.
+
+- **Files (`js/`):** `data.js` (every table: Pip, charges, gear, critters,
+  bosses, the crew, seams, the sixteen chambers as maps, the Deep's shapes,
+  hints; pure), `rules.js` (the whole game: chambers and the Deep's
+  generator, Pip's movement with corner assist, charges, blasts and
+  chains, rubble, boulders, critters, bosses, falling rocks, pickups, the
+  crew, the lift; `danger()` for the bots; pure, tested by
+  `scripts/fuseblock.test.mjs`), `audio.js` (synth, sfx, a work song per
+  seam with layers), `gfx.js`, `fx.js`, `art.js` (the miner rig shared by
+  Pip and the crew, five critters, four bosses, charges, boulders, rubble,
+  ore, gear icons, the lift), `scenery.js` (seam palettes, the cave
+  backdrop and the board layer cached per chamber, rubble sprites, the
+  title's camp with the mountain cut away to show the seams reached),
+  `save.js`, `world.js` (runs a descent, turns events into sound, pictures,
+  hints and toasts; draws the chamber y-sorted, the flames and the HUD),
+  `ui.js` (DOM screens: title, shaft stops, camp, settings, pause, result),
+  `main.js` (layout, loop, input, test handle).
+- **Rules (`rules.js`):** fixed 1/120 s step. `newRun({seed, seam, kit,
+  rescued})`, `setInput(r, x, y)`, `place(r)`, `detonate(r)`, `step(r)`;
+  read `r.events`. Pip moves on the grid with corner assist (`PIP.assist`)
+  and can step off a charge just dropped but not back on. A charge goes
+  after `CHARGE.fuse` (Ash's kit: `quickFuse`), its fire runs `range` cells
+  each way, stops at rock, the first rubble (which breaks) or a charge
+  (which goes `CHARGE.chain` later), and shoves the first boulder it meets.
+  A boulder rolls until something stops it, crushing critters (x2 points)
+  and hurting Pip; one with nowhere to roll cracks, and a second blast
+  breaks it, so a boulder never seals a chamber for good. Nothing rolls or
+  lands on the lift. Rubble may hide gear (`GEAR_N` a chamber), ore or the
+  miner. The lift opens when every critter (and the boss) is gone. A lost
+  lamp sends Pip back at the cell nearest the start with no critter close
+  by (`respawnAt`); the chamber keeps its state. Beating a boss gives a
+  lamp back.
+- **Gear (`GEAR`):** charge, range, boots, shove (walk into a charge to
+  send it sliding), plunger (charges wait for the blue button; a forgotten
+  one goes after `heldMax`), hard hat (takes one hit). Gear lying in a
+  later blast burns.
+- **Critters (`CRITTERS`):** Grubble (wanders), Skitter (rears up when it
+  sees Pip down a clear line, then dashes until it bonks), Borer (tunnels
+  through rubble, harmless and out of reach while inside it; shaking stones
+  give it away), Glowmoth (flies over rock, out of reach both ways there;
+  drawn to a lit fuse, so a charge lures it down), Fizzler (drops sparks:
+  small charges of its own). Multi-kills in one blast score more (`MULTI`).
+- **Bosses (`BOSSES`):** Rumblejaw (burrows under Pip; cracks warn where
+  it surfaces; hit it while it's up), The Old Drill (charges down a striped
+  lane; blasts only hurt it once it has crashed into rock), Queen Glowmoth
+  (flies over everything laying sparks; catch her over floor), Cinderking
+  (stomps; rocks fall where shadows grow, some as boulders to roll into
+  him). Brindle's kit doubles blast damage to bosses.
+- **Chambers:** 15 x 11 strings in `CHAMBERS` (`#` rock, `+` rubble, `o`
+  boulder, `c` the miner in rubble, `P`, `L` lift, `B` boss, `gsbmf`
+  critters). The tests check every map: walled, lift and miner reachable
+  with the rubble gone, room to move at the start. Critters start well away
+  from Pip, and none that can see or fly starts in Pip's row or column. The
+  Deep (`chamberMap` past 16) builds a chamber from `DEEP_SHAPES` and the
+  seed, places no boulder that would cut part of it off, and gets more
+  critters as it goes; the tests check its connectivity over many seeds.
+- **Balance (`scripts/fuseblock-bot.mjs`):** bots plan with `danger()`
+  (when fire reaches each cell, through chains), keep a berth from critters
+  counted in steps a critter could actually take, drop a charge only with a
+  way out, and otherwise go for pickups, the miner, the lift or a spot to
+  hit something. Skill is how often they look, their fire margin, berth and
+  lapses (`sharp`, `good`, `fair`, `sloppy`; seeded). `node --no-warnings
+  scripts/fuseblock-bot.mjs 10 [bot] [seam]`: sharp and good usually beat
+  Rumblejaw and sometimes the whole mine (about 1 run in 10 from the top),
+  fair reaches chamber 2-5, sloppy dies in the first chamber or two.
+  Starting at Crystal Grotto or Ember Forge, good gets through about half
+  the time. Bots are slower than people (1-3 minutes a chamber).
+- **Music:** a miners' work song in 4/4 per seam (its own key, mode and
+  tempo) plus the Deep, the title and a darker boss song. Layers by heat
+  (`levelOf` in `world.js`: kills, gear and multi-kills raise it, it cools
+  over time): plucked bass, a foot stomp and a pick's clink always; banjo
+  chords from a little heat (or 20 s in); the harmonica tune and a shaker
+  when warm; the tune an octave up and a tambourine when hot. A boss plays
+  level 2, and 3 from half health. Levels measured offline: music peaks
+  about 0.2-0.28, steps and pickups 0.15-0.33, blasts 0.55-0.6, a boss's
+  fall 0.77.
+- **Input:** a floating stick on the left half (the base follows a thumb
+  that slides too far); the charge button, or a tap anywhere on the right
+  half, drops a charge; BOOM (shown with the plunger) sets held charges
+  off. Keys: arrows / WASD (the latest pressed wins), Space / X / Enter
+  charge, Z / C / Shift plunger, P / Escape pause, M mute.
+- **Layout:** logical height 400, width 640-900 following the screen. The
+  HUD strip (30) holds lamps, gear, the chamber's name and depth, the
+  score and the boss's health; the 495 x 363 arena sits centred under it,
+  and the margins either side hold the thumbs, the hints (left) and toasts
+  (right). On squarer screens (`#stage.narrow`) hints sit over the bottom
+  of the arena.
+- **Chrome:** `data-fullscreen="landscape"` and `data-guide="off"`, the
+  upright `#rotateHint` start screen; during a descent
+  `kbSetChromeHidden(true)` and `body.playing`. The title's Descend starts
+  at once until a shaft stop is open, then leads to the stops (each stop's
+  Go down carries `data-kb-play`; the title and result buttons carry it only
+  while they start a descent directly).
+- **Storage:** `localStorage` `fuseblockSave` (best, deepest chamber,
+  descents, wins, bosses beaten, kills, ore, crew home, kit, settings, hints
+  seen; validated by `sanitize` in `save.js`, which carries over the old
+  `fuseblockMuted` session key once; the old per-tab best counted a
+  different game and is not carried).
+- **Testing:** `node --test scripts/fuseblock.test.mjs` (in the package's
+  test script). `window.fuseblock` exposes `app`, `S` (`S.r` is the rules'
+  run; set `S.auto` to a bot's `makeBot(name, seed)` to let it play in the
+  page), `SAVE`, `Rules`, `A`, `V`, `begin(seam)`, `openTitle`,
+  `openShaft`, `openCamp`, `showScreen`, `pauseGame`, `resumeGame`,
+  `dropCharge`, `plunge`, `setKeys`, `persist`. Nothing in the game uses it.
 
 ## Safari Rescue sanctuary notes
 
