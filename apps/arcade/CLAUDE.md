@@ -85,7 +85,6 @@ games/plot-defender/          — Plot Defender (canvas garden tower defence, he
 games/shard-rush/             — Shard Rush (canvas match-3 that lights stained-glass windows, held upright; index.html, style.css and ES modules in js/; see "Shard Rush notes")
 games/hoops/                  — Hoops (canvas flick-to-shoot street tour of five courts, held upright; index.html, style.css and ES modules in js/; see "Hoops notes")
 games/brick-breaker/         — Brick Breaker (canvas firework-festival breakout: fuses, charms between walls, twenty walls to a finale; held upright; index.html, style.css and ES modules in js/; see "Brick Breaker notes")
-games/willow/                — Willow (canvas swipe-to-bat cricket: a village summer of run chases and a daily Super Over; held upright; index.html, style.css and ES modules in js/; see "Willow notes")
 games/safari-rescue/          — Safari Rescue (canvas wildlife sanctuary sim with rescue missions, landscape fullscreen; index.html, style.css and ES modules in js/; see "Safari Rescue sanctuary notes")
 games/lane-racer/             — Lane Racer (canvas road trip across a five-leg atlas, held upright; index.html, style.css and ES modules in js/; see "Lane Racer notes")
 games/chomp-alley/            — Chomp Alley (canvas stealth maze chase through five night blocks, held upright; index.html, style.css and ES modules in js/; see "Chomp Alley notes")
@@ -120,7 +119,7 @@ games/<slug>/index.html       — next game goes here
 ```
 
 This list is not every game. The `GAMES` array in `index.html` is the source
-of truth, and `README.md` lists all 40 with their folders and taglines.
+of truth, and `README.md` lists all 39 with their folders and taglines.
 
 ## Adding a new game
 
@@ -3052,97 +3051,6 @@ ember speeds up wall by wall (capped), and the Encore is the hard mode.
   `begin`, `openTitle`, `openHall`, `showScreen`, `pauseGame`,
   `resumeGame`, `persist`, `update`, `aim`, `letGo`, `fit`. Nothing in the
   game uses it.
-
-## Willow notes
-
-A swipe-to-bat cricket game (`games/willow/`, new in 1.118.0). It took Veg
-Merge's place on the shelf: Veg Merge was a 2048 reskin in an already full
-Puzzle shelf, and its address now redirects here (`_redirects`). Same file
-layout as Hoops. Original club, grounds, players, names, art and music;
-nothing from other cricket games (no stick figures, no tournaments of
-nations, no copied names or look). Shaped apart from the other games
-(`docs/arcade-refresh.md`, 2a): **held upright** (one thumb, and a view
-down the pitch wants height); **a season of chases**: seven fixtures for
-Mapledean CC, each a target off a number of balls with a few wickets in
-hand, then the County Cup final, plus a **daily Super Over** (six balls,
-two wickets, the same for everyone that day). No level map or stars: win a
-fixture to play the next. Its own mechanic is **reading the bowler**: a
-grip bubble in the run-up tells swing, spin or the slower ball, the
-pitching ring shows the length, and the field map shows the gaps. The
-reason to come back is the **scorebook**: sixteen stamps and your innings.
-No Easy/Hard: the fixtures ramp (the pitching ring fades sooner, fewer
-wickets, a higher rate; the final has no ring at all, so you read the
-ball's shadow).
-
-- **Files (`js/`):** `data.js` (every table: the camera, pitch and
-  timing numbers, `LENGTHS`, `FIELDS`, `BOWLERS`, `FIXTURES`, `SUPER`,
-  `BATTERS`, `STAMPS`, `HINTS`; pure), `rules.js` (deliveries and their
-  flight, judging a swing, shots along the ground and in the air,
-  fielders, catches, edges, the score, overs and stamps, a bot; pure,
-  tested by `scripts/willow.test.mjs`), `audio.js` (synth: willow on
-  leather, the bounce, stumps, gloves, a village crowd, birdsong, a song
-  per sky with layers), `gfx.js`, `fx.js`, `view.js` (the camera behind
-  the striker, the ground cached per sky and height, fielders, the bowler,
-  the umpire, our batter side-on as a batter stands (hands in front, a real backlift and follow-through), the ball and its shadow, the
-  pitching ring, the tell bubble, the field map), `save.js`, `world.js`
-  (runs a chase ball by ball: run-up, flight, swipe, the shot's path,
-  fielding, reveal; HUD and hints; the title's demo), `ui.js` (DOM
-  screens), `main.js` (layout, loop, input, test handle).
-- **Space:** metres; x across (off side is +x, screen right, for our
-  right-hander), y up, z down the pitch toward the bowler, our stumps at
-  z 0. The ball meets the bat at `CONTACT_Z`; angle 0 is straight back
-  down the ground and + is the off side.
-- **A ball (`rules.js`):** `makeDelivery(r, bowler)` picks length (from
-  the bowler's `mix`), line, pace, swing or turn and the tell;
-  `flight(d)` aims it so it bounces at its length and passes the bat at
-  `line`, giving `tb` (bounce), `tA` (at the bat), `tS` (at the stumps),
-  `pos(t)` and `hitsStumps`. A swipe is judged by `err` = when it crossed
-  `SWIPE_MIN` px minus `tA` (from the event's own timestamp, so frame
-  timing doesn't matter): `perfect`, `good`, `edge` or `miss` by `TIMING`,
-  wider for spin and the slower ball, narrower for yorkers
-  (`WINDOW_SCALE`). Early timing turns the shot squarer to leg, late
-  squarer to off (`TIMING_TURN`). A swipe longer than `LOFT_PX` lofts it.
-  `shotFit` rewards the right shot for the length (drive the full ball,
-  pull the short one, sweep spin). No swipe is a leave; if the ball would
-  hit the stumps you're bowled. `playShot(m, input)` / `leave(m)` apply
-  the result; `m.done` is `won` or `lost`. A new bowler and field every
-  six balls.
-- **Fielding:** `groundBall` finds the first fielder who can reach the
-  ball's path in time (`SHOT.runSpeed`, `react`, `dive`, a `misfield`
-  chance), otherwise runs by distance or four at the rope; `airBall` is
-  six over the rope, a catch chance for whoever can get under it (falling
-  off with the run), a drop, or runs where it lands. Edges go to the
-  keeper or slip, or play on.
-- **Balance (`scripts/willow-bot.mjs`):** bots with a timing spread, how
-  well they read line and length, and aim wobble play every fixture
-  (`node --no-warnings scripts/willow-bot.mjs 150 sharp,good,fair,sloppy`).
-  Sharp wins everything; good wins the season but loses about one final
-  in ten; fair wins the early fixtures and about two thirds of finals;
-  sloppy wins the first few and rarely the last two. The bots read the
-  field perfectly, so people find it harder.
-- **Camera (`CAM`):** a fixed long lens behind the stumps (`z` -9, `f`
-  820, horizon `hy` px below the frame top), so the bowler's end reads.
-  The view doesn't follow the ball: the field map grows while a hit ball
-  is out, with its trail.
-- **Music:** a song per sky (noon, afternoon, golden, dusk) plus the title,
-  adding layers as the chase goes your way and in the last over.
-- **Layout:** logical width 360, height 560-780 following the screen; the
-  ground's frame (560) sits at the bottom. A phone held sideways gets the
-  turn-it-upright card and pauses.
-- **Input:** swipe anywhere in the direction you want the ball to go.
-  Keys: P / Escape pause, M mute.
-- **Chrome:** portrait fullscreen like Hoops (`data-fullscreen="portrait"`,
-  `data-guide="off"`); every play button calls `kbEnterFullscreen`; during
-  a chase `kbSetChromeHidden(true)` and `body.playing`.
-- **Storage:** `localStorage` `willowSave` (fixtures open, results per
-  fixture, stamps, the last 40 innings, the day's Super Over, Super Over
-  wins, totals, settings, hints seen; validated in `save.js`).
-- **Testing:** `node --test scripts/willow.test.mjs` (in the package's test
-  script). `window.willow` exposes `app`, `S` (`S.m` is the rules' match),
-  `SAVE`, `R`, `A`, `FIXTURES`, `STAMPS`, `begin(fi)` (-1 for the Super
-  Over), `openTitle`, `openSeason`, `openBook`, `openBrief`, `pauseGame`,
-  `resumeGame`, `persist`, and `swipeStart` / `swipeMove` / `swipeEnd` to
-  swing from a script. Nothing in the game uses it.
 
 ## Safari Rescue sanctuary notes
 

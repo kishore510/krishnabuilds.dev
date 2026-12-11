@@ -7,9 +7,11 @@
 # the allotment's preview address from before it replaced the old game
 /games/losing-the-plot/next /games/losing-the-plot/ 301
 /games/losing-the-plot/next/* /games/losing-the-plot/ 301
-# Veg Merge was retired; Willow took its place on the shelf
-/games/veg-merge /games/willow/ 301
-/games/veg-merge/* /games/willow/ 301
+# retired games: their old addresses go to the arcade
+/games/veg-merge / 301
+/games/veg-merge/* / 301
+/games/willow / 301
+/games/willow/* / 301
 /games/:slug/index.html /games/:slug/ 301
 /games/:slug /games/:slug/ 301
 /changelog.html /changelog 301
