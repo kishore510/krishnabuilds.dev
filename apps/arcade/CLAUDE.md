@@ -77,7 +77,7 @@ games/trebuchet/             — Trebuchet (canvas turn-based siege tactics, hel
 games/fin-dash/              — Fin Dash (canvas one-tap swimmer through five reefs, landscape fullscreen; index.html, style.css and ES modules in js/; see "Fin Dash notes")
 games/burrow-bash/            — Burrow Bash (canvas critter-bonking day in a garden, held upright; index.html, style.css and ES modules in js/; see "Burrow Bash notes")
 games/garden-snake/           — Garden Snake (canvas caterpillar's life in a raised bed, held upright; index.html, style.css and ES modules in js/; see "Garden Snake notes")
-games/air-hockey/index.html   — Air Hockey (canvas, drag-controlled mallet vs. tunable-difficulty AI)
+games/air-hockey/            — Air Hockey (canvas league of five rivals on their own tables, held upright; index.html, style.css and ES modules in js/; see "Air Hockey notes")
 games/jungle-runner/         — Jungle Runner (canvas side-scrolling runner, landscape fullscreen; index.html, style.css and ES modules in js/; see "Jungle Runner notes")
 games/koala-climb/            — Koala Climb (canvas one-tree climber, held upright; index.html, style.css and ES modules in js/; see "Koala Climb notes")
 games/regatta/                — Regatta (canvas sailing race against three rivals, landscape fullscreen; index.html, style.css and ES modules in js/; see "Regatta notes")
@@ -261,13 +261,13 @@ the game fair:
   pixel/height gap derived from the player's actual jump arc or lane
   count, so a hazard is never unreachable-fair or unavoidable-unfair by
   construction, not by luck.
-- Air Hockey's AI difficulty isn't a speed multiplier: `reactionFrames`
-  delays which historical puck sample it reacts to (simulating slow
-  reflexes), `error` adds periodically-rerolled aim jitter, and
-  `predictFactor` is how far ahead of the puck's velocity it aims (0 on
-  Easy - no prediction at all). Reuse this shape (delay + jitter +
-  prediction) for any future AI opponent rather than just scaling a
-  single speed number.
+- Air Hockey's AI difficulty isn't a speed multiplier: `react` delays
+  which recorded puck sample it reacts to (slow reflexes), `jitter` adds
+  periodically re-rolled aim error, and `predict` is how far ahead of the
+  puck's velocity it looks (since the 1.121.0 rebuild also `banks`, how
+  many rails it can read, and `cover`, how well it keeps to the line to
+  its goal). Reuse this shape (delay + jitter + prediction) for any future
+  AI opponent rather than just scaling a single speed number.
 
 ## Two-body collision needs a post-hit cooldown, not just separation
 
@@ -281,8 +281,9 @@ frame (easy near a wall, where mallet and puck are both pinned close
 together), it re-collides before the puck's escape velocity had any real
 frames to actually carry it away, producing an endless sub-pixel
 oscillation right at the corner. The fix that actually holds: a short
-cooldown (`puckHitCooldown`, ~8 frames) during which the puck is immune
-to *any* mallet collision, guaranteeing genuine travel time. Apply this
+cooldown (~8 frames then, 0.06 s now) during which the puck is immune
+to *any* mallet collision, guaranteeing genuine travel time (the
+rebuild keeps it per mallet as `cool`, `HIT.cool` in `data.js`). Apply this
 same pattern - recoil alone is not sufficient - to any future game with
 a body that gets repeatedly struck near a boundary.
 
@@ -3051,6 +3052,109 @@ ember speeds up wall by wall (capped), and the Encore is the hard mode.
   `begin`, `openTitle`, `openHall`, `showScreen`, `pauseGame`,
   `resumeGame`, `persist`, `update`, `aim`, `letGo`, `fit`. Nothing in the
   game uses it.
+
+## Air Hockey notes
+
+A league of five rivals (`games/air-hockey/`, rebuilt in 1.121.0; the July
+version was best of 7 against "CPU" on a flat teal box letterboxed under the
+nav bar, Easy or Hard, beeps for every sound, no music, a per-tab win count).
+Same file layout as Brick Breaker. Original rivals, tables, names, art and
+music. Shaped apart from the other refreshes (`docs/arcade-refresh.md`, 2a):
+**held upright** (the table is long, your thumb plays from the bottom end and
+the rival leans over the far one); a **league season** with a live standings
+table: you and five rivals play everyone once, the other rivals' games are
+simulated, three points for a win and one for a draw (no other game has a
+league); topping the table wins the tier's **cup and promotion** (Bronze,
+Silver, Gold, Diamond, where every rival is sharper). Each rival has a
+personality and a **home table with a twist**. Its own mechanic is **curl**: a
+glancing swipe spins the puck and its path bends, which the AI never
+predicts. The reasons to come back are the cups, head-to-head records with
+each rival, and bests (fastest hit, longest rally). No Easy/Hard: the tiers
+are the difficulty. Matches are two minutes (first-to-N ran long when both
+sides defended well), so draws happen and count.
+
+- **Files (`js/`):** `data.js` (every tuning table: the table's size,
+  `PUCK`, `MALLET`, `GOAL`, `CURL`, `TABLES`, the twists, `RIVALS` with
+  looks and AI, `TIERS`, `aiFor`, `PTS`, `HINTS`; pure), `rules.js` (a match:
+  physics, curl, twists, goals, serving, the clock and the AI; pure, tested
+  by `scripts/air-hockey.test.mjs`), `league.js` (fixtures, simulated
+  games, standings; pure), `audio.js` (synth: clacks pitched by the hit's
+  speed, rails, posts, bollards, gates, the curl whistle, horn and crowd; a
+  disco groove per table with layers), `gfx.js`, `fx.js` (shared with Brick
+  Breaker, plus `confettiAt`), `art.js` (mallets, the puck and its stripe,
+  the rivals' rig and portraits for the DOM), `scenery.js` (each hall and
+  table cached once per size; bulbs, the turntable, the gates), `save.js`,
+  `world.js` (runs a match, turns events into sound, pictures and hints;
+  HUD; the title's rival-against-rival demo), `ui.js` (DOM screens),
+  `main.js` (layout, loop, input, test handle).
+- **Rules (`rules.js`):** fixed 1/240 s step, table coordinates (320 x 500
+  surface, origin top-left; you are index 0 at the bottom). `newMatch({table,
+  ai: [you, rival], seed, time})`, then `setTarget(m, x, y)` and `step(m)`;
+  read and clear `m.events` (`serve`, `hit`, `wall`, `post`, `bump`, `gate`,
+  `tick`, `goal`, `over`). Mallets move towards their targets at a capped
+  speed and can't cross the centre line. A hit reflects the puck off the
+  moving mallet (`HIT.e` 0.6, so a still mallet blocks rather than returns a
+  smash), with a minimum speed and `PUCK.max`. Curl: the part of the mallet's
+  motion across the puck sets `spin` (rad/s the velocity turns), which fades
+  and halves and flips off a rail. A puck at rest in a goal mouth trickles
+  in. A defender's touch that leaves the puck still heading in is a
+  deflection: the goal is the shooter's, and only an untouched-since puck
+  counts as an own goal.
+- **Tables (`TABLES`):** The Pier Arcade (plain), Dockside Shed (two
+  bollards on the halfway line that give back more than they take), The
+  Glasshouse (springy side rails), The Big Top (a turntable in the middle
+  that spins any puck crossing it, reversing every 6 s), Lighthouse Loft
+  (a gate sliding across each goal, half a cycle apart).
+- **AI (`aiThink`):** it sees the puck `react` seconds late, projects it
+  `predict` ahead (reading `banks` rails), and guards an arc round its goal
+  on the line to where the puck will be (`cover` blends that line with
+  just following the puck). It strikes a puck on its side that is slow or
+  not flying at it, from behind it, aimed by `style` (straight, bank off a
+  rail, or curl), after a feint of up to `wait`. Every move but a strike
+  keeps clear of a puck that is nearer its goal than the mallet (sweeping
+  through it would knock it in); a puck too deep to get behind is swiped
+  out sideways. Rivals: Dot (keeper, little reach), Bruno (charges to the
+  centre line, hard, leaves gaps), Lark (banks), Mimi (feints and curls),
+  Vex (all of it). `aiFor(rival, tier)` sharpens them per tier, capped by
+  `AI_CAP`.
+- **League (`league.js`):** circle-method fixtures, reordered so you meet the
+  rivals in order (Dot first, Vex last), at their tables. Other games are
+  Poisson goals from the rivals' `power`. Standings: points, goal
+  difference, goals scored. Leaving a league match mid-game is a 3-0 loss.
+- **Balance (`scripts/air-hockey-bot.mjs`):** the bots are the same AI with
+  a player's skill (`node --no-warnings scripts/air-hockey-bot.mjs 2
+  sharp,good,fair,sloppy`). Good wins the Bronze League and finishes about
+  2nd in Diamond; fair wins or comes 2nd in Bronze; sloppy is mid-table in
+  Bronze and bottom in Gold and Diamond. Bruno's games are the high-scoring
+  ones, Lark's and Vex's the tight ones.
+- **Music:** a four-on-the-floor groove per table (`SONGS`: key, tempo,
+  chords and bass figure): kick, octave bass and soft chords; hats and claps
+  from layer 1; an arpeggio at 2; the lead hook and open hats at 3. Layers
+  come from the rally (one per five hits) plus one in the last twenty
+  seconds. Levels measured offline: music peaks about 0.2, hits 0.3-0.5,
+  goal horns and the result stinger about 0.6.
+- **Input:** drag anywhere: the mallet follows the finger, held 34 px above
+  it so the thumb never hides it (a mouse moves it directly). Coalesced
+  pointer events keep a fast swipe's speed. P / Escape pause, M mute. A
+  phone held sideways gets the turn-it-upright card and pauses.
+- **Layout:** logical width 360, height 624-800 following the screen (fixed
+  during a match). HUD strip 50, then the rival's room (30-150, the rival
+  scaled to fit), the table (fixed size, so play is the same on every
+  screen), and the floor.
+- **Chrome:** portrait fullscreen like Hoops (`data-fullscreen="portrait"`);
+  every play button calls `kbEnterFullscreen`; during a match
+  `kbSetChromeHidden(true)` and `body.playing`.
+- **Storage:** `localStorage` `airHockeySave` (tier, cups per tier, seasons,
+  the season in progress, head-to-head per rival, totals, bests, settings,
+  hints seen; validated by `sanitize` in `save.js`, which carries over the
+  old `airHockeyMuted` session key once; the old per-tab Easy/Hard win counts
+  are not carried).
+- **Testing:** `node --test scripts/air-hockey.test.mjs` (in the package's
+  test script). `window.airHockey` exposes `app`, `S` (`S.m` is the rules'
+  match), `SAVE`, `Rules`, `League`, `A`, `V`, `L()`, `RIVALS`, `TABLES`,
+  `begin`, `openTitle`, `openLeague`, `showScreen`, `pauseGame`,
+  `resumeGame`, `persist`, `update`, `aim`, `fit`. Nothing in the game uses
+  it.
 
 ## Fuseblock notes
 

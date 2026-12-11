@@ -165,7 +165,7 @@ extra care.
 | Crate Stack (`crate-stack`) | Time the drop | Juicy drops and wobble physics feel, themed towers, height milestones and skins | S |
 | Garden Snake (`garden-snake`) | Caterpillar munching leaves | Flag: snake classics. Animated caterpillar that grows into a butterfly, music layers. Rebuilt upright as one life per run: molts, a robin, a twig to pupate on, and you become what you eat; the Meadow collects ten (see 2a) | M |
 | Slice Master (`slice-master`) | Keep the knife airborne, slice fruit | Fruit splatter juice, knife skins, stages, sound design | S |
-| Air Hockey (`air-hockey`) | Best of 7 vs CPU | Table themes, puck trails and goal celebrations, CPU personalities, a tournament ladder | S |
+| Air Hockey (`air-hockey`) | Best of 7 vs CPU | Table themes, puck trails and goal celebrations, CPU personalities. Rebuilt upright as a league season of five rivals on their own tables, with curl and promotion through four tiers (see 2a) | S |
 | Hoops (`hoops`) | Flick to shoot | Court themes, crowd and swish sounds, challenges with stars, trick shots | S |
 | Salvo (`salvo`) | Fleet battle vs CPU | Flag: grid-battle classics. Animated sea and ships, shot effects, CPU personalities, campaign of admirals. Rebuilt upright as a ladder of five admirals with orders (see 2a) | M |
 
@@ -255,3 +255,4 @@ Or name a game to jump the queue. The long form, if you want to spell it out
 | Crate Stack (jumped the queue at the owner's request) | 2026-12-11 | #251 | 1.116.0 |
 | Brick Breaker (jumped the queue at the owner's request) | 2026-12-11 | #252 | 1.117.0 |
 | Fuseblock | 2026-12-11 | #255 | 1.120.0 |
+| Air Hockey (jumped the queue at the owner's request) | 2026-12-11 | #256 | 1.121.0 |
