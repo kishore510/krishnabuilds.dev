@@ -23,7 +23,7 @@ array is the source of truth. As of 1.79.0, by category, oldest first:
 - **Burrow Bash** (`games/burrow-bash/`, 2026-07-06): A whole day in a minute. Watch the soil, bonk what pops up, spare the hedgehog and fill your garden.
 - **Jungle Runner** (`games/jungle-runner/`, 2026-07-06): Run, jump, slide and swing through five jungles: ten trails to three-star, plus endless and daily runs.
 - **Koala Climb** (`games/koala-climb/`, 2026-07-06): Climb one old gum tree: swap sides, leap branches, munch leaves and meet its friends.
-- **Brick Breaker** (`games/brick-breaker/`, 2026-07-06): Clear every brick with a paddle and ball. 3 lives. Easy or Hard.
+- **Brick Breaker** (`games/brick-breaker/`, 2026-07-06): A festival night of firework crates. Light the fuses, pick a charm at the stall, and break twenty walls to the finale.
 - **Garden Snake** (`games/garden-snake/`, 2026-07-08): Hatch, munch and molt, dodge the robin, then pupate. What you eat decides which butterfly you become.
 - **Crate Stack** (`games/crate-stack/`, 2026-07-08): Stack the ship's cargo on the quay. Lean it, balance it, and build named shapes before the tower topples.
 - **Star Salvo** (`games/star-salvo/`, 2026-07-11): Brush past their shots to charge the salvo: four sectors, four bosses, one run.

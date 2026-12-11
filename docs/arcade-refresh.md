@@ -160,7 +160,7 @@ extra care.
 | --- | --- | --- | --- |
 | Lane Racer (`lane-racer`) | Traffic, fuel, oil | Track themes, car rig with lean and smoke, music that builds with speed, cups with stars, garage upgrades | M |
 | Regatta (`regatta`) | Buoy course, 3 courses | Water shader-style waves on canvas, wind you can read, more courses on a map, ghost of your best run | M |
-| Brick Breaker (`brick-breaker`) | Classic breakout | Flag: brick-breaker classics. Themed level packs, power-ups, impact juice, level map with stars | M |
+| Brick Breaker (`brick-breaker`) | Classic breakout | Flag: brick-breaker classics. Themed level packs, power-ups, impact juice. Rebuilt upright as one festival night of twenty walls: fuses that chain, a charm stall between walls (pick one of three), feats that unlock charms, an Encore night (see 2a) | M |
 | Burrow Bash (`burrow-bash`) | Whack the moles | Animated critters with personalities, combo and rhythm feel, garden themes, unlockable mallets | S |
 | Crate Stack (`crate-stack`) | Time the drop | Juicy drops and wobble physics feel, themed towers, height milestones and skins | S |
 | Garden Snake (`garden-snake`) | Caterpillar munching leaves | Flag: snake classics. Animated caterpillar that grows into a butterfly, music layers. Rebuilt upright as one life per run: molts, a robin, a twig to pupate on, and you become what you eat; the Meadow collects ten (see 2a) | M |
@@ -253,3 +253,4 @@ Or name a game to jump the queue. The long form, if you want to spell it out
 | Solitaire (jumped the queue at the owner's request) | 2026-12-11 | #249 | 1.114.0 |
 | Sudoku (jumped the queue at the owner's request) | 2026-12-11 | #250 | 1.115.0 |
 | Crate Stack (jumped the queue at the owner's request) | 2026-12-11 | #251 | 1.116.0 |
+| Brick Breaker (jumped the queue at the owner's request) | 2026-12-11 | #252 | 1.117.0 |
