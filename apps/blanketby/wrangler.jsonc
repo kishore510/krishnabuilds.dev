@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "krishnabuilds-blanketby",
+  "compatibility_date": "2026-12-12",
+  // Static assets only: every page is a plain file in dist/, so the Worker
+  // needs no code. Unknown paths get dist/404.html.
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  },
+  "routes": [{ "pattern": "blanketby.krishnabuilds.dev", "custom_domain": true }]
+}

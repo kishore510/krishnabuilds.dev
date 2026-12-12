@@ -1,0 +1,23 @@
+{
+  "name": "@krishnabuilds/blanketby",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Blanketby: animated bedtime stories for toddlers.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "lint": "eslint .",
+    "typecheck": "tsc",
+    "test": "vitest run",
+    "shots": "node scripts/shots.mjs"
+  },
+  "devDependencies": {
+    "@krishnabuilds/config": "workspace:*",
+    "@krishnabuilds/tokens": "workspace:*",
+    "@types/node": "24.19.2",
+    "eslint": "10.13.0",
+    "typescript": "6.0.3",
+    "vitest": "4.1.11",
+    "wrangler": "4.152.0"
+  }
+}

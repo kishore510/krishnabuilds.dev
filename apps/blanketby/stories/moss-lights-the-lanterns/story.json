@@ -1,0 +1,147 @@
+{
+  "id": "moss-lights-the-lanterns",
+  "title": "Moss Lights the Lanterns",
+  "description": "Moss the old tortoise walks slowly down Lantern Lane, lighting a lantern for each friend in Blanketby, until everyone is fast asleep.",
+  "refrain": "One more lantern, warm and bright.",
+  "status": "draft",
+  "scenes": [
+    {
+      "camera": [1200, 560, 0.55],
+      "set": { "moss": "start" },
+      "on": ["mill-turning", "smoke"],
+      "text": [
+        "The sun is going down over Blanketby.",
+        "It slips behind the patchwork hills, slow and orange and sleepy.",
+        "Up on the hill, the windmill turns. Round, and round, and round.",
+        "At the top of Lantern Lane, an old tortoise is waking up. This is Moss. Moss is the lamplighter.",
+        "Every evening, Moss lights the lanterns, so everyone in Blanketby can find their way to bed.",
+        "“Time to go,” says Moss. “Time to go.”"
+      ]
+    },
+    {
+      "camera": [470, 740, 1.15],
+      "set": { "moss": "lane" },
+      "on": ["sun-down"],
+      "text": [
+        "Moss picks up a long lighting pole, with a tiny warm flame at the top.",
+        "Then Moss walks down Lantern Lane. Step, and step, and step.",
+        "Moss is very slow. But that is all right. In Blanketby, nobody is ever in a hurry.",
+        "A little breeze blows through the hedges. Shhh, say the leaves. Shhh."
+      ]
+    },
+    {
+      "camera": [610, 760, 1.5],
+      "set": { "moss": "bridge" },
+      "on": ["lit-bridge", "dusk"],
+      "text": [
+        "Here is the Hush, the slow little river, with a round stone bridge on top.",
+        "And by the bridge, in the reeds, is Pip. Pip is a small duckling, the youngest in all of Blanketby.",
+        "“Hello, Moss!” says Pip. “Can I have one more splash?”",
+        "“One more splash,” says Moss. “One more.”",
+        "Splash! A very small splash.",
+        "Moss lifts the pole, and lights the lantern by the bridge.",
+        "One more lantern, warm and bright."
+      ]
+    },
+    {
+      "camera": [1130, 720, 1.3],
+      "set": { "moss": "bakery" },
+      "on": ["lit-bakery"],
+      "text": [
+        "Next is the bakery. The chimney puffs a soft grey cloud, and everything smells of warm oats.",
+        "Inside, Nell the dormouse is taking out the last tray of buns, ready for the morning.",
+        "Nell does a big, big yawn. Can you yawn like Nell?",
+        "Then Nell stretches up, up, up on tiptoe. “Goodnight, Moss,” says Nell.",
+        "Moss lifts the pole, and lights the lantern by the bakery door.",
+        "One more lantern, warm and bright."
+      ]
+    },
+    {
+      "camera": [1580, 720, 1.3],
+      "set": { "moss": "cottage" },
+      "on": ["lit-cottage", "night"],
+      "text": [
+        "Next is a round little cottage, with a round little window.",
+        "Inside, Granny Tuft the sheep sits in her rocking chair. She is knitting a blanket from her own soft wool.",
+        "“One, and two, and three,” she whispers, counting her stitches. “One, and two, and three.”",
+        "Rock, goes the chair. Rock, and rock.",
+        "Moss lifts the pole, and lights the lantern by Granny Tuft’s gate.",
+        "One more lantern, warm and bright."
+      ]
+    },
+    {
+      "camera": [1500, 520, 0.6],
+      "set": { "moss": "between" },
+      "on": ["mill-still", "moon", "stars"],
+      "off": ["mill-turning"],
+      "text": [
+        "Now the sky is turning plum, soft and dark.",
+        "Up on the hill, the windmill turns slower, and slower, and stops.",
+        "Over the hill comes the moon, round and quiet.",
+        "And here come the stars. One, and two, and three.",
+        "“Nearly there,” says Moss. “Nearly there.”"
+      ]
+    },
+    {
+      "camera": [560, 830, 2.2],
+      "on": ["pip-asleep"],
+      "text": [
+        "Down by the bridge, Pip has had one more splash, and one more paddle, and one more look at the moon.",
+        "Now Pip snuggles into a nest of reeds, and tucks in under a soft little wing.",
+        "The Hush goes shhh, shhh, under the bridge.",
+        "Pip is fast asleep."
+      ]
+    },
+    {
+      "camera": [1195, 700, 2.4],
+      "on": ["nell-asleep"],
+      "off": ["smoke"],
+      "text": [
+        "Above the bakery, Nell climbs into a teacup bed, and pulls up a blanket the size of a hanky.",
+        "One more yawn. A very small yawn.",
+        "Nell’s eyes close. Nell is fast asleep."
+      ]
+    },
+    {
+      "camera": [1640, 780, 2.2],
+      "on": ["tuft-asleep"],
+      "text": [
+        "In the round little cottage, the rocking chair rocks slower, and slower.",
+        "“One, and two,” whispers Granny Tuft, “and…”",
+        "Granny Tuft is fast asleep, under a blanket she made herself."
+      ]
+    },
+    {
+      "camera": [2010, 750, 1.5],
+      "set": { "moss": "end" },
+      "on": ["lit-end"],
+      "text": [
+        "At the very end of Lantern Lane, there is one lantern left. It is Moss’s own lantern.",
+        "Moss walks up to it, slow and steady. Step, and step.",
+        "Moss lifts the pole, one last time.",
+        "One more lantern, warm and bright."
+      ]
+    },
+    {
+      "camera": [2000, 790, 2.0],
+      "on": ["moss-asleep"],
+      "text": [
+        "Then Moss lays down the pole, and tucks into a cosy shell, right under the lantern’s glow.",
+        "“All done,” says Moss. “All done.”",
+        "Moss is fast asleep."
+      ]
+    },
+    {
+      "camera": [1250, 560, 0.55],
+      "on": ["low"],
+      "text": [
+        "Now all of Blanketby is quiet. The lanterns glow, soft and low, all the way down the lane.",
+        "Goodnight, Moss.",
+        "Goodnight, Nell.",
+        "Goodnight, Granny Tuft.",
+        "Goodnight, Pip.",
+        "Goodnight, Blanketby."
+      ]
+    }
+  ]
+}

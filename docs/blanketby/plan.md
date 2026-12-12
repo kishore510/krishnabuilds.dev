@@ -98,11 +98,32 @@ Every phase session reads this file first, then the root `CLAUDE.md`.
 
 | Phase | Status | PR |
 | --- | --- | --- |
-| 1. The app and the first story | Not started | |
+| 1. The app and the first story | Done | this PR |
 | 2. Narration | Not started | |
 | 3. The library and launch | Not started | |
 
 ## Notes for the next phase
+
+From phase 1 (2026-12-12):
+
+- The owner approved the cast in `docs/blanketby/design.md` (Moss, Nell,
+  Granny Tuft, Pip). The first story, Moss Lights the Lanterns
+  (`apps/blanketby/stories/moss-lights-the-lanterns/`, 12 scenes, about 600
+  words), is `"status": "draft"`: the owner still edits and approves its
+  text. Set it to `"approved"` once they have.
+- How the app works is in `apps/blanketby/CLAUDE.md`. Without narration the
+  parent reads aloud and taps Next; phase 2 makes the scenes follow the
+  audio, so it will need a scene start time per scene (from the narration
+  script) and an auto-advance mode beside the tap-through one.
+- Music is `src/music.js`; it already takes a pace from 0 to 1 and fades
+  out. Under narration it should duck a little (lower `level()`).
+- The screen is kept awake with the Wake Lock API while a story plays; the
+  screen-off mode in phase 2 is a black overlay over the page, not the
+  phone's own screen lock, which would stop the audio on some phones.
+- The Worker serves static assets only. `public/_headers` and a meta tag
+  keep every page `noindex`; remove both in phase 3.
+- The home page is a plain list for now; phase 3 replaces it with the
+  shelf.
 
 - The name was chosen on 2026-12-12. The owner checked that "Blanketby" is
   not in use elsewhere; it was picked over "Blanket Bay", which is a hotel.
