@@ -258,4 +258,4 @@ Or name a game to jump the queue. The long form, if you want to spell it out
 | Air Hockey (jumped the queue at the owner's request) | 2026-12-11 | #256 | 1.121.0 |
 | Chop Stall, was Slice Master (jumped the queue at the owner's request) | 2026-12-12 | #257 | 1.122.0 |
 | Slide (jumped the queue at the owner's request) | 2026-12-12 | #258 | 1.123.0 |
-| Inkgrid (jumped the queue at the owner's request) | 2026-12-12 | #TBD | 1.124.0 |
+| Inkgrid (jumped the queue at the owner's request) | 2026-12-12 | #259 | 1.124.0 |
