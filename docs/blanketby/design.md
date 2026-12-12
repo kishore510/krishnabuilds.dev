@@ -66,6 +66,16 @@ wishes them goodnight. Refrain: "One more lantern, warm and bright." It ends
 with Moss lighting the last lantern, tucking into their shell beneath it,
 and the series goodnight.
 
-Later stories (ideas only): Nell bakes the morning buns; Granny Tuft knits
-a blanket big enough for everyone; Pip counts the stars; soft rain on the
-Hush.
+## The series so far
+
+1. **Moss Lights the Lanterns** (phase 1). Refrain: "One more lantern, warm
+   and bright."
+2. **Nell Bakes the Morning Buns** (phase 3). Nell bakes a bun for each
+   friend, shaped like them, while the others get ready for bed; they cool on
+   the windowsill for the morning. Refrain: "Pat, and pat, and into the pan."
+3. **Granny Tuft's Big Blanket** (phase 3). Granny Tuft knits a square for
+   each friend, to make a blanket big enough for everyone; it only covers her
+   knees, until she sees the patchwork fields in the moonlight and Blanketby
+   has a blanket already. Refrain: "Square by square, and stitch by stitch."
+
+Later stories (ideas only): Pip counts the stars; soft rain on the Hush.

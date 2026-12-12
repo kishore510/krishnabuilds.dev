@@ -27,7 +27,7 @@ export default defineConfig(
   },
   {
     // Defined by core.js and music.js, which come first in the page.
-    files: ["src/player.js"],
+    files: ["src/player.js", "src/shelf.js"],
     languageOptions: { globals: { BlanketbyCore: "readonly", BlanketbyMusic: "readonly" } },
   },
   {

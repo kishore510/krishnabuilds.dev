@@ -76,4 +76,12 @@ export const apps: AppEntry[] = [
     status: "live",
     stack: ["HTML", "SVG", "Cloudflare"],
   },
+  {
+    name: "Blanketby",
+    blurb: "Gentle animated bedtime stories for toddlers, with soft music and a calm voice.",
+    url: "https://blanketby.krishnabuilds.dev",
+    group: "explore",
+    status: "live",
+    stack: ["HTML", "SVG", "Web Audio", "Cloudflare"],
+  },
 ];

@@ -6,11 +6,13 @@
 //   story.json  title, description, refrain, status and its scenes (below)
 //   world.svg   the whole picture, in world units; the camera moves over it
 //   world.css   what each scene's flags do to the picture
+//   cover.svg   a small picture for its book on the shelf
 //   narration/  optional: the recorded voice, one MP3 per scene, and
 //               narration.json (made by scripts/narrate.mjs, below)
 // A scene is { camera: [cx, cy, zoom], text: [...lines], on?, off?, set? }:
 // `on` and `off` add and remove flags (classes on the stage) and `set` sets
 // data- attributes; both carry on into later scenes until changed.
+// stories/shelf.json lists every story, in the order the shelf shows them.
 
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
@@ -159,18 +161,42 @@ export function loadStoryFile(id) {
 }
 
 /**
- * Every story in stories/, with its picture, styles and narration, if any.
- * @returns {{ story: Story, svg: string, css: string, narration: Narration | null }[]}
+ * Everything wrong with the shelf's order; empty when it lists each story once.
+ * @param {unknown} shelf what stories/shelf.json holds
+ * @param {string[]} folders the story folders
+ * @returns {string[]}
+ */
+export function checkShelf(shelf, folders) {
+  if (!Array.isArray(shelf) || !shelf.every((id) => typeof id === "string")) return ["shelf.json must be a list of story ids"];
+  /** @type {string[]} */
+  const problems = [];
+  const seen = new Set();
+  for (const id of shelf) {
+    if (seen.has(id)) problems.push(`${id} is on the shelf twice`);
+    seen.add(id);
+    if (!folders.includes(id)) problems.push(`${id} is on the shelf but not in stories/`);
+  }
+  for (const f of folders) if (!seen.has(f)) problems.push(`${f} is in stories/ but not on the shelf`);
+  return problems;
+}
+
+/**
+ * Every story in stories/, in shelf order, with its picture, styles, cover
+ * and narration, if any.
+ * @returns {{ story: Story, svg: string, css: string, cover: string, narration: Narration | null }[]}
  */
 export function loadStories() {
   const dir = `${APP_DIR}stories/`;
-  return readdirSync(dir, { withFileTypes: true })
+  const folders = readdirSync(dir, { withFileTypes: true })
     .filter((d) => d.isDirectory())
-    .map((d) => d.name)
-    .sort()
+    .map((d) => d.name);
+  const shelf = JSON.parse(readFileSync(`${dir}shelf.json`, "utf8"));
+  const wrong = checkShelf(shelf, folders);
+  if (wrong.length) throw new Error(`stories/shelf.json has problems:\n- ${wrong.join("\n- ")}`);
+  return /** @type {string[]} */ (shelf)
     .map((name) => {
       const at = `${dir}${name}/`;
-      for (const file of ["story.json", "world.svg", "world.css"]) {
+      for (const file of ["story.json", "world.svg", "world.css", "cover.svg"]) {
         if (!existsSync(at + file)) throw new Error(`stories/${name}/${file} is missing`);
       }
       const story = loadStoryFile(name);
@@ -186,6 +212,12 @@ export function loadStories() {
           );
         }
       }
-      return { story, svg: readFileSync(`${at}world.svg`, "utf8"), css: readFileSync(`${at}world.css`, "utf8"), narration };
+      return {
+        story,
+        svg: readFileSync(`${at}world.svg`, "utf8"),
+        css: readFileSync(`${at}world.css`, "utf8"),
+        cover: readFileSync(`${at}cover.svg`, "utf8"),
+        narration,
+      };
     });
 }

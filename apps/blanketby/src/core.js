@@ -94,5 +94,35 @@ var BlanketbyCore = (function () {
     return prefs;
   }
 
-  return { sceneState: sceneState, slowness: slowness, sceneGap: sceneGap, cameraTransform: cameraTransform, nextTimer: nextTimer, timerLabel: timerLabel, readPrefs: readPrefs, TIMERS: TIMERS };
+  /**
+   * The story the parent last played, from localStorage ("blanketby-last"):
+   * which story, the scene they got to, whether they were listening and
+   * whether it reached goodnight. Null when nothing usable is saved.
+   * @param {string | null} raw
+   * @returns {{ id: string, scene: number, listen: boolean, done: boolean } | null}
+   */
+  function readLast(raw) {
+    try {
+      var saved = JSON.parse(raw || "null");
+      if (!saved || typeof saved.id !== "string" || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(saved.id)) return null;
+      var scene = Number.isInteger(saved.scene) && saved.scene >= 0 ? saved.scene : 0;
+      return { id: saved.id, scene: scene, listen: saved.listen === true, done: saved.done === true };
+    } catch {
+      return null;
+    }
+  }
+
+  /**
+   * The scene to carry on from in story `id` of n scenes, or 0 to start at
+   * the beginning: only a story left part way through is picked up again.
+   * @param {{ id: string, scene: number, done: boolean } | null} last
+   * @param {string} id
+   * @param {number} n
+   */
+  function resumeAt(last, id, n) {
+    if (!last || last.id !== id || last.done) return 0;
+    return last.scene > 0 && last.scene < n ? last.scene : 0;
+  }
+
+  return { readLast: readLast, resumeAt: resumeAt, sceneState: sceneState, slowness: slowness, sceneGap: sceneGap, cameraTransform: cameraTransform, nextTimer: nextTimer, timerLabel: timerLabel, readPrefs: readPrefs, TIMERS: TIMERS };
 })();

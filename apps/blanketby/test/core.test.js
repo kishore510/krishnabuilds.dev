@@ -73,3 +73,32 @@ describe("readPrefs", () => {
     expect(Core.readPrefs('{"music":false,"timer":20}')).toEqual({ music: false, timer: 20 });
   });
 });
+
+describe("readLast", () => {
+  it("reads the last story, its scene and how it was played", () => {
+    expect(Core.readLast('{"id":"moss-lights-the-lanterns","scene":4,"listen":true}')).toEqual({ id: "moss-lights-the-lanterns", scene: 4, listen: true, done: false });
+    expect(Core.readLast('{"id":"pip","scene":2,"done":true}')).toEqual({ id: "pip", scene: 2, listen: false, done: true });
+  });
+
+  it("ignores anything broken", () => {
+    expect(Core.readLast(null)).toBeNull();
+    expect(Core.readLast("not json")).toBeNull();
+    expect(Core.readLast('{"id":"../x"}')).toBeNull();
+    expect(Core.readLast('{"id":"pip","scene":-3}')).toEqual({ id: "pip", scene: 0, listen: false, done: false });
+    expect(Core.readLast('{"id":"pip","scene":1.5}')?.scene).toBe(0);
+  });
+});
+
+describe("resumeAt", () => {
+  const last = { id: "pip", scene: 5, listen: false, done: false };
+  it("carries on from the scene a story was left at", () => {
+    expect(Core.resumeAt(last, "pip", 12)).toBe(5);
+  });
+
+  it("starts again after goodnight, for another story, or out of range", () => {
+    expect(Core.resumeAt({ ...last, done: true }, "pip", 12)).toBe(0);
+    expect(Core.resumeAt(last, "nell", 12)).toBe(0);
+    expect(Core.resumeAt(last, "pip", 5)).toBe(0);
+    expect(Core.resumeAt(null, "pip", 12)).toBe(0);
+  });
+});

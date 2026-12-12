@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" aria-hidden="true">
+  <!-- Nell Bakes the Morning Buns: warm buns on a tray, with a curl of steam -->
+  <rect width="120" height="120" rx="16" fill="#4a2c38"/>
+  <rect x="14" y="70" width="92" height="40" rx="6" fill="#6a4434"/>
+  <rect x="20" y="64" width="80" height="8" rx="3" fill="#8a8078"/>
+  <ellipse cx="38" cy="56" rx="14" ry="10" fill="#d8a460"/>
+  <circle cx="32" cy="48" r="5" fill="#e6c08a"/><circle cx="38" cy="46" r="5" fill="#e6c08a"/><circle cx="44" cy="48" r="5" fill="#e6c08a"/>
+  <ellipse cx="62" cy="58" rx="10" ry="8" fill="#d8a460"/>
+  <ellipse cx="84" cy="56" rx="14" ry="10" fill="#d8a460"/>
+  <path d="M76 50L92 62M84 46L96 56M72 56L84 66" stroke="#b07a44" stroke-width="2"/>
+  <path d="M60 40q-8 -8 0 -16t0 -16" fill="none" stroke="#b8a498" stroke-width="3" stroke-linecap="round" stroke-opacity="0.6"/>
+</svg>

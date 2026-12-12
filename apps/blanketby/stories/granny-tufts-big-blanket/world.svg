@@ -1,0 +1,306 @@
+<!-- Granny Tuft’s Big Blanket. Blanketby at dusk: the whole village as one picture, in world units
+     (x -600..3000, y -600..1500; Lantern Lane runs along y 880).
+     The player moves a camera over it and switches the classes in world.css.
+     Layers, back to front: sky, hills, village, shade (night), lights. -->
+<defs>
+  <linearGradient id="bb-dusk" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#3a2440"/>
+    <stop offset="0.55" stop-color="#7a4252"/>
+    <stop offset="0.8" stop-color="#b8704e"/>
+  </linearGradient>
+  <linearGradient id="bb-night" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#140c18"/>
+    <stop offset="0.8" stop-color="#2e1c30"/>
+  </linearGradient>
+  <radialGradient id="bb-glow">
+    <stop offset="0" stop-color="#f2b866" stop-opacity="0.75"/>
+    <stop offset="0.35" stop-color="#d88a48" stop-opacity="0.3"/>
+    <stop offset="1" stop-color="#d88a48" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="bb-moonglow">
+    <stop offset="0" stop-color="#e8d2a8" stop-opacity="0.35"/>
+    <stop offset="1" stop-color="#e8d2a8" stop-opacity="0"/>
+  </radialGradient>
+  <!-- The patchwork: four fields and their hedge stitches, repeated. -->
+  <pattern id="bb-patch" width="160" height="160" patternUnits="userSpaceOnUse" patternTransform="rotate(-8) skewX(-12)">
+    <rect width="80" height="80" fill="#5f6a40"/>
+    <rect x="80" width="80" height="80" fill="#7a6440"/>
+    <rect y="80" width="80" height="80" fill="#80564a"/>
+    <rect x="80" y="80" width="80" height="80" fill="#55603f"/>
+    <path d="M0 0H160M0 80H160M0 0V160M80 0V160" stroke="#d6b486" stroke-opacity="0.45" stroke-width="3" stroke-dasharray="7 7" fill="none"/>
+  </pattern>
+  <pattern id="bb-patch2" width="200" height="200" patternUnits="userSpaceOnUse" patternTransform="rotate(6) skewX(10)">
+    <rect width="100" height="100" fill="#6a5a3a"/>
+    <rect x="100" width="100" height="100" fill="#4f5a3c"/>
+    <rect y="100" width="100" height="100" fill="#5c6a44"/>
+    <rect x="100" y="100" width="100" height="100" fill="#74503f"/>
+    <path d="M0 0H200M0 100H200M0 0V200M100 0V200" stroke="#d6b486" stroke-opacity="0.4" stroke-width="3" stroke-dasharray="7 7" fill="none"/>
+  </pattern>
+</defs>
+
+<!-- Sky -->
+<rect x="-600" y="-600" width="3600" height="2100" fill="url(#bb-dusk)"/>
+<rect class="sky-night" x="-600" y="-600" width="3600" height="2100" fill="url(#bb-night)"/>
+<g class="sun"><circle cx="760" cy="640" r="110" fill="url(#bb-glow)"/><circle cx="760" cy="640" r="58" fill="#e09a52"/></g>
+
+<!-- Far hill and the windmill -->
+<path d="M-600 700C0 560 500 600 900 640C1300 680 1600 520 2000 540C2400 560 2700 640 3000 620V1500H-600Z" fill="#4a3342"/>
+<g class="windmill" transform="translate(1950 545)">
+  <path d="M-26 0L-16 -120H16L26 0Z" fill="#5c4446"/>
+  <path d="M-22 -120L0 -146L22 -120Z" fill="#6e4a44"/>
+  <rect x="-7" y="-30" width="14" height="30" rx="7" fill="#2e2028"/>
+  <g transform="translate(0 -122)">
+    <g class="sails" data-stop-on="mill-still">
+      <g fill="#c9a87c" fill-opacity="0.85" stroke="#6e4a44" stroke-width="3">
+        <path d="M-6 -6L-14 -96L10 -96L6 -6Z"/>
+        <path d="M-6 -6L-14 -96L10 -96L6 -6Z" transform="rotate(90)"/>
+        <path d="M-6 -6L-14 -96L10 -96L6 -6Z" transform="rotate(180)"/>
+        <path d="M-6 -6L-14 -96L10 -96L6 -6Z" transform="rotate(270)"/>
+      </g>
+      <circle r="9" fill="#6e4a44"/>
+    </g>
+  </g>
+</g>
+
+<!-- The patchwork hills -->
+<path d="M-600 760C-100 640 500 650 1000 720C1300 760 1400 760 1700 700C2000 640 2500 640 3000 690V1500H-600Z" fill="url(#bb-patch2)"/>
+<path d="M-600 800C0 720 600 760 1200 800C1700 830 2200 760 3000 780V1500H-600Z" fill="url(#bb-patch)"/>
+<path d="M-600 760C-100 640 500 650 1000 720C1300 760 1400 760 1700 700C2000 640 2500 640 3000 690" fill="none" stroke="#3c2a36" stroke-opacity="0.5" stroke-width="6"/>
+
+<!-- The Hush, coming down from the hills -->
+<path d="M640 760C620 800 690 830 660 870C640 910 600 960 560 1500H800C780 980 740 920 730 870C720 820 690 800 700 760Z" fill="#4c4458"/>
+<g class="ripples" fill="none" stroke="#9a8aa0" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round">
+  <path d="M640 940q15 -6 30 0t30 0"/>
+  <path d="M620 1010q15 -6 30 0t30 0t30 0"/>
+  <path d="M600 1090q15 -6 30 0t30 0t30 0"/>
+</g>
+
+<!-- The meadow and Lantern Lane -->
+<path d="M-600 860H560C600 900 720 900 760 860H3000V1500H760C740 1000 700 940 700 905L620 905C600 940 580 1000 560 1500H-600Z" fill="#3b4130"/>
+<rect x="-600" y="860" width="3600" height="44" fill="#7c6452"/>
+<path d="M-600 882H3000" stroke="#9a806a" stroke-width="5" stroke-dasharray="14 22" stroke-linecap="round"/>
+<g fill="#4a5038">
+  <ellipse cx="80" cy="860" rx="70" ry="26"/>
+  <ellipse cx="300" cy="858" rx="50" ry="20"/>
+  <ellipse cx="860" cy="860" rx="60" ry="22"/>
+  <ellipse cx="1420" cy="860" rx="40" ry="16"/>
+  <ellipse cx="1880" cy="860" rx="80" ry="24"/>
+  <ellipse cx="2300" cy="860" rx="70" ry="24"/>
+</g>
+
+
+<!-- The front meadow: tufts, a few sleepy flowers and a stitched hedge -->
+<g class="meadow">
+  <g fill="#454c36">
+    <path d="M-300 990q20 -40 40 0q20 -50 40 0Z"/><path d="M180 1010q20 -40 40 0q20 -50 40 0Z"/><path d="M900 980q20 -40 40 0q20 -50 40 0Z"/>
+    <path d="M1300 1000q20 -40 40 0q20 -50 40 0Z"/><path d="M1760 985q20 -40 40 0q20 -50 40 0Z"/><path d="M2260 1005q20 -40 40 0q20 -50 40 0Z"/>
+  </g>
+  <g fill="#b8806a" fill-opacity="0.7">
+    <circle cx="90" cy="960" r="6"/><circle cx="420" cy="990" r="5"/><circle cx="1000" cy="960" r="6"/><circle cx="1180" cy="1000" r="5"/>
+    <circle cx="1480" cy="970" r="6"/><circle cx="1900" cy="960" r="5"/><circle cx="2120" cy="995" r="6"/><circle cx="2500" cy="970" r="5"/>
+  </g>
+  <g fill="#c9a86a" fill-opacity="0.6">
+    <circle cx="260" cy="950" r="5"/><circle cx="1080" cy="945" r="4"/><circle cx="1640" cy="1000" r="5"/><circle cx="2000" cy="950" r="4"/>
+  </g>
+  <path d="M-600 1120C-300 1060 0 1100 300 1080C500 1066 560 1100 560 1100M780 1100C900 1060 1300 1090 1700 1070C2100 1050 2500 1100 3000 1070V1500H780ZM-600 1120V1500H560V1100Z" fill="#30362a"/>
+  <path d="M-600 1120C-300 1060 0 1100 300 1080C500 1066 540 1090 560 1100M780 1100C900 1060 1300 1090 1700 1070C2100 1050 2500 1100 3000 1070" fill="none" stroke="#6a6a48" stroke-opacity="0.6" stroke-width="4" stroke-dasharray="9 9"/>
+</g>
+
+<!-- The round stone bridge -->
+<g class="bridge">
+  <path d="M550 904C560 846 760 846 770 904Z" fill="#6a5a56"/>
+  <path d="M600 904C610 872 710 872 720 904Z" fill="#2a2230"/>
+  <path d="M548 860C580 820 740 820 772 860" fill="none" stroke="#857068" stroke-width="12" stroke-linecap="round"/>
+  <g stroke="#4e423e" stroke-width="2" fill="none">
+    <path d="M580 846V858M620 836V848M660 832V844M700 836V848M740 846V858"/>
+  </g>
+</g>
+
+<!-- The top of Lantern Lane: Moss's little gate -->
+<g transform="translate(140 860)" fill="none" stroke="#5c4840" stroke-width="6" stroke-linecap="round">
+  <path d="M-40 0V-60M40 0V-60M-40 -44H40M-40 -18H40"/>
+</g>
+
+<!-- The bakery -->
+<g class="bakery">
+  <rect x="1236" y="560" width="36" height="70" fill="#5a3c36"/>
+  <rect x="1060" y="640" width="270" height="222" fill="#8a6650"/>
+  <path d="M1040 650L1195 556L1350 650Z" fill="#6a3e3a"/>
+  <path d="M1040 650L1195 556L1350 650" fill="none" stroke="#4e2c2c" stroke-width="8" stroke-linejoin="round"/>
+  <rect x="1078" y="772" width="54" height="90" rx="27" fill="#4a3028"/>
+  <circle cx="1120" cy="820" r="4" fill="#c89a5a"/>
+  <rect x="1146" y="748" width="154" height="104" rx="10" fill="#4a3028"/>
+  <circle cx="1195" cy="690" r="44" fill="#4a3028"/>
+  <path d="M1156 742H1290" stroke="#6a3e3a" stroke-width="10" stroke-linecap="round"/>
+</g>
+
+<!-- The round little cottage -->
+<g class="cottage">
+  <path d="M1520 862V720C1520 660 1760 660 1760 720V862Z" fill="#7a6a58"/>
+  <path d="M1500 730C1500 590 1780 590 1780 730C1720 700 1560 700 1500 730Z" fill="#8a6c42"/>
+  <path d="M1530 690C1580 670 1700 670 1750 690M1520 714C1590 692 1690 692 1760 714" fill="none" stroke="#6c5032" stroke-width="5"/>
+  <circle cx="1640" cy="786" r="60" fill="#4a3a32"/>
+  <rect x="1532" y="790" width="42" height="72" rx="21" fill="#4a3a32"/>
+  <path d="M1452 862V830M1480 862V826M1508 862V830M1446 840H1516" stroke="#5c4840" stroke-width="5" stroke-linecap="round"/>
+</g>
+
+<!-- Lantern posts -->
+<g fill="#3a2e2c">
+  <g transform="translate(600 860)"><rect x="-4" y="-130" width="8" height="130"/><rect x="-16" y="-158" width="32" height="34" rx="6"/></g>
+  <g transform="translate(1000 860)"><rect x="-4" y="-130" width="8" height="130"/><rect x="-16" y="-158" width="32" height="34" rx="6"/></g>
+  <g transform="translate(1420 860)"><rect x="-4" y="-130" width="8" height="130"/><rect x="-16" y="-158" width="32" height="34" rx="6"/></g>
+  <g transform="translate(2060 860)"><rect x="-4" y="-130" width="8" height="130"/><rect x="-16" y="-158" width="32" height="34" rx="6"/></g>
+</g>
+
+<!-- Pip, in a nest of reeds by the bridge -->
+<g class="pip" transform="translate(520 912)">
+  <g class="reeds" stroke="#6a7448" stroke-width="5" stroke-linecap="round" fill="none">
+    <path d="M-50 0Q-56 -50 -46 -80"/><path d="M-40 0Q-34 -40 -50 -66"/><path d="M46 0Q52 -46 40 -74"/><path d="M54 0Q60 -34 66 -58"/>
+  </g>
+  <ellipse cx="0" cy="-2" rx="52" ry="16" fill="#6a5434"/>
+  <g class="pip-body">
+    <ellipse cx="0" cy="-24" rx="30" ry="22" fill="#d6ac58"/>
+    <path d="M-20 -28Q-4 -40 14 -26Q0 -14 -20 -28Z" fill="#b88c44"/>
+    <path d="M-30 -30L-42 -40L-34 -22Z" fill="#d6ac58"/>
+  </g>
+  <g class="pip-head">
+    <circle cx="22" cy="-50" r="16" fill="#d6ac58"/>
+    <path d="M36 -50L50 -46L36 -42Z" fill="#b8703c"/>
+    <circle class="eye-open" cx="26" cy="-54" r="3" fill="#2a1c1c"/>
+    <path class="eye-shut" d="M22 -53q4 4 8 0" stroke="#2a1c1c" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  </g>
+  <ellipse cx="0" cy="2" rx="54" ry="10" fill="#5a4428"/>
+</g>
+
+<!-- Moss, the old tortoise lamplighter (feet at 0,0, facing right) -->
+<g class="moss-spot">
+  <g class="moss">
+    <g fill="#7c8452">
+      <rect x="-48" y="-18" width="20" height="22" rx="9"/>
+      <rect x="-12" y="-18" width="20" height="22" rx="9"/>
+      <rect x="22" y="-18" width="20" height="22" rx="9"/>
+    </g>
+    <g class="moss-head">
+      <path d="M40 -26Q60 -30 66 -44" stroke="#7c8452" stroke-width="18" stroke-linecap="round" fill="none"/>
+      <circle cx="70" cy="-52" r="20" fill="#8a9058"/>
+      <circle cx="80" cy="-46" r="5" fill="#a86a5a" fill-opacity="0.5"/>
+      <circle class="eye-open" cx="76" cy="-56" r="3.2" fill="#2a1c1c"/>
+      <path class="eye-shut" d="M72 -56q4 4 8 0" stroke="#2a1c1c" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    </g>
+    <path d="M-64 -14C-64 -80 56 -80 56 -14Z" fill="#5a663a"/>
+    <path d="M-36 -18L-30 -50L-6 -60L18 -50L26 -18M-6 -60V-74M-30 -50L-50 -46M18 -50L40 -46" fill="none" stroke="#8a9a5a" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="-68" y="-20" width="128" height="10" rx="5" fill="#6e7a46"/>
+    <g class="pole">
+      <path d="M44 -20L92 -190" stroke="#6b4a30" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="93" cy="-200" r="30" fill="url(#bb-glow)"/>
+      <path class="flame" d="M93 -214Q102 -200 93 -192Q84 -200 93 -214Z" fill="#f0b464"/>
+    </g>
+    <path class="pole-down" d="M-90 -2H70" stroke="#6b4a30" stroke-width="6" stroke-linecap="round"/>
+  </g>
+</g>
+
+<!-- Night: everything above is dimmed by this -->
+<rect class="shade" x="-600" y="-600" width="3600" height="2100" fill="#140a16"/>
+
+<!-- Lights: the moon, the stars, the windows and the lanterns -->
+<g class="moon">
+  <circle cx="1320" cy="300" r="150" fill="url(#bb-moonglow)"/>
+  <circle cx="1320" cy="300" r="56" fill="#dcc79c"/>
+  <circle cx="1300" cy="286" r="10" fill="#c9b288"/><circle cx="1340" cy="316" r="7" fill="#c9b288"/>
+</g>
+<g class="stars" fill="#e2cfa6">
+  <circle cx="1100" cy="180" r="4"/><circle cx="1500" cy="140" r="3"/><circle cx="1700" cy="260" r="4"/>
+  <circle cx="900" cy="300" r="3"/><circle cx="1960" cy="160" r="3.5"/><circle cx="2200" cy="300" r="3"/>
+  <circle cx="700" cy="200" r="3.5"/><circle cx="1240" cy="80" r="3"/><circle cx="2400" cy="200" r="4"/>
+  <circle cx="500" cy="320" r="3"/><circle cx="1820" cy="400" r="3"/><circle cx="1050" cy="420" r="3"/>
+  <circle cx="300" cy="180" r="3.5"/><circle cx="2600" cy="380" r="3"/><circle cx="1600" cy="420" r="2.5"/>
+</g>
+
+<g class="smoke" fill="#b8a498">
+  <circle cx="1254" cy="540" r="14"/><circle cx="1254" cy="540" r="18"/><circle cx="1254" cy="540" r="22"/>
+</g>
+
+<!-- The bakery shop window: Nell with the last tray of buns -->
+<g class="window shop">
+  <rect x="1152" y="754" width="142" height="92" rx="7" fill="#c88a4e"/>
+  <g class="nell">
+    <g transform="translate(1230 846)">
+      <path d="M34 -10Q60 -20 56 -50Q52 -64 40 -56" stroke="#8a5a3a" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <ellipse cx="0" cy="-30" rx="28" ry="30" fill="#9a6a44"/>
+      <ellipse cx="0" cy="-24" rx="16" ry="20" fill="#c8a07a"/>
+      <circle cx="-18" cy="-74" r="13" fill="#9a6a44"/><circle cx="-18" cy="-74" r="7" fill="#b8807a"/>
+      <circle cx="18" cy="-74" r="13" fill="#9a6a44"/><circle cx="18" cy="-74" r="7" fill="#b8807a"/>
+      <circle cx="0" cy="-60" r="22" fill="#9a6a44"/>
+      <circle class="eye-open" cx="-8" cy="-62" r="3" fill="#2a1c1c"/><circle class="eye-open" cx="8" cy="-62" r="3" fill="#2a1c1c"/>
+      <ellipse class="yawn" cx="0" cy="-50" rx="5" ry="2" fill="#4a2a2a"/>
+      <circle cx="0" cy="-54" r="3" fill="#5a3a3a"/>
+    </g>
+  </g>
+  <rect x="1152" y="822" width="142" height="24" fill="#6a4434"/>
+  <rect x="1158" y="816" width="64" height="8" rx="3" fill="#8a8078"/>
+  <g fill="#d8a460"><circle cx="1170" cy="812" r="7"/><circle cx="1188" cy="812" r="7"/><circle cx="1206" cy="812" r="7"/></g>
+</g>
+
+<!-- Upstairs at the bakery: Nell's teacup bed -->
+<g class="window upstairs">
+  <circle cx="1195" cy="690" r="38" fill="#b07a48"/>
+  <g class="nell-bed">
+    <circle cx="1182" cy="684" r="8" fill="#9a6a44"/><circle cx="1208" cy="684" r="8" fill="#9a6a44"/>
+    <circle cx="1195" cy="696" r="14" fill="#9a6a44"/>
+    <path d="M1188 696q3 3 6 0M1196 696q3 3 6 0" stroke="#2a1c1c" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M1168 700H1222V708Q1222 726 1195 726Q1168 726 1168 708Z" fill="#cdb898"/>
+    <path d="M1172 702H1218" stroke="#a8604a" stroke-width="5" stroke-dasharray="5 4"/>
+    <path d="M1222 706q12 0 10 10q-2 6 -12 6" stroke="#cdb898" stroke-width="4" fill="none"/>
+  </g>
+</g>
+
+<!-- The cottage window: Granny Tuft knitting in her rocking chair -->
+<g class="window round">
+  <circle cx="1640" cy="786" r="54" fill="#c08850"/>
+  <g transform="translate(1640 836)">
+    <g class="rocker" data-stop-on="tuft-asleep">
+      <path d="M-44 0Q0 10 44 0" stroke="#5a3a2a" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M-30 -2V-80" stroke="#5a3a2a" stroke-width="6" stroke-linecap="round"/>
+      <g fill="#e4d6bc">
+        <circle cx="-16" cy="-34" r="16"/><circle cx="8" cy="-32" r="16"/><circle cx="-6" cy="-50" r="16"/><circle cx="14" cy="-50" r="13"/><circle cx="-20" cy="-56" r="12"/>
+      </g>
+      <g class="tuft-head" transform="translate(6 -66)">
+        <ellipse cx="-14" cy="-2" rx="8" ry="5" fill="#4a3a3a"/><ellipse cx="14" cy="-2" rx="8" ry="5" fill="#4a3a3a"/>
+        <circle cx="0" cy="-12" r="10" fill="#e4d6bc"/>
+        <ellipse cx="0" cy="2" rx="11" ry="13" fill="#4a3a3a"/>
+        <circle class="eye-open" cx="-4" cy="0" r="2" fill="#e4d6bc"/><circle class="eye-open" cx="4" cy="0" r="2" fill="#e4d6bc"/>
+        <path class="eye-shut" d="M-7 0q3 3 6 0M1 0q3 3 6 0" stroke="#e4d6bc" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+        <circle cx="-4" cy="0" r="4.5" fill="none" stroke="#c8a060" stroke-width="1.4"/><circle cx="4" cy="0" r="4.5" fill="none" stroke="#c8a060" stroke-width="1.4"/>
+      </g>
+      <!-- The square on the needles: its wool changes with each friend -->
+      <g class="knitting">
+        <path d="M-14 -30L22 -42M-4 -24L26 -30" stroke="#a89a8a" stroke-width="2.5" stroke-linecap="round"/>
+        <path class="square" d="M-6 -30H22V-8H-6Z" fill="#8a5a5a"/>
+        <path d="M-6 -24H22M-6 -18H22M-6 -12H22" stroke="#2a1c1c" stroke-opacity="0.18" stroke-width="1.5" stroke-dasharray="2 2"/>
+      </g>
+      <!-- The four squares, stitched together: just big enough for a sheep's knees -->
+      <g class="patchwork">
+        <path d="M-34 -40H0V-22H-34Z" fill="#6a7448"/><path d="M0 -40H34V-22H0Z" fill="#c89a5a"/>
+        <path d="M-34 -22H0V-4H-34Z" fill="#5a663a"/><path d="M0 -22H34V-4H0Z" fill="#7a4a62"/>
+        <path d="M-34 -22H34M0 -40V-4" stroke="#e4d6bc" stroke-opacity="0.7" stroke-width="2.5" stroke-dasharray="3 3"/>
+      </g>
+    </g>
+  </g>
+</g>
+
+<!-- Under the round window: a sill, where the finished squares pile up -->
+<rect x="1588" y="840" width="104" height="8" rx="3" fill="#5a4838"/>
+<g class="sill-squares">
+  <rect class="done done-green" x="1600" y="832" width="24" height="8" rx="2" fill="#6a7448"/>
+  <rect class="done done-oat" x="1628" y="832" width="24" height="8" rx="2" fill="#c89a5a"/>
+  <rect class="done done-moss" x="1656" y="832" width="24" height="8" rx="2" fill="#5a663a"/>
+</g>
+
+<!-- Moonlight on the patchwork hills -->
+<path class="moonlit" d="M-600 760C-100 640 500 650 1000 720C1300 760 1400 760 1700 700C2000 640 2500 640 3000 690V860H-600Z" fill="#e8d2a8"/>
+
+<!-- Lantern flames: lit one by one -->
+<g class="lantern bridge-lamp" transform="translate(600 719)"><circle r="120" fill="url(#bb-glow)"/><rect x="-11" y="-12" width="22" height="24" rx="4" fill="#f0b464"/></g>
+<g class="lantern bakery-lamp" transform="translate(1000 719)"><circle r="120" fill="url(#bb-glow)"/><rect x="-11" y="-12" width="22" height="24" rx="4" fill="#f0b464"/></g>
+<g class="lantern cottage-lamp" transform="translate(1420 719)"><circle r="120" fill="url(#bb-glow)"/><rect x="-11" y="-12" width="22" height="24" rx="4" fill="#f0b464"/></g>
+<g class="lantern end-lamp" transform="translate(2060 719)"><circle r="120" fill="url(#bb-glow)"/><rect x="-11" y="-12" width="22" height="24" rx="4" fill="#f0b464"/></g>

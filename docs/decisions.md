@@ -863,3 +863,15 @@ classes, so all motion is plain CSS that the player slows down as the story
 goes on. The site is a Worker with static assets only, as there is nothing
 to compute on the server.
 
+
+## 2026-12-12 — Blanketby: the shelf remembers only the last story
+
+Blanketby's home page is a shelf of stories, and it picks up where the parent
+left off: the story last played goes first, and a story left part way through
+offers to carry on from that scene. All it keeps is one small entry in
+`localStorage` (`blanketby-last`: the story, the scene, whether it was read or
+listened to, and whether it reached goodnight), on the device only. No list of
+stories read, no play counts, nothing sent anywhere. Each new story copies the
+village picture and changes only what its story needs, rather than sharing one
+village file: a story stays one folder that can be drawn and checked on its
+own.
