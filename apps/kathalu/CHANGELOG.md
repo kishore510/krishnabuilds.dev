@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0 (2026-12-12): the third story
+
+- Isuka Goollu (The Sand Houses): two boyhood friends by the sea, one rich and proud, one poor and kind, and the cyclone that flattens both their houses. Eight painted scenes and a 3½-minute narration in Telugu (ElevenLabs, voice "Nalini"), with lightning in the storm.
+
 ## 0.2.0 (2026-12-12): the second story
 
 - Chintachettu Deyyam (The Ghost in the Tamarind Tree): a wailing ghost in the village tamarind tree, a sorcerer selling amulets, and a girl with a clay lamp who goes to look. Eight painted scenes and a 3-minute narration in Telugu (ElevenLabs, voice "Nalini").
