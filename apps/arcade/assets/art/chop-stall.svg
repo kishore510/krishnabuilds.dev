@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 92" width="240" height="92">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22185a"/>
+      <stop offset="0.55" stop-color="#5a2a78"/>
+      <stop offset="1" stop-color="#ff6b4a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffc870" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffc870" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="bulbs" width="20" height="92" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="9" r="2" fill="#ffd24a" fill-opacity="0.45"/>
+    </pattern>
+  </defs>
+  <rect width="240" height="92" fill="url(#bg)"/>
+  <rect width="240" height="92" fill="url(#bulbs)"/>
+  <path d="M0 6Q120 18 240 6" stroke="#2a0f2c" stroke-opacity="0.5" fill="none"/>
+  <circle cx="120" cy="58" r="54" fill="url(#glow)"/>
+  <!-- the counter -->
+  <rect x="0" y="82" width="240" height="10" fill="#a8622e"/>
+  <rect x="0" y="80" width="240" height="3" fill="#2a0f2c"/>
+  <!-- an order ticket on the left edge -->
+  <g transform="rotate(-6 34 48)">
+    <rect x="12" y="30" width="44" height="40" rx="4" fill="#2a0f2c"/>
+    <rect x="12" y="27" width="44" height="40" rx="4" fill="#fffaf0" stroke="#2a0f2c" stroke-width="2"/>
+    <circle cx="22" cy="40" r="5" fill="#e8322f" stroke="#2a0f2c" stroke-width="1.5"/>
+    <rect x="31" y="36" width="20" height="8" rx="2" fill="#9be15d" stroke="#2a0f2c" stroke-width="1.5"/>
+    <circle cx="22" cy="55" r="5" fill="#b2457a" stroke="#2a0f2c" stroke-width="1.5"/>
+    <rect x="31" y="51" width="20" height="8" rx="2" fill="#ff9ad0" stroke="#2a0f2c" stroke-width="1.5"/>
+  </g>
+  <!-- the knife's trail -->
+  <path d="M66 78L178 34" stroke="#96e6ff" stroke-opacity="0.55" stroke-width="9" stroke-linecap="round"/>
+  <path d="M74 75L178 34" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+  <!-- a tomato cut in two, flying apart -->
+  <ellipse cx="114" cy="74" rx="15" ry="3" fill="#2a0f2c" fill-opacity="0.25"/>
+  <g transform="rotate(-21 116 52)">
+    <path d="M94 48a22 20 0 0 1 44 0z" fill="#e8322f" stroke="#2a0f2c" stroke-width="2.5" transform="translate(0 -9)"/>
+    <path d="M98 42a18 15 0 0 1 36 0z" fill="#ff7a64" transform="translate(0 -9)"/>
+    <ellipse cx="108" cy="34" rx="5" ry="3.5" fill="#ffc19a"/>
+    <ellipse cx="124" cy="34" rx="5" ry="3.5" fill="#ffc19a"/>
+    <path d="M94 58a22 20 0 0 0 44 0z" fill="#e8322f" stroke="#2a0f2c" stroke-width="2.5" transform="translate(0 9)"/>
+    <path d="M98 64a18 15 0 0 0 36 0z" fill="#ff7a64" transform="translate(0 9)"/>
+    <ellipse cx="116" cy="73" rx="5" ry="3.5" fill="#ffc19a"/>
+  </g>
+  <circle cx="92" cy="40" r="2.5" fill="#ff4a3a"/>
+  <circle cx="140" cy="62" r="2" fill="#ff4a3a"/>
+  <circle cx="98" cy="68" r="1.8" fill="#ff4a3a"/>
+  <!-- a lime on its way up -->
+  <ellipse cx="160" cy="60" rx="14" ry="11.5" fill="#6cc43a" stroke="#2a0f2c" stroke-width="2.5"/>
+  <ellipse cx="155" cy="55" rx="5" ry="2.2" fill="#fff" fill-opacity="0.5"/>
+  <ellipse cx="175" cy="60" rx="2.5" ry="2" fill="#5fae2e" stroke="#2a0f2c" stroke-width="1.5"/>
+  <!-- a paper lantern on the right edge -->
+  <path d="M212 0V20" stroke="#2a0f2c" stroke-width="1.5"/>
+  <ellipse cx="212" cy="34" rx="12" ry="14" fill="#ffb23a" stroke="#2a0f2c" stroke-width="2"/>
+  <ellipse cx="212" cy="34" rx="5" ry="14" fill="none" stroke="#2a0f2c" stroke-opacity="0.45" stroke-width="1.2"/>
+</svg>

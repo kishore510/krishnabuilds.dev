@@ -30,7 +30,7 @@ array is the source of truth. As of 1.79.0, by category, oldest first:
 - **Fuseblock** (`games/fuseblock/`, 2026-07-15): Blast your way down an old mine, roll boulders onto its critters, and free the twelve miners trapped below.
 - **Chomp Alley** (`games/chomp-alley/`, 2026-07-15): Sneak a hungry raccoon through five night blocks. Eat every crumb, hide in bins, pinch hats and slip out the gate.
 - **Drumfront** (`games/drumfront/`, 2026-07-17): Drum four-beat commands and your tribe sings them back. March, hunt and battle to the music across nine missions.
-- **Slice Master** (`games/slice-master/`, 2026-09-13): Tap to keep the knife airborne, slice fruit, then gamble it on the multiplier tower.
+- **Chop Stall** (`games/chop-stall/`, 2026-12-12): A street-food stall at the night market. Read the tickets, slice, dice and catch to order, and grow your menu.
 - **Dojo Duel** (`games/dojo-duel/`, 2026-11-05): Beat REN in a best-of-3 dojo duel: punch, kick, block and throw fireballs.
 - **Nightrunner** (`games/nightrunner/`, 2026-11-27): Run the dark wood in 3D while your spells fire on their own. Pick your upgrades and outlast the Horned King.
 - **Coral Drift** (`games/coral-drift/`, 2026-11-27): Scuba dive a sunlit coral reef in 3D. Manage your buoyancy and air, and photograph its sea life for your logbook.

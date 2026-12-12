@@ -12,6 +12,9 @@
 /games/veg-merge/* / 301
 /games/willow / 301
 /games/willow/* / 301
+# Slice Master was rebuilt and renamed Chop Stall
+/games/slice-master /games/chop-stall/ 301
+/games/slice-master/* /games/chop-stall/ 301
 /games/:slug/index.html /games/:slug/ 301
 /games/:slug /games/:slug/ 301
 /changelog.html /changelog 301

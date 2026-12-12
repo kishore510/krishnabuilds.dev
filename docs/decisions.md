@@ -786,3 +786,25 @@ match could run for many minutes, and a clock keeps every match short and
 lets draws count in the table. It is split into `index.html`, `style.css`
 and ES modules in `js/` like the other rebuilds, with the rules, the AI and
 the league pure and tested (`scripts/air-hockey.test.mjs`).
+
+
+## 2026-12-12 — Arcade: Slice Master becomes Chop Stall
+
+Slice Master shared its name and its loop (flip the knife, slice, gamble on a
+multiplier tower) with a well-known mobile game, so instead of the polish
+pass the refresh table planned, it is rebuilt as an original game under a new
+name: Chop Stall, a street-food stall at a night market. Order tickets hang on
+a rail and say what each customer wants: SLICE (one cut), DICE (three cuts
+before the pieces land; time slows after the first) or TAP (catch an egg
+whole). Chopping anything no ticket wants is waste. That keeps it clear of the
+best-known fruit-slicing game too: no bombs, no juice splashed on the
+background, no dojo. The owner chose this direction from three options after
+playing a prototype on a private page. The reason to come back is a menu that
+grows with fame (everything you have ever taken) and dishes you master by
+serving them, not levels or stars. It has no characters to animate, which was
+what sank Willow; the cut itself (pieces really split along the swipe and
+show their cross-section) carries the look. It moves to `/games/chop-stall/`,
+with `/games/slice-master` redirected there, so its play count starts again.
+Like the other rebuilds it is `index.html`, `style.css` and ES modules in
+`js/`, with the rules pure and tested (`scripts/chop-stall.test.mjs`) and a
+balance bot (`scripts/chop-stall-bot.mjs`).
