@@ -826,3 +826,24 @@ lantern room adds the player's own photo, cropped in the browser and never
 stored or sent. Like the other rebuilds it is `index.html`, `style.css` and
 ES modules in `js/`, with the rules pure and tested (`scripts/slide.test.mjs`)
 and a balance bot (`scripts/slide-bot.mjs`).
+
+## 2026-12-12 — Arcade: Inkgrid becomes a river scroll
+
+The refresh table planned picture packs and a daily puzzle for Inkgrid, but
+a daily board is Lexigrid's hook and packs of pictures are close to Slide's
+stories, so it is shaped around one long scroll instead. Twenty pixel
+pictures make a single river in five stretches (8 x 8 up to 12 x 12), each
+stretch a strip cut into four square panels that share their edge column.
+That shared column is the game's own mechanic: a finished panel's edge is
+carried into its neighbours as known squares, so all four panels of a
+stretch open together and the order you ink them in matters. A finished
+panel is washed in watercolour and animates on the scroll. The reason to come
+back is the river itself and a red seal for each panel inked without hints,
+not stars or a daily. The old game drew from a few bitmaps rotated at
+random, so its pictures were often sideways and the reveal meant little; the
+new pictures are fixed, and `scripts/inkgrid-bank.mjs` checks every panel
+has one answer that line logic alone reaches, adding a few given squares
+where it doesn't (0 to 4 per panel). Like the other rebuilds it is
+`index.html`, `style.css` and ES modules in `js/`, with the rules pure and
+tested (`scripts/inkgrid.test.mjs`) and a balance bot
+(`scripts/inkgrid-bot.mjs`).
