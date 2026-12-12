@@ -7,12 +7,14 @@
 // The camera drifts over the village, the music plays underneath, and at
 // the end everything fades to black. Nothing plays next on its own.
 // "Screen off" puts a black cover over the page while the sound goes on.
-// Only the music and timer choices are kept, in localStorage
-// ("blanketby-prefs").
+// Only the music and timer choices ("blanketby-prefs") and the story last
+// played, with the scene it got to ("blanketby-last"), are kept, in
+// localStorage, so the shelf and the cover can offer to carry on.
 
 (function () {
   var Core = BlanketbyCore;
   var PREFS_KEY = "blanketby-prefs";
+  var LAST_KEY = "blanketby-last";
   var END_FADE = 12; // seconds
 
   /** @param {string} id */
@@ -20,7 +22,7 @@
     return /** @type {HTMLElement} */ (document.getElementById(id));
   }
 
-  /** @type {{ title: string, refrain: string, scenes: { camera: number[], text: string[], on?: string[], off?: string[], set?: Record<string, string> }[], narration: { file: string, seconds: number }[] | null }} */
+  /** @type {{ id: string, title: string, refrain: string, scenes: { camera: number[], text: string[], on?: string[], off?: string[], set?: Record<string, string> }[], narration: { file: string, seconds: number }[] | null }} */
   var story = JSON.parse($("bb-data").textContent || "{}");
   var scenes = story.scenes;
   var stage = $("bb-stage");
@@ -39,7 +41,8 @@
   var music = BlanketbyMusic.create();
   var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  var prefs = Core.readPrefs(safeGet());
+  var prefs = Core.readPrefs(safeGet(PREFS_KEY));
+  var started = false;
   var index = 0;
   var ended = false;
   var listening = false;
@@ -52,20 +55,31 @@
   /** @type {ReturnType<typeof setInterval> | null} */ var timerTick = null;
   /** @type {{ release(): Promise<void> } | null} */ var wakeLock = null;
 
-  function safeGet() {
+  /** @param {string} key */
+  function safeGet(key) {
     try {
-      return localStorage.getItem(PREFS_KEY);
+      return localStorage.getItem(key);
     } catch {
       return null;
     }
   }
 
-  function savePrefs() {
+  /** @param {string} key @param {unknown} value */
+  function safeSet(key, value) {
     try {
-      localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
+      localStorage.setItem(key, JSON.stringify(value));
     } catch {
-      // Private mode or storage full: the choice just isn't remembered.
+      // Private mode or storage full: it just isn't remembered.
     }
+  }
+
+  function savePrefs() {
+    safeSet(PREFS_KEY, prefs);
+  }
+
+  /** Remembers this story and the scene it got to, for the shelf. @param {boolean} done */
+  function saveLast(done) {
+    if (started) safeSet(LAST_KEY, { id: story.id, scene: index, listen: listening, done: done });
   }
 
   // --- scenes -----------------------------------------------------------------
@@ -105,6 +119,7 @@
     prev.disabled = index === 0;
     next.textContent = index === scenes.length - 1 ? "Goodnight" : "Next";
     music.setPace(index / Math.max(scenes.length - 1, 1));
+    saveLast(false);
   }
 
   // --- slowing down -----------------------------------------------------------
@@ -133,6 +148,7 @@
   function goodnight() {
     if (ended) return;
     ended = true;
+    saveLast(true);
     stopTimer();
     clearWait();
     voice.pause();
@@ -302,8 +318,9 @@
 
   // --- wiring -------------------------------------------------------------------
 
-  /** @param {boolean} listen */
-  function begin(listen) {
+  /** @param {boolean} listen @param {number} start the scene to start at */
+  function begin(listen, start) {
+    started = true;
     $("bb-cover").classList.add("bb-gone");
     setTimeout(function () { $("bb-cover").hidden = true; }, 2000);
     music.setOn(prefs.music);
@@ -315,24 +332,37 @@
     if (listen && story.narration) {
       // Phones only let a page play sound it started from a tap, so start
       // the voice now, silently, and let it read once the cover has gone.
-      voice.src = story.narration[0].file;
+      voice.src = story.narration[start].file;
       voice.muted = true;
       voice.play().then(function () {
         if (!voice.muted) return; // already reading for real
         voice.pause();
         voice.muted = false;
       }).catch(function () { voice.muted = false; });
-      show(0);
+      show(start);
       wait(2.5, speak);
       pauseBtn.focus();
     } else {
+      show(start);
       next.focus();
     }
   }
 
-  $("bb-begin").addEventListener("click", function () { begin(false); });
+  $("bb-begin").addEventListener("click", function () { begin(false, 0); });
   var listenBtn = document.getElementById("bb-listen");
-  if (listenBtn) listenBtn.addEventListener("click", function () { begin(true); });
+  if (listenBtn) listenBtn.addEventListener("click", function () { begin(true, 0); });
+
+  // Left part way through last time: offer to carry on from that scene, the
+  // same way it was played.
+  var last = Core.readLast(safeGet(LAST_KEY));
+  var resumeFrom = Core.resumeAt(last, story.id, scenes.length);
+  var resumeBtn = $("bb-resume");
+  if (resumeFrom > 0 && last) {
+    var resumeListen = last.listen && !!story.narration;
+    resumeBtn.textContent = "Carry on from scene " + (resumeFrom + 1);
+    resumeBtn.hidden = false;
+    resumeBtn.addEventListener("click", function () { begin(resumeListen, resumeFrom); });
+  }
 
   /** @param {number} i */
   function go(i) {

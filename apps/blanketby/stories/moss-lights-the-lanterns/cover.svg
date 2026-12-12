@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" aria-hidden="true">
+  <!-- Moss Lights the Lanterns: a lit lantern over a little tortoise shell -->
+  <defs><radialGradient id="cv-moss-glow"><stop offset="0" stop-color="#f2b866" stop-opacity="0.7"/><stop offset="1" stop-color="#d88a48" stop-opacity="0"/></radialGradient></defs>
+  <rect width="120" height="120" rx="16" fill="#3a2440"/>
+  <path d="M0 92C30 82 70 84 120 90V120H0Z" fill="#4a5038"/>
+  <circle cx="74" cy="34" r="30" fill="url(#cv-moss-glow)"/>
+  <rect x="72" y="40" width="4" height="56" fill="#2a1e22"/>
+  <rect x="66" y="26" width="16" height="16" rx="3" fill="#f0b464"/>
+  <path d="M22 96C22 72 58 72 58 96Z" fill="#5a663a"/>
+  <path d="M30 94L33 82L40 78L47 82L50 94" fill="none" stroke="#8a9a5a" stroke-width="2"/>
+  <circle cx="62" cy="88" r="7" fill="#8a9058"/>
+  <path d="M60 88q2 2 4 0" stroke="#2a1c1c" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,150 @@
+{
+  "id": "nell-bakes-the-morning-buns",
+  "title": "Nell Bakes the Morning Buns",
+  "description": "Nell the dormouse bakes a warm bun for each friend in Blanketby, and the smell of oats drifts down Lantern Lane until everyone is fast asleep.",
+  "refrain": "Pat, and pat, and into the pan.",
+  "status": "draft",
+  "scenes": [
+    {
+      "camera": [1180, 640, 0.8],
+      "set": { "moss": "start" },
+      "on": ["mill-turning", "smoke"],
+      "text": [
+        "The sun is going down over Blanketby.",
+        "Up on the hill, the windmill turns. Round, and round, and round.",
+        "Down on Lantern Lane, the bakery chimney puffs a soft grey cloud.",
+        "Inside the bakery is Nell. Nell is a dormouse, and Nell is the baker.",
+        "Every evening, Nell bakes buns for the morning, so everyone in Blanketby has a warm breakfast when they wake.",
+        "“Buns for the morning,” says Nell. “Let’s begin.”"
+      ]
+    },
+    {
+      "camera": [1223, 795, 3.4],
+      "on": ["sun-down", "bowl"],
+      "text": [
+        "Nell gets out a big round bowl.",
+        "In go the oats. In goes the milk. In goes a spoonful of golden honey.",
+        "Stir, and stir, and stir. Round, and round, and round.",
+        "Then Nell does a big, big yawn. Can you yawn like Nell?"
+      ]
+    },
+    {
+      "camera": [1223, 795, 3.4],
+      "on": ["bun-tuft"],
+      "text": [
+        "“The first bun is for Granny Tuft,” says Nell.",
+        "Nell rolls a soft, round bun, with little bumps on top, like woolly curls.",
+        "Pat, and pat, and into the pan."
+      ]
+    },
+    {
+      "camera": [1610, 760, 1.9],
+      "on": ["dusk"],
+      "text": [
+        "Across the lane, in her round little cottage, Granny Tuft is knitting in her rocking chair.",
+        "“One, and two, and three,” she whispers, counting her stitches.",
+        "Rock, goes the chair. Rock, and rock.",
+        "Granny Tuft sniffs the air. Mmm. Warm oats."
+      ]
+    },
+    {
+      "camera": [1223, 795, 3.4],
+      "on": ["bun-pip"],
+      "text": [
+        "“The next bun is for Pip,” says Nell.",
+        "Nell rolls a little bun, the smallest yet, and pinches two tiny wings on its sides.",
+        "Pat, and pat, and into the pan."
+      ]
+    },
+    {
+      "camera": [590, 790, 1.6],
+      "set": { "moss": "bridge" },
+      "on": ["lit-bridge"],
+      "text": [
+        "Down by the bridge, Pip the duckling is splashing in the reeds.",
+        "“One more splash,” says Pip. “Just one more.”",
+        "Splash! A very small splash.",
+        "And along Lantern Lane comes Moss, the old tortoise, lighting the lanterns, slow and steady."
+      ]
+    },
+    {
+      "camera": [1223, 795, 3.4],
+      "on": ["bun-moss", "bun-nell"],
+      "text": [
+        "“The next bun is for Moss,” says Nell.",
+        "Nell rolls a round bun, and draws little squares on top, like the pattern on a shell.",
+        "Pat, and pat, and into the pan.",
+        "And one more, the tiniest of all, with two round ears. That one is for Nell.",
+        "Pat, and pat, and into the pan."
+      ]
+    },
+    {
+      "camera": [1300, 560, 0.6],
+      "set": { "moss": "between" },
+      "on": ["baking", "night", "mill-still", "moon", "stars", "lit-bakery", "lit-cottage"],
+      "off": ["mill-turning", "bowl"],
+      "text": [
+        "Now Nell opens the oven door, and in goes the tray of buns. Close the door, softly.",
+        "The oven glows, warm and orange, and the buns bake, slow and slow.",
+        "The smell of warm oats drifts out of the bakery, down Lantern Lane, all over Blanketby.",
+        "Up on the hill, the windmill turns slower, and slower, and stops.",
+        "Over the hill comes the moon, and the stars come out. One, and two, and three."
+      ]
+    },
+    {
+      "camera": [560, 830, 2.2],
+      "on": ["pip-asleep"],
+      "text": [
+        "Down by the bridge, Pip smells the warm oats, and smiles.",
+        "Pip snuggles into a nest of reeds, and tucks in under a soft little wing.",
+        "Pip is fast asleep."
+      ]
+    },
+    {
+      "camera": [1640, 780, 2.2],
+      "on": ["tuft-asleep"],
+      "text": [
+        "In the round little cottage, the rocking chair rocks slower, and slower.",
+        "“One, and two,” whispers Granny Tuft, “and…”",
+        "Granny Tuft is fast asleep."
+      ]
+    },
+    {
+      "camera": [2000, 790, 2.0],
+      "set": { "moss": "end" },
+      "on": ["lit-end", "moss-asleep"],
+      "text": [
+        "At the very end of Lantern Lane, Moss lights the last lantern.",
+        "“Buns in the morning,” says Moss. “Buns in the morning.”",
+        "Then Moss tucks into a cosy shell, right under the lantern’s glow.",
+        "Moss is fast asleep."
+      ]
+    },
+    {
+      "camera": [1210, 760, 2.0],
+      "on": ["cooled", "nell-asleep"],
+      "off": ["baking", "smoke"],
+      "text": [
+        "Back at the bakery, Nell peeps into the oven. The buns are ready, golden and round.",
+        "Nell sets them on the windowsill to cool, under a soft checked cloth.",
+        "One for Granny Tuft. One for Pip. One for Moss. And a tiny one for Nell.",
+        "Then Nell climbs up into a teacup bed, and pulls up a blanket the size of a hanky.",
+        "One more yawn. A very small yawn.",
+        "Nell is fast asleep."
+      ]
+    },
+    {
+      "camera": [1250, 560, 0.55],
+      "on": ["low"],
+      "text": [
+        "Now all of Blanketby is quiet. The buns are cooling, and the lanterns glow, soft and low.",
+        "In the morning, there will be warm buns for everyone.",
+        "Goodnight, Moss.",
+        "Goodnight, Nell.",
+        "Goodnight, Granny Tuft.",
+        "Goodnight, Pip.",
+        "Goodnight, Blanketby."
+      ]
+    }
+  ]
+}

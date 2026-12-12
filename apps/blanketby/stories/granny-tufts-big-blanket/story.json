@@ -1,0 +1,145 @@
+{
+  "id": "granny-tufts-big-blanket",
+  "title": "Granny Tuft’s Big Blanket",
+  "description": "Granny Tuft the sheep knits a square for each friend in Blanketby, to make a blanket big enough for everyone, and finds the village has one already.",
+  "refrain": "Square by square, and stitch by stitch.",
+  "status": "draft",
+  "scenes": [
+    {
+      "camera": [1500, 600, 0.75],
+      "set": { "moss": "start" },
+      "on": ["mill-turning", "smoke"],
+      "text": [
+        "The sun is going down over Blanketby.",
+        "It slips behind the patchwork hills, where the fields lie side by side, green and brown and gold, stitched together by hedges.",
+        "In a round little cottage, by a round little window, sits Granny Tuft the sheep, in her rocking chair.",
+        "Beside her is a basket of wool, spun from her own soft fleece.",
+        "“Tonight,” says Granny Tuft, “I will knit a blanket. A blanket big enough for everyone.”"
+      ]
+    },
+    {
+      "camera": [1640, 800, 3.4],
+      "on": ["sun-down", "knit-green"],
+      "text": [
+        "Click, go the needles. Click, and click.",
+        "First, a square of green, like the reeds by the Hush. That one is for Pip.",
+        "“One, and two, and three,” whispers Granny Tuft, counting her stitches.",
+        "Square by square, and stitch by stitch."
+      ]
+    },
+    {
+      "camera": [590, 790, 1.6],
+      "set": { "moss": "bridge" },
+      "on": ["lit-bridge", "dusk"],
+      "text": [
+        "Down by the bridge, Pip the duckling is paddling in the Hush, round and round.",
+        "“One more paddle,” says Pip. “Just one more.”",
+        "Along Lantern Lane comes Moss, the old tortoise, lighting the lanterns. Step, and step, and step."
+      ]
+    },
+    {
+      "camera": [1640, 800, 3.4],
+      "on": ["done-green", "knit-oat"],
+      "off": ["knit-green"],
+      "text": [
+        "Next, a square of golden brown, like a warm oat bun. That one is for Nell.",
+        "“One, and two, and three,” whispers Granny Tuft.",
+        "Square by square, and stitch by stitch."
+      ]
+    },
+    {
+      "camera": [1150, 730, 1.4],
+      "set": { "moss": "bakery" },
+      "on": ["lit-bakery"],
+      "text": [
+        "In the bakery, Nell the dormouse takes out the last tray of buns, ready for the morning.",
+        "Nell does a big, big yawn. Can you yawn like Nell?",
+        "Then Nell stretches up, up, up on tiptoe."
+      ]
+    },
+    {
+      "camera": [1640, 800, 3.4],
+      "set": { "moss": "cottage" },
+      "on": ["done-oat", "knit-moss", "lit-cottage", "night"],
+      "off": ["knit-oat"],
+      "text": [
+        "Next, a square of mossy green, like an old, round shell. That one is for Moss.",
+        "Outside the gate, Moss lights the lantern, and it glows on the wool.",
+        "Square by square, and stitch by stitch."
+      ]
+    },
+    {
+      "camera": [1640, 800, 3.4],
+      "on": ["done-moss", "stitched"],
+      "off": ["knit-moss"],
+      "text": [
+        "Last of all, a square of soft plum, like the evening sky. That one is for Granny Tuft.",
+        "Then she stitches the four squares together. One, and two, and three, and four.",
+        "She holds it up. It is a lovely blanket. But it is only big enough to cover a sheep’s knees.",
+        "“Oh,” says Granny Tuft, with a little smile. “Not quite big enough for everyone.”"
+      ]
+    },
+    {
+      "camera": [1300, 600, 0.6],
+      "set": { "moss": "between" },
+      "on": ["mill-still", "moon", "stars", "moonlit"],
+      "off": ["mill-turning"],
+      "text": [
+        "Granny Tuft looks out of her round little window.",
+        "The windmill has stopped. The moon is up, round and quiet, and the stars come out. One, and two, and three.",
+        "The moonlight shines on the patchwork hills: green squares, and brown squares, and plum squares, stitched together by the hedges.",
+        "“Look at that,” whispers Granny Tuft. “Blanketby has a big blanket already. Big enough for everyone.”"
+      ]
+    },
+    {
+      "camera": [560, 830, 2.2],
+      "on": ["pip-asleep"],
+      "text": [
+        "Down by the bridge, under the big blanket of fields, Pip snuggles into a nest of reeds.",
+        "Pip tucks in under a soft little wing.",
+        "Pip is fast asleep."
+      ]
+    },
+    {
+      "camera": [1195, 700, 2.4],
+      "on": ["nell-asleep"],
+      "off": ["smoke"],
+      "text": [
+        "Above the bakery, Nell climbs into a teacup bed. One more yawn. A very small yawn.",
+        "Nell is fast asleep."
+      ]
+    },
+    {
+      "camera": [2000, 790, 2.0],
+      "set": { "moss": "end" },
+      "on": ["lit-end", "moss-asleep"],
+      "text": [
+        "At the end of Lantern Lane, Moss lights the last lantern, and tucks into a cosy shell beneath it.",
+        "“All tucked in,” says Moss. “All tucked in.”",
+        "Moss is fast asleep."
+      ]
+    },
+    {
+      "camera": [1640, 790, 2.6],
+      "on": ["tuft-asleep"],
+      "text": [
+        "In the round little cottage, Granny Tuft spreads the little blanket over her knees.",
+        "The rocking chair rocks slower, and slower.",
+        "“One, and two,” she whispers, “and…”",
+        "Granny Tuft is fast asleep."
+      ]
+    },
+    {
+      "camera": [1250, 560, 0.55],
+      "on": ["low"],
+      "text": [
+        "Now all of Blanketby is tucked in, under a blanket of fields and a sky full of stars.",
+        "Goodnight, Moss.",
+        "Goodnight, Nell.",
+        "Goodnight, Granny Tuft.",
+        "Goodnight, Pip.",
+        "Goodnight, Blanketby."
+      ]
+    }
+  ]
+}

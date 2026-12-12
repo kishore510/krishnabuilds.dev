@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { GOODNIGHT, checkNarration, checkStory, countWords, loadStories, sceneFile, sceneHash } from "../scripts/story.mjs";
+import { GOODNIGHT, checkNarration, checkShelf, checkStory, countWords, loadStories, sceneFile, sceneHash } from "../scripts/story.mjs";
 
 /** A made-up story that passes every check. */
 function good() {
@@ -56,10 +56,26 @@ describe("the stories in stories/", () => {
   it("all load and pass their checks", () => {
     const stories = loadStories();
     expect(stories.length).toBeGreaterThan(0);
-    for (const { svg, css } of stories) {
+    for (const { svg, css, cover } of stories) {
       expect(svg).toContain("<defs>");
       expect(css.length).toBeGreaterThan(0);
+      expect(cover).toMatch(/^<svg /);
     }
+  });
+
+  it("each cover's ids are its own, as the shelf shows them all on one page", () => {
+    const ids = loadStories().flatMap(({ cover }) => [...cover.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]));
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+});
+
+describe("checkShelf", () => {
+  it("wants every story on the shelf once", () => {
+    expect(checkShelf(["a", "b"], ["b", "a"])).toEqual([]);
+    expect(checkShelf(["a", "a"], ["a"])).toEqual(["a is on the shelf twice"]);
+    expect(checkShelf(["a"], ["a", "b"])).toEqual(["b is in stories/ but not on the shelf"]);
+    expect(checkShelf(["a", "c"], ["a"])).toEqual(["c is on the shelf but not in stories/"]);
+    expect(checkShelf({}, [])).toHaveLength(1);
   });
 });
 

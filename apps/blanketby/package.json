@@ -1,7 +1,7 @@
 {
   "name": "@krishnabuilds/blanketby",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Blanketby: animated bedtime stories for toddlers.",
   "type": "module",
   "scripts": {

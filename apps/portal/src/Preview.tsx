@@ -174,6 +174,31 @@ const previews: Record<string, () => React.JSX.Element> = {
       ))}
     </>
   ),
+  // A sleepy village at night: a moon, stars, patchwork hills, a lit window
+  // and a lantern.
+  Blanketby: () => (
+    <>
+      <circle className="pv-halo pv-pulse" cx="238" cy="50" r="26" />
+      <circle className="pv-hue-fill" cx="238" cy="50" r="16" />
+      {[
+        [60, 34],
+        [118, 22],
+        [170, 52],
+        [290, 30],
+        [92, 70],
+      ].map(([x, y]) => (
+        <circle key={`${x}-${y}`} className="pv-star" cx={x} cy={y} r="2.5" />
+      ))}
+      <path className="pv-land" d="M0 132c60-26 130-24 190-8s100 10 130-4v60H0z" />
+      <path className="pv-grid" d="M0 150c80-14 200-10 320-20M70 126l-10 54M150 124l-6 56M230 128l4 52" />
+      <rect className="pv-panel" x="110" y="92" width="52" height="44" rx="4" />
+      <path className="pv-line" d="M104 94l32-24 32 24" />
+      <rect className="pv-fill--amber" x="124" y="104" width="24" height="16" rx="3" />
+      <path className="pv-line" d="M206 136v-44" />
+      <circle className="pv-halo" cx="206" cy="88" r="10" />
+      <rect className="pv-fill--amber" x="201" y="82" width="10" height="10" rx="2" />
+    </>
+  ),
 };
 
 export function Preview({ name }: { name: string }) {

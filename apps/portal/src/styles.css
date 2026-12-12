@@ -17,7 +17,7 @@ body {
 /* Landing page (App.tsx).
 
    App colours: one per app, borrowed from that app's own palette (Chalkline's
-   teal, Stickyard's purple, Arcade's amber, Story Maps' saffron). They are
+   teal, Stickyard's purple, Arcade's amber, Story Maps' saffron, Blanketby's plum). They are
    only used on this page, so they live here rather than in packages/tokens.
    Each is AA on --kb-color-surface in its theme. Same theme switching as the
    tokens: no data-theme follows the OS, data-theme forces one. */
@@ -27,6 +27,7 @@ body {
   --pt-green: #1e7a3a;
   --pt-amber: #8a5300;
   --pt-saffron: #b5301a;
+  --pt-plum: #8a2d6e;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -36,6 +37,7 @@ body {
     --pt-green: #6fd68e;
     --pt-amber: #ffb703;
     --pt-saffron: #ff8a5c;
+    --pt-plum: #e3a6cf;
   }
 }
 
@@ -45,6 +47,7 @@ body {
   --pt-green: #6fd68e;
   --pt-amber: #ffb703;
   --pt-saffron: #ff8a5c;
+  --pt-plum: #e3a6cf;
 }
 
 [data-app="chalkline"] {
@@ -65,6 +68,10 @@ body {
 
 [data-app="story-maps"] {
   --hue: var(--pt-saffron);
+}
+
+[data-app="blanketby"] {
+  --hue: var(--pt-plum);
 }
 
 /* Backdrop behind the hero: graph-paper dots and two washes of app colour,

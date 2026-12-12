@@ -6,7 +6,7 @@ import { Footer } from "./Footer";
 import { inline, Markdown } from "./Markdown";
 
 const packages = ["tokens", "ui", "config"];
-const appFolders = ["portal", "chalkline", "stickyard", "sumyard", "arcade", "story-maps"];
+const appFolders = ["portal", "chalkline", "stickyard", "sumyard", "arcade", "story-maps", "blanketby"];
 const domains = [
   "krishnabuilds.dev",
   "arcade.krishnabuilds.dev",
@@ -14,6 +14,7 @@ const domains = [
   "stickyard.krishnabuilds.dev (+ relay)",
   "sumyard.krishnabuilds.dev",
   "story-maps.krishnabuilds.dev",
+  "blanketby.krishnabuilds.dev",
 ];
 
 // Hand-written SVG, drawn with the shared tokens (.dg-* classes in styles.css).
@@ -21,16 +22,16 @@ function Diagram() {
   return (
     <svg
       className="diagram"
-      viewBox="0 0 320 542"
+      viewBox="0 0 320 608"
       role="img"
       aria-labelledby="diagram-title"
     >
       <title id="diagram-title">
-        One public repo with shared packages (tokens, ui, config) and six apps.
+        One public repo with shared packages (tokens, ui, config) and seven apps.
         GitHub Actions runs CI on every pull request and a path-filtered deploy
         per app, to one Cloudflare Worker per app on its own subdomain.
       </title>
-      <rect className="dg-group" x="8" y="8" width="304" height="196" rx="10" />
+      <rect className="dg-group" x="8" y="8" width="304" height="232" rx="10" />
       <text className="dg-title" x="20" y="30">
         Public GitHub repo · pnpm + Turborepo
       </text>
@@ -56,25 +57,25 @@ function Diagram() {
           </text>
         </g>
       ))}
-      <path className="dg-arrow" d="M160 204v20" />
-      <path className="dg-head" d="M160 232l-5-8h10z" />
-      <rect className="dg-group" x="8" y="232" width="304" height="52" rx="10" />
-      <text className="dg-title" x="20" y="254">
+      <path className="dg-arrow" d="M160 240v20" />
+      <path className="dg-head" d="M160 268l-5-8h10z" />
+      <rect className="dg-group" x="8" y="268" width="304" height="52" rx="10" />
+      <text className="dg-title" x="20" y="290">
         GitHub Actions
       </text>
-      <text className="dg-label" x="20" y="272">
+      <text className="dg-label" x="20" y="308">
         CI on every PR · a path-filtered deploy per app
       </text>
-      <path className="dg-arrow" d="M160 284v20" />
-      <path className="dg-head" d="M160 312l-5-8h10z" />
-      <rect className="dg-group" x="8" y="312" width="304" height="222" rx="10" />
-      <text className="dg-title" x="20" y="334">
+      <path className="dg-arrow" d="M160 320v20" />
+      <path className="dg-head" d="M160 348l-5-8h10z" />
+      <rect className="dg-group" x="8" y="348" width="304" height="252" rx="10" />
+      <text className="dg-title" x="20" y="370">
         Cloudflare · one Worker per app
       </text>
       {domains.map((domain, i) => (
         <g key={domain}>
-          <rect className="dg-box" x="20" y={344 + i * 30} width="280" height="24" rx="6" />
-          <text className="dg-text dg-text--left" x="30" y={360 + i * 30}>
+          <rect className="dg-box" x="20" y={380 + i * 30} width="280" height="24" rx="6" />
+          <text className="dg-text dg-text--left" x="30" y={396 + i * 30}>
             {domain}
           </text>
         </g>

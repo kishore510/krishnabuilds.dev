@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" aria-hidden="true">
+  <!-- Granny Tuft's Big Blanket: four knitted squares stitched together, and a ball of wool -->
+  <rect width="120" height="120" rx="16" fill="#3a2638"/>
+  <path d="M16 28H58V64H16Z" fill="#6a7448"/><path d="M58 28H100V64H58Z" fill="#c89a5a"/>
+  <path d="M16 64H58V100H16Z" fill="#5a663a"/><path d="M58 64H100V100H58Z" fill="#7a4a62"/>
+  <path d="M16 64H100M58 28V100" stroke="#e4d6bc" stroke-opacity="0.75" stroke-width="3" stroke-dasharray="4 4"/>
+  <circle cx="94" cy="96" r="14" fill="#e4d6bc"/>
+  <path d="M84 90q10 -4 20 4M82 98q12 -4 22 4" stroke="#b8a382" stroke-width="2" fill="none"/>
+  <path d="M74 24L104 6M80 28L110 14" stroke="#a89a8a" stroke-width="3" stroke-linecap="round"/>
+</svg>

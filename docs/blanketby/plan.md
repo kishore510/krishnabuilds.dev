@@ -100,9 +100,36 @@ Every phase session reads this file first, then the root `CLAUDE.md`.
 | --- | --- | --- |
 | 1. The app and the first story | Done | #262 |
 | 2. Narration | Done | #263, #264 |
-| 3. The library and launch | Not started | |
+| 3. The library and launch | Done | #265 |
 
 ## Notes for the next phase
+
+From phase 3 (2026-12-12):
+
+- **Built and shipped:** the shelf home page (`src/shelf.js`), "Carry on from
+  scene N" on the shelf and on a story's cover (`blanketby-last` in
+  `localStorage`), a cover picture per story (`stories/<id>/cover.svg`) and
+  the shelf's order (`stories/shelf.json`). Blanketby is on the Portal (the
+  Explore group, in plum), in `packages/ui/src/apps.ts` and the arcade's
+  `site-links.js` (arcade 1.124.1), and in the Portal's "How this is built"
+  diagram. `noindex` is gone (the 404 page keeps it); every page has a
+  canonical link, link-preview tags, `public/og.png` and JSON-LD, and the
+  build writes `sitemap.xml` and `robots.txt`. `apps/blanketby/CHANGELOG.md`
+  starts at 0.3.0.
+- **Two new stories, both drafts:** Nell Bakes the Morning Buns and Granny
+  Tuft's Big Blanket. The owner edits and approves their text, then sets
+  `"status": "approved"`; only then record their narration (through the
+  ElevenLabs connector in a Claude session, as for Moss, or
+  `pnpm narrate <id> elevenlabs U1xXYn8cDFT02st4a5oq`: Eleanor Grace,
+  `eleven_v4`, scenes "[warmly]" until everyone starts falling asleep, then
+  "[calmly]"). Until then they are read aloud, and the shelf says so.
+- **How a new story is drawn:** copy an existing story's `world.svg` and
+  `world.css` and change only what the story needs (Nell's story changes the
+  bakery window; Granny Tuft's, her round window and a moonlit wash on the
+  hills). Close-ups of a window work at zoom 3.4.
+- **Ideas left from the design note:** Pip counts the stars; soft rain on
+  the Hush. Moss, Nell and Granny Tuft now each have a story of their own,
+  so Pip is next.
 
 From phase 2 (2026-12-12):
 
