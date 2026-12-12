@@ -1,0 +1,87 @@
+// Blanketby's pure player logic, inlined into every story page before
+// player.js. No DOM here, so test/core.test.js can run it directly.
+
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+var BlanketbyCore = (function () {
+  /**
+   * @typedef {{ camera: number[], text: string[], on?: string[], off?: string[], set?: Record<string, string> }} Scene
+   * @typedef {{ flags: string[], set: Record<string, string> }} SceneState
+   */
+
+  /**
+   * The world's state at scene i: every scene's flags and settings up to and
+   * including i, so going back a scene undoes the later ones.
+   * @param {Scene[]} scenes
+   * @param {number} i
+   * @returns {SceneState}
+   */
+  function sceneState(scenes, i) {
+    /** @type {Set<string>} */
+    var flags = new Set();
+    /** @type {Record<string, string>} */
+    var set = {};
+    for (var k = 0; k <= i && k < scenes.length; k++) {
+      var s = scenes[k];
+      (s.on || []).forEach(function (f) { flags.add(f); });
+      (s.off || []).forEach(function (f) { flags.delete(f); });
+      Object.assign(set, s.set || {});
+    }
+    return { flags: Array.from(flags).sort(), set: set };
+  }
+
+  /**
+   * How much slower everything loops at scene i of n: 1 at the start, 2.5 at
+   * the end, so each story winds down as it goes.
+   * @param {number} i
+   * @param {number} n
+   */
+  function slowness(i, n) {
+    if (n <= 1) return 1;
+    return 1 + 1.5 * (Math.min(Math.max(i, 0), n - 1) / (n - 1));
+  }
+
+  /**
+   * The CSS transform that points the camera at a spot in the world.
+   * @param {number[]} camera [cx, cy, zoom] in world units
+   */
+  function cameraTransform(camera) {
+    return "scale(" + camera[2] + ") translate(" + -camera[0] + "px, " + -camera[1] + "px)";
+  }
+
+  /** The sleep timer's choices, in minutes; 0 is off. */
+  var TIMERS = [0, 10, 20, 30];
+
+  /** @param {number} minutes the timer now set */
+  function nextTimer(minutes) {
+    var i = TIMERS.indexOf(minutes);
+    return TIMERS[(i + 1) % TIMERS.length];
+  }
+
+  /**
+   * The timer button's label: what is left, rounded up to whole minutes.
+   * @param {number} msLeft milliseconds left, or 0 when no timer is set
+   */
+  function timerLabel(msLeft) {
+    if (!(msLeft > 0)) return "Timer off";
+    return Math.ceil(msLeft / 60000) + " min left";
+  }
+
+  /**
+   * Saved preferences, with anything missing or broken put back to defaults.
+   * @param {string | null} raw what localStorage holds
+   * @returns {{ music: boolean, timer: number }}
+   */
+  function readPrefs(raw) {
+    var prefs = { music: true, timer: 0 };
+    try {
+      var saved = JSON.parse(raw || "{}");
+      if (typeof saved.music === "boolean") prefs.music = saved.music;
+      if (TIMERS.indexOf(saved.timer) >= 0) prefs.timer = saved.timer;
+    } catch {
+      // Unreadable: keep the defaults.
+    }
+    return prefs;
+  }
+
+  return { sceneState: sceneState, slowness: slowness, cameraTransform: cameraTransform, nextTimer: nextTimer, timerLabel: timerLabel, readPrefs: readPrefs, TIMERS: TIMERS };
+})();

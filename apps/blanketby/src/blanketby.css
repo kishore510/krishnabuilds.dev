@@ -1,0 +1,186 @@
+/* Blanketby: always a dim, warm night, whatever the site theme. Little blue
+   light, no bright whites, nothing quick. */
+
+:root {
+  --bb-night: #140c18;
+  --bb-plum: #2a1a2e;
+  --bb-plum-2: #3a2638;
+  --bb-oat: #e6d3ae;
+  --bb-oat-dim: #b8a382;
+  --bb-amber: #f0b464;
+  --bb-font: ui-rounded, "SF Pro Rounded", "Nunito", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html, body {
+  margin: 0;
+  background: var(--bb-night);
+  color: var(--bb-oat);
+  font-family: var(--bb-font);
+  -webkit-tap-highlight-color: transparent;
+}
+
+a { color: var(--bb-oat); }
+
+button {
+  font: inherit;
+  color: var(--bb-oat);
+  background: var(--bb-plum-2);
+  border: 0;
+  border-radius: var(--kb-radius-full, 999px);
+  padding: 0.6em 1.1em;
+  min-height: 44px;
+  cursor: pointer;
+  transition: background 0.6s ease, opacity 0.6s ease;
+}
+button:disabled { opacity: 0.35; cursor: default; }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--bb-amber); outline-offset: 3px; }
+
+/* --- the story page ---------------------------------------------------------- */
+
+.bb-story {
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto auto;
+  grid-template-areas: "art" "text" "controls";
+  overflow: hidden;
+}
+
+.bb-art { grid-area: art; position: relative; overflow: hidden; background: var(--bb-plum); }
+.bb-art svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.bb-camera { transform-box: view-box; transform-origin: 0 0; transition: transform 7s ease-in-out; }
+
+.bb-bar {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  z-index: 2;
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  padding: max(0.6rem, env(safe-area-inset-top)) 0.75rem 1.4rem;
+  background: linear-gradient(rgb(20 12 24 / 0.7), transparent);
+  font-size: 0.9rem;
+}
+.bb-bar a { text-decoration: none; opacity: 0.85; margin-right: auto; padding: 0.5em 0.2em; }
+.bb-bar button { background: rgb(42 26 46 / 0.75); padding: 0.4em 0.9em; min-height: 40px; }
+
+.bb-text {
+  grid-area: text;
+  max-height: 46vh;
+  max-height: 46dvh;
+  overflow-y: auto;
+  padding: 1rem 1.25rem 0.25rem;
+  background: var(--bb-night);
+}
+.bb-lines p {
+  margin: 0 0 0.55em;
+  font-size: clamp(1.05rem, 4.3vw, 1.35rem);
+  line-height: 1.5;
+  animation: bb-in 1.8s ease both;
+}
+.bb-lines .bb-refrain { color: var(--bb-amber); font-style: italic; }
+.bb-lines .bb-goodnight { color: var(--bb-amber); margin-bottom: 0.2em; }
+@keyframes bb-in { from { opacity: 0; } }
+
+.bb-controls {
+  grid-area: controls;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 1.25rem max(0.9rem, env(safe-area-inset-bottom));
+  background: var(--bb-night);
+}
+.bb-controls #bb-count { flex: 1; text-align: center; color: var(--bb-oat-dim); font-size: 0.9rem; }
+.bb-controls #bb-next { min-width: 8.5em; font-size: 1.05rem; }
+
+/* Landscape: the picture on the left, the words on the right. */
+@media (min-aspect-ratio: 5/4) and (min-width: 560px) {
+  .bb-story {
+    grid-template-columns: minmax(0, 3fr) minmax(16rem, 2fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-areas: "art text" "art controls";
+  }
+  .bb-text { max-height: none; padding-top: 1.25rem; }
+  .bb-lines p { font-size: clamp(1rem, 4.4vh, 1.35rem); margin-bottom: 0.45em; }
+  .bb-bar { right: auto; width: 60%; }
+}
+
+/* --- the cover ----------------------------------------------------------------- */
+
+.bb-cover {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  background: radial-gradient(ellipse at 50% 30%, #4a2c44 0%, var(--bb-plum) 45%, var(--bb-night) 100%);
+  transition: opacity 2s ease;
+}
+.bb-cover.bb-gone { opacity: 0; pointer-events: none; }
+.bb-cover .bb-eyebrow { margin: 0; color: var(--bb-oat-dim); letter-spacing: 0.08em; font-size: 0.9rem; }
+.bb-cover h1 { margin: 0; font-size: clamp(1.8rem, 8vw, 2.6rem); font-weight: 600; line-height: 1.15; }
+.bb-cover p { margin: 0; max-width: 30rem; line-height: 1.5; color: var(--bb-oat-dim); }
+.bb-cover #bb-begin { background: #c98a50; color: var(--bb-night); font-size: 1.15rem; padding: 0.7em 2em; margin-top: 0.5rem; }
+.bb-cover .bb-note { font-size: 0.85rem; }
+.bb-moon { width: 72px; height: 72px; border-radius: 50%; background: #dcc79c; box-shadow: 0 0 60px 20px rgb(220 199 156 / 0.2); }
+
+/* --- goodnight: fade to black ---------------------------------------------------- */
+
+.bb-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  background: #000;
+  opacity: 0;
+  transition: opacity 12s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bb-curtain.bb-closed { opacity: 1; }
+/* Read again shows up faintly, well after the fade, for a parent who wants it. */
+.bb-curtain #bb-again { opacity: 0; background: #120c12; color: #6e5e50; }
+.bb-curtain.bb-closed #bb-again { animation: bb-faint 3s ease 16s forwards; }
+@keyframes bb-faint { to { opacity: 1; } }
+
+/* --- the home page ------------------------------------------------------------------ */
+
+.bb-home {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  background: radial-gradient(ellipse at 50% 20%, #4a2c44 0%, var(--bb-plum) 40%, var(--bb-night) 100%);
+}
+.bb-home h1 { margin: 0; font-size: clamp(2rem, 9vw, 3rem); font-weight: 600; }
+.bb-home p { margin: 0; max-width: 28rem; line-height: 1.5; color: var(--bb-oat-dim); }
+.bb-home ul { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+.bb-home li a {
+  display: block;
+  padding: 1rem 1.4rem;
+  border-radius: var(--kb-radius-lg, 16px);
+  background: var(--bb-plum-2);
+  text-decoration: none;
+  font-size: 1.15rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bb-camera { transition: none; }
+  .bb-lines p { animation: none; }
+  .bb-cover { transition-duration: 1s; }
+}

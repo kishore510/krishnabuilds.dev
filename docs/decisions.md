@@ -851,3 +851,15 @@ tested (`scripts/inkgrid.test.mjs`) and a balance bot
 ## 2026-12-12 — Blanketby: a bedtime story series
 
 A new app, Blanketby (`apps/blanketby`, `blanketby.krishnabuilds.dev`): short, animated, original bedtime stories for toddlers, with ambient music and a narrated voice, built in phases (`docs/blanketby/plan.md`). Narration is made once per story with a text-to-speech service and served as static audio, because the browser's built-in speech voice sounds robotic and differs on every device, and live calls would need a key in the page. Music is generated in the browser with the Web Audio API, so there are no music files or licences. Everything is designed to wind a child down: dim warm colours, slow motion, a fade to black at the end, nothing playing next on its own, and a screen-off mode. No accounts, analytics or stored data about the child.
+
+## 2026-12-12 — Blanketby: one picture per story, and a camera
+
+Each Blanketby story is drawn as one SVG of the whole village, and each scene
+is a camera position plus a few flags (lanterns lit, someone asleep) rather
+than a separate picture per scene. The village stays the same place from
+scene to scene, the camera can drift slowly between spots instead of cutting,
+and a story's art is one file to draw and keep consistent. Flags are CSS
+classes, so all motion is plain CSS that the player slows down as the story
+goes on. The site is a Worker with static assets only, as there is nothing
+to compute on the server.
+
