@@ -32,6 +32,7 @@
     { name: 'Sumyard', url: 'https://sumyard.krishnabuilds.dev', status: 'live' },
     { name: 'Story Maps', url: 'https://story-maps.krishnabuilds.dev', status: 'live' },
     { name: 'Blanketby', url: 'https://blanketby.krishnabuilds.dev', status: 'live' },
+    { name: 'Kathalu', url: 'https://kathalu.krishnabuilds.dev', status: 'live' },
   ];
   const CURRENT = 'Arcade';
   const HOME_URL = 'https://krishnabuilds.dev';

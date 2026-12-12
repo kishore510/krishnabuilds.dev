@@ -84,4 +84,12 @@ export const apps: AppEntry[] = [
     status: "live",
     stack: ["HTML", "SVG", "Web Audio", "Cloudflare"],
   },
+  {
+    name: "Kathalu",
+    blurb: "Telugu village tales told aloud, with painted pictures that move.",
+    url: "https://kathalu.krishnabuilds.dev",
+    group: "explore",
+    status: "live",
+    stack: ["HTML", "Canvas", "Cloudflare"],
+  },
 ];

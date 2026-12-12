@@ -6,7 +6,7 @@ import { Footer } from "./Footer";
 import { inline, Markdown } from "./Markdown";
 
 const packages = ["tokens", "ui", "config"];
-const appFolders = ["portal", "chalkline", "stickyard", "sumyard", "arcade", "story-maps", "blanketby"];
+const appFolders = ["portal", "chalkline", "stickyard", "sumyard", "arcade", "story-maps", "blanketby", "kathalu"];
 const domains = [
   "krishnabuilds.dev",
   "arcade.krishnabuilds.dev",
@@ -15,6 +15,7 @@ const domains = [
   "sumyard.krishnabuilds.dev",
   "story-maps.krishnabuilds.dev",
   "blanketby.krishnabuilds.dev",
+  "kathalu.krishnabuilds.dev",
 ];
 
 // Hand-written SVG, drawn with the shared tokens (.dg-* classes in styles.css).
@@ -22,12 +23,12 @@ function Diagram() {
   return (
     <svg
       className="diagram"
-      viewBox="0 0 320 608"
+      viewBox="0 0 320 638"
       role="img"
       aria-labelledby="diagram-title"
     >
       <title id="diagram-title">
-        One public repo with shared packages (tokens, ui, config) and seven apps.
+        One public repo with shared packages (tokens, ui, config) and eight apps.
         GitHub Actions runs CI on every pull request and a path-filtered deploy
         per app, to one Cloudflare Worker per app on its own subdomain.
       </title>
@@ -68,7 +69,7 @@ function Diagram() {
       </text>
       <path className="dg-arrow" d="M160 320v20" />
       <path className="dg-head" d="M160 348l-5-8h10z" />
-      <rect className="dg-group" x="8" y="348" width="304" height="252" rx="10" />
+      <rect className="dg-group" x="8" y="348" width="304" height="282" rx="10" />
       <text className="dg-title" x="20" y="370">
         Cloudflare · one Worker per app
       </text>

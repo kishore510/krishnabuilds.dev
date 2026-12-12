@@ -199,6 +199,23 @@ const previews: Record<string, () => React.JSX.Element> = {
       <rect className="pv-fill--amber" x="201" y="82" width="10" height="10" rx="2" />
     </>
   ),
+  // A village lake in the sun: a palm, a tiled house and a full lake, framed
+  // like a page from a story magazine.
+  Kathalu: () => (
+    <>
+      <rect className="pv-frame" x="14" y="12" width="292" height="156" rx="6" />
+      <circle className="pv-halo pv-pulse" cx="250" cy="44" r="22" />
+      <circle className="pv-hue-fill" cx="250" cy="44" r="13" />
+      <path className="pv-land" d="M14 118c50-18 120-22 170-10s90 8 122-2v62H14z" />
+      <ellipse className="pv-panel" cx="170" cy="140" rx="92" ry="16" />
+      <path className="pv-grid" d="M110 140h40M180 136h46M150 146h36" />
+      <rect className="pv-panel" x="44" y="84" width="46" height="34" rx="3" />
+      <path className="pv-line" d="M38 88l29-22 29 22" />
+      <rect className="pv-fill--amber" x="60" y="98" width="14" height="20" rx="2" />
+      <path className="pv-line" d="M112 116c2-22 6-38 14-52" />
+      <path className="pv-line" d="M126 64c-12-4-22 2-26 10M126 64c10-8 22-6 28 2M126 64c-2-10 4-18 12-20" />
+    </>
+  ),
 };
 
 export function Preview({ name }: { name: string }) {

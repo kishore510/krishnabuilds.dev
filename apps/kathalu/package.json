@@ -1,0 +1,25 @@
+{
+  "name": "@krishnabuilds/kathalu",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Kathalu: Telugu village tales, told aloud, with pictures that move.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "lint": "eslint .",
+    "typecheck": "tsc",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@fontsource/alegreya-sans": "5.3.1",
+    "@fontsource/mandali": "5.3.1",
+    "@fontsource/ramaraja": "5.3.1",
+    "@krishnabuilds/config": "workspace:*",
+    "@krishnabuilds/tokens": "workspace:*",
+    "@types/node": "24.19.2",
+    "eslint": "10.13.0",
+    "typescript": "6.0.3",
+    "vitest": "4.1.11",
+    "wrangler": "4.152.0"
+  }
+}
