@@ -875,3 +875,9 @@ stories read, no play counts, nothing sent anywhere. Each new story copies the
 village picture and changes only what its story needs, rather than sharing one
 village file: a story stays one folder that can be drawn and checked on its
 own.
+
+## 2026-12-12 — Kathalu: Telugu village tales with painted pictures
+
+A new app, Kathalu (`apps/kathalu`, `kathalu.krishnabuilds.dev`): original village folk tales in the spirit of the 1990s Telugu story magazines, told aloud in Telugu, with the words in Telugu and English. It is its own app rather than a Blanketby story because it is for a different audience and mood (bright daytime tales for any age, not toddlers winding down), in another language, and drawn another way. The first story is Bangaru Cheruvu (The Golden Lake).
+
+The pictures are painted with an image model (one character sheet first, then each scene drawn from it so the people stay the same) and committed as JPEGs, because hand-drawn SVG could not give the painted magazine look. The motion is ours, in the page: a slow camera across each painting and weather drawn on a canvas over it (heat, dust, rain and lightning, sparkles, petals). As in Blanketby, the narration is recorded once with a text-to-speech service (ElevenLabs) and served as a static MP3; no key is in the repo. One recording covers the whole story, and everything on the page follows its playback time, so pausing and jumping to a scene need no timers. Caption timings come from a forced alignment of the recording. The Telugu fonts (Ramaraja and Mandali) are self-hosted from Fontsource, so pages make no requests to other sites.
