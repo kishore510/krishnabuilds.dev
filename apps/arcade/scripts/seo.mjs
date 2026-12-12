@@ -2,7 +2,8 @@
 // head tags every game page needs (description, canonical link, share tags, JSON-LD).
 //
 //   node scripts/seo.mjs --sitemap   write sitemap.xml (the deploy runs this; the file is git-ignored)
-//   node scripts/seo.mjs --inject    add any missing head tags to game pages (safe to re-run)
+//   node scripts/seo.mjs --inject    add any missing head tags to game pages, and refresh the
+//                                    plain game links on the landing page (safe to re-run)
 //
 // The GAMES list in index.html is the source for names, taglines and dates, so a new
 // game needs its entry there and then one `--inject`; scripts/seo.test.mjs says so if not.
@@ -97,6 +98,23 @@ export function inject(html, slug, game) {
   return out;
 }
 
+// The landing page builds its cards in script, so crawlers that don't run it would see
+// no games. The shelf therefore ships with a plain link per game, which the script
+// replaces with the cards as soon as it runs.
+const SHELF = /(<div class="cartridges" id="cartridges">)[\s\S]*?(<\/div>\n    <div class="shelf-bar">)/;
+
+/** The plain links the shelf holds before its script runs. @param {Map<string, { name: string, tagline: string }>} games */
+export function shelfLinks(games) {
+  const rows = [...games].map(([slug, g]) => `      <a class="cartridge" href="games/${slug}/"><span class="info"><span class="name">${esc(g.name)}</span> <span class="tagline">${esc(g.tagline)}</span></span></a>`);
+  return `\n${rows.join('\n')}\n    `;
+}
+
+/** Puts the plain game links into the landing page's shelf. @param {string} html */
+export function injectShelf(html) {
+  if (!SHELF.test(html)) throw new Error('index.html: could not find the shelf');
+  return html.replace(SHELF, (_, open, close) => `${open}${shelfLinks(parseGames(html))}${close}`);
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const mode = process.argv[2];
   if (mode === '--sitemap') {
@@ -112,6 +130,10 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       const after = inject(before, slug, game);
       if (after !== before) { writeFileSync(file, after); console.log(`updated games/${slug}`); }
     }
+    const home = join(APP, 'index.html');
+    const before = readFileSync(home, 'utf8');
+    const after = injectShelf(before);
+    if (after !== before) { writeFileSync(home, after); console.log('updated the game links in index.html'); }
   } else {
     console.error('usage: node scripts/seo.mjs --sitemap | --inject');
     process.exitCode = 1;
