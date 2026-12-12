@@ -116,13 +116,14 @@ From phase 3 (2026-12-12):
   canonical link, link-preview tags, `public/og.png` and JSON-LD, and the
   build writes `sitemap.xml` and `robots.txt`. `apps/blanketby/CHANGELOG.md`
   starts at 0.3.0.
-- **Two new stories, both drafts:** Nell Bakes the Morning Buns and Granny
-  Tuft's Big Blanket. The owner edits and approves their text, then sets
-  `"status": "approved"`; only then record their narration (through the
-  ElevenLabs connector in a Claude session, as for Moss, or
-  `pnpm narrate <id> elevenlabs U1xXYn8cDFT02st4a5oq`: Eleanor Grace,
-  `eleven_v4`, scenes "[warmly]" until everyone starts falling asleep, then
-  "[calmly]"). Until then they are read aloud, and the shelf says so.
+- **Two new stories, approved and recorded (2026-12-12):** the owner
+  approved Nell Bakes the Morning Buns and Granny Tuft's Big Blanket as
+  written, and both were recorded through the ElevenLabs connector, as for
+  Moss: Eleanor Grace (`U1xXYn8cDFT02st4a5oq`, `eleven_v4`), one take per
+  scene, scenes 1 to 8 "[warmly]" and 9 to 13 "[calmly]" from the first
+  resident falling asleep. Nell's is about 4.3 minutes, Granny Tuft's about
+  3.9. Every take's word timings matched its scene's text. All three stories
+  now offer Listen.
 - **How a new story is drawn:** copy an existing story's `world.svg` and
   `world.css` and change only what the story needs (Nell's story changes the
   bakery window; Granny Tuft's, her round window and a moonlit wash on the
