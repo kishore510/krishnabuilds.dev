@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 
-import { buildSitemap, gameDescription, gameFolders, gameTitle, gameUrl, inject, parseGames } from './seo.mjs';
+import { buildSitemap, gameDescription, gameFolders, gameTitle, gameUrl, inject, injectShelf, parseGames } from './seo.mjs';
 
 const APP = join(fileURLToPath(import.meta.url), '..', '..');
 const games = parseGames(readFileSync(join(APP, 'index.html'), 'utf8'));
@@ -44,4 +44,10 @@ test('robots.txt names the sitemap and keeps crawlers off the API', () => {
   const txt = readFileSync(join(APP, 'robots.txt'), 'utf8');
   assert.ok(txt.includes('Sitemap: https://arcade.krishnabuilds.dev/sitemap.xml'));
   assert.ok(txt.includes('Disallow: /api/'));
+});
+
+test('the landing page ships a plain link to every game, for crawlers that run no script', () => {
+  const html = readFileSync(join(APP, 'index.html'), 'utf8');
+  assert.equal(injectShelf(html), html, `the game links in index.html are out of date. ${FIX}`);
+  for (const slug of gameFolders(APP)) assert.ok(html.includes(`href="games/${slug}/"`), `index.html: no plain link to ${slug}. ${FIX}`);
 });
