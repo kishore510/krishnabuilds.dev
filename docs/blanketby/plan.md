@@ -120,8 +120,9 @@ From phase 2 (2026-12-12):
      or `AZURE_SPEECH_KEY` with `AZURE_SPEECH_REGION`.
   2. Runs `pnpm narrate samples` in `apps/blanketby` and listens to the
      first two scenes in each voice, in `.work/voices/`.
-  3. Approves the story's text first (narration of a draft has to be
-     recorded again after every edit), sets `"status": "approved"`.
+  3. (Done 2026-12-12: the owner approved the story's text. Changes to
+     cameras, flags and the picture don't need a new recording; only the
+     words are checked.)
   4. Runs `pnpm narrate moss-lights-the-lanterns <service> <voice>` and
      commits `stories/moss-lights-the-lanterns/narration/` in a small PR.
   If a service's request fails, its code is in `scripts/voices.mjs`.
