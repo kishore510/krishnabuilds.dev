@@ -124,7 +124,7 @@
   sizer.observe(cv);
   const rnd = (a, b) => a + Math.random() * (b - a);
   const PETAL = ["#f39c12", "#e8590c", "#ffd43b", "#d6336c", "#fff"];
-  const COUNT = { heat: 24, lamp: 18, dust: 40, sun: 18, clouds: 0, rain: 220, sparkle: 40, petals: 60 };
+  const COUNT = { heat: 24, lamp: 18, dust: 40, sun: 18, clouds: 0, rain: 220, sparkle: 40, petals: 60, fireflies: 34 };
 
   function mk(fx, init) {
     switch (fx) {
@@ -136,6 +136,8 @@
         return { x: rnd(W * 0.2, W), y: rnd(H * 0.55, H), r: rnd(6, 26), vx: rnd(-1.2, -0.3), vy: rnd(-0.4, -0.05), o: rnd(0.08, 0.22), life: rnd(0, 1) };
       case "sparkle":
         return { x: rnd(0, W * 0.75), y: rnd(H * 0.5, H * 0.95), p: rnd(0, 6.3), s: rnd(0.03, 0.08), r: rnd(1.5, 3.5) };
+      case "fireflies":
+        return { x: rnd(0, W), y: rnd(H * 0.1, H * 0.9), p: rnd(0, 6.3), s: rnd(0.02, 0.05), a: rnd(0, 6.3), v: rnd(0.15, 0.4), r: rnd(1.5, 3) };
       case "lamp":
         return { x: W * rnd(0.78, 0.84), y: H * rnd(0.62, 0.72), vy: rnd(-0.5, -0.2), vx: rnd(-0.15, 0.15), o: 1, r: rnd(1, 2.2) };
       default:
@@ -290,6 +292,24 @@
         cx.fill();
       }
       egret(t);
+    } else if (fx === "fireflies") {
+      for (const p of P) {
+        p.p += p.s * dt;
+        p.a += rnd(-0.08, 0.08) * dt;
+        p.x = (p.x + Math.cos(p.a) * p.v * dt + W) % W;
+        p.y = Math.min(H * 0.95, Math.max(H * 0.05, p.y + Math.sin(p.a) * p.v * dt));
+        const a = 0.25 + 0.75 * Math.max(0, Math.sin(p.p));
+        const R = p.r * 6;
+        const g = cx.createRadialGradient(p.x, p.y, 0, p.x, p.y, R);
+        g.addColorStop(0, `rgba(190,255,90,${a * 0.35})`);
+        g.addColorStop(1, "rgba(190,255,90,0)");
+        cx.fillStyle = g;
+        cx.fillRect(p.x - R, p.y - R, R * 2, R * 2);
+        cx.fillStyle = `rgba(230,255,160,${a})`;
+        cx.beginPath();
+        cx.arc(p.x, p.y, p.r * 0.7, 0, 6.3);
+        cx.fill();
+      }
     } else if (fx === "lamp") {
       glow(W * 0.81, H * 0.72, W * 0.22, "255,170,60", 0.32 * (0.85 + Math.sin(t * 9) * 0.08 + Math.sin(t * 23) * 0.05));
       for (const p of P) {

@@ -38,7 +38,7 @@ public/                     favicon and og.jpg (the link-preview image)
 
 1. Write the story in Telugu, with an English line per scene. Original stories only, in the spirit of the old magazines, never a retelling of a particular published one.
 2. Paint a character sheet first, then each scene with the sheet as its reference, so the people stay the same. Ask for 16:9, no text in the picture.
-3. Record the narration once (ElevenLabs, `eleven_v4`). Check the end of the recording: the first one for Bangaru Cheruvu stopped mid-sentence, so its ending was recorded separately and joined on with ffmpeg at a sentence break. No key ever enters the repo.
+3. Record the narration once (ElevenLabs, `eleven_v4`). Check the end of the recording: the first one for Bangaru Cheruvu stopped mid-sentence, so its ending was recorded separately and joined on with ffmpeg at a sentence break. For a story of three minutes or so, record it in two halves split at a scene break and join them with a short silence (Chintachettu Deyyam: 0.8 s); align each half and offset the second half's times. No key ever enters the repo.
 4. Align the recording to get word times, group them into sentences for `cues`, and set each scene's `t` at the first word of its first sentence.
 5. `pnpm build` checks the story; then listen to it through once in the browser.
 

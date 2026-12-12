@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0 (2026-12-12): the second story
+
+- Chintachettu Deyyam (The Ghost in the Tamarind Tree): a wailing ghost in the village tamarind tree, a sorcerer selling amulets, and a girl with a clay lamp who goes to look. Eight painted scenes and a 3-minute narration in Telugu (ElevenLabs, voice "Nalini").
+- A new weather effect, fireflies, for the night scene on the hill.
+
 ## 0.1.0 (2026-12-12): the first story
 
 - Kathalu: Telugu village tales told aloud, at `kathalu.krishnabuilds.dev`.

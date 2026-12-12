@@ -5,7 +5,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 
 export const APP_DIR = new URL("../", import.meta.url).pathname;
-export const EFFECTS = ["heat", "lamp", "dust", "sun", "clouds", "rain", "sparkle", "petals"];
+export const EFFECTS = ["heat", "lamp", "dust", "sun", "clouds", "rain", "sparkle", "petals", "fireflies"];
 
 /**
  * @typedef {{ img: string, alt: string, t: number, fx: string, cam: number[], te: string, en: string }} Scene
