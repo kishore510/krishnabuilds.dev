@@ -6,14 +6,24 @@
 //   story.json  title, description, refrain, status and its scenes (below)
 //   world.svg   the whole picture, in world units; the camera moves over it
 //   world.css   what each scene's flags do to the picture
+//   narration/  optional: the recorded voice, one MP3 per scene, and
+//               narration.json (made by scripts/narrate.mjs, below)
 // A scene is { camera: [cx, cy, zoom], text: [...lines], on?, off?, set? }:
 // `on` and `off` add and remove flags (classes on the stage) and `set` sets
 // data- attributes; both carry on into later scenes until changed.
 
+import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 
 /** @typedef {{ camera: number[], text: string[], on?: string[], off?: string[], set?: Record<string, string> }} Scene */
 /** @typedef {{ id: string, title: string, description: string, refrain: string, status: "draft" | "approved", scenes: Scene[] }} Story */
+
+/**
+ * stories/<id>/narration/narration.json: which voice read the story, and
+ * each scene's file, length and a hash of what was read, so a change to the
+ * text or the voice shows up as stale narration.
+ * @typedef {{ service: string, voice: string, model: string, credit: string, scenes: { file: string, seconds: number, hash: string }[] }} Narration
+ */
 
 export const APP_DIR = new URL("../", import.meta.url).pathname;
 
@@ -91,8 +101,66 @@ export function checkStory(story, folder) {
 }
 
 /**
- * Every story in stories/, with its picture and styles.
- * @returns {{ story: Story, svg: string, css: string }[]}
+ * What a scene's recording was made from: the voice and the words.
+ * @param {{ service: string, voice: string, model: string }} voice
+ * @param {Scene} scene
+ */
+export function sceneHash(voice, scene) {
+  return createHash("sha256")
+    .update(JSON.stringify([voice.service, voice.voice, voice.model, scene.text]))
+    .digest("hex")
+    .slice(0, 16);
+}
+
+/** The file for scene i (from 0). @param {number} i */
+export const sceneFile = (i) => `${String(i + 1).padStart(2, "0")}.mp3`;
+
+/**
+ * Everything wrong with a story's narration; empty when it matches the story.
+ * @param {Story} story
+ * @param {Narration} narration
+ * @param {(file: string) => boolean} [exists] whether a file is in narration/
+ * @returns {string[]}
+ */
+export function checkNarration(story, narration, exists = () => true) {
+  /** @type {string[]} */
+  const problems = [];
+  for (const key of /** @type {const} */ (["service", "voice", "model", "credit"])) {
+    if (typeof narration[key] !== "string" || !narration[key].trim()) problems.push(`${key} is missing`);
+  }
+  if (!Array.isArray(narration.scenes)) return [...problems, "scenes is missing"];
+  if (narration.scenes.length !== story.scenes.length) {
+    problems.push(`${narration.scenes.length} recordings for ${story.scenes.length} scenes`);
+  }
+  story.scenes.forEach((scene, i) => {
+    const rec = narration.scenes[i];
+    if (!rec) return;
+    const at = `scene ${i + 1}`;
+    if (rec.file !== sceneFile(i)) problems.push(`${at}: file must be ${sceneFile(i)}`);
+    else if (!exists(rec.file)) problems.push(`${at}: ${rec.file} is missing`);
+    if (!(rec.seconds > 0)) problems.push(`${at}: seconds must be above 0`);
+    if (rec.hash !== sceneHash(narration, scene)) problems.push(`${at}: the text changed since it was recorded`);
+  });
+  return problems;
+}
+
+/**
+ * One story's story.json, checked.
+ * @param {string} id
+ * @returns {Story}
+ */
+export function loadStoryFile(id) {
+  const path = `${APP_DIR}stories/${id}/story.json`;
+  if (!ID.test(id) || !existsSync(path)) throw new Error(`no story ${JSON.stringify(id)} in stories/`);
+  const story = /** @type {Story} */ (JSON.parse(readFileSync(path, "utf8")));
+  const problems = checkStory(story, id);
+  if (problems.length) throw new Error(`stories/${id}/story.json has problems:\n- ${problems.join("\n- ")}`);
+  return story;
+}
+
+/**
+ * Every story in stories/, with its picture, styles and narration, if any.
+ * @returns {{ story: Story, svg: string, css: string, narration: Narration | null }[]}
  */
 export function loadStories() {
   const dir = `${APP_DIR}stories/`;
@@ -105,9 +173,19 @@ export function loadStories() {
       for (const file of ["story.json", "world.svg", "world.css"]) {
         if (!existsSync(at + file)) throw new Error(`stories/${name}/${file} is missing`);
       }
-      const story = /** @type {Story} */ (JSON.parse(readFileSync(`${at}story.json`, "utf8")));
-      const problems = checkStory(story, name);
-      if (problems.length) throw new Error(`stories/${name}/story.json has problems:\n- ${problems.join("\n- ")}`);
-      return { story, svg: readFileSync(`${at}world.svg`, "utf8"), css: readFileSync(`${at}world.css`, "utf8") };
+      const story = loadStoryFile(name);
+      /** @type {Narration | null} */
+      let narration = null;
+      if (existsSync(`${at}narration/narration.json`)) {
+        narration = JSON.parse(readFileSync(`${at}narration/narration.json`, "utf8"));
+        const wrong = checkNarration(story, /** @type {Narration} */ (narration), (f) => existsSync(`${at}narration/${f}`));
+        if (wrong.length) {
+          throw new Error(
+            `stories/${name}/narration is out of date:\n- ${wrong.join("\n- ")}\n` +
+              `Record it again with: pnpm narrate ${name} (see scripts/narrate.mjs)`,
+          );
+        }
+      }
+      return { story, svg: readFileSync(`${at}world.svg`, "utf8"), css: readFileSync(`${at}world.css`, "utf8"), narration };
     });
 }

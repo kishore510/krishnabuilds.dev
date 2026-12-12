@@ -1,9 +1,14 @@
 // Blanketby's story player, inlined into each story page after core.js and
-// music.js. The parent reads the text aloud (narration comes in phase 2)
-// and steps through the scenes; the camera drifts over the village, the
-// music plays underneath, and at the end everything fades to black. Nothing
-// plays next on its own. Only the music and timer choices are kept, in
-// localStorage ("blanketby-prefs").
+// music.js. Two ways to play a story:
+//   - Read it myself: the parent reads the text aloud and taps Next.
+//   - Listen (when the story has narration): the recorded voice reads each
+//     scene, the scenes follow it with a pause between them that grows as
+//     the story winds down, and the music dips under the voice.
+// The camera drifts over the village, the music plays underneath, and at
+// the end everything fades to black. Nothing plays next on its own.
+// "Screen off" puts a black cover over the page while the sound goes on.
+// Only the music and timer choices are kept, in localStorage
+// ("blanketby-prefs").
 
 (function () {
   var Core = BlanketbyCore;
@@ -15,7 +20,7 @@
     return /** @type {HTMLElement} */ (document.getElementById(id));
   }
 
-  /** @type {{ title: string, refrain: string, scenes: { camera: number[], text: string[], on?: string[], off?: string[], set?: Record<string, string> }[] }} */
+  /** @type {{ title: string, refrain: string, scenes: { camera: number[], text: string[], on?: string[], off?: string[], set?: Record<string, string> }[], narration: { file: string, seconds: number }[] | null }} */
   var story = JSON.parse($("bb-data").textContent || "{}");
   var scenes = story.scenes;
   var stage = $("bb-stage");
@@ -26,13 +31,23 @@
   var next = /** @type {HTMLButtonElement} */ ($("bb-next"));
   var musicBtn = $("bb-music");
   var timerBtn = $("bb-timer");
+  var pauseBtn = $("bb-pause");
   var curtain = $("bb-curtain");
+  var dark = $("bb-dark");
+  var voice = new Audio();
+  voice.preload = "auto";
   var music = BlanketbyMusic.create();
   var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   var prefs = Core.readPrefs(safeGet());
   var index = 0;
   var ended = false;
+  var listening = false;
+  var paused = false;
+  var endAfterScene = false; // the timer ran out while the voice was reading
+  /** @type {ReturnType<typeof setTimeout> | null} */ var waitTimer = null;
+  /** @type {(() => void) | null} */ var pending = null;
+  /** @type {ReturnType<typeof setTimeout> | null} */ var peekTimer = null;
   /** @type {number} */ var timerEnds = 0;
   /** @type {ReturnType<typeof setInterval> | null} */ var timerTick = null;
   /** @type {{ release(): Promise<void> } | null} */ var wakeLock = null;
@@ -119,6 +134,8 @@
     if (ended) return;
     ended = true;
     stopTimer();
+    clearWait();
+    voice.pause();
     curtain.hidden = false;
     // Let the browser paint it clear first, so the fade runs.
     requestAnimationFrame(function () {
@@ -131,8 +148,9 @@
     wakeLock = null;
   }
 
-  function readAgain() {
+  function again() {
     ended = false;
+    endAfterScene = false;
     curtain.classList.remove("bb-closed");
     curtain.hidden = true;
     music = BlanketbyMusic.create();
@@ -140,7 +158,103 @@
     music.start();
     keepAwake();
     startTimer();
-    show(0);
+    if (listening) playScene(0, 2);
+    else show(0);
+  }
+
+  // --- listening ----------------------------------------------------------------
+  // One audio element plays each scene's file in turn. wait() runs the next
+  // step after a pause, and holds it while the story is paused.
+
+  function clearWait() {
+    if (waitTimer) clearTimeout(waitTimer);
+    waitTimer = null;
+    pending = null;
+  }
+
+  /** @param {number} seconds @param {() => void} fn */
+  function wait(seconds, fn) {
+    clearWait();
+    pending = fn;
+    if (paused) return;
+    waitTimer = setTimeout(function () {
+      waitTimer = null;
+      pending = null;
+      fn();
+    }, seconds * 1000);
+  }
+
+  /** Shows scene i, then reads it after a moment. @param {number} i @param {number} lead seconds */
+  function playScene(i, lead) {
+    voice.pause();
+    music.setDuck(false);
+    show(i);
+    wait(lead, speak);
+  }
+
+  function speak() {
+    if (!story.narration) return;
+    voice.muted = false;
+    voice.src = story.narration[index].file;
+    voice.play().then(function () { music.setDuck(true); }).catch(stopListening);
+  }
+
+  function sceneRead() {
+    music.setDuck(false);
+    if (endAfterScene) {
+      goodnight();
+      return;
+    }
+    var gap = Core.sceneGap(index, scenes.length);
+    if (index === scenes.length - 1) wait(gap, goodnight);
+    else wait(gap, function () { playScene(index + 1, 1.5); });
+  }
+
+  /** @param {boolean} value */
+  function setPaused(value) {
+    paused = value;
+    pauseBtn.textContent = paused ? "Play" : "Pause";
+    pauseBtn.setAttribute("aria-pressed", String(paused));
+    if (paused) {
+      if (waitTimer) clearTimeout(waitTimer);
+      waitTimer = null;
+      voice.pause();
+      music.setDuck(false);
+    } else if (pending) {
+      wait(1, pending);
+    } else if (voice.src && !voice.ended) {
+      voice.play().then(function () { music.setDuck(true); }).catch(stopListening);
+    }
+  }
+
+  /** If the voice can't play (offline, a missing file), carry on as a read-aloud story. */
+  function stopListening() {
+    if (!listening) return;
+    listening = false;
+    clearWait();
+    voice.pause();
+    music.setDuck(false);
+    showMode();
+  }
+
+  function showMode() {
+    pauseBtn.hidden = !listening;
+    count.hidden = listening;
+    $("bb-again").textContent = listening ? "Listen again" : "Read again";
+  }
+
+  // --- screen off -----------------------------------------------------------------
+  // A black cover over everything, not the phone's own screen lock, which
+  // would stop the sound on some phones. A tap shows a faint way back.
+
+  function screenOff() {
+    dark.hidden = false;
+    dark.classList.remove("bb-peek");
+  }
+
+  function screenOn() {
+    dark.hidden = true;
+    if (peekTimer) clearTimeout(peekTimer);
   }
 
   // --- sleep timer --------------------------------------------------------------
@@ -159,7 +273,14 @@
     var tick = function () {
       var left = timerEnds - Date.now();
       timerBtn.textContent = Core.timerLabel(left);
-      if (left <= 0) goodnight();
+      if (left > 0) return;
+      // Never cut the voice off mid-scene: finish the scene, then goodnight.
+      if (listening && !voice.paused && !voice.ended) {
+        endAfterScene = true;
+        stopTimer();
+      } else {
+        goodnight();
+      }
     };
     tick();
     timerTick = setInterval(tick, 5000);
@@ -181,20 +302,69 @@
 
   // --- wiring -------------------------------------------------------------------
 
-  $("bb-begin").addEventListener("click", function () {
+  /** @param {boolean} listen */
+  function begin(listen) {
     $("bb-cover").classList.add("bb-gone");
     setTimeout(function () { $("bb-cover").hidden = true; }, 2000);
     music.setOn(prefs.music);
     music.start();
     keepAwake();
     startTimer();
-    next.focus();
-  });
+    listening = listen;
+    showMode();
+    if (listen && story.narration) {
+      // Phones only let a page play sound it started from a tap, so start
+      // the voice now, silently, and let it read once the cover has gone.
+      voice.src = story.narration[0].file;
+      voice.muted = true;
+      voice.play().then(function () {
+        if (!voice.muted) return; // already reading for real
+        voice.pause();
+        voice.muted = false;
+      }).catch(function () { voice.muted = false; });
+      show(0);
+      wait(2.5, speak);
+      pauseBtn.focus();
+    } else {
+      next.focus();
+    }
+  }
 
-  prev.addEventListener("click", function () { show(index - 1); });
+  $("bb-begin").addEventListener("click", function () { begin(false); });
+  var listenBtn = document.getElementById("bb-listen");
+  if (listenBtn) listenBtn.addEventListener("click", function () { begin(true); });
+
+  /** @param {number} i */
+  function go(i) {
+    if (!listening) {
+      show(i);
+      return;
+    }
+    endAfterScene = false;
+    if (paused) setPaused(false);
+    playScene(i, 0.8);
+  }
+
+  prev.addEventListener("click", function () { go(index - 1); });
   next.addEventListener("click", function () {
     if (index === scenes.length - 1) goodnight();
-    else show(index + 1);
+    else go(index + 1);
+  });
+  pauseBtn.addEventListener("click", function () { setPaused(!paused); });
+  voice.addEventListener("ended", sceneRead);
+  voice.addEventListener("error", function () {
+    if (voice.getAttribute("src")) stopListening();
+  });
+
+  $("bb-dim").addEventListener("click", screenOff);
+  $("bb-wake").addEventListener("click", function (e) {
+    e.stopPropagation();
+    screenOn();
+  });
+  dark.addEventListener("click", function () {
+    dark.classList.add("bb-peek");
+    if (peekTimer) clearTimeout(peekTimer);
+    peekTimer = setTimeout(function () { dark.classList.remove("bb-peek"); }, 5000);
   });
 
   musicBtn.addEventListener("click", function () {
@@ -213,9 +383,13 @@
     timerBtn.textContent = prefs.timer ? "Sleep in " + prefs.timer + " min" : "Timer off";
   });
 
-  $("bb-again").addEventListener("click", readAgain);
+  $("bb-again").addEventListener("click", again);
 
   document.addEventListener("keydown", function (e) {
+    if (!dark.hidden) {
+      if (e.key === "Escape") screenOn();
+      return;
+    }
     if (ended || !$("bb-cover").hidden) return;
     if (e.key === "ArrowRight") next.click();
     if (e.key === "ArrowLeft" && !prev.disabled) prev.click();

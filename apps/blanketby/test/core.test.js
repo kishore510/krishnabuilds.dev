@@ -34,6 +34,15 @@ describe("slowness", () => {
   });
 });
 
+describe("sceneGap", () => {
+  it("pauses longer between scenes as the story goes on, and longest at the end", () => {
+    expect(Core.sceneGap(0, 12)).toBe(2.5);
+    expect(Core.sceneGap(10, 12)).toBeGreaterThan(Core.sceneGap(5, 12));
+    expect(Core.sceneGap(10, 12)).toBeLessThan(5.5);
+    expect(Core.sceneGap(11, 12)).toBe(6);
+  });
+});
+
 describe("cameraTransform", () => {
   it("scales, then centres the spot", () => {
     expect(Core.cameraTransform([600, 800, 1.5])).toBe("scale(1.5) translate(-600px, -800px)");

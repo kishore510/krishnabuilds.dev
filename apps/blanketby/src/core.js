@@ -48,6 +48,17 @@ var BlanketbyCore = (function () {
     return "scale(" + camera[2] + ") translate(" + -camera[0] + "px, " + -camera[1] + "px)";
   }
 
+  /**
+   * Seconds of quiet after scene i of n is read, before the next one: the
+   * pauses grow as the story winds down, and the last is the longest.
+   * @param {number} i
+   * @param {number} n
+   */
+  function sceneGap(i, n) {
+    if (i >= n - 1) return 6;
+    return Math.round((2.5 + 3 * (i / Math.max(n - 1, 1))) * 10) / 10;
+  }
+
   /** The sleep timer's choices, in minutes; 0 is off. */
   var TIMERS = [0, 10, 20, 30];
 
@@ -83,5 +94,5 @@ var BlanketbyCore = (function () {
     return prefs;
   }
 
-  return { sceneState: sceneState, slowness: slowness, cameraTransform: cameraTransform, nextTimer: nextTimer, timerLabel: timerLabel, readPrefs: readPrefs, TIMERS: TIMERS };
+  return { sceneState: sceneState, slowness: slowness, sceneGap: sceneGap, cameraTransform: cameraTransform, nextTimer: nextTimer, timerLabel: timerLabel, readPrefs: readPrefs, TIMERS: TIMERS };
 })();
