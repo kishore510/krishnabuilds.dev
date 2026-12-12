@@ -43,7 +43,7 @@ array is the source of truth. As of 1.79.0, by category, oldest first:
 
 **Puzzle** (10)
 
-- **Slide** (`games/slide/`, 2026-07-11): Classic sliding tile puzzle — numbers or a picture. 3×3 to 5×5.
+- **Slide** (`games/slide/`, 2026-07-11): A lantern show in twenty painted slides: slide each picture back together and bring it into focus.
 - **Shard Rush** (`games/shard-rush/`, 2026-07-19): Match shards to light twelve stained-glass windows, then race the clock in Rush.
 - **Mosaica** (`games/mosaica/`, 2026-07-26): Drop glazed tiles, fire full rows, and lay every row you fire in your own courtyard.
 - **Comet Watch** (`games/comet-watch/`, 2026-07-30): Clear the night sky, one patch at a time.

@@ -808,3 +808,21 @@ with `/games/slice-master` redirected there, so its play count starts again.
 Like the other rebuilds it is `index.html`, `style.css` and ES modules in
 `js/`, with the rules pure and tested (`scripts/chop-stall.test.mjs`) and a
 balance bot (`scripts/chop-stall-bot.mjs`).
+
+## 2026-12-12 — Arcade: Slide becomes a lantern show
+
+The refresh table planned picture packs and move-count stars for Slide, but
+stars and level maps are what many refreshed games already use, so it is
+shaped around a magic lantern instead. Each puzzle is a painted glass slide;
+tiles in their place are projected on a theatre screen above the board, and
+a solved slide animates. The twenty slides tell five four-slide stories,
+played in order from 3 x 3 to 5 x 5, and a finished story plays as a show:
+the reason to come back is the stories and sharpening each slide, not stars.
+Grading by moves needs a fair target, so each shuffle comes from a generated
+bank with an exact par (IDA* with Manhattan distance and linear conflicts),
+and focus (Soft, Clear, Sharp) is measured against it; a full 5 x 5 shuffle
+has no practical exact par, so 5 x 5 scrambles are shorter walks. The
+lantern room adds the player's own photo, cropped in the browser and never
+stored or sent. Like the other rebuilds it is `index.html`, `style.css` and
+ES modules in `js/`, with the rules pure and tested (`scripts/slide.test.mjs`)
+and a balance bot (`scripts/slide-bot.mjs`).

@@ -179,7 +179,7 @@ gentle music, themes to unlock and daily challenges with streaks.
 | ~~Veg Merge (`veg-merge`)~~ | Retired in 1.118.0 | Not replaced: Willow took its slot in 1.118.0 and was withdrawn in 1.119.0 (see `docs/decisions.md`, 2026-12-11) | – |
 | Shard Rush (`shard-rush`) | Match shards, cascades | Flag: match-3 classics. Gem shine and cascade juice, level map with goals, boosters | M |
 | Mosaica (`mosaica`) | Stack and clear tiles | Flag: falling-block classics (keep its ceramic look, never their look or name). Kiln themes, effects, music that layers with lines. Rebuilt upright as one firing per run with gold seams and ash; the Courtyard lays every row you fire (see 2a) | M |
-| Slide (`slide`) | Sliding tile puzzle | Picture packs, slide sounds, move-count stars | S |
+| Slide (`slide`) | Sliding tile puzzle | Picture packs, slide sounds, move-count stars. Rebuilt upright as a lantern show: twenty painted slides in five stories, tiles in place projected on a theatre screen, focus graded against an exact par instead of stars (see 2a) | S |
 | Comet Watch (`comet-watch`) | Clear the sky patch by patch | Night-sky art and twinkle, satisfying reveals, daily board, streaks | S |
 | Solitaire (`solitaire`) | Klondike | Card backs and tables to unlock, smooth card flights, daily deal, win animation | S |
 | Sudoku (`sudoku`) | Number logic | Calm themes, pencil marks polish, daily puzzle and streak. Rebuilt upright as a belfry: grids graded by a human-style solver, and a tower of nine technique bells cast and tuned by the logic you use (see 2a) | S |
@@ -257,3 +257,4 @@ Or name a game to jump the queue. The long form, if you want to spell it out
 | Fuseblock | 2026-12-11 | #255 | 1.120.0 |
 | Air Hockey (jumped the queue at the owner's request) | 2026-12-11 | #256 | 1.121.0 |
 | Chop Stall, was Slice Master (jumped the queue at the owner's request) | 2026-12-12 | #257 | 1.122.0 |
+| Slide (jumped the queue at the owner's request) | 2026-12-12 | #PR | 1.123.0 |
