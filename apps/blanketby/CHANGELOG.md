@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1 (2026-12-12): every story read aloud
+
+- Nell Bakes the Morning Buns and Granny Tuft's Big Blanket are approved and read by the same recorded voice as Moss (Eleanor Grace, from ElevenLabs), so all three stories offer Listen.
+
 ## 0.3.0 (2026-12-12): the shelf and the launch
 
 - The home page is a shelf: a little picture, the length and a line about each story. The story played last goes first, marked "Last time", or "Carry on from scene N" if it was left part way through.

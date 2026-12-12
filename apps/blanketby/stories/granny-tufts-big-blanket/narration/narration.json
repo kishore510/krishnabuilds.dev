@@ -1,0 +1,73 @@
+{
+  "service": "elevenlabs",
+  "voice": "U1xXYn8cDFT02st4a5oq",
+  "model": "eleven_v4",
+  "credit": "Read by a computer voice from ElevenLabs (elevenlabs.io).",
+  "scenes": [
+    {
+      "file": "01.mp3",
+      "seconds": 31.11,
+      "hash": "b798f949518f9418"
+    },
+    {
+      "file": "02.mp3",
+      "seconds": 18.86,
+      "hash": "fe299249b6cd0ac2"
+    },
+    {
+      "file": "03.mp3",
+      "seconds": 16.69,
+      "hash": "b1467f746512b9c1"
+    },
+    {
+      "file": "04.mp3",
+      "seconds": 14.47,
+      "hash": "f9b465fa9aa8807b"
+    },
+    {
+      "file": "05.mp3",
+      "seconds": 14.71,
+      "hash": "d9a063da7d45d70a"
+    },
+    {
+      "file": "06.mp3",
+      "seconds": 14.71,
+      "hash": "1b285a320dc97dbc"
+    },
+    {
+      "file": "07.mp3",
+      "seconds": 27.66,
+      "hash": "6c3ed152961550f4"
+    },
+    {
+      "file": "08.mp3",
+      "seconds": 30.3,
+      "hash": "9116a9fe6770006a"
+    },
+    {
+      "file": "09.mp3",
+      "seconds": 12.23,
+      "hash": "7d860dd0c56a90ed"
+    },
+    {
+      "file": "10.mp3",
+      "seconds": 10.29,
+      "hash": "1a0a90c1db946f11"
+    },
+    {
+      "file": "11.mp3",
+      "seconds": 13.43,
+      "hash": "e091a9ce7d274b96"
+    },
+    {
+      "file": "12.mp3",
+      "seconds": 17.03,
+      "hash": "8148aebbea1627e8"
+    },
+    {
+      "file": "13.mp3",
+      "seconds": 13.66,
+      "hash": "3d9c3035bd64b1f7"
+    }
+  ]
+}
