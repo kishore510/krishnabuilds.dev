@@ -25,9 +25,10 @@ export const SERVICES = {
   elevenlabs: {
     label: "ElevenLabs (elevenlabs.io)",
     env: ["ELEVENLABS_API_KEY"],
-    model: "eleven_multilingual_v2",
-    // Premade voices: George and Alice (British), Lily (British, soft).
-    samples: ["JBFqnCBsd6RMkjVDRZzb", "Xb7hH8MSUJpSbSDYk0k2", "pFZP5JQG7iQjIQuC4Bku"],
+    // v4 reads audio tags such as [warmly]; the stories were recorded this way.
+    model: "eleven_v4",
+    // Eleanor Grace (the voice the stories use), Beth and Grandfather Joe: warm storytellers.
+    samples: ["U1xXYn8cDFT02st4a5oq", "8N2ng9i2uiUWqstgmWlH", "0lp4RIz96WD1RUtvEu3Q"],
     terms: "Publishing needs a paid plan (the free plan needs an elevenlabs.io credit and is non-commercial only).",
     async synth(lines, voice, env) {
       const res = await fetch(
@@ -36,9 +37,8 @@ export const SERVICES = {
           method: "POST",
           headers: { "xi-api-key": env.ELEVENLABS_API_KEY ?? "", "content-type": "application/json", accept: "audio/mpeg" },
           body: JSON.stringify({
-            text: lines.join("\n\n"),
+            text: `[warmly] ${lines.join("\n\n")}`,
             model_id: voice.model,
-            voice_settings: { stability: 0.7, similarity_boost: 0.7, style: 0, speed: 0.85 },
           }),
         },
       );
