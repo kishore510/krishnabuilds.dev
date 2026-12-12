@@ -847,3 +847,7 @@ where it doesn't (0 to 4 per panel). Like the other rebuilds it is
 `index.html`, `style.css` and ES modules in `js/`, with the rules pure and
 tested (`scripts/inkgrid.test.mjs`) and a balance bot
 (`scripts/inkgrid-bot.mjs`).
+
+## 2026-12-12 — Blanketby: a bedtime story series
+
+A new app, Blanketby (`apps/blanketby`, `blanketby.krishnabuilds.dev`): short, animated, original bedtime stories for toddlers, with ambient music and a narrated voice, built in phases (`docs/blanketby/plan.md`). Narration is made once per story with a text-to-speech service and served as static audio, because the browser's built-in speech voice sounds robotic and differs on every device, and live calls would need a key in the page. Music is generated in the browser with the Web Audio API, so there are no music files or licences. Everything is designed to wind a child down: dim warm colours, slow motion, a fade to black at the end, nothing playing next on its own, and a screen-off mode. No accounts, analytics or stored data about the child.
