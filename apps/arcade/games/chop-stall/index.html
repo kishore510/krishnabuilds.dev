@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chop Stall · Arcade · krishnabuilds</title>
+<meta name="description" content="Play Chop Stall free in your browser. A street-food stall at the night market. Read the tickets, slice, dice and catch to order, and grow your menu.">
+<link rel="canonical" href="https://arcade.krishnabuilds.dev/games/chop-stall/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="krishnabuilds">
+<meta property="og:title" content="Chop Stall · Arcade · krishnabuilds">
+<meta property="og:description" content="Play Chop Stall free in your browser. A street-food stall at the night market. Read the tickets, slice, dice and catch to order, and grow your menu.">
+<meta property="og:url" content="https://arcade.krishnabuilds.dev/games/chop-stall/">
+<meta property="og:image" content="https://krishnabuilds.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Chop Stall","description":"Play Chop Stall free in your browser. A street-food stall at the night market. Read the tickets, slice, dice and catch to order, and grow your menu.","url":"https://arcade.krishnabuilds.dev/games/chop-stall/","gamePlatform":"Web browser","playMode":"SinglePlayer","isAccessibleForFree":true,"isPartOf":{"@type":"WebSite","name":"Arcade","url":"https://arcade.krishnabuilds.dev/"}}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="rotateHint"><div class="icon">📱</div><div>Chop Stall is played upright.<br>Turn your phone to portrait.</div></div>
+<div id="wrap">
+  <div id="stage">
+    <canvas id="cv"></canvas>
+    <div id="topBtns">
+      <button id="muteBtn" type="button" aria-label="Sound">♪</button>
+      <button id="pauseBtn" type="button" aria-label="Pause">II</button>
+    </div>
+    <div id="hint" aria-live="polite"></div>
+
+    <div class="screen show" id="title">
+      <h1 class="logo">CHOP<span>STALL</span></h1>
+      <div class="tag">A street-food stall at the night market. Read the tickets, chop to order, keep the queue happy.</div>
+      <div class="spacer-v"></div>
+      <div class="fame" id="titleFame"></div>
+      <div class="row">
+        <button class="btn go" id="playBtn" type="button" data-kb-play>Open the stall<small></small></button>
+      </div>
+      <div class="row">
+        <button class="btn alt" id="menuBtn" type="button">The menu</button>
+        <button class="btn alt" id="howBtn" type="button">How to chop</button>
+        <button class="btn alt" id="settingsBtn" type="button">Settings</button>
+      </div>
+    </div>
+
+    <div class="screen dim" id="how">
+      <div class="card">
+        <h2>How to chop</h2>
+        <div class="how">
+          <div><span class="badge slice">SLICE</span><span>Swipe through it once.</span></div>
+          <div><span class="badge dice">DICE</span><span>Three cuts before the pieces land. Time slows after the first, so zig-zag.</span></div>
+          <div><span class="badge whole">TAP</span><span>Tap an egg to catch it whole. Cut it and it cracks.</span></div>
+          <div><span class="badge waste">WASTE</span><span>Chop anything no ticket wants and it costs you.</span></div>
+        </div>
+        <p class="small">Full tickets pay, and the quicker you are the bigger the tip. Several good cuts in one swipe is a chain bonus. Three customers walk off and the stall shuts for the night.</p>
+        <p class="small">Everything you take adds to your fame, and fame puts new dishes on the menu. Serve a dish thirty times to master it: it pays half as much again.</p>
+        <div class="row"><button class="btn go" id="howDone" type="button">Got it</button></div>
+      </div>
+    </div>
+
+    <div class="screen dim" id="menu">
+      <div class="card">
+        <div class="tabs"><h2>The menu</h2><span class="spacer"></span><button class="btn alt sm" id="menuBack" type="button">Back</button></div>
+        <p class="small" id="menuNote"></p>
+        <div id="menuList"></div>
+      </div>
+    </div>
+
+    <div class="screen dim" id="pause">
+      <div class="card">
+        <h2>Paused</h2>
+        <p class="small">Leave now and tonight's takings are lost.</p>
+        <div class="sliders"></div>
+        <div class="row">
+          <button class="btn alt" id="quitBtn" type="button">Leave</button>
+          <button class="btn go" id="resumeBtn" type="button">Resume</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen dim" id="settings">
+      <div class="card">
+        <h2>Settings</h2>
+        <div class="sliders"></div>
+        <div class="row"><button class="btn go" id="settingsDone" type="button">Done</button></div>
+      </div>
+    </div>
+
+    <div class="screen dim" id="result">
+      <div class="card">
+        <h2 id="resTitle"></h2>
+        <div class="bigscore" id="resScore"></div>
+        <div id="resNotes"></div>
+        <div class="stats" id="resStats"></div>
+        <div id="resUnlock"></div>
+        <div class="row">
+          <button class="btn alt" id="resHome" type="button">Title</button>
+          <button class="btn go" id="resAgain" type="button" data-kb-play>Next night</button>
+        </div>
+      </div>
+    </div>
+    <div id="wipe"></div>
+  </div>
+</div>
+<script type="module" src="js/main.js"></script>
+<script src="../../assets/version.js"></script>
+<script src="../../assets/game-embed.js" data-fullscreen="portrait"></script>
+</body>
+</html>

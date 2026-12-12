@@ -78,6 +78,7 @@ games/fin-dash/              — Fin Dash (canvas one-tap swimmer through five r
 games/burrow-bash/            — Burrow Bash (canvas critter-bonking day in a garden, held upright; index.html, style.css and ES modules in js/; see "Burrow Bash notes")
 games/garden-snake/           — Garden Snake (canvas caterpillar's life in a raised bed, held upright; index.html, style.css and ES modules in js/; see "Garden Snake notes")
 games/air-hockey/            — Air Hockey (canvas league of five rivals on their own tables, held upright; index.html, style.css and ES modules in js/; see "Air Hockey notes")
+games/chop-stall/            — Chop Stall (canvas swipe-to-cut street-food stall: order tickets, a menu that grows with fame; held upright; index.html, style.css and ES modules in js/; see "Chop Stall notes")
 games/jungle-runner/         — Jungle Runner (canvas side-scrolling runner, landscape fullscreen; index.html, style.css and ES modules in js/; see "Jungle Runner notes")
 games/koala-climb/            — Koala Climb (canvas one-tree climber, held upright; index.html, style.css and ES modules in js/; see "Koala Climb notes")
 games/regatta/                — Regatta (canvas sailing race against three rivals, landscape fullscreen; index.html, style.css and ES modules in js/; see "Regatta notes")
@@ -3154,6 +3155,94 @@ sides defended well), so draws happen and count.
   match), `SAVE`, `Rules`, `League`, `A`, `V`, `L()`, `RIVALS`, `TABLES`,
   `begin`, `openTitle`, `openLeague`, `showScreen`, `pauseGame`,
   `resumeGame`, `persist`, `update`, `aim`, `fit`. Nothing in the game uses
+  it.
+
+## Chop Stall notes
+
+A street-food stall at a night market (`games/chop-stall/`, new in 1.122.0
+in place of Slice Master, which shared a well-known game's name and loop;
+`/games/slice-master` redirects here; see `docs/decisions.md`, 2026-12-12).
+Same file layout as Air Hockey. Original stall, dishes, art and music; no
+bombs, no juice splashed on the background and no dojo, so it stays clear of
+the best-known fruit-slicing game. Shaped apart from the other refreshes
+(`docs/arcade-refresh.md`, 2a): **held upright** (one thumb swipes, the
+tickets need the width across the top and the throws need height); **one
+night per play** (100 s of service, no levels or stars), at one of four
+markets in turn (Lantern Lane, Harbour Steps, Temple Row, Rooftop Bazaar:
+sky, awning and song). Its own mechanic is **cutting to order**: each ticket
+line says SLICE (one cut), DICE (three cuts before the pieces land; time
+slows on it after the first, so you zig-zag) or TAP (catch an egg whole;
+cutting it cracks it), and chopping anything no ticket wants is waste. The
+reason to come back is **the menu**: fame (every coin you have ever taken)
+adds dishes, twelve in all, and serving a dish thirty times masters it (half
+as much again). No Easy/Hard: the menu growing is the difficulty.
+
+- **Files (`js/`):** `data.js` (every tuning table: layout, `ING`, `CUTS`,
+  `DISHES` with their fame, `MASTER`, `NIGHT` pace, `PAY`, `HINTS`; pure),
+  `rules.js` (a night: tickets, throws, cutting, dicing, eggs, waste, pay,
+  closing; pure and seeded, tested by `scripts/chop-stall.test.mjs`),
+  `art.js` (each ingredient's outline, whole look and cross-section, drawn
+  in code; a cut piece is the section clipped by its half-planes),
+  `scenery.js` (the market cached once per size and market; lights and
+  lanterns that pulse to the music's beat; the rail), `audio.js` (synth
+  effects; a groove per market with layers), `fx.js`, `gfx.js` (shared with
+  Air Hockey), `save.js`, `world.js` (runs a night, events into sound,
+  pictures and hints; tickets, trail, HUD; the title's backdrop), `ui.js`
+  (DOM screens), `main.js` (layout, loop, input, test handle).
+- **Cutting (`rules.js`):** fixed 1/120 s step, logical coordinates (360
+  wide). A swipe is fed as segments (`cutSegment`, every coalesced pointer
+  sample); slower than `MIN_SPEED` (380 px/s) it doesn't cut. A piece is the
+  ingredient's outline in its own space cut by half-planes `[nx, ny, d]`;
+  `pieceGeom` samples the outline (`ING[].ext` for long shapes) for the
+  piece's centre, size and share. The cut follows the swipe's line, kept
+  off the very edge so both pieces are worth having; new pieces get a 0.12 s
+  cooldown so one swipe can't cut them twice. Everything thrown up is a
+  "lot": its first cut decides what it is for (the most urgent open ticket
+  line that wants that ingredient, else waste). A slice serves at once; a
+  dice serves at three cuts across its pieces, and every cut restarts its
+  slow time (`NIGHT.hang` at `hangG` gravity); a dice that lands short frees
+  its line again. Eggs are caught by `tap`. Served pieces fly to the ticket
+  line and count when they land. Several good serves in one swipe pay
+  `PAY.chain`.
+- **A night (`NIGHT`):** up to three tickets on the rail, a new one 1.2-3 s
+  after a slot empties; slices only for the first 12 s; patience
+  `max(14, 22 - 0.08 t)` plus 3 s a line; gold tickets after 30 s (short
+  patience, triple tip); throws aimed so nothing peaks above `APEX_MIN`
+  (under the tickets), 62% of them something a ticket needs; volleys grow
+  and quicken, with a late rush in the last 25 s, all capped. Three
+  walk-offs shut the stall early (takings still count). Pay: 4 a slice, 7 a
+  dice, 5 an egg, times 1.5 for a mastered dish, a tip of up to 10 for
+  speed, and 2 off for waste.
+- **Balance (`scripts/chop-stall-bot.mjs`):** bots swipe at things near the
+  top of their arc through the pure rules (`node --no-warnings
+  scripts/chop-stall-bot.mjs 8`). Good and fair take about 550-700 a night
+  on any menu with no walk-offs; sloppy (slow, misreads a third of the
+  time) takes about 500 on the first menu and is shut early on most nights
+  with the full menu. The first new dish comes after a night, the last after
+  roughly eight for a fair player.
+- **Music:** a groove per market (`SONGS`: root, tempo, bass figure, hook):
+  bass, kick, snare and shaker; the hook from 15 s; arpeggios in the rush;
+  a counter-line while a chain is hot. The menus get a quiet version.
+- **Input:** swipe anywhere to cut; a tap (pointer down) on an egg catches
+  it. Coalesced pointer events keep a fast swipe's whole path. P / Escape
+  pause, M mute. A phone held sideways gets the turn-it-upright card and
+  pauses.
+- **Layout:** logical width 360, height 620-800 following the screen (fixed
+  during a night). The awning across the top (mute and pause sit on it), the
+  rail and tickets from y 40, the lane, and the counter (124) with the HUD:
+  takings, the clock and three bowls for walk-offs.
+- **Chrome:** portrait fullscreen like Hoops (`data-fullscreen="portrait"`);
+  every play button calls `kbEnterFullscreen`; during a night
+  `kbSetChromeHidden(true)` and `body.playing`.
+- **Storage:** `localStorage` `chopStallSave` (fame, nights, served per dish,
+  bests, totals, settings, hints seen; validated by `sanitize` in `save.js`,
+  which carries over the old `sliceMasterMuted` session key once; Slice
+  Master's per-tab bests are not carried).
+- **Testing:** `node --test scripts/chop-stall.test.mjs` (in the package's
+  test script). `window.chopStall` exposes `app`, `S` (`S.n` is the rules'
+  night), `SAVE`, `Rules`, `A`, `V`, `DISHES`, `begin`, `openTitle`,
+  `openMenu`, `showScreen`, `pauseGame`, `resumeGame`, `persist`, `update`,
+  `fit`, `pointerDown`, `pointerMove`, `pointerUp`. Nothing in the game uses
   it.
 
 ## Fuseblock notes
