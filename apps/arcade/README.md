@@ -49,7 +49,7 @@ array is the source of truth. As of 1.79.0, by category, oldest first:
 - **Comet Watch** (`games/comet-watch/`, 2026-07-30): Clear the night sky, one patch at a time.
 - **Solitaire** (`games/solitaire/`, 2026-07-30): Klondike where every deal can be won. Each feat paints a card in your own deck, from pencil sketch to colour.
 - **Sudoku** (`games/sudoku/`, 2026-07-31): Every digit rings a bell. Graded by logic, never a guess; cast a bell for each technique.
-- **Inkgrid** (`games/inkgrid/`, 2026-07-31): Fill the grid, reveal the picture.
+- **Inkgrid** (`games/inkgrid/`, 2026-07-31): A river in twenty ink panels: work out each picture from its number clues and wash it in colour, from the spring to the sea.
 - **Word Search** (`games/word-search/`, 2026-08-01): Find every word, one sweep at a time.
 - **Lexigrid** (`games/lexigrid/`, 2026-08-03): A new word a day, in a shuffled order. Six tries to set it in type.
 - **Word Circle** (`games/word-circle/`, 2026-08-04): A road of word circles that never repeat. Swipe, spell and fill your Word Book.

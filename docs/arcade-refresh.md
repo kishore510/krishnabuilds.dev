@@ -183,7 +183,7 @@ gentle music, themes to unlock and daily challenges with streaks.
 | Comet Watch (`comet-watch`) | Clear the sky patch by patch | Night-sky art and twinkle, satisfying reveals, daily board, streaks | S |
 | Solitaire (`solitaire`) | Klondike | Card backs and tables to unlock, smooth card flights, daily deal, win animation | S |
 | Sudoku (`sudoku`) | Number logic | Calm themes, pencil marks polish, daily puzzle and streak. Rebuilt upright as a belfry: grids graded by a human-style solver, and a tower of nine technique bells cast and tuned by the logic you use (see 2a) | S |
-| Inkgrid (`inkgrid`) | Fill the grid, reveal a picture | Picture packs and reveal animation, daily puzzle | S |
+| Inkgrid (`inkgrid`) | Fill the grid, reveal a picture | Picture packs and reveal animation, daily puzzle. Rebuilt upright as one river scroll: twenty panels in five stretches that share their edges, so a finished panel's ink carries into the next; each picture washes in colour and comes alive; seals for no hints instead of a daily (see 2a) | S |
 | Word Search (`word-search`) | Find every word | Themed packs, swipe juice, daily puzzle | S |
 | Lexigrid (`lexigrid`) | A word a day | Flag: daily-word classics (the old one used their green / yellow / grey). Keyboard feel, streak and stats, share card. Rebuilt upright as a print room: a shuffled daily order (the old one was alphabetical), marks with shapes, a Proof Book with late editions and tile finishes (see 2a) | S |
 | Word Circle (`word-circle`) | Swipe the circle | A real dictionary so circles never repeat, a road of places, bonus words and an ink economy, a Word Book, gentle music. Rebuilt upright (see 2a) | M |
@@ -258,3 +258,4 @@ Or name a game to jump the queue. The long form, if you want to spell it out
 | Air Hockey (jumped the queue at the owner's request) | 2026-12-11 | #256 | 1.121.0 |
 | Chop Stall, was Slice Master (jumped the queue at the owner's request) | 2026-12-12 | #257 | 1.122.0 |
 | Slide (jumped the queue at the owner's request) | 2026-12-12 | #258 | 1.123.0 |
+| Inkgrid (jumped the queue at the owner's request) | 2026-12-12 | #TBD | 1.124.0 |
