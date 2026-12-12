@@ -47,6 +47,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--bb-amber); outl
   height: 100dvh;
   display: grid;
   grid-template-rows: minmax(0, 1fr) auto auto;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-areas: "art" "text" "controls";
   overflow: hidden;
 }
@@ -67,7 +68,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--bb-amber); outl
   font-size: 0.9rem;
 }
 .bb-bar a { text-decoration: none; opacity: 0.85; margin-right: auto; padding: 0.5em 0.2em; }
-.bb-bar button { background: rgb(42 26 46 / 0.75); padding: 0.4em 0.9em; min-height: 40px; }
+.bb-bar button { background: rgb(42 26 46 / 0.75); padding: 0.4em 0.75em; min-height: 40px; white-space: nowrap; }
 
 .bb-text {
   grid-area: text;
@@ -96,7 +97,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--bb-amber); outl
   background: var(--bb-night);
 }
 .bb-controls #bb-count { flex: 1; text-align: center; color: var(--bb-oat-dim); font-size: 0.9rem; }
-.bb-controls #bb-next { min-width: 8.5em; font-size: 1.05rem; }
+.bb-controls #bb-next { flex: 0 1 8.5em; min-width: 0; font-size: 1.05rem; }
 
 /* Landscape: the picture on the left, the words on the right. */
 @media (min-aspect-ratio: 5/4) and (min-width: 560px) {
@@ -107,7 +108,6 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--bb-amber); outl
   }
   .bb-text { max-height: none; padding-top: 1.25rem; }
   .bb-lines p { font-size: clamp(1rem, 4.4vh, 1.35rem); margin-bottom: 0.45em; }
-  .bb-bar { right: auto; width: 60%; }
 }
 
 /* --- the cover ----------------------------------------------------------------- */
@@ -130,7 +130,6 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--bb-amber); outl
 .bb-cover .bb-eyebrow { margin: 0; color: var(--bb-oat-dim); letter-spacing: 0.08em; font-size: 0.9rem; }
 .bb-cover h1 { margin: 0; font-size: clamp(1.8rem, 8vw, 2.6rem); font-weight: 600; line-height: 1.15; }
 .bb-cover p { margin: 0; max-width: 30rem; line-height: 1.5; color: var(--bb-oat-dim); }
-.bb-cover #bb-begin { background: #c98a50; color: var(--bb-night); font-size: 1.15rem; padding: 0.7em 2em; margin-top: 0.5rem; }
 .bb-cover .bb-note { font-size: 0.85rem; }
 .bb-moon { width: 72px; height: 72px; border-radius: 50%; background: #dcc79c; box-shadow: 0 0 60px 20px rgb(220 199 156 / 0.2); }
 
@@ -184,3 +183,32 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--bb-amber); outl
   .bb-lines p { animation: none; }
   .bb-cover { transition-duration: 1s; }
 }
+
+/* --- listening and screen off --------------------------------------------------------- */
+
+.bb-begin { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; margin-top: 0.5rem; }
+.bb-cover .bb-begin button:not(.bb-quiet) { background: #c98a50; color: var(--bb-night); font-size: 1.15rem; padding: 0.7em 2em; }
+.bb-cover .bb-quiet { font-size: 1.05rem; }
+.bb-controls #bb-pause { flex: 0 1 6em; min-width: 0; margin: 0 auto; }
+
+/* Narrow phones: four things in the top bar. */
+@media (max-width: 420px) {
+  .bb-bar { gap: 0.3rem; padding-left: 0.5rem; padding-right: 0.5rem; font-size: 0.82rem; }
+  .bb-bar button { padding: 0.4em 0.6em; }
+}
+
+/* Sound only: the page under a black cover. A tap shows a faint way back. */
+.bb-dark {
+  position: fixed;
+  inset: 0;
+  z-index: 7;
+  background: #000;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: max(2rem, env(safe-area-inset-bottom));
+  cursor: none;
+}
+.bb-dark #bb-wake { opacity: 0; pointer-events: none; background: #120c12; color: #6e5e50; transition: opacity 1.5s ease; }
+.bb-dark.bb-peek { cursor: default; }
+.bb-dark.bb-peek #bb-wake { opacity: 1; pointer-events: auto; }

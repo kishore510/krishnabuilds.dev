@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { GOODNIGHT, checkStory, countWords, loadStories } from "../scripts/story.mjs";
+import { GOODNIGHT, checkNarration, checkStory, countWords, loadStories, sceneFile, sceneHash } from "../scripts/story.mjs";
 
 /** A made-up story that passes every check. */
 function good() {
@@ -60,5 +60,45 @@ describe("the stories in stories/", () => {
       expect(svg).toContain("<defs>");
       expect(css.length).toBeGreaterThan(0);
     }
+  });
+});
+
+describe("checkNarration", () => {
+  const voice = { service: "openai", voice: "sage", model: "gpt-4o-mini-tts" };
+  /** Narration that matches good(). */
+  function narrated(story) {
+    return { ...voice, credit: "Read by a computer voice.", scenes: story.scenes.map((s, i) => ({ file: sceneFile(i), seconds: 30, hash: sceneHash(voice, s) })) };
+  }
+
+  it("passes narration that matches the story", () => {
+    const story = good();
+    expect(checkNarration(story, narrated(story))).toEqual([]);
+  });
+
+  it("names files 01.mp3 and on", () => {
+    expect(sceneFile(0)).toBe("01.mp3");
+    expect(sceneFile(11)).toBe("12.mp3");
+  });
+
+  it("finds a scene whose text changed since it was recorded", () => {
+    const story = good();
+    const narration = narrated(story);
+    story.scenes[2].text = [...story.scenes[2].text, "A new line."];
+    expect(checkNarration(story, narration)).toEqual(["scene 3: the text changed since it was recorded"]);
+  });
+
+  it("finds a change of voice, a missing scene and a missing file", () => {
+    const story = good();
+    const narration = { ...narrated(story), voice: "fable" };
+    expect(checkNarration(story, narration)).toHaveLength(7);
+    const short = narrated(story);
+    short.scenes.pop();
+    expect(checkNarration(story, short)).toEqual(["6 recordings for 7 scenes"]);
+    expect(checkNarration(story, narrated(story), (f) => f !== "04.mp3")).toEqual(["scene 4: 04.mp3 is missing"]);
+  });
+
+  it("needs a credit", () => {
+    const story = good();
+    expect(checkNarration(story, { ...narrated(story), credit: "" })).toEqual(["credit is missing"]);
   });
 });

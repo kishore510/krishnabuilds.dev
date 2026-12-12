@@ -98,11 +98,52 @@ Every phase session reads this file first, then the root `CLAUDE.md`.
 
 | Phase | Status | PR |
 | --- | --- | --- |
-| 1. The app and the first story | Done | this PR |
-| 2. Narration | Not started | |
+| 1. The app and the first story | Done | #262 |
+| 2. Narration | Built; waiting for the owner to pick and record a voice | this PR |
 | 3. The library and launch | Not started | |
 
 ## Notes for the next phase
+
+From phase 2 (2026-12-12):
+
+- **Built and shipped:** the narration script (`pnpm narrate`), the Listen
+  mode in the player, the music dipping under the voice, pauses between
+  scenes that grow as the story winds down, Pause, and Screen off. A story
+  only offers Listen once it has `stories/<id>/narration/`, so until the
+  voice is recorded the page plays exactly as in phase 1, plus Screen off.
+- **Still to do before phase 3: the voice.** No service keys were in the
+  build session, so there are no samples yet and the request code for each
+  service is written to its documentation but not yet run against it. The
+  owner, on their own machine:
+  1. Puts a key for one or more services in `apps/blanketby/.env.local`
+     (ignored by git) or the shell: `ELEVENLABS_API_KEY`, `OPENAI_API_KEY`,
+     or `AZURE_SPEECH_KEY` with `AZURE_SPEECH_REGION`.
+  2. Runs `pnpm narrate samples` in `apps/blanketby` and listens to the
+     first two scenes in each voice, in `.work/voices/`.
+  3. Approves the story's text first (narration of a draft has to be
+     recorded again after every edit), sets `"status": "approved"`.
+  4. Runs `pnpm narrate moss-lights-the-lanterns <service> <voice>` and
+     commits `stories/moss-lights-the-lanterns/narration/` in a small PR.
+  If a service's request fails, its code is in `scripts/voices.mjs`.
+- **Terms, as checked on 2026-12-12** (check again before publishing; the
+  service's own terms win):
+  - ElevenLabs: publishing needs a paid plan; free-plan audio is
+    non-commercial only and must credit elevenlabs.io.
+  - OpenAI: allowed, but listeners must be told clearly that the voice is
+    AI-generated.
+  - Azure neural voices: output may be used, including commercially, on a
+    paid tier; follow Microsoft's code of conduct, which expects synthetic
+    speech to be disclosed.
+  Every story with narration says so on its cover ("Read by a computer
+  voice from …"), which covers all three. The credit is written by the
+  script into `narration.json`.
+- **How stale narration is caught:** `narration.json` keeps a hash of each
+  scene's words and the voice. If the text changes, the build fails and
+  names the scenes; `pnpm narrate <id>` records only those again.
+- **The sleep timer never cuts the voice off:** if it runs out mid-scene,
+  the scene finishes, then goodnight.
+- Phase 3's home page can read each story's length from its
+  `narration.json` (the cover already shows "About N minutes").
 
 From phase 1 (2026-12-12):
 

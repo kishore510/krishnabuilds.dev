@@ -2,11 +2,12 @@
 // Builds Blanketby into dist/:
 //   dist/index.html       a simple list of stories (the shelf comes in phase 3)
 //   dist/<id>/index.html  one self-contained page per story
+//   dist/<id>/narration/  its recorded voice, one MP3 per scene, if it has one
 //   dist/404.html         served by Cloudflare for unknown paths
 // Every page inlines the shared tokens CSS, src/blanketby.css and the
 // kb-theme pre-paint script; a story page also inlines its picture, its
 // styles, its data and the player. No page loads anything else but the
-// favicon. Every page is noindex until the launch in phase 3.
+// favicon and, once the parent taps Listen, the narration. Every page is noindex until the launch in phase 3.
 
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -58,8 +59,36 @@ function render(page) {
   });
 }
 
-/** @param {import("./story.mjs").Story} story @param {string} svg */
-function storyBody(story, svg) {
+/**
+ * About how long a story takes to listen to, voice and pauses together.
+ * @param {import("./story.mjs").Narration} narration
+ */
+function minutes(narration) {
+  const seconds = narration.scenes.reduce((sum, r) => sum + r.seconds, 0) + narration.scenes.length * 5;
+  const n = Math.max(1, Math.round(seconds / 60));
+  return n === 1 ? "1 minute" : `${n} minutes`;
+}
+
+/**
+ * @param {import("./story.mjs").Story} story
+ * @param {string} svg
+ * @param {import("./story.mjs").Narration | null} narration
+ */
+function storyBody(story, svg, narration) {
+  const begin = narration
+    ? `<div class="bb-begin">
+<button id="bb-listen" type="button">Listen</button>
+<button id="bb-begin" type="button" class="bb-quiet">Read it myself</button>
+</div>
+<p class="bb-note">About ${minutes(narration)}. ${esc(narration.credit)} Soft music plays underneath.</p>`
+    : `<div class="bb-begin"><button id="bb-begin" type="button">Begin</button></div>
+<p class="bb-note">Read it aloud, a scene at a time. Soft music plays underneath.</p>`;
+  const data = {
+    title: story.title,
+    refrain: story.refrain,
+    scenes: story.scenes,
+    narration: narration ? narration.scenes.map((r) => ({ file: `narration/${r.file}`, seconds: r.seconds })) : null,
+  };
   return `<main class="bb-story">
 <div class="bb-art">
 <svg id="bb-stage" class="bb-stage" viewBox="-500 -500 1000 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A picture of the story's scene">
@@ -71,12 +100,14 @@ ${svg.trim()}
 <a href="/">Blanketby</a>
 <button id="bb-music" type="button" aria-pressed="true">Music on</button>
 <button id="bb-timer" type="button" aria-label="Sleep timer">Timer off</button>
+<button id="bb-dim" type="button">Screen off</button>
 </div>
 </div>
 <section class="bb-text" aria-live="polite"><div id="bb-lines" class="bb-lines"></div></section>
 <nav class="bb-controls" aria-label="Scenes">
 <button id="bb-prev" type="button">Back</button>
 <span id="bb-count"></span>
+<button id="bb-pause" type="button" hidden>Pause</button>
 <button id="bb-next" type="button">Next</button>
 </nav>
 </main>
@@ -85,21 +116,25 @@ ${svg.trim()}
 <p class="bb-eyebrow">A Blanketby bedtime story</p>
 <h1>${esc(story.title)}</h1>
 <p>${esc(story.description)}</p>
-<button id="bb-begin" type="button">Begin</button>
-<p class="bb-note">Read it aloud, a scene at a time. Soft music plays underneath.</p>
+${begin}
 </div>
 <div id="bb-curtain" class="bb-curtain" hidden><button id="bb-again" type="button">Read again</button></div>
-<script type="application/json" id="bb-data">${scriptJson({ title: story.title, refrain: story.refrain, scenes: story.scenes })}</script>
+<div id="bb-dark" class="bb-dark" hidden><button id="bb-wake" type="button">Screen on</button></div>
+<script type="application/json" id="bb-data">${scriptJson(data)}</script>
 <script>
 ${playerJs}
 </script>`;
 }
 
-for (const { story, svg, css } of stories) {
+for (const { story, svg, css, narration } of stories) {
   mkdirSync(`${DIST}${story.id}`, { recursive: true });
+  if (narration) {
+    mkdirSync(`${DIST}${story.id}/narration`);
+    for (const r of narration.scenes) cpSync(`${APP_DIR}stories/${story.id}/narration/${r.file}`, `${DIST}${story.id}/narration/${r.file}`);
+  }
   writeFileSync(
     `${DIST}${story.id}/index.html`,
-    render({ title: `${story.title} · Blanketby`, description: story.description, body: storyBody(story, svg), css }),
+    render({ title: `${story.title} · Blanketby`, description: story.description, body: storyBody(story, svg, narration), css }),
   );
 }
 

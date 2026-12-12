@@ -5,7 +5,8 @@
 //     less often as the story winds down, and not at all near the end
 //   - the Hush: soft brown noise, like a slow river, rising and falling
 // setPace(0..1) follows the story: higher is later, so everything gets
-// slower, quieter and darker. Inlined into story pages as a classic script.
+// slower, quieter and darker. setDuck(true) lowers it while the narrator
+// speaks, and it rises softly again in the pauses. Inlined into story pages as a classic script.
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 var BlanketbyMusic = (function () {
@@ -42,13 +43,14 @@ var BlanketbyMusic = (function () {
     /** @type {GainNode} */ var river;
     var pace = 0;
     var on = true;
+    var duck = false;
     var bar = 0;
     var nextBar = 0;
     /** @type {ReturnType<typeof setInterval> | null} */
     var timer = null;
 
     function level() {
-      return on ? 0.5 - 0.22 * pace : 0;
+      return on ? (0.5 - 0.22 * pace) * (duck ? 0.45 : 1) : 0;
     }
 
     function barSeconds() {
@@ -174,15 +176,28 @@ var BlanketbyMusic = (function () {
       master.gain.linearRampToValueAtTime(level(), ctx.currentTime + 6);
     }
 
-    /** @param {number} p 0 at the story's start, 1 at its end */
-    function setPace(p) {
-      pace = Math.min(Math.max(p, 0), 1);
+    /** Glides the volume to where it should be. @param {number} seconds */
+    function glide(seconds) {
       if (!ctx) return;
       var now = ctx.currentTime;
       master.gain.cancelScheduledValues(now);
       master.gain.setValueAtTime(master.gain.value, now);
-      master.gain.linearRampToValueAtTime(level(), now + 8);
-      tone.frequency.setTargetAtTime(1800 - 1000 * pace, now, 4);
+      master.gain.linearRampToValueAtTime(level(), now + seconds);
+    }
+
+    /** @param {number} p 0 at the story's start, 1 at its end */
+    function setPace(p) {
+      pace = Math.min(Math.max(p, 0), 1);
+      if (!ctx) return;
+      glide(8);
+      tone.frequency.setTargetAtTime(1800 - 1000 * pace, ctx.currentTime, 4);
+    }
+
+    /** Quieter under the narrator's voice. @param {boolean} value */
+    function setDuck(value) {
+      if (duck === value) return;
+      duck = value;
+      glide(value ? 1.2 : 4);
     }
 
     /** @param {boolean} value */
@@ -208,7 +223,7 @@ var BlanketbyMusic = (function () {
       }, seconds * 1000 + 200);
     }
 
-    return { start: start, setPace: setPace, setOn: setOn, fadeOut: fadeOut };
+    return { start: start, setPace: setPace, setDuck: setDuck, setOn: setOn, fadeOut: fadeOut };
   }
 
   return { create: create, hz: hz, CHORDS: CHORDS, TUNE: TUNE };
