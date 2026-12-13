@@ -141,12 +141,77 @@ environment (`GEMINI_API_KEY`; Sarvam through its own key).
 
 ## Later, not in this plan
 
-**A paywall.** Decide only after about two months of weekly stories and the
-visit counts from Phase 6. Notes for then: 99p a month loses about a fifth
-to card fees, so price yearly (about £9.99) or per family; keep some stories
-always free; prefer Stripe Checkout and a small Worker, or a membership
-platform, over building accounts; check that the AI services' terms allow
-selling what they made; keep the parent as the account holder.
+### A paywall
+
+Decide only after about two months of weekly stories and the visit counts
+from Phase 6. When it comes, it gets its own plan, and these notes go into it.
+
+**Pricing**
+
+- 99p a month loses about a fifth to card fees. Price yearly (about £9.99)
+  or per family instead, and sell on the web, not through the app stores,
+  which take 15–30%.
+- Keep some stories always free (the newest, or one per theme), so a shared
+  link always plays and people can try before they pay.
+- Check that the AI services' terms allow selling what they made, and keep
+  the page's note that the voice and pictures are AI-made.
+
+**Signing in: magic links, no passwords**
+
+The owner's choice: no passwords. A listener types their email and gets a
+link that signs them in. Passwords are hard for this audience (parents and
+grandparents) and something to store and reset.
+
+- **A code in the same email.** People often open the link on another
+  device, or in Gmail's or WhatsApp's built-in browser, and end up signed in
+  where they don't listen. A six-digit code in the same email lets them sign
+  in on the device in their hand. Links and codes last 15 minutes and work
+  once.
+- **Stay signed in for a long time**: a year on each device, renewed as they
+  use it. Nobody should be asked to sign in at bedtime.
+- **Several devices per family**: one subscription, signed in on each phone
+  and tablet in the house. Set a generous limit, not one device.
+- **Stripe Checkout collects the email**, so the payment and the sign-in
+  share one identity from the start. Stripe's customer portal handles
+  cancelling, changing card and receipts, so none of that is built here.
+- **Deliverability is most of the work.** Send from the app's own domain
+  through a proper sending service, with SPF, DKIM and DMARC set up, and
+  test with Gmail, Outlook and iCloud. A link in spam is a support email.
+- **The shape**: Stripe Checkout, a small Cloudflare Worker, and a D1 table
+  of email, subscription status and sessions. No auth framework.
+- **Personal data, for the first time**: a short privacy notice, a way to
+  delete the account (and its email) from the account page, no marketing
+  email without a separate yes, and the parent, never the child, as the
+  account holder.
+- **Locked stories stay friendly**: a locked story shows its first picture,
+  title and a short sample of the narration, then one clear button. Never
+  stop a story partway through.
+
+### Experience ideas for the phases and beyond
+
+The phases above carry most of these; they are listed here so none are lost.
+
+- **Bedtime first** (Phase 2): lock-screen controls, listen only with the
+  screen dark, play the next one, a sleep timer, carry on where you stopped.
+  Nothing loud or bright at the end of a story.
+- **Telugu for children who can't read it** (Phase 3): English letters under
+  the Telugu, and English as a choice.
+- **Easy to find the next story** (Phase 1): New this week, themes, lengths
+  on every card, suggestions at the end of a story.
+- **Recurring characters**: let a few people come back across stories
+  (Veerayya Tata, the three children of Erramattipalle), so listeners have
+  favourites. Keep each story whole on its own. Phase 4's draft format
+  should let a story name its characters and reuse their character sheets,
+  so they look the same every time.
+- **One narrator**: Kore narrates every story, with character voices on top
+  from Phase 5, so the library sounds like one storyteller.
+- **Read by a native speaker**: every story's Telugu is read by the owner or
+  a native reader before it ships (Phase 4).
+- **Downloads for journeys** (after the paywall): keep a few stories on the
+  device to play offline, on a flight or at a grandparent's house in a
+  village with poor signal.
+- **A "story of the week" message**: the WhatsApp Channel or feed from
+  Phase 6 announces each new story with its picture, so people come back.
 
 ## Session starter
 
@@ -172,3 +237,4 @@ the URL to try.
 | Phase | Session | PR | Version | Try it |
 | --- | --- | --- | --- | --- |
 | Plan | 2026-12-13 | #272 | (none) | (no build) |
+| Plan: paywall and experience notes | 2026-12-13 | (this PR) | (none) | (no build) |
