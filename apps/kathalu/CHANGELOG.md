@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.0 (2026-12-13): the fifth story
+
+- Chillu Kunda (The Leaky Pot): in a year with no rain, the old potter Veerayya makes a pot with a hole in it, and the children laugh, until his brinjal patch is the only green one in the village. Six painted scenes and a 1⅔-minute narration in Telugu, the first told with Google's Gemini voice "Kore" rather than ElevenLabs.
+
 ## 0.4.0 (2026-12-13): the fourth story
 
 - Pichhuka Moola (The Sparrows' Corner): a farmer's daughter spares one corner of the harvest for a sparrow's nest, and the next year the sparrows save the crop from a swarm of pests. A short one, three painted scenes and a one-minute narration in Telugu (ElevenLabs, voice "Nalini").
