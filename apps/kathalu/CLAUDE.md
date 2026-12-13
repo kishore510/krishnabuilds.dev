@@ -2,6 +2,8 @@
 
 Telugu village tales, told aloud, with painted pictures that move, at `kathalu.krishnabuilds.dev`. Follows the root `CLAUDE.md`; this file only adds what is specific to Kathalu.
 
+**Plan:** the app is being improved in phases, and no new stories are added until they are done: follow `docs/kathalu/plan.md`.
+
 ## What this is
 
 A static site with a small Node build step, served by a Worker with static assets only (no Worker code). Each story page inlines the shared tokens CSS, `src/kathalu.css`, the `kb-theme` pre-paint script (`src/prepaint.js`; `test/prepaint.test.js` fails if it drifts from `packages/ui`), the story's data and the player. It loads only its own pictures, its narration and the self-hosted fonts: nothing from other sites, no analytics, nothing stored.
