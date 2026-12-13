@@ -171,4 +171,4 @@ the URL to try.
 
 | Phase | Session | PR | Version | Try it |
 | --- | --- | --- | --- | --- |
-| Plan | 2026-12-13 | (this PR) | (none) | (no build) |
+| Plan | 2026-12-13 | #272 | (none) | (no build) |
