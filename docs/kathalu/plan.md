@@ -237,4 +237,4 @@ the URL to try.
 | Phase | Session | PR | Version | Try it |
 | --- | --- | --- | --- | --- |
 | Plan | 2026-12-13 | #272 | (none) | (no build) |
-| Plan: paywall and experience notes | 2026-12-13 | (this PR) | (none) | (no build) |
+| Plan: paywall and experience notes | 2026-12-13 | #273 | (none) | (no build) |
