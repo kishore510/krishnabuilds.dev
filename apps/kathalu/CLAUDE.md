@@ -30,7 +30,7 @@ public/                     favicon and og.jpg (the link-preview image)
 
 - **One recording, one clock.** Everything follows `audio.currentTime`: which picture shows, where the camera is, the weather, the caption and the progress bar. Pausing and jumping need no timers.
 - **Scenes.** Each has a start time `t` (the first is 0), a picture, an effect `fx` (one of `EFFECTS` in `scripts/story.mjs`) and a camera `cam`: `[scale, x%, y%, scale, x%, y%]`, from the start of the scene to its end, eased. Scales are 1 or more; the player clamps the shift so no edge shows.
-- **Captions** are `[start, end, text]` in seconds, one sentence each, from a forced alignment of the recording (ElevenLabs speech-to-text). Audio tags such as `[whispering]` are left out.
+- **Captions** are `[start, end, text]` in seconds, one sentence each, from the recording: cut at its pauses and each piece transcribed (Sarvam `saarika`, at most 30 s a request), or a forced alignment where one is to hand. Audio tags such as `[whispering]` are left out.
 - **Lightning** flashes at the times in `lightning`.
 - **Reduced motion** turns off the camera and the weather; the pictures still change.
 
@@ -38,8 +38,8 @@ public/                     favicon and og.jpg (the link-preview image)
 
 1. Write the story in Telugu, with an English line per scene. Original stories only, in the spirit of the old magazines, never a retelling of a particular published one.
 2. Paint a character sheet first, then each scene with the sheet as its reference, so the people stay the same. Ask for 16:9, no text in the picture.
-3. Record the narration once (ElevenLabs, `eleven_v4`). Check the end of the recording: the first one for Bangaru Cheruvu stopped mid-sentence, so its ending was recorded separately and joined on with ffmpeg at a sentence break. For a story of three minutes or so, record it in two halves split at a scene break and join them with a short silence (Chintachettu Deyyam: 0.8 s); align each half and offset the second half's times. No key ever enters the repo.
-4. Align the recording to get word times, group them into sentences for `cues`, and set each scene's `t` at the first word of its first sentence.
+3. Record the narration once with Gemini TTS (`gemini-3.8-flash-tts`, voice `Kore`) through the native API: `POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash-tts:generateContent`, header `x-goog-api-key`, `responseModalities: ["AUDIO"]` and the voice in `speechConfig.voiceConfig.prebuiltVoiceConfig.voiceName` (the OpenAI-compatible endpoint fails for TTS). Put the direction before the text: "Read this Telugu story aloud as a warm, unhurried village storyteller, like a grandmother telling a tale to children at bedtime, in natural spoken Telugu…", then a line per mood the story needs, ending "Say only the story." It comes back as a WAV (24 kHz, 16-bit mono); convert to a 96 kbps mono MP3 at 44.1 kHz. A story of 100 s comes back whole in one request; check the end all the same. The key is `GEMINI_API_KEY` in the environment and never enters the repo. The first four stories were recorded with ElevenLabs (`eleven_v4`, voice "Nalini"); for a long one there, record it in two halves at a scene break and join them with a short silence.
+4. Time the captions: find the pauses (`ffmpeg -af silencedetect=noise=-40dB:d=0.3`), transcribe the speech between each pair, match the pieces to the sentences for `cues` (a sentence that shares a piece gets its share by length), and set each scene's `t` at its first sentence. The transcripts are also the check that every word was read.
 5. `pnpm build` checks the story; then listen to it through once in the browser.
 
 The page says the voice is computer-made and the pictures are AI-generated.
