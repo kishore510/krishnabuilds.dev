@@ -1,0 +1,145 @@
+{
+  "id": "pichhuka-moola",
+  "title": "పిచ్చుక మూల",
+  "titleEn": "The Sparrows' Corner",
+  "description": "A farmer's daughter spares one corner of the harvest for a sparrow's nest, and the whole village laughs, until the next year's pests arrive. A short Telugu folk tale with pictures that move and a voice that tells it.",
+  "place": "Ramapuram, among the rice fields",
+  "moral": "చిన్న ప్రాణికి చేసిన మేలు, పెద్ద ఆపదలో అండగా నిలుస్తుంది.",
+  "narration": {
+    "file": "narration.mp3",
+    "seconds": 56.27,
+    "credit": "Told in Telugu by a computer-made voice (ElevenLabs, voice “Nalini”)."
+  },
+  "scenes": [
+    {
+      "img": "s1.jpg",
+      "alt": "At harvest, the girl Lakshmi kneels by a sparrow's nest in the last corner of the rice field and holds up a hand to stop her father's sickle, while two villagers laugh from the bund",
+      "t": 0,
+      "fx": "sun",
+      "cam": [
+        1.25,
+        10,
+        -6,
+        1.04,
+        0,
+        0
+      ],
+      "te": "అనగనగా, పచ్చని పొలాల మధ్య రామాపురం అనే ఊరు ఉండేది. కోతల కాలం వచ్చింది. రైతు వీరయ్య, అతని కూతురు లక్ష్మి వరి కోస్తున్నారు. పొలం చివరి మూలలో, కంకుల మధ్య, లక్ష్మికి ఒక పిచ్చుక గూడు కనిపించింది. అందులో మూడు బుల్లి పిల్లలు. \"నాన్నా, ఈ మూల కోయొద్దు!\" అంది లక్ష్మి. వీరయ్య గొణుక్కున్నాడు, కానీ ఒప్పుకున్నాడు. ఊళ్లో అందరూ నవ్వారు: \"పిచ్చుకలకు పంట వదిలేస్తావా వీరయ్యా?\"",
+      "en": "Harvest time in Ramapuram. In the last corner of the field Lakshmi finds a sparrow's nest with three chicks: \"Father, don't cut this corner!\" Veerayya grumbles but agrees, and the village laughs: \"Leaving your crop to the sparrows?\""
+    },
+    {
+      "img": "s2.jpg",
+      "alt": "A year later a swarm of insects eats the green rice, and the farmers sit on the bund with their heads in their hands",
+      "t": 26.4,
+      "fx": "dust",
+      "cam": [
+        1.04,
+        0,
+        0,
+        1.22,
+        10,
+        6
+      ],
+      "te": "మరుసటి ఏడు, పంట పాలు పోసుకునే వేళ, ఊరి మీద పురుగుల దండు వాలింది. పచ్చని కంకులన్నీ రాత్రికి రాత్రే తినేశాయి. రైతులు గట్ల మీద తలలు పట్టుకుని కూర్చున్నారు.",
+      "en": "The next year, just as the grain fills, a swarm of pests lands on the village and eats the green rice overnight. The farmers sit on the bunds, heads in their hands."
+    },
+    {
+      "img": "s3.jpg",
+      "alt": "Sparrows swoop over Veerayya's golden field as Lakshmi laughs among them and Veerayya holds up a sheaf of rice",
+      "t": 37.08,
+      "fx": "sparkle",
+      "cam": [
+        1.2,
+        6,
+        0,
+        1.04,
+        0,
+        0
+      ],
+      "te": "కానీ వీరయ్య పొలంలో మాత్రం వందల పిచ్చుకలు వాలాయి. పురుగులన్నింటినీ ఏరి ఏరి తినేశాయి. ఆ ఏడు బంగారు పంట పండింది ఒక్క వీరయ్య పొలంలోనే. అప్పటి నుంచి రామాపురంలో ప్రతి రైతూ, పొలంలో ఒక మూల పిచ్చుకల కోసం వదిలేస్తాడు. చిన్న ప్రాణికి చేసిన మేలు, పెద్ద ఆపదలో అండగా నిలుస్తుంది.",
+      "en": "But hundreds of sparrows settle on Veerayya's field and pick off every pest. His is the only golden harvest that year, and ever since, every farmer in Ramapuram leaves one corner for the sparrows."
+    }
+  ],
+  "cues": [
+    [
+      0.0,
+      4.4,
+      "అనగనగా, పచ్చని పొలాల మధ్య రామాపురం అనే ఊరు ఉండేది."
+    ],
+    [
+      4.44,
+      5.84,
+      "కోతల కాలం వచ్చింది."
+    ],
+    [
+      5.92,
+      9.44,
+      "రైతు వీరయ్య, అతని కూతురు లక్ష్మి వరి కోస్తున్నారు."
+    ],
+    [
+      9.47,
+      14.24,
+      "పొలం చివరి మూలలో, కంకుల మధ్య, లక్ష్మికి ఒక పిచ్చుక గూడు కనిపించింది."
+    ],
+    [
+      14.32,
+      16.16,
+      "అందులో మూడు బుల్లి పిల్లలు."
+    ],
+    [
+      16.2,
+      19.12,
+      "\"నాన్నా, ఈ మూల కోయొద్దు!\" అంది లక్ష్మి."
+    ],
+    [
+      19.2,
+      22.16,
+      "వీరయ్య గొణుక్కున్నాడు, కానీ ఒప్పుకున్నాడు."
+    ],
+    [
+      22.21,
+      25.92,
+      "ఊళ్లో అందరూ నవ్వారు: \"పిచ్చుకలకు పంట వదిలేస్తావా వీరయ్యా?\""
+    ],
+    [
+      26.4,
+      31.12,
+      "మరుసటి ఏడు, పంట పాలు పోసుకునే వేళ, ఊరి మీద పురుగుల దండు వాలింది."
+    ],
+    [
+      31.2,
+      34.24,
+      "పచ్చని కంకులన్నీ రాత్రికి రాత్రే తినేశాయి."
+    ],
+    [
+      34.32,
+      37.04,
+      "రైతులు గట్ల మీద తలలు పట్టుకుని కూర్చున్నారు."
+    ],
+    [
+      37.08,
+      40.48,
+      "కానీ వీరయ్య పొలంలో మాత్రం వందల పిచ్చుకలు వాలాయి."
+    ],
+    [
+      40.5,
+      43.04,
+      "పురుగులన్నింటినీ ఏరి ఏరి తినేశాయి."
+    ],
+    [
+      43.16,
+      46.64,
+      "ఆ ఏడు బంగారు పంట పండింది ఒక్క వీరయ్య పొలంలోనే."
+    ],
+    [
+      46.72,
+      52.16,
+      "అప్పటి నుంచి రామాపురంలో ప్రతి రైతూ, పొలంలో ఒక మూల పిచ్చుకల కోసం వదిలేస్తాడు."
+    ],
+    [
+      52.21,
+      56.32,
+      "చిన్న ప్రాణికి చేసిన మేలు, పెద్ద ఆపదలో అండగా నిలుస్తుంది."
+    ]
+  ]
+}

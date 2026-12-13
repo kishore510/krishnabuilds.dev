@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.0 (2026-12-13): the fourth story
+
+- Pichhuka Moola (The Sparrows' Corner): a farmer's daughter spares one corner of the harvest for a sparrow's nest, and the next year the sparrows save the crop from a swarm of pests. A short one, three painted scenes and a one-minute narration in Telugu (ElevenLabs, voice "Nalini").
+- A story of about a minute now says "about 1 minute", not "about 1 minutes".
+
 ## 0.3.0 (2026-12-12): the third story
 
 - Isuka Goollu (The Sand Houses): two boyhood friends by the sea, one rich and proud, one poor and kind, and the cyclone that flattens both their houses. Eight painted scenes and a 3½-minute narration in Telugu (ElevenLabs, voice "Nalini"), with lightning in the storm.

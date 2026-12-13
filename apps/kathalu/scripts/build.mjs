@@ -139,7 +139,7 @@ ${imgs}
 <div class="k-flash" id="k-flash"></div>
 <div class="k-card" id="k-card">
 <h2 lang="te">${esc(story.title)}</h2>
-<p>A story from ${esc(story.place)} · about ${m} minutes</p>
+<p>A story from ${esc(story.place)} · about ${m} minute${m === 1 ? "" : "s"}</p>
 <button class="k-big" id="k-start" type="button"><span lang="te">కథ వినండి</span> ▶ Listen</button>
 </div>
 </div>
