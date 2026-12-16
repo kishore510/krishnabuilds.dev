@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { minutes, playNext, seriesShelves, themeShelves } from "../scripts/library.mjs";
+import { minutes, playNext, playOrder, seriesShelves, themeShelves } from "../scripts/library.mjs";
 
 /** A made-up story with just what the library looks at. */
 const s = (number, themes, series) => ({ id: `s${number}`, number, themes, series, narration: { seconds: 100 } });
@@ -23,6 +23,11 @@ describe("library", () => {
     const shelves = seriesShelves(lib, series);
     expect(shelves.map((x) => x.series.id)).toEqual(["tenali"]);
     expect(ids(shelves[0].stories)).toEqual(["s3", "s6"]);
+  });
+
+  it("plays every other story once, starting with what playNext offers", () => {
+    expect(ids(playOrder(lib[3], lib))).toEqual(["s6", "s5", "s4", "s2", "s1"]);
+    expect(ids(playOrder(lib[0], lib))).toEqual(["s4", "s5", "s3", "s2", "s1"]);
   });
 
   it("offers the next part of a series, then the newest story", () => {

@@ -4,6 +4,7 @@
 //   dist/<id>/index.html  one page per story, with its data and the player inlined
 //   dist/<id>/img/, dist/<id>/narration.mp3   its pictures and its voice
 //   dist/<id>/card.webp   a small picture for the story's card, made from s1.jpg
+//   dist/<id>/art.jpg     a square picture for the lock screen, made from s1.jpg
 //   dist/themes/<theme>/, dist/series/<series>/   a page of stories per theme and series
 //   dist/fonts/           the Telugu and Latin fonts, self-hosted
 //   dist/404.html, dist/sitemap.xml, dist/robots.txt
@@ -14,7 +15,7 @@ import { createRequire } from "node:module";
 
 import sharp from "sharp";
 
-import { minutes, playNext, seriesShelves, themeShelves } from "./library.mjs";
+import { minutes, playNext, playOrder, seriesShelves, themeShelves } from "./library.mjs";
 import { APP_DIR, loadSeries, loadStories, THEMES } from "./story.mjs";
 
 const require = createRequire(import.meta.url);
@@ -66,6 +67,7 @@ const shell = read(`${APP_DIR}src/page.html`);
 const styles = [fontCss, read(require.resolve("@krishnabuilds/tokens/tokens.css")), read(`${APP_DIR}src/kathalu.css`)].join("\n");
 const prepaint = read(`${APP_DIR}src/prepaint.js`).trim();
 const player = read(`${APP_DIR}src/player.js`);
+const home = read(`${APP_DIR}src/home.js`);
 
 /** @param {{ lang?: string, title: string, description: string, head?: string, body: string }} page */
 function render(page) {
@@ -101,8 +103,9 @@ function headTags(path, title, description, ld) {
   ].join("\n");
 }
 
-const footer = (credit = "") => `<footer class="k-foot">
-${credit ? `<p>${esc(credit)} The pictures are AI-generated in the style of 1990s Indian story magazines.</p>\n` : ""}<p><a href="https://krishnabuilds.dev">Made at krishnabuilds.dev</a></p>
+const REMEMBERS = "Kathalu remembers where you stopped and your bedtime choices on this device only; nothing is sent anywhere.";
+const footer = (credit = "", note = "") => `<footer class="k-foot">
+${credit ? `<p>${esc(credit)} The pictures are AI-generated in the style of 1990s Indian story magazines.</p>\n` : ""}${note ? `<p>${esc(note)}</p>\n` : ""}<p><a href="https://krishnabuilds.dev">Made at krishnabuilds.dev</a></p>
 </footer>`;
 
 const stories = loadStories();
@@ -112,6 +115,7 @@ const themeById = new Map(THEMES.map((t) => [t.id, t]));
 
 // A card's picture: 640x360, about 40 KB, so a page of 100 cards stays light.
 export const CARD = { width: 640, height: 360 };
+export const ART = 512;
 
 /** "13 December 2026". @param {string} date */
 const longDate = (date) => new Date(`${date}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
@@ -149,6 +153,8 @@ for (const { story, dir } of stories) {
   cpSync(`${dir}img`, `${out}img`, { recursive: true });
   cpSync(`${dir}${story.narration.file}`, `${out}${story.narration.file}`);
   await sharp(`${dir}img/${story.scenes[0].img}`).resize(CARD.width, CARD.height, { fit: "cover" }).webp({ quality: 62 }).toFile(`${out}card.webp`);
+  // Square artwork for the lock screen and headphone controls.
+  await sharp(`${dir}img/${story.scenes[0].img}`).resize(ART, ART, { fit: "cover" }).jpeg({ quality: 78 }).toFile(`${out}art.jpg`);
   const next = playNext(story, all);
   const inSeries = story.series && seriesById.get(story.series.id);
   const m = Math.round(story.narration.seconds / 60);
@@ -156,7 +162,7 @@ for (const { story, dir } of stories) {
   const rows = story.scenes
     .map((s, i) => `<div class="k-row"><img src="img/${s.img}" alt="Play scene ${i + 1}" data-i="${i}" loading="lazy" tabindex="0"><p class="te" lang="te">${esc(s.te)}</p><p class="en">${esc(s.en)}</p></div>`)
     .join("\n");
-  const data = { scenes: story.scenes.map(({ t, fx, cam, en }) => ({ t, fx, cam, en })), cues: story.cues, lightning: story.lightning ?? [], moral: story.moral, narration: story.narration };
+  const data = { id: story.id, title: story.title, titleEn: story.titleEn, after: playOrder(story, all).map((s) => ({ id: s.id, title: s.title })), scenes: story.scenes.map(({ t, fx, cam, en }) => ({ t, fx, cam, en })), cues: story.cues, lightning: story.lightning ?? [], moral: story.moral, narration: story.narration };
   const title = `${story.title} · ${story.titleEn}`;
   writeFileSync(
     `${out}index.html`,
@@ -189,7 +195,9 @@ ${imgs}
 <h2 lang="te">${esc(story.title)}</h2>
 <p>A story from ${esc(story.place)} · about ${m} minute${m === 1 ? "" : "s"}</p>
 <button class="k-big" id="k-start" type="button"><span lang="te">కథ వినండి</span> ▶ Listen</button>
+<button class="k-small" id="k-over" type="button" hidden>Start from the beginning</button>
 ${next[0] ? `<a class="k-next" id="k-next" href="/${next[0].id}/" hidden>Next: <span lang="te">${esc(next[0].title)}</span> ▶</a>` : ""}
+<button class="k-small" id="k-stay" type="button" hidden>Stop here</button>
 </div>
 </div>
 <div class="k-cap"><p class="te" id="k-te" lang="te" aria-live="polite"></p><p class="en" id="k-en"></p></div>
@@ -197,6 +205,11 @@ ${next[0] ? `<a class="k-next" id="k-next" href="/${next[0].id}/" hidden>Next: <
 <button id="k-play" type="button" aria-label="Play">▶</button>
 <div class="k-dots" id="k-dots"></div>
 <span id="k-time"></span>
+</div>
+<div class="k-bed" role="group" aria-label="Bedtime">
+<button id="k-listen" type="button">☾ Listen only</button>
+<button id="k-auto" type="button" aria-pressed="false">Then another</button>
+<button id="k-sleep" type="button" aria-pressed="false">Sleep: off</button>
 </div>
 </div></div>
 ${next.length ? `<section class="k-more">${shelfHead("ఇంకో కథ", "Play another")}${row(next)}</section>` : ""}
@@ -208,10 +221,10 @@ ${next.length ? `<section class="k-more">${shelfHead("ఇంకో కథ", "Pla
 ${rows}
 </div>
 </section>
-</main>
-${footer(story.narration.credit)}
-<audio id="k-audio" src="${story.narration.file}" preload="metadata"></audio>
 <script type="application/json" id="k-data">${scriptJson(data)}</script>
+</main>
+${footer(story.narration.credit, REMEMBERS)}
+<audio id="k-audio" src="${story.narration.file}" preload="metadata"></audio>
 <script>
 ${player}
 </script>`,
@@ -258,12 +271,17 @@ writeFileSync(
     body: `<header class="k-masthead"><h1 lang="te">కథలు</h1><p>Telugu tales, told aloud.<br>A new story every week.</p></header>
 <nav class="k-quick" aria-label="Series and themes">${chips}</nav>
 <main class="k-home">
+<a class="k-carry" id="k-carry" href="/" hidden></a>
 ${hero}
 ${seriesShelf}
 ${themeShelvesHtml}
 <p class="k-about">Kathalu means stories. Village tales, fables and old favourites, told aloud in Telugu, with painted pictures that move and every word in Telugu and English. ${all.length} stories so far.</p>
 </main>
-${footer()}`,
+${footer("", REMEMBERS)}
+<script type="application/json" id="k-ids">${scriptJson(all.map((s) => s.id))}</script>
+<script>
+${home}
+</script>`,
   }),
 );
 

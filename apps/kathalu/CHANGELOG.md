@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.7.0 (2026-12-16): bedtime listening
+
+- Lock screen and headphones: each story shows its title and picture on the lock screen, with play, pause, skip a scene back or forward, and seek.
+- **Listen only**: the page goes black and the story keeps playing. Tap to see the pictures again.
+- **Then another**: a switch that plays the next story when one ends, in the same page, so it carries on with the screen locked. With the screen on there is a short countdown and a "Stop here". It goes through the library once and then stops. Off until you turn it on; the page remembers.
+- **Sleep timer**: off, 15, 30 or 45 minutes. The sound fades out over the last half minute (on iPhone it stops without the fade, as Safari doesn't let a page change the volume).
+- **Carry on where you stopped**: a story you leave part-way offers "Carry on from 1:23" (or start from the beginning), and the home page shows it at the top.
+- What Kathalu remembers (where you stopped, the switch) stays on the device, in the browser's storage; nothing is sent anywhere, and the footer says so.
+
 ## 0.6.0 (2026-12-16): a home page that scales
 
 - The home page now opens with the newest story, large, with its date, length, themes and a one-line summary, then a row per theme (Clever, Kindness, Fields and harvests so far), newest first, and quick links to every theme. Each card shows the picture, both titles, the length and the summary.

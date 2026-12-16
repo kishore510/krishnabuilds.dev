@@ -186,7 +186,7 @@ button:focus-visible, a:focus-visible, img:focus-visible { outline: 3px solid va
 .k-blurb { color: #fff6e0; max-width: 62ch; font-size: 18px; margin: 0 0 20px; }
 
 /* Story page: what to play next, and its themes. */
-.k-next { display: inline-block; color: #fff6e0; font-size: 17px; text-shadow: 0 2px 6px #000; }
+.k-next { display: inline-block; color: #fff6e0; font-size: 17px; background: #000b; padding: 4px 14px; border-radius: 999px; }
 .k-next[hidden] { display: none; }
 .k-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; }
 .k-tags a { color: #fff6e0; border: 1px solid #fff6e066; border-radius: 999px; padding: 4px 14px; font-size: 15px; text-decoration: none; }
@@ -197,3 +197,32 @@ button:focus-visible, a:focus-visible, img:focus-visible { outline: 3px solid va
 @media (prefers-reduced-motion: reduce) {
   .k-stage img { transition: none; }
 }
+
+/* Bedtime: Listen only, And then another, the sleep timer. */
+.k-bed { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 6px; max-width: 560px; background: var(--paper); padding: 0 clamp(10px, 2vw, 20px) 14px; }
+.k-bed button { background: none; color: var(--ink); border: 1px solid var(--rule); padding: 4px 8px; font-weight: 400; font-size: 15px; line-height: 1.2; }
+.k-bed button[hidden] { display: none; }
+.k-bed button:hover { background: var(--track); }
+#k-auto::after { content: ""; display: inline-block; vertical-align: -3px; width: 26px; height: 14px; margin-left: 4px; border-radius: 999px; background: var(--track) radial-gradient(circle at 7px 50%, var(--soft) 4px, #0000 4.5px); }
+#k-auto[aria-pressed="true"]::after { background: var(--red) radial-gradient(circle at 19px 50%, #fff6e0 4px, #0000 4.5px); }
+#k-sleep[aria-pressed="true"] { border-color: var(--red); color: var(--head); }
+.k-small { background: none; color: #fff6e0; border: 1px solid #fff6e080; padding: 4px 16px; font-weight: 400; font-size: 15px; min-height: 36px; text-shadow: 0 2px 6px #000; }
+.k-small[hidden] { display: none; }
+.k-small:hover { background: #fff6e022; }
+
+/* Listen only: the whole screen black, a faint word, tap to come back. */
+.k-dark { position: fixed; inset: 0; z-index: 10; background: #000; display: grid; place-items: center; cursor: pointer; }
+.k-dark[hidden] { display: none; }
+.k-dark p { color: #ffffff40; text-align: center; margin: 0; font-size: 18px; line-height: 1.5; }
+.k-dark small { font-size: 14px; }
+.k-is-dark, .k-is-dark body { overflow: hidden; background: #000; }
+
+/* Home: carry on where you stopped. */
+.k-carry { display: flex; align-items: center; gap: 12px; background: var(--paper); color: var(--ink); text-decoration: none; border-radius: 8px; padding: 8px; margin-bottom: 18px; box-shadow: 0 6px 16px #0005; max-width: 520px; }
+.k-carry[hidden] { display: none; }
+.k-carry img { width: 112px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 4px; flex: none; }
+.k-carry span { display: block; line-height: 1.25; }
+.k-carry small { display: block; color: var(--soft); font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+.k-carry b { display: block; font: 400 22px/1.2 Ramaraja, Mandali, serif; color: var(--head); }
+.k-carry em { display: block; color: var(--soft); font-size: 14px; }
+.k-carry:hover b { text-decoration: underline; }

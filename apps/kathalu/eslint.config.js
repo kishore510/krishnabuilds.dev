@@ -2,7 +2,20 @@ import shared from "@krishnabuilds/config/eslint";
 import { defineConfig } from "eslint/config";
 
 const browser = {
+  AbortController: "readonly",
+  addEventListener: "readonly",
+  cancelAnimationFrame: "readonly",
+  clearInterval: "readonly",
   document: "readonly",
+  DOMParser: "readonly",
+  fetch: "readonly",
+  history: "readonly",
+  localStorage: "readonly",
+  location: "readonly",
+  MediaMetadata: "readonly",
+  navigator: "readonly",
+  setInterval: "readonly",
+  URL: "readonly",
   Infinity: "readonly",
   isFinite: "readonly",
   matchMedia: "readonly",
