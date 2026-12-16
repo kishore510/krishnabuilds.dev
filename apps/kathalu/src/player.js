@@ -14,6 +14,7 @@
   const cv = $("k-fx");
   const cx = cv.getContext("2d");
   const card = $("k-card");
+  const nextLink = $("k-next");
   const te = $("k-te");
   const en = $("k-en");
   const play = $("k-play");
@@ -40,6 +41,7 @@
 
   function start() {
     card.classList.add("hide");
+    if (nextLink) nextLink.hidden = true;
     const p = au.play();
     if (p) p.catch(() => {});
   }
@@ -92,6 +94,7 @@
     card.querySelector("h2").textContent = "శుభం";
     card.querySelector("p").textContent = "The end · " + data.moral;
     startBtn.textContent = "మళ్ళీ వినండి ↺ Again";
+    if (nextLink) nextLink.hidden = false;
     card.classList.remove("hide");
   });
   document.addEventListener("keydown", (e) => {

@@ -5,6 +5,10 @@
   "description": "In a year with no rain, an old potter makes a pot with a hole in it, and the village children laugh, until his garden is the only green one. A short Telugu folk tale with pictures that move and a voice that tells it.",
   "place": "Erramattipalle, a red-soil village in a dry year",
   "moral": "ఉన్నది కొంచెమైనా, తెలివిగా వాడితే అదే చాలు.",
+  "number": 5,
+  "published": "2026-12-13",
+  "themes": ["clever", "fields"],
+  "summary": "An old potter's pot with a hole in it, in a year with no rain.",
   "narration": {
     "file": "narration.mp3",
     "seconds": 100.15,

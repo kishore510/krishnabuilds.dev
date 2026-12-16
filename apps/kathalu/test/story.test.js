@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { loadStories, problems } from "../scripts/story.mjs";
+import { libraryProblems, loadSeries, loadStories, problems, SUMMARY_MAX } from "../scripts/story.mjs";
 
 describe("stories", () => {
   it("every story passes its checks", () => {
@@ -23,5 +23,38 @@ describe("stories", () => {
     const found = problems(broken, dir).join("\n");
     expect(found).toMatch(/scene 3: starts at 1, out of order/);
     expect(found).toMatch(/scene 4: picture img\/nope.jpg is missing/);
+  });
+});
+
+describe("library fields", () => {
+  it("catches a bad theme, a long summary and a bad date", () => {
+    const [{ story, dir }] = loadStories();
+    const broken = { ...story, themes: ["clever", "pirates"], summary: "x".repeat(SUMMARY_MAX + 1), published: "13 Dec" };
+    const found = problems(broken, dir).join("\n");
+    expect(found).toMatch(/unknown theme "pirates"/);
+    expect(found).toMatch(/summary is \d+ characters/);
+    expect(found).toMatch(/published is a date/);
+  });
+
+  it("catches a repeated number, an unknown series and a repeated part", () => {
+    const stories = loadStories().map((s) => s.story);
+    const [a, b] = stories;
+    const found = libraryProblems(
+      [
+        { ...a, series: { id: "tenali", part: 1 } },
+        { ...b, number: a.number, series: { id: "tenali", part: 1 } },
+        { ...stories[2], series: { id: "nope", part: 1 } },
+      ],
+      loadSeries(),
+    ).join("\n");
+    expect(found).toMatch(/number \d+ is also/);
+    expect(found).toMatch(/part 1 of tenali is also/);
+    expect(found).toMatch(/unknown series "nope"/);
+  });
+
+  it("every story is numbered once, newest first", () => {
+    const numbers = loadStories().map((s) => s.story.number);
+    expect(numbers).toEqual([...numbers].sort((x, y) => y - x));
+    expect(new Set(numbers).size).toBe(numbers.length);
   });
 });

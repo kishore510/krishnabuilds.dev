@@ -5,6 +5,10 @@
   "description": "A dried-up village lake, a whispered rumour of buried gold, and a whole village digging. A Telugu folk tale with pictures that move and a voice that tells it.",
   "place": "Poolapalle, on the banks of the Godavari",
   "moral": "ఊరంతా ఒక్కటైతే, మట్టి కూడా బంగారమే!",
+  "number": 1,
+  "published": "2026-12-12",
+  "themes": ["together", "fields"],
+  "summary": "A rumour of gold in the dried-up lake, and a whole village digging.",
   "narration": {
     "file": "narration.mp3",
     "seconds": 149.84,

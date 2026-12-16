@@ -5,6 +5,10 @@
   "description": "A wailing ghost in the village tamarind tree, a sorcerer selling amulets, and one girl with a clay lamp who goes to look. A Telugu folk tale with pictures that move and a voice that tells it.",
   "place": "Chintalapalli, on the banks of the Krishna",
   "moral": "చీకట్లో భయం పెరుగుతుంది. దీపం వెలిగిస్తే, దెయ్యం కూడా గుడ్లగూబే!",
+  "number": 2,
+  "published": "2026-12-12",
+  "themes": ["spooky", "clever"],
+  "summary": "A wailing ghost in the tamarind tree, and one girl with a clay lamp.",
   "narration": {
     "file": "narration.mp3",
     "seconds": 180.35,

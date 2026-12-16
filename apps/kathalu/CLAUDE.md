@@ -20,11 +20,13 @@ From the repo root: `pnpm turbo run build lint typecheck test --filter=@krishnab
 stories/<id>/story.json     title, description, narration, lightning times, scenes and captions
 stories/<id>/img/s1.jpg…    one painting per scene, 16:9 (1376x768)
 stories/<id>/narration.mp3  the whole story, one recording
+series/<id>.json            a series: Telugu and English names and a one-line blurb
 src/page.html               the shell every page is rendered into
 src/player.js               the story player (inlined)
 src/kathalu.css             page styles
-scripts/story.mjs           loads stories and checks them; test/story.test.js
-scripts/build.mjs           the build, fonts, home page, 404, sitemap and SEO tags
+scripts/story.mjs           loads stories and series and checks them, and the THEMES list; test/story.test.js
+scripts/library.mjs         theme and series shelves, what to play next; test/library.test.js
+scripts/build.mjs           the build: story, home, theme and series pages, card pictures, fonts, 404, sitemap, SEO tags
 public/                     favicon and og.jpg (the link-preview image)
 ```
 
@@ -38,7 +40,8 @@ public/                     favicon and og.jpg (the link-preview image)
 
 ## Making a story
 
-1. Write the story in Telugu, with an English line per scene. Original stories only, in the spirit of the old magazines, never a retelling of a particular published one.
+1. Write the story in Telugu, with an English line per scene: an original village tale, or a classic (Panchatantra, Tenali Ramakrishna) retold in our own words. Never copy a particular book's or magazine's text or pictures, never adapt a story still under copyright, and keep clear of the old magazines' names, look and signature series (see the plan's principle 3). The owner reads the Telugu before it ships.
+   In `story.json` give it the next `number`, the `published` date, one or more `themes` from `THEMES`, a one-line `summary` for its card, and for a series `"series": { "id": "tenali", "part": 3 }`. Add a `youtube` link once it has a video.
 2. Paint a character sheet first, then each scene with the sheet as its reference, so the people stay the same. Ask for 16:9, no text in the picture.
 3. Record the narration once with Gemini TTS (`gemini-3.8-flash-tts`, voice `Kore`) through the native API: `POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash-tts:generateContent`, header `x-goog-api-key`, `responseModalities: ["AUDIO"]` and the voice in `speechConfig.voiceConfig.prebuiltVoiceConfig.voiceName` (the OpenAI-compatible endpoint fails for TTS). Put the direction before the text: "Read this Telugu story aloud as a warm, unhurried village storyteller, like a grandmother telling a tale to children at bedtime, in natural spoken Telugu…", then a line per mood the story needs, ending "Say only the story." It comes back as a WAV (24 kHz, 16-bit mono); convert to a 96 kbps mono MP3 at 44.1 kHz. A story of 100 s comes back whole in one request; check the end all the same. The key is `GEMINI_API_KEY` in the environment and never enters the repo. The first four stories were recorded with ElevenLabs (`eleven_v4`, voice "Nalini"); for a long one there, record it in two halves at a scene break and join them with a short silence.
 4. Time the captions: find the pauses (`ffmpeg -af silencedetect=noise=-40dB:d=0.3`), transcribe the speech between each pair, match the pieces to the sentences for `cues` (a sentence that shares a piece gets its share by length), and set each scene's `t` at its first sentence. The transcripts are also the check that every word was read.

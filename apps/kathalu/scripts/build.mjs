@@ -1,8 +1,10 @@
 // @ts-check
 // Builds Kathalu into dist/:
-//   dist/index.html       the shelf of stories
+//   dist/index.html       the home page: the newest story, then the series, then a row per theme
 //   dist/<id>/index.html  one page per story, with its data and the player inlined
 //   dist/<id>/img/, dist/<id>/narration.mp3   its pictures and its voice
+//   dist/<id>/card.webp   a small picture for the story's card, made from s1.jpg
+//   dist/themes/<theme>/, dist/series/<series>/   a page of stories per theme and series
 //   dist/fonts/           the Telugu and Latin fonts, self-hosted
 //   dist/404.html, dist/sitemap.xml, dist/robots.txt
 // Pages load nothing from other sites.
@@ -10,7 +12,10 @@
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 
-import { APP_DIR, loadStories } from "./story.mjs";
+import sharp from "sharp";
+
+import { minutes, playNext, seriesShelves, themeShelves } from "./library.mjs";
+import { APP_DIR, loadSeries, loadStories, THEMES } from "./story.mjs";
 
 const require = createRequire(import.meta.url);
 const DIST = `${APP_DIR}dist/`;
@@ -101,12 +106,51 @@ ${credit ? `<p>${esc(credit)} The pictures are AI-generated in the style of 1990
 </footer>`;
 
 const stories = loadStories();
+const all = stories.map((s) => s.story);
+const seriesById = loadSeries();
+const themeById = new Map(THEMES.map((t) => [t.id, t]));
+
+// A card's picture: 640x360, about 40 KB, so a page of 100 cards stays light.
+export const CARD = { width: 640, height: 360 };
+
+/** "13 December 2026". @param {string} date */
+const longDate = (date) => new Date(`${date}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+
+/** The series line on a card or the hero, "Tenali Ramakrishna · 3", or "". @param {import("./story.mjs").Story} story */
+function seriesLine(story) {
+  const s = story.series && seriesById.get(story.series.id);
+  return s && story.series ? `${s.titleEn} · ${story.series.part}` : "";
+}
+
+/** One story's card. @param {import("./story.mjs").Story} story @param {{ part?: boolean }} [opts] */
+function card(story, opts = {}) {
+  const top = opts.part && story.series ? `Part ${story.series.part}` : seriesLine(story);
+  return `<li><a class="k-tile" href="/${story.id}/"><span class="k-pic"><img src="/${story.id}/card.webp" width="${CARD.width}" height="${CARD.height}" alt="" loading="lazy" decoding="async"><span class="k-len">${minutes(story)} min</span></span><span class="k-words">${top ? `<small>${esc(top)}</small>` : ""}<b lang="te">${esc(story.title)}</b><em>${esc(story.titleEn)}</em><span>${esc(story.summary)}</span></span></a></li>`;
+}
+
+/** A row of cards that scrolls sideways on a phone. @param {import("./story.mjs").Story[]} list @param {{ part?: boolean }} [opts] */
+const row = (list, opts) => `<ul class="k-row-cards">\n${list.map((s) => card(s, opts)).join("\n")}\n</ul>`;
+
+/** A grid of cards, for theme and series pages. @param {import("./story.mjs").Story[]} list @param {{ part?: boolean }} [opts] */
+const grid = (list, opts) => `<ul class="k-grid">\n${list.map((s) => card(s, opts)).join("\n")}\n</ul>`;
+
+/** A section heading in Telugu and English, with an optional link. @param {string} te @param {string} en @param {string} [href] @param {string} [more] */
+const shelfHead = (te, en, href, more) => `<div class="k-shelf-head"><h2><span lang="te">${esc(te)}</span> ${esc(en)}</h2>${href ? `<a href="${href}">${esc(more ?? "See all")} →</a>` : ""}</div>`;
+
+/** Header for a page that isn't a story or the home page. @param {string} te @param {string} en */
+const pageTop = (te, en) => `<header class="k-top"><h1 lang="te">${esc(te)}</h1><p>${esc(en)}</p><a class="k-home-link" href="/">All stories</a></header>`;
+
+const themes = themeShelves(all);
+const series = seriesShelves(all, seriesById);
 
 for (const { story, dir } of stories) {
   const out = `${DIST}${story.id}/`;
   mkdirSync(out, { recursive: true });
   cpSync(`${dir}img`, `${out}img`, { recursive: true });
   cpSync(`${dir}${story.narration.file}`, `${out}${story.narration.file}`);
+  await sharp(`${dir}img/${story.scenes[0].img}`).resize(CARD.width, CARD.height, { fit: "cover" }).webp({ quality: 62 }).toFile(`${out}card.webp`);
+  const next = playNext(story, all);
+  const inSeries = story.series && seriesById.get(story.series.id);
   const m = Math.round(story.narration.seconds / 60);
   const imgs = story.scenes.map((s, i) => `<img src="img/${s.img}" alt="${esc(s.alt)}"${i ? ` loading="lazy"` : ` class="on"`}>`).join("\n");
   const rows = story.scenes
@@ -127,10 +171,14 @@ for (const { story, dir } of stories) {
         description: story.description,
         url: `${ORIGIN}/${story.id}/`,
         inLanguage: "te",
+        datePublished: story.published,
         isAccessibleForFree: true,
-        isPartOf: { "@type": "CreativeWorkSeries", name: "Kathalu", url: `${ORIGIN}/` },
+        isPartOf:
+          inSeries && story.series
+            ? { "@type": "CreativeWorkSeries", name: inSeries.titleEn, url: `${ORIGIN}/series/${inSeries.id}/` }
+            : { "@type": "CreativeWorkSeries", name: "Kathalu", url: `${ORIGIN}/` },
       }),
-      body: `<header class="k-top"><h1 lang="te">${esc(story.title)}</h1><p>${esc(story.titleEn)} · a village tale, told in Telugu</p><a class="k-home-link" href="/">All stories</a></header>
+      body: `<header class="k-top"><h1 lang="te">${esc(story.title)}</h1><p>${esc(story.titleEn)} · ${inSeries && story.series ? `<a href="/series/${inSeries.id}/">${esc(inSeries.titleEn)}</a>, part ${story.series.part}` : "a village tale, told in Telugu"}</p><a class="k-home-link" href="/">All stories</a></header>
 <main>
 <div class="k-frame"><div>
 <div class="k-stage" id="k-stage">
@@ -141,6 +189,7 @@ ${imgs}
 <h2 lang="te">${esc(story.title)}</h2>
 <p>A story from ${esc(story.place)} · about ${m} minute${m === 1 ? "" : "s"}</p>
 <button class="k-big" id="k-start" type="button"><span lang="te">కథ వినండి</span> ▶ Listen</button>
+${next[0] ? `<a class="k-next" id="k-next" href="/${next[0].id}/" hidden>Next: <span lang="te">${esc(next[0].title)}</span> ▶</a>` : ""}
 </div>
 </div>
 <div class="k-cap"><p class="te" id="k-te" lang="te" aria-live="polite"></p><p class="en" id="k-en"></p></div>
@@ -150,6 +199,8 @@ ${imgs}
 <span id="k-time"></span>
 </div>
 </div></div>
+${next.length ? `<section class="k-more">${shelfHead("ఇంకో కథ", "Play another")}${row(next)}</section>` : ""}
+<p class="k-tags">${story.themes.map((t) => `<a href="/themes/${t}/">${esc(themeById.get(t)?.titleEn ?? t)}</a>`).join("")}${story.youtube ? `<a href="${esc(story.youtube)}" rel="noopener">▶ Watch on YouTube</a>` : ""}</p>
 <section class="k-text">
 <h2 lang="te">కథ · The story</h2>
 <p>Read along in Telugu and English. Tap a picture to hear that scene.</p>
@@ -172,10 +223,31 @@ const HOME = {
   title: "Kathalu: Telugu village tales, told aloud",
   description: "Telugu folk tales from village India, told aloud in Telugu, with painted pictures that move and the words in Telugu and English.",
 };
-const books = stories
-  .map(
-    ({ story }) => `<li><a class="k-book" href="/${story.id}/"><img src="/${story.id}/img/${story.scenes[story.scenes.length - 1].img}" alt=""><span><b lang="te">${esc(story.title)}</b><em>${esc(story.titleEn)}</em>${esc(story.description)}</span></a></li>`,
-  )
+const newest = all[0];
+const chips = [
+  ...series.map(({ series: s }) => `<a href="/series/${s.id}/">${esc(s.titleEn)}</a>`),
+  ...themes.map(({ theme }) => `<a href="/themes/${theme.id}/">${esc(theme.titleEn)}</a>`),
+].join("");
+const hero = `<article class="k-new">
+<a class="k-new-pic" href="/${newest.id}/" aria-label="Play ${esc(newest.titleEn)}"><img src="/${newest.id}/img/${newest.scenes[0].img}" alt="${esc(newest.scenes[0].alt)}" fetchpriority="high"><span class="k-ribbon"><span lang="te">కొత్త కథ</span> · Newest story</span><span class="k-play" aria-hidden="true"></span></a>
+<div class="k-new-words">
+<p class="k-when">${seriesLine(newest) ? `${esc(seriesLine(newest))} · ` : ""}${longDate(newest.published)}</p>
+<h2><a href="/${newest.id}/" lang="te">${esc(newest.title)}</a></h2>
+<p class="k-en">${esc(newest.titleEn)}</p>
+<p class="k-chips"><span>${minutes(newest)} min</span>${newest.themes.map((t) => `<a href="/themes/${t}/">${esc(themeById.get(t)?.titleEn ?? t)}</a>`).join("")}${newest.youtube ? `<a href="${esc(newest.youtube)}" rel="noopener">▶ YouTube</a>` : ""}</p>
+<p>${esc(newest.summary)}</p>
+</div>
+</article>`;
+const seriesShelf = series.length
+  ? `<section class="k-shelf">${shelfHead("కథల వరుసలు", "Series")}<ul class="k-books">\n${series
+      .map(({ series: s, stories: list }) => `<li><a class="k-cover" href="/series/${s.id}/"><img src="/${list[0].id}/card.webp" alt="" loading="lazy" decoding="async"><span><b lang="te">${esc(s.title)}</b><small>${esc(s.titleEn)} · ${list.length} ${list.length === 1 ? "story" : "stories"}</small></span></a></li>`)
+      .join("\n")}\n</ul></section>`
+  : "";
+// A theme gets a row on the home page once it has two stories; until then
+// it is only in the quick links and on its own page.
+const themeShelvesHtml = themes
+  .filter(({ stories: list }) => list.length >= 2)
+  .map(({ theme, stories: list }) => `<section class="k-shelf">${shelfHead(theme.title, theme.titleEn, `/themes/${theme.id}/`, `All ${list.length}`)}${row(list.slice(0, 10))}</section>`)
   .join("\n");
 writeFileSync(
   `${DIST}index.html`,
@@ -183,16 +255,55 @@ writeFileSync(
     title: HOME.title,
     description: HOME.description,
     head: headTags("/", HOME.title, HOME.description, { "@context": "https://schema.org", "@type": "WebSite", name: "Kathalu", url: `${ORIGIN}/`, description: HOME.description }),
-    body: `<main class="k-home">
-<h1 lang="te">కథలు</h1>
-<p>Kathalu means stories. Village tales in the spirit of the old Telugu story magazines, told aloud in Telugu, with painted pictures that move and every word in Telugu and English.</p>
-<ul class="k-shelf">
-${books}
-</ul>
+    body: `<header class="k-masthead"><h1 lang="te">కథలు</h1><p>Telugu tales, told aloud.<br>A new story every week.</p></header>
+<nav class="k-quick" aria-label="Series and themes">${chips}</nav>
+<main class="k-home">
+${hero}
+${seriesShelf}
+${themeShelvesHtml}
+<p class="k-about">Kathalu means stories. Village tales, fables and old favourites, told aloud in Telugu, with painted pictures that move and every word in Telugu and English. ${all.length} stories so far.</p>
 </main>
 ${footer()}`,
   }),
 );
+
+for (const { theme, stories: list } of themes) {
+  mkdirSync(`${DIST}themes/${theme.id}`, { recursive: true });
+  const title = `${theme.titleEn} · ${theme.title}`;
+  const description = `Telugu stories about ${theme.titleEn.toLowerCase()}, told aloud with painted pictures that move. ${list.length} ${list.length === 1 ? "story" : "stories"}, newest first.`;
+  writeFileSync(
+    `${DIST}themes/${theme.id}/index.html`,
+    render({
+      title: `${title} · Kathalu`,
+      description,
+      head: headTags(`/themes/${theme.id}/`, title, description, { "@context": "https://schema.org", "@type": "CollectionPage", name: title, url: `${ORIGIN}/themes/${theme.id}/`, description }),
+      body: `${pageTop(theme.title, `${theme.titleEn} · ${list.length} ${list.length === 1 ? "story" : "stories"}, newest first`)}
+<main class="k-list">
+${grid(list)}
+</main>
+${footer()}`,
+    }),
+  );
+}
+
+for (const { series: s, stories: list } of series) {
+  mkdirSync(`${DIST}series/${s.id}`, { recursive: true });
+  const description = `${s.blurb} Told aloud in Telugu, with painted pictures that move.`;
+  writeFileSync(
+    `${DIST}series/${s.id}/index.html`,
+    render({
+      title: `${s.titleEn} · ${s.title} · Kathalu`,
+      description,
+      head: headTags(`/series/${s.id}/`, `${s.titleEn} · ${s.title}`, description, { "@context": "https://schema.org", "@type": "CreativeWorkSeries", name: s.titleEn, alternateName: s.title, url: `${ORIGIN}/series/${s.id}/`, description, inLanguage: "te" }),
+      body: `${pageTop(s.title, `${s.titleEn} · ${list.length} ${list.length === 1 ? "story" : "stories"}, in order`)}
+<main class="k-list">
+<p class="k-blurb">${esc(s.blurb)}</p>
+${grid(list, { part: true })}
+</main>
+${footer()}`,
+    }),
+  );
+}
 
 writeFileSync(
   `${DIST}404.html`,
@@ -203,7 +314,7 @@ writeFileSync(
   }),
 );
 
-const urls = ["/", ...stories.map(({ story }) => `/${story.id}/`)];
+const urls = ["/", ...all.map((s) => `/${s.id}/`), ...themes.map(({ theme }) => `/themes/${theme.id}/`), ...series.map(({ series: x }) => `/series/${x.id}/`)];
 writeFileSync(
   `${DIST}sitemap.xml`,
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((p) => `  <url><loc>${ORIGIN}${p}</loc></url>`).join("\n")}\n</urlset>\n`,

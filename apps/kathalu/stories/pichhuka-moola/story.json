@@ -5,6 +5,10 @@
   "description": "A farmer's daughter spares one corner of the harvest for a sparrow's nest, and the whole village laughs, until the next year's pests arrive. A short Telugu folk tale with pictures that move and a voice that tells it.",
   "place": "Ramapuram, among the rice fields",
   "moral": "చిన్న ప్రాణికి చేసిన మేలు, పెద్ద ఆపదలో అండగా నిలుస్తుంది.",
+  "number": 4,
+  "published": "2026-12-13",
+  "themes": ["kind", "animals", "fields"],
+  "summary": "A farmer's daughter spares one corner of the harvest for a sparrow's nest.",
   "narration": {
     "file": "narration.mp3",
     "seconds": 56.27,

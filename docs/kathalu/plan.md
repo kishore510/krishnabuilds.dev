@@ -30,9 +30,14 @@ Bedtime is the main moment: a parent, a phone, a child, the lights low.
    passes CI, is squash merged and deployed. Update this plan in the same PR:
    add the phase to Progress and write what the next phase needs under
    "Notes for the next phase".
-3. **Stories stay original.** In the spirit of the old magazines, never
-   their names, look or stories. Do not use any magazine's name (such as
-   Chandamama) in the app or anything that promotes it.
+3. **Original stories and classic tales, in our own words.** Village tales
+   of our own, and the classics Telugu families know (Panchatantra, Tenali
+   Ramakrishna), retold in the owner's words and read by the owner before
+   they ship. Never copy a particular book's or magazine's text or pictures,
+   never adapt a story still under copyright, and never use the old
+   magazines' names, look or signature series (no Chandamama, no
+   Vikramarka and Bethala). Paint the classic characters our own way, not
+   like their TV or cartoon versions.
 4. **Private by default.** No accounts, no cookies, no ads. Anything the page
    remembers stays on the device (`localStorage`). Phase 5 adds cookie-free
    visit counts; that is recorded in `docs/decisions.md` when it lands.
@@ -49,23 +54,40 @@ Bedtime is the main moment: a parent, a phone, a child, the lights low.
 
 ## Phases
 
-### Phase 1: a home page that scales
+### Phase 1a: a home page that scales (done)
 
 Today the home page lists every story in folder order. At a story a week it
 would be a long, unordered list within three months.
 
-- New story fields, checked by `scripts/story.mjs`: `published` (date) and
-  `themes` (one or more from a fixed list, for example cleverness, kindness,
-  animals, ghosts and spooks, farming and seasons, festivals). Give the five
-  stories theirs.
-- The home page: the newest story large at the top ("New this week"), then
-  a row per theme, newest first. Each card shows the picture, the Telugu and
-  English titles, the length ("2 min") and a one-line summary.
-- A page per theme (`/themes/<theme>/`), linked from its row, in the sitemap.
-- At the end of a story, show two more to play: the next one in the same
-  theme and the newest one.
-- Must stay fast with 100 stories: small card images (a thumbnail of
-  `s1.jpg` made at build time) and lazy loading.
+- New story fields, checked by `scripts/story.mjs`: `number`, `published`,
+  `themes` (from the fixed `THEMES` list), a one-line `summary` (100
+  characters at most), and optionally `series` (`{ id, part }`, with the
+  series in `series/<id>.json`) and `youtube`.
+- The home page: the newest story large at the top, the series as book
+  covers, then a row per theme (once it has two stories), newest first, ten
+  cards at most. Each card shows the picture, the Telugu and English titles,
+  the length and the summary. Quick links to every series and theme.
+- A page per theme (`/themes/<id>/`) and per series (`/series/<id>/`, in
+  part order), in the sitemap.
+- At the end of a story, "Next" on the picture, and "Play another" below:
+  the next part of its series or the next one in its first theme, and the
+  newest.
+- Small card images (a 640x360 WebP of `s1.jpg` made at build time with
+  `sharp`) and lazy loading.
+
+### Phase 1b: find any story
+
+Worth doing once there are about 20 stories; until then the rows are enough.
+
+- An "All stories" page (`/all/`), linked from the home page and the story
+  header: every story as a card, with sort (newest, oldest, shortest, A to
+  Z) and filters (theme, series, length).
+- Search on that page, on the device: the build writes a small index
+  (`/search.json`: titles in Telugu and English, the English-letters
+  spelling from Phase 3 if it has landed, summary, series, themes) and the
+  page filters it as you type. No search service, nothing sent anywhere.
+  "tenali" and "తెనాలి" find the same stories.
+- A search button on the home page that opens it.
 
 ### Phase 2: bedtime listening
 
@@ -104,6 +126,9 @@ environment (`GEMINI_API_KEY`; Sarvam through its own key).
   effect.
 - **Paint**: the character sheet, then each scene with the sheet and a style
   reference (`gemini-3.1-flash-image`), into a review folder outside the repo.
+- **Video**: render a story as an MP4 from the same clock (pictures,
+  camera, captions, narration) with ffmpeg, and a vertical one-minute cut
+  for Shorts, so each story can go on YouTube and link back here.
 - **Record**: the Gemini TTS call with the storyteller direction, WAV to MP3.
 - **Time**: pauses, transcription of each piece, sentence cues and scene
   times, and a report of any word that did not come back.
@@ -226,11 +251,21 @@ the URL to try.
 
 ## Notes for the next phase
 
-- Stories are in `apps/kathalu/stories/<id>/`; the home page is built in
-  `scripts/build.mjs`, which has no notion of order or themes yet.
-- The five stories, oldest first: bangaru-cheruvu, chintachettu-deyyam,
-  isuka-goollu, pichhuka-moola (2026-12-12 and 13), chillu-kunda
-  (2026-12-13, the first narrated with Gemini TTS).
+- Phase 1a is done. The next phase is Phase 2 (bedtime listening); Phase 1b
+  (the All stories page and search) waits until there are about 20 stories,
+  and can be taken whenever that is.
+- How the library is arranged lives in `scripts/library.mjs`
+  (`themeShelves`, `seriesShelves`, `playNext`, `minutes`), with tests in
+  `test/library.test.js`. Phase 2's "play the next one" should use
+  `playNext(story)[0]`, so it plays what the "Next" link shows.
+- The "Next" link on the end card is `#k-next`; the player shows it when
+  the story ends.
+- `series/tenali.json` and `series/panchatantra.json` exist with no stories
+  yet; a series has no page or cover until its first story names it.
+- The theme names in Telugu (`THEMES` in `scripts/story.mjs`) want the
+  owner's check.
+- "Carry on where you stopped" (Phase 2) could add a "Carry on" row at the
+  top of the home page, from the same `localStorage` entry.
 
 ## Progress
 
@@ -238,3 +273,4 @@ the URL to try.
 | --- | --- | --- | --- | --- |
 | Plan | 2026-12-13 | #272 | (none) | (no build) |
 | Plan: paywall and experience notes | 2026-12-13 | #273 | (none) | (no build) |
+| 1a: a home page that scales | 2026-12-16 | (this PR) | 0.6.0 | https://kathalu.krishnabuilds.dev |
