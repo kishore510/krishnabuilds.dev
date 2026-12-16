@@ -94,8 +94,9 @@ en: The English line.
   plain `s3.jpg` is the one that ships. To ship an older take, copy it back.
 - **Recurring characters**: `pnpm story keep <id> <who>` copies a sheet and
   its look into `apps/kathalu/characters/`. A later draft names them under
-  Characters with no look, and gets the same sheet. Veerayya Tata and the
-  three children of Erramattipalle are kept already.
+  Characters with no look, and gets the same sheet. Kept so far: Veerayya Tata and the three children of
+  Erramattipalle (Chillu Kunda), and for the Panchatantra Vishnusharma, the
+  three princes, and the crows Sthirajivi and Meghavarna (Paamu Veepu).
 
 ### The Panchatantra series
 
