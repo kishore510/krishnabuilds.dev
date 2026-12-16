@@ -282,4 +282,4 @@ the URL to try.
 | Plan | 2026-12-13 | #272 | (none) | (no build) |
 | Plan: paywall and experience notes | 2026-12-13 | #273 | (none) | (no build) |
 | 1a: a home page that scales | 2026-12-16 | #274 | 0.6.0 | https://kathalu.krishnabuilds.dev |
-| 2: bedtime listening | 2026-12-16 | (this PR) | 0.7.0 | https://kathalu.krishnabuilds.dev/chillu-kunda/ |
+| 2: bedtime listening | 2026-12-16 | #275 | 0.7.0 | https://kathalu.krishnabuilds.dev/chillu-kunda/ |
