@@ -11,8 +11,8 @@
 //   dist/feed.xml, dist/podcast.jpg   the podcast feed and its cover
 //   dist/fonts/           the Telugu and Latin fonts, self-hosted
 //   dist/404.html, dist/sitemap.xml, dist/robots.txt
-// Pages load nothing from other sites, except Cloudflare's visit counter when
-// SITE.analytics is set (scripts/site.mjs).
+// Pages load nothing from other sites. They ask the site's own Worker
+// (worker/index.js) for listen counts, and count a listen when a story plays.
 
 import { cpSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -80,11 +80,7 @@ const styles = [fontCss, read(require.resolve("@krishnabuilds/tokens/tokens.css"
 const prepaint = read(`${APP_DIR}src/prepaint.js`).trim();
 const player = read(`${APP_DIR}src/player.js`);
 const home = read(`${APP_DIR}src/home.js`);
-// Cloudflare Web Analytics: page views only, no cookies. It follows the
-// "Then another" swap too, which changes the URL with pushState.
-const analytics = SITE.analytics
-  ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='${JSON.stringify({ token: SITE.analytics, spa: true })}'></script>`
-  : "";
+const listens = read(`${APP_DIR}src/listens.js`);
 
 /** @param {{ lang?: string, title: string, description: string, head?: string, body: string }} page */
 function render(page) {
@@ -97,7 +93,6 @@ function render(page) {
     head: page.head ?? `<meta name="robots" content="noindex">`,
     styles,
     body: page.body,
-    analytics,
   };
   return shell.replace(/\{\{(\w+)\}\}/g, (_, key) => {
     if (!(key in slots)) throw new Error(`page.html: unknown slot {{${key}}}`);
@@ -135,10 +130,8 @@ function headTags(path, title, description, ld, opts = {}) {
   ].join("\n");
 }
 
-const COUNTS = "Visits are counted with Cloudflare Web Analytics: page views only, no cookies, nothing that says who you are.";
-const REMEMBERS = SITE.analytics
-  ? `Kathalu remembers where you stopped and your choices (bedtime, words) on this device only. ${COUNTS}`
-  : "Kathalu remembers where you stopped and your choices (bedtime, words) on this device only; nothing is sent anywhere.";
+const COUNTS = "It counts how many times each story is played, and nothing about who played it.";
+const REMEMBERS = `Kathalu remembers where you stopped and your choices (bedtime, words) on this device only. ${COUNTS}`;
 const footer = (credit = "", note = "") => `<footer class="k-foot">
 ${credit ? `<p>${esc(credit)} The pictures are AI-generated in the style of 1990s Indian story magazines.</p>\n` : ""}${note ? `<p>${esc(note)}</p>\n` : ""}<p><a href="/about/">About Kathalu</a> · <a href="/feed.xml">Podcast feed</a>${SITE.whatsapp ? ` · <a href="${esc(SITE.whatsapp)}" rel="noopener">WhatsApp channel</a>` : ""} · <a href="https://krishnabuilds.dev">Made at krishnabuilds.dev</a></p>
 </footer>`;
@@ -164,7 +157,7 @@ function seriesLine(story) {
 /** One story's card. @param {import("./story.mjs").Story} story @param {{ part?: boolean }} [opts] */
 function card(story, opts = {}) {
   const top = opts.part && story.series ? `Part ${story.series.part}` : seriesLine(story);
-  return `<li><a class="k-tile" href="/${story.id}/"><span class="k-pic"><img src="/${story.id}/card.webp" width="${CARD.width}" height="${CARD.height}" alt="" loading="lazy" decoding="async"><span class="k-len">${minutes(story)} min</span></span><span class="k-words">${top ? `<small>${esc(top)}</small>` : ""}<b lang="te">${esc(story.title)}</b><em>${esc(story.titleEn)}</em><span>${esc(story.summary)}</span></span></a></li>`;
+  return `<li><a class="k-tile" href="/${story.id}/"><span class="k-pic"><img src="/${story.id}/card.webp" width="${CARD.width}" height="${CARD.height}" alt="" loading="lazy" decoding="async"><span class="k-len">${minutes(story)} min</span></span><span class="k-words">${top ? `<small>${esc(top)}</small>` : ""}<b lang="te">${esc(story.title)}</b><em>${esc(story.titleEn)}</em><span>${esc(story.summary)}</span><span class="k-heard" data-listens="${story.id}" hidden></span></span></a></li>`;
 }
 
 /** A row of cards that scrolls sideways on a phone. @param {import("./story.mjs").Story[]} list @param {{ part?: boolean }} [opts] */
@@ -235,7 +228,7 @@ ${imgs}
 <div class="k-flash" id="k-flash"></div>
 <div class="k-card" id="k-card">
 <h2 lang="te">${esc(story.title)}</h2>
-<p>A story from ${esc(story.place)} · about ${m} minute${m === 1 ? "" : "s"}</p>
+<p>A story from ${esc(story.place)} · about ${m} minute${m === 1 ? "" : "s"}<span class="k-heard-on" data-listens="${story.id}" hidden></span></p>
 <button class="k-big" id="k-start" type="button"><span lang="te">కథ వినండి</span> ▶ Listen</button>
 <button class="k-small" id="k-over" type="button" hidden>Start from the beginning</button>
 ${next[0] ? `<a class="k-next" id="k-next" href="/${next[0].id}/" hidden>Next: <span lang="te">${esc(next[0].title)}</span> ▶</a>` : ""}
@@ -273,6 +266,7 @@ ${rows}
 ${footer(story.narration.credit, REMEMBERS)}
 <audio id="k-audio" src="${story.narration.file}" preload="metadata"></audio>
 <script>
+${listens}
 ${player}
 </script>`,
     }),
@@ -296,7 +290,7 @@ const ABOUT = {
 <p><b>The pictures</b> are made with an AI image model (Google Gemini), from a sheet of each character so the people look the same from scene to scene. The slow camera and the weather, rain, dust and fireflies, are drawn by the page itself.</p>
 <p><b>The words on screen</b> are timed by computer from the recording, and checked against it so every word was read. The English letters are made by the site from the Telugu.</p>
 <h2>What the site keeps</h2>
-<p>No accounts, no cookies, no ads. Where you stopped and your choices (bedtime, words) are kept in your browser, on your device only. ${SITE.analytics ? COUNTS : "Nothing is sent anywhere."}</p>
+<p>No accounts, no cookies, no ads. Where you stopped and your choices (bedtime, words) are kept in your browser, on your device only. Kathalu counts how many times each story is played, so the stories people love can be found: a number per story, and nothing about who played it.</p>
 <h2>A new story every week</h2>
 <p>Follow along ${SITE.whatsapp ? `on the <a href="${esc(SITE.whatsapp)}" rel="noopener">WhatsApp channel</a>, or ` : ""}in a podcast app, with this link: <span class="k-url">${ORIGIN}/feed.xml</span></p>
 ${contact ? `<h2>Get in touch</h2>\n<p>A story you would like told, a word read wrong, or anything else: ${contact}.</p>` : ""}`,
@@ -314,7 +308,7 @@ const hero = `<article class="k-new">
 <p class="k-when">${seriesLine(newest) ? `${esc(seriesLine(newest))} · ` : ""}${longDate(newest.published)}</p>
 <h2><a href="/${newest.id}/" lang="te">${esc(newest.title)}</a></h2>
 <p class="k-en">${esc(newest.titleEn)}</p>
-<p class="k-chips"><span>${minutes(newest)} min</span>${newest.themes.map((t) => `<a href="/themes/${t}/">${esc(themeById.get(t)?.titleEn ?? t)}</a>`).join("")}${newest.youtube ? `<a href="${esc(newest.youtube)}" rel="noopener">▶ YouTube</a>` : ""}</p>
+<p class="k-chips"><span>${minutes(newest)} min</span><span data-listens="${newest.id}" hidden></span>${newest.themes.map((t) => `<a href="/themes/${t}/">${esc(themeById.get(t)?.titleEn ?? t)}</a>`).join("")}${newest.youtube ? `<a href="${esc(newest.youtube)}" rel="noopener">▶ YouTube</a>` : ""}</p>
 <p>${esc(newest.summary)}</p>
 </div>
 </article>`;
@@ -348,6 +342,7 @@ ${follow}
 ${footer("", REMEMBERS)}
 <script type="application/json" id="k-ids">${scriptJson(all.map((s) => s.id))}</script>
 <script>
+${listens}
 ${home}
 </script>`,
   }),
@@ -367,7 +362,10 @@ for (const { theme, stories: list } of themes) {
 <main class="k-list">
 ${grid(list)}
 </main>
-${footer()}`,
+${footer()}
+<script>
+${listens}
+</script>`,
     }),
   );
 }
@@ -386,7 +384,10 @@ for (const { series: s, stories: list } of series) {
 <p class="k-blurb">${esc(s.blurb)}</p>
 ${grid(list, { part: true })}
 </main>
-${footer()}`,
+${footer()}
+<script>
+${listens}
+</script>`,
     }),
   );
 }

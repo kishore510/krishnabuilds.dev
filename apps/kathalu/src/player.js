@@ -544,6 +544,14 @@
       go(S[+i].t + 0.05);
       stage.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
     });
+    // A listen is counted once per story, the first time it plays.
+    let counted = false;
+    on(au, "play", () => {
+      if (counted || !window.kathaluListens) return;
+      counted = true;
+      window.kathaluListens.count(data.id);
+    });
+
     // Share: the phone's own share sheet (WhatsApp shows the story's picture
     // from its link preview), or else copy the link.
     const shareBtn = $("k-share");
@@ -768,6 +776,7 @@
     if (canon) canon.href = url;
     au.src = new URL(src, url).href;
     M = mount(false);
+    if (window.kathaluListens) window.kathaluListens.fill();
     media();
     M.start();
     if (dark.hidden) window.scrollTo({ top: 0 });

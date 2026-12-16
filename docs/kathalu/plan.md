@@ -39,8 +39,8 @@ Bedtime is the main moment: a parent, a phone, a child, the lights low.
    Vikramarka and Bethala). Paint the classic characters our own way, not
    like their TV or cartoon versions.
 4. **Private by default.** No accounts, no cookies, no ads. Anything the page
-   remembers stays on the device (`localStorage`). Phase 6 added cookie-free
-   visit counts, recorded in `docs/decisions.md`.
+   remembers stays on the device (`localStorage`). Phase 6 added anonymous
+   listen counts per story, recorded in `docs/decisions.md`.
 5. **Recorded once, served as files.** Narration and pictures are made ahead
    of time and committed; the page never calls an AI service, and no key
    enters the repo. Tools that call services read their keys from the
@@ -166,6 +166,15 @@ environment (`GEMINI_API_KEY`; Sarvam through its own key).
 
 ## Later, not in this plan
 
+### Most loved: sorting by listens
+
+Once there are enough stories and listens to rank (the owner's call), use
+the counts from `/api/listens`: a "Most loved" shelf on the home page, and a
+"Most listened" sort on the theme and series pages, as Story Maps' Browse
+has "Most read". The counts are fetched in the page, so the shelf is filled
+in the browser, with the newest stories as the fallback when the API can't
+be reached.
+
 ### A WhatsApp Channel (parked)
 
 Parked by the owner on 2026-12-16: not worth running until the library has
@@ -264,14 +273,13 @@ the URL to try.
 - Phases 1a, 2, 3, 4 and 6 are done (the owner chose 6 before 5). The
   next phase is Phase 5 (multi-voice narration), the last before new
   stories; Phase 1b waits for about 20 stories.
-- **From Phase 6**: two settings in `apps/kathalu/scripts/site.mjs` wait
-  on the owner: the Cloudflare Web Analytics token (dashboard, Web
-  Analytics, add `kathalu.krishnabuilds.dev`, take the token from the JS
-  snippet; if it offers automatic setup, choose the snippet, or visits are
-  counted twice) and a contact (an email also lets Apple and Spotify list
-  the podcast). Each is a one-line change and a release. The WhatsApp
-  Channel is parked (see "Later, not in this plan"); leave `whatsapp`
-  empty until then. The feed is `/feed.xml`; its episode guid is the story URL.
+- **From Phase 6**: listens are counted by Kathalu's Worker in KV (see
+  `apps/kathalu/CLAUDE.md`, Finding listeners), shown from 10 listens.
+  Cloudflare Web Analytics was dropped for them. One setting in
+  `apps/kathalu/scripts/site.mjs` waits on the owner: a contact (an email
+  also lets Apple and Spotify list the podcast), a one-line change and a
+  release. The WhatsApp Channel is parked (see "Later, not in this plan");
+  leave `whatsapp` empty until then. The feed is `/feed.xml`; its episode guid is the story URL.
   When Phase 5 re-records Chillu Kunda (or the others), the feed picks up
   the new file with nothing else to do.
 - **The pipeline** is `pnpm story <step> <id>` in `apps/kathalu`

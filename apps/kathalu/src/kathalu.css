@@ -203,6 +203,11 @@ button:focus-visible, a:focus-visible, img:focus-visible { outline: 3px solid va
 .k-tags a:hover, .k-share:hover { background: #fff6e022; }
 .k-share { font: inherit; font-size: 15px; color: #fff6e0; background: none; border: 1px solid var(--gold); border-radius: 999px; padding: 4px 14px; cursor: pointer; }
 
+/* Listen counts, shown from 10 (src/listens.js). */
+.k-heard { font-size: 13px; color: var(--soft); }
+.k-heard-on::before { content: " · "; }
+[data-listens][hidden] { display: none; }
+
 /* Home: a new story every week. */
 .k-follow { margin: 30px 0 0; color: #fff6e0; }
 .k-follow h2 { font-size: 20px; margin: 0 0 8px; }

@@ -2,11 +2,32 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "krishnabuilds-kathalu",
   "compatibility_date": "2026-12-12",
-  // Static assets only: every page is a plain file in dist/, so the Worker
-  // needs no code. Unknown paths get dist/404.html.
+  // A small Worker for the listen counter (/api/*); everything else is the
+  // static site in dist/. Unknown paths get dist/404.html.
+  "main": "worker/index.js",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     "not_found_handling": "404-page"
   },
+  // Listens are one JSON blob under the key "kathalu-listens" in Story Maps'
+  // reads namespace (story-maps-count), shared so no new namespace was needed;
+  // Story Maps uses only its own key ("reads"). The id names the namespace;
+  // it is not a secret.
+  "kv_namespaces": [
+    {
+      "binding": "LISTEN_COUNTS",
+      "id": "9262070b8f724bab97a67f660d5bd948"
+    }
+  ],
+  // Basic per-IP limit on counting a listen. namespace_id is a free-form
+  // number unique within the account (Arcade uses 1001 and 1002, Story Maps 1002).
+  "ratelimits": [
+    {
+      "name": "LISTEN_LIMITER",
+      "namespace_id": "1003",
+      "simple": { "limit": 20, "period": 60 }
+    }
+  ],
   "routes": [{ "pattern": "kathalu.krishnabuilds.dev", "custom_domain": true }]
 }

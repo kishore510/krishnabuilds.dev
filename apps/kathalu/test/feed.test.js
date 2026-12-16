@@ -36,8 +36,8 @@ describe("site settings", () => {
     expect(siteProblems(SITE)).toEqual([]);
   });
 
-  it("catch a whole snippet, a wrong link and a bad contact", () => {
-    expect(siteProblems({ analytics: "<script defer>", whatsapp: "https://chat.whatsapp.com/x", contact: "me" })).toHaveLength(3);
-    expect(siteProblems({ analytics: "0123456789abcdef0123456789abcdef", whatsapp: "https://whatsapp.com/channel/0029Va", contact: "hi@example.com" })).toEqual([]);
+  it("catch a wrong link and a bad contact", () => {
+    expect(siteProblems({ whatsapp: "https://chat.whatsapp.com/x", contact: "me" })).toHaveLength(2);
+    expect(siteProblems({ whatsapp: "https://whatsapp.com/channel/0029Va", contact: "hi@example.com" })).toEqual([]);
   });
 });

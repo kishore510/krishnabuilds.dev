@@ -33,7 +33,12 @@ export default defineConfig(
     languageOptions: { sourceType: "script", globals: browser },
   },
   {
+    // The Worker: an ES module run by Cloudflare.
+    files: ["worker/**/*.js"],
+    languageOptions: { globals: { Request: "readonly", Response: "readonly", URL: "readonly" } },
+  },
+  {
     files: ["scripts/**/*.mjs", "tools/**/*.mjs", "test/**/*.js"],
-    languageOptions: { globals: { console: "readonly", process: "readonly", URL: "readonly", fetch: "readonly", FormData: "readonly", Blob: "readonly", Buffer: "readonly" } },
+    languageOptions: { globals: { console: "readonly", process: "readonly", URL: "readonly", fetch: "readonly", FormData: "readonly", Blob: "readonly", Buffer: "readonly", Request: "readonly", Response: "readonly" } },
   },
 );

@@ -6,13 +6,13 @@ Telugu village tales, told aloud, with painted pictures that move, at `kathalu.k
 
 ## What this is
 
-A static site with a small Node build step, served by a Worker with static assets only (no Worker code). Each story page inlines the shared tokens CSS, `src/kathalu.css`, the `kb-theme` pre-paint script (`src/prepaint.js`; `test/prepaint.test.js` fails if it drifts from `packages/ui`), the story's data and the player. It loads only its own pictures, its narration and the self-hosted fonts, and nothing from other sites except Cloudflare's visit counter (`static.cloudflareinsights.com`) once `SITE.analytics` is set in `scripts/site.mjs`: page views only, no cookies, and the footer and About page say so. What it remembers stays in `localStorage` on the device (`kathalu:resume`, where you stopped; `kathalu:autonext`, the "Then another" switch; `kathalu:words`, the words choice), and the footer says so.
+A static site with a small Node build step, served by a Worker whose only code is a listen counter (`worker/index.js`, see Finding listeners). Each story page inlines the shared tokens CSS, `src/kathalu.css`, the `kb-theme` pre-paint script (`src/prepaint.js`; `test/prepaint.test.js` fails if it drifts from `packages/ui`), the story's data and the player. It loads only its own pictures, its narration and the self-hosted fonts, and asks its own Worker for listen counts: nothing from other sites, no analytics, no cookies. What it remembers stays in `localStorage` on the device (`kathalu:resume`, where you stopped; `kathalu:autonext`, the "Then another" switch; `kathalu:words`, the words choice), and the footer says so.
 
 The look is an old Telugu story magazine: a vermilion page, a turmeric frame round each picture, warm paper for the words. The same in light and dark, except the paper, which dims.
 
 ## Commands
 
-From the repo root: `pnpm turbo run build lint typecheck test --filter=@krishnabuilds/kathalu`. Preview with a server that supports range requests (Cloudflare does; `python3 -m http.server` does not, so jumping between scenes fails there): for example `npx serve dist` from `apps/kathalu`.
+From the repo root: `pnpm turbo run build lint typecheck test --filter=@krishnabuilds/kathalu`. Preview with a server that supports range requests (Cloudflare does; `python3 -m http.server` does not, so jumping between scenes fails there): for example `npx serve dist` from `apps/kathalu`, which has no listen counts, or `pnpm exec wrangler dev` after a build, which serves the Worker too with a local KV.
 
 ## Layout
 
@@ -26,11 +26,13 @@ series/<id>.json            a series: Telugu and English names and a one-line bl
 src/page.html               the shell every page is rendered into
 src/player.js               the story player (inlined)
 src/home.js                 the home page's "Carry on" link (inlined)
+src/listens.js              listen counts on cards and story pages, and counting a play (inlined)
+worker/index.js             the Worker: the static site and the listen counter; test/worker.test.js
 src/kathalu.css             page styles
 scripts/story.mjs           loads stories and series and checks them, and the THEMES list; test/story.test.js
 scripts/translit.mjs        Telugu in easy English letters, at build time; test/translit.test.js
 scripts/library.mjs         theme and series shelves, what to play next and the play order; test/library.test.js
-scripts/site.mjs            the owner's settings: Cloudflare Web Analytics token, WhatsApp channel, contact (empty ones are left out)
+scripts/site.mjs            the owner's settings: WhatsApp channel, contact (empty ones are left out)
 scripts/feed.mjs            the podcast feed, feed.xml; test/feed.test.js
 scripts/build.mjs           the build: story, home, theme, series and About pages, card, preview (og.jpg) and lock-screen pictures, the feed and its cover, fonts, 404, sitemap, SEO tags
 public/                     favicon and og.jpg (the site's link preview; each story gets its own from s1.jpg)
@@ -73,4 +75,5 @@ The page says the voice is computer-made and the pictures are AI-generated, and 
 
 - **Link previews**: each story's `og.jpg` is 1200x630 from `s1.jpg`; keep previews under 300 KB, past which WhatsApp shows none.
 - **Share** (`#k-share`, bound in `mount()` so it survives "Then another") uses the Web Share API, else copies the link.
+- **Listen counts** (`worker/index.js`): `GET /api/listens` gives `{ "<id>": n }` (cached 30 s) and `POST /api/listen/<id>` counts one. The player posts once per story, on its first `play` event, so "Then another" counts each story it plays. All counts are one JSON blob under the key `kathalu-listens` in Story Maps' reads namespace (`story-maps-count`, bound here as `LISTEN_COUNTS`); never write Story Maps' `reads` key. An id is accepted only if `/<id>/` is a page on the site, so a new story needs no Worker change. Writes are limited to 20 a minute per IP (`LISTEN_LIMITER`, namespace 1003). `src/listens.js` fills every `[data-listens]` element once a story has 10 listens (`SHOW`), and the player refills after a swap. KV's free plan allows about 1,000 writes a day across the account, shared with Arcade and Story Maps; a listen that fails is simply not counted. Don't export anything but the default handler from the Worker: Cloudflare treats every named export as an entry point.
 - **The feed** (`/feed.xml`) has an episode per story: its guid is the story URL, so never change a story's id. Its cover, `podcast.jpg`, is 1400x1400, the first four stories' opening pictures two by two. `itunes:owner` is added only when `SITE.contact` is an email; Apple and Spotify want one to claim the podcast.
