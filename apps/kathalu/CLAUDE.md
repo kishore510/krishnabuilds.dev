@@ -36,7 +36,7 @@ scripts/site.mjs            the owner's settings: WhatsApp channel, contact (emp
 scripts/feed.mjs            the podcast feed, feed.xml; test/feed.test.js
 scripts/build.mjs           the build: story, home, theme, series and About pages, card, preview (og.jpg) and lock-screen pictures, the feed and its cover, fonts, 404, sitemap, SEO tags
 public/                     favicon and og.jpg (the site's link preview; each story gets its own from s1.jpg)
-tools/story.mjs             the story pipeline (pnpm story …), not part of the build; tools/lib/, test/pipeline.test.js
+tools/story.mjs             the story pipeline (pnpm story …), not part of the build; tools/lib/ (animation.mjs: the optional animated cut), test/pipeline.test.js
 ```
 
 ## How a story plays
@@ -58,7 +58,7 @@ tools/story.mjs             the story pipeline (pnpm story …), not part of the
 
 ## Making a story
 
-With the pipeline: `pnpm story new|check|approve|paint|keep|record|time|assemble|video <id>`, from a `draft.md` in a work folder outside the repo (`$KATHALU_WORK`, default `~/kathalu-work`). The steps, the draft format and what each one costs are in `docs/kathalu/making-a-story.md`; a session can be told "make this week's Kathalu story" (the `kathalu-story` skill). The rules that hold whatever the tools do:
+With the pipeline: `pnpm story new|check|approve|paint|keep|record|time|assemble|video <id>` (and, only when the owner asks, the costly `animate <id> --go` for an animated YouTube cut), from a `draft.md` in a work folder outside the repo (`$KATHALU_WORK`, default `~/kathalu-work`). The steps, the draft format and what each one costs are in `docs/kathalu/making-a-story.md`; a session can be told "make this week's Kathalu story" (the `kathalu-story` skill). The rules that hold whatever the tools do:
 
 - **The stories.** An original village tale, or a classic (Panchatantra, Tenali Ramakrishna) retold in our own words. Never copy a particular book's or magazine's text or pictures, never adapt a story still under copyright, and keep clear of the old magazines' names, look and signature series (see the plan's principle 3).
 - **The owner reads the Telugu** before it is recorded. `pnpm story approve` records their read against the exact words; run it only on their word. `record` and `assemble` refuse without it.

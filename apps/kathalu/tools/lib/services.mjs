@@ -9,6 +9,7 @@ const GEMINI = "https://generativelanguage.googleapis.com/v1beta/models";
 export const IMAGE_MODEL = "gemini-3.1-flash-image";
 export const TTS_MODEL = "gemini-3.8-flash-tts";
 export const STT_MODEL = "saarika:v2.5";
+export const ANIMATE_MODEL = "gemini-omni-1.2-flash";
 
 function geminiKey() {
   const key = process.env.GEMINI_API_KEY;
@@ -76,6 +77,35 @@ export async function speakLines(lines, voices) {
     },
   });
   return asWav(out);
+}
+
+/**
+ * An 8 second clip, MP4 with its own sound, from a picture and a prompt
+ * (Gemini Omni, which takes only the Interactions API). The usage is what it
+ * cost in tokens. A 429 is Gemini's per-minute limit: wait and ask again.
+ * @param {Buffer} image @param {string} mime @param {string} prompt
+ * @returns {Promise<{ bytes: Buffer, usage: Record<string, number> }>}
+ */
+export async function animate(image, mime, prompt) {
+  const res = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
+    method: "POST",
+    headers: { "content-type": "application/json", "x-goog-api-key": geminiKey() },
+    body: JSON.stringify({
+      model: ANIMATE_MODEL,
+      input: [
+        { type: "image", data: image.toString("base64"), mime_type: mime },
+        { type: "text", text: prompt },
+      ],
+      response_modalities: ["video"],
+    }),
+  });
+  const json = await res.json();
+  if (!res.ok) throw Object.assign(new Error(`${ANIMATE_MODEL}: ${res.status} ${JSON.stringify(json).slice(0, 400)}`), { status: res.status });
+  /** @type {{ type?: string, data?: string }[]} */
+  const content = (json.steps ?? []).flatMap((/** @type {{ content?: unknown[] }} */ s) => s.content ?? []);
+  const video = content.find((c) => c.type === "video" && c.data);
+  if (!video?.data) throw new Error(`${ANIMATE_MODEL} sent no video back: ${JSON.stringify(json).slice(0, 400)}`);
+  return { bytes: Buffer.from(video.data, "base64"), usage: json.usage ?? {} };
 }
 
 /** @param {{ mime: string, bytes: Buffer }} out */

@@ -6,6 +6,7 @@ import { APP_DIR } from "../scripts/story.mjs";
 import { latinFor } from "../scripts/translit.mjs";
 import { castFor, draftProblems, hasVoices, speechTagWarnings, NARRATOR, parseDraft, splitSpeakers, teluguHash, template } from "../tools/lib/draft.mjs";
 import { capPieces, compareCues, piecesFromSilences, sentences, timeStory, unLatin } from "../tools/lib/timing.mjs";
+import { clipPlan, finishGraph, hasSpeech, motionPrompt, sceneGraph } from "../tools/lib/animation.mjs";
 import { assTime, buildAss, camExpr, filterGraph, sceneFrames, shortCut } from "../tools/lib/video.mjs";
 
 const read = (path) => readFileSync(`${APP_DIR}${path}`, "utf8");
@@ -216,5 +217,46 @@ describe("video", () => {
     expect(g).toMatch(/concat=n=2/);
     expect(g).toMatch(/pad=1080:1920/);
     expect(g).toMatch(/afade=t=out:st=27/);
+  });
+});
+
+describe("animated video", () => {
+  it("takes one clip for a scene of up to 16.5 s, and one more for each 8 s after", () => {
+    expect(clipPlan([0, 10, 27, 43, 70], 80)).toEqual([1, 2, 1, 3, 1]);
+    const k = JSON.parse(read("stories/kaaki-gudlagooba/story.json"));
+    const plan = clipPlan(k.scenes.map((x) => x.t), k.narration.seconds);
+    expect(plan.reduce((a, b) => a + b, 0)).toBe(20);
+  });
+
+  it("asks only for the picture's movement, never the story's lines", () => {
+    const p = motionPrompt("The old crow stands on a rock.");
+    expect(p).toContain("The picture: The old crow stands on a rock.");
+    expect(p).toMatch(/Nobody speaks/);
+    expect(motionPrompt("x", true)).toMatch(/carry the same movement on/);
+  });
+
+  it("finds words in a clip's sound, but not calls, hums or music", () => {
+    expect(hasSpeech("")).toBe(false);
+    expect(hasSpeech("music")).toBe(false);
+    expect(hasSpeech("ఆ ఆ ఆ")).toBe(false);
+    expect(hasSpeech("ఊ")).toBe(false);
+    expect(hasSpeech("అఫ్ రేడ్ అవ్వద్దు, నేను ఒక ప్లాన్ ఉంది.")).toBe(true);
+    expect(hasSpeech("You see, the Moon never came down.")).toBe(true);
+  });
+
+  it("fills a scene with its clips forwards, the last one backwards, and its frames exactly", () => {
+    const g = sceneGraph({ clips: 2, frames: 573, sound: [0] });
+    expect(g).toContain("[v0][vl][vr]concat=n=3");
+    expect(g).toContain("trim=end_frame=573");
+    expect(g).toContain("[a0]concat=n=1");
+    expect(g).not.toContain("[1:a]");
+    expect(sceneGraph({ clips: 1, frames: 300, sound: [] })).toContain("anullsrc");
+  });
+
+  it("puts the narration over the clips' sound, which stays quiet", () => {
+    const g = finishGraph({ ass: "/w/a.ass", fonts: "/w/fonts/", end: 243.3 });
+    expect(g).toContain("[0:a]volume=0.18");
+    expect(g).toContain("atrim=0:243.3");
+    expect(g).toContain("amix=inputs=2:duration=first:normalize=0");
   });
 });
