@@ -293,14 +293,14 @@ the URL to try.
   story, and voices are chosen by who the character is. One voice a line was
   tried and dropped (see `docs/kathalu/making-a-story.md`). Chillu Kunda
   is re-recorded this way (Algenib, Leda, Orus).
-- **Waiting on the owner**: whether to re-record the four ElevenLabs stories
-  (Bangaru Cheruvu, Chintachettu Deyyam, Isuka Goollu, Pichhuka Moola) with
-  Kore and character voices, so the library has one narrator. Each needs a
-  draft first (only Chillu Kunda has one): rebuild it from `story.json` as
-  Phase 4 did, mark the speakers, then the owner's read, `record`, `time`,
-  `assemble`. Their captions would be cut the new way.
-- Chillu Kunda's Phase 4 videos have the old narration: run
-  `pnpm story video chillu-kunda` again before uploading them.
+- **The four ElevenLabs stories stay as they are** (the owner's call,
+  2026-12-16): Bangaru Cheruvu, Chintachettu Deyyam, Isuka Goollu and
+  Pichhuka Moola keep their Nalini narration. New stories use Kore, with
+  character voices where they help.
+- **Videos are parked** (the owner's call, 2026-12-16): no MP4s or Shorts
+  for now. `pnpm story video <id>` still works when they come back;
+  Chillu Kunda's Phase 4 videos have the old narration, so make them again
+  then.
 - **The owner's checks still open**: Phase 2 on a real phone (lock screen,
   headphones, "Then another" while locked, the sleep timer), Phase 3's
   English-letter spellings and the Telugu theme names, and Chillu Kunda's
