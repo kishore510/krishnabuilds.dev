@@ -12,6 +12,8 @@
 //   pnpm story time <id>             captions and scene times from the recording
 //   pnpm story assemble <id>         write stories/<id>/ from the work folder
 //   pnpm story video <id>            the MP4s for YouTube and Shorts
+//   pnpm story animate <id> [n] --go optional, costly: a moving clip per scene, for
+//                                    pnpm story video <id> --animated
 //
 // The work folder is $KATHALU_WORK/<id>/ (default ~/kathalu-work/<id>/),
 // outside the repo: drafts in progress, every painting and take, transcripts.
@@ -20,6 +22,7 @@
 import { execFileSync, spawnSync } from "node:child_process";
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
+import { setTimeout as sleep } from "node:timers/promises";
 import { homedir } from "node:os";
 
 import sharp from "sharp";
@@ -27,9 +30,10 @@ import sharp from "sharp";
 import { APP_DIR, loadSeries, libraryProblems, loadStories, problems } from "../scripts/story.mjs";
 import { latinFor } from "../scripts/translit.mjs";
 import { castFor, draftProblems, hasVoices, speechTagWarnings, loadDraft, NARRATOR, parseDraft, teluguHash, template } from "./lib/draft.mjs";
-import { IMAGE_MODEL, paint, speak, speakLines, transcribe, TTS_MODEL } from "./lib/services.mjs";
+import { animate, ANIMATE_MODEL, IMAGE_MODEL, paint, speak, speakLines, transcribe, TTS_MODEL } from "./lib/services.mjs";
+import { clipPlan, COST_NOTE, finishGraph, hasSpeech, motionPrompt, sceneGraph, TOKENS_PER_CLIP } from "./lib/animation.mjs";
 import { capPieces, compareCues, piecesFromSilences, sentences, timeStory, unLatin } from "./lib/timing.mjs";
-import { buildAss, filterGraph, shortCut } from "./lib/video.mjs";
+import { buildAss, filterGraph, sceneFrames, shortCut } from "./lib/video.mjs";
 
 const require = createRequire(import.meta.url);
 const WORK = `${process.env.KATHALU_WORK ?? `${homedir()}/kathalu-work`}/`;
@@ -71,6 +75,13 @@ function ffmpeg(args) {
   const r = spawnSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", ...args], { encoding: "utf8", maxBuffer: 1 << 26 });
   if (r.status !== 0) throw new Error(`ffmpeg failed: ${r.stderr.slice(-800)}`);
   return r;
+}
+
+/** ffmpeg writing to stdout, for its bytes. @param {string[]} args */
+function ffmpegBytes(args) {
+  const r = spawnSync("ffmpeg", ["-hide_banner", "-loglevel", "error", ...args], { maxBuffer: 1 << 28 });
+  if (r.status !== 0) throw new Error(`ffmpeg failed: ${r.stderr.toString().slice(-800)}`);
+  return r.stdout;
 }
 
 /** @param {string} path */
@@ -397,7 +408,9 @@ async function cmdVideo() {
   ])
     copyFileSync(require.resolve(`@fontsource/${pkg}/files/${file}`), `${fonts}${file}`);
 
-  const cuts = rest.length ? rest : ["wide", "short"];
+  if (rest.includes("--animated")) return videoAnimated(story, lat, dir, fonts);
+  const asked = rest.filter((a) => !a.startsWith("--"));
+  const cuts = asked.length ? asked : ["wide", "short"];
   for (const cut of /** @type {("wide" | "short")[]} */ (cuts)) {
     const short = cut === "short";
     const stop = short ? shortCut(story.cues) : story.narration.seconds;
@@ -414,6 +427,103 @@ async function cmdVideo() {
     ffmpeg([...inputs, "-i", `${storyDir(id)}narration.mp3`, "-filter_complex_script", graph, "-map", "[vout]", "-map", "[aout]", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", "-t", String(end), out]);
   }
   say(`\nDone: ${dir}. Upload by hand, then add the link to the draft as youtube: and assemble again.`);
+}
+
+/** Whether a file has a sound track. @param {string} path */
+const hasSound = (path) => execFileSync("ffprobe", ["-v", "error", "-show_entries", "stream=codec_type", "-of", "csv=p=0", path], { encoding: "utf8" }).includes("audio");
+
+/** A clip's last frame, as a PNG. @param {string} path */
+const lastFrame = (path) => ffmpegBytes(["-sseof", "-0.1", "-i", path, "-frames:v", "1", "-f", "image2pipe", "-vcodec", "png", "-"]);
+
+/**
+ * Optional and costly (see tools/lib/animation.mjs): a moving clip per stretch
+ * of each scene, from its painting, into the work folder's clips/. Without
+ * --go it only says how many clips and what they would cost. Numbers make
+ * those scenes' clips again (older ones go to takes/). Each clip's sound is
+ * transcribed: one with words in it is kept silent in the video.
+ */
+async function cmdAnimate() {
+  const story = /** @type {Story} */ (readJson(`${storyDir(id)}story.json`));
+  const d = loadDraft(draftPath(id));
+  const go = rest.includes("--go");
+  const redo = rest.filter((a) => /^\d+$/.test(a)).map(Number);
+  const dir = `${work(id)}clips/`;
+  mkdirSync(dir, { recursive: true });
+  const logPath = `${dir}clips.json`;
+  /** @type {Record<string, { usage: Record<string, number>, transcript: string, speech: boolean, at: string }>} */
+  const log = existsSync(logPath) ? readJson(logPath) : {};
+  const plan = clipPlan(story.scenes.map((x) => x.t), story.narration.seconds);
+  /** @type {[number, number][]} */
+  const todo = [];
+  plan.forEach((n, i) => {
+    for (let k = 1; k <= n; k++) if (redo.length ? redo.includes(i + 1) : !existsSync(`${dir}s${i + 1}-${k}.mp4`)) todo.push([i + 1, k]);
+  });
+  const all = plan.reduce((a, b) => a + b, 0);
+  say(`${todo.length} clip${todo.length === 1 ? "" : "s"} to make (${all} for the whole story): about ${(todo.length * TOKENS_PER_CLIP).toLocaleString("en-GB")} tokens, ${COST_NOTE}.`);
+  if (!todo.length) return say(`Every clip is there. Next: pnpm story video ${id} --animated`);
+  if (!go) return say(`Nothing is made without --go: pnpm story animate ${id}${redo.length ? ` ${redo.join(" ")}` : ""} --go`);
+  let spent = 0;
+  for (const [n, k] of todo) {
+    const path = `${dir}s${n}-${k}.mp4`;
+    keepOld(path);
+    const [image, mime] = k === 1 ? [readFileSync(`${storyDir(id)}img/${story.scenes[n - 1].img}`), "image/jpeg"] : [lastFrame(`${dir}s${n}-${k - 1}.mp4`), "image/png"];
+    say(`Scene ${n}, clip ${k} of ${plan[n - 1]} (${ANIMATE_MODEL})…`);
+    let made;
+    for (let attempt = 1; !made; attempt++) {
+      try {
+        made = await animate(image, mime, motionPrompt(d.scenes[n - 1].paint, k > 1));
+      } catch (e) {
+        // A 429 is the per-minute limit; it is not charged.
+        if (/** @type {{ status?: number }} */ (e).status !== 429 || attempt >= 6) throw e;
+        say("  Gemini's per-minute limit: waiting 70 s");
+        await sleep(70000);
+      }
+    }
+    writeFileSync(path, made.bytes);
+    const words = hasSound(path) ? await transcribe(ffmpegBytes(["-i", path, "-vn", "-ac", "1", "-ar", "16000", "-f", "wav", "-"])) : "";
+    const speech = hasSpeech(words);
+    log[`s${n}-${k}`] = { usage: made.usage, transcript: words, speech, at: new Date().toISOString() };
+    writeFileSync(logPath, `${JSON.stringify(log, null, 1)}\n`);
+    spent += made.usage.total_tokens ?? 0;
+    say(`  ${(made.usage.total_tokens ?? 0).toLocaleString("en-GB")} tokens${speech ? `; its sound has words ("${words.slice(0, 50)}"), so it is left out` : ""}`);
+  }
+  say(`\nMade ${todo.length} clips: ${spent.toLocaleString("en-GB")} tokens (every clip's are in ${logPath}).`);
+  say(`Look through ${dir}, make any again with: pnpm story animate ${id} <n> --go; then: pnpm story video ${id} --animated`);
+}
+
+/**
+ * The animated cut: each scene's clips, filled to its length, with the
+ * captions, the narration, and the clips' own sound quietly under it.
+ * @param {Story} story @param {(text: string) => string} lat @param {string} dir @param {string} fonts
+ */
+async function videoAnimated(story, lat, dir, fonts) {
+  const clips = `${work(id)}clips/`;
+  const log = existsSync(`${clips}clips.json`) ? readJson(`${clips}clips.json`) : {};
+  const times = story.scenes.map((x) => x.t);
+  const plan = clipPlan(times, story.narration.seconds);
+  const end = Math.round((story.narration.seconds + 3) * 100) / 100;
+  const frames = sceneFrames(times, end);
+  const segs = `${clips}seg/`;
+  mkdirSync(segs, { recursive: true });
+  const pieces = [];
+  for (const [i, n] of plan.entries()) {
+    const files = Array.from({ length: n }, (_, k) => `${clips}s${i + 1}-${k + 1}.mp4`);
+    const missing = files.filter((f) => !existsSync(f));
+    if (missing.length) throw new Error(`No clip yet at ${missing[0]}: pnpm story animate ${id} --go`);
+    const sound = files.flatMap((f, j) => (hasSound(f) && !log[`s${i + 1}-${j + 1}`]?.speech ? [j] : []));
+    const out = `${segs}s${i + 1}.mp4`;
+    ffmpeg([...files.flatMap((f) => ["-i", f]), "-filter_complex", sceneGraph({ clips: n, frames: frames[i], sound }), "-map", "[vout]", "-map", "[aout]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-c:a", "aac", "-b:a", "160k", out]);
+    pieces.push(out);
+    say(`Scene ${i + 1}: ${(frames[i] / 30).toFixed(1)} s from ${n} clip${n > 1 ? "s" : ""}${sound.length < n ? ` (${n - sound.length} kept silent)` : ""}`);
+  }
+  writeFileSync(`${segs}list.txt`, pieces.map((p) => `file '${p}'\n`).join(""));
+  ffmpeg(["-f", "concat", "-safe", "0", "-i", `${segs}list.txt`, "-c", "copy", `${segs}joined.mp4`]);
+  const ass = `${dir}animated.ass`;
+  writeFileSync(ass, buildAss({ title: story.title, titleEn: story.titleEn, titleLat: lat(story.title), cues: story.cues, lat: story.cues.map((c) => lat(c[2])), end }, "wide"));
+  const out = `${dir}${id}-animated.mp4`;
+  say(`Rendering ${out} (${end.toFixed(0)} s)…`);
+  ffmpeg(["-i", `${segs}joined.mp4`, "-i", `${storyDir(id)}narration.mp3`, "-filter_complex", finishGraph({ ass, fonts, end }), "-map", "[vout]", "-map", "[aout]", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", "-t", String(end), out]);
+  say(`\nDone: ${out}. Upload by hand.`);
 }
 
 function cmdNew() {
@@ -446,7 +556,7 @@ function cmdApprove() {
 }
 
 /** @type {Record<string, () => unknown>} */
-const COMMANDS = { new: cmdNew, check: cmdCheck, approve: cmdApprove, paint: () => cmdPaint(rest), keep: cmdKeep, record: cmdRecord, time: cmdTime, assemble: cmdAssemble, video: cmdVideo };
+const COMMANDS = { new: cmdNew, check: cmdCheck, approve: cmdApprove, paint: () => cmdPaint(rest), keep: cmdKeep, record: cmdRecord, time: cmdTime, assemble: cmdAssemble, video: cmdVideo, animate: cmdAnimate };
 if (!cmd || !(cmd in COMMANDS) || !id) {
   say(`pnpm story <${Object.keys(COMMANDS).join("|")}> <id>`);
   process.exit(1);

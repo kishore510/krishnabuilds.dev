@@ -66,6 +66,10 @@ Telugu.
   --filter=@krishnabuilds/kathalu`. Fix spellings that read badly in the
   printed English letters under Spellings, and assemble again.
 - `pnpm story video <id>` and send the owner both MP4s to upload.
+- Only if the owner asks for an animated video: `pnpm story animate <id>`
+  shows the clips and cost (about £5 a story); with their go-ahead add
+  `--go`, look at frames from every clip, then `pnpm story video <id>
+  --animated`, and tell them the tokens from `clips/clips.json`.
 - Bump the minor version in `apps/kathalu/package.json`, add a
   `CHANGELOG.md` entry in the same form as the stories before it, and
   follow the repo's branch and PR rules. The work folder stays outside the

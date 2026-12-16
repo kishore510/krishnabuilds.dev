@@ -29,6 +29,7 @@ it from there.
 | Time | `pnpm story time <id>` | Pauses, a transcript of each piece (Sarvam `saarika`), the captions and scene times, and any word that didn't come back | pennies |
 | Assemble | `pnpm story assemble <id>` | Writes `stories/<id>/`: `story.json`, the pictures at 1376x768, the narration and `draft.md`, then checks it and prints the English letters again | free |
 | Video | `pnpm story video <id>` | `<id>.mp4` (1920x1080, the whole story) and `<id>-short.mp4` (1080x1920, under a minute) for YouTube | free, about 3 minutes |
+| Animate (optional) | `pnpm story animate <id> --go`, then `pnpm story video <id> --animated` | A moving clip for each stretch of each scene (`gemini-omni-1.2-flash`), then `<id>-animated.mp4` from them for YouTube | **costly**: about 25p a clip, about £5 a story; only when asked |
 
 `record` and `assemble` stop until the owner has read the Telugu. The read
 is tied to the words: change any Telugu (the title, the moral or a scene)
@@ -201,6 +202,35 @@ out. The Short is the opening, cut after the last sentence that ends by
 54 seconds, with the picture in a turmeric frame on the vermilion page and
 "Hear how it ends at kathalu.krishnabuilds.dev". Upload both by hand, then
 put the link in the draft's `youtube` and assemble again.
+
+## The animated video (optional)
+
+For a story the owner wants on YouTube with moving pictures, in place of
+the camera moving over still ones. It costs far more than the rest of a
+story put together, so it is made only when the owner asks, never as a
+matter of course.
+
+- `pnpm story animate <id>` says how many clips the story needs and what
+  they would cost, and makes nothing. Add `--go` to make them: each scene's
+  painting goes to Gemini Omni (`gemini-omni-1.2-flash`, through the
+  Interactions API, not `generateContent`) with its `paint` brief, and an
+  8-second clip with its own sound comes back into the work folder's
+  `clips/`. A scene of up to 16.5 s takes one clip; each 8 s more takes
+  another, made from the last frame of the one before.
+- Every clip's tokens go in `clips/clips.json`. Each clip came to about
+  48,000 (46,336 of them video, the same every time): Kaaki Gudlagooba's
+  20 clips were about 965,000 tokens, about £5 (December 2026), and took
+  about 30 seconds a clip.
+- Only the picture's brief goes in the prompt, never the story's lines:
+  given them, the model reads them aloud. Each clip's sound is transcribed,
+  and one with words in it is kept silent in the video.
+- Look at frames from every clip. `pnpm story animate <id> 3 --go` makes
+  scene 3's clips again (older ones go to `clips/takes/`).
+- `pnpm story video <id> --animated` stitches them, free, on the
+  narration's clock: each scene's clips forwards, then the last one
+  backwards, filled to the scene's length, with the captions, the
+  narration, and the clips' own sound quietly under it.
+- Gemini's per-minute limit (a 429) is waited out and asked again.
 
 ## Before it ships
 
