@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.0 (2026-12-16): Telugu in English letters
+
+- For children (and grown-ups) who understand Telugu but can't read the script: under each player, choose the words: **తెలుగు**, **తెలుగు + abc** (the Telugu with easy English letters under it, "inta koddi neellato panta ela batukutundi"), or **English**. The captions and the full story text below follow the choice, and the page remembers it on this device, from one story to the next.
+- The English letters are made when the site is built, not by any service: no marks over letters, long sounds doubled ("ee", "oo", "aa"), and names spelled as in the English text (Veerayya, Seethamma).
+- Each story's header now gives its title in English letters too: "Chillu Kunda · The Leaky Pot".
+
 ## 0.7.0 (2026-12-16): bedtime listening
 
 - Lock screen and headphones: each story shows its title and picture on the lock screen, with play, pause, skip a scene back or forward, and seek.

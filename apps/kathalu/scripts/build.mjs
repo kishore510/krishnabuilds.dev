@@ -17,6 +17,7 @@ import sharp from "sharp";
 
 import { minutes, playNext, playOrder, seriesShelves, themeShelves } from "./library.mjs";
 import { APP_DIR, loadSeries, loadStories, THEMES } from "./story.mjs";
+import { latinFor } from "./translit.mjs";
 
 const require = createRequire(import.meta.url);
 const DIST = `${APP_DIR}dist/`;
@@ -103,7 +104,7 @@ function headTags(path, title, description, ld) {
   ].join("\n");
 }
 
-const REMEMBERS = "Kathalu remembers where you stopped and your bedtime choices on this device only; nothing is sent anywhere.";
+const REMEMBERS = "Kathalu remembers where you stopped and your choices (bedtime, words) on this device only; nothing is sent anywhere.";
 const footer = (credit = "", note = "") => `<footer class="k-foot">
 ${credit ? `<p>${esc(credit)} The pictures are AI-generated in the style of 1990s Indian story magazines.</p>\n` : ""}${note ? `<p>${esc(note)}</p>\n` : ""}<p><a href="https://krishnabuilds.dev">Made at krishnabuilds.dev</a></p>
 </footer>`;
@@ -158,11 +159,14 @@ for (const { story, dir } of stories) {
   const next = playNext(story, all);
   const inSeries = story.series && seriesById.get(story.series.id);
   const m = Math.round(story.narration.seconds / 60);
+  // The Telugu in English letters, for listeners who can't read the script.
+  const lat = latinFor(story);
+  const titleLat = lat(story.title).replace(/(^|\s)([a-z])/g, (_, a, c) => a + c.toUpperCase());
   const imgs = story.scenes.map((s, i) => `<img src="img/${s.img}" alt="${esc(s.alt)}"${i ? ` loading="lazy"` : ` class="on"`}>`).join("\n");
   const rows = story.scenes
-    .map((s, i) => `<div class="k-row"><img src="img/${s.img}" alt="Play scene ${i + 1}" data-i="${i}" loading="lazy" tabindex="0"><p class="te" lang="te">${esc(s.te)}</p><p class="en">${esc(s.en)}</p></div>`)
+    .map((s, i) => `<div class="k-row"><img src="img/${s.img}" alt="Play scene ${i + 1}" data-i="${i}" loading="lazy" tabindex="0"><div class="k-say"><p class="te" lang="te">${esc(s.te)}</p><p class="lat" lang="te-Latn">${esc(lat(s.te))}</p></div><p class="en">${esc(s.en)}</p></div>`)
     .join("\n");
-  const data = { id: story.id, title: story.title, titleEn: story.titleEn, after: playOrder(story, all).map((s) => ({ id: s.id, title: s.title })), scenes: story.scenes.map(({ t, fx, cam, en }) => ({ t, fx, cam, en })), cues: story.cues, lightning: story.lightning ?? [], moral: story.moral, narration: story.narration };
+  const data = { id: story.id, title: story.title, titleEn: story.titleEn, after: playOrder(story, all).map((s) => ({ id: s.id, title: s.title })), scenes: story.scenes.map(({ t, fx, cam, en }) => ({ t, fx, cam, en })), cues: story.cues, lat: story.cues.map((c) => lat(c[2])), lightning: story.lightning ?? [], moral: story.moral, narration: story.narration };
   const title = `${story.title} · ${story.titleEn}`;
   writeFileSync(
     `${out}index.html`,
@@ -184,7 +188,7 @@ for (const { story, dir } of stories) {
             ? { "@type": "CreativeWorkSeries", name: inSeries.titleEn, url: `${ORIGIN}/series/${inSeries.id}/` }
             : { "@type": "CreativeWorkSeries", name: "Kathalu", url: `${ORIGIN}/` },
       }),
-      body: `<header class="k-top"><h1 lang="te">${esc(story.title)}</h1><p>${esc(story.titleEn)} · ${inSeries && story.series ? `<a href="/series/${inSeries.id}/">${esc(inSeries.titleEn)}</a>, part ${story.series.part}` : "a village tale, told in Telugu"}</p><a class="k-home-link" href="/">All stories</a></header>
+      body: `<header class="k-top"><h1 lang="te">${esc(story.title)}</h1><p><span lang="te-Latn">${esc(titleLat)}</span> · ${esc(story.titleEn)} · ${inSeries && story.series ? `<a href="/series/${inSeries.id}/">${esc(inSeries.titleEn)}</a>, part ${story.series.part}` : "a village tale, told in Telugu"}</p><a class="k-home-link" href="/">All stories</a></header>
 <main>
 <div class="k-frame"><div>
 <div class="k-stage" id="k-stage">
@@ -200,7 +204,7 @@ ${next[0] ? `<a class="k-next" id="k-next" href="/${next[0].id}/" hidden>Next: <
 <button class="k-small" id="k-stay" type="button" hidden>Stop here</button>
 </div>
 </div>
-<div class="k-cap"><p class="te" id="k-te" lang="te" aria-live="polite"></p><p class="en" id="k-en"></p></div>
+<div class="k-cap"><p class="te" id="k-te" lang="te" aria-live="polite"></p><p class="lat" id="k-lat" lang="te-Latn"></p><p class="en" id="k-en"></p></div>
 <div class="k-bar">
 <button id="k-play" type="button" aria-label="Play">▶</button>
 <div class="k-dots" id="k-dots"></div>
@@ -211,12 +215,17 @@ ${next[0] ? `<a class="k-next" id="k-next" href="/${next[0].id}/" hidden>Next: <
 <button id="k-auto" type="button" aria-pressed="false">Then another</button>
 <button id="k-sleep" type="button" aria-pressed="false">Sleep: off</button>
 </div>
+<div class="k-bed k-words" id="k-words" role="group" aria-label="Words">
+<button type="button" data-words="te" aria-pressed="true"><span lang="te">తెలుగు</span></button>
+<button type="button" data-words="both" aria-pressed="false"><span lang="te">తెలుగు</span> + abc</button>
+<button type="button" data-words="en" aria-pressed="false">English</button>
+</div>
 </div></div>
 ${next.length ? `<section class="k-more">${shelfHead("ఇంకో కథ", "Play another")}${row(next)}</section>` : ""}
 <p class="k-tags">${story.themes.map((t) => `<a href="/themes/${t}/">${esc(themeById.get(t)?.titleEn ?? t)}</a>`).join("")}${story.youtube ? `<a href="${esc(story.youtube)}" rel="noopener">▶ Watch on YouTube</a>` : ""}</p>
 <section class="k-text">
 <h2 lang="te">కథ · The story</h2>
-<p>Read along in Telugu and English. Tap a picture to hear that scene.</p>
+<p>Read along in Telugu, in English letters or in English: the words buttons above choose. Tap a picture to hear that scene.</p>
 <div id="k-rows">
 ${rows}
 </div>

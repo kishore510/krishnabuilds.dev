@@ -8,8 +8,11 @@
 // out, and "And then another" plays the next story in the same page, on the
 // same <audio>, so it carries on with the screen locked. mount() binds one
 // story's page; the next story's page is fetched and swapped in, and mount()
-// runs again. What it remembers (where you stopped, the switch) stays in
-// localStorage on this device.
+// runs again. What it remembers (where you stopped, the switch, the words)
+// stays in localStorage on this device.
+//
+// Words: the caption and the story text below can be in Telugu, Telugu with
+// English letters under it (made at build time), or English.
 {
   const $ = (id) => document.getElementById(id);
   const au = $("k-audio");
@@ -32,6 +35,17 @@
       }
     },
   };
+
+  // Words: a class on <html> (k-w-te, k-w-both, k-w-en) that the styles
+  // follow, so it outlasts a swap to the next story. Telugu unless chosen.
+  const WORDS = ["te", "both", "en"];
+  let words = WORDS.includes(store.get("words")) ? store.get("words") : "te";
+  function setWords(w) {
+    words = w;
+    for (const x of WORDS) document.documentElement.classList.toggle("k-w-" + x, x === w);
+    store.set("words", w === "te" ? null : w);
+    for (const b of document.querySelectorAll("[data-words]")) b.setAttribute("aria-pressed", String(b.dataset.words === w));
+  }
 
   /** The story on the page now: { data, start, go, skip, stop, ... }. */
   let M = null;
@@ -372,6 +386,7 @@
     const data = JSON.parse($("k-data").textContent);
     const S = data.scenes;
     const CUES = data.cues;
+    const LAT = data.lat || [];
     const BOLTS = data.lightning || [];
     const stage = $("k-stage");
     const imgs = [...stage.querySelectorAll("img")];
@@ -380,6 +395,7 @@
     const nextLink = $("k-next");
     const te = $("k-te");
     const en = $("k-en");
+    const lat = $("k-lat");
     const play = $("k-play");
     const flash = $("k-flash");
     const time = $("k-time");
@@ -544,6 +560,11 @@
       else cancelNext();
     });
     on(sleepBtn, "click", () => sleepSet(SLEEP[(SLEEP.indexOf(sleepMin) + 1) % SLEEP.length]));
+    on($("k-words"), "click", (e) => {
+      const b = e.target.closest && e.target.closest("[data-words]");
+      if (b) setWords(b.dataset.words);
+    });
+    setWords(words);
     on(au, "play", () => {
       play.textContent = "❚❚";
       play.setAttribute("aria-label", "Pause");
@@ -657,6 +678,7 @@
       }
       if (ci !== lastCue) {
         te.textContent = ci < 0 ? "" : CUES[ci][2];
+        if (lat) lat.textContent = ci < 0 ? "" : LAT[ci] || "";
         lastCue = ci;
       }
       for (const b of BOLTS) {

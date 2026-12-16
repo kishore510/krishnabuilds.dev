@@ -9,6 +9,13 @@
   "published": "2026-12-12",
   "themes": ["together", "fields"],
   "summary": "A rumour of gold in the dried-up lake, and a whole village digging.",
+  "translit": {
+    "సీతమ్మ": "Seethamma",
+    "గోదావరి": "Godavari",
+    "సంక్రాంతి": "Sankranti",
+    "వీరయ్య": "Veerayya",
+    "రంగయ్య": "Rangayya"
+  },
   "narration": {
     "file": "narration.mp3",
     "seconds": 149.84,

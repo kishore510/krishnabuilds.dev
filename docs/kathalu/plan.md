@@ -102,7 +102,7 @@ Worth doing once there are about 20 stories; until then the rows are enough.
 - Check it on a real phone with the screen locked (iOS Safari and Android
   Chrome), not only in Playwright.
 
-### Phase 3: Telugu in English letters
+### Phase 3: Telugu in English letters (done)
 
 Many children abroad understand Telugu but cannot read it.
 
@@ -251,29 +251,30 @@ the URL to try.
 
 ## Notes for the next phase
 
-- Phases 1a and 2 are done. The next phase is Phase 3 (Telugu in English
-  letters); Phase 1b (the All stories page and search) waits until there are
-  about 20 stories, and can be taken whenever that is.
-- **Phase 2 still needs a real-phone check by the owner**: iOS Safari and
-  Android Chrome, screen locked, headphones in. Check that the lock screen
-  shows the picture and title, that the buttons pause and skip scenes, that
-  "Then another" moves to the next story while locked, and that the sleep
-  timer stops it (no fade on iPhone, by design). Playwright covered the rest.
-- Phase 3's caption choice is another `localStorage` setting like
-  `kathalu:autonext`; put its buttons in the `.k-bed` row or next to the
-  caption. The swap in `src/player.js` replaces `main`, so new controls in
-  the page are rebound by `mount()`; state that must survive a swap lives
-  outside `mount()`.
-- How the library is arranged lives in `scripts/library.mjs`
-  (`themeShelves`, `seriesShelves`, `playNext`, `minutes`), with tests in
-  `test/library.test.js`. Phase 2's "play the next one" should use
-  `playNext(story)[0]`, so it plays what the "Next" link shows.
-- The "Next" link on the end card is `#k-next`; the player shows it when
-  the story ends.
-- `series/tenali.json` and `series/panchatantra.json` exist with no stories
-  yet; a series has no page or cover until its first story names it.
-- The theme names in Telugu (`THEMES` in `scripts/story.mjs`) want the
-  owner's check.
+- Phases 1a, 2 and 3 are done. The next phase is Phase 4 (a repeatable
+  story pipeline); Phase 1b (the All stories page and search) waits until
+  there are about 20 stories, and can be taken whenever that is.
+- **The owner's checks still open**: Phase 2 on a real phone (iOS Safari
+  and Android Chrome, screen locked, headphones in: lock-screen picture and
+  title, pause and skip, "Then another" while locked, the sleep timer), and
+  now Phase 3's English letters: read a story or two with "తెలుగు + abc"
+  and say which spellings read wrongly. Fixes go in the rules
+  (`scripts/translit.mjs`, with a test) when they are general, or in the
+  story's `translit` when they are one word. The theme names in Telugu
+  (`THEMES` in `scripts/story.mjs`) still want a look too.
+- The English letters come from `latinFor(story)` in `scripts/translit.mjs`:
+  the story's own `translit` spellings (a key matches the start of a word),
+  then names capitalised where they match a name in the English text or the
+  `place`. Phase 4's **Assemble** step should run it and print the story in
+  English letters for the owner's read-through, next to the Telugu, and
+  Phase 4's draft format can carry the `translit` words with the characters.
+- Phase 4's **Video** step can burn in the English letters as a second
+  caption line from the same `lat` list the page data carries.
+- Phase 1b's search index should include `latinFor(story)(story.title)`, so
+  "chillu" finds చిల్లు కుండ, as the plan asks.
+- The words choice is `kathalu:words` in `localStorage` (`both` or `en`;
+  nothing for Telugu). The default stays Telugu, so nothing changes for
+  those who read it.
 
 ## Progress
 
@@ -283,3 +284,4 @@ the URL to try.
 | Plan: paywall and experience notes | 2026-12-13 | #273 | (none) | (no build) |
 | 1a: a home page that scales | 2026-12-16 | #274 | 0.6.0 | https://kathalu.krishnabuilds.dev |
 | 2: bedtime listening | 2026-12-16 | #275 | 0.7.0 | https://kathalu.krishnabuilds.dev/chillu-kunda/ |
+| 3: Telugu in English letters | 2026-12-16 | #276 | 0.8.0 | https://kathalu.krishnabuilds.dev/isuka-goollu/ |

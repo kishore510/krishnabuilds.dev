@@ -9,6 +9,9 @@
   "published": "2026-12-13",
   "themes": ["clever", "fields"],
   "summary": "An old potter's pot with a hole in it, in a year with no rain.",
+  "translit": {
+    "తాత": "Tata"
+  },
   "narration": {
     "file": "narration.mp3",
     "seconds": 100.15,

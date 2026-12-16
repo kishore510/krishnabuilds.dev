@@ -36,6 +36,13 @@ describe("library fields", () => {
     expect(found).toMatch(/published is a date/);
   });
 
+  it("catches a bad translit spelling", () => {
+    const [{ story, dir }] = loadStories();
+    const found = problems({ ...story, translit: { "Veerayya": "Veerayya", "సోముల": "Sōmula" } }, dir).join("\n");
+    expect(found).toMatch(/"Veerayya" should be a Telugu word/);
+    expect(found).toMatch(/"సోముల" should be spelled in plain English letters/);
+  });
+
   it("catches a repeated number, an unknown series and a repeated part", () => {
     const stories = loadStories().map((s) => s.story);
     const [a, b] = stories;

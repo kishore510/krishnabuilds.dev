@@ -9,6 +9,9 @@
   "published": "2026-12-13",
   "themes": ["kind", "animals", "fields"],
   "summary": "A farmer's daughter spares one corner of the harvest for a sparrow's nest.",
+  "translit": {
+    "రామాపురం": "Ramapuram"
+  },
   "narration": {
     "file": "narration.mp3",
     "seconds": 56.27,
