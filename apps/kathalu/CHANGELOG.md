@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.0 (2026-12-16): a home page that scales
+
+- The home page now opens with the newest story, large, with its date, length, themes and a one-line summary, then a row per theme (Clever, Kindness, Fields and harvests so far), newest first, and quick links to every theme. Each card shows the picture, both titles, the length and the summary.
+- A page per theme, such as `/themes/kind/`, and per series, `/series/<id>/`, ready for Tenali Ramakrishna and the Panchatantra; a series appears once its first story is in.
+- At the end of a story, a "Next" link on the picture, and "Play another" below the player: the next part of its series or the next one in its theme, and the newest story. Each story page links to its themes.
+- Cards load a small picture made at build time, lazily, so the home page stays light as the library grows.
+- Each story now has a number, a date, themes and a summary, all checked by the build.
+
 ## 0.5.0 (2026-12-13): the fifth story
 
 - Chillu Kunda (The Leaky Pot): in a year with no rain, the old potter Veerayya makes a pot with a hole in it, and the children laugh, until his brinjal patch is the only green one in the village. Six painted scenes and a 1⅔-minute narration in Telugu, the first told with Google's Gemini voice "Kore" rather than ElevenLabs.

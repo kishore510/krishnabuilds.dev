@@ -115,17 +115,82 @@ button:focus-visible, a:focus-visible, img:focus-visible { outline: 3px solid va
 .k-foot { max-width: 1240px; margin: 0 auto; padding: 0 max(4vw, 16px) 36px; color: #fff6e0; font-size: 15px; }
 .k-foot p { margin: 0 0 6px; }
 
-/* Home: the shelf of stories. */
-.k-home { padding-top: 32px; color: #fff6e0; }
-.k-home > p { max-width: 62ch; font-size: 18px; }
-.k-shelf { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 22px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr)); }
-.k-book { display: block; text-decoration: none; background: var(--gold); padding: 8px; border-radius: 6px; box-shadow: 0 8px 24px #0005; color: var(--ink); }
-.k-book img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 3px solid var(--edge); border-radius: 3px; }
-.k-book span { display: block; background: var(--paper); padding: 12px 14px 14px; border: 3px solid var(--edge); border-top: 0; border-radius: 0 0 3px 3px; }
-  .k-book span { font-size: 18px; }
-.k-book b { display: block; font: 400 34px/1.15 Ramaraja, Mandali, serif; color: var(--head); }
-.k-book em { display: block; color: var(--soft); }
-.k-book:hover b { text-decoration: underline; }
+/* Home: the newest story, then the series, then a row per theme. Every row
+   is capped, so the page stays the same length however many stories there are;
+   the theme and series pages hold the full lists. */
+.k-masthead { max-width: 1240px; margin: 0 auto; padding: 22px max(4vw, 16px) 4px; display: flex; align-items: center; gap: 16px; color: #fff6e0; }
+.k-masthead h1 { font: 400 clamp(44px, 7vw, 64px)/1 Ramaraja, Mandali, serif; margin: 0; color: var(--gold); text-shadow: 2px 2px 0 var(--edge); }
+.k-masthead p { margin: 0; line-height: 1.3; }
+.k-quick { max-width: 1240px; margin: 0 auto; display: flex; gap: 8px; overflow-x: auto; padding: 10px max(4vw, 16px) 16px; scrollbar-width: none; }
+.k-quick a { flex: none; padding: 8px 16px; border-radius: 999px; border: 1px solid #fff6e066; color: #fff6e0; text-decoration: none; font-size: 15px; }
+.k-quick a:hover { background: #fff6e022; }
+
+.k-home { color: #fff6e0; }
+.k-new { background: var(--paper); color: var(--ink); border-radius: 8px; overflow: hidden; box-shadow: 0 10px 30px #0006; display: grid; }
+.k-new-pic { position: relative; display: block; background: var(--gold); padding: clamp(6px, 1vw, 10px); }
+.k-new-pic img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 3px solid var(--edge); border-radius: 3px; }
+.k-ribbon { position: absolute; top: clamp(16px, 2.4vw, 24px); left: 0; background: var(--edge); color: var(--gold); font-weight: 700; font-size: 14px; padding: 4px 14px 4px 16px; border-radius: 0 999px 999px 0; }
+.k-play { position: absolute; right: clamp(16px, 2.4vw, 28px); bottom: clamp(16px, 2.4vw, 28px); width: 64px; height: 64px; border-radius: 50%; background: var(--gold); border: 3px solid var(--edge); box-shadow: 0 4px 14px #0008; display: grid; place-items: center; }
+.k-play::after { content: ""; margin-left: 6px; border-left: 20px solid var(--edge); border-block: 12px solid transparent; }
+.k-new-pic:hover .k-play { filter: brightness(1.1); }
+.k-new-words { padding: 14px clamp(16px, 2.4vw, 28px) 18px; }
+.k-new-words p { margin: 0; }
+.k-when { color: var(--soft); font-size: 14px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+.k-new h2 { margin: 4px 0 0; font: 400 clamp(34px, 4.4vw, 48px)/1.15 Ramaraja, Mandali, serif; }
+.k-new h2 a { color: var(--head); text-decoration: none; }
+.k-new .k-en { color: var(--soft); font-style: italic; font-size: 18px; }
+.k-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 !important; }
+.k-chips > * { background: light-dark(#f3b52f40, #f3b52f26); padding: 2px 10px; border-radius: 999px; font-size: 14px; text-decoration: none; }
+@media (min-width: 860px) {
+  .k-new { grid-template-columns: 3fr 2fr; align-items: center; }
+}
+
+.k-shelf, .k-more { margin-top: 30px; }
+.k-shelf-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.k-shelf-head h2 { margin: 0; font-size: 22px; color: #fff6e0; }
+.k-shelf-head h2 span { font: 400 26px Ramaraja, Mandali, serif; color: var(--gold); margin-right: 4px; }
+.k-shelf-head a { color: #fff6e0; font-size: 15px; white-space: nowrap; }
+
+.k-row-cards, .k-books, .k-grid { list-style: none; margin: 0; padding: 0; }
+.k-row-cards, .k-books {
+  display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+  margin-inline: calc(-1 * max(4vw, 16px)); padding: 0 max(4vw, 16px) 8px; scroll-padding-inline: max(4vw, 16px);
+}
+.k-row-cards > li { flex: none; width: min(72%, 280px); scroll-snap-align: start; display: flex; }
+.k-grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+.k-grid > li { display: flex; }
+
+.k-tile { flex: 1; display: flex; flex-direction: column; background: var(--paper); color: var(--ink); text-decoration: none; border-radius: 8px; overflow: hidden; box-shadow: 0 6px 16px #0005; }
+.k-pic { position: relative; display: block; border-bottom: 4px solid var(--gold); }
+.k-pic img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: var(--track); }
+.k-len { position: absolute; top: 8px; right: 8px; background: #000b; color: #fff; font-size: 13px; padding: 1px 8px; border-radius: 999px; }
+.k-words { display: block; padding: 8px 12px 12px; }
+.k-words small { display: block; color: var(--soft); font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+.k-words b { display: block; font: 400 24px/1.2 Ramaraja, Mandali, serif; color: var(--head); }
+.k-words em { display: block; color: var(--soft); font-size: 15px; }
+.k-words > span { display: block; font-size: 15px; line-height: 1.4; margin-top: 4px; }
+.k-tile:hover b { text-decoration: underline; }
+
+.k-books > li { flex: none; width: min(44%, 180px); scroll-snap-align: start; }
+.k-cover { display: block; position: relative; aspect-ratio: 3 / 4; border-radius: 4px 10px 10px 4px; border-left: 8px solid var(--edge); overflow: hidden; box-shadow: 0 6px 16px #0006; color: #fff6e0; text-decoration: none; }
+.k-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.k-cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#0000 35%, #000d); }
+.k-cover span { position: absolute; z-index: 1; left: 10px; right: 10px; bottom: 10px; line-height: 1.2; }
+.k-cover b { display: block; font: 400 22px/1.15 Ramaraja, Mandali, serif; color: var(--gold); }
+.k-cover small { display: block; font-size: 13px; margin-top: 2px; }
+
+.k-about { max-width: 62ch; margin: 34px 0 0; font-size: 16px; }
+
+/* Theme and series pages. */
+.k-list { padding-top: 8px; }
+.k-blurb { color: #fff6e0; max-width: 62ch; font-size: 18px; margin: 0 0 20px; }
+
+/* Story page: what to play next, and its themes. */
+.k-next { display: inline-block; color: #fff6e0; font-size: 17px; text-shadow: 0 2px 6px #000; }
+.k-next[hidden] { display: none; }
+.k-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; }
+.k-tags a { color: #fff6e0; border: 1px solid #fff6e066; border-radius: 999px; padding: 4px 14px; font-size: 15px; text-decoration: none; }
+.k-tags a:hover { background: #fff6e022; }
 
 .k-404 { padding-top: 60px; color: #fff6e0; }
 

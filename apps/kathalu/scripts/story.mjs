@@ -7,10 +7,27 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 export const APP_DIR = new URL("../", import.meta.url).pathname;
 export const EFFECTS = ["heat", "lamp", "dust", "sun", "clouds", "rain", "sparkle", "petals", "fireflies"];
 
+/** The themes a story can have, in the order the home page shows them. */
+export const THEMES = [
+  { id: "clever", title: "తెలివి", titleEn: "Clever" },
+  { id: "kind", title: "మంచితనం", titleEn: "Kindness" },
+  { id: "together", title: "ఐకమత్యం", titleEn: "Together" },
+  { id: "friends", title: "స్నేహం", titleEn: "Friends" },
+  { id: "animals", title: "జంతువులు", titleEn: "Animals and birds" },
+  { id: "spooky", title: "దెయ్యాలు", titleEn: "Ghosts and spooks" },
+  { id: "fields", title: "పొలం, పంట", titleEn: "Fields and harvests" },
+  { id: "festivals", title: "పండుగలు", titleEn: "Festivals" },
+];
+const THEME_IDS = THEMES.map((t) => t.id);
+export const SUMMARY_MAX = 100;
+
 /**
  * @typedef {{ img: string, alt: string, t: number, fx: string, cam: number[], te: string, en: string }} Scene
+ * @typedef {{ id: string, title: string, titleEn: string, blurb: string }} Series
  * @typedef {{
  *   id: string, title: string, titleEn: string, description: string, place: string, moral: string,
+ *   number: number, published: string, themes: string[], summary: string,
+ *   series?: { id: string, part: number }, youtube?: string,
  *   narration: { file: string, seconds: number, credit: string },
  *   lightning?: number[], scenes: Scene[], cues: [number, number, string][]
  * }} Story
@@ -24,6 +41,14 @@ export function problems(story, dir) {
   for (const key of ["title", "titleEn", "description", "place", "moral"]) {
     if (typeof story[/** @type {keyof Story} */ (key)] !== "string" || !story[/** @type {keyof Story} */ (key)]) out.push(`${key} is missing`);
   }
+  if (!Number.isInteger(story.number) || story.number < 1) out.push("number is the story's place in the library: 1, 2, 3…");
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(story.published ?? "") || Number.isNaN(Date.parse(story.published))) out.push("published is a date, YYYY-MM-DD");
+  if (!Array.isArray(story.themes) || !story.themes.length) out.push(`themes needs one or more of: ${THEME_IDS.join(", ")}`);
+  else for (const t of story.themes) if (!THEME_IDS.includes(t)) out.push(`unknown theme "${t}" (one of: ${THEME_IDS.join(", ")})`);
+  if (typeof story.summary !== "string" || !story.summary) out.push("summary is missing");
+  else if (story.summary.length > SUMMARY_MAX) out.push(`summary is ${story.summary.length} characters; keep it to ${SUMMARY_MAX}, one line on a card`);
+  if (story.series && (typeof story.series.id !== "string" || !Number.isInteger(story.series.part) || story.series.part < 1)) out.push("series is { id, part } with part 1, 2, 3…");
+  if (story.youtube !== undefined && !/^https:\/\/(www\.)?(youtube\.com|youtu\.be)\//.test(story.youtube)) out.push("youtube is a https://youtube.com/ or https://youtu.be/ link");
   const n = story.narration;
   if (!n || !existsSync(`${dir}${n.file}`)) out.push("its narration file is missing");
   if (!Array.isArray(story.scenes) || story.scenes.length < 2) {
@@ -49,7 +74,40 @@ export function problems(story, dir) {
   return out;
 }
 
-/** Every story, in folder order, checked. @returns {{ story: Story, dir: string }[]} */
+/** Every series, by id. @returns {Map<string, Series>} */
+export function loadSeries() {
+  const root = `${APP_DIR}series/`;
+  /** @type {Map<string, Series>} */
+  const all = new Map();
+  if (!existsSync(root)) return all;
+  for (const file of readdirSync(root).filter((f) => f.endsWith(".json")).sort()) {
+    /** @type {Series} */
+    const s = JSON.parse(readFileSync(`${root}${file}`, "utf8"));
+    if (s.id !== file.replace(/\.json$/, "")) throw new Error(`series/${file}: id "${s.id}" should match the file name`);
+    if (!s.title || !s.titleEn || !s.blurb) throw new Error(`series/${file}: needs title, titleEn and blurb`);
+    all.set(s.id, s);
+  }
+  return all;
+}
+
+/** Problems across the whole library: numbers and series parts must be unique. @param {Story[]} stories @param {Map<string, Series>} series */
+export function libraryProblems(stories, series) {
+  const out = [];
+  const numbers = new Map();
+  const parts = new Map();
+  for (const s of stories) {
+    if (numbers.has(s.number)) out.push(`${s.id}: number ${s.number} is also ${numbers.get(s.number)}'s`);
+    numbers.set(s.number, s.id);
+    if (!s.series) continue;
+    if (!series.has(s.series.id)) out.push(`${s.id}: unknown series "${s.series.id}" (add series/${s.series.id}.json)`);
+    const key = `${s.series.id} ${s.series.part}`;
+    if (parts.has(key)) out.push(`${s.id}: part ${s.series.part} of ${s.series.id} is also ${parts.get(key)}`);
+    parts.set(key, s.id);
+  }
+  return out;
+}
+
+/** Every story, newest first (by number), checked. @returns {{ story: Story, dir: string }[]} */
 export function loadStories() {
   const root = `${APP_DIR}stories/`;
   const ids = readdirSync(root, { withFileTypes: true })
@@ -63,6 +121,7 @@ export function loadStories() {
     return { story, dir };
   });
   const errors = all.flatMap(({ story, dir }) => problems(story, dir).map((p) => `${story.id}: ${p}`));
+  if (!errors.length) errors.push(...libraryProblems(all.map((s) => s.story), loadSeries()));
   if (errors.length) throw new Error(`Story problems:\n${errors.join("\n")}`);
-  return all;
+  return all.sort((a, b) => b.story.number - a.story.number);
 }
