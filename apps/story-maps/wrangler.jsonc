@@ -13,7 +13,8 @@
   },
   // Every story's likes (story-maps-likes, key "likes") and reads
   // (story-maps-count, key "reads"), each one JSON blob. The ids name the
-  // namespaces; they are not secrets.
+  // namespaces; they are not secrets. Kathalu shares story-maps-count for its
+  // listen counts, under its own key ("kathalu-listens").
   "kv_namespaces": [
     {
       "binding": "LIKE_COUNTS",

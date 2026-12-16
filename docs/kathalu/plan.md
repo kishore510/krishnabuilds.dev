@@ -39,8 +39,8 @@ Bedtime is the main moment: a parent, a phone, a child, the lights low.
    Vikramarka and Bethala). Paint the classic characters our own way, not
    like their TV or cartoon versions.
 4. **Private by default.** No accounts, no cookies, no ads. Anything the page
-   remembers stays on the device (`localStorage`). Phase 5 adds cookie-free
-   visit counts; that is recorded in `docs/decisions.md` when it lands.
+   remembers stays on the device (`localStorage`). Phase 6 added anonymous
+   listen counts per story, recorded in `docs/decisions.md`.
 5. **Recorded once, served as files.** Narration and pictures are made ahead
    of time and committed; the page never calls an AI service, and no key
    enters the repo. Tools that call services read their keys from the
@@ -151,7 +151,7 @@ environment (`GEMINI_API_KEY`; Sarvam through its own key).
 - Ask the owner whether to re-record the four ElevenLabs stories in Gemini,
   so every story has the same narrator.
 
-### Phase 6: finding listeners
+### Phase 6: finding listeners (done)
 
 - **Link previews per story**: each story's own picture and summary when
   shared on WhatsApp (an `og:image` per story, made at build time).
@@ -165,6 +165,37 @@ environment (`GEMINI_API_KEY`; Sarvam through its own key).
   written and checked by people), and a contact.
 
 ## Later, not in this plan
+
+### Most loved: sorting by listens
+
+Once there are enough stories and listens to rank (the owner's call), use
+the counts from `/api/listens`: a "Most loved" shelf on the home page, and a
+"Most listened" sort on the theme and series pages, as Story Maps' Browse
+has "Most read". The counts are fetched in the page, so the shelf is filled
+in the browser, with the newest stories as the fallback when the API can't
+be reached.
+
+### A contact, and sending a story idea (parked)
+
+Parked by the owner on 2026-12-16. Until then the About page's "Get in
+touch" says a way to send a story idea is coming soon. When it comes back:
+put an email address or a https:// link in `contact` in
+`apps/kathalu/scripts/site.mjs`, and the About page shows it in place of
+the note. An email also adds `itunes:owner` to the podcast feed, which
+Apple Podcasts and Spotify need before they list it. It is public (in the
+repo, the page and the feed), so use an address made for Kathalu. A form
+for story ideas would need somewhere to keep what people send, which is
+personal data: decide that with the paywall plan, not before.
+
+### A WhatsApp Channel (parked)
+
+Parked by the owner on 2026-12-16: not worth running until the library has
+a good number of stories. When it comes back: the owner makes the channel
+(WhatsApp, Updates, New channel) and puts its link in `whatsapp` in
+`apps/kathalu/scripts/site.mjs`. The build already adds a "Follow on
+WhatsApp" link to the home page, the About page and every footer once it is
+set, so it is a one-line change and a release. Each week's post is the new
+story's link, which shows its own picture from the link preview.
 
 ### A paywall
 
@@ -251,8 +282,17 @@ the URL to try.
 
 ## Notes for the next phase
 
-- Phases 1a, 2, 3 and 4 are done. The next phase is Phase 5 (multi-voice
-  narration); Phase 1b waits for about 20 stories.
+- Phases 1a, 2, 3, 4 and 6 are done (the owner chose 6 before 5). The
+  next phase is Phase 5 (multi-voice narration), the last before new
+  stories; Phase 1b waits for about 20 stories.
+- **From Phase 6**: listens are counted by Kathalu's Worker in KV (see
+  `apps/kathalu/CLAUDE.md`, Finding listeners), shown from 10 listens.
+  Cloudflare Web Analytics was dropped for them. The contact and the
+  WhatsApp Channel are both parked (see "Later, not in this plan"); leave
+  `contact` and `whatsapp` in `apps/kathalu/scripts/site.mjs` empty until
+  then. The feed is `/feed.xml`; its episode guid is the story URL.
+  When Phase 5 re-records Chillu Kunda (or the others), the feed picks up
+  the new file with nothing else to do.
 - **The pipeline** is `pnpm story <step> <id>` in `apps/kathalu`
   (`tools/story.mjs`, with `tools/lib/`), written up in
   `docs/kathalu/making-a-story.md`, with the `kathalu-story` skill. Work in
@@ -296,3 +336,4 @@ the URL to try.
 | 2: bedtime listening | 2026-12-16 | #275 | 0.7.0 | https://kathalu.krishnabuilds.dev/chillu-kunda/ |
 | 3: Telugu in English letters | 2026-12-16 | #276 | 0.8.0 | https://kathalu.krishnabuilds.dev/isuka-goollu/ |
 | 4: a repeatable story pipeline | 2026-12-16 | #277 | 0.9.0 | (tools only) https://kathalu.krishnabuilds.dev/chillu-kunda/ |
+| 6: finding listeners | 2026-12-16 | #278 | 0.10.0 | https://kathalu.krishnabuilds.dev/about/ |
