@@ -14,6 +14,7 @@ description: The princes ask Vishnusharma how the war between the crows and the 
 place: an old teacher's forest ashram under a great banyan, and the birds, hares and elephants of his stories
 moral: గొప్పవాళ్ళ పేరును తెలివిగా వాడితే, అది చిన్నవాళ్ళను కాపాడుతుంది. పగలంతా నిద్రపోయే రాజు ఎవరినీ కాపాడలేడు.
 voice: Kore
+youtube: https://youtu.be/K836W0PGdYo
 
 ## Characters
 
