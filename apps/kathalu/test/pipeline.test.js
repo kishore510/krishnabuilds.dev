@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 
 import { APP_DIR } from "../scripts/story.mjs";
 import { latinFor } from "../scripts/translit.mjs";
-import { draftProblems, parseDraft, teluguHash, template } from "../tools/lib/draft.mjs";
+import { castFor, draftProblems, hasVoices, NARRATOR, parseDraft, splitSpeakers, teluguHash, template } from "../tools/lib/draft.mjs";
 import { capPieces, compareCues, piecesFromSilences, sentences, timeStory, unLatin } from "../tools/lib/timing.mjs";
 import { assTime, buildAss, camExpr, filterGraph, sceneFrames, shortCut } from "../tools/lib/video.mjs";
 
@@ -57,6 +57,55 @@ describe("draft.md", () => {
     expect(teluguHash(d)).toBe(before);
     d.scenes[0].te += " మళ్లీ.";
     expect(teluguHash(d)).not.toBe(before);
+  });
+});
+
+describe("voices", () => {
+  const draft = parseDraft(read("stories/chillu-kunda/draft.md"));
+
+  it("a speaker mark gives a quote its voice and stays out of the Telugu shown", () => {
+    const { te, speakers, lines, badMarks } = splitSpeakers('వీరయ్య నవ్వి, [veerayya] "చూస్తూ ఉండండి," అన్నాడు.');
+    expect(te).toBe('వీరయ్య నవ్వి, "చూస్తూ ఉండండి," అన్నాడు.');
+    expect(speakers).toEqual(["veerayya"]);
+    expect(lines).toEqual([
+      { who: NARRATOR, text: "వీరయ్య నవ్వి," },
+      { who: "veerayya", text: "చూస్తూ ఉండండి," },
+      { who: NARRATOR, text: "అన్నాడు." },
+    ]);
+    expect(badMarks).toEqual([]);
+    expect(splitSpeakers("[veerayya] చూస్తూ").badMarks).toEqual(["[veerayya]"]);
+    expect(splitSpeakers('"ఎవరు?" అన్నారు.').lines).toEqual([{ who: NARRATOR, text: '"ఎవరు?" అన్నారు.' }]);
+  });
+
+  it("Chillu Kunda's marks leave its Telugu as the page has it, with a voice for each speaker", () => {
+    expect(draft.scenes.map((s) => s.te)).toEqual(story.scenes.map((s) => s.te));
+    expect(draft.voices).toEqual({ veerayya: "Algenib", "erramatti-children": "Leda", villagers: "Orus" });
+    expect(draft.scenes[2].speakers).toEqual(["erramatti-children", "veerayya"]);
+    expect(hasVoices(draft)).toBe(true);
+  });
+
+  it("each scene goes as one request, with two voices at least", () => {
+    expect(castFor(draft, draft.scenes[2]).voices).toEqual({ narrator: "Kore", "erramatti-children": "Leda", veerayya: "Algenib" });
+    expect(castFor(draft, draft.scenes[2]).lines.map((l) => l.who)).toEqual([NARRATOR, "erramatti-children", NARRATOR, "veerayya", NARRATOR]);
+    const alone = castFor(draft, draft.scenes[0]);
+    expect(Object.keys(alone.voices)).toHaveLength(2);
+    expect(alone.lines.every((l) => l.who === NARRATOR)).toBe(true);
+  });
+
+  it("catches a speaker with no voice and a mark in the wrong place", () => {
+    const d = parseDraft(read("stories/chillu-kunda/draft.md").replace("- villagers: Orus\n", "").replace("ఆ ఏడు వానలు", "[veerayya] ఆ ఏడు వానలు"));
+    const found = draftProblems(d).join("\n");
+    expect(found).toMatch(/scene 2: "villagers" speaks a line but has no voice/);
+    expect(found).toMatch(/scene 1: the speaker mark \[veerayya\]/);
+  });
+
+  it("the owner's read covers who speaks, and a story with no marks hashes as before", () => {
+    const marked = teluguHash(draft);
+    const plain = parseDraft(read("stories/chillu-kunda/draft.md").replace(/\[[a-z-]+\] (?=")/g, ""));
+    expect(teluguHash(plain)).not.toBe(marked);
+    expect(hasVoices(plain)).toBe(false);
+    const swapped = parseDraft(read("stories/chillu-kunda/draft.md").replace('[veerayya] "చూస్తూ', '[villagers] "చూస్తూ'));
+    expect(teluguHash(swapped)).not.toBe(marked);
   });
 });
 
