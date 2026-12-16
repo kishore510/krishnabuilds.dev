@@ -544,6 +544,34 @@
       go(S[+i].t + 0.05);
       stage.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
     });
+    // Share: the phone's own share sheet (WhatsApp shows the story's picture
+    // from its link preview), or else copy the link.
+    const shareBtn = $("k-share");
+    const shareWords = shareBtn && shareBtn.textContent;
+    let shareTimer = 0;
+    const shared = (words) => {
+      shareBtn.textContent = words;
+      window.clearTimeout(shareTimer);
+      shareTimer = window.setTimeout(() => (shareBtn.textContent = shareWords), 2500);
+    };
+    on(shareBtn, "click", async () => {
+      const url = location.origin + location.pathname;
+      const text = `${data.title} (${data.titleEn}): a Telugu story, told aloud`;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: data.title, text, url });
+        } catch {
+          /* closed without sharing */
+        }
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(url);
+        shared("Link copied");
+      } catch {
+        window.prompt("Copy this link", url);
+      }
+    });
     on(darkBtn, "click", () => {
       setDark(true);
       if (au.paused && !ended) {

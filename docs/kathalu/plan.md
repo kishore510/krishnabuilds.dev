@@ -39,8 +39,8 @@ Bedtime is the main moment: a parent, a phone, a child, the lights low.
    Vikramarka and Bethala). Paint the classic characters our own way, not
    like their TV or cartoon versions.
 4. **Private by default.** No accounts, no cookies, no ads. Anything the page
-   remembers stays on the device (`localStorage`). Phase 5 adds cookie-free
-   visit counts; that is recorded in `docs/decisions.md` when it lands.
+   remembers stays on the device (`localStorage`). Phase 6 added cookie-free
+   visit counts, recorded in `docs/decisions.md`.
 5. **Recorded once, served as files.** Narration and pictures are made ahead
    of time and committed; the page never calls an AI service, and no key
    enters the repo. Tools that call services read their keys from the
@@ -151,7 +151,7 @@ environment (`GEMINI_API_KEY`; Sarvam through its own key).
 - Ask the owner whether to re-record the four ElevenLabs stories in Gemini,
   so every story has the same narrator.
 
-### Phase 6: finding listeners
+### Phase 6: finding listeners (done)
 
 - **Link previews per story**: each story's own picture and summary when
   shared on WhatsApp (an `og:image` per story, made at build time).
@@ -251,8 +251,18 @@ the URL to try.
 
 ## Notes for the next phase
 
-- Phases 1a, 2, 3 and 4 are done. The next phase is Phase 5 (multi-voice
-  narration); Phase 1b waits for about 20 stories.
+- Phases 1a, 2, 3, 4 and 6 are done (the owner chose 6 before 5). The
+  next phase is Phase 5 (multi-voice narration), the last before new
+  stories; Phase 1b waits for about 20 stories.
+- **From Phase 6**: three settings in `apps/kathalu/scripts/site.mjs` wait
+  on the owner: the Cloudflare Web Analytics token (dashboard, Web
+  Analytics, add `kathalu.krishnabuilds.dev`, take the token from the JS
+  snippet; if it offers automatic setup, choose the snippet, or visits are
+  counted twice), the WhatsApp Channel link, and a contact (an email also
+  lets Apple and Spotify list the podcast). Each is a one-line change and
+  a release. The feed is `/feed.xml`; its episode guid is the story URL.
+  When Phase 5 re-records Chillu Kunda (or the others), the feed picks up
+  the new file with nothing else to do.
 - **The pipeline** is `pnpm story <step> <id>` in `apps/kathalu`
   (`tools/story.mjs`, with `tools/lib/`), written up in
   `docs/kathalu/making-a-story.md`, with the `kathalu-story` skill. Work in
@@ -296,3 +306,4 @@ the URL to try.
 | 2: bedtime listening | 2026-12-16 | #275 | 0.7.0 | https://kathalu.krishnabuilds.dev/chillu-kunda/ |
 | 3: Telugu in English letters | 2026-12-16 | #276 | 0.8.0 | https://kathalu.krishnabuilds.dev/isuka-goollu/ |
 | 4: a repeatable story pipeline | 2026-12-16 | #277 | 0.9.0 | (tools only) https://kathalu.krishnabuilds.dev/chillu-kunda/ |
+| 6: finding listeners | 2026-12-16 | (this PR) | 0.10.0 | https://kathalu.krishnabuilds.dev/about/ |

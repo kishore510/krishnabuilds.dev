@@ -6,7 +6,7 @@ Telugu village tales, told aloud, with painted pictures that move, at `kathalu.k
 
 ## What this is
 
-A static site with a small Node build step, served by a Worker with static assets only (no Worker code). Each story page inlines the shared tokens CSS, `src/kathalu.css`, the `kb-theme` pre-paint script (`src/prepaint.js`; `test/prepaint.test.js` fails if it drifts from `packages/ui`), the story's data and the player. It loads only its own pictures, its narration and the self-hosted fonts: nothing from other sites, no analytics, no cookies. What it remembers stays in `localStorage` on the device (`kathalu:resume`, where you stopped; `kathalu:autonext`, the "Then another" switch; `kathalu:words`, the words choice), and the footer says so.
+A static site with a small Node build step, served by a Worker with static assets only (no Worker code). Each story page inlines the shared tokens CSS, `src/kathalu.css`, the `kb-theme` pre-paint script (`src/prepaint.js`; `test/prepaint.test.js` fails if it drifts from `packages/ui`), the story's data and the player. It loads only its own pictures, its narration and the self-hosted fonts, and nothing from other sites except Cloudflare's visit counter (`static.cloudflareinsights.com`) once `SITE.analytics` is set in `scripts/site.mjs`: page views only, no cookies, and the footer and About page say so. What it remembers stays in `localStorage` on the device (`kathalu:resume`, where you stopped; `kathalu:autonext`, the "Then another" switch; `kathalu:words`, the words choice), and the footer says so.
 
 The look is an old Telugu story magazine: a vermilion page, a turmeric frame round each picture, warm paper for the words. The same in light and dark, except the paper, which dims.
 
@@ -30,8 +30,10 @@ src/kathalu.css             page styles
 scripts/story.mjs           loads stories and series and checks them, and the THEMES list; test/story.test.js
 scripts/translit.mjs        Telugu in easy English letters, at build time; test/translit.test.js
 scripts/library.mjs         theme and series shelves, what to play next and the play order; test/library.test.js
-scripts/build.mjs           the build: story, home, theme and series pages, card pictures, fonts, 404, sitemap, SEO tags
-public/                     favicon and og.jpg (the link-preview image)
+scripts/site.mjs            the owner's settings: Cloudflare Web Analytics token, WhatsApp channel, contact (empty ones are left out)
+scripts/feed.mjs            the podcast feed, feed.xml; test/feed.test.js
+scripts/build.mjs           the build: story, home, theme, series and About pages, card, preview (og.jpg) and lock-screen pictures, the feed and its cover, fonts, 404, sitemap, SEO tags
+public/                     favicon and og.jpg (the site's link preview; each story gets its own from s1.jpg)
 tools/story.mjs             the story pipeline (pnpm story …), not part of the build; tools/lib/, test/pipeline.test.js
 ```
 
@@ -65,4 +67,10 @@ With the pipeline: `pnpm story new|check|approve|paint|keep|record|time|assemble
 - **English letters**: names take their capital from the English text; where the English spells a name differently (Seethamma, not Seetamma), or a word reads badly, add it under Spellings in the draft (`translit` in `story.json`). A key matches the start of a word, so it covers "సీతమ్మకు" too; for a name whose endings change (సోములు, సోములూ), give the stem with its a (`సోముల: Somula`).
 - `pnpm build` checks the story; then listen to it through once in the browser.
 
-The page says the voice is computer-made and the pictures are AI-generated.
+The page says the voice is computer-made and the pictures are AI-generated, and the About page says how a story is made.
+
+## Finding listeners
+
+- **Link previews**: each story's `og.jpg` is 1200x630 from `s1.jpg`; keep previews under 300 KB, past which WhatsApp shows none.
+- **Share** (`#k-share`, bound in `mount()` so it survives "Then another") uses the Web Share API, else copies the link.
+- **The feed** (`/feed.xml`) has an episode per story: its guid is the story URL, so never change a story's id. Its cover, `podcast.jpg`, is 1400x1400, the first four stories' opening pictures two by two. `itunes:owner` is added only when `SITE.contact` is an email; Apple and Spotify want one to claim the podcast.

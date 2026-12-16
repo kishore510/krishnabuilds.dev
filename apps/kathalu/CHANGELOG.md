@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.10.0 (2026-12-16): finding listeners
+
+- **Link previews per story**: share a story on WhatsApp (or anywhere else) and the preview shows that story's own picture and summary, not the same picture for every story. Theme and series pages show their newest story's picture.
+- **Share this story**: a button under each player opens the phone's share sheet, or copies the link where there isn't one.
+- **A podcast feed**: every story's narration as an episode, newest first, at `kathalu.krishnabuilds.dev/feed.xml`, so a podcast app brings each new story as it comes out. The home page and every footer link to it.
+- **About Kathalu**: a page on who makes it, how a story is made (written with an AI assistant and read by a person, a computer-made voice, AI pictures, the motion drawn by the page), and what the site keeps.
+- Ready for **visit counts** with Cloudflare Web Analytics (page views only, no cookies) and a **WhatsApp channel** link: each turns on once its setting is filled in, and the footer and About page then say so.
+
 ## 0.9.0 (2026-12-16): a story pipeline
 
 - Behind the scenes: a new story is now made with a few commands (`pnpm story …`, in `tools/`), from one draft file to the finished story, so a story a week takes an afternoon. Write the draft, the owner reads the Telugu, paint, record, time the captions, assemble, and make the videos. See `docs/kathalu/making-a-story.md`.
