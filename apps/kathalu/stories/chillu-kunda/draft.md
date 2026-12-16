@@ -24,6 +24,14 @@ direction: Tell the dry year slowly and a little sadly, the children's laughter 
 
 - తాత: Tata
 
+## Voices
+
+<!-- Phase 5: Kore narrates; these read the marked lines. -->
+
+- veerayya: Algenib
+- erramatti-children: Leda
+- villagers: Orus
+
 ## Scene 1
 
 fx: heat
@@ -41,7 +49,7 @@ cam: 1.25 -8 4 1.05 0 0
 who: veerayya, erramatti-children
 paint: At night, by a single clay lamp in his mud hut, old Veerayya shapes a big red-clay pot on his wheel while the three children watch.
 alt: At night, by a single clay lamp in his mud hut, old Veerayya shapes a big red-clay pot on his wheel while the three children watch
-te: "ఇంత కొద్ది నీళ్లతో పంట ఎలా బతుకుతుంది?" అని జనం దిగులు పడ్డారు. ఊరి చివర, ముసలి కుమ్మరి వీరయ్య తాత ఉండేవాడు. వీరయ్య ఏమీ మాట్లాడలేదు. రాత్రంతా మట్టి పిసికి, ఒక పెద్ద కుండ చేశాడు.
+te: [villagers] "ఇంత కొద్ది నీళ్లతో పంట ఎలా బతుకుతుంది?" అని జనం దిగులు పడ్డారు. ఊరి చివర, ముసలి కుమ్మరి వీరయ్య తాత ఉండేవాడు. వీరయ్య ఏమీ మాట్లాడలేదు. రాత్రంతా మట్టి పిసికి, ఒక పెద్ద కుండ చేశాడు.
 en: "How will the crop live on so little water?" the villagers fretted. At the edge of the village lived the old potter, Veerayya Tata. He said nothing. All night long he kneaded clay and made one big pot.
 
 ## Scene 3
@@ -51,7 +59,7 @@ cam: 1.05 0 0 1.25 6 -4
 who: veerayya, erramatti-children
 paint: At dawn, Veerayya taps a tiny hole in the bottom of the pot while three village children point and laugh.
 alt: At dawn, Veerayya taps a tiny hole in the bottom of the pot while three village children point and laugh
-te: తెల్లవారుజామున, ఆ కుండ అడుగున ఒక చిన్న చిల్లు పెట్టాడు. "అదేంటి వీరయ్య తాతా, చిల్లు కుండ ఎందుకు?" అని పిల్లలు పకపకా నవ్వారు. వీరయ్య చిరునవ్వు నవ్వి, "చూస్తూ ఉండండి," అన్నాడు.
+te: తెల్లవారుజామున, ఆ కుండ అడుగున ఒక చిన్న చిల్లు పెట్టాడు. [erramatti-children] "అదేంటి వీరయ్య తాతా, చిల్లు కుండ ఎందుకు?" అని పిల్లలు పకపకా నవ్వారు. వీరయ్య చిరునవ్వు నవ్వి, [veerayya] "చూస్తూ ఉండండి," అన్నాడు.
 en: At dawn he made a tiny hole in the bottom of the pot. "What's this, Veerayya Tata, a pot with a hole?" laughed the children. Veerayya just smiled: "Wait and see."
 
 ## Scene 4

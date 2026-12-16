@@ -11,13 +11,16 @@
 //   - veerayya: Veerayya Tata, an old village potter ...
 //   ## Spellings
 //   - వీరయ్య: Veerayya
+//   ## Voices
+//   - veerayya: Algenib
 //   ## Scene 1
 //   fx: heat
 //   cam: 1.04 0 0 1.22 -8 4
 //   who: veerayya, children
 //   paint: what the picture shows, for the painter
 //   alt: the picture's alt text
-//   te: the Telugu
+//   te: the Telugu; a speaker's id just before a quote gives it their voice:
+//       [veerayya] "చూస్తూ ఉండండి," అన్నాడు.
 //   en: the English line
 
 import { createHash } from "node:crypto";
@@ -26,19 +29,54 @@ import { existsSync, readFileSync } from "node:fs";
 import { EFFECTS, SUMMARY_MAX, THEMES } from "../../scripts/story.mjs";
 
 /**
- * @typedef {{ fx: string, cam: number[], who: string[], paint: string, alt: string, te: string, en: string }} DraftScene
+ * @typedef {{ who: string, text: string }} SpokenLine a stretch of the Telugu and who says it (NARRATOR, or a speaker under Voices)
+ * @typedef {{ fx: string, cam: number[], who: string[], paint: string, alt: string, te: string, en: string, speakers: string[], lines: SpokenLine[], badMarks: string[] }} DraftScene
  * @typedef {{ id: string, look: string }} DraftCharacter
  * @typedef {{
  *   id: string, title: string, titleEn: string, number: number, published: string, themes: string[],
  *   summary: string, description: string, place: string, moral: string,
  *   series?: { id: string, part: number }, youtube?: string, style?: string, voice: string, direction: string[],
- *   characters: DraftCharacter[], translit: Record<string, string>, scenes: DraftScene[]
+ *   characters: DraftCharacter[], translit: Record<string, string>, voices: Record<string, string>, scenes: DraftScene[]
  * }} Draft
  */
 
 const HEAD_KEYS = ["id", "title", "titleEn", "number", "published", "themes", "series", "summary", "description", "place", "moral", "youtube", "style", "voice", "direction"];
 const SCENE_KEYS = ["fx", "cam", "who", "paint", "alt", "te", "en"];
 const KEY = /^([A-Za-z]+):\s*(.*)$/;
+// Who reads everything that is not marked as someone's line.
+export const NARRATOR = "narrator";
+// A speaker mark: an id in square brackets just before a quote.
+const MARK = /\[([^\]]*)\]\s*/g;
+const MARKED_QUOTE = /\[([a-z0-9-]+)\]\s*"([^"]*)"/g;
+
+/**
+ * A scene's Telugu with its speaker marks: the Telugu as it is shown (marks
+ * taken out), who speaks in order, and the lines to record. A marked line is
+ * the words inside its quote; the narrator reads the rest, the quote marks
+ * left out of what is spoken. A mark not just before a quote is a bad mark.
+ * @param {string} marked
+ */
+export function splitSpeakers(marked) {
+  const te = marked.replace(/\[([a-z0-9-]+)\]\s*(?=")/g, "").replace(/\s+/g, " ").trim();
+  /** @type {string[]} */
+  const speakers = [];
+  /** @type {SpokenLine[]} */
+  const lines = [];
+  const narrate = (/** @type {string} */ text) => {
+    const t = text.replace(/\s+/g, " ").trim();
+    if (t) lines.push({ who: NARRATOR, text: t });
+  };
+  let from = 0;
+  for (const m of marked.matchAll(MARKED_QUOTE)) {
+    narrate(marked.slice(from, m.index));
+    speakers.push(m[1]);
+    lines.push({ who: m[1], text: m[2].trim() });
+    from = (m.index ?? 0) + m[0].length;
+  }
+  narrate(marked.slice(from));
+  const badMarks = [...marked.replace(MARKED_QUOTE, "").matchAll(MARK)].map((m) => m[0].trim());
+  return { te, speakers, lines, badMarks };
+}
 
 /** Reads draft.md text into a Draft. Throws on a line it can't place. @param {string} text @returns {Draft} */
 export function parseDraft(text) {
@@ -50,6 +88,8 @@ export function parseDraft(text) {
   const characters = [];
   /** @type {Record<string, string>} */
   const translit = {};
+  /** @type {Record<string, string>} */
+  const voices = {};
   let section = "head";
   /** @type {{ to: Record<string, any>, key: string } | null} */
   let open = null;
@@ -64,19 +104,20 @@ export function parseDraft(text) {
     if (h) {
       open = null;
       const name = h[1].trim().toLowerCase();
-      if (name === "characters" || name === "spellings") section = name;
+      if (name === "characters" || name === "spellings" || name === "voices") section = name;
       else if (/^scene\s+\d+$/.test(name)) {
         if (Number(name.split(/\s+/)[1]) !== scenes.length + 1) throw new Error(`${where}: scenes go in order, so this should be Scene ${scenes.length + 1}`);
         section = "scene";
         scenes.push({});
-      } else throw new Error(`${where}: unknown heading "${h[1]}" (Characters, Spellings or Scene N)`);
+      } else throw new Error(`${where}: unknown heading "${h[1]}" (Characters, Spellings, Voices or Scene N)`);
       return;
     }
     if (line.startsWith("# ")) return; // a title line for the reader
-    if (section === "characters" || section === "spellings") {
+    if (section === "characters" || section === "spellings" || section === "voices") {
       const m = /^-\s*([^:]+?)\s*:\s*(.*)$/.exec(line) ?? /^-\s*(\S+)\s*$/.exec(line);
       if (!m) throw new Error(`${where}: under ${section}, write "- name: ..."`);
       if (section === "characters") characters.push({ id: m[1], look: m[2] ?? "" });
+      else if (section === "voices") voices[m[1]] = (m[2] ?? "").trim();
       else translit[m[1]] = m[2] ?? "";
       return;
     }
@@ -121,13 +162,14 @@ export function parseDraft(text) {
     direction: (head.direction ?? []).map((d) => d.trim()).filter(Boolean),
     characters,
     translit,
+    voices,
     scenes: scenes.map((s) => ({
       fx: (s.fx ?? "").trim(),
       cam: (s.cam ?? "").trim().split(/[\s,]+/).filter(Boolean).map(Number),
       who: (s.who ?? "").split(/[,\s]+/).filter(Boolean),
       paint: (s.paint ?? "").trim(),
       alt: (s.alt ?? "").trim(),
-      te: (s.te ?? "").trim(),
+      ...splitSpeakers((s.te ?? "").trim()),
       en: (s.en ?? "").trim(),
     })),
   };
@@ -158,7 +200,15 @@ export function draftProblems(d) {
     for (const key of /** @type {const} */ (["paint", "alt", "te", "en"])) if (!s[key]) out.push(`${at}: ${key} is missing`);
     if (s.te && /[A-Za-z]/.test(s.te)) out.push(`${at}: te has English letters in it`);
     for (const w of s.who) if (!chars.has(w)) out.push(`${at}: who names "${w}", who is not under Characters`);
+    for (const b of s.badMarks) out.push(`${at}: the speaker mark ${b} should be an id under Voices just before a quote: [veerayya] "..."`);
+    for (const w of new Set(s.speakers)) if (!(w in d.voices)) out.push(`${at}: "${w}" speaks a line but has no voice under Voices`);
+    if (new Set(s.speakers).size > 9) out.push(`${at}: more than nine speakers besides the narrator in one scene`);
   });
+  for (const [who, voice] of Object.entries(d.voices)) {
+    if (who === NARRATOR) out.push(`voices: the narrator's voice is the draft's voice: line, not one under Voices`);
+    else if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(who)) out.push(`voices: "${who}" should be an id: lower case words joined by -`);
+    if (!/^[A-Z][a-z]+$/.test(voice)) out.push(`voices: "${who}" needs a Gemini voice name, such as Algenib`);
+  }
   return out;
 }
 
@@ -173,12 +223,33 @@ export function loadDraft(path) {
 
 /**
  * The words the owner reads before a story is recorded: the title, the moral
- * and every scene's Telugu. Any change to them needs a new read.
+ * and every scene's Telugu, with who speaks each marked line. Any change to
+ * them needs a new read. (A story with no marks hashes as it did before marks.)
  * @param {Draft} d
  */
 export function teluguHash(d) {
-  const text = [d.title, d.moral, ...d.scenes.map((s) => s.te)].join("\n");
+  const text = [d.title, d.moral, ...d.scenes.map((s) => (s.speakers.length ? `${s.te} [${s.speakers.join(",")}]` : s.te))].join("\n");
   return createHash("sha256").update(text).digest("hex").slice(0, 16);
+}
+
+/** Whether the draft gives any line to a voice other than the narrator's. @param {Draft} d */
+export const hasVoices = (d) => d.scenes.some((s) => s.speakers.length > 0);
+
+/**
+ * One scene's recording request: its lines, and the voice of everyone in
+ * them. The service wants two voices at least, so a scene the narrator tells
+ * alone lists one more voice from the story, which says nothing.
+ * @param {Draft} d @param {DraftScene} scene
+ */
+export function castFor(d, scene) {
+  /** @type {Record<string, string>} */
+  const voices = { [NARRATOR]: d.voice };
+  for (const w of scene.speakers) voices[w] = d.voices[w];
+  if (Object.keys(voices).length < 2) {
+    const [other, voice] = Object.entries(d.voices).find(([, v]) => v !== d.voice) ?? ["listener", d.voice === "Puck" ? "Charon" : "Puck"];
+    voices[other] = voice;
+  }
+  return { lines: scene.lines, voices };
 }
 
 /** A new draft, to fill in. @param {string} id @param {number} number @param {string} today */

@@ -25,15 +25,17 @@ it from there.
 | Check | `pnpm story check <id>` | Checks the draft and prints it scene by scene: each Telugu sentence, its English letters, then the English | free |
 | **The owner reads** | `pnpm story approve <id>` | Records that the owner has read this exact Telugu. Run it only on their word | free |
 | Paint | `pnpm story paint <id>` | Character sheets first, then every scene not yet painted (`gemini-3.1-flash-image`) | a few pence a picture |
-| Record | `pnpm story record <id>` | The narration, Gemini TTS (`gemini-3.8-flash-tts`, voice Kore), WAV to a 96 kbps MP3 | pennies |
+| Record | `pnpm story record <id>` | The narration, Gemini TTS (`gemini-3.8-flash-tts`, voice Kore, with character voices if the draft has them), WAV to a 96 kbps MP3 | pennies |
 | Time | `pnpm story time <id>` | Pauses, a transcript of each piece (Sarvam `saarika`), the captions and scene times, and any word that didn't come back | pennies |
 | Assemble | `pnpm story assemble <id>` | Writes `stories/<id>/`: `story.json`, the pictures at 1376x768, the narration and `draft.md`, then checks it and prints the English letters again | free |
 | Video | `pnpm story video <id>` | `<id>.mp4` (1920x1080, the whole story) and `<id>-short.mp4` (1080x1920, under a minute) for YouTube | free, about 3 minutes |
 
 `record` and `assemble` stop until the owner has read the Telugu. The read
 is tied to the words: change any Telugu (the title, the moral or a scene)
-and they stop again until it is read again. The English and the picture
-briefs can change freely.
+and they stop again until it is read again. Who speaks a line counts as
+part of the read too: moving a speaker mark needs a new read, but changing
+which voice a speaker has (under Voices) does not. The English and the
+picture briefs can change freely.
 
 ## The draft
 
@@ -65,13 +67,16 @@ youtube: https://youtu.be/…     optional, once it is up
 ## Spellings
 - సీతమ్మ: Seethamma           how a word reads in English letters, where the rules get it wrong
 
+## Voices
+- veerayya: Algenib            optional: a Gemini voice for each speaker whose lines are marked
+
 ## Scene 1
 fx: heat                        one of EFFECTS in scripts/story.mjs
 cam: 1.04 0 0 1.22 -8 4         start scale x% y%, end scale x% y%
 who: veerayya, erramatti-children
 paint: What the picture shows, for the painter.
 alt: The same, shorter, for someone who can't see it.
-te: The Telugu of this scene, one paragraph.
+te: The Telugu of this scene, one paragraph; [veerayya] "…" gives a quote a voice.
 en: The English line.
 ```
 
@@ -93,6 +98,41 @@ en: The English line.
   three children of Erramattipalle are kept already.
 
 ## The narration
+
+### With character voices
+
+Mark a quote with its speaker's id just before it, and give the speaker a
+voice under Voices:
+
+```
+te: … వీరయ్య చిరునవ్వు నవ్వి, [veerayya] "చూస్తూ ఉండండి," అన్నాడు.
+```
+
+The mark is taken out of the Telugu the page shows. `record` then sends
+each scene as one multi-speaker request (Gemini takes 2 to 10 speakers in
+one): the narrator (the draft's `voice`) reads everything unmarked, each
+speaker reads the words inside their quote, and the scenes are joined with
+a second of quiet. A quote with no mark is read by the narrator. A scene
+with no marks still goes as a multi-speaker request, so the narrator sounds
+the same all through the story.
+
+- The multi-speaker request takes **no direction**: the draft's `direction`
+  lines aren't used, and a speaker can't be told how to sound. Choose each
+  voice for who they are (an old man, a child), not for one line.
+- A take much longer than its words (the voice sometimes runs on) is taken
+  again, up to three times.
+- `pnpm story record <id> --scene=3` records scene 3 again and joins it
+  with the other scenes' last takes (`narration-s<n>.wav` in the work
+  folder).
+- Phase 5 tried one voice a line, joined with ffmpeg, as well. It was
+  dropped: short lines came back with the English direction read aloud, a
+  line read twice, or a one-word line ("అన్నాడు") turned into a story of its
+  own, and with no direction at all the speakers couldn't act.
+
+Chillu Kunda is the worked example: Kore narrates, Algenib is Veerayya
+Tata, Leda the children and Orus the villagers.
+
+### One voice
 
 The storyteller's direction comes first ("a warm, unhurried village
 storyteller, like a grandmother telling a tale to children at bedtime"),

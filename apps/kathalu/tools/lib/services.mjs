@@ -54,6 +54,32 @@ export async function speak(prompt, voice) {
     generationConfig: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: voice } } } },
   });
   // Some replies are raw 16-bit PCM (audio/L16); give those a WAV header.
+  return asWav(out);
+}
+
+/**
+ * Speech with several voices, as a WAV: each line read by its speaker
+ * (Gemini multi-speaker TTS, 2 to 10 speakers a request). This model takes no
+ * direction with it, so only the words go in.
+ * @param {{ who: string, text: string }[]} lines @param {Record<string, string>} voices speaker to voice; two at least
+ */
+export async function speakLines(lines, voices) {
+  const out = await gemini(TTS_MODEL, {
+    contents: [{ parts: lines.map((l) => ({ text: l.text, speechMetadata: { speaker: l.who } })) }],
+    generationConfig: {
+      responseModalities: ["AUDIO"],
+      speechConfig: {
+        multiSpeakerVoiceConfig: {
+          speakerVoiceConfigs: Object.entries(voices).map(([speaker, voiceName]) => ({ speaker, voiceConfig: { prebuiltVoiceConfig: { voiceName } } })),
+        },
+      },
+    },
+  });
+  return asWav(out);
+}
+
+/** @param {{ mime: string, bytes: Buffer }} out */
+function asWav(out) {
   if (out.bytes.subarray(0, 4).toString() === "RIFF") return out.bytes;
   const rate = Number(/rate=(\d+)/.exec(out.mime)?.[1] ?? 24000);
   return wav(out.bytes, rate);

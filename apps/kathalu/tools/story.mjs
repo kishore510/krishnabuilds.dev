@@ -26,8 +26,8 @@ import sharp from "sharp";
 
 import { APP_DIR, loadSeries, libraryProblems, loadStories, problems } from "../scripts/story.mjs";
 import { latinFor } from "../scripts/translit.mjs";
-import { draftProblems, loadDraft, parseDraft, teluguHash, template } from "./lib/draft.mjs";
-import { IMAGE_MODEL, paint, speak, transcribe, TTS_MODEL } from "./lib/services.mjs";
+import { castFor, draftProblems, hasVoices, loadDraft, NARRATOR, parseDraft, teluguHash, template } from "./lib/draft.mjs";
+import { IMAGE_MODEL, paint, speak, speakLines, transcribe, TTS_MODEL } from "./lib/services.mjs";
 import { capPieces, compareCues, piecesFromSilences, sentences, timeStory, unLatin } from "./lib/timing.mjs";
 import { buildAss, filterGraph, shortCut } from "./lib/video.mjs";
 
@@ -86,6 +86,8 @@ function readThrough(d) {
   d.scenes.forEach((s, i) => {
     out.push(`Scene ${i + 1}`);
     for (const line of sentences(s.te)) out.push(`  ${line}`, `  ${lat(line)}`, "");
+    for (const l of s.lines) if (l.who !== NARRATOR) out.push(`  [${l.who}: ${d.voices[l.who] ?? "no voice"}] ${l.text}`);
+    if (s.speakers.length) out.push("");
     out.push(`  ${s.en}`, "");
   });
   out.push(`Moral: ${d.moral}`, `       ${lat(d.moral)}`);
@@ -187,6 +189,7 @@ async function cmdKeep() {
 async function cmdRecord() {
   const d = loadDraft(draftPath(id));
   needApproval(d);
+  if (hasVoices(d)) return recordVoices(d);
   const parts = Number((rest.find((a) => a.startsWith("--parts=")) ?? "--parts=1").split("=")[1]);
   const dir = work(id);
   // Long stories in parts, cut at the scene break nearest an even share.
@@ -216,6 +219,47 @@ async function cmdRecord() {
     const chain = wavs.map((_, i) => `[${i}:a]aresample=44100${i < wavs.length - 1 ? ",apad=pad_dur=0.6" : ""}[a${i}]`).join(";");
     ffmpeg([...inputs, "-filter_complex", `${chain};${wavs.map((_, i) => `[a${i}]`).join("")}concat=n=${wavs.length}:v=0:a=1[out]`, "-map", "[out]", "-ac", "1", "-b:a", "96k", mp3]);
   }
+  say(`${mp3}: ${seconds(mp3).toFixed(1)} s. Listen to the end, then: pnpm story time ${id}`);
+}
+
+/**
+ * A story with character voices: each scene in one request, every line read
+ * by its speaker, then the scenes joined with a second of quiet. A take much
+ * longer than its words is taken again (the voice sometimes runs on).
+ * --scene=3 records scene 3 again and joins it with the others' last takes.
+ * @param {Draft} d
+ */
+async function recordVoices(d) {
+  const dir = work(id);
+  mkdirSync(dir, { recursive: true });
+  const only = rest.find((a) => a.startsWith("--scene="))?.split("=")[1];
+  const wavs = d.scenes.map((_, i) => `${dir}narration-s${i + 1}.wav`);
+  for (const [i, scene] of d.scenes.entries()) {
+    if (only && Number(only) !== i + 1) continue;
+    const { lines, voices } = castFor(d, scene);
+    const limit = scene.te.length * 0.15 + 2;
+    const cast = Object.entries(voices).filter(([w]) => w === NARRATOR || scene.speakers.includes(w)).map(([w, v]) => `${w} ${v}`).join(", ");
+    for (let take = 1; ; take++) {
+      say(`Scene ${i + 1}${take > 1 ? `, take ${take}` : ""} (${TTS_MODEL}: ${cast})…`);
+      keepOld(wavs[i]);
+      writeFileSync(wavs[i], await speakLines(lines, voices));
+      const secs = seconds(wavs[i]);
+      if (secs <= limit) break;
+      if (take >= 3) {
+        say(`  ${secs.toFixed(1)} s is long for its words; listen to it closely.`);
+        break;
+      }
+      say(`  ${secs.toFixed(1)} s is long for its words (${limit.toFixed(1)} s at most); taking it again.`);
+    }
+  }
+  const missing = wavs.filter((w) => !existsSync(w));
+  if (missing.length) throw new Error(`No take yet for ${missing.join(", ")}: pnpm story record ${id}`);
+  const mp3 = `${dir}narration.mp3`;
+  keepOld(mp3);
+  // Each scene's own quiet at either end is trimmed, so every gap is the same.
+  const trim = "silenceremove=start_periods=1:start_threshold=-50dB,areverse,silenceremove=start_periods=1:start_threshold=-50dB,areverse";
+  const chain = wavs.map((_, i) => `[${i}:a]aresample=44100,${trim}${i < wavs.length - 1 ? ",apad=pad_dur=1" : ""}[a${i}]`).join(";");
+  ffmpeg([...wavs.flatMap((w) => ["-i", w]), "-filter_complex", `${chain};${wavs.map((_, i) => `[a${i}]`).join("")}concat=n=${wavs.length}:v=0:a=1[out]`, "-map", "[out]", "-ac", "1", "-b:a", "96k", mp3]);
   say(`${mp3}: ${seconds(mp3).toFixed(1)} s. Listen to the end, then: pnpm story time ${id}`);
 }
 
@@ -273,6 +317,15 @@ async function cmdTime() {
 /** JSON as the stories have it: two-space indents, short arrays on one line. @param {unknown} value */
 const storyJson = (value) => `${JSON.stringify(value, null, 2).replace(/\[\s+([^[\]{}]*?)\s+\]/g, (_, inner) => `[${inner.replace(/\s*\n\s*/g, " ")}]`)}\n`;
 
+/** Who tells the story, for the page. @param {Draft} d */
+function credit(d) {
+  const others = [...new Set(d.scenes.flatMap((s) => s.speakers).map((w) => d.voices[w]))].filter((v) => v !== d.voice);
+  if (!others.length) return `Told in Telugu by a computer-made voice (Google Gemini, voice “${d.voice}”).`;
+  const q = others.map((v) => `“${v}”`);
+  const list = q.length === 1 ? q[0] : `${q.slice(0, -1).join(", ")} and ${q.at(-1)}`;
+  return `Told in Telugu by computer-made voices (Google Gemini: “${d.voice}” tells the story; ${list} speak${q.length === 1 ? "s" : ""} for the people in it).`;
+}
+
 async function cmdAssemble() {
   const d = loadDraft(draftPath(id));
   needApproval(d);
@@ -294,7 +347,6 @@ async function cmdAssemble() {
   const rec = `${work(id)}narration.mp3`;
   if (timing.audio === rec) copyFileSync(rec, `${dir}narration.mp3`);
   else if (timing.audio !== `${dir}narration.mp3`) copyFileSync(timing.audio, `${dir}narration.mp3`);
-  const voice = d.voice;
 
   /** @type {Story} */
   const story = {
@@ -314,7 +366,7 @@ async function cmdAssemble() {
     narration: {
       file: "narration.mp3",
       seconds: timing.seconds,
-      credit: old?.narration.credit && old.narration.seconds === timing.seconds ? old.narration.credit : `Told in Telugu by a computer-made voice (Google Gemini, voice “${voice}”).`,
+      credit: old?.narration.credit && old.narration.seconds === timing.seconds ? old.narration.credit : credit(d),
     },
     // Lightning is set by hand after timing; a remake keeps the old times.
     ...(old?.lightning ? { lightning: old.lightning } : {}),
