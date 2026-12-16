@@ -241,10 +241,11 @@ ${next[0] ? `<a class="k-next" id="k-next" href="/${next[0].id}/" hidden>Next: <
 <div class="k-dots" id="k-dots"></div>
 <span id="k-time"></span>
 </div>
-<div class="k-bed" role="group" aria-label="Bedtime">
+<div class="k-bed" role="group" aria-label="Listening">
 <button id="k-listen" type="button">☾ Listen only</button>
 <button id="k-auto" type="button" aria-pressed="false">Then another</button>
 <button id="k-sleep" type="button" aria-pressed="false">Sleep: off</button>
+<button id="k-share" type="button">Share</button>
 </div>
 <div class="k-bed k-words" id="k-words" role="group" aria-label="Words">
 <button type="button" data-words="te" aria-pressed="true"><span lang="te">తెలుగు</span></button>
@@ -253,7 +254,7 @@ ${next[0] ? `<a class="k-next" id="k-next" href="/${next[0].id}/" hidden>Next: <
 </div>
 </div></div>
 ${next.length ? `<section class="k-more">${shelfHead("ఇంకో కథ", "Play another")}${row(next)}</section>` : ""}
-<p class="k-tags">${story.themes.map((t) => `<a href="/themes/${t}/">${esc(themeById.get(t)?.titleEn ?? t)}</a>`).join("")}${story.youtube ? `<a href="${esc(story.youtube)}" rel="noopener">▶ Watch on YouTube</a>` : ""}<button class="k-share" id="k-share" type="button">Share this story</button></p>
+<p class="k-tags">${story.themes.map((t) => `<a href="/themes/${t}/">${esc(themeById.get(t)?.titleEn ?? t)}</a>`).join("")}${story.youtube ? `<a href="${esc(story.youtube)}" rel="noopener">▶ Watch on YouTube</a>` : ""}</p>
 <section class="k-text">
 <h2 lang="te">కథ · The story</h2>
 <p>Read along in Telugu, in English letters or in English: the words buttons above choose. Tap a picture to hear that scene.</p>

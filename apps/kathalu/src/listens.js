@@ -1,13 +1,13 @@
 // Listen counts, inlined by scripts/build.mjs into every page with story
 // cards or a player; the API is worker/index.js. Any element with
-// data-listens="<story id>" shows that story's count once it reaches SHOW,
-// so a new story never looks lonely. The player calls count() on the first
+// data-listens="<story id>" shows that story's count once it reaches SHOW
+// (from the first listen; raise it to hide small counts). The player calls count() on the first
 // play of a story and fill() after "Then another" swaps a page in. If the
 // API can't be reached (a local preview, an outage) nothing is shown.
 {
-  const SHOW = 10;
+  const SHOW = 1;
   let counts = null;
-  const words = (n) => `${n.toLocaleString("en-GB")} listens`;
+  const words = (n) => `${n.toLocaleString("en-GB")} ${n === 1 ? "listen" : "listens"}`;
   function fill(root = document) {
     if (!counts) return;
     for (const el of root.querySelectorAll("[data-listens]")) {

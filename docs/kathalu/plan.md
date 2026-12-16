@@ -306,7 +306,7 @@ the URL to try.
   English-letter spellings and the Telugu theme names, and Chillu Kunda's
   new voices.
 - **From Phase 6**: listens are counted by Kathalu's Worker in KV (see
-  `apps/kathalu/CLAUDE.md`, Finding listeners), shown from 10 listens. The
+  `apps/kathalu/CLAUDE.md`, Finding listeners), shown from the first listen. The
   contact and the WhatsApp Channel are both parked (see "Later, not in this
   plan"); leave `contact` and `whatsapp` in `apps/kathalu/scripts/site.mjs`
   empty until then. The feed is `/feed.xml`; its episode guid is the story
