@@ -273,4 +273,4 @@ the URL to try.
 | --- | --- | --- | --- | --- |
 | Plan | 2026-12-13 | #272 | (none) | (no build) |
 | Plan: paywall and experience notes | 2026-12-13 | #273 | (none) | (no build) |
-| 1a: a home page that scales | 2026-12-16 | (this PR) | 0.6.0 | https://kathalu.krishnabuilds.dev |
+| 1a: a home page that scales | 2026-12-16 | #274 | 0.6.0 | https://kathalu.krishnabuilds.dev |
