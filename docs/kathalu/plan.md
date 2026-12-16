@@ -306,4 +306,4 @@ the URL to try.
 | 2: bedtime listening | 2026-12-16 | #275 | 0.7.0 | https://kathalu.krishnabuilds.dev/chillu-kunda/ |
 | 3: Telugu in English letters | 2026-12-16 | #276 | 0.8.0 | https://kathalu.krishnabuilds.dev/isuka-goollu/ |
 | 4: a repeatable story pipeline | 2026-12-16 | #277 | 0.9.0 | (tools only) https://kathalu.krishnabuilds.dev/chillu-kunda/ |
-| 6: finding listeners | 2026-12-16 | (this PR) | 0.10.0 | https://kathalu.krishnabuilds.dev/about/ |
+| 6: finding listeners | 2026-12-16 | #278 | 0.10.0 | https://kathalu.krishnabuilds.dev/about/ |
