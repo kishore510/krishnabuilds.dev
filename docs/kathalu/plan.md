@@ -89,7 +89,7 @@ Worth doing once there are about 20 stories; until then the rows are enough.
   "tenali" and "తెనాలి" find the same stories.
 - A search button on the home page that opens it.
 
-### Phase 2: bedtime listening
+### Phase 2: bedtime listening (done)
 
 - **Lock screen and headphone controls** (Media Session API): title, the
   story's picture as artwork, play, pause and skip between scenes.
@@ -251,9 +251,19 @@ the URL to try.
 
 ## Notes for the next phase
 
-- Phase 1a is done. The next phase is Phase 2 (bedtime listening); Phase 1b
-  (the All stories page and search) waits until there are about 20 stories,
-  and can be taken whenever that is.
+- Phases 1a and 2 are done. The next phase is Phase 3 (Telugu in English
+  letters); Phase 1b (the All stories page and search) waits until there are
+  about 20 stories, and can be taken whenever that is.
+- **Phase 2 still needs a real-phone check by the owner**: iOS Safari and
+  Android Chrome, screen locked, headphones in. Check that the lock screen
+  shows the picture and title, that the buttons pause and skip scenes, that
+  "Then another" moves to the next story while locked, and that the sleep
+  timer stops it (no fade on iPhone, by design). Playwright covered the rest.
+- Phase 3's caption choice is another `localStorage` setting like
+  `kathalu:autonext`; put its buttons in the `.k-bed` row or next to the
+  caption. The swap in `src/player.js` replaces `main`, so new controls in
+  the page are rebound by `mount()`; state that must survive a swap lives
+  outside `mount()`.
 - How the library is arranged lives in `scripts/library.mjs`
   (`themeShelves`, `seriesShelves`, `playNext`, `minutes`), with tests in
   `test/library.test.js`. Phase 2's "play the next one" should use
@@ -264,8 +274,6 @@ the URL to try.
   yet; a series has no page or cover until its first story names it.
 - The theme names in Telugu (`THEMES` in `scripts/story.mjs`) want the
   owner's check.
-- "Carry on where you stopped" (Phase 2) could add a "Carry on" row at the
-  top of the home page, from the same `localStorage` entry.
 
 ## Progress
 
@@ -274,3 +282,4 @@ the URL to try.
 | Plan | 2026-12-13 | #272 | (none) | (no build) |
 | Plan: paywall and experience notes | 2026-12-13 | #273 | (none) | (no build) |
 | 1a: a home page that scales | 2026-12-16 | #274 | 0.6.0 | https://kathalu.krishnabuilds.dev |
+| 2: bedtime listening | 2026-12-16 | #275 | 0.7.0 | https://kathalu.krishnabuilds.dev/chillu-kunda/ |

@@ -6,7 +6,7 @@ Telugu village tales, told aloud, with painted pictures that move, at `kathalu.k
 
 ## What this is
 
-A static site with a small Node build step, served by a Worker with static assets only (no Worker code). Each story page inlines the shared tokens CSS, `src/kathalu.css`, the `kb-theme` pre-paint script (`src/prepaint.js`; `test/prepaint.test.js` fails if it drifts from `packages/ui`), the story's data and the player. It loads only its own pictures, its narration and the self-hosted fonts: nothing from other sites, no analytics, nothing stored.
+A static site with a small Node build step, served by a Worker with static assets only (no Worker code). Each story page inlines the shared tokens CSS, `src/kathalu.css`, the `kb-theme` pre-paint script (`src/prepaint.js`; `test/prepaint.test.js` fails if it drifts from `packages/ui`), the story's data and the player. It loads only its own pictures, its narration and the self-hosted fonts: nothing from other sites, no analytics, no cookies. What it remembers stays in `localStorage` on the device (`kathalu:resume`, where you stopped; `kathalu:autonext`, the "Then another" switch), and the footer says so.
 
 The look is an old Telugu story magazine: a vermilion page, a turmeric frame round each picture, warm paper for the words. The same in light and dark, except the paper, which dims.
 
@@ -23,9 +23,10 @@ stories/<id>/narration.mp3  the whole story, one recording
 series/<id>.json            a series: Telugu and English names and a one-line blurb
 src/page.html               the shell every page is rendered into
 src/player.js               the story player (inlined)
+src/home.js                 the home page's "Carry on" link (inlined)
 src/kathalu.css             page styles
 scripts/story.mjs           loads stories and series and checks them, and the THEMES list; test/story.test.js
-scripts/library.mjs         theme and series shelves, what to play next; test/library.test.js
+scripts/library.mjs         theme and series shelves, what to play next and the play order; test/library.test.js
 scripts/build.mjs           the build: story, home, theme and series pages, card pictures, fonts, 404, sitemap, SEO tags
 public/                     favicon and og.jpg (the link-preview image)
 ```
@@ -37,6 +38,14 @@ public/                     favicon and og.jpg (the link-preview image)
 - **Captions** are `[start, end, text]` in seconds, one sentence each, from the recording: cut at its pauses and each piece transcribed (Sarvam `saarika`, at most 30 s a request), or a forced alignment where one is to hand. Audio tags such as `[whispering]` are left out.
 - **Lightning** flashes at the times in `lightning`.
 - **Reduced motion** turns off the camera and the weather; the pictures still change.
+
+## Bedtime
+
+- **Lock screen** (Media Session): title, `art.jpg` (a 512x512 crop of `s1.jpg`, made at build time), play, pause, previous and next scene, seek.
+- **Listen only** puts a black layer over the page and stops drawing; the audio plays on.
+- **Then another** swaps the next story's page into this one (`header`, `main` and `footer` from a fetched copy, `pushState` to its URL) and plays it on the same `<audio>`: a new page could not start playing by itself, least of all with the screen locked. The order is `playOrder` in `scripts/library.mjs` (what "Next" shows, then the rest, newest first), skipping stories already played in the sitting. With the screen locked it starts at once; otherwise after a six-second countdown. Keep `k-data` inside `<main>` so it is swapped with the page.
+- **Sleep timer** is a wall-clock deadline checked on `timeupdate`, which keeps firing with the screen locked. It fades `audio.volume`, which iOS ignores. Web Audio would fade on iOS too but is cut off in the background there, so it is not used.
+- **Carry on** saves the time every 5 s and on pause; it is offered for 30 days.
 
 ## Making a story
 

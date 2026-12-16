@@ -49,3 +49,15 @@ export function playNext(story, stories) {
   const second = others.find((s) => s !== first);
   return /** @type {Story[]} */ ([first, second].filter(Boolean));
 }
+
+/**
+ * Every other story, in the order "And then another" plays them after this
+ * one: what playNext offers first, then the rest of the library, newest
+ * first. The player skips any already played in this sitting, so a long
+ * listen goes through the library once and then stops.
+ * @param {Story} story @param {Story[]} stories newest first
+ */
+export function playOrder(story, stories) {
+  const first = playNext(story, stories);
+  return [...first, ...stories.filter((s) => s.id !== story.id && !first.includes(s))];
+}
