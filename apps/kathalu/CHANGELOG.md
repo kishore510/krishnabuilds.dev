@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.12.1 (2026-12-16): Share and listens where you can see them
+
+- **Share** is now in the row of buttons right under the player, next to "Listen only", instead of at the foot of the page among the theme tags.
+- **Listen counts** show from a story's first listen ("1 listen", "4 listens"), on its cards and its title card, not only from ten.
+
 ## 0.12.0 (2026-12-16): the sixth story, and the first Panchatantra
 
 - Paamu Veepupai Ooregina Kappalu (The Frogs Who Rode the Snake), Panchatantra part 1: the teacher Vishnusharma tells three bored princes of the old crow Sthirajivi, who won the crows' war against the owls by bearing shame, and Sthirajivi tells his king of the old snake who gave the frog king rides round the pond until no frogs were left. Sixteen painted scenes and a 5⅓-minute narration in Telugu: Kore tells it, with voices for Vishnusharma, the youngest prince, the two crows, the snake, the frog king and the little frog.
