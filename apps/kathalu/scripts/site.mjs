@@ -7,7 +7,8 @@ export const SITE = {
   // The WhatsApp Channel's invite link, https://whatsapp.com/channel/…
   whatsapp: "",
   // How to get in touch, shown on the About page: an email address or an
-  // https:// link. Empty: the About page says nothing about it.
+  // https:// link. Empty: the About page says a way to send a story idea is
+  // coming soon. Parked on the plan's backlog.
   contact: "",
 };
 

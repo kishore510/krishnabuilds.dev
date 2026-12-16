@@ -175,6 +175,18 @@ has "Most read". The counts are fetched in the page, so the shelf is filled
 in the browser, with the newest stories as the fallback when the API can't
 be reached.
 
+### A contact, and sending a story idea (parked)
+
+Parked by the owner on 2026-12-16. Until then the About page's "Get in
+touch" says a way to send a story idea is coming soon. When it comes back:
+put an email address or a https:// link in `contact` in
+`apps/kathalu/scripts/site.mjs`, and the About page shows it in place of
+the note. An email also adds `itunes:owner` to the podcast feed, which
+Apple Podcasts and Spotify need before they list it. It is public (in the
+repo, the page and the feed), so use an address made for Kathalu. A form
+for story ideas would need somewhere to keep what people send, which is
+personal data: decide that with the paywall plan, not before.
+
 ### A WhatsApp Channel (parked)
 
 Parked by the owner on 2026-12-16: not worth running until the library has
@@ -275,11 +287,10 @@ the URL to try.
   stories; Phase 1b waits for about 20 stories.
 - **From Phase 6**: listens are counted by Kathalu's Worker in KV (see
   `apps/kathalu/CLAUDE.md`, Finding listeners), shown from 10 listens.
-  Cloudflare Web Analytics was dropped for them. One setting in
-  `apps/kathalu/scripts/site.mjs` waits on the owner: a contact (an email
-  also lets Apple and Spotify list the podcast), a one-line change and a
-  release. The WhatsApp Channel is parked (see "Later, not in this plan");
-  leave `whatsapp` empty until then. The feed is `/feed.xml`; its episode guid is the story URL.
+  Cloudflare Web Analytics was dropped for them. The contact and the
+  WhatsApp Channel are both parked (see "Later, not in this plan"); leave
+  `contact` and `whatsapp` in `apps/kathalu/scripts/site.mjs` empty until
+  then. The feed is `/feed.xml`; its episode guid is the story URL.
   When Phase 5 re-records Chillu Kunda (or the others), the feed picks up
   the new file with nothing else to do.
 - **The pipeline** is `pnpm story <step> <id>` in `apps/kathalu`

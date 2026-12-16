@@ -5,7 +5,7 @@
 - **Link previews per story**: share a story on WhatsApp (or anywhere else) and the preview shows that story's own picture and summary, not the same picture for every story. Theme and series pages show their newest story's picture.
 - **Share this story**: a button under each player opens the phone's share sheet, or copies the link where there isn't one.
 - **A podcast feed**: every story's narration as an episode, newest first, at `kathalu.krishnabuilds.dev/feed.xml`, so a podcast app brings each new story as it comes out. The home page and every footer link to it.
-- **About Kathalu**: a page on who makes it, how a story is made (written with an AI assistant and read by a person, a computer-made voice, AI pictures, the motion drawn by the page), and what the site keeps.
+- **About Kathalu**: a page on who makes it, how a story is made (written with an AI assistant and read by a person, a computer-made voice, AI pictures, the motion drawn by the page), and what the site keeps. A way to send a story idea is coming soon.
 - **Listen counts**: each story counts how many times it is played (not just opened). The count shows on its cards, the newest-story box and the story's title card once it reaches 10 listens, ready for a "most loved" shelf later. Nothing about who listened is kept, and the footer and About page say so.
 
 ## 0.9.0 (2026-12-16): a story pipeline

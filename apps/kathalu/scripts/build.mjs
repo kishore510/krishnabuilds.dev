@@ -293,7 +293,8 @@ const ABOUT = {
 <p>No accounts, no cookies, no ads. Where you stopped and your choices (bedtime, words) are kept in your browser, on your device only. Kathalu counts how many times each story is played, so the stories people love can be found: a number per story, and nothing about who played it.</p>
 <h2>A new story every week</h2>
 <p>Follow along ${SITE.whatsapp ? `on the <a href="${esc(SITE.whatsapp)}" rel="noopener">WhatsApp channel</a>, or ` : ""}in a podcast app, with this link: <span class="k-url">${ORIGIN}/feed.xml</span></p>
-${contact ? `<h2>Get in touch</h2>\n<p>A story you would like told, a word read wrong, or anything else: ${contact}.</p>` : ""}`,
+<h2>Get in touch</h2>
+${contact ? `<p>A story you would like told, a word read wrong, or anything else: ${contact}.</p>` : `<p>A way to send us a story you would like told is coming soon.</p>`}`,
 };
 const newest = all[0];
 // "A new story every week": the ways to hear of the next one.
