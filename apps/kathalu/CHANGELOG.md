@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.14.0 (2026-12-16): the eighth story, back to the village
+
+- Kobbarikaayala Lekka (The Coconut Count): in Pachalanka, a green island village of coconut groves and canals in the Godavari, nobody has ever learned to count, and a smooth-talking trader buys the harvest with a sing-song count, two coconuts to every number, until nine-year-old Seethalu, fresh from the new school under the neem tree, drops one tamarind seed in her lap for every coconut. Twelve painted scenes and a 4½-minute narration in Telugu: Kore tells it, with voices for Seethalu, her grandfather Appanna Tata, Kotayya Shetti, Rao Mastaru and the villagers.
+- An original village tale, told the new way: every voiced line plays in one piece, with any "how it was said" before it.
+
 ## 0.13.1 (2026-12-16): Panchatantra 2 on YouTube
 
 - Why the Crows and the Owls Became Enemies links to its video on YouTube ("▶ Watch on YouTube" on its page and its card), the first story with moving pictures: each painting animated, with the narration and captions as on the page.
