@@ -166,6 +166,16 @@ environment (`GEMINI_API_KEY`; Sarvam through its own key).
 
 ## Later, not in this plan
 
+### A WhatsApp Channel (parked)
+
+Parked by the owner on 2026-12-16: not worth running until the library has
+a good number of stories. When it comes back: the owner makes the channel
+(WhatsApp, Updates, New channel) and puts its link in `whatsapp` in
+`apps/kathalu/scripts/site.mjs`. The build already adds a "Follow on
+WhatsApp" link to the home page, the About page and every footer once it is
+set, so it is a one-line change and a release. Each week's post is the new
+story's link, which shows its own picture from the link preview.
+
 ### A paywall
 
 Decide only after about two months of weekly stories and the visit counts
@@ -254,13 +264,14 @@ the URL to try.
 - Phases 1a, 2, 3, 4 and 6 are done (the owner chose 6 before 5). The
   next phase is Phase 5 (multi-voice narration), the last before new
   stories; Phase 1b waits for about 20 stories.
-- **From Phase 6**: three settings in `apps/kathalu/scripts/site.mjs` wait
+- **From Phase 6**: two settings in `apps/kathalu/scripts/site.mjs` wait
   on the owner: the Cloudflare Web Analytics token (dashboard, Web
   Analytics, add `kathalu.krishnabuilds.dev`, take the token from the JS
   snippet; if it offers automatic setup, choose the snippet, or visits are
-  counted twice), the WhatsApp Channel link, and a contact (an email also
-  lets Apple and Spotify list the podcast). Each is a one-line change and
-  a release. The feed is `/feed.xml`; its episode guid is the story URL.
+  counted twice) and a contact (an email also lets Apple and Spotify list
+  the podcast). Each is a one-line change and a release. The WhatsApp
+  Channel is parked (see "Later, not in this plan"); leave `whatsapp`
+  empty until then. The feed is `/feed.xml`; its episode guid is the story URL.
   When Phase 5 re-records Chillu Kunda (or the others), the feed picks up
   the new file with nothing else to do.
 - **The pipeline** is `pnpm story <step> <id>` in `apps/kathalu`
