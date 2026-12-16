@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 
 import { APP_DIR } from "../scripts/story.mjs";
 import { latinFor } from "../scripts/translit.mjs";
-import { castFor, draftProblems, hasVoices, NARRATOR, parseDraft, splitSpeakers, teluguHash, template } from "../tools/lib/draft.mjs";
+import { castFor, draftProblems, hasVoices, speechTagWarnings, NARRATOR, parseDraft, splitSpeakers, teluguHash, template } from "../tools/lib/draft.mjs";
 import { capPieces, compareCues, piecesFromSilences, sentences, timeStory, unLatin } from "../tools/lib/timing.mjs";
 import { assTime, buildAss, camExpr, filterGraph, sceneFrames, shortCut } from "../tools/lib/video.mjs";
 
@@ -48,6 +48,15 @@ describe("draft.md", () => {
     expect(found).toMatch(/scene 1: fx/);
     expect(found).toMatch(/scene 2: who names "ravana"/);
     expect(found).toMatch(/scene 3: te has English letters/);
+  });
+
+  it("flags a speech tag after a voiced quote, and not one before it", () => {
+    const d = parseDraft(read("stories/paamu-veepu/draft.md"));
+    expect(speechTagWarnings(d)).toEqual([]);
+    const split = parseDraft(read("stories/paamu-veepu/draft.md").replace("చెబుతాను. కానీ", 'చెబుతాను," అన్నాడు. [vishnusharma] "కానీ'));
+    expect(speechTagWarnings(split)).toEqual([`scene 2: "అన్నాడు" after vishnusharma's quote: say it before the quote, or leave it out`]);
+    const old = speechTagWarnings(parseDraft(read("stories/chillu-kunda/draft.md"))).join("\n");
+    expect(old).toMatch(/scene 3: "అని పిల్లలు పకపకా నవ్వారు"/);
   });
 
   it("the owner's read covers the Telugu, and only the Telugu", () => {

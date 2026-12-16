@@ -20,7 +20,7 @@
 //   paint: what the picture shows, for the painter
 //   alt: the picture's alt text
 //   te: the Telugu; a speaker's id just before a quote gives it their voice:
-//       [veerayya] "చూస్తూ ఉండండి," అన్నాడు.
+//       వీరయ్య ఇలా అన్నాడు: [veerayya] "చూస్తూ ఉండండి."
 //   en: the English line
 
 import { createHash } from "node:crypto";
@@ -209,6 +209,36 @@ export function draftProblems(d) {
     else if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(who)) out.push(`voices: "${who}" should be an id: lower case words joined by -`);
     if (!/^[A-Z][a-z]+$/.test(voice)) out.push(`voices: "${who}" needs a Gemini voice name, such as Algenib`);
   }
+  return out;
+}
+
+// Words that say who spoke: "అన్నాడు", "అని అడిగింది" and the like.
+const SAID = /(అన్నాడు|అంది|అన్నది|అన్నారు|అడిగాడు|అడిగింది|అడిగారు|అనుకుంది|అనుకున్నాడు|అనుకున్నారు)$/;
+
+/**
+ * Speech tags after a voiced quote ("…," అన్నాడు, "…"). With character
+ * voices the voice already says who speaks, and a tag after the quote breaks
+ * it into character, narrator, character: say the tag before the quote and
+ * keep the quote in one piece, or leave the tag out. Warnings, not problems:
+ * the owner decides, and older stories have some.
+ * @param {Draft} d
+ */
+export function speechTagWarnings(d) {
+  /** @type {string[]} */
+  const out = [];
+  d.scenes.forEach((s, i) => {
+    s.lines.forEach((l, j) => {
+      const before = s.lines[j - 1];
+      if (l.who !== NARRATOR || !before || before.who === NARRATOR) return;
+      const first = l.text.split(/[.,!?;:]/)[0].trim();
+      const words = first.split(/\s+/).filter(Boolean);
+      // A tag that leads into the next speaker's quote is said before it: fine.
+      const after = s.lines[j + 1];
+      if (after && after.who !== before.who && /[,:]$/.test(l.text.trim()) && l.text.trim().slice(0, -1).trim() === first) return;
+      if (words[0] === "అని" || (words.length <= 4 && words.some((w) => SAID.test(w))))
+        out.push(`scene ${i + 1}: "${first}" after ${before.who}'s quote: say it before the quote, or leave it out`);
+    });
+  });
   return out;
 }
 

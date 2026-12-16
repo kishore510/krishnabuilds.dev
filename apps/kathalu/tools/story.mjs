@@ -26,7 +26,7 @@ import sharp from "sharp";
 
 import { APP_DIR, loadSeries, libraryProblems, loadStories, problems } from "../scripts/story.mjs";
 import { latinFor } from "../scripts/translit.mjs";
-import { castFor, draftProblems, hasVoices, loadDraft, NARRATOR, parseDraft, teluguHash, template } from "./lib/draft.mjs";
+import { castFor, draftProblems, hasVoices, speechTagWarnings, loadDraft, NARRATOR, parseDraft, teluguHash, template } from "./lib/draft.mjs";
 import { IMAGE_MODEL, paint, speak, speakLines, transcribe, TTS_MODEL } from "./lib/services.mjs";
 import { capPieces, compareCues, piecesFromSilences, sentences, timeStory, unLatin } from "./lib/timing.mjs";
 import { buildAss, filterGraph, shortCut } from "./lib/video.mjs";
@@ -431,6 +431,8 @@ function cmdCheck() {
   const found = draftProblems(d);
   if (found.length) throw new Error(`${path}:\n${found.join("\n")}`);
   say(readThrough(d));
+  const tags = speechTagWarnings(d);
+  if (tags.length) say(`\nSpeech tags after a voiced quote (see "Speech tags" in docs/kathalu/making-a-story.md):\n${tags.map((t) => `  ${t}`).join("\n")}`);
   const approved = `${work(id)}approved.json`;
   const ok = existsSync(approved) && readJson(approved).hash === teluguHash(d);
   say(`\n${path}: no problems. ${ok ? "The owner has read this Telugu." : "Waiting for the owner to read the Telugu above."}`);
