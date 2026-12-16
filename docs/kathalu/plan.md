@@ -114,7 +114,7 @@ Many children abroad understand Telugu but cannot read it.
   letters underneath, or English.
 - The full story text below the player gets the same choice.
 
-### Phase 4: a repeatable story pipeline
+### Phase 4: a repeatable story pipeline (done)
 
 Today a new story is made by hand in a session. Turn it into scripts so a
 weekly story is quick and the same every time. The scripts live in
@@ -251,30 +251,40 @@ the URL to try.
 
 ## Notes for the next phase
 
-- Phases 1a, 2 and 3 are done. The next phase is Phase 4 (a repeatable
-  story pipeline); Phase 1b (the All stories page and search) waits until
-  there are about 20 stories, and can be taken whenever that is.
-- **The owner's checks still open**: Phase 2 on a real phone (iOS Safari
-  and Android Chrome, screen locked, headphones in: lock-screen picture and
-  title, pause and skip, "Then another" while locked, the sleep timer), and
-  now Phase 3's English letters: read a story or two with "తెలుగు + abc"
-  and say which spellings read wrongly. Fixes go in the rules
-  (`scripts/translit.mjs`, with a test) when they are general, or in the
-  story's `translit` when they are one word. The theme names in Telugu
-  (`THEMES` in `scripts/story.mjs`) still want a look too.
-- The English letters come from `latinFor(story)` in `scripts/translit.mjs`:
-  the story's own `translit` spellings (a key matches the start of a word),
-  then names capitalised where they match a name in the English text or the
-  `place`. Phase 4's **Assemble** step should run it and print the story in
-  English letters for the owner's read-through, next to the Telugu, and
-  Phase 4's draft format can carry the `translit` words with the characters.
-- Phase 4's **Video** step can burn in the English letters as a second
-  caption line from the same `lat` list the page data carries.
-- Phase 1b's search index should include `latinFor(story)(story.title)`, so
-  "chillu" finds చిల్లు కుండ, as the plan asks.
-- The words choice is `kathalu:words` in `localStorage` (`both` or `en`;
-  nothing for Telugu). The default stays Telugu, so nothing changes for
-  those who read it.
+- Phases 1a, 2, 3 and 4 are done. The next phase is Phase 5 (multi-voice
+  narration); Phase 1b waits for about 20 stories.
+- **The pipeline** is `pnpm story <step> <id>` in `apps/kathalu`
+  (`tools/story.mjs`, with `tools/lib/`), written up in
+  `docs/kathalu/making-a-story.md`, with the `kathalu-story` skill. Work in
+  progress lives in `$KATHALU_WORK` (default `~/kathalu-work`), outside
+  the repo. Chillu Kunda's `draft.md` is the worked example.
+- **Phase 5 starts with the test, sent to the owner before anything is
+  built.** Record a scene or two of Chillu Kunda both ways into the work
+  folder: Gemini's multi-speaker TTS (`multiSpeakerVoiceConfig`, two
+  speakers a request, so the narrator plus one character at a time), and
+  one voice a line joined with ffmpeg. `speak()` in `tools/lib/services.mjs`
+  is the one place a voice is called.
+- **Speakers in the draft**: the parser (`tools/lib/draft.mjs`) has no
+  speaker marks yet. A light way: a character's id at the start of a
+  quoted line in `te` (`[veerayya] "చూస్తూ ఉండండి,"`), stripped before the
+  text reaches `story.json` and the captions, and a `voice:` per character
+  under Characters. `teluguHash` should then cover the marks too.
+- **Timing** works on any recording: it only needs the Telugu and the
+  audio. With one voice a line, the line lengths are known before the
+  audio is joined, so captions can come from them instead of transcripts;
+  keep the transcript as the check that every word was read.
+- `record --parts=N` already joins takes with a 0.6 s silence; the joining
+  for one voice a line can follow it.
+- **The owner's checks still open**: Phase 2 on a real phone (lock screen,
+  headphones, "Then another" while locked, the sleep timer), Phase 3's
+  English-letter spellings and the Telugu theme names, and now Phase 4's
+  Chillu Kunda videos (in the PR's notes): upload them, or say what to
+  change, and put the link in the draft's `youtube`.
+- The Sarvam transcriber sometimes writes names in English letters
+  ("Erramattipalle"); `unLatin` in `tools/lib/timing.mjs` puts the story's
+  Telugu back before lining up.
+- Node's `fetch` ignores `HTTPS_PROXY` unless run with `--use-env-proxy`,
+  which `pnpm story` does; a session behind a proxy needs nothing else.
 
 ## Progress
 
@@ -285,3 +295,4 @@ the URL to try.
 | 1a: a home page that scales | 2026-12-16 | #274 | 0.6.0 | https://kathalu.krishnabuilds.dev |
 | 2: bedtime listening | 2026-12-16 | #275 | 0.7.0 | https://kathalu.krishnabuilds.dev/chillu-kunda/ |
 | 3: Telugu in English letters | 2026-12-16 | #276 | 0.8.0 | https://kathalu.krishnabuilds.dev/isuka-goollu/ |
+| 4: a repeatable story pipeline | 2026-12-16 | #277 | 0.9.0 | (tools only) https://kathalu.krishnabuilds.dev/chillu-kunda/ |

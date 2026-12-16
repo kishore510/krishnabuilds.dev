@@ -33,7 +33,7 @@ export default defineConfig(
     languageOptions: { sourceType: "script", globals: browser },
   },
   {
-    files: ["scripts/**/*.mjs", "test/**/*.js"],
-    languageOptions: { globals: { console: "readonly", process: "readonly", URL: "readonly" } },
+    files: ["scripts/**/*.mjs", "tools/**/*.mjs", "test/**/*.js"],
+    languageOptions: { globals: { console: "readonly", process: "readonly", URL: "readonly", fetch: "readonly", FormData: "readonly", Blob: "readonly", Buffer: "readonly" } },
   },
 );

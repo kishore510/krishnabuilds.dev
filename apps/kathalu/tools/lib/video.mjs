@@ -1,0 +1,136 @@
+// @ts-check
+// A story as a video, from the same clock the page plays to: each scene's
+// picture with its camera, the captions in Telugu with English letters under
+// them, and the narration. Two cuts: the whole story at 1920x1080 for
+// YouTube, and a vertical one under a minute for Shorts, with the picture in
+// a turmeric frame on the vermilion page. The weather effects are left out.
+// This module only writes text (the subtitles and the ffmpeg filter graph);
+// tools/story.mjs runs ffmpeg.
+
+export const FPS = 30;
+const RED = "0xb8231a";
+const GOLD = "0xf3b52f";
+export const SITE = "kathalu.krishnabuilds.dev";
+
+/**
+ * The camera of one scene as zoompan expressions, to match the player: an
+ * eased move from [scale, x%, y%] to the next, the shift clamped so no edge
+ * shows. `on` is the frame within the scene.
+ * @param {number[]} cam @param {number} frames
+ */
+export function camExpr(cam, frames) {
+  const [z0, x0, y0, z1, x1, y1] = cam;
+  const k = `(on/${Math.max(1, frames - 1)})`;
+  const ease = `if(lt(${k},0.5),2*${k}*${k},1-pow(2-2*${k},2)/2)`;
+  const z = `(${z0}+${z1 - z0}*${ease})`;
+  const m = `((zoom-1)*50)`;
+  const sx = `max(-${m},min(${m},${x0}+${x1 - x0}*${ease}))`;
+  const sy = `max(-${m},min(${m},${y0}+${y1 - y0}*${ease}))`;
+  // translate(x%) scale(z) about the centre: the window's centre sits x%/z
+  // of the width from the picture's centre, the other way.
+  return {
+    z,
+    x: `iw/2-(${sx})*iw/(100*zoom)-iw/(2*zoom)`,
+    y: `ih/2-(${sy})*ih/(100*zoom)-ih/(2*zoom)`,
+  };
+}
+
+/** Frames per scene, so the cuts land on the scene times without drift. @param {number[]} times @param {number} end */
+export function sceneFrames(times, end) {
+  const at = [...times, end].map((t) => Math.round(t * FPS));
+  return times.map((_, i) => at[i + 1] - at[i]);
+}
+
+/** @param {number} t */
+export function assTime(t) {
+  const cs = Math.max(0, Math.round(t * 100));
+  const h = Math.floor(cs / 360000);
+  const m = Math.floor(cs / 6000) % 60;
+  const s = Math.floor(cs / 100) % 60;
+  return `${h}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}.${String(cs % 100).padStart(2, "0")}`;
+}
+
+/** Text safe inside an ASS event. @param {string} text */
+const assText = (text) => text.replace(/\\/g, "＼").replace(/[{}]/g, "").replace(/\n/g, " ");
+
+/**
+ * The subtitles for one cut.
+ * @param {{ title: string, titleEn: string, titleLat: string, cues: [number, number, string][], lat: string[], end: number }} s
+ * @param {"wide" | "short"} cut
+ */
+export function buildAss(s, cut) {
+  const wide = cut === "wide";
+  const [W, H] = wide ? [1920, 1080] : [1080, 1920];
+  const te = wide ? 64 : 78;
+  const la = wide ? 40 : 52;
+  // Captions: bottom of the picture on the wide cut; under the framed
+  // picture, from the top down, on the short one.
+  const capAlign = wide ? 2 : 8;
+  const capV = wide ? 60 : 1080;
+  const lines = [
+    "[Script Info]",
+    "ScriptType: v4.00+",
+    `PlayResX: ${W}`,
+    `PlayResY: ${H}`,
+    "WrapStyle: 0",
+    "ScaledBorderAndShadow: yes",
+    "",
+    "[V4+ Styles]",
+    "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
+    // On the wide cut the captions sit on the picture, in a dark box.
+    `Style: Cap,Mandali,${te},&H00E0F6FF,&H00FFFFFF,${wide ? "&H50070B3A" : "&H00070B3A"},&H80000000,0,0,0,0,100,100,0,0,${wide ? 3 : 1},${wide ? 14 : 3},0,${capAlign},${wide ? 200 : 70},${wide ? 200 : 70},${capV},1`,
+    `Style: Title,Ramaraja,${wide ? 88 : 96},&H002FB5F3,&H00FFFFFF,&H00070B3A,&H80000000,0,0,0,0,100,100,0,0,1,${wide ? 4 : 0},${wide ? 2 : 0},${wide ? 7 : 8},${wide ? 70 : 60},60,${wide ? 50 : 170},1`,
+    `Style: Site,Alegreya Sans,${wide ? 44 : 52},&H00E0F6FF,&H00FFFFFF,&H00070B3A,&H80000000,0,0,0,0,100,100,0,0,1,${wide ? 3 : 0},0,${wide ? 5 : 2},60,60,${wide ? 0 : 160},1`,
+    "",
+    "[Events]",
+    "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
+  ];
+  const ev = (/** @type {number} */ a, /** @type {number} */ b, /** @type {string} */ style, /** @type {string} */ text) => lines.push(`Dialogue: 0,${assTime(a)},${assTime(b)},${style},,0,0,0,,${text}`);
+  const sub = `{\\fnAlegreya Sans\\fs${wide ? 44 : 50}\\c&H002FB5F3&}`;
+  const titleEnd = wide ? 5 : s.end;
+  ev(0, titleEnd, "Title", `${assText(s.title)}\\N${sub}${assText(s.titleLat)} · ${assText(s.titleEn)}`);
+  // As on the page: a caption shows from just before its sentence until the
+  // next one starts.
+  const tail = s.cues.length ? s.cues[s.cues.length - 1][1] + 1.5 : s.end;
+  s.cues.forEach(([start, , text], i) => {
+    const next = s.cues[i + 1] ? s.cues[i + 1][0] - 0.15 : Math.min(tail, s.end);
+    ev(Math.max(0, start - 0.15), next, "Cap", `${assText(text)}\\N{\\fnAlegreya Sans\\fs${la}\\c&H00A8D8F0&}${assText(s.lat[i] ?? "")}`);
+  });
+  const siteLine = wide ? SITE : `Hear how it ends at\\N${SITE}`;
+  ev(wide ? tail : Math.max(0, s.end - 4), s.end, "Site", siteLine);
+  return `${lines.join("\n")}\n`;
+}
+
+/**
+ * The ffmpeg filter graph for one cut. Inputs 0..n-1 are the scenes'
+ * pictures, input n the narration.
+ * @param {{ scenes: { cam: number[], t: number }[], end: number, ass: string, fonts: string, fadeAt?: number }} s
+ * @param {"wide" | "short"} cut
+ */
+export function filterGraph(s, cut) {
+  const frames = sceneFrames(
+    s.scenes.map((x) => x.t),
+    s.end,
+  );
+  const size = cut === "wide" ? "1920x1080" : "1032x576";
+  const parts = s.scenes.map((scene, i) => {
+    const e = camExpr(scene.cam, frames[i]);
+    // Zooming from a large copy keeps the slow camera from stepping.
+    return `[${i}:v]scale=5504:3072,setsar=1,zoompan=z='${e.z}':x='${e.x}':y='${e.y}':d=${frames[i]}:s=${size}:fps=${FPS}[v${i}]`;
+  });
+  const n = s.scenes.length;
+  const joined = `${s.scenes.map((_, i) => `[v${i}]`).join("")}concat=n=${n}:v=1:a=0`;
+  const frame = cut === "wide" ? "" : `,pad=1056:600:12:12:color=${GOLD},pad=1080:1920:12:440:color=${RED}`;
+  const ass = s.ass.replace(/[\\':]/g, (c) => `\\${c}`);
+  const fonts = s.fonts.replace(/[\\':]/g, (c) => `\\${c}`);
+  const video = `${joined}${frame},ass='${ass}':fontsdir='${fonts}':shaping=complex,format=yuv420p[vout]`;
+  const fade = s.fadeAt !== undefined ? `,afade=t=out:st=${s.fadeAt}:d=1.2` : "";
+  const audio = `[${n}:a]apad${fade},atrim=0:${s.end}[aout]`;
+  return [...parts, video, audio].join(";\n");
+}
+
+/** Where the short cut ends: after the last sentence that is done by `max` seconds. @param {[number, number, string][]} cues @param {number} [max] */
+export function shortCut(cues, max = 54) {
+  const done = cues.filter((c) => c[1] <= max);
+  return done.length ? done[done.length - 1][1] : Math.min(max, cues[0]?.[1] ?? max);
+}

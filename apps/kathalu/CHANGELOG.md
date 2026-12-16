@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.0 (2026-12-16): a story pipeline
+
+- Behind the scenes: a new story is now made with a few commands (`pnpm story …`, in `tools/`), from one draft file to the finished story, so a story a week takes an afternoon. Write the draft, the owner reads the Telugu, paint, record, time the captions, assemble, and make the videos. See `docs/kathalu/making-a-story.md`.
+- The pictures keep the people the same from scene to scene with a character sheet each, and characters can come back in later stories: Veerayya Tata and the three children of Erramattipalle are kept.
+- Each story can be made into a video for YouTube, the pictures moving as on the page with the captions in Telugu and English letters, and a vertical one-minute Short.
+- Chillu Kunda's captions were remade with the new tools as the proof: the same sentences and scene times, the captions on average a hundredth of a second from where they were.
+
 ## 0.8.0 (2026-12-16): Telugu in English letters
 
 - For children (and grown-ups) who understand Telugu but can't read the script: under each player, choose the words: **తెలుగు**, **తెలుగు + abc** (the Telugu with easy English letters under it, "inta koddi neellato panta ela batukutundi"), or **English**. The captions and the full story text below follow the choice, and the page remembers it on this device, from one story to the next.

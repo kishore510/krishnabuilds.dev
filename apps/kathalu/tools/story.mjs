@@ -1,0 +1,405 @@
+#!/usr/bin/env node
+// @ts-check
+// The Kathalu story pipeline. Not part of the build: it calls services, so
+// it reads their keys from the environment. Run from apps/kathalu:
+//
+//   pnpm story new <id>              start a draft in the work folder
+//   pnpm story check <id>            check the draft, and print it for the owner's read
+//   pnpm story approve <id>          record that the owner has read the Telugu (only on their word)
+//   pnpm story paint <id> [what]     character sheets, then scenes, into the work folder
+//   pnpm story keep <id> <who>       keep a character's sheet in characters/, for later stories
+//   pnpm story record <id>           the narration, Gemini TTS, WAV to MP3
+//   pnpm story time <id>             captions and scene times from the recording
+//   pnpm story assemble <id>         write stories/<id>/ from the work folder
+//   pnpm story video <id>            the MP4s for YouTube and Shorts
+//
+// The work folder is $KATHALU_WORK/<id>/ (default ~/kathalu-work/<id>/),
+// outside the repo: drafts in progress, every painting and take, transcripts.
+// See docs/kathalu/making-a-story.md.
+
+import { execFileSync, spawnSync } from "node:child_process";
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import { homedir } from "node:os";
+
+import sharp from "sharp";
+
+import { APP_DIR, loadSeries, libraryProblems, loadStories, problems } from "../scripts/story.mjs";
+import { latinFor } from "../scripts/translit.mjs";
+import { draftProblems, loadDraft, parseDraft, teluguHash, template } from "./lib/draft.mjs";
+import { IMAGE_MODEL, paint, speak, transcribe, TTS_MODEL } from "./lib/services.mjs";
+import { capPieces, compareCues, piecesFromSilences, sentences, timeStory, unLatin } from "./lib/timing.mjs";
+import { buildAss, filterGraph, shortCut } from "./lib/video.mjs";
+
+const require = createRequire(import.meta.url);
+const WORK = `${process.env.KATHALU_WORK ?? `${homedir()}/kathalu-work`}/`;
+// The look every story is painted in, unless its draft names another picture.
+const HOUSE_STYLE = "stories/chillu-kunda/img/s1.jpg";
+const DIRECTION =
+  "Read this Telugu story aloud as a warm, unhurried village storyteller, like a grandmother telling a tale to children at bedtime, in natural spoken Telugu. Leave a small pause between sentences and a longer one between paragraphs.";
+const SIZE = { w: 1376, h: 768 };
+
+/** @typedef {import("./lib/draft.mjs").Draft} Draft */
+/** @typedef {import("../scripts/story.mjs").Story} Story */
+
+const [, , cmd, id, ...rest] = process.argv;
+const work = (/** @type {string} */ sid) => `${WORK}${sid}/`;
+const storyDir = (/** @type {string} */ sid) => `${APP_DIR}stories/${sid}/`;
+const say = (/** @type {string} */ text) => console.log(text);
+
+/** The draft: in the work folder while it is made, then kept with the story. @param {string} sid */
+function draftPath(sid) {
+  const inWork = `${work(sid)}draft.md`;
+  return existsSync(inWork) || !existsSync(`${storyDir(sid)}draft.md`) ? inWork : `${storyDir(sid)}draft.md`;
+}
+
+/** @param {string} path */
+const readJson = (path) => JSON.parse(readFileSync(path, "utf8"));
+
+/** Moves an older file out of the way into takes/, so nothing is lost. @param {string} path */
+function keepOld(path) {
+  if (!existsSync(path)) return;
+  const dir = `${path.slice(0, path.lastIndexOf("/") + 1)}takes/`;
+  mkdirSync(dir, { recursive: true });
+  const name = path.slice(path.lastIndexOf("/") + 1);
+  const n = readdirSync(dir).filter((f) => f.endsWith(name)).length + 1;
+  renameSync(path, `${dir}${n}-${name}`);
+}
+
+/** @param {string[]} args */
+function ffmpeg(args) {
+  const r = spawnSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", ...args], { encoding: "utf8", maxBuffer: 1 << 26 });
+  if (r.status !== 0) throw new Error(`ffmpeg failed: ${r.stderr.slice(-800)}`);
+  return r;
+}
+
+/** @param {string} path */
+const seconds = (path) => Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path], { encoding: "utf8" }).trim());
+
+/** A Story-shaped object for the transliterator. @param {Draft} d @returns {Story} */
+const asStory = (d) => /** @type {Story} */ (/** @type {unknown} */ ({ place: d.place, translit: d.translit, scenes: d.scenes }));
+
+/** The story for the owner's read: Telugu, English letters, English, scene by scene. @param {Draft} d */
+function readThrough(d) {
+  const lat = latinFor(asStory(d));
+  const out = [`${d.title} · ${lat(d.title)} · ${d.titleEn}`, ""];
+  d.scenes.forEach((s, i) => {
+    out.push(`Scene ${i + 1}`);
+    for (const line of sentences(s.te)) out.push(`  ${line}`, `  ${lat(line)}`, "");
+    out.push(`  ${s.en}`, "");
+  });
+  out.push(`Moral: ${d.moral}`, `       ${lat(d.moral)}`);
+  return out.join("\n");
+}
+
+/** Stops unless the owner has read this exact Telugu. @param {Draft} d */
+function needApproval(d) {
+  const path = `${work(d.id)}approved.json`;
+  const ok = existsSync(path) && readJson(path).hash === teluguHash(d);
+  if (!ok)
+    throw new Error(
+      `The owner has not read this Telugu yet${existsSync(path) ? " (it has changed since they did)" : ""}.\n` +
+        `Show them: pnpm story check ${d.id}. Once they say it is right: pnpm story approve ${d.id}.`,
+    );
+}
+
+/** A character's look and sheet: this story's, else a kept one in characters/. @param {Draft} d @param {string} who */
+function character(d, who) {
+  const c = d.characters.find((x) => x.id === who);
+  const kept = `${APP_DIR}characters/${who}`;
+  const look = c?.look || (existsSync(`${kept}.json`) ? readJson(`${kept}.json`).look : "");
+  if (!look) throw new Error(`${who}: give a look under Characters, or keep one in characters/${who}.json`);
+  const own = `${work(d.id)}paint/sheet-${who}.jpg`;
+  const sheet = existsSync(own) ? own : existsSync(`${kept}.jpg`) ? `${kept}.jpg` : "";
+  return { who, look, sheet, own };
+}
+
+/** Saves a painting from Gemini as a JPEG. @param {{ bytes: Buffer }} img @param {string} path */
+async function savePicture(img, path) {
+  keepOld(path);
+  await sharp(img.bytes).jpeg({ quality: 90 }).toFile(path);
+  say(`  ${path}`);
+}
+
+/** @param {string[]} args */
+async function cmdPaint(args) {
+  const d = loadDraft(draftPath(id));
+  const dir = `${work(id)}paint/`;
+  mkdirSync(dir, { recursive: true });
+  const style = `${APP_DIR}${d.style ?? HOUSE_STYLE}`;
+  if (!existsSync(style)) throw new Error(`No style picture at ${style}`);
+  const whoAll = [...new Set(d.scenes.flatMap((s) => s.who))];
+
+  /** @param {string} who */
+  const paintSheet = async (who) => {
+    const c = character(d, who);
+    say(`Sheet: ${who}`);
+    const prompt =
+      `A character sheet for a Telugu village folk tale for children. The person: ${c.look}\n` +
+      "Paint the same person three times side by side on plain warm paper, full figure: facing us, turned sideways, and in an everyday pose. " +
+      "Take only the painting style from the reference picture (its brushwork, colours and light), nothing in it. " +
+      "No words, letters, labels, captions or borders anywhere.";
+    await savePicture(await paint(prompt, [style]), c.own);
+  };
+  /** @param {number} n */
+  const paintScene = async (n) => {
+    const s = d.scenes[n - 1];
+    if (!s) throw new Error(`There is no scene ${n}`);
+    const cast = s.who.map((w) => character(d, w));
+    const missing = cast.filter((c) => !c.sheet);
+    if (missing.length) throw new Error(`Scene ${n}: paint the sheet first: pnpm story paint ${id} sheet ${missing[0].who}`);
+    say(`Scene ${n}`);
+    const prompt = [
+      `Paint one scene of a Telugu village folk tale for children, set in ${d.place}.`,
+      `The scene: ${s.paint}`,
+      "Use the first picture only for its painting style: its brushwork, colours and light. Copy nothing in it: not its places, buildings, objects or people.",
+      ...(cast.length ? [`The next pictures are character sheets, in this order: ${cast.map((c) => `${c.who} (${c.look})`).join("; ")}. Each person must look exactly as on their sheet: the same face, build, hair and clothes.`] : []),
+      "A wide landscape picture, 16:9. No text, letters, captions, borders or frames anywhere in it.",
+    ].join("\n");
+    await savePicture(await paint(prompt, [style, ...cast.map((c) => c.sheet)]), `${dir}s${n}.jpg`);
+  };
+
+  if (args[0] === "sheet") {
+    for (const who of args.slice(1).length ? args.slice(1) : whoAll) await paintSheet(who);
+    return;
+  }
+  if (args.length) {
+    for (const n of args.map(Number)) await paintScene(n);
+    return;
+  }
+  // Everything not yet painted: sheets first, then scenes.
+  for (const who of whoAll) if (!character(d, who).sheet) await paintSheet(who);
+  for (let n = 1; n <= d.scenes.length; n++) if (!existsSync(`${dir}s${n}.jpg`)) await paintScene(n);
+  say(`\nLook through ${dir} (${IMAGE_MODEL}). Repaint a scene with: pnpm story paint ${id} <n>; older takes go to takes/.`);
+}
+
+async function cmdKeep() {
+  const who = rest[0];
+  const d = loadDraft(draftPath(id));
+  const c = character(d, who);
+  if (!existsSync(c.own)) throw new Error(`No sheet for ${who} in ${work(id)}paint/`);
+  mkdirSync(`${APP_DIR}characters`, { recursive: true });
+  await sharp(c.own).resize({ width: SIZE.w, withoutEnlargement: true }).jpeg({ quality: 82, mozjpeg: true }).toFile(`${APP_DIR}characters/${who}.jpg`);
+  writeFileSync(`${APP_DIR}characters/${who}.json`, `${JSON.stringify({ id: who, look: c.look, first: id }, null, 2)}\n`);
+  say(`Kept characters/${who}.jpg and .json. A later draft can name "- ${who}" under Characters with no look.`);
+}
+
+async function cmdRecord() {
+  const d = loadDraft(draftPath(id));
+  needApproval(d);
+  const parts = Number((rest.find((a) => a.startsWith("--parts=")) ?? "--parts=1").split("=")[1]);
+  const dir = work(id);
+  // Long stories in parts, cut at the scene break nearest an even share.
+  const total = d.scenes.reduce((n, s) => n + s.te.length, 0);
+  /** @type {string[][]} */
+  const groups = [[]];
+  let sum = 0;
+  for (const s of d.scenes) {
+    if (sum >= (total * groups.length) / parts && groups.length < parts) groups.push([]);
+    groups[groups.length - 1].push(s.te);
+    sum += s.te.length;
+  }
+  const prompt = (/** @type {string[]} */ paras) => [DIRECTION, ...d.direction, "Say only the story.", "", paras.join("\n\n")].join("\n");
+  const wavs = [];
+  for (let i = 0; i < groups.length; i++) {
+    say(`Recording${groups.length > 1 ? ` part ${i + 1} of ${groups.length}` : ""} (${TTS_MODEL}, ${d.voice})…`);
+    const path = `${dir}narration${groups.length > 1 ? `-${i + 1}` : ""}.wav`;
+    keepOld(path);
+    writeFileSync(path, await speak(prompt(groups[i]), d.voice));
+    wavs.push(path);
+  }
+  const mp3 = `${dir}narration.mp3`;
+  keepOld(mp3);
+  if (wavs.length === 1) ffmpeg(["-i", wavs[0], "-ac", "1", "-ar", "44100", "-b:a", "96k", mp3]);
+  else {
+    const inputs = wavs.flatMap((w) => ["-i", w]);
+    const chain = wavs.map((_, i) => `[${i}:a]aresample=44100${i < wavs.length - 1 ? ",apad=pad_dur=0.6" : ""}[a${i}]`).join(";");
+    ffmpeg([...inputs, "-filter_complex", `${chain};${wavs.map((_, i) => `[a${i}]`).join("")}concat=n=${wavs.length}:v=0:a=1[out]`, "-map", "[out]", "-ac", "1", "-b:a", "96k", mp3]);
+  }
+  say(`${mp3}: ${seconds(mp3).toFixed(1)} s. Listen to the end, then: pnpm story time ${id}`);
+}
+
+async function cmdTime() {
+  const d = loadDraft(draftPath(id));
+  const given = rest.find((a) => a.startsWith("--audio="))?.split("=")[1];
+  const audio = given ?? (existsSync(`${work(id)}narration.mp3`) ? `${work(id)}narration.mp3` : `${storyDir(id)}narration.mp3`);
+  if (!existsSync(audio)) throw new Error(`No recording at ${audio}. Record it first: pnpm story record ${id}`);
+  mkdirSync(work(id), { recursive: true });
+  const length = seconds(audio);
+  // silencedetect logs at info level, so not through ffmpeg() and its -loglevel error.
+  const detect = spawnSync("ffmpeg", ["-hide_banner", "-i", audio, "-af", "silencedetect=noise=-40dB:d=0.3", "-f", "null", "-"], { encoding: "utf8" });
+  if (detect.status !== 0) throw new Error(`ffmpeg could not read ${audio}`);
+  const pieces = capPieces(piecesFromSilences(detect.stderr, length));
+  const paragraphs = d.scenes.map((s) => s.te);
+  const lat = latinFor(asStory(d));
+  say(`${audio}: ${length.toFixed(2)} s, ${pieces.length} pieces between pauses. Transcribing…`);
+
+  // Transcripts are kept, so timing again costs nothing.
+  const cachePath = `${work(id)}transcripts.json`;
+  const key = `${audio.split("/").pop()} ${length}`;
+  const cache = existsSync(cachePath) ? readJson(cachePath) : {};
+  const mine = cache[key] ?? {};
+  for (const p of pieces) {
+    const k = `${p.start}-${p.end}`;
+    if (!(k in mine)) {
+      const wav = spawnSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-ss", String(p.start), "-to", String(p.end), "-i", audio, "-ar", "16000", "-ac", "1", "-f", "wav", "-"], { maxBuffer: 1 << 26 });
+      mine[k] = await transcribe(wav.stdout);
+      process.stdout.write(".");
+    }
+    p.text = unLatin(mine[k], paragraphs, lat);
+  }
+  say("");
+  writeFileSync(cachePath, `${JSON.stringify({ ...cache, [key]: mine }, null, 1)}\n`);
+
+  const result = timeStory(paragraphs, pieces);
+  const timing = { audio, seconds: Math.round(length * 100) / 100, sceneTimes: result.sceneTimes, cues: result.cues, missing: result.missing, extra: result.extra, pieces };
+  writeFileSync(`${work(id)}timing.json`, `${JSON.stringify(timing, null, 1)}\n`);
+  say(`${result.cues.length} captions; scenes start at ${result.sceneTimes.join(", ")}.`);
+  say(result.missing.length ? `Not heard clearly (listen for these): ${result.missing.join(" · ")}` : "Every word of the story came back in the transcript.");
+  if (result.extra.length) say(`Heard but not in the story: ${result.extra.join(" · ")}`);
+  say("(The transcriber mishears some words; a word on these lists is one to listen for, not always one that was missed.)");
+
+  // Remaking a story that is already in: how far the new captions are from its old ones.
+  if (existsSync(`${storyDir(id)}story.json`)) {
+    const old = /** @type {Story} */ (readJson(`${storyDir(id)}story.json`));
+    const c = compareCues(result.cues, old.cues);
+    say(`\nAgainst stories/${id}/story.json: ${c.count[0]} captions now, ${c.count[1]} before; ` + (c.count[0] === c.count[1] ? `starts and ends differ by ${c.mean} s on average, ${c.max} s at most; ${c.same ? "the same sentences" : `sentences differ at ${c.textDiffers.join(", ")}`}.` : "a different cut into sentences."));
+    const oldT = old.scenes.map((s) => s.t);
+    say(`Scene times before: ${oldT.join(", ")}`);
+  }
+  say(`\nWritten ${work(id)}timing.json. Next: pnpm story assemble ${id}`);
+}
+
+/** JSON as the stories have it: two-space indents, short arrays on one line. @param {unknown} value */
+const storyJson = (value) => `${JSON.stringify(value, null, 2).replace(/\[\s+([^[\]{}]*?)\s+\]/g, (_, inner) => `[${inner.replace(/\s*\n\s*/g, " ")}]`)}\n`;
+
+async function cmdAssemble() {
+  const d = loadDraft(draftPath(id));
+  needApproval(d);
+  const dir = storyDir(id);
+  const timingPath = `${work(id)}timing.json`;
+  if (!existsSync(timingPath)) throw new Error(`Time the recording first: pnpm story time ${id}`);
+  const timing = readJson(timingPath);
+  if (timing.sceneTimes.length !== d.scenes.length) throw new Error("The timing is for a different set of scenes: run pnpm story time again");
+  const old = existsSync(`${dir}story.json`) ? /** @type {Story} */ (readJson(`${dir}story.json`)) : null;
+  mkdirSync(`${dir}img`, { recursive: true });
+
+  // Pictures: the work folder's painting if there is one, else the story's own.
+  for (let n = 1; n <= d.scenes.length; n++) {
+    const painted = `${work(id)}paint/s${n}.jpg`;
+    const into = `${dir}img/s${n}.jpg`;
+    if (existsSync(painted)) await sharp(painted).resize(SIZE.w, SIZE.h, { fit: "cover" }).jpeg({ quality: 86, mozjpeg: true }).toFile(into);
+    else if (!existsSync(into)) throw new Error(`Scene ${n} has no picture: pnpm story paint ${id} ${n}`);
+  }
+  const rec = `${work(id)}narration.mp3`;
+  if (timing.audio === rec) copyFileSync(rec, `${dir}narration.mp3`);
+  else if (timing.audio !== `${dir}narration.mp3`) copyFileSync(timing.audio, `${dir}narration.mp3`);
+  const voice = d.voice;
+
+  /** @type {Story} */
+  const story = {
+    id: d.id,
+    title: d.title,
+    titleEn: d.titleEn,
+    description: d.description,
+    place: d.place,
+    moral: d.moral,
+    number: d.number,
+    published: d.published,
+    themes: d.themes,
+    summary: d.summary,
+    ...(d.series ? { series: d.series } : {}),
+    ...(d.youtube ? { youtube: d.youtube } : {}),
+    ...(Object.keys(d.translit).length ? { translit: d.translit } : {}),
+    narration: {
+      file: "narration.mp3",
+      seconds: timing.seconds,
+      credit: old?.narration.credit && old.narration.seconds === timing.seconds ? old.narration.credit : `Told in Telugu by a computer-made voice (Google Gemini, voice “${voice}”).`,
+    },
+    // Lightning is set by hand after timing; a remake keeps the old times.
+    ...(old?.lightning ? { lightning: old.lightning } : {}),
+    scenes: d.scenes.map((s, i) => ({ img: `s${i + 1}.jpg`, alt: s.alt, t: timing.sceneTimes[i], fx: s.fx, cam: s.cam, te: s.te, en: s.en })),
+    cues: timing.cues,
+  };
+  writeFileSync(`${dir}story.json`, storyJson(story));
+  if (draftPath(id) !== `${dir}draft.md`) copyFileSync(draftPath(id), `${dir}draft.md`);
+  const found = [...problems(story, dir), ...libraryProblems(loadStories().map((s) => s.story), loadSeries())];
+  if (found.length) throw new Error(`stories/${id}: ${found.join("\n")}`);
+  say(`Written stories/${id}/: story.json, draft.md, img/, narration.mp3.\n`);
+  say(readThrough(d));
+  say(`\nNext: pnpm build, then listen through once; pnpm story video ${id} for YouTube.`);
+}
+
+async function cmdVideo() {
+  const story = /** @type {Story} */ (readJson(`${storyDir(id)}story.json`));
+  const lat = latinFor(story);
+  const dir = `${work(id)}video/`;
+  const fonts = `${dir}fonts/`;
+  mkdirSync(fonts, { recursive: true });
+  for (const [pkg, file] of [
+    ["mandali", "mandali-telugu-400-normal.woff"],
+    ["mandali", "mandali-latin-400-normal.woff"],
+    ["ramaraja", "ramaraja-telugu-400-normal.woff"],
+    ["ramaraja", "ramaraja-latin-400-normal.woff"],
+    ["alegreya-sans", "alegreya-sans-latin-400-normal.woff"],
+  ])
+    copyFileSync(require.resolve(`@fontsource/${pkg}/files/${file}`), `${fonts}${file}`);
+
+  const cuts = rest.length ? rest : ["wide", "short"];
+  for (const cut of /** @type {("wide" | "short")[]} */ (cuts)) {
+    const short = cut === "short";
+    const stop = short ? shortCut(story.cues) : story.narration.seconds;
+    const end = Math.round((stop + (short ? 4 : 3)) * 100) / 100;
+    const scenes = story.scenes.filter((s) => s.t < end);
+    const cues = story.cues.filter((c) => c[0] < stop);
+    const ass = `${dir}${cut}.ass`;
+    writeFileSync(ass, buildAss({ title: story.title, titleEn: story.titleEn, titleLat: lat(story.title), cues, lat: cues.map((c) => lat(c[2])), end }, cut));
+    const graph = `${dir}${cut}.filter`;
+    writeFileSync(graph, filterGraph({ scenes, end, ass, fonts, ...(short ? { fadeAt: stop } : {}) }, cut));
+    const out = `${dir}${id}${short ? "-short" : ""}.mp4`;
+    say(`Rendering ${out} (${end.toFixed(0)} s)…`);
+    const inputs = scenes.flatMap((s) => ["-i", `${storyDir(id)}img/${s.img}`]);
+    ffmpeg([...inputs, "-i", `${storyDir(id)}narration.mp3`, "-filter_complex_script", graph, "-map", "[vout]", "-map", "[aout]", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", "-t", String(end), out]);
+  }
+  say(`\nDone: ${dir}. Upload by hand, then add the link to the draft as youtube: and assemble again.`);
+}
+
+function cmdNew() {
+  const path = `${work(id)}draft.md`;
+  if (existsSync(path)) throw new Error(`${path} is already there`);
+  mkdirSync(work(id), { recursive: true });
+  const next = Math.max(0, ...loadStories().map((s) => s.story.number)) + 1;
+  writeFileSync(path, template(id, next, new Date().toISOString().slice(0, 10)));
+  say(`Started ${path}. Fill it in, then: pnpm story check ${id}`);
+}
+
+function cmdCheck() {
+  const path = draftPath(id);
+  const d = parseDraft(readFileSync(path, "utf8"));
+  const found = draftProblems(d);
+  if (found.length) throw new Error(`${path}:\n${found.join("\n")}`);
+  say(readThrough(d));
+  const approved = `${work(id)}approved.json`;
+  const ok = existsSync(approved) && readJson(approved).hash === teluguHash(d);
+  say(`\n${path}: no problems. ${ok ? "The owner has read this Telugu." : "Waiting for the owner to read the Telugu above."}`);
+}
+
+function cmdApprove() {
+  const d = loadDraft(draftPath(id));
+  mkdirSync(work(id), { recursive: true });
+  writeFileSync(`${work(id)}approved.json`, `${JSON.stringify({ hash: teluguHash(d), at: new Date().toISOString() }, null, 2)}\n`);
+  say(`Recorded: the owner has read the Telugu of ${id}. A change to it will need a new read.`);
+}
+
+/** @type {Record<string, () => unknown>} */
+const COMMANDS = { new: cmdNew, check: cmdCheck, approve: cmdApprove, paint: () => cmdPaint(rest), keep: cmdKeep, record: cmdRecord, time: cmdTime, assemble: cmdAssemble, video: cmdVideo };
+if (!cmd || !(cmd in COMMANDS) || !id) {
+  say(`pnpm story <${Object.keys(COMMANDS).join("|")}> <id>`);
+  process.exit(1);
+}
+try {
+  await COMMANDS[cmd]();
+} catch (e) {
+  console.error(e instanceof Error ? e.message : e);
+  process.exit(1);
+}
