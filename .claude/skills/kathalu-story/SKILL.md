@@ -26,7 +26,11 @@ chat or the repo.
 - `pnpm story new <id>`, then fill in the draft: five to eight scenes, about
   100 to 150 seconds told, simple spoken Telugu a child can follow. Reuse a
   kept character (`apps/kathalu/characters/`) where the story fits one.
-- `pnpm story check <id>` until it has no problems.
+- **Speech tags before the quote**: keep each voiced quote in one piece and
+  put any tag before it, or leave a plain అన్నాడు out; never "…," అన్నాడు,
+  "…" (see "Speech tags" in `docs/kathalu/making-a-story.md`). When adapting
+  the owner's script, propose these changes in the read-through.
+- `pnpm story check <id>` until it has no problems and no speech-tag warnings.
 
 ## 2. The owner reads the Telugu (stop here)
 

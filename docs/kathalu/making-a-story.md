@@ -117,8 +117,27 @@ Mark a quote with its speaker's id just before it, and give the speaker a
 voice under Voices:
 
 ```
-te: … వీరయ్య చిరునవ్వు నవ్వి, [veerayya] "చూస్తూ ఉండండి," అన్నాడు.
+te: … వీరయ్య చిరునవ్వు నవ్వి ఇలా అన్నాడు: [veerayya] "చూస్తూ ఉండండి."
 ```
+
+**Speech tags go before the quote, and a quote stays in one piece.** On the
+page, "…," అన్నాడు, "…" is how written Telugu says who is speaking. Told
+aloud with character voices, the voice already says it, and a tag after or
+inside a quote breaks it into character, narrator, character, with the
+narrator's plain "అన్నాడు" in the middle of the line. It sounds artificial.
+So:
+
+- Keep each quote whole: "మహారాజా, తెలివైనవాడు …", not "మహారాజా," అన్నాడు,
+  "తెలివైనవాడు …".
+- Put a tag that says something (how it is said, or that it is a thought)
+  before the quote: పాము నీరసంగా అంది, "…"; పాము ఇలా అనుకుంది: "…".
+- Leave out a plain అన్నాడు or అని అడిగాడు: the voice and the question mark
+  carry it.
+
+`pnpm story check` lists any tag after a voiced quote under "Speech tags".
+They are warnings, for the owner's read, not problems. Chillu Kunda (made
+before this) still has three. Paamu Veepu (Panchatantra 1) was re-recorded
+this way on the owner's word.
 
 The mark is taken out of the Telugu the page shows. `record` then sends
 each scene as one multi-speaker request (Gemini takes 2 to 10 speakers in

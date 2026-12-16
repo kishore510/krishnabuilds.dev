@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.12.2 (2026-12-16): the frogs' story, told without the stops
+
+- The Frogs Who Rode the Snake is re-recorded in eight scenes so each speaker's line plays in one piece: no more "మహారాజా," అన్నాడు, "…" breaking up a voice. Where a line needs telling how it is said, the narrator says it first ("పాము నీరసంగా అంది, …"). The Telugu and English text and the captions follow.
+- Scene 8's picture (the crow king hugging Sthirajivi) is repainted with only the crows: the first had a snake and frogs at its edges.
+- Behind the scenes: this is now the rule for every story with voices, and `pnpm story check` warns of a speech tag after a voiced quote.
+
 ## 0.12.1 (2026-12-16): Share and listens where you can see them
 
 - **Share** is now in the row of buttons right under the player, next to "Listen only", instead of at the foot of the page among the theme tags.

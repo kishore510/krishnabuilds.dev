@@ -61,8 +61,8 @@ cam: 1.22 6 -3 1.04 0 0
 who: vishnusharma, princes
 paint: The frame of the tale, in warm golden light, ochre and saffron, people only, no animals. Close on the old teacher Vishnusharma under the banyan, smiling a slow, knowing smile, one finger raised as he begins a story; the three princes, half-turned towards him, glance up from their slouch.
 alt: Old Vishnusharma smiles and raises a finger to begin a story, as the princes glance up.
-te: వృద్ధుడైన విష్ణుశర్మ చిరునవ్వు నవ్వాడు. [vishnusharma] "ఈ రోజు అవమానాన్ని భరించి యుద్ధం గెలిచిన ఒక రాజు కథ చెబుతాను," అన్నాడు. [vishnusharma] "కానీ అది అర్థం కావాలంటే, అతని మంత్రి అతనికి చెప్పిన కథ కూడా వినాలి."
-en: Old Vishnusharma smiled. "Today I'll tell you about a king who bore shame and won a war," he said. "But to understand it, you must also hear the story his minister told him."
+te: వృద్ధుడైన విష్ణుశర్మ చిరునవ్వు నవ్వాడు. [vishnusharma] "ఈ రోజు అవమానాన్ని భరించి యుద్ధం గెలిచిన ఒక రాజు కథ చెబుతాను. కానీ అది అర్థం కావాలంటే, అతని మంత్రి అతనికి చెప్పిన కథ కూడా వినాలి."
+en: Old Vishnusharma smiled. "Today I'll tell you about a king who bore shame and won a war. But to understand it, you must also hear the story his minister told him."
 
 ## Scene 3
 
@@ -91,8 +91,8 @@ cam: 1.04 0 0 1.2 6 3
 who: sthirajivi
 paint: The crows' war, painted in deep night blue and indigo with silver light, no people. In the cold blue light before dawn, the battered old crow Sthirajivi, feathers torn and ruffled, a drop of blood on his wing, limps alone along a rocky path towards the dark mouth of a cave in the hillside.
 alt: The battered old crow limps alone along a rocky path towards a dark cave in the hills.
-te: రక్తం కారుతూ, ఈకలు చెదిరిపోయి, అతను కుంటుకుంటూ గుడ్లగూబల గుహకు వెళ్ళి, [sthirajivi] "నన్ను మీ సేవకుడిగా చేర్చుకోండి" అని వేడుకున్నాడు.
-en: Bleeding, his feathers torn, he limped to the owls' cave and begged, "Take me as your servant."
+te: రక్తం కారుతూ, ఈకలు చెదిరిపోయి, అతను కుంటుకుంటూ గుడ్లగూబల గుహకు వెళ్ళి ఇలా వేడుకున్నాడు: [sthirajivi] "నన్ను మీ సేవకుడిగా చేర్చుకోండి."
+en: Bleeding, his feathers torn, he limped to the owls' cave and begged: "Take me as your servant."
 
 ## Scene 6
 
@@ -119,10 +119,10 @@ en: One day, while the owls slept through the daylight, he set fire to the cave,
 fx: sun
 cam: 1.2 5 -3 1.04 0 0
 who: sthirajivi, meghavarna
-paint: The crows' war, painted in deep night blue and indigo with silver light, no people. A silver dawn on a high branch of the crows' banyan: the great glossy crow king Meghavarna wraps a wing round the battered old crow Sthirajivi, and the old crow settles on his branch, about to tell a story; far behind them a thin line of smoke rises from the hills.
+paint: The crows' war, painted in deep night blue and indigo with silver light, no people. A silver dawn on a high branch of the crows' banyan: the great glossy crow king Meghavarna wraps a wing round the battered old crow Sthirajivi, and the old crow settles on his branch, about to tell a story; far behind them a thin line of smoke rises from the hills. Only crows: no snakes, frogs, owls or other animals anywhere in the picture.
 alt: At a silver dawn, the crow king hugs the old crow on a high branch, while smoke rises far away.
-te: అతను ఇంటికి తిరిగి రాగానే రాజు మేఘవర్ణుడు అతన్ని కౌగిలించుకున్నాడు. [meghavarna] "కానీ అదంతా ఎలా భరించావు?" అని అడిగాడు. [meghavarna] "అంత అవమానం... శత్రువులకు సేవ చేస్తూ, వారి ముందు నవ్వుతూ?" ముసలి స్థిరజీవి తన కొమ్మపై సర్దుకుని కూర్చున్నాడు. [sthirajivi] "మహారాజా," అన్నాడు, [sthirajivi] "తెలివైనవాడు అవసరమైతే తన శత్రువును భుజాల మీద కూడా మోస్తాడు, సరైన సమయం వచ్చేవరకూ. అలాగే చేసిన ఒక పాము కథ చెబుతాను, వినండి."
-en: When he came home, King Meghavarna hugged him. "But how did you bear it all?" he asked. "Such shame... serving your enemies, smiling in front of them?" Old Sthirajivi settled on his branch. "Your Majesty," he said, "a wise one will even carry his enemy on his shoulders, until the right moment comes. Listen, and I'll tell you of a snake who did just that."
+te: అతను ఇంటికి తిరిగి రాగానే రాజు మేఘవర్ణుడు అతన్ని కౌగిలించుకున్నాడు. [meghavarna] "కానీ అదంతా ఎలా భరించావు? అంత అవమానం... శత్రువులకు సేవ చేస్తూ, వారి ముందు నవ్వుతూ?" ముసలి స్థిరజీవి తన కొమ్మపై సర్దుకుని కూర్చున్నాడు. [sthirajivi] "మహారాజా, తెలివైనవాడు అవసరమైతే తన శత్రువును భుజాల మీద కూడా మోస్తాడు, సరైన సమయం వచ్చేవరకూ. అలాగే చేసిన ఒక పాము కథ చెబుతాను, వినండి."
+en: When he came home, King Meghavarna hugged him. "But how did you bear it all? Such shame... serving your enemies, smiling in front of them?" Old Sthirajivi settled on his branch. "Your Majesty, a wise one will even carry his enemy on his shoulders, until the right moment comes. Listen, and I'll tell you of a snake who did just that."
 
 ## Scene 9
 
@@ -131,8 +131,8 @@ cam: 1.04 0 0 1.2 -6 3
 who: mandavisha
 paint: The snake's tale, a story inside the crow's story: painted brighter and lighter, in fresh leaf green and lotus pink, no people and no crows. Clear morning by a calm lotus pond in open country, reeds and a few palms: the huge old snake Mandavisha lunges slowly and clumsily at a frog, which hops away easily; he looks tired and old, his fangs blunt. Only the snake and frogs: no birds, no owls, no huts.
 alt: By a lotus pond in morning sun, the old snake lunges slowly at a frog, which hops away.
-te: ఒక ప్రశాంతమైన చెరువు ఒడ్డున మందవిషుడు అనే పాము ఉండేది. అది ముసలిదైపోయింది. కోరలు మొద్దుబారాయి, శరీరం నెమ్మదించింది. ఏ కప్పను పట్టుకోబోయినా అది గెంతుకుంటూ తప్పించుకునేది. [mandavisha] "నేను ఆహారాన్ని పట్టుకోలేకపోతే," అనుకుంది పాము, [mandavisha] "ఆహారమే నా దగ్గరకు వచ్చేలా చేయాలి."
-en: On the bank of a quiet pond lived a snake called Mandavisha. He had grown old: his fangs were blunt and his body slow, and every frog he tried to catch hopped away. "If I can't catch my food," thought the snake, "I must make my food come to me."
+te: ఒక ప్రశాంతమైన చెరువు ఒడ్డున మందవిషుడు అనే పాము ఉండేది. అది ముసలిదైపోయింది. కోరలు మొద్దుబారాయి, శరీరం నెమ్మదించింది. ఏ కప్పను పట్టుకోబోయినా అది గెంతుకుంటూ తప్పించుకునేది. పాము ఇలా అనుకుంది: [mandavisha] "నేను ఆహారాన్ని పట్టుకోలేకపోతే, ఆహారమే నా దగ్గరకు వచ్చేలా చేయాలి."
+en: On the bank of a quiet pond lived a snake called Mandavisha. He had grown old: his fangs were blunt and his body slow, and every frog he tried to catch hopped away. The snake thought: "If I can't catch my food, I must make my food come to me."
 
 ## Scene 10
 
@@ -161,8 +161,8 @@ cam: 1.2 -5 -3 1.04 0 0
 who: jalapada, mandavisha
 paint: The snake's tale, a story inside the crow's story: painted brighter and lighter, in fresh leaf green and lotus pink, no people and no crows. Hot midday at the pond: the old snake crawls slowly, drooping, with the frog king Jalapada on his back scowling and pointing ahead impatiently, then waving a lazy hand towards the ordinary frogs sitting on the bank.
 alt: The snake crawls slowly in the midday heat as the frog king on his back scowls and waves a lazy hand at the frogs on the bank.
-te: కొన్ని రోజుల తర్వాత పాము నెమ్మదిగా పాకడం మొదలుపెట్టింది. [jalapada] "ఏమిటి సేవకా, ఇంత నెమ్మదిగా పాకుతున్నావు?" అని రాజు గద్దించాడు. [mandavisha] "క్షమించండి మహారాజా," పాము నీరసంగా అంది. [mandavisha] "ఆకలితో ఒంట్లో శక్తి లేదు." రాజు బద్ధకంగా చేయి ఊపాడు. [jalapada] "అయితే సాధారణ కప్పలను కొన్నిటిని తిను. చాలా ఉన్నాయి కదా."
-en: A few days later the snake began to crawl slowly. "What's this, servant, why so slow?" snapped the king. "Forgive me, Your Majesty," said the snake weakly. "I'm too hungry to have any strength." The king waved a lazy hand. "Then eat a few of the ordinary frogs. There are plenty of them."
+te: కొన్ని రోజుల తర్వాత పాము నెమ్మదిగా పాకడం మొదలుపెట్టింది. రాజు గద్దించాడు, [jalapada] "ఏమిటి సేవకా, ఇంత నెమ్మదిగా పాకుతున్నావు?" పాము నీరసంగా అంది, [mandavisha] "క్షమించండి మహారాజా. ఆకలితో ఒంట్లో శక్తి లేదు." రాజు బద్ధకంగా చేయి ఊపాడు. [jalapada] "అయితే సాధారణ కప్పలను కొన్నిటిని తిను. చాలా ఉన్నాయి కదా."
+en: A few days later the snake began to crawl slowly. The king snapped, "What's this, servant, why so slow?" The snake said weakly, "Forgive me, Your Majesty. I'm too hungry to have any strength." The king waved a lazy hand. "Then eat a few of the ordinary frogs. There are plenty of them."
 
 ## Scene 13
 
@@ -181,8 +181,8 @@ cam: 1.22 -8 4 1.04 0 0
 who: jalapada, mandavisha
 paint: The snake's tale, a story inside the crow's story: painted brighter and lighter, in fresh leaf green and lotus pink, no people and no crows. A pale, grey-green misty morning: the lotus pond is empty and silent, not a single frog on the lily pads or the bank; the frog king Jalapada sits alone on the old snake's back, and the snake has turned his head right round and looks at him with heavy, sly eyes.
 alt: The pond is empty and silent. The frog king sits alone on the snake's back, and the snake turns its head to look at him.
-te: ఒక ఉదయం చెరువు నిశ్శబ్దంగా ఉంది. జయజయధ్వానాలు చేయడానికి ఎవరూ మిగల్లేదు. తినడానికి కూడా ఎవరూ మిగల్లేదు. అప్పుడు పాము తల తిప్పి, తన వీపు మీద కూర్చున్న రాజు వైపు చూసింది. [mandavisha] "మహారాజా," అది మెల్లగా అంది, [mandavisha] "నాకు మళ్ళీ ఆకలేస్తోంది." అంతటితో కప్పల రాజు జలపాదుడి కథ ముగిసింది.
-en: One morning the pond was silent. There was no one left to cheer, and no one left to eat. Then the snake turned his head and looked at the king sitting on his back. "Your Majesty," he said softly, "I'm hungry again." And that was the end of Jalapada, king of the frogs.
+te: ఒక ఉదయం చెరువు నిశ్శబ్దంగా ఉంది. జయజయధ్వానాలు చేయడానికి ఎవరూ మిగల్లేదు. తినడానికి కూడా ఎవరూ మిగల్లేదు. అప్పుడు పాము తల తిప్పి, తన వీపు మీద కూర్చున్న రాజు వైపు చూసింది. మెల్లగా అంది, [mandavisha] "మహారాజా, నాకు మళ్ళీ ఆకలేస్తోంది." అంతటితో కప్పల రాజు జలపాదుడి కథ ముగిసింది.
+en: One morning the pond was silent. There was no one left to cheer, and no one left to eat. Then the snake turned his head and looked at the king sitting on his back. Softly he said, "Your Majesty, I'm hungry again." And that was the end of Jalapada, king of the frogs.
 
 ## Scene 15
 
@@ -191,8 +191,8 @@ cam: 1.04 0 0 1.2 -5 -3
 who: sthirajivi, meghavarna
 paint: The crows' war, painted in deep night blue and indigo with silver light, no people. Back in the crows' banyan in soft silver morning light: the glossy crow king Meghavarna bows his head low before the old crow Sthirajivi, who sits calm and wry; other crows watch from the branches around them.
 alt: In the crows' banyan, the crow king bows his head before the old crow, while other crows watch.
-te: [sthirajivi] "ఇప్పుడు అర్థమైందా మహారాజా?" అన్నాడు స్థిరజీవి. [sthirajivi] "పాము బలమైన కోరలతో గెలవలేదు. ఓపికతో, ఒక మూర్ఖ రాజును పొగడ్తలతో ముంచెత్తి గెలిచింది. నేను గుడ్లగూబలకు చేసింది కూడా అదే." మేఘవర్ణుడు ముసలి కాకి ముందు తల వంచాడు. [meghavarna] "అయితే గర్వం కంటే ఓపికే గొప్పది," అన్నాడు.
-en: "Do you see now, Your Majesty?" said Sthirajivi. "The snake didn't win with strong fangs. He won with patience, drowning a foolish king in flattery. That is just what I did to the owls." Meghavarna bowed his head before the old crow. "Then patience is greater than pride," he said.
+te: [sthirajivi] "ఇప్పుడు అర్థమైందా మహారాజా? పాము బలమైన కోరలతో గెలవలేదు. ఓపికతో, ఒక మూర్ఖ రాజును పొగడ్తలతో ముంచెత్తి గెలిచింది. నేను గుడ్లగూబలకు చేసింది కూడా అదే." మేఘవర్ణుడు ముసలి కాకి ముందు తల వంచాడు. [meghavarna] "అయితే గర్వం కంటే ఓపికే గొప్పది."
+en: "Do you see now, Your Majesty? The snake didn't win with strong fangs. He won with patience, drowning a foolish king in flattery. That is just what I did to the owls." Meghavarna bowed his head before the old crow. "Then patience is greater than pride."
 
 ## Scene 16
 
@@ -201,5 +201,5 @@ cam: 1.2 5 3 1.04 0 0
 who: vishnusharma, princes
 paint: The frame of the tale, in warm golden light, ochre and saffron, people only, no animals. Evening under the great banyan, a small clay lamp lit: the three princes now sit up straight and wide awake, leaning in; the youngest frowns, thinking hard, and the old teacher Vishnusharma laughs gently, his hand on his staff.
 alt: In warm lamplight under the banyan, the three princes sit up wide awake, the youngest frowning, as old Vishnusharma laughs.
-te: విష్ణుశర్మ రాకుమారుల వైపు చూశాడు. ఇప్పుడు వాళ్ళు నిటారుగా కూర్చుని ఉన్నారు. ఎవరూ ఆవలించడం లేదు. [vishnusharma] "మరి మీరు ఎవరిలా ఉండాలనుకుంటున్నారు?" అని అడిగాడు. [vishnusharma] "ఓపిక గల పాములాగా, తెలివైన కాకిలాగా, లేక పాము వీపు మీద ఊరేగి మురిసిపోయిన కప్పలాగా?" చిన్న రాకుమారుడు కనుబొమలు ముడిచాడు. [prince] "గురువుగారూ... ఆ పాము మంచిదా, చెడ్డదా?" విష్ణుశర్మ నవ్వాడు. [vishnusharma] "ఆహా. అది రేపటి పాఠం." మనల్ని పొగుడుతూనే మనదాన్ని మెల్లగా దోచుకునేవారి పట్ల జాగ్రత్తగా ఉండాలి. ఓపిక బలాన్ని కూడా జయించగలదు.
-en: Vishnusharma looked at the princes. Now they sat up straight, and no one was yawning. "So who would you rather be?" he asked. "The patient snake, the clever crow, or the frog who rode the snake's back and was so pleased with himself?" The youngest prince frowned. "Teacher... is the snake good or bad?" Vishnusharma laughed. "Aha. That is tomorrow's lesson." Beware of those who flatter us while they quietly take what is ours. Patience can overcome even strength.
+te: విష్ణుశర్మ రాకుమారుల వైపు చూశాడు. ఇప్పుడు వాళ్ళు నిటారుగా కూర్చుని ఉన్నారు. ఎవరూ ఆవలించడం లేదు. [vishnusharma] "మరి మీరు ఎవరిలా ఉండాలనుకుంటున్నారు? ఓపిక గల పాములాగా, తెలివైన కాకిలాగా, లేక పాము వీపు మీద ఊరేగి మురిసిపోయిన కప్పలాగా?" చిన్న రాకుమారుడు కనుబొమలు ముడిచాడు. [prince] "గురువుగారూ... ఆ పాము మంచిదా, చెడ్డదా?" విష్ణుశర్మ నవ్వాడు. [vishnusharma] "ఆహా. అది రేపటి పాఠం." మనల్ని పొగుడుతూనే మనదాన్ని మెల్లగా దోచుకునేవారి పట్ల జాగ్రత్తగా ఉండాలి. ఓపిక బలాన్ని కూడా జయించగలదు.
+en: Vishnusharma looked at the princes. Now they sat up straight, and no one was yawning. "So who would you rather be? The patient snake, the clever crow, or the frog who rode the snake's back and was so pleased with himself?" The youngest prince frowned. "Teacher... is the snake good or bad?" Vishnusharma laughed. "Aha. That is tomorrow's lesson." Beware of those who flatter us while they quietly take what is ours. Patience can overcome even strength.
