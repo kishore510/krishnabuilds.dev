@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.12.0 (2026-12-16): the sixth story, and the first Panchatantra
+
+- Paamu Veepupai Ooregina Kappalu (The Frogs Who Rode the Snake), Panchatantra part 1: the teacher Vishnusharma tells three bored princes of the old crow Sthirajivi, who won the crows' war against the owls by bearing shame, and Sthirajivi tells his king of the old snake who gave the frog king rides round the pond until no frogs were left. Sixteen painted scenes and a 5⅓-minute narration in Telugu: Kore tells it, with voices for Vishnusharma, the youngest prince, the two crows, the snake, the frog king and the little frog.
+- A story inside a story inside a story, and each level has its own look: the teacher's ashram in warm gold, the crows' war in night blue, and the snake's pond in bright green and lotus pink.
+- Vishnusharma and the three princes are kept as characters, so they open and close every Panchatantra story to come and look the same each time.
+
 ## 0.11.0 (2026-12-16): voices for the people in the story
 
 - **Chillu Kunda is told with voices**: Kore still tells the story, and now the people in it speak for themselves: Veerayya Tata in an old man's voice, the children in a young one, and the worried villagers in theirs. The captions and the story text are the same as before.
