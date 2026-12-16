@@ -97,6 +97,18 @@ en: The English line.
   Characters with no look, and gets the same sheet. Veerayya Tata and the
   three children of Erramattipalle are kept already.
 
+### The Panchatantra series
+
+Every Panchatantra story is told by the teacher Vishnusharma to three
+princes, so each one opens and closes with that frame. Name the kept
+`vishnusharma` and `princes` under Characters (no look), voice them
+`vishnusharma: Sadaltager` and `prince: Puck`, and keep each scene inside one
+level of the story so its picture can show which level it is: the frame in
+warm gold in the ashram, the story Vishnusharma tells in one colour (night
+blue for the crows' war), and the tale told inside that in another (bright
+green and lotus pink for the snake's pond). Say the level and its colours at
+the start of each `paint` brief. `stories/paamu-veepu/draft.md` is the first.
+
 ## The narration
 
 ### With character voices
