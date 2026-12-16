@@ -140,7 +140,7 @@ environment (`GEMINI_API_KEY`; Sarvam through its own key).
 - Prove it by remaking one existing story's captions with the tool and
   checking they match.
 
-### Phase 5: multi-voice narration
+### Phase 5: multi-voice narration (done)
 
 - A narrator plus voices for the characters, using Gemini's multi-speaker
   TTS (two speakers a request) or one voice per line joined with ffmpeg,
@@ -282,47 +282,42 @@ the URL to try.
 
 ## Notes for the next phase
 
-- Phases 1a, 2, 3, 4 and 6 are done (the owner chose 6 before 5). The
-  next phase is Phase 5 (multi-voice narration), the last before new
-  stories; Phase 1b waits for about 20 stories.
-- **From Phase 6**: listens are counted by Kathalu's Worker in KV (see
-  `apps/kathalu/CLAUDE.md`, Finding listeners), shown from 10 listens.
-  Cloudflare Web Analytics was dropped for them. The contact and the
-  WhatsApp Channel are both parked (see "Later, not in this plan"); leave
-  `contact` and `whatsapp` in `apps/kathalu/scripts/site.mjs` empty until
-  then. The feed is `/feed.xml`; its episode guid is the story URL.
-  When Phase 5 re-records Chillu Kunda (or the others), the feed picks up
-  the new file with nothing else to do.
-- **The pipeline** is `pnpm story <step> <id>` in `apps/kathalu`
-  (`tools/story.mjs`, with `tools/lib/`), written up in
-  `docs/kathalu/making-a-story.md`, with the `kathalu-story` skill. Work in
-  progress lives in `$KATHALU_WORK` (default `~/kathalu-work`), outside
-  the repo. Chillu Kunda's `draft.md` is the worked example.
-- **Phase 5 starts with the test, sent to the owner before anything is
-  built.** Record a scene or two of Chillu Kunda both ways into the work
-  folder: Gemini's multi-speaker TTS (`multiSpeakerVoiceConfig`, two
-  speakers a request, so the narrator plus one character at a time), and
-  one voice a line joined with ffmpeg. `speak()` in `tools/lib/services.mjs`
-  is the one place a voice is called.
-- **Speakers in the draft**: the parser (`tools/lib/draft.mjs`) has no
-  speaker marks yet. A light way: a character's id at the start of a
-  quoted line in `te` (`[veerayya] "చూస్తూ ఉండండి,"`), stripped before the
-  text reaches `story.json` and the captions, and a `voice:` per character
-  under Characters. `teluguHash` should then cover the marks too.
-- **Timing** works on any recording: it only needs the Telugu and the
-  audio. With one voice a line, the line lengths are known before the
-  audio is joined, so captions can come from them instead of transcripts;
-  keep the transcript as the check that every word was read.
-- `record --parts=N` already joins takes with a 0.6 s silence; the joining
-  for one voice a line can follow it.
+- **Every phase is done but 1b**, which waits for about 20 stories. New
+  stories can start: "Make this week's Kathalu story" (the `kathalu-story`
+  skill).
+- **From Phase 5**: character voices are speaker marks in a draft's `te`
+  (`[veerayya] "…"`) and a `## Voices` section; `record` sends each scene
+  as one Gemini multi-speaker request (the model takes 2 to 10 speakers in
+  one, not two as this plan first said). Kore narrates. That request takes
+  no direction, so the draft's `direction` lines are not used for a voiced
+  story, and voices are chosen by who the character is. One voice a line was
+  tried and dropped (see `docs/kathalu/making-a-story.md`). Chillu Kunda
+  is re-recorded this way (Algenib, Leda, Orus).
+- **Waiting on the owner**: whether to re-record the four ElevenLabs stories
+  (Bangaru Cheruvu, Chintachettu Deyyam, Isuka Goollu, Pichhuka Moola) with
+  Kore and character voices, so the library has one narrator. Each needs a
+  draft first (only Chillu Kunda has one): rebuild it from `story.json` as
+  Phase 4 did, mark the speakers, then the owner's read, `record`, `time`,
+  `assemble`. Their captions would be cut the new way.
+- Chillu Kunda's Phase 4 videos have the old narration: run
+  `pnpm story video chillu-kunda` again before uploading them.
 - **The owner's checks still open**: Phase 2 on a real phone (lock screen,
   headphones, "Then another" while locked, the sleep timer), Phase 3's
-  English-letter spellings and the Telugu theme names, and now Phase 4's
-  Chillu Kunda videos (in the PR's notes): upload them, or say what to
-  change, and put the link in the draft's `youtube`.
-- The Sarvam transcriber sometimes writes names in English letters
-  ("Erramattipalle"); `unLatin` in `tools/lib/timing.mjs` puts the story's
-  Telugu back before lining up.
+  English-letter spellings and the Telugu theme names, and Chillu Kunda's
+  new voices.
+- **From Phase 6**: listens are counted by Kathalu's Worker in KV (see
+  `apps/kathalu/CLAUDE.md`, Finding listeners), shown from 10 listens. The
+  contact and the WhatsApp Channel are both parked (see "Later, not in this
+  plan"); leave `contact` and `whatsapp` in `apps/kathalu/scripts/site.mjs`
+  empty until then. The feed is `/feed.xml`; its episode guid is the story
+  URL, and it picks up a re-recorded narration with nothing else to do.
+- **The pipeline** is `pnpm story <step> <id>` in `apps/kathalu`
+  (`tools/story.mjs`, with `tools/lib/`), written up in
+  `docs/kathalu/making-a-story.md`. Work in progress lives in
+  `$KATHALU_WORK` (default `~/kathalu-work`), outside the repo.
+- The Sarvam transcriber hears పైన as అయినా and sometimes writes names in
+  English letters; a word on `time`'s lists is one to listen for, and a
+  wider cut of that spot usually settles it.
 - Node's `fetch` ignores `HTTPS_PROXY` unless run with `--use-env-proxy`,
   which `pnpm story` does; a session behind a proxy needs nothing else.
 
@@ -337,3 +332,4 @@ the URL to try.
 | 3: Telugu in English letters | 2026-12-16 | #276 | 0.8.0 | https://kathalu.krishnabuilds.dev/isuka-goollu/ |
 | 4: a repeatable story pipeline | 2026-12-16 | #277 | 0.9.0 | (tools only) https://kathalu.krishnabuilds.dev/chillu-kunda/ |
 | 6: finding listeners | 2026-12-16 | #278 | 0.10.0 | https://kathalu.krishnabuilds.dev/about/ |
+| 5: multi-voice narration | 2026-12-16 | (this PR) | 0.11.0 | https://kathalu.krishnabuilds.dev/chillu-kunda/ |

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.11.0 (2026-12-16): voices for the people in the story
+
+- **Chillu Kunda is told with voices**: Kore still tells the story, and now the people in it speak for themselves: Veerayya Tata in an old man's voice, the children in a young one, and the worried villagers in theirs. The captions and the story text are the same as before.
+- Behind the scenes: a story's draft can mark who says each quote, and the pipeline records each scene with all its speakers in one go (`pnpm story record`). See "With character voices" in `docs/kathalu/making-a-story.md`.
+
 ## 0.10.0 (2026-12-16): finding listeners
 
 - **Link previews per story**: share a story on WhatsApp (or anywhere else) and the preview shows that story's own picture and summary, not the same picture for every story. Theme and series pages show their newest story's picture.
