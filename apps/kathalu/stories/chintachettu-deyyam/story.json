@@ -9,6 +9,9 @@
   "published": "2026-12-12",
   "themes": ["spooky", "clever"],
   "summary": "A wailing ghost in the tamarind tree, and one girl with a clay lamp.",
+  "translit": {
+    "అమ్ముల": "Ammula"
+  },
   "narration": {
     "file": "narration.mp3",
     "seconds": 180.35,

@@ -6,7 +6,7 @@ Telugu village tales, told aloud, with painted pictures that move, at `kathalu.k
 
 ## What this is
 
-A static site with a small Node build step, served by a Worker with static assets only (no Worker code). Each story page inlines the shared tokens CSS, `src/kathalu.css`, the `kb-theme` pre-paint script (`src/prepaint.js`; `test/prepaint.test.js` fails if it drifts from `packages/ui`), the story's data and the player. It loads only its own pictures, its narration and the self-hosted fonts: nothing from other sites, no analytics, no cookies. What it remembers stays in `localStorage` on the device (`kathalu:resume`, where you stopped; `kathalu:autonext`, the "Then another" switch), and the footer says so.
+A static site with a small Node build step, served by a Worker with static assets only (no Worker code). Each story page inlines the shared tokens CSS, `src/kathalu.css`, the `kb-theme` pre-paint script (`src/prepaint.js`; `test/prepaint.test.js` fails if it drifts from `packages/ui`), the story's data and the player. It loads only its own pictures, its narration and the self-hosted fonts: nothing from other sites, no analytics, no cookies. What it remembers stays in `localStorage` on the device (`kathalu:resume`, where you stopped; `kathalu:autonext`, the "Then another" switch; `kathalu:words`, the words choice), and the footer says so.
 
 The look is an old Telugu story magazine: a vermilion page, a turmeric frame round each picture, warm paper for the words. The same in light and dark, except the paper, which dims.
 
@@ -26,6 +26,7 @@ src/player.js               the story player (inlined)
 src/home.js                 the home page's "Carry on" link (inlined)
 src/kathalu.css             page styles
 scripts/story.mjs           loads stories and series and checks them, and the THEMES list; test/story.test.js
+scripts/translit.mjs        Telugu in easy English letters, at build time; test/translit.test.js
 scripts/library.mjs         theme and series shelves, what to play next and the play order; test/library.test.js
 scripts/build.mjs           the build: story, home, theme and series pages, card pictures, fonts, 404, sitemap, SEO tags
 public/                     favicon and og.jpg (the link-preview image)
@@ -36,6 +37,7 @@ public/                     favicon and og.jpg (the link-preview image)
 - **One recording, one clock.** Everything follows `audio.currentTime`: which picture shows, where the camera is, the weather, the caption and the progress bar. Pausing and jumping need no timers.
 - **Scenes.** Each has a start time `t` (the first is 0), a picture, an effect `fx` (one of `EFFECTS` in `scripts/story.mjs`) and a camera `cam`: `[scale, x%, y%, scale, x%, y%]`, from the start of the scene to its end, eased. Scales are 1 or more; the player clamps the shift so no edge shows.
 - **Captions** are `[start, end, text]` in seconds, one sentence each, from the recording: cut at its pauses and each piece transcribed (Sarvam `saarika`, at most 30 s a request), or a forced alignment where one is to hand. Audio tags such as `[whispering]` are left out.
+- **Words**: the caption and the story text below are in Telugu (the default), Telugu with English letters under it, or English, as chosen with the buttons under the player. The choice is a class on `<html>` (`k-w-te`, `k-w-both`, `k-w-en`) that the styles follow, so it outlasts a "Then another" swap. The English letters are made at build time (`scripts/translit.mjs`): the cues' go in the page data as `lat`, the scenes' in the story text.
 - **Lightning** flashes at the times in `lightning`.
 - **Reduced motion** turns off the camera and the weather; the pictures still change.
 
@@ -54,6 +56,7 @@ public/                     favicon and og.jpg (the link-preview image)
 2. Paint a character sheet first, then each scene with the sheet as its reference, so the people stay the same. Ask for 16:9, no text in the picture.
 3. Record the narration once with Gemini TTS (`gemini-3.8-flash-tts`, voice `Kore`) through the native API: `POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash-tts:generateContent`, header `x-goog-api-key`, `responseModalities: ["AUDIO"]` and the voice in `speechConfig.voiceConfig.prebuiltVoiceConfig.voiceName` (the OpenAI-compatible endpoint fails for TTS). Put the direction before the text: "Read this Telugu story aloud as a warm, unhurried village storyteller, like a grandmother telling a tale to children at bedtime, in natural spoken Telugu…", then a line per mood the story needs, ending "Say only the story." It comes back as a WAV (24 kHz, 16-bit mono); convert to a 96 kbps mono MP3 at 44.1 kHz. A story of 100 s comes back whole in one request; check the end all the same. The key is `GEMINI_API_KEY` in the environment and never enters the repo. The first four stories were recorded with ElevenLabs (`eleven_v4`, voice "Nalini"); for a long one there, record it in two halves at a scene break and join them with a short silence.
 4. Time the captions: find the pauses (`ffmpeg -af silencedetect=noise=-40dB:d=0.3`), transcribe the speech between each pair, match the pieces to the sentences for `cues` (a sentence that shares a piece gets its share by length), and set each scene's `t` at its first sentence. The transcripts are also the check that every word was read.
-5. `pnpm build` checks the story; then listen to it through once in the browser.
+5. Check the English letters: run the build and read the story with "తెలుగు + abc". Names take their capital from the English text; where the English spells a name differently (Seethamma, not Seetamma), or a word reads badly, add it to `translit` in `story.json` (`{ "సీతమ్మ": "Seethamma" }`). A key matches the start of a word, so it covers "సీతమ్మకు" too; for a name whose endings change (సోములు, సోములూ), give the stem with its a (`"సోముల": "Somula"`).
+6. `pnpm build` checks the story; then listen to it through once in the browser.
 
 The page says the voice is computer-made and the pictures are AI-generated.

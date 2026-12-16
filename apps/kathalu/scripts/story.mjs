@@ -27,7 +27,7 @@ export const SUMMARY_MAX = 100;
  * @typedef {{
  *   id: string, title: string, titleEn: string, description: string, place: string, moral: string,
  *   number: number, published: string, themes: string[], summary: string,
- *   series?: { id: string, part: number }, youtube?: string,
+ *   series?: { id: string, part: number }, youtube?: string, translit?: Record<string, string>,
  *   narration: { file: string, seconds: number, credit: string },
  *   lightning?: number[], scenes: Scene[], cues: [number, number, string][]
  * }} Story
@@ -49,6 +49,14 @@ export function problems(story, dir) {
   else if (story.summary.length > SUMMARY_MAX) out.push(`summary is ${story.summary.length} characters; keep it to ${SUMMARY_MAX}, one line on a card`);
   if (story.series && (typeof story.series.id !== "string" || !Number.isInteger(story.series.part) || story.series.part < 1)) out.push("series is { id, part } with part 1, 2, 3…");
   if (story.youtube !== undefined && !/^https:\/\/(www\.)?(youtube\.com|youtu\.be)\//.test(story.youtube)) out.push("youtube is a https://youtube.com/ or https://youtu.be/ link");
+  if (story.translit !== undefined) {
+    if (typeof story.translit !== "object" || Array.isArray(story.translit)) out.push("translit is { Telugu word: its spelling in English letters }");
+    else
+      for (const [te, lat] of Object.entries(story.translit)) {
+        if (!/^[\u0c00-\u0c7f]+$/.test(te)) out.push(`translit: "${te}" should be a Telugu word, with no spaces`);
+        if (typeof lat !== "string" || !/^[A-Za-z'-]+$/.test(lat)) out.push(`translit: "${te}" should be spelled in plain English letters`);
+      }
+  }
   const n = story.narration;
   if (!n || !existsSync(`${dir}${n.file}`)) out.push("its narration file is missing");
   if (!Array.isArray(story.scenes) || story.scenes.length < 2) {

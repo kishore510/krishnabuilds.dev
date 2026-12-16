@@ -9,6 +9,12 @@
   "published": "2026-12-12",
   "themes": ["friends", "kind"],
   "summary": "Two friends by the sea, one rich, one kind, and the cyclone that comes for both.",
+  "translit": {
+    "రంగరాజు": "Rangaraju",
+    "రంగా": "Ranga",
+    "సోముల": "Somula",
+    "గవ్వలపాలెం": "Gavvalapalem"
+  },
   "narration": {
     "file": "narration.mp3",
     "seconds": 207.31,
