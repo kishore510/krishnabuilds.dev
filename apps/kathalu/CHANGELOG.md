@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.13.0 (2026-12-16): the seventh story, Panchatantra part 2
+
+- Kaakulakoo Gudlagoobalakoo Paga Enduku? (Why the Crows and the Owls Became Enemies), Panchatantra part 2: the morning after part 1, the princes ask how the crows' war began, and Vishnusharma tells of the day the birds, tired of a king who never looked after them, nearly crowned the owl Arimardana, until the old crow Sthirajivi stopped them with the tale of a little hare who sent a herd of elephants away in the Moon's name. Fifteen painted scenes and a 4-minute narration in Telugu: Kore tells it, with the same voices as part 1 for Vishnusharma, the youngest prince and Sthirajivi, and new ones for the owl, the hare and the elephant king.
+- Each level has its own look again: the ashram in warm gold, the birds' council in a cool rose-and-grey dawn, and the hares' tale in moonlit silver and deep night blue.
+- The owl Arimardana is kept as a character, for the owls' later stories.
+
 ## 0.12.2 (2026-12-16): the frogs' story, told without the stops
 
 - The Frogs Who Rode the Snake is re-recorded in eight scenes so each speaker's line plays in one piece: no more "మహారాజా," అన్నాడు, "…" breaking up a voice. Where a line needs telling how it is said, the narrator says it first ("పాము నీరసంగా అంది, …"). The Telugu and English text and the captions follow.
