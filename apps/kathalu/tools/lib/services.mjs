@@ -1,0 +1,93 @@
+// @ts-check
+// The three services the pipeline calls. Keys come from the environment and
+// never enter the repo: GEMINI_API_KEY for Gemini, SARVAM_API_KEY for Sarvam
+// (in a cloud session the proxy may add Sarvam's key itself).
+
+import { readFileSync } from "node:fs";
+
+const GEMINI = "https://generativelanguage.googleapis.com/v1beta/models";
+export const IMAGE_MODEL = "gemini-3.1-flash-image";
+export const TTS_MODEL = "gemini-3.8-flash-tts";
+export const STT_MODEL = "saarika:v2.5";
+
+function geminiKey() {
+  const key = process.env.GEMINI_API_KEY;
+  if (!key) throw new Error("Set GEMINI_API_KEY in the environment (never in the repo).");
+  return key;
+}
+
+/** @param {string} model @param {unknown} body */
+async function gemini(model, body) {
+  const res = await fetch(`${GEMINI}/${model}:generateContent`, {
+    method: "POST",
+    headers: { "content-type": "application/json", "x-goog-api-key": geminiKey() },
+    body: JSON.stringify(body),
+  });
+  const json = await res.json();
+  if (!res.ok) throw new Error(`${model}: ${res.status} ${JSON.stringify(json).slice(0, 400)}`);
+  /** @type {{ inlineData?: { mimeType: string, data: string }, text?: string }[]} */
+  const parts = json.candidates?.[0]?.content?.parts ?? [];
+  const data = parts.find((p) => p.inlineData)?.inlineData;
+  if (!data) throw new Error(`${model} sent nothing back: ${JSON.stringify(json).slice(0, 400)}`);
+  return { mime: data.mimeType, bytes: Buffer.from(data.data, "base64"), text: parts.map((p) => p.text ?? "").join("") };
+}
+
+/**
+ * A painting, 16:9, from a prompt and reference pictures (paths).
+ * @param {string} prompt @param {string[]} refs
+ */
+export async function paint(prompt, refs) {
+  const parts = [
+    ...refs.map((path) => ({ inlineData: { mimeType: path.endsWith(".png") ? "image/png" : "image/jpeg", data: readFileSync(path).toString("base64") } })),
+    { text: prompt },
+  ];
+  return gemini(IMAGE_MODEL, {
+    contents: [{ parts }],
+    generationConfig: { responseModalities: ["IMAGE"], imageConfig: { aspectRatio: "16:9" } },
+  });
+}
+
+/** Speech, as a WAV, from the direction and text in one prompt. @param {string} prompt @param {string} voice */
+export async function speak(prompt, voice) {
+  const out = await gemini(TTS_MODEL, {
+    contents: [{ parts: [{ text: prompt }] }],
+    generationConfig: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: voice } } } },
+  });
+  // Some replies are raw 16-bit PCM (audio/L16); give those a WAV header.
+  if (out.bytes.subarray(0, 4).toString() === "RIFF") return out.bytes;
+  const rate = Number(/rate=(\d+)/.exec(out.mime)?.[1] ?? 24000);
+  return wav(out.bytes, rate);
+}
+
+/** A WAV header on 16-bit mono PCM. @param {Buffer} pcm @param {number} rate */
+function wav(pcm, rate) {
+  const h = Buffer.alloc(44);
+  h.write("RIFF", 0);
+  h.writeUInt32LE(36 + pcm.length, 4);
+  h.write("WAVEfmt ", 8);
+  h.writeUInt32LE(16, 16);
+  h.writeUInt16LE(1, 20);
+  h.writeUInt16LE(1, 22);
+  h.writeUInt32LE(rate, 24);
+  h.writeUInt32LE(rate * 2, 28);
+  h.writeUInt16LE(2, 32);
+  h.writeUInt16LE(16, 34);
+  h.write("data", 36);
+  h.writeUInt32LE(pcm.length, 40);
+  return Buffer.concat([h, pcm]);
+}
+
+/** What was said in a short WAV (30 s at most), in Telugu. @param {Buffer} wavBytes */
+export async function transcribe(wavBytes) {
+  const form = new FormData();
+  form.append("file", new Blob([new Uint8Array(wavBytes)], { type: "audio/wav" }), "piece.wav");
+  form.append("model", STT_MODEL);
+  form.append("language_code", "te-IN");
+  /** @type {Record<string, string>} */
+  const headers = {};
+  if (process.env.SARVAM_API_KEY) headers["api-subscription-key"] = process.env.SARVAM_API_KEY;
+  const res = await fetch("https://api.sarvam.ai/speech-to-text", { method: "POST", headers, body: form });
+  const json = await res.json();
+  if (!res.ok) throw new Error(`Sarvam: ${res.status} ${JSON.stringify(json).slice(0, 300)}${res.status === 403 ? " (set SARVAM_API_KEY)" : ""}`);
+  return String(json.transcript ?? "");
+}

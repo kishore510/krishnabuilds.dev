@@ -1,0 +1,162 @@
+import { readFileSync } from "node:fs";
+
+import { describe, expect, it } from "vitest";
+
+import { APP_DIR } from "../scripts/story.mjs";
+import { latinFor } from "../scripts/translit.mjs";
+import { draftProblems, parseDraft, teluguHash, template } from "../tools/lib/draft.mjs";
+import { capPieces, compareCues, piecesFromSilences, sentences, timeStory, unLatin } from "../tools/lib/timing.mjs";
+import { assTime, buildAss, camExpr, filterGraph, sceneFrames, shortCut } from "../tools/lib/video.mjs";
+
+const read = (path) => readFileSync(`${APP_DIR}${path}`, "utf8");
+const story = JSON.parse(read("stories/chillu-kunda/story.json"));
+
+describe("draft.md", () => {
+  const draft = parseDraft(read("stories/chillu-kunda/draft.md"));
+
+  it("Chillu Kunda's draft has no problems and says what its story.json says", () => {
+    expect(draftProblems(draft)).toEqual([]);
+    expect(draft.title).toBe(story.title);
+    expect(draft.themes).toEqual(story.themes);
+    expect(draft.translit).toEqual(story.translit);
+    expect(draft.scenes.map((s) => s.te)).toEqual(story.scenes.map((s) => s.te));
+    expect(draft.scenes.map((s) => s.cam)).toEqual(story.scenes.map((s) => s.cam));
+    expect(draft.characters.map((c) => c.id)).toEqual(["veerayya", "erramatti-children"]);
+  });
+
+  it("a new draft's template reads back with no problems", () => {
+    const d = parseDraft(template("new-one", 6, "2026-12-20"));
+    expect(draftProblems(d)).toEqual([]);
+    expect(d.number).toBe(6);
+    expect(d.scenes).toHaveLength(2);
+  });
+
+  it("a value carries on over lines, and a blank line ends it", () => {
+    const d = parseDraft("id: a\nsummary: one\ntwo\n\n## Scene 1\nte: మొదటి\nరెండవ\nen: x");
+    expect(d.summary).toBe("one two");
+    expect(d.scenes[0].te).toBe("మొదటి రెండవ");
+    expect(() => parseDraft("id: a\n\nstray line")).toThrow(/belongs to no key/);
+    expect(() => parseDraft("## Scene 2")).toThrow(/Scene 1/);
+  });
+
+  it("catches a bad effect, a stranger in a scene and English in the Telugu", () => {
+    const d = parseDraft(read("stories/chillu-kunda/draft.md"));
+    d.scenes[0].fx = "snow";
+    d.scenes[1].who = ["ravana"];
+    d.scenes[2].te += " hello";
+    const found = draftProblems(d).join("\n");
+    expect(found).toMatch(/scene 1: fx/);
+    expect(found).toMatch(/scene 2: who names "ravana"/);
+    expect(found).toMatch(/scene 3: te has English letters/);
+  });
+
+  it("the owner's read covers the Telugu, and only the Telugu", () => {
+    const d = parseDraft(read("stories/chillu-kunda/draft.md"));
+    const before = teluguHash(d);
+    d.scenes[0].en = "Changed English.";
+    expect(teluguHash(d)).toBe(before);
+    d.scenes[0].te += " మళ్లీ.";
+    expect(teluguHash(d)).not.toBe(before);
+  });
+});
+
+describe("timing", () => {
+  it("cuts the Gemini stories into the same sentences as their captions", () => {
+    for (const id of ["chillu-kunda", "pichhuka-moola"]) {
+      const s = JSON.parse(read(`stories/${id}/story.json`));
+      expect(s.scenes.flatMap((x) => sentences(x.te))).toEqual(s.cues.map((c) => c[2]));
+    }
+  });
+
+  it("keeps a quote with who said it", () => {
+    expect(sentences('"ఎందుకు?" అని అడిగాడు. సరే.')).toEqual(['"ఎందుకు?" అని అడిగాడు.', "సరే."]);
+    expect(sentences('అతను "రా. కూర్చో." అన్నాడు.')).toEqual(['అతను "రా. కూర్చో." అన్నాడు.']);
+  });
+
+  it("finds the speech between pauses and cuts long pieces", () => {
+    const log = "[silencedetect] silence_start: 3.4\n[silencedetect] silence_end: 3.9 | silence_duration: 0.5\n[silencedetect] silence_start: 9.95\n[silencedetect] silence_end: 10.0 | silence_duration: 0.05";
+    expect(piecesFromSilences(log, 10)).toEqual([
+      { start: 0, end: 3.4 },
+      { start: 3.9, end: 9.95 },
+    ]);
+    expect(capPieces([{ start: 0, end: 60 }])).toHaveLength(3);
+  });
+
+  it("shares a piece between its sentences by length, and takes two pieces for one sentence", () => {
+    const pieces = [
+      { start: 0, end: 4, text: "అమ్మ వచ్చింది. నాన్న వచ్చాడు." },
+      { start: 5, end: 7, text: "పిల్లలు ఆడుకుంటూ" },
+      { start: 7.5, end: 9, text: "నవ్వారు." },
+    ];
+    const r = timeStory(["అమ్మ వచ్చింది. నాన్న వచ్చాడు.", "పిల్లలు ఆడుకుంటూ నవ్వారు."], pieces);
+    expect(r.cues.map((c) => c[2])).toEqual(["అమ్మ వచ్చింది.", "నాన్న వచ్చాడు.", "పిల్లలు ఆడుకుంటూ నవ్వారు."]);
+    expect(r.cues[0][0]).toBe(0);
+    expect(r.cues[0][1]).toBeGreaterThan(1.5);
+    expect(r.cues[0][1]).toBeLessThan(2.5);
+    expect(r.cues[1][1]).toBe(4);
+    expect(r.cues[2]).toEqual([5, 9, "పిల్లలు ఆడుకుంటూ నవ్వారు."]);
+    expect(r.sceneTimes).toEqual([0, 5]);
+    expect(r.missing).toEqual([]);
+  });
+
+  it("reports a word that did not come back", () => {
+    const r = timeStory(["ఒక రాజు ఉండేవాడు. అతనికి ఏడుగురు కొడుకులు."], [{ start: 0, end: 4, text: "ఒక రాజు ఉండేవాడు. అతనికి కొడుకులు." }]);
+    expect(r.missing).toEqual(["ఏడుగురు"]);
+  });
+
+  it("puts back a name the transcriber wrote in English letters", () => {
+    const paras = story.scenes.map((s) => s.te);
+    expect(unLatin("Erramattipalle అనే ఊరు", paras, latinFor(story))).toBe("ఎర్రమట్టిపల్లె అనే ఊరు");
+  });
+
+  it("compares new captions with old", () => {
+    const c = compareCues(
+      [
+        [0, 1, "a"],
+        [1.2, 2, "b"],
+      ],
+      [
+        [0, 1.1, "a"],
+        [1.2, 2, "b"],
+      ],
+    );
+    expect(c).toMatchObject({ same: true, max: 0.1 });
+  });
+});
+
+describe("video", () => {
+  it("cuts frames on the scene times without drift", () => {
+    const f = sceneFrames([0, 19.14, 35.71], 50);
+    expect(f.reduce((a, b) => a + b)).toBe(1500);
+    expect(f[0]).toBe(574);
+  });
+
+  it("moves the camera as the player does", () => {
+    // ffmpeg's expressions, run as JavaScript.
+    const run = (expr, vars) => Function(...Object.keys(vars), "iff", "lt", "max", "min", "pow", `return ${expr.replace(/\bif\(/g, "iff(")}`)(...Object.values(vars), (c, a, b) => (c ? a : b), (a, b) => a < b, Math.max, Math.min, Math.pow);
+    const e = camExpr([1.2, -8, 4, 1, 0, 0], 101);
+    expect(run(e.z, { on: 0 })).toBeCloseTo(1.2);
+    expect(run(e.z, { on: 50 })).toBeCloseTo(1.1);
+    expect(run(e.z, { on: 100 })).toBeCloseTo(1);
+    // translate(-8%) scale(1.2): the window's left edge is 8%/1.2 right of where a centred window's would be.
+    const x = run(e.x, { on: 0, zoom: 1.2, iw: 1200 });
+    expect(x).toBeCloseTo(600 + (8 * 1200) / 120 - 500);
+    // At scale 1 there is nothing to shift.
+    expect(run(e.x, { on: 100, zoom: 1, iw: 1200 })).toBeCloseTo(0);
+  });
+
+  it("writes subtitles with the English letters under each caption", () => {
+    const ass = buildAss({ title: "చిల్లు కుండ", titleEn: "The Leaky Pot", titleLat: "Chillu kunda", cues: [[0.5, 2, "ఒక {ఊరు}."]], lat: ["Oka ooru."], end: 5 }, "wide");
+    expect(ass).toMatch(/Dialogue: 0,0:00:00.35,0:00:03.50,Cap,,0,0,0,,ఒక ఊరు\.\\N\{[^}]+\}Oka ooru\./);
+    expect(assTime(3725.5)).toBe("1:02:05.50");
+  });
+
+  it("ends the Short after a whole sentence, before a minute", () => {
+    expect(shortCut(story.cues)).toBeLessThanOrEqual(54);
+    expect(story.cues.some((c) => c[1] === shortCut(story.cues))).toBe(true);
+    const g = filterGraph({ scenes: story.scenes.slice(0, 2), end: 30, ass: "/w/x.ass", fonts: "/w/f/", fadeAt: 27 }, "short");
+    expect(g).toMatch(/concat=n=2/);
+    expect(g).toMatch(/pad=1080:1920/);
+    expect(g).toMatch(/afade=t=out:st=27/);
+  });
+});
