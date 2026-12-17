@@ -8,7 +8,12 @@ To change the plan, edit **Next**: the order is the order to build in.
 
 The Indian Chronicles are complete.
 
-Every subject now has a story. Lives to add: Einstein (`europe`).
+Every subject now has a story. Lives to add, in this order:
+
+- Adi Shankaracharya (`south-asia`: Kaladi to Kashi, the four mathas, Kedarnath; dates disputed, label tradition as tradition)
+- Ramakrishna Paramahamsa (`south-asia`: Kamarpukur and Dakshineswar)
+- Swami Vivekananda (`world`: the wandering years in India, Chicago 1893, Belur Math)
+- Einstein (`europe`)
 
 Biology and Medicine now has The Gene and fits the `world` map; Smallpox, from variolation to eradication, is the remaining biology story.
 
