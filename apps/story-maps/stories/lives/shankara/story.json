@@ -1,0 +1,674 @@
+{
+  "id": "shankara",
+  "title": "Adi Shankaracharya",
+  "description": "An illustrated map of the life of Adi Shankaracharya, the teacher of non-dualism, as tradition tells it: from Kaladi on the Periyar to his teacher on the Narmada, Kashi and the Himalaya, the debates at Prayag and Mahishmati, the four seats at Sringeri, Puri, Dwarka and Jyotirmath, the throne of wisdom in Kashmir, Kedarnath, and how he is remembered today.",
+  "canvas": "geo",
+  "basemap": "south-asia",
+  "source": "Tradition",
+  "nativeLang": "sa",
+  "routes": "chapter",
+  "mapLabel": "Illustrated map of the life of Adi Shankaracharya, traditionally 788 to 820 CE",
+  "note": "Shankara’s own commentaries are the firm ground; almost everything about his life comes from lives (Shankara Vijayas) written centuries later, which disagree on order, places and dates, and those chapters are tagged Tradition. His dates are disputed: 788 to 820 CE is traditional, many scholars prefer the early 8th century, and some monasteries give 509 to 477 BCE. Mahishmati is pinned at Maheshwar, one of two places that claim it. The map is stylised and not to scale.",
+  "places": {
+    "kaladi": {
+      "name": "Kaladi",
+      "at": [
+        76.44,
+        10.17
+      ],
+      "glyph": "village",
+      "label": "right"
+    },
+    "omkareshwar": {
+      "name": "Omkareshwar",
+      "at": [
+        76.15,
+        22.24
+      ],
+      "glyph": "hermitage",
+      "label": "left"
+    },
+    "kashi": {
+      "name": "Kashi",
+      "at": [
+        83.01,
+        25.31
+      ],
+      "glyph": "shrine",
+      "label": "right"
+    },
+    "badrinath": {
+      "name": "Badrinath",
+      "at": [
+        79.49,
+        30.74
+      ],
+      "glyph": "palm-leaf",
+      "label": "top"
+    },
+    "prayag": {
+      "name": "Prayag",
+      "at": [
+        81.88,
+        25.43
+      ],
+      "glyph": "sacred-fire",
+      "label": "left"
+    },
+    "mahishmati": {
+      "name": "Mahishmati",
+      "at": [
+        75.59,
+        22.18
+      ],
+      "glyph": "palace",
+      "label": "bottom"
+    },
+    "sringeri": {
+      "name": "Sringeri",
+      "at": [
+        75.25,
+        13.42
+      ],
+      "glyph": "gopuram",
+      "label": "left"
+    },
+    "puri": {
+      "name": "Puri",
+      "at": [
+        85.83,
+        19.81
+      ],
+      "glyph": "shrine",
+      "label": "right"
+    },
+    "dwarka": {
+      "name": "Dwarka",
+      "at": [
+        68.97,
+        22.24
+      ],
+      "glyph": "flag",
+      "label": "right"
+    },
+    "jyotirmath": {
+      "name": "Jyotirmath",
+      "at": [
+        79.56,
+        30.56
+      ],
+      "glyph": "mountain",
+      "label": "bottom"
+    },
+    "sharada": {
+      "name": "Sharada Peeth",
+      "at": [
+        74.18,
+        34.79
+      ],
+      "glyph": "gate",
+      "label": "right"
+    },
+    "kedarnath": {
+      "name": "Kedarnath",
+      "at": [
+        79.07,
+        30.73
+      ],
+      "glyph": "memorial",
+      "label": "left"
+    }
+  },
+  "travellers": {
+    "shankara": {
+      "name": "Shankara",
+      "icon": "monk"
+    }
+  },
+  "phases": {
+    "home": {
+      "name": "Kaladi",
+      "color": "#4fc3b0"
+    },
+    "seeker": {
+      "name": "The seeker",
+      "color": "#e0a23a"
+    },
+    "teacher": {
+      "name": "Teacher and debater",
+      "color": "#5b8fd0"
+    },
+    "seats": {
+      "name": "The four seats",
+      "color": "#e0573a"
+    },
+    "last": {
+      "name": "Last journey",
+      "color": "#a678e0"
+    },
+    "memory": {
+      "name": "Remembered",
+      "color": "#8fcf8a"
+    }
+  },
+  "routeStyles": {
+    "walk": {
+      "color": "#ff8a1f",
+      "width": 3,
+      "dash": "3 5",
+      "cap": "round"
+    }
+  },
+  "timeline": {
+    "track": [
+      {
+        "until": 11,
+        "color": "rgba(79,195,176,.35)"
+      },
+      {
+        "until": 23,
+        "color": "rgba(224,162,58,.35)"
+      },
+      {
+        "until": 41,
+        "color": "rgba(91,143,208,.35)"
+      },
+      {
+        "until": 71,
+        "color": "rgba(224,87,58,.35)"
+      },
+      {
+        "until": 83,
+        "color": "rgba(166,120,224,.35)"
+      },
+      {
+        "until": 100,
+        "color": "rgba(143,207,138,.35)"
+      }
+    ],
+    "ticks": [
+      {
+        "at": 2,
+        "text": "788"
+      },
+      {
+        "at": 80,
+        "text": "820"
+      },
+      {
+        "at": 88,
+        "text": "1346"
+      },
+      {
+        "at": 97,
+        "text": "2023"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "place": "kaladi",
+      "phase": "home",
+      "title": "Born by the Periyar",
+      "native": "आदि शङ्कराचार्य",
+      "when": "Traditionally 788 CE",
+      "at": 2,
+      "camera": {
+        "at": [
+          77.5,
+          12
+        ],
+        "width": 10
+      },
+      "legs": [],
+      "text": "Tradition says Shankara was born at Kaladi, a village on the Periyar river in Kerala, to the Nambudiri Brahmin couple Shivaguru and Aryamba, after they prayed to Shiva at Thrissur. His dates are disputed: 788 to 820 CE is the usual traditional span, many scholars prefer the early 8th century, and some monasteries say 509 BCE.",
+      "today": "Today: Kaladi, Ernakulam district, Kerala, India."
+    },
+    {
+      "place": "kaladi",
+      "phase": "home",
+      "title": "The crocodile in the river",
+      "native": "संन्यास",
+      "when": "Tradition: about age 8",
+      "at": 8,
+      "camera": {
+        "at": [
+          77.5,
+          12
+        ],
+        "width": 10
+      },
+      "legs": [],
+      "text": "His father dies young, and the boy masters the Vedas early. Tradition tells that a crocodile seized his leg while he bathed in the Periyar, and he begged his mother to let him take vows of renunciation (sannyasa) before he died. She agreed, the crocodile let go, and he left home, promising to return when she died.",
+      "today": "Today: a bathing ghat at Kaladi is still called Muthala Kadavu, the crocodile ghat."
+    },
+    {
+      "place": "omkareshwar",
+      "phase": "seeker",
+      "title": "The teacher in the cave",
+      "native": "गोविन्द भगवत्पाद",
+      "when": "Tradition: in his boyhood",
+      "at": 14,
+      "camera": {
+        "at": [
+          76.3,
+          16.2
+        ],
+        "width": 16
+      },
+      "legs": [
+        {
+          "from": "kaladi",
+          "to": "omkareshwar",
+          "traveller": "shankara",
+          "style": "walk",
+          "bend": 0.08
+        }
+      ],
+      "text": "Walking north, tradition says, the boy reaches the Narmada at Omkareshwar and finds the sage Govinda Bhagavatpada in a cave by the river. Govinda, said to be a pupil of Gaudapada, first teacher of non-dualism (Advaita), initiates him as a monk. Legend adds that Shankara stilled a flood of the Narmada by holding it in his water pot.",
+      "today": "Today: Omkareshwar, Khandwa district, Madhya Pradesh, India; a cave below the temple is shown as Govinda’s."
+    },
+    {
+      "place": "kashi",
+      "phase": "seeker",
+      "title": "The outcaste at Kashi",
+      "native": "मनीषापञ्चकम्",
+      "when": "Tradition: in his youth",
+      "at": 20,
+      "camera": {
+        "at": [
+          79.6,
+          23.8
+        ],
+        "width": 10
+      },
+      "legs": [
+        {
+          "from": "omkareshwar",
+          "to": "kashi",
+          "traveller": "shankara",
+          "style": "walk",
+          "bend": 0.08
+        }
+      ],
+      "text": "Sent by his teacher to Kashi, Shankara teaches and gains his first disciple, Sanandana, later called Padmapada. Tradition tells that an outcaste (chandala) with four dogs blocked his path; told to move aside, the man asked whether a body or a self should move. Shankara bowed to him, and the hymn Manisha Panchakam is said to record it.",
+      "today": "Today: Varanasi, Uttar Pradesh, India."
+    },
+    {
+      "place": "badrinath",
+      "phase": "teacher",
+      "source": "History",
+      "title": "Commentaries in the mountains",
+      "native": "ब्रह्मसूत्रभाष्य",
+      "when": "8th century CE (disputed)",
+      "at": 26,
+      "camera": {
+        "at": [
+          81.3,
+          28
+        ],
+        "width": 9
+      },
+      "legs": [
+        {
+          "from": "kashi",
+          "to": "badrinath",
+          "traveller": "shankara",
+          "style": "walk",
+          "bend": 0.08
+        }
+      ],
+      "text": "Tradition places his writing at Badrikashrama in the Himalaya. What survives is firmer ground: a commentary (bhashya) on the Brahma Sutra, commentaries on the principal Upanishads and the Bhagavad Gita, and the Upadeshasahasri. Their argument: only brahman is real, the self (atman) is brahman, and the changing world is appearance (maya). Many hymns credited to him are probably later.",
+      "today": "Today: Badrinath, Chamoli district, Uttarakhand, India."
+    },
+    {
+      "place": "prayag",
+      "phase": "teacher",
+      "title": "Kumarila on the pyre",
+      "native": "कुमारिल भट्ट",
+      "when": "Tradition",
+      "at": 32,
+      "camera": {
+        "at": [
+          80.6,
+          28
+        ],
+        "width": 9
+      },
+      "legs": [
+        {
+          "from": "badrinath",
+          "to": "prayag",
+          "traveller": "shankara",
+          "style": "walk",
+          "bend": 0.08
+        }
+      ],
+      "text": "Tradition says Shankara came to Prayag to debate Kumarila Bhatta, the great defender of Vedic ritual (Mimamsa), and found him on a slow fire of husks, atoning for having studied under Buddhists in order to refute them. Too late to debate, Kumarila sent him to his pupil Mandana Mishra. Historians doubt the meeting: Kumarila probably lived earlier.",
+      "today": "Today: Prayagraj, Uttar Pradesh, India, where the Ganga and the Yamuna meet."
+    },
+    {
+      "place": "mahishmati",
+      "phase": "teacher",
+      "title": "The great debate",
+      "native": "मण्डन मिश्र",
+      "when": "Tradition",
+      "at": 38,
+      "camera": {
+        "at": [
+          78.7,
+          23.8
+        ],
+        "width": 10
+      },
+      "legs": [
+        {
+          "from": "prayag",
+          "to": "mahishmati",
+          "traveller": "shankara",
+          "style": "walk",
+          "bend": 0.08
+        }
+      ],
+      "text": "At Mahishmati, tradition says, Shankara debated the householder Mandana Mishra for days, with Mandana’s learned wife Ubhaya Bharati as judge, the loser to take the winner’s way of life. Mandana lost and became the monk Sureshvara. Whether Mandana and Sureshvara were one man is disputed, as is Mahishmati: Maheshwar on the Narmada and Mahishi in Bihar both claim it.",
+      "today": "Today: Maheshwar, Khargone district, Madhya Pradesh, India; Mahishi is in Saharsa district, Bihar."
+    },
+    {
+      "place": "sringeri",
+      "phase": "seats",
+      "title": "The first monastery",
+      "native": "शृङ्गेरी",
+      "when": "Tradition",
+      "at": 44,
+      "camera": {
+        "at": [
+          76,
+          17.8
+        ],
+        "width": 14
+      },
+      "legs": [
+        {
+          "from": "mahishmati",
+          "to": "sringeri",
+          "traveller": "shankara",
+          "style": "walk",
+          "bend": 0.08
+        }
+      ],
+      "text": "On the Tunga river, tradition says, Shankara saw a cobra spread its hood to shade a frog giving birth, and chose the spot for a monastery (matha) where enemies lived at peace. Sringeri is called the first of four seats he set at the corners of India, with Sureshvara as its head. Its own records are much later.",
+      "today": "Today: Sringeri, Chikkamagaluru district, Karnataka, India, home of the Sringeri Sharada Peetham."
+    },
+    {
+      "place": "kaladi",
+      "phase": "seats",
+      "title": "A promise kept",
+      "native": "आर्याम्बा",
+      "when": "Tradition",
+      "at": 50,
+      "camera": {
+        "at": [
+          76,
+          11.8
+        ],
+        "width": 10
+      },
+      "legs": [
+        {
+          "from": "sringeri",
+          "to": "kaladi",
+          "traveller": "shankara",
+          "style": "walk",
+          "bend": 0.08
+        }
+      ],
+      "text": "Tradition says that when his mother lay dying he came home, as promised. Monks were not meant to perform funeral rites, and the village Brahmins refused to help, so Shankara cremated Aryamba himself in the grounds of the house. Legend links this to an old custom of some Nambudiri families near Kaladi, cremating their dead at home.",
+      "today": "Today: a shrine at Kaladi marks the place of Aryamba’s cremation."
+    },
+    {
+      "place": "puri",
+      "phase": "seats",
+      "title": "The eastern seat",
+      "native": "गोवर्धन मठ",
+      "when": "Tradition",
+      "at": 56,
+      "camera": {
+        "at": [
+          81,
+          15
+        ],
+        "width": 14
+      },
+      "legs": [
+        {
+          "from": "kaladi",
+          "to": "puri",
+          "traveller": "shankara",
+          "style": "walk",
+          "bend": 0.08
+        }
+      ],
+      "text": "His tour of victory (digvijaya), as the lives call it, takes him to every corner of India. Tradition says he founded the Govardhana Matha at Puri, beside the Jagannath temple, with Padmapada as its first head, and gave each of the four seats one of the four Vedas. The Rigveda was Puri’s.",
+      "today": "Today: Puri, Odisha, India; the Govardhana Matha stands near the Jagannath temple."
+    },
+    {
+      "place": "dwarka",
+      "phase": "seats",
+      "title": "The western seat",
+      "native": "शारदा मठ",
+      "when": "Tradition",
+      "at": 62,
+      "camera": {
+        "at": [
+          77.4,
+          21
+        ],
+        "width": 22
+      },
+      "legs": [
+        {
+          "from": "puri",
+          "to": "dwarka",
+          "traveller": "shankara",
+          "style": "walk",
+          "bend": 0.08
+        }
+      ],
+      "text": "At Dwarka, the city tradition gives to Krishna, Shankara is said to have founded the western seat, the Sharada Matha (also called the Kalika Matha), with the Samaveda as its Veda. Its first head, in most accounts, was Hastamalaka, a boy said never to have spoken until he met Shankara and answered him in verse.",
+      "today": "Today: Dwarka, Devbhumi Dwarka district, Gujarat, India."
+    },
+    {
+      "place": "jyotirmath",
+      "phase": "seats",
+      "title": "The northern seat",
+      "native": "ज्योतिर्मठ",
+      "when": "Tradition",
+      "at": 68,
+      "camera": {
+        "at": [
+          74.3,
+          26.4
+        ],
+        "width": 14
+      },
+      "legs": [
+        {
+          "from": "dwarka",
+          "to": "jyotirmath",
+          "traveller": "shankara",
+          "style": "walk",
+          "bend": 0.08
+        }
+      ],
+      "text": "In the Himalaya near Badrinath, tradition says, Shankara founded Jyotirmath, the northern seat, for the Atharvaveda, under his disciple Totaka, a humble servant said to have burst into verse in praise of his teacher. The seat later stood empty for long periods; it was revived in 1941, and its succession has since been fought over in the courts.",
+      "today": "Today: Jyotirmath (Joshimath), Chamoli district, Uttarakhand, India."
+    },
+    {
+      "place": "sharada",
+      "phase": "last",
+      "title": "The throne of wisdom",
+      "native": "सर्वज्ञपीठ",
+      "when": "Tradition",
+      "at": 74,
+      "camera": {
+        "at": [
+          77,
+          32.6
+        ],
+        "width": 9
+      },
+      "legs": [
+        {
+          "from": "jyotirmath",
+          "to": "sharada",
+          "traveller": "shankara",
+          "style": "walk",
+          "bend": 0.08
+        }
+      ],
+      "text": "Tradition says that in Kashmir, at the temple of the goddess Sharada, a throne of omniscience (sarvajna pitha) could be taken only by a scholar no one could defeat. Its southern door had never opened; Shankara answered every challenger and took the seat. A rival tradition, kept at Kanchipuram, places this ascent there instead.",
+      "today": "Today: the ruins of the Sharada temple stand at Sharda, in the Neelum valley of Pakistan-administered Kashmir."
+    },
+    {
+      "place": "kedarnath",
+      "phase": "last",
+      "title": "The last journey",
+      "native": "केदारनाथ",
+      "when": "Traditionally 820 CE, aged 32",
+      "at": 80,
+      "camera": {
+        "at": [
+          76.6,
+          32.8
+        ],
+        "width": 10
+      },
+      "legs": [
+        {
+          "from": "sharada",
+          "to": "kedarnath",
+          "traveller": "shankara",
+          "style": "walk",
+          "bend": 0.08
+        }
+      ],
+      "text": "Tradition says Shankara’s life ended at 32, and most lives place his passing at Kedarnath, in the high Himalaya, where a shrine behind the temple marks his resting place (samadhi). Other traditions disagree: the Kanchi matha says he died at Kanchipuram, and a Kerala tradition says Thrissur. No source from his own time records his death.",
+      "today": "Today: Kedarnath, Rudraprayag district, Uttarakhand, India."
+    },
+    {
+      "place": "sringeri",
+      "phase": "memory",
+      "source": "History",
+      "title": "Vidyaranya and Vijayanagara",
+      "native": "विद्यारण्य",
+      "when": "1346 CE",
+      "at": 88,
+      "camera": {
+        "at": [
+          76,
+          14
+        ],
+        "width": 10
+      },
+      "legs": [],
+      "text": "In 1346 an inscription at Sringeri records the five Sangama brothers, founders of Vijayanagara, granting land to the matha. Its later head Vidyaranya was revered as the empire’s guide. The Shankara Digvijaya, the best-known life of Shankara, is credited to him, though many scholars date it centuries later. Most tales of his travels come from such lives.",
+      "today": "Today: the Vidyashankara temple, begun in 1338, stands beside the matha at Sringeri."
+    },
+    {
+      "place": "omkareshwar",
+      "phase": "memory",
+      "source": "History",
+      "title": "Remembered in stone",
+      "native": "एकात्मता की प्रतिमा",
+      "lang": "hi",
+      "when": "1910 to 2023",
+      "at": 97,
+      "camera": {
+        "at": [
+          76,
+          22.2
+        ],
+        "width": 10
+      },
+      "legs": [],
+      "text": "The Sringeri matha identified Kaladi as his birthplace and consecrated temples there to Shankara and his mother in 1910. At Kedarnath, floods in 2013 swept away his shrine; a new statue was unveiled there in 2021. In 2023 Madhya Pradesh unveiled a 108-foot statue of the boy monk at Omkareshwar, called the Statue of Oneness.",
+      "today": "Today: the Statue of Oneness stands on the Mandhata hill at Omkareshwar, Madhya Pradesh, India."
+    }
+  ],
+  "people": {
+    "heading": "People in his story",
+    "items": [
+      {
+        "id": "aryamba",
+        "name": "Aryamba",
+        "native": "आर्याम्बा",
+        "life": "not recorded",
+        "role": "Shankara’s mother",
+        "steps": [
+          0,
+          1,
+          8
+        ],
+        "text": "Tradition names Shankara’s mother Aryamba and his father Shivaguru, a Nambudiri Brahmin couple of Kaladi who prayed for a son at the Vadakkunnathan temple in Thrissur. Widowed early, she raised the boy alone. The lives make her consent to his vows, and his return for her funeral, the two turning points of his early life."
+      },
+      {
+        "id": "govinda",
+        "name": "Govinda Bhagavatpada",
+        "native": "गोविन्द भगवत्पाद",
+        "life": "not recorded",
+        "role": "His teacher, by tradition",
+        "steps": [
+          2,
+          3
+        ],
+        "text": "Named in tradition as the teacher who made Shankara a monk on the Narmada, Govinda Bhagavatpada is said to have been a pupil of Gaudapada, whose verses on the Mandukya Upanishad are the oldest surviving text of non-dualism (Advaita). Nothing else is reliably known of him; later legend makes him the sage Patanjali reborn."
+      },
+      {
+        "id": "kumarila",
+        "name": "Kumarila Bhatta",
+        "native": "कुमारिल भट्ट",
+        "life": "c. 7th century",
+        "role": "Mimamsa philosopher",
+        "steps": [
+          5
+        ],
+        "text": "A leading thinker of Mimamsa, the school that defended the Vedas as eternal and ritual action as the path to the good. His works attacked Buddhist ideas and shaped Hindu thought for centuries. The story of his death by fire in front of Shankara is tradition; most historians place Kumarila before Shankara’s time."
+      },
+      {
+        "id": "mandana",
+        "name": "Mandana Mishra",
+        "native": "मण्डन मिश्र",
+        "life": "8th century",
+        "role": "Rival, and by tradition a disciple",
+        "steps": [
+          6,
+          7
+        ],
+        "text": "Mandana Mishra wrote on ritual and on Vedanta; Sureshvara wrote verse explanations (varttikas) of Shankara’s commentaries. Tradition makes them one man, won over in the debate at Mahishmati and made first head of Sringeri. Many scholars think they were two people, since Mandana’s Vedanta differs from Shankara’s. His wife Ubhaya Bharati is honoured as a scholar herself."
+      },
+      {
+        "id": "padmapada",
+        "name": "Padmapada",
+        "native": "पद्मपाद",
+        "life": "8th century",
+        "role": "First disciple",
+        "steps": [
+          3,
+          9
+        ],
+        "text": "Sanandana was, in tradition, Shankara’s first disciple. Called across the Ganga by his teacher, he walked straight onto the water, and a lotus (padma) rose under each step, giving him his name. His Panchapadika, a commentary on Shankara’s commentary on the Brahma Sutra, survives in part, and tradition makes him the first head at Puri."
+      },
+      {
+        "id": "vidyaranya",
+        "name": "Vidyaranya",
+        "native": "विद्यारण्य",
+        "life": "14th century",
+        "role": "Head of the Sringeri matha",
+        "steps": [
+          14
+        ],
+        "text": "Head of the Sringeri matha in the 14th century and, tradition says, the guide of Harihara and Bukka, the founders of Vijayanagara. He is often identified with the scholar Madhava, and a famous life of Shankara is credited to him. Historians debate both the identification and how much he did for the empire."
+      }
+    ]
+  }
+}

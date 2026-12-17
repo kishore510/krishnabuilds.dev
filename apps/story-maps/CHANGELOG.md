@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.123.0
+
+- New story map in Lives: Adi Shankaracharya. His life as tradition tells it, from Kaladi on the Periyar and his teacher on the Narmada through Kashi, the debates at Prayag and Mahishmati, the four seats at Sringeri, Puri, Dwarka and Jyotirmath and the throne of wisdom in Kashmir to Kedarnath, then Vidyaranya and the Statue of Oneness. 16 chapters on the `south-asia` basemap, 6 people cards, no new glyphs; tagged Tradition, with the commentaries, the 1346 grant and the modern chapters tagged History.
+- Catalogue: the Shankara entry is now Adi Shankaracharya and opens this story instead of The Indian Philosophy story.
+- Backlog: Adi Shankaracharya moves to Built.
+
 ## 0.122.0
 
 - New story map in Invention, the first in that subject: Keeping Time. How people measured the hours and counted the years, from Babylon’s sixties and Egypt’s 24 hours through the zero line at Ujjain, Su Song’s clock tower, the first town clocks, Jai Singh’s observatories and Harrison’s sea clocks, to Greenwich in 1884, Indian Standard Time and the atomic second. 16 chapters on the `world` basemap, 5 people cards, no new glyphs.
