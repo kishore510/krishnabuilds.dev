@@ -6,7 +6,7 @@ import { APP_DIR } from "../scripts/story.mjs";
 import { latinFor } from "../scripts/translit.mjs";
 import { castFor, draftProblems, hasVoices, speechTagWarnings, NARRATOR, parseDraft, splitSpeakers, teluguHash, template } from "../tools/lib/draft.mjs";
 import { capPieces, compareCues, piecesFromSilences, sentences, timeStory, unLatin } from "../tools/lib/timing.mjs";
-import { clipPlan, finishGraph, hasSpeech, motionPrompt, sceneGraph } from "../tools/lib/animation.mjs";
+import { budgetPence, clipPlan, finishGraph, hasSpeech, motionPrompt, pence, pounds, sceneGraph, TOKENS_PER_CLIP } from "../tools/lib/animation.mjs";
 import { assTime, buildAss, buildSrt, camExpr, filterGraph, sceneFrames, shortCut } from "../tools/lib/video.mjs";
 
 const read = (path) => readFileSync(`${APP_DIR}${path}`, "utf8");
@@ -275,5 +275,17 @@ describe("animated video", () => {
     expect(g).toContain("[0:a]volume=0.18");
     expect(g).toContain("atrim=0:243.3");
     expect(g).toContain("amix=inputs=2:duration=first:normalize=0");
+  });
+
+  it("needs the owner's budget in pounds, and estimates at least what Kaaki Gudlagooba cost", () => {
+    expect(budgetPence(["--go"])).toBeUndefined();
+    expect(budgetPence(["--go", "--budget=0"])).toBeUndefined();
+    expect(budgetPence(["--go", "--budget=abc"])).toBeUndefined();
+    expect(budgetPence(["--budget=2"])).toBe(200);
+    expect(budgetPence(["--budget=£1.50"])).toBe(150);
+    // 20 clips came to £8.58 on the owner's bill: the estimate must not be lower.
+    expect(pence(20 * TOKENS_PER_CLIP)).toBeGreaterThanOrEqual(858);
+    expect(pence(965000)).toBeGreaterThanOrEqual(858);
+    expect(pounds(858)).toBe("£8.58");
   });
 });

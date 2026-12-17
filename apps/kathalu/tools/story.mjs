@@ -31,7 +31,7 @@ import { APP_DIR, loadSeries, libraryProblems, loadStories, problems } from "../
 import { latinFor } from "../scripts/translit.mjs";
 import { castFor, draftProblems, hasVoices, speechTagWarnings, loadDraft, NARRATOR, parseDraft, teluguHash, template } from "./lib/draft.mjs";
 import { animate, ANIMATE_MODEL, IMAGE_MODEL, paint, speak, speakLines, transcribe, TTS_MODEL } from "./lib/services.mjs";
-import { clipPlan, COST_NOTE, finishGraph, hasSpeech, motionPrompt, sceneGraph, TOKENS_PER_CLIP } from "./lib/animation.mjs";
+import { budgetPence, clipPlan, COST_NOTE, finishGraph, hasSpeech, motionPrompt, pence, pounds, sceneGraph, TOKENS_PER_CLIP } from "./lib/animation.mjs";
 import { capPieces, compareCues, piecesFromSilences, sentences, timeStory, unLatin } from "./lib/timing.mjs";
 import { buildAss, buildSrt, filterGraph, sceneFrames, shortCut } from "./lib/video.mjs";
 
@@ -463,11 +463,24 @@ async function cmdAnimate() {
     for (let k = 1; k <= n; k++) if (redo.length ? redo.includes(i + 1) : !existsSync(`${dir}s${i + 1}-${k}.mp4`)) todo.push([i + 1, k]);
   });
   const all = plan.reduce((a, b) => a + b, 0);
-  say(`${todo.length} clip${todo.length === 1 ? "" : "s"} to make (${all} for the whole story): about ${(todo.length * TOKENS_PER_CLIP).toLocaleString("en-GB")} tokens, ${COST_NOTE}.`);
+  const perClip = pence(TOKENS_PER_CLIP);
+  const estimate = todo.length * perClip;
+  say(`${todo.length} clip${todo.length === 1 ? "" : "s"} to make (${all} for the whole story): about ${(todo.length * TOKENS_PER_CLIP).toLocaleString("en-GB")} tokens, about ${pounds(estimate)}; ${COST_NOTE}.`);
   if (!todo.length) return say(`Every clip is there. Next: pnpm story video ${id} --animated`);
-  if (!go) return say(`Nothing is made without --go: pnpm story animate ${id}${redo.length ? ` ${redo.join(" ")}` : ""} --go`);
+  // The costly step: only on the owner's word, and never past the budget
+  // they named. Without both, nothing is made.
+  const budget = budgetPence(rest);
+  const again = `pnpm story animate ${id}${redo.length ? ` ${redo.join(" ")}` : ""} --go --budget=<pounds the owner agreed>`;
+  if (!go || budget === undefined) return say(`Nothing is made without --go and the owner's budget in pounds: ${again}`);
+  if (estimate > budget) throw new Error(`About ${pounds(estimate)} is over the budget of ${pounds(budget)}: nothing made. Ask the owner, or make fewer scenes (pnpm story animate ${id} <n> …).`);
+  say(`Budget: ${pounds(budget)}. Stopping before any clip that would go over it.`);
   let spent = 0;
   for (const [n, k] of todo) {
+    // Stop before a clip that could take the spend past the budget.
+    if (pence(spent) + perClip > budget) {
+      say(`\nStopped at scene ${n}, clip ${k}: ${pounds(pence(spent))} spent, and another clip could pass the budget of ${pounds(budget)}.`);
+      break;
+    }
     const path = `${dir}s${n}-${k}.mp4`;
     keepOld(path);
     const [image, mime] = k === 1 ? [readFileSync(`${storyDir(id)}img/${story.scenes[n - 1].img}`), "image/jpeg"] : [lastFrame(`${dir}s${n}-${k - 1}.mp4`), "image/png"];
@@ -491,7 +504,7 @@ async function cmdAnimate() {
     spent += made.usage.total_tokens ?? 0;
     say(`  ${(made.usage.total_tokens ?? 0).toLocaleString("en-GB")} tokens${speech ? `; its sound has words ("${words.slice(0, 50)}"), so it is left out` : ""}`);
   }
-  say(`\nMade ${todo.length} clips: ${spent.toLocaleString("en-GB")} tokens (every clip's are in ${logPath}).`);
+  say(`\n${spent.toLocaleString("en-GB")} tokens, about ${pounds(pence(spent))} (every clip's are in ${logPath}).`);
   say(`Look through ${dir}, make any again with: pnpm story animate ${id} <n> --go; then: pnpm story video ${id} --animated`);
 }
 

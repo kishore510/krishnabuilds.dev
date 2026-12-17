@@ -2,9 +2,10 @@
 // The animated video, an optional extra for YouTube: each scene's painting
 // turned into short clips (Gemini, through the Interactions API), stitched to
 // the narration's scene times with the captions and the clips' own sound
-// under the voice. It costs far more than the rest of a story (about 25p a
-// clip, about £5 for Kaaki Gudlagooba's 20 clips, December 2026), so it is
-// made only when asked for. This module only works out the plan and writes
+// under the voice. It costs far more than the rest of a story put together:
+// Kaaki Gudlagooba's 20 clips came to £8.58 on the owner's bill (December
+// 2026), so it is made only when the owner asks, and never past the budget
+// they give (--budget). This module only works out the plan and writes
 // text (prompts, filter graphs); tools/story.mjs calls Gemini and runs ffmpeg.
 
 import { FPS } from "./video.mjs";
@@ -13,7 +14,30 @@ import { FPS } from "./video.mjs";
 export const CLIP_SECONDS = 8;
 /** What each clip came to on Kaaki Gudlagooba, for the plan's estimate. */
 export const TOKENS_PER_CLIP = 48000;
-export const COST_NOTE = "about 25p a clip (Kaaki Gudlagooba: 20 clips, about £5, December 2026)";
+/**
+ * What a million tokens cost, in pence: Kaaki Gudlagooba's 20 clips were
+ * about 965,000 tokens and £8.58 on the owner's bill (December 2026). Rounded
+ * up, so the estimate errs high.
+ */
+export const PENCE_PER_MILLION_TOKENS = 900;
+export const COST_NOTE = "about 43p a clip (Kaaki Gudlagooba: 20 clips, £8.58 on the owner's bill, December 2026)";
+
+/** Pence for some tokens. @param {number} tokens */
+export const pence = (tokens) => (tokens * PENCE_PER_MILLION_TOKENS) / 1e6;
+
+/** Pounds, for the owner to read. @param {number} p pence */
+export const pounds = (p) => `£${(p / 100).toFixed(2)}`;
+
+/**
+ * The owner's budget from --budget=<pounds>, in pence, or undefined if none
+ * was given or it isn't a positive number.
+ * @param {string[]} args
+ */
+export function budgetPence(args) {
+  const arg = args.find((a) => a.startsWith("--budget="));
+  const n = arg ? Number(arg.slice("--budget=".length).replace(/^£/, "")) : NaN;
+  return Number.isFinite(n) && n > 0 ? Math.round(n * 100) : undefined;
+}
 
 /**
  * Clips per scene. A scene is filled by its clips played forwards, then the

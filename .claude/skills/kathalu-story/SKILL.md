@@ -68,10 +68,15 @@ Telugu.
 - `pnpm story video <id>` and send the owner both MP4s to upload, and the
   `.srt` for YouTube captions. No captions go in the picture unless the
   owner asks (`--captions`).
-- Only if the owner asks for an animated video: `pnpm story animate <id>`
-  shows the clips and cost (about £5 a story); with their go-ahead add
-  `--go`, look at frames from every clip, then `pnpm story video <id>
-  --animated`, and tell them the tokens from `clips/clips.json`.
+- **Never offer or run the animated video unless the owner asks for it.**
+  It is by far the costliest step: Panchatantra 2's 20 clips came to £8.58
+  on the owner's bill, against pennies for all the pictures and voices.
+  If they ask: `pnpm story animate <id>` shows the clips and the cost in
+  pounds and makes nothing. Tell them that figure and ask for a budget;
+  then `--go --budget=<their pounds>`, which refuses if the estimate is
+  over it and stops before any clip that could pass it. Look at frames from
+  every clip, then `pnpm story video <id> --animated`, and tell them the
+  tokens and pounds it printed.
 - Bump the minor version in `apps/kathalu/package.json`, add a
   `CHANGELOG.md` entry in the same form as the stories before it, and
   follow the repo's branch and PR rules. The work folder stays outside the

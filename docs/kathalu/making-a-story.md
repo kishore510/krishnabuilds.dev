@@ -29,7 +29,7 @@ it from there.
 | Time | `pnpm story time <id>` | Pauses, a transcript of each piece (Sarvam `saarika`), the captions and scene times, and any word that didn't come back | pennies |
 | Assemble | `pnpm story assemble <id>` | Writes `stories/<id>/`: `story.json`, the pictures at 1376x768, the narration and `draft.md`, then checks it and prints the English letters again | free |
 | Video | `pnpm story video <id>` | `<id>.mp4` (1920x1080, the whole story) and `<id>-short.mp4` (1080x1920, under a minute) for YouTube, with no captions in the picture, and `<id>.srt` to upload as captions | free, about 3 minutes |
-| Animate (optional) | `pnpm story animate <id> --go`, then `pnpm story video <id> --animated` | A moving clip for each stretch of each scene (`gemini-omni-1.2-flash`), then `<id>-animated.mp4` from them for YouTube | **costly**: about 25p a clip, about £5 a story; only when asked |
+| Animate (optional) | `pnpm story animate <id> --go --budget=<pounds>`, then `pnpm story video <id> --animated` | A moving clip for each stretch of each scene (`gemini-omni-1.2-flash`), then `<id>-animated.mp4` from them for YouTube | **costly**: about 43p a clip, about £8.60 a story (more than everything else together); only when the owner asks, within their budget |
 
 `record` and `assemble` stop until the owner has read the Telugu. The read
 is tied to the words: change any Telugu (the title, the moral or a scene)
@@ -212,20 +212,27 @@ put the link in the draft's `youtube` and assemble again.
 
 For a story the owner wants on YouTube with moving pictures, in place of
 the camera moving over still ones. It costs far more than the rest of a
-story put together, so it is made only when the owner asks, never as a
-matter of course.
+story put together (Panchatantra 2's 20 clips came to £8.58 on the owner's
+bill; all of a story's pictures and voices come to pennies), so it is made
+only when the owner asks, never offered as a matter of course, and never
+past the budget they give.
 
 - `pnpm story animate <id>` says how many clips the story needs and what
-  they would cost, and makes nothing. Add `--go` to make them: each scene's
-  painting goes to Gemini Omni (`gemini-omni-1.2-flash`, through the
+  they would cost in pounds, and makes nothing. Tell the owner the figure.
+  Add `--go --budget=<pounds>` with the budget they name to make them:
+  without a budget nothing is made, an estimate over the budget makes
+  nothing, and it stops before any clip that could take the spend past it.
+  Then each scene's painting goes to Gemini Omni (`gemini-omni-1.2-flash`, through the
   Interactions API, not `generateContent`) with its `paint` brief, and an
   8-second clip with its own sound comes back into the work folder's
   `clips/`. A scene of up to 16.5 s takes one clip; each 8 s more takes
   another, made from the last frame of the one before.
 - Every clip's tokens go in `clips/clips.json`. Each clip came to about
   48,000 (46,336 of them video, the same every time): Kaaki Gudlagooba's
-  20 clips were about 965,000 tokens, about £5 (December 2026), and took
-  about 30 seconds a clip.
+  20 clips were about 965,000 tokens and £8.58 on the owner's bill
+  (December 2026; the first estimate here, £5, was far too low), and took
+  about 30 seconds a clip. The estimate uses 900p a million tokens, from
+  that bill, rounded up.
 - Only the picture's brief goes in the prompt, never the story's lines:
   given them, the model reads them aloud. Each clip's sound is transcribed,
   and one with words in it is kept silent in the video.
