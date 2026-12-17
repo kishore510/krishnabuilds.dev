@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.15.0 (2026-12-17): the ninth story, a couple and their little hotel
+
+- Gowri Hotel (Gowri's Hotel): newly married Subbayya and Gowri open a little palm-thatched eatery by the ferry landing at Revupalem on the Godavari, and Gowri puts out a clay pot of cool vetiver water, free for anyone, while the big hotel across the path asks a coin even for water. In the summer heat the thirsty travellers drink at her pot and come in for her pesarattu, until Subbayya, left alone for a day, puts a price on the water. Six painted scenes and a 2¾-minute narration in Telugu: Kore tells it, with voices for Subbayya, Gowri, Kantayya and the travellers.
+
 ## 0.14.0 (2026-12-16): the eighth story, back to the village
 
 - Kobbarikaayala Lekka (The Coconut Count): in Pachalanka, a green island village of coconut groves and canals in the Godavari, nobody has ever learned to count, and a smooth-talking trader buys the harvest with a sing-song count, two coconuts to every number, until nine-year-old Seethalu, fresh from the new school under the neem tree, drops one tamarind seed in her lap for every coconut. Twelve painted scenes and a 4½-minute narration in Telugu: Kore tells it, with voices for Seethalu, her grandfather Appanna Tata, Kotayya Shetti, Rao Mastaru and the villagers.
