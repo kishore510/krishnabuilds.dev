@@ -30,7 +30,7 @@ it from there.
 | Time | `pnpm story time <id>` | Pauses, a transcript of each piece (Sarvam `saarika`), the captions and scene times, and any word that didn't come back | pennies |
 | Assemble | `pnpm story assemble <id>` | Writes `stories/<id>/`: `story.json`, the pictures at 1376x768, the narration and `draft.md`, then checks it and prints the English letters again | free |
 | Video | `pnpm story video <id>` | `<id>.mp4` (1920x1080, the whole story) and `<id>-short.mp4` (1080x1920, under a minute) for YouTube, with no captions in the picture, and `<id>.srt` to upload as captions | free, about 3 minutes |
-| YouTube | `pnpm story youtube <id>`, then on the owner's yes `pnpm story youtube <id> --confirm=<code>` | Shows the title, description, tags, thumbnail (the first picture), captions (`<id>.srt`), privacy and made-for-kids, and a code; with the code, uploads the video **private**, then the thumbnail and the captions | free: no money, no Gemini; about 2,052 of YouTube's 10,000 free daily API units (upload 1,600, captions 400, thumbnail 50, reads 2) |
+| YouTube | `pnpm story youtube <id>`, then on the owner's yes `pnpm story youtube <id> --confirm=<code>` | Shows the title, description, tags, the cover (the first picture with the title on it), captions (`<id>.srt`), privacy and made-for-kids, and a code; with the code, uploads the video **private**, then the thumbnail and the captions | free: no money, no Gemini; about 2,052 of YouTube's 10,000 free daily API units (upload 1,600, captions 400, thumbnail 50, reads 2) |
 | Animate (optional) | `pnpm story animate <id> --go --budget=<pounds>`, then `pnpm story video <id> --animated` | A moving clip for each stretch of each scene (`gemini-omni-1.2-flash`), then `<id>-animated.mp4` from them for YouTube | **costly**: about 43p a clip, about £8.60 a story (more than everything else together); only when the owner asks, within their budget |
 
 `record` and `assemble` stop until the owner has read the Telugu. The read
@@ -222,7 +222,7 @@ come from the environment (`YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET`,
 `YOUTUBE_REFRESH_TOKEN`), never the repo, and are never printed.
 
 1. **Look first.** `pnpm story youtube <id>` calls no upload endpoint. It
-   writes the thumbnail (the first picture, 1280x720) and the captions
+   writes the cover (below) and the captions
    (`<id>.srt`) into `$KATHALU_WORK/<id>/youtube/`, prints everything that
    would be sent, and ends with a confirm code made from that exact
    metadata and those exact files.
@@ -233,6 +233,14 @@ come from the environment (`YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET`,
    viewers can turn off (nothing is burned in), then reads the video back
    and says its privacy. The video id goes in `youtube/uploaded.json`, and a
    second upload of the same story needs `--again`.
+
+**The cover** (the thumbnail) is the story's first painting in a turmeric
+frame, with the Telugu title large on a vermilion band, the English title
+under it (and the English letters, when they differ from the English and
+fit), and "కథలు Kathalu · a Telugu story" at the top. It is drawn with
+ffmpeg and the site's fonts, like the video's title card, so it is free:
+`buildCoverAss` and `coverGraph` in `tools/lib/video.mjs`. Look at
+`$KATHALU_WORK/<id>/youtube/thumbnail.jpg` before saying yes.
 
 The text speaks to families and grown-ups, not only children, and the
 video is **not** marked made for kids (`selfDeclaredMadeForKids: false`).

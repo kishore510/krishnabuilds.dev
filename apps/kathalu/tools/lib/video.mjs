@@ -158,3 +158,56 @@ export function shortCut(cues, max = 54) {
   const done = cues.filter((c) => c[1] <= max);
   return done.length ? done[done.length - 1][1] : Math.min(max, cues[0]?.[1] ?? max);
 }
+
+/**
+ * The YouTube cover's words, as subtitles drawn on one frame: the Telugu
+ * title large in turmeric on the vermilion band, the English title under it
+ * (with the English letters, when they say something the English doesn't
+ * and the line still fits),
+ * and Kathalu's name at the top. Sized to read on a phone, where a
+ * thumbnail is about 170 px wide.
+ * @param {{ title: string, titleEn: string, titleLat: string }} s
+ */
+export function buildCoverAss(s) {
+  const size = [...s.title].length > 16 ? 84 : 124;
+  const plain = (/** @type {string} */ t) => t.toLowerCase().replace(/[^a-z]/g, "");
+  const same = plain(s.titleEn).startsWith(plain(s.titleLat).slice(0, 5));
+  const lat = same || s.titleEn.length + s.titleLat.length > 48 ? "" : `{\\b0\\c&H002FB5F3&}  ·  ${assText(s.titleLat)}`;
+  const ev = (/** @type {string} */ style, /** @type {string} */ text) => `Dialogue: 0,0:00:00.00,0:00:05.00,${style},,0,0,0,,${text}`;
+  return `${[
+    "[Script Info]",
+    "ScriptType: v4.00+",
+    "PlayResX: 1280",
+    "PlayResY: 720",
+    "WrapStyle: 2",
+    "ScaledBorderAndShadow: yes",
+    "",
+    "[V4+ Styles]",
+    "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
+    `Style: Title,Ramaraja,${size},&H002FB5F3,&H00FFFFFF,&H00070B3A,&H90000000,0,0,0,0,100,100,0,0,1,5,3,5,40,40,0,1`,
+    "Style: En,Alegreya Sans,46,&H00E0F6FF,&H00FFFFFF,&H00070B3A,&H90000000,1,0,0,0,100,100,0,0,1,2,0,5,40,40,0,1",
+    "Style: Badge,Alegreya Sans,34,&H00E0F6FF,&H00FFFFFF,&H001A23B8,&H00000000,1,0,0,0,100,100,0,0,3,10,0,7,44,44,40,1",
+    "",
+    "[Events]",
+    "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
+    ev("Title", `{\\pos(640,596)}${assText(s.title)}`),
+    ev("En", `{\\pos(640,674)}${assText(s.titleEn)}${lat}`),
+    ev("Badge", `{\\fnRamaraja\\c&H002FB5F3&}కథలు{\\fnAlegreya Sans\\c&H00E0F6FF&}  Kathalu · a Telugu story`),
+  ].join("\n")}\n`;
+}
+
+/**
+ * The cover's ffmpeg filter: the painting, a vermilion band with a turmeric rule, a turmeric frame, then the words.
+ * @param {string} ass @param {string} fonts
+ */
+export function coverGraph(ass, fonts) {
+  const esc = (/** @type {string} */ p) => p.replace(/\\/g, "/").replace(/:/g, "\\:").replace(/'/g, "\\'");
+  return [
+    "[0:v]scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,setsar=1",
+    `drawbox=x=0:y=534:w=1280:h=186:color=${RED}@0.94:t=fill`,
+    `drawbox=x=0:y=528:w=1280:h=7:color=${GOLD}:t=fill`,
+    `drawbox=x=0:y=0:w=1280:h=720:color=${GOLD}:t=14`,
+    `subtitles=filename='${esc(ass)}':fontsdir='${esc(fonts)}'[vout]`,
+  ].join(",");
+}
+

@@ -3,7 +3,7 @@
 ## 0.16.0 (2026-12-17): a privacy page, and uploads to YouTube
 
 - A Privacy page (`/privacy/`), linked from every footer and the About page: what the site keeps (almost nothing) and how Kathalu's YouTube uploads use Google's YouTube API Services, with links to YouTube's terms and Google's privacy policy.
-- Behind the scenes: `pnpm story youtube <id>` shows a story's YouTube title, description, tags, thumbnail and captions, and uploads it, private, only with the code the owner said yes to. No money and no Gemini credit; about a fifth of YouTube's free daily API allowance a story.
+- Behind the scenes: `pnpm story youtube <id>` shows a story's YouTube title, description, tags, cover (its first painting with the title on a vermilion band) and captions, and uploads it, private, only with the code the owner said yes to. No money and no Gemini credit; about a fifth of YouTube's free daily API allowance a story.
 
 ## 0.15.0 (2026-12-17): the ninth story, a couple and their little hotel
 

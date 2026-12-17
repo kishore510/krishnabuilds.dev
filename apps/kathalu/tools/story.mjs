@@ -37,7 +37,7 @@ import { castFor, draftProblems, hasVoices, speechTagWarnings, loadDraft, NARRAT
 import { animate, ANIMATE_MODEL, calls, IMAGE_MODEL, paint, speak, speakLines, transcribe, TTS_MODEL } from "./lib/services.mjs";
 import { budgetPence, clipPlan, COST_NOTE, finishGraph, hasSpeech, motionPrompt, pence, pounds, sceneGraph, TOKENS_PER_CLIP } from "./lib/animation.mjs";
 import { capPieces, compareCues, piecesFromSilences, sentences, timeStory, unLatin } from "./lib/timing.mjs";
-import { buildAss, buildSrt, filterGraph, sceneFrames, shortCut } from "./lib/video.mjs";
+import { buildAss, buildCoverAss, buildSrt, coverGraph, filterGraph, sceneFrames, shortCut } from "./lib/video.mjs";
 import { accessToken, confirmCode, insertCaptions, metadata, myChannel, privacyFor, QUOTA, setThumbnail, uploadVideo, videoStatus } from "./lib/youtube.mjs";
 
 const require = createRequire(import.meta.url);
@@ -406,10 +406,8 @@ async function cmdAssemble() {
   say(`\nNext: pnpm build, then listen through once; pnpm story video ${id} for YouTube.`);
 }
 
-async function cmdVideo() {
-  const story = /** @type {Story} */ (readJson(`${storyDir(id)}story.json`));
-  const lat = latinFor(story);
-  const dir = `${work(id)}video/`;
+/** The fonts the video and the cover draw with, into <dir>fonts/. @param {string} dir */
+function copyFonts(dir) {
   const fonts = `${dir}fonts/`;
   mkdirSync(fonts, { recursive: true });
   for (const [pkg, file] of [
@@ -420,6 +418,27 @@ async function cmdVideo() {
     ["alegreya-sans", "alegreya-sans-latin-400-normal.woff"],
   ])
     copyFileSync(require.resolve(`@fontsource/${pkg}/files/${file}`), `${fonts}${file}`);
+  return fonts;
+}
+
+/**
+ * The YouTube cover, 1280x720: the story's first painting in a turmeric
+ * frame, with its Telugu title large on a vermilion band and the English
+ * title under it. Drawn with ffmpeg and the site's fonts, so it is free.
+ * @param {Story} story @param {string} dir @param {string} out
+ */
+function makeCover(story, dir, out) {
+  const fonts = copyFonts(dir);
+  const ass = `${dir}cover.ass`;
+  writeFileSync(ass, buildCoverAss({ title: story.title, titleEn: story.titleEn, titleLat: latinFor(story)(story.title) }));
+  ffmpeg(["-i", `${storyDir(story.id)}img/${story.scenes[0].img}`, "-filter_complex", coverGraph(ass, fonts), "-map", "[vout]", "-frames:v", "1", "-q:v", "3", out]);
+}
+
+async function cmdVideo() {
+  const story = /** @type {Story} */ (readJson(`${storyDir(id)}story.json`));
+  const lat = latinFor(story);
+  const dir = `${work(id)}video/`;
+  const fonts = copyFonts(dir);
 
   // Captions are left out of the picture unless asked for; the .srt beside
   // the video is for uploading to YouTube as captions viewers can turn off.
@@ -727,9 +746,9 @@ async function cmdYoutube() {
   mkdirSync(dir, { recursive: true });
   const meta = metadata(story, { privacy: flag("privacy") });
   const file = `${work(id)}video/${id}${rest.includes("--animated") ? "-animated" : ""}.mp4`;
-  // The cover is the story's first picture, 1280x720 as YouTube likes.
+  // The cover: the first painting with the title on it, 1280x720 as YouTube likes.
   const thumbnail = `${dir}thumbnail.jpg`;
-  await sharp(`${storyDir(id)}img/${story.scenes[0].img}`).resize(1280, 720, { fit: "cover" }).jpeg({ quality: 88 }).toFile(thumbnail);
+  makeCover(story, dir, thumbnail);
   // The captions, as `pnpm story video` writes them: not burned in, so viewers can turn them off.
   const lat = latinFor(story);
   const srt = `${dir}${id}.srt`;
@@ -744,7 +763,7 @@ async function cmdYoutube() {
   say(`Made for kids:  ${meta.status.selfDeclaredMadeForKids} · AI-made content declared: ${meta.status.containsSyntheticMedia}`);
   const seconds = videoSeconds(file);
   say(`Video:          ${file} ${!existsSync(file) ? `(not made yet: pnpm story video ${id}, free, about 3 minutes)` : seconds ? `(${seconds.toFixed(0)} s, ${(statSync(file).size / 1e6).toFixed(1)} MB)` : "(not a whole video: still rendering, or broken)"}`);
-  say(`Thumbnail:      ${thumbnail} (from ${story.scenes[0].img}, 1280x720, ${(statSync(thumbnail).size / 1e3).toFixed(0)} KB)`);
+  say(`Thumbnail:      ${thumbnail} (cover: ${story.scenes[0].img} with the title, 1280x720, ${(statSync(thumbnail).size / 1e3).toFixed(0)} KB)`);
   say(`Captions:       ${srt} (${story.cues.length} cues, Telugu with English letters, uploaded as a track)`);
   const units = QUOTA.read * 2 + QUOTA.upload + QUOTA.thumbnail + QUOTA.caption;
   say(`Cost:           about ${units} of YouTube's ${QUOTA.daily} free daily units; no money, no Gemini credit.`);

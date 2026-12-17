@@ -7,7 +7,7 @@ import { latinFor } from "../scripts/translit.mjs";
 import { castFor, draftProblems, hasVoices, speechTagWarnings, NARRATOR, parseDraft, splitSpeakers, teluguHash, template } from "../tools/lib/draft.mjs";
 import { capPieces, compareCues, piecesFromSilences, sentences, timeStory, unLatin } from "../tools/lib/timing.mjs";
 import { budgetPence, clipPlan, finishGraph, hasSpeech, motionPrompt, pence, pounds, sceneGraph, TOKENS_PER_CLIP } from "../tools/lib/animation.mjs";
-import { assTime, buildAss, buildSrt, camExpr, filterGraph, sceneFrames, shortCut } from "../tools/lib/video.mjs";
+import { assTime, buildAss, buildCoverAss, buildSrt, camExpr, coverGraph, filterGraph, sceneFrames, shortCut } from "../tools/lib/video.mjs";
 
 const read = (path) => readFileSync(`${APP_DIR}${path}`, "utf8");
 const story = JSON.parse(read("stories/chillu-kunda/story.json"));
@@ -289,3 +289,23 @@ describe("animated video", () => {
     expect(pounds(858)).toBe("£8.58");
   });
 });
+
+describe("the YouTube cover", () => {
+  it("puts the Telugu title on the band, and the English letters only when they add something and fit", () => {
+    const gowri = buildCoverAss({ title: "గౌరి హోటల్", titleEn: "Gowri's Hotel", titleLat: "Gowri hotel" });
+    expect(gowri).toContain("{\\pos(640,596)}గౌరి హోటల్");
+    expect(gowri).toContain("{\\pos(640,674)}Gowri's Hotel\n");
+    const chillu = buildCoverAss({ title: "చిల్లు కుండ", titleEn: "The Leaky Pot", titleLat: "Chillu kunda" });
+    expect(chillu).toContain("The Leaky Pot{\\b0\\c&H002FB5F3&}  ·  Chillu kunda");
+    const long = buildCoverAss({ title: "కాకులకూ గుడ్లగూబలకూ పగ ఎందుకు?", titleEn: "Why the Crows and the Owls Became Enemies", titleLat: "Kaakulakoo gudlagoobalakoo paga enduku?" });
+    expect(long).not.toContain("Kaakulakoo");
+    expect(long).toContain("Style: Title,Ramaraja,84,");
+  });
+
+  it("draws the band, the frame and the words onto the painting", () => {
+    const g = coverGraph("/w/cover.ass", "/w/fonts/");
+    expect(g).toMatch(/^\[0:v\]scale=1280:720/);
+    expect(g).toContain("subtitles=filename='/w/cover.ass':fontsdir='/w/fonts/'[vout]");
+  });
+});
+
