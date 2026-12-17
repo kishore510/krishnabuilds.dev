@@ -4,6 +4,7 @@
 // (in a cloud session the proxy may add Sarvam's key itself).
 
 import { readFileSync } from "node:fs";
+import { setTimeout as sleep } from "node:timers/promises";
 
 const GEMINI = "https://generativelanguage.googleapis.com/v1beta/models";
 export const IMAGE_MODEL = "gemini-3.1-flash-image";
@@ -17,15 +18,37 @@ function geminiKey() {
   return key;
 }
 
+/**
+ * Successful Gemini requests this run, by model: what was paid for (a 429 is
+ * refused, not charged). `pnpm story make` prints it for the owner's bill.
+ * @type {Record<string, number>}
+ */
+export const calls = {};
+
+/** How long to wait after a 429 (Gemini's per-minute limit), and how often. */
+export const RATE_WAIT_MS = 65000;
+export const RATE_TRIES = 8;
+
 /** @param {string} model @param {unknown} body */
 async function gemini(model, body) {
-  const res = await fetch(`${GEMINI}/${model}:generateContent`, {
-    method: "POST",
-    headers: { "content-type": "application/json", "x-goog-api-key": geminiKey() },
-    body: JSON.stringify(body),
-  });
-  const json = await res.json();
-  if (!res.ok) throw new Error(`${model}: ${res.status} ${JSON.stringify(json).slice(0, 400)}`);
+  let res;
+  let json;
+  for (let attempt = 1; ; attempt++) {
+    res = await fetch(`${GEMINI}/${model}:generateContent`, {
+      method: "POST",
+      headers: { "content-type": "application/json", "x-goog-api-key": geminiKey() },
+      body: JSON.stringify(body),
+    });
+    json = await res.json();
+    // A 429 is the per-minute limit: wait it out here, so a whole story can
+    // be painted or recorded in one command. Past RATE_TRIES it is likely the
+    // day's quota, or the credit has run out.
+    if (res.status !== 429 || attempt >= RATE_TRIES) break;
+    console.log(`  ${model}: Gemini's per-minute limit (429, not charged); waiting ${RATE_WAIT_MS / 1000} s, try ${attempt + 1} of ${RATE_TRIES}`);
+    await sleep(RATE_WAIT_MS);
+  }
+  if (!res.ok) throw new Error(`${model}: ${res.status} ${JSON.stringify(json).slice(0, 400)}${res.status === 429 ? " (still 429 after waiting: the day's quota, or the credit, may be used up)" : ""}`);
+  calls[model] = (calls[model] ?? 0) + 1;
   /** @type {{ inlineData?: { mimeType: string, data: string }, text?: string }[]} */
   const parts = json.candidates?.[0]?.content?.parts ?? [];
   const data = parts.find((p) => p.inlineData)?.inlineData;

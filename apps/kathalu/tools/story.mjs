@@ -30,7 +30,7 @@ import sharp from "sharp";
 import { APP_DIR, loadSeries, libraryProblems, loadStories, problems } from "../scripts/story.mjs";
 import { latinFor } from "../scripts/translit.mjs";
 import { castFor, draftProblems, hasVoices, speechTagWarnings, loadDraft, NARRATOR, parseDraft, teluguHash, template } from "./lib/draft.mjs";
-import { animate, ANIMATE_MODEL, IMAGE_MODEL, paint, speak, speakLines, transcribe, TTS_MODEL } from "./lib/services.mjs";
+import { animate, ANIMATE_MODEL, calls, IMAGE_MODEL, paint, speak, speakLines, transcribe, TTS_MODEL } from "./lib/services.mjs";
 import { budgetPence, clipPlan, COST_NOTE, finishGraph, hasSpeech, motionPrompt, pence, pounds, sceneGraph, TOKENS_PER_CLIP } from "./lib/animation.mjs";
 import { capPieces, compareCues, piecesFromSilences, sentences, timeStory, unLatin } from "./lib/timing.mjs";
 import { buildAss, buildSrt, filterGraph, sceneFrames, shortCut } from "./lib/video.mjs";
@@ -197,6 +197,9 @@ async function cmdKeep() {
   say(`Kept characters/${who}.jpg and .json. A later draft can name "- ${who}" under Characters with no look.`);
 }
 
+/** Set by make: record only the scenes with no take yet. */
+let resume = false;
+
 async function cmdRecord() {
   const d = loadDraft(draftPath(id));
   needApproval(d);
@@ -247,6 +250,11 @@ async function recordVoices(d) {
   const wavs = d.scenes.map((_, i) => `${dir}narration-s${i + 1}.wav`);
   for (const [i, scene] of d.scenes.entries()) {
     if (only && Number(only) !== i + 1) continue;
+    // From make: a scene that already has a take is not paid for again.
+    if (resume && existsSync(wavs[i])) {
+      say(`Scene ${i + 1}: already recorded (${wavs[i]})`);
+      continue;
+    }
     const { lines, voices } = castFor(d, scene);
     const limit = scene.te.length * 0.15 + 2;
     const cast = Object.entries(voices).filter(([w]) => w === NARRATOR || scene.speakers.includes(w)).map(([w, v]) => `${w} ${v}`).join(", ");
@@ -573,8 +581,39 @@ function cmdApprove() {
   say(`Recorded: the owner has read the Telugu of ${id}. A change to it will need a new read.`);
 }
 
+/**
+ * One story's paid steps in one go, for a session that makes one story: the
+ * pictures (sheets, then scenes not yet painted), the narration (each
+ * Gemini 429 waited out), and the timing. It ends with one contact sheet of
+ * every picture and the Gemini requests paid for, for the owner to check
+ * before assemble. Copy any picture to reuse (an ashram or court scene) to
+ * the work folder's paint/s<n>.jpg first: a scene with a picture is not
+ * painted again.
+ */
+async function cmdMake() {
+  const d = loadDraft(draftPath(id));
+  needApproval(d);
+  const t0 = new Date();
+  await cmdPaint([]);
+  resume = true;
+  await cmdRecord();
+  await cmdTime();
+  const dir = `${work(id)}paint/`;
+  const files = [...readdirSync(dir).filter((f) => f.startsWith("sheet-")).sort(), ...d.scenes.map((_, i) => `s${i + 1}.jpg`)].filter((f) => existsSync(`${dir}${f}`));
+  const [w, h, cols] = [640, 360, 3];
+  const rows = Math.ceil(files.length / cols);
+  const tiles = await Promise.all(files.map(async (f, i) => ({ input: await sharp(`${dir}${f}`).resize(w, h, { fit: "contain", background: "#b83a1e" }).toBuffer(), left: (i % cols) * (w + 8) + 8, top: Math.floor(i / cols) * (h + 8) + 8 })));
+  const contact = `${dir}contact.jpg`;
+  await sharp({ create: { width: cols * (w + 8) + 8, height: rows * (h + 8) + 8, channels: 3, background: "#b83a1e" } }).composite(tiles).jpeg({ quality: 82 }).toFile(contact);
+  const paid = Object.entries(calls).map(([m, n]) => `${n} × ${m}`).join(", ") || "none";
+  say(`\nMade ${id}, ${t0.toISOString().slice(11, 19)} to ${new Date().toISOString().slice(11, 19)} UTC.`);
+  say(`Gemini requests paid for: ${paid} (plus the Sarvam transcripts for the timing).`);
+  say(`Every picture on one sheet: ${contact}. Narration: ${work(id)}narration.mp3.`);
+  say(`Send the owner both. Repaint only what is really wrong (pnpm story paint ${id} <n>), then: pnpm story assemble ${id}`);
+}
+
 /** @type {Record<string, () => unknown>} */
-const COMMANDS = { new: cmdNew, check: cmdCheck, approve: cmdApprove, paint: () => cmdPaint(rest), keep: cmdKeep, record: cmdRecord, time: cmdTime, assemble: cmdAssemble, video: cmdVideo, animate: cmdAnimate };
+const COMMANDS = { new: cmdNew, check: cmdCheck, approve: cmdApprove, paint: () => cmdPaint(rest), keep: cmdKeep, record: cmdRecord, time: cmdTime, assemble: cmdAssemble, video: cmdVideo, animate: cmdAnimate, make: cmdMake };
 if (!cmd || !(cmd in COMMANDS) || !id) {
   say(`pnpm story <${Object.keys(COMMANDS).join("|")}> <id>`);
   process.exit(1);
