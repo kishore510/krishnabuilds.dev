@@ -80,9 +80,7 @@ Telugu.
 - From the repo root: `pnpm turbo run build lint typecheck test
   --filter=@krishnabuilds/kathalu`. Fix spellings that read badly in the
   printed English letters under Spellings, and assemble again.
-- `pnpm story video <id>` and send the owner both MP4s to upload, and the
-  `.srt` for YouTube captions. No captions go in the picture unless the
-  owner asks (`--captions`).
+- The video and the YouTube upload come after the PR is open: step 6.
 - **Never offer or run the animated video unless the owner asks for it.**
   It is by far the costliest step: Panchatantra 2's 20 clips came to £8.58
   on the owner's bill, against pennies for all the pictures and voices.
@@ -99,3 +97,64 @@ Telugu.
   paid for (from `make`'s output) and roughly what they cost (about 5p a
   picture, 2p a voice request). The work folder stays outside the
   repo.
+
+## 6. YouTube (only on the owner's yes)
+
+Every new story goes to the channel, **Telugu Kathala Mandapam**, once the
+owner says yes to exactly what will be sent. It costs no money and no
+Gemini credit: about 2,052 of YouTube's 10,000 free daily API units. The
+steps are in "Uploading to YouTube" in `docs/kathalu/making-a-story.md`.
+Needs `YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET` and
+`YOUTUBE_REFRESH_TOKEN` in the environment; if one is missing, say so and
+skip this step. Never print them.
+
+1. `pnpm story youtube check` (1 unit): the token works and names the
+   channel. Stop and tell the owner if it fails.
+2. `pnpm story video <id> wide` (free, about 3 minutes; the Short isn't
+   uploaded). Run it in the background and **wait for it to finish**: a
+   half-written MP4 is refused ("not a whole video").
+3. Choose the cover: look at the contact sheet and pick a busy, warm scene
+   with the main people in it that **doesn't give the ending away**, or
+   scene 1. Gowri's Hotel used its last scene (`--cover=6`) by the owner's
+   choice.
+4. The dry run: `pnpm story youtube <id> --cover=<n>`. It calls no upload
+   endpoint. Send the owner the cover
+   (`$KATHALU_WORK/<id>/youtube/thumbnail.jpg`) as a file, and the title,
+   description, tags, privacy (private), made for kids (false) and the cost
+   in your message. Ask: upload this? Change what they ask (the text comes
+   from `story.json` and `tools/lib/youtube.mjs`) and show it again.
+5. **Only when the owner says yes in this session** to what you showed:
+   `pnpm story youtube <id> --cover=<n> --confirm=<code>`, with the code the
+   dry run printed. A changed file or text changes the code; show them
+   again rather than re-running the dry run to get a new code yourself.
+   Never upload on your own judgement, and never upload a story twice
+   (`--again`) unless they ask.
+6. Tell the owner the link and that it is **private**. Uploads stay
+   private until Google's API audit passes (`AUDIT_PASSED` in
+   `tools/lib/youtube.mjs`, held by a test; never change it unless the
+   owner says the audit has passed, in its own PR). While private, don't
+   add `youtube:` to the draft; once the owner makes it public, add the
+   link and assemble again.
+
+What we learned making it (2026-12-17):
+
+- **Branding on YouTube is the channel's, Telugu Kathala Mandapam**
+  (తెలుగు కథల మండపం), not Kathalu: the cover's badge, the description, the
+  hashtags and the tags. The description still links to the story's page
+  on kathalu.krishnabuilds.dev.
+- **The cover** is drawn, not painted (free): the painting full-bleed, the
+  Telugu title large in cream at the top over a dark fade, the English
+  title and "A Telugu village tale" in turmeric under it, and the channel
+  on a deep red badge. The owner wants it to **read well at phone size**:
+  keep text on the badge near-white on deep red (about 9:1), never gold or
+  thin text on vermilion, and look at it shrunk to about 240 px wide before
+  showing it.
+- Text speaks to families and grown-ups, not only children; the video is
+  not marked made for kids, and it declares the AI-made voice and pictures.
+- Captions go up as a Telugu track from the `.srt` (Telugu, English
+  letters under it); nothing is burned into the picture.
+- The channel takes custom thumbnails and caption tracks through the API.
+- To prove the path again, `pnpm story youtube test-clip --go` uploads a
+  5-second private card (about 2,052 units); `test-clip --delete` removes
+  it (50 units). Nothing here deletes a story's video.
+

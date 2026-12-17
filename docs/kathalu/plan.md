@@ -298,10 +298,19 @@ the URL to try.
   2026-12-16): Bangaru Cheruvu, Chintachettu Deyyam, Isuka Goollu and
   Pichhuka Moola keep their Nalini narration. New stories use Kore, with
   character voices where they help.
-- **Videos are parked** (the owner's call, 2026-12-16): no MP4s or Shorts
-  for now. `pnpm story video <id>` still works when they come back;
-  Chillu Kunda's Phase 4 videos have the old narration, so make them again
-  then.
+- **Videos are back, for YouTube** (2026-12-17): each new story's wide
+  video goes to the channel, Telugu Kathala Mandapam, private, once the
+  owner says yes to its cover and text (step 6 of the `kathalu-story`
+  skill). Shorts stay parked. Chillu Kunda's Phase 4 videos have the old
+  narration, so make them again before uploading it.
+- **YouTube uploads** (2026-12-17): `pnpm story youtube <id>` shows the
+  metadata and a confirm code, and uploads private only with that code
+  (see "Uploading to YouTube" in `docs/kathalu/making-a-story.md`). Private
+  until Google's API audit passes; the privacy policy the audit reads is
+  `/privacy/`. The audit will want a contact on it, which waits on
+  `contact` in `scripts/site.mjs`. On YouTube the branding is the
+  channel's, Telugu Kathala Mandapam; the cover is drawn from a painting
+  (`--cover=<n>`) and must read well at phone size.
 - **The owner's checks still open**: Phase 2 on a real phone (lock screen,
   headphones, "Then another" while locked, the sleep timer), Phase 3's
   English-letter spellings and the Telugu theme names, and Chillu Kunda's

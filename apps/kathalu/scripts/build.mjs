@@ -8,6 +8,7 @@
 //   dist/themes/<theme>/, dist/series/<series>/   a page of stories per theme and series
 //   dist/<id>/og.jpg      the story's link preview, 1200x630, made from s1.jpg
 //   dist/about/           who makes Kathalu and how
+//   dist/privacy/         the privacy policy (the site, and the YouTube uploads)
 //   dist/feed.xml, dist/podcast.jpg   the podcast feed and its cover
 //   dist/fonts/           the Telugu and Latin fonts, self-hosted
 //   dist/404.html, dist/sitemap.xml, dist/robots.txt
@@ -133,7 +134,7 @@ function headTags(path, title, description, ld, opts = {}) {
 const COUNTS = "It counts how many times each story is played, and nothing about who played it.";
 const REMEMBERS = `Kathalu remembers where you stopped and your choices (bedtime, words) on this device only. ${COUNTS}`;
 const footer = (credit = "", note = "") => `<footer class="k-foot">
-${credit ? `<p>${esc(credit)} The pictures are AI-generated in the style of 1990s Indian story magazines.</p>\n` : ""}${note ? `<p>${esc(note)}</p>\n` : ""}<p><a href="/about/">About Kathalu</a> · <a href="/feed.xml">Podcast feed</a>${SITE.whatsapp ? ` · <a href="${esc(SITE.whatsapp)}" rel="noopener">WhatsApp channel</a>` : ""} · <a href="https://krishnabuilds.dev">Made at krishnabuilds.dev</a></p>
+${credit ? `<p>${esc(credit)} The pictures are AI-generated in the style of 1990s Indian story magazines.</p>\n` : ""}${note ? `<p>${esc(note)}</p>\n` : ""}<p><a href="/about/">About Kathalu</a> · <a href="/privacy/">Privacy</a> · <a href="/feed.xml">Podcast feed</a>${SITE.whatsapp ? ` · <a href="${esc(SITE.whatsapp)}" rel="noopener">WhatsApp channel</a>` : ""} · <a href="https://krishnabuilds.dev">Made at krishnabuilds.dev</a></p>
 </footer>`;
 
 const stories = loadStories();
@@ -291,11 +292,28 @@ const ABOUT = {
 <p><b>The pictures</b> are made with an AI image model (Google Gemini), from a sheet of each character so the people look the same from scene to scene. The slow camera and the weather, rain, dust and fireflies, are drawn by the page itself.</p>
 <p><b>The words on screen</b> are timed by computer from the recording, and checked against it so every word was read. The English letters are made by the site from the Telugu.</p>
 <h2>What the site keeps</h2>
-<p>No accounts, no cookies, no ads. Where you stopped and your choices (bedtime, words) are kept in your browser, on your device only. Kathalu counts how many times each story is played, so the stories people love can be found: a number per story, and nothing about who played it.</p>
+<p>No accounts, no cookies, no ads. Where you stopped and your choices (bedtime, words) are kept in your browser, on your device only. Kathalu counts how many times each story is played, so the stories people love can be found: a number per story, and nothing about who played it. More in <a href="/privacy/">Privacy</a>.</p>
 <h2>A new story every week</h2>
 <p>Follow along ${SITE.whatsapp ? `on the <a href="${esc(SITE.whatsapp)}" rel="noopener">WhatsApp channel</a>, or ` : ""}in a podcast app, with this link: <span class="k-url">${ORIGIN}/feed.xml</span></p>
 <h2>Get in touch</h2>
 ${contact ? `<p>A story you would like told, a word read wrong, or anything else: ${contact}.</p>` : `<p>A way to send us a story you would like told is coming soon.</p>`}`,
+};
+// The privacy policy: what the site keeps, and how the YouTube channel's
+// upload tool uses Google's API. Google's OAuth consent screen links here,
+// and its API audit reads it.
+const PRIVACY = {
+  description: "What Kathalu keeps about you (almost nothing), and how its YouTube uploads use Google's YouTube API Services.",
+  body: `<p>Updated 17 December 2026.</p>
+<h2>The website</h2>
+<p>Kathalu has no accounts, no cookies, no ads and no analytics, and loads nothing from other sites. Where you stopped in a story and your choices (bedtime, words) are kept in your browser's local storage, on your device only; clearing your browser's data for this site removes them. Kathalu counts how many times each story is played: a number per story, and nothing about who played it. Our host, Cloudflare, handles the requests your browser makes and may keep short-lived technical logs, as any web host does.</p>
+<h2>Our YouTube channel and YouTube API Services</h2>
+<p>Kathalu's stories are also published as videos on our own YouTube channel. To upload them, Kathalu has a small tool that uses <b>YouTube API Services</b>. It is used only by Kathalu's maker, signed in to Kathalu's own channel, to upload our videos, their thumbnails and captions, and to check that an upload worked. It does not ask anyone else to sign in, and it does not read, collect, store or share any information about viewers or other YouTube users.</p>
+<p>The tool holds one sign-in token for our own channel, kept as a secret outside this website and its code. It keeps a note of the videos it uploaded (their YouTube ids). Nothing is sold or shared with anyone.</p>
+<p>When you watch our videos on YouTube, YouTube's own terms and Google's privacy policy apply, not this page: <a href="https://www.youtube.com/t/terms" rel="noopener">YouTube Terms of Service</a> and <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a>. A Google account holder can remove any app's access to their account at <a href="https://myaccount.google.com/permissions" rel="noopener">Google security settings</a>.</p>
+<h2>Children</h2>
+<p>Kathalu is made for families to listen to together. It collects no personal information from anyone, children included.</p>
+<h2>Changes and questions</h2>
+<p>If this changes, this page will say so first, with a new date at the top. ${contact ? `Questions: ${contact}.` : "A way to get in touch is coming soon; until then, see the <a href=\"/about/\">About page</a>."}</p>`,
 };
 const newest = all[0];
 // "A new story every week": the ways to hear of the next one.
@@ -418,6 +436,21 @@ ${footer()}`,
   }),
 );
 
+mkdirSync(`${DIST}privacy`, { recursive: true });
+writeFileSync(
+  `${DIST}privacy/index.html`,
+  render({
+    title: "Privacy · Kathalu",
+    description: PRIVACY.description,
+    head: headTags("/privacy/", "Privacy · Kathalu", PRIVACY.description, { "@context": "https://schema.org", "@type": "WebPage", name: "Privacy", url: `${ORIGIN}/privacy/`, description: PRIVACY.description }),
+    body: `${pageTop("గోప్యత", "Privacy")}
+<main class="k-page">
+${PRIVACY.body}
+</main>
+${footer()}`,
+  }),
+);
+
 // The podcast feed and its square cover: the first four stories' opening
 // pictures, two by two, each cropped from 768 px so nothing is enlarged.
 writeFileSync(
@@ -445,7 +478,7 @@ await sharp({ create: { width: COVER, height: COVER, channels: 3, background: "#
   .jpeg({ quality: 74, mozjpeg: true })
   .toFile(`${DIST}podcast.jpg`);
 
-const urls = ["/", "/about/", ...all.map((s) => `/${s.id}/`), ...themes.map(({ theme }) => `/themes/${theme.id}/`), ...series.map(({ series: x }) => `/series/${x.id}/`)];
+const urls = ["/", "/about/", "/privacy/", ...all.map((s) => `/${s.id}/`), ...themes.map(({ theme }) => `/themes/${theme.id}/`), ...series.map(({ series: x }) => `/series/${x.id}/`)];
 writeFileSync(
   `${DIST}sitemap.xml`,
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((p) => `  <url><loc>${ORIGIN}${p}</loc></url>`).join("\n")}\n</urlset>\n`,

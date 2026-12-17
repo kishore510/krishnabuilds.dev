@@ -158,3 +158,70 @@ export function shortCut(cues, max = 54) {
   const done = cues.filter((c) => c[1] <= max);
   return done.length ? done[done.length - 1][1] : Math.min(max, cues[0]?.[1] ?? max);
 }
+
+/** The YouTube channel's name, on the cover's badge. */
+export const CHANNEL = { te: "తెలుగు కథల మండపం", en: "Telugu Kathala Mandapam" };
+
+/**
+ * The YouTube cover's words, as subtitles drawn on one frame (1280x720):
+ * the Telugu title large in cream at the top, over a dark fade; the English
+ * title and what kind of tale it is in turmeric under it; and the channel's
+ * name on a deep vermilion badge in the bottom right, its words in
+ * near-white (9.5:1 and 8.8:1 against the badge) so they read when small. Sized to read on a phone,
+ * where a thumbnail is about 170 px wide.
+ * @param {{ title: string, titleEn: string, kind: string }} s
+ */
+export function buildCoverAss(s) {
+  const n = [...s.title].length;
+  const size = n <= 12 ? 190 : n <= 18 ? 150 : 108;
+  const en = s.titleEn.length + s.kind.length > 46 ? s.titleEn : `${s.titleEn} · ${s.kind}`;
+  const ev = (/** @type {string} */ style, /** @type {string} */ text) => `Dialogue: 0,0:00:00.00,0:00:05.00,${style},,0,0,0,,${text}`;
+  return `${[
+    "[Script Info]",
+    "ScriptType: v4.00+",
+    "PlayResX: 1280",
+    "PlayResY: 720",
+    "WrapStyle: 0",
+    "ScaledBorderAndShadow: yes",
+    "",
+    "[V4+ Styles]",
+    "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
+    `Style: Title,Mandali,${size},&H00E0F6FF,&H00FFFFFF,&H00101820,&H80000000,0,0,0,0,100,100,0,0,1,2,4,8,50,50,8,1`,
+    "Style: En,Alegreya Sans,50,&H0080D8F6,&H00FFFFFF,&H00101820,&H80000000,1,0,0,0,100,100,0,0,1,3,3,8,50,50,0,1",
+    "Style: Badge,Mandali,58,&H00FFFFFF,&H00FFFFFF,&H00080C3A,&H00000000,0,0,0,0,100,100,0,0,1,1.5,0,5,0,0,0,1",
+    "Style: BadgeEn,Alegreya Sans,34,&H00E0F6FF,&H00FFFFFF,&H00080C3A,&H00000000,1,0,0,0,100,100,0,0,1,1,0,5,0,0,0,1",
+    "",
+    "[Events]",
+    "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
+    ev("Title", assText(s.title)),
+    ev("En", `{\\pos(640,${Math.round(size * 0.72) + 44})}${assText(en)}`),
+    ev("Badge", `{\\pos(${BADGE.x + BADGE.w / 2},${BADGE.y + 42})}${CHANNEL.te}`),
+    ev("BadgeEn", `{\\pos(${BADGE.x + BADGE.w / 2},${BADGE.y + 88})}${CHANNEL.en}`),
+  ].join("\n")}\n`;
+}
+
+/** Where the badge sits on the cover. */
+export const BADGE = { x: 1280 - 28 - 360, y: 720 - 28 - 116, w: 360, h: 116 };
+
+/**
+ * The cover's shapes, as an SVG laid over the painting: a dark fade down
+ * from the top, behind the title, and the badge, a rounded vermilion box.
+ */
+export function coverOverlaySvg() {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720">
+<defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0.72"/><stop offset="0.55" stop-color="#000" stop-opacity="0.35"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient></defs>
+<rect width="1280" height="330" fill="url(#fade)"/>
+<rect x="${BADGE.x + 3}" y="${BADGE.y + 5}" width="${BADGE.w}" height="${BADGE.h}" rx="16" fill="#000" fill-opacity="0.35"/>
+<rect x="${BADGE.x}" y="${BADGE.y}" width="${BADGE.w}" height="${BADGE.h}" rx="16" fill="#8a1810" stroke="#f3b52f" stroke-width="3"/>
+</svg>`;
+}
+
+/**
+ * The cover's ffmpeg filter: the painting (input 0), the shapes (input 1),
+ * then the words.
+ * @param {string} ass @param {string} fonts
+ */
+export function coverGraph(ass, fonts) {
+  const esc = (/** @type {string} */ p) => p.replace(/\\/g, "/").replace(/:/g, "\\:").replace(/'/g, "\\'");
+  return `[0:v]scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,setsar=1[pic];[pic][1:v]overlay=0:0,subtitles=filename='${esc(ass)}':fontsdir='${esc(fonts)}'[vout]`;
+}

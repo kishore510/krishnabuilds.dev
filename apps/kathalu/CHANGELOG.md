@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.16.0 (2026-12-17): a privacy page, and uploads to YouTube
+
+- A Privacy page (`/privacy/`), linked from every footer and the About page: what the site keeps (almost nothing) and how Kathalu's YouTube uploads use Google's YouTube API Services, with links to YouTube's terms and Google's privacy policy.
+- Behind the scenes: `pnpm story youtube <id>` shows a story's YouTube title, description, tags, cover (a painting with the title and the channel's name, Telugu Kathala Mandapam) and captions, and uploads it, private, only with the code the owner said yes to. No money and no Gemini credit; about a fifth of YouTube's free daily API allowance a story.
+
 ## 0.15.0 (2026-12-17): the ninth story, a couple and their little hotel
 
 - Gowri Hotel (Gowri's Hotel): newly married Subbayya and Gowri open a little palm-thatched eatery by the ferry landing at Revupalem on the Godavari, and Gowri puts out a clay pot of cool vetiver water, free for anyone, while the big hotel across the path asks a coin even for water. In the summer heat the thirsty travellers drink at her pot and come in for her pesarattu, until Subbayya, left alone for a day, puts a price on the water. Six painted scenes and a 2¾-minute narration in Telugu: Kore tells it, with voices for Subbayya, Gowri, Kantayya and the travellers.

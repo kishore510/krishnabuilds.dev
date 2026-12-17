@@ -30,6 +30,7 @@ it from there.
 | Time | `pnpm story time <id>` | Pauses, a transcript of each piece (Sarvam `saarika`), the captions and scene times, and any word that didn't come back | pennies |
 | Assemble | `pnpm story assemble <id>` | Writes `stories/<id>/`: `story.json`, the pictures at 1376x768, the narration and `draft.md`, then checks it and prints the English letters again | free |
 | Video | `pnpm story video <id>` | `<id>.mp4` (1920x1080, the whole story) and `<id>-short.mp4` (1080x1920, under a minute) for YouTube, with no captions in the picture, and `<id>.srt` to upload as captions | free, about 3 minutes |
+| YouTube | `pnpm story youtube <id>`, then on the owner's yes `pnpm story youtube <id> --confirm=<code>` | Shows the title, description, tags, the cover (the first picture with the title on it), captions (`<id>.srt`), privacy and made-for-kids, and a code; with the code, uploads the video **private**, then the thumbnail and the captions | free: no money, no Gemini; about 2,052 of YouTube's 10,000 free daily API units (upload 1,600, captions 400, thumbnail 50, reads 2) |
 | Animate (optional) | `pnpm story animate <id> --go --budget=<pounds>`, then `pnpm story video <id> --animated` | A moving clip for each stretch of each scene (`gemini-omni-1.2-flash`), then `<id>-animated.mp4` from them for YouTube | **costly**: about 43p a clip, about £8.60 a story (more than everything else together); only when the owner asks, within their budget |
 
 `record` and `assemble` stop until the owner has read the Telugu. The read
@@ -209,8 +210,67 @@ sentence in Telugu with its English letters under it: upload it to YouTube
 as the Telugu captions, which viewers can turn on and off. Add `--captions`
 to burn them in after all. The Short is the opening, cut after the last sentence that ends by
 54 seconds, with the picture in a turmeric frame on the vermilion page and
-"Hear how it ends at kathalu.krishnabuilds.dev". Upload both by hand, then
-put the link in the draft's `youtube` and assemble again.
+"Hear how it ends at kathalu.krishnabuilds.dev". Upload with `pnpm story youtube <id>`
+(below), or by hand.
+
+## Uploading to YouTube
+
+`pnpm story youtube <id>` uploads the whole-story video to the channel with
+the YouTube Data API (resumable upload), from `$KATHALU_WORK/<id>/video/<id>.mp4`
+(`--animated` for `<id>-animated.mp4`). The OAuth client and refresh token
+come from the environment (`YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET`,
+`YOUTUBE_REFRESH_TOKEN`), never the repo, and are never printed.
+
+1. **Look first.** `pnpm story youtube <id>` calls no upload endpoint. It
+   writes the cover (below) and the captions
+   (`<id>.srt`) into `$KATHALU_WORK/<id>/youtube/`, prints everything that
+   would be sent, and ends with a confirm code made from that exact
+   metadata and those exact files.
+2. **The owner says yes.** Show them the lot. Only on their yes:
+   `pnpm story youtube <id> --confirm=<code>`. If anything changed since they
+   saw it, the code no longer matches and nothing is sent.
+3. It uploads, sets the thumbnail, adds the captions as a Telugu track
+   viewers can turn off (nothing is burned in), then reads the video back
+   and says its privacy. The video id goes in `youtube/uploaded.json`, and a
+   second upload of the same story needs `--again`.
+
+**The cover** (the thumbnail) is one of the story's paintings, full size:
+the first, or another with `--cover=<n>` (a busy, happy scene sells a story
+best, but mind it doesn't give the ending away). On it, over a dark fade at
+the top, the Telugu title large in cream, the English title and "A Telugu
+village tale" (or "A classic Telugu tale" for a series) in turmeric under
+it, and the channel's name, **Telugu Kathala Mandapam** (తెలుగు కథల
+మండపం), on a vermilion badge in the bottom right. It is drawn with sharp,
+ffmpeg and the site's fonts, so it is free (`buildCoverAss`,
+`coverOverlaySvg` and `coverGraph` in `tools/lib/video.mjs`). Look at
+`$KATHALU_WORK/<id>/youtube/thumbnail.jpg` before saying yes.
+
+On YouTube the branding is the channel's, Telugu Kathala Mandapam, not
+Kathalu: the cover, the description and the tags. The description still
+links each story to its page on kathalu.krishnabuilds.dev.
+
+The text speaks to families and grown-ups, not only children, and the
+video is **not** marked made for kids (`selfDeclaredMadeForKids: false`).
+It declares the AI-made voice and pictures (`containsSyntheticMedia`).
+
+**Private only, for now.** Google forces an unaudited app's uploads private,
+and the owner wants every upload private until the API audit passes. The
+lock is `AUDIT_PASSED` in `tools/lib/youtube.mjs`, held false by a test:
+changing it takes a reviewed PR, with the audit's date in
+`docs/decisions.md`. There is no flag or variable that gets round it. Once
+public, put the link in the draft's `youtube` and assemble again.
+
+Before the dry run, render the video (`pnpm story video <id> wide`) and
+let it finish: the dry run checks the file with ffprobe and refuses a
+half-written one, and the confirm code covers the finished file.
+
+`pnpm story youtube check` says whether the token works and which channel
+it uploads to (1 unit). `pnpm story youtube test-clip --go` uploads a
+5-second private test card, with a thumbnail and a caption, to prove the
+whole path (about 2,052 units), and `pnpm story youtube test-clip --delete`
+removes it (50 units; the token's `youtube.force-ssl` scope allows it).
+Nothing in the tool deletes a story's video. Custom thumbnails need a phone-verified
+channel; if one is refused, the upload still stands.
 
 ## The animated video (optional)
 
