@@ -24,6 +24,7 @@ it from there.
 | Write | `pnpm story new <id>` | Starts `draft.md` in the work folder, with the next number and today's date | free |
 | Check | `pnpm story check <id>` | Checks the draft and prints it scene by scene: each Telugu sentence, its English letters, then the English | free |
 | **The owner reads** | `pnpm story approve <id>` | Records that the owner has read this exact Telugu. Run it only on their word | free |
+| **Make** | `pnpm story make <id>` | Paint, record and time in one go, for a session that makes one story: skips any picture or take already made, waits out Gemini's per-minute limit, and ends with every picture on one contact sheet and the Gemini requests paid for | as the three steps |
 | Paint | `pnpm story paint <id>` | Character sheets first, then every scene not yet painted (`gemini-3.1-flash-image`) | a few pence a picture |
 | Record | `pnpm story record <id>` | The narration, Gemini TTS (`gemini-3.8-flash-tts`, voice Kore, with character voices if the draft has them), WAV to a 96 kbps MP3 | pennies |
 | Time | `pnpm story time <id>` | Pauses, a transcript of each piece (Sarvam `saarika`), the captions and scene times, and any word that didn't come back | pennies |
@@ -154,6 +155,9 @@ the same all through the story.
   voice for who they are (an old man, a child), not for one line.
 - A take much longer than its words (the voice sometimes runs on) is taken
   again, up to three times.
+- A 429 (Gemini's per-minute limit, not charged) is waited out and asked
+  again, in every Gemini request, so a whole story records in one command.
+  Still 429 after eight tries means the day's quota or the credit is used up.
 - `pnpm story record <id> --scene=3` records scene 3 again and joins it
   with the other scenes' last takes (`narration-s<n>.wav` in the work
   folder).

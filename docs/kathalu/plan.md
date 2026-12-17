@@ -283,8 +283,9 @@ the URL to try.
 ## Notes for the next phase
 
 - **Every phase is done but 1b**, which waits for about 20 stories. New
-  stories can start: "Make this week's Kathalu story" (the `kathalu-story`
-  skill).
+  stories can start: "Make the next Kathalu story" (the `kathalu-story`
+  skill), one story per session, from **`docs/kathalu/backlog.md`**: the
+  owner's plan to 30 stories, with the budget (about £1 a story at most).
 - **From Phase 5**: character voices are speaker marks in a draft's `te`
   (`[veerayya] "…"`) and a `## Voices` section; `record` sends each scene
   as one Gemini multi-speaker request (the model takes 2 to 10 speakers in
