@@ -166,7 +166,8 @@ export const CHANNEL = { te: "తెలుగు కథల మండపం", en:
  * The YouTube cover's words, as subtitles drawn on one frame (1280x720):
  * the Telugu title large in cream at the top, over a dark fade; the English
  * title and what kind of tale it is in turmeric under it; and the channel's
- * name on a vermilion badge in the bottom right. Sized to read on a phone,
+ * name on a deep vermilion badge in the bottom right, its words in
+ * near-white (9.5:1 and 8.8:1 against the badge) so they read when small. Sized to read on a phone,
  * where a thumbnail is about 170 px wide.
  * @param {{ title: string, titleEn: string, kind: string }} s
  */
@@ -186,9 +187,9 @@ export function buildCoverAss(s) {
     "[V4+ Styles]",
     "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
     `Style: Title,Mandali,${size},&H00E0F6FF,&H00FFFFFF,&H00101820,&H80000000,0,0,0,0,100,100,0,0,1,2,4,8,50,50,8,1`,
-    "Style: En,Alegreya Sans,50,&H0080D8F6,&H00FFFFFF,&H00101820,&H80000000,0,0,0,0,100,100,0,0,1,2,3,8,50,50,0,1",
-    "Style: Badge,Mandali,58,&H00E0F6FF,&H00FFFFFF,&H001A23B8,&H00000000,0,0,0,0,100,100,0,0,1,0,0,5,0,0,0,1",
-    "Style: BadgeEn,Alegreya Sans,30,&H0080D8F6,&H00FFFFFF,&H001A23B8,&H00000000,0,0,0,0,100,100,0,0,1,0,0,5,0,0,0,1",
+    "Style: En,Alegreya Sans,50,&H0080D8F6,&H00FFFFFF,&H00101820,&H80000000,1,0,0,0,100,100,0,0,1,3,3,8,50,50,0,1",
+    "Style: Badge,Mandali,58,&H00FFFFFF,&H00FFFFFF,&H00080C3A,&H00000000,0,0,0,0,100,100,0,0,1,1.5,0,5,0,0,0,1",
+    "Style: BadgeEn,Alegreya Sans,34,&H00E0F6FF,&H00FFFFFF,&H00080C3A,&H00000000,1,0,0,0,100,100,0,0,1,1,0,5,0,0,0,1",
     "",
     "[Events]",
     "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
@@ -211,7 +212,7 @@ export function coverOverlaySvg() {
 <defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0.72"/><stop offset="0.55" stop-color="#000" stop-opacity="0.35"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient></defs>
 <rect width="1280" height="330" fill="url(#fade)"/>
 <rect x="${BADGE.x + 3}" y="${BADGE.y + 5}" width="${BADGE.w}" height="${BADGE.h}" rx="16" fill="#000" fill-opacity="0.35"/>
-<rect x="${BADGE.x}" y="${BADGE.y}" width="${BADGE.w}" height="${BADGE.h}" rx="16" fill="#b8231a"/>
+<rect x="${BADGE.x}" y="${BADGE.y}" width="${BADGE.w}" height="${BADGE.h}" rx="16" fill="#8a1810" stroke="#f3b52f" stroke-width="3"/>
 </svg>`;
 }
 
