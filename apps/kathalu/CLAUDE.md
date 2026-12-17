@@ -71,6 +71,8 @@ With the pipeline: `pnpm story new|check|approve|paint|keep|record|time|make|ass
 - **English letters**: names take their capital from the English text; where the English spells a name differently (Seethamma, not Seetamma), or a word reads badly, add it under Spellings in the draft (`translit` in `story.json`). A key matches the start of a word, so it covers "సీతమ్మకు" too; for a name whose endings change (సోములు, సోములూ), give the stem with its a (`సోముల: Somula`).
 - `pnpm build` checks the story; then listen to it through once in the browser.
 
+- **YouTube**: the channel's rules (made for kids off, for families and adults, no captions in the picture, unlisted), how to grow it, and the planned `pnpm story upload` step are in `docs/kathalu/youtube.md`.
+
 The page says the voice is computer-made and the pictures are AI-generated, and the About page says how a story is made.
 
 ## Finding listeners

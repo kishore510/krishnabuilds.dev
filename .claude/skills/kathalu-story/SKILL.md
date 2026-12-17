@@ -83,6 +83,8 @@ Telugu.
 - `pnpm story video <id>` and send the owner both MP4s to upload, and the
   `.srt` for YouTube captions. No captions go in the picture unless the
   owner asks (`--captions`).
+  Follow the channel rules in `docs/kathalu/youtube.md` (made for kids off,
+  unlisted, for families and adults).
 - **Never offer or run the animated video unless the owner asks for it.**
   It is by far the costliest step: Panchatantra 2's 20 clips came to £8.58
   on the owner's bill, against pennies for all the pictures and voices.
