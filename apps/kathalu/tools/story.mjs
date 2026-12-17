@@ -14,13 +14,17 @@
 //   pnpm story video <id>            the MP4s for YouTube and Shorts
 //   pnpm story animate <id> [n] --go optional, costly: a moving clip per scene, for
 //                                    pnpm story video <id> --animated
+//   pnpm story youtube <id>          what would go to YouTube, and a code to confirm it with
+//   pnpm story youtube <id> --confirm=<code>   upload it (private), on the owner's word
+//   pnpm story youtube check         the YouTube token works, and which channel it uploads to
+//   pnpm story youtube test-clip --go          a 5-second private test upload
 //
 // The work folder is $KATHALU_WORK/<id>/ (default ~/kathalu-work/<id>/),
 // outside the repo: drafts in progress, every painting and take, transcripts.
 // See docs/kathalu/making-a-story.md.
 
 import { execFileSync, spawnSync } from "node:child_process";
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, statSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { setTimeout as sleep } from "node:timers/promises";
 import { homedir } from "node:os";
@@ -34,6 +38,7 @@ import { animate, ANIMATE_MODEL, calls, IMAGE_MODEL, paint, speak, speakLines, t
 import { budgetPence, clipPlan, COST_NOTE, finishGraph, hasSpeech, motionPrompt, pence, pounds, sceneGraph, TOKENS_PER_CLIP } from "./lib/animation.mjs";
 import { capPieces, compareCues, piecesFromSilences, sentences, timeStory, unLatin } from "./lib/timing.mjs";
 import { buildAss, buildSrt, filterGraph, sceneFrames, shortCut } from "./lib/video.mjs";
+import { accessToken, confirmCode, insertCaptions, metadata, myChannel, privacyFor, QUOTA, setThumbnail, uploadVideo, videoStatus } from "./lib/youtube.mjs";
 
 const require = createRequire(import.meta.url);
 const WORK = `${process.env.KATHALU_WORK ?? `${homedir()}/kathalu-work`}/`;
@@ -612,8 +617,150 @@ async function cmdMake() {
   say(`Send the owner both. Repaint only what is really wrong (pnpm story paint ${id} <n>), then: pnpm story assemble ${id}`);
 }
 
+/** A flag's value: --name=value. @param {string} name */
+const flag = (name) => rest.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3);
+
+/** A video's length in seconds, or 0 if it is missing or not a whole video. @param {string} path */
+function videoSeconds(path) {
+  if (!existsSync(path)) return 0;
+  const r = spawnSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path], { encoding: "utf8" });
+  return r.status === 0 ? Number(r.stdout.trim()) || 0 : 0;
+}
+
+/** The token and the channel it uploads to (1 unit). */
+async function youtubeLogin() {
+  const { token } = await accessToken();
+  const channel = await myChannel(token);
+  return { token, channel };
+}
+
+/**
+ * Uploads a video, then its thumbnail and captions, and checks it came out
+ * private. A thumbnail or captions that fail are reported, not fatal: the
+ * video is already up, and they can be added in YouTube Studio.
+ * @param {{ file: string, meta: ReturnType<typeof metadata>, thumbnail?: string, srt?: string, record: string }} u
+ */
+async function youtubeUpload(u) {
+  const { token, channel } = await youtubeLogin();
+  say(`Uploading to "${channel.title}" as ${u.meta.status.privacyStatus}…`);
+  let shown = -1;
+  const videoId = await uploadVideo(token, u.file, u.meta, (sent, size) => {
+    const pc = Math.floor((sent / size) * 10) * 10;
+    if (pc > shown) {
+      say(`  ${pc}%`);
+      shown = pc;
+    }
+  });
+  const link = `https://youtu.be/${videoId}`;
+  writeFileSync(u.record, `${JSON.stringify({ videoId, link, channel: channel.title, privacy: u.meta.status.privacyStatus, at: new Date().toISOString() }, null, 2)}\n`);
+  say(`Uploaded: ${link} (written to ${u.record})`);
+  let units = QUOTA.read + QUOTA.upload;
+  if (u.thumbnail) {
+    try {
+      await setThumbnail(token, videoId, u.thumbnail);
+      say("Thumbnail set.");
+    } catch (e) {
+      say(`Thumbnail not set: ${e instanceof Error ? e.message : e}. (Custom thumbnails need a phone-verified channel; it can be added in YouTube Studio.)`);
+    }
+    units += QUOTA.thumbnail;
+  }
+  if (u.srt) {
+    try {
+      await insertCaptions(token, videoId, u.srt, { language: "te", name: "Telugu, with English letters" });
+      say("Captions added (Telugu, with English letters).");
+    } catch (e) {
+      say(`Captions not added: ${e instanceof Error ? e.message : e}. (They can be added in YouTube Studio from ${u.srt}.)`);
+    }
+    units += QUOTA.caption;
+  }
+  const st = await videoStatus(token, videoId);
+  units += QUOTA.read;
+  say(`On YouTube: "${st.title}", ${st.privacy}, made for kids: ${st.madeForKids}, upload ${st.upload}, processing ${st.processing ?? "unknown"}.`);
+  if (st.privacy !== "private") say(`WARNING: the video is ${st.privacy}, not private. Check it in YouTube Studio now.`);
+  say(`Cost: about ${units} of YouTube's ${QUOTA.daily} free daily units; no money, no Gemini credit.`);
+  return { videoId, link };
+}
+
+/** Checks the token and says which channel it uploads to. 1 unit. */
+async function youtubeCheck() {
+  const { channel } = await youtubeLogin();
+  say(`The YouTube token works. Channel: "${channel.title}" (${channel.id}). Long uploads: ${channel.longUploads}.`);
+  say(`Cost: ${QUOTA.read} of YouTube's ${QUOTA.daily} free daily units; no money, no Gemini credit.`);
+}
+
+/** A 5-second private test clip: a vermilion card and silence. */
+async function youtubeTestClip() {
+  const dir = `${WORK}youtube-test/`;
+  mkdirSync(dir, { recursive: true });
+  const file = `${dir}test-clip.mp4`;
+  ffmpeg(["-f", "lavfi", "-i", "color=c=0xb8231a:s=1280x720:r=30:d=5", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono", "-t", "5", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", "-shortest", "-movflags", "+faststart", file]);
+  const thumbnail = `${dir}thumbnail.jpg`;
+  await sharp(`${storyDir("gowri-hotel")}img/s1.jpg`).resize(1280, 720, { fit: "cover" }).jpeg({ quality: 85 }).toFile(thumbnail);
+  const srt = `${dir}test.srt`;
+  writeFileSync(srt, "1\n00:00:00,500 --> 00:00:04,500\nపరీక్ష\npareeksha (a test)\n");
+  const meta = {
+    snippet: {
+      title: "TEST · Kathalu upload check (not a story, safe to delete)",
+      description: "A 5-second private test of Kathalu's upload tool: a plain card and silence. Not a story. Safe to delete.",
+      tags: ["test"],
+      categoryId: "24",
+      defaultLanguage: "en",
+      defaultAudioLanguage: "te",
+    },
+    status: { privacyStatus: privacyFor("private"), selfDeclaredMadeForKids: false, containsSyntheticMedia: false, embeddable: false, license: "youtube" },
+  };
+  say(`Test clip: ${file} (5 s, ${statSync(file).size} bytes)`);
+  if (!rest.includes("--go")) return say(`Nothing uploaded. Add --go to upload it (about ${QUOTA.read * 2 + QUOTA.upload + QUOTA.thumbnail + QUOTA.caption} units).`);
+  await youtubeUpload({ file, meta, thumbnail, srt, record: `${dir}uploaded.json` });
+}
+
+/**
+ * A story to YouTube. Without --confirm it only shows what would be sent,
+ * and a code from the exact metadata and files: the owner reads it, and the
+ * upload runs only with that code. Nothing is sent to YouTube without it.
+ */
+async function cmdYoutube() {
+  if (id === "check") return youtubeCheck();
+  if (id === "test-clip") return youtubeTestClip();
+  const story = /** @type {Story} */ (readJson(`${storyDir(id)}story.json`));
+  const dir = `${work(id)}youtube/`;
+  mkdirSync(dir, { recursive: true });
+  const meta = metadata(story, { privacy: flag("privacy") });
+  const file = `${work(id)}video/${id}${rest.includes("--animated") ? "-animated" : ""}.mp4`;
+  // The cover is the story's first picture, 1280x720 as YouTube likes.
+  const thumbnail = `${dir}thumbnail.jpg`;
+  await sharp(`${storyDir(id)}img/${story.scenes[0].img}`).resize(1280, 720, { fit: "cover" }).jpeg({ quality: 88 }).toFile(thumbnail);
+  // The captions, as `pnpm story video` writes them: not burned in, so viewers can turn them off.
+  const lat = latinFor(story);
+  const srt = `${dir}${id}.srt`;
+  writeFileSync(srt, buildSrt(story.cues, story.cues.map((c) => lat(c[2]))));
+  const record = `${dir}uploaded.json`;
+
+  say(`Title:          ${meta.snippet.title}`);
+  say(`Description:\n${meta.snippet.description.replace(/^/gm, "  | ")}`);
+  say(`Tags:           ${meta.snippet.tags.join(", ")}`);
+  say(`Category:       ${meta.snippet.categoryId} (Entertainment) · audio Telugu · metadata English`);
+  say(`Privacy:        ${meta.status.privacyStatus} (locked until Google's API audit passes)`);
+  say(`Made for kids:  ${meta.status.selfDeclaredMadeForKids} · AI-made content declared: ${meta.status.containsSyntheticMedia}`);
+  const seconds = videoSeconds(file);
+  say(`Video:          ${file} ${!existsSync(file) ? `(not made yet: pnpm story video ${id}, free, about 3 minutes)` : seconds ? `(${seconds.toFixed(0)} s, ${(statSync(file).size / 1e6).toFixed(1)} MB)` : "(not a whole video: still rendering, or broken)"}`);
+  say(`Thumbnail:      ${thumbnail} (from ${story.scenes[0].img}, 1280x720, ${(statSync(thumbnail).size / 1e3).toFixed(0)} KB)`);
+  say(`Captions:       ${srt} (${story.cues.length} cues, Telugu with English letters, uploaded as a track)`);
+  const units = QUOTA.read * 2 + QUOTA.upload + QUOTA.thumbnail + QUOTA.caption;
+  say(`Cost:           about ${units} of YouTube's ${QUOTA.daily} free daily units; no money, no Gemini credit.`);
+  if (existsSync(record)) say(`\nAlready uploaded: ${readJson(record).link}. Add --again to upload it a second time.`);
+  if (!seconds) return say("\nNothing uploaded: make the video first.");
+  const code = confirmCode(meta, [file, thumbnail, srt]);
+  const given = flag("confirm");
+  if (!given) return say(`\nNothing uploaded. Show the owner all of the above; on their yes: pnpm story youtube ${id} --confirm=${code}`);
+  if (given !== code) throw new Error(`The confirm code is ${code} now, not ${given}: something changed since the owner saw it. Show them again.`);
+  if (existsSync(record) && !rest.includes("--again")) throw new Error("Already uploaded; add --again to upload it a second time.");
+  const { link } = await youtubeUpload({ file, meta, thumbnail, srt, record });
+  say(`\nWhile it is private, leave youtube: out of the draft; add ${link} and assemble again once it is public.`);
+}
+
 /** @type {Record<string, () => unknown>} */
-const COMMANDS = { new: cmdNew, check: cmdCheck, approve: cmdApprove, paint: () => cmdPaint(rest), keep: cmdKeep, record: cmdRecord, time: cmdTime, assemble: cmdAssemble, video: cmdVideo, animate: cmdAnimate, make: cmdMake };
+const COMMANDS = { youtube: cmdYoutube, new: cmdNew, check: cmdCheck, approve: cmdApprove, paint: () => cmdPaint(rest), keep: cmdKeep, record: cmdRecord, time: cmdTime, assemble: cmdAssemble, video: cmdVideo, animate: cmdAnimate, make: cmdMake };
 if (!cmd || !(cmd in COMMANDS) || !id) {
   say(`pnpm story <${Object.keys(COMMANDS).join("|")}> <id>`);
   process.exit(1);

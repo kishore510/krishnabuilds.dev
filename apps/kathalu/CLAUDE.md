@@ -34,9 +34,9 @@ scripts/translit.mjs        Telugu in easy English letters, at build time; test/
 scripts/library.mjs         theme and series shelves, what to play next and the play order; test/library.test.js
 scripts/site.mjs            the owner's settings: WhatsApp channel, contact (empty ones are left out)
 scripts/feed.mjs            the podcast feed, feed.xml; test/feed.test.js
-scripts/build.mjs           the build: story, home, theme, series and About pages, card, preview (og.jpg) and lock-screen pictures, the feed and its cover, fonts, 404, sitemap, SEO tags
+scripts/build.mjs           the build: story, home, theme, series, About and Privacy pages, card, preview (og.jpg) and lock-screen pictures, the feed and its cover, fonts, 404, sitemap, SEO tags
 public/                     favicon and og.jpg (the site's link preview; each story gets its own from s1.jpg)
-tools/story.mjs             the story pipeline (pnpm story …), not part of the build; tools/lib/ (animation.mjs: the optional animated cut), test/pipeline.test.js
+tools/story.mjs             the story pipeline (pnpm story …), not part of the build; tools/lib/ (animation.mjs: the optional animated cut; youtube.mjs: the upload, test/youtube.test.js), test/pipeline.test.js
 ```
 
 ## How a story plays
@@ -58,11 +58,12 @@ tools/story.mjs             the story pipeline (pnpm story …), not part of the
 
 ## Making a story
 
-With the pipeline: `pnpm story new|check|approve|paint|keep|record|time|make|assemble|video <id>` (`make` is paint, record and time in one go) (and, only when the owner asks, the costly `animate <id> --go --budget=<pounds>` for an animated YouTube cut: about £8.60 a story, never past the owner's budget), from a `draft.md` in a work folder outside the repo (`$KATHALU_WORK`, default `~/kathalu-work`). The steps, the draft format and what each one costs are in `docs/kathalu/making-a-story.md`; a session can be told "Make the next Kathalu story" (the `kathalu-story` skill), which takes the next row of `docs/kathalu/backlog.md`, one story per session. The rules that hold whatever the tools do:
+With the pipeline: `pnpm story new|check|approve|paint|keep|record|time|make|assemble|video <id>` (`make` is paint, record and time in one go) and `youtube <id>` (shows what would go to YouTube, then uploads it private only with the confirm code the owner said yes to) (and, only when the owner asks, the costly `animate <id> --go --budget=<pounds>` for an animated YouTube cut: about £8.60 a story, never past the owner's budget), from a `draft.md` in a work folder outside the repo (`$KATHALU_WORK`, default `~/kathalu-work`). The steps, the draft format and what each one costs are in `docs/kathalu/making-a-story.md`; a session can be told "Make the next Kathalu story" (the `kathalu-story` skill), which takes the next row of `docs/kathalu/backlog.md`, one story per session. The rules that hold whatever the tools do:
 
 - **The stories.** An original village tale, or a classic (Panchatantra, Tenali Ramakrishna) retold in our own words. Never copy a particular book's or magazine's text or pictures, never adapt a story still under copyright, and keep clear of the old magazines' names, look and signature series (see the plan's principle 3).
 - **The owner reads the Telugu** before it is recorded. `pnpm story approve` records their read against the exact words; run it only on their word. `record` and `assemble` refuse without it.
-- **Keys** (`GEMINI_API_KEY`, `SARVAM_API_KEY`) come from the environment and never enter the repo. The page never calls a service.
+- **YouTube**: uploads are private until Google's API audit passes (`AUDIT_PASSED` in `tools/lib/youtube.mjs`, held by a test), and never without the owner's yes to the exact metadata (the confirm code). The OAuth consent screen links to `/privacy/`; keep that page true to what the tool does.
+- **Keys** (`GEMINI_API_KEY`, `SARVAM_API_KEY`, and `YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET`, `YOUTUBE_REFRESH_TOKEN`) come from the environment and never enter the repo. The page never calls a service.
 - **Voice**: Gemini TTS (`gemini-3.8-flash-tts`, voice `Kore`) through the native API, WAV to a 96 kbps mono MP3 at 44.1 kHz. The first four stories were recorded with ElevenLabs (`eleven_v4`, voice "Nalini").
 - **Character voices**: a quote marked `[who] "…"` in a scene's `te`, with a voice for `who` under Voices in the draft, is read in that voice; Kore reads the rest. Each scene is one multi-speaker request (`speakLines` in `tools/lib/services.mjs`), which takes no direction. The marks never reach `story.json` or the captions. Chillu Kunda is told this way (Algenib, Leda, Orus).
 - **Speech tags before the quote** (the owner's rule, 2026-12-16): keep a voiced quote in one piece and put any tag before it (పాము నీరసంగా అంది, "…"), or leave a plain అన్నాడు out; never "…," అన్నాడు, "…". The voice already says who speaks, and a tag after or inside a quote sounds artificial. `pnpm story check` warns of any (see "Speech tags" in `docs/kathalu/making-a-story.md`).

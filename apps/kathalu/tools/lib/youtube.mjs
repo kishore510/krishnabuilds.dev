@@ -1,0 +1,306 @@
+// @ts-check
+// Uploading a story's video to Kathalu's YouTube channel, with the YouTube
+// Data API v3. Not part of the build. The OAuth client and refresh token come
+// from the environment (YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET,
+// YOUTUBE_REFRESH_TOKEN) and never enter the repo or the output.
+//
+// What it costs: no money and no Gemini credit. YouTube counts API "units"
+// against a free daily quota of 10,000 a project: an upload is about 1,600,
+// a thumbnail 50, a caption track 400, a read 1. So about four stories a day.
+//
+// The pure parts (metadata, the confirmation code, the privacy guard) are
+// tested in test/youtube.test.js; tools/story.mjs runs the steps.
+
+import { createHash } from "node:crypto";
+import { closeSync, openSync, readFileSync, readSync, statSync } from "node:fs";
+import { setTimeout as sleep } from "node:timers/promises";
+
+import { latinFor } from "../../scripts/translit.mjs";
+import { THEMES } from "../../scripts/story.mjs";
+
+/** @typedef {import("../../scripts/story.mjs").Story} Story */
+
+const ORIGIN = "https://kathalu.krishnabuilds.dev";
+const TOKEN_URL = "https://oauth2.googleapis.com/token";
+const API = "https://www.googleapis.com/youtube/v3";
+const UPLOAD = "https://www.googleapis.com/upload/youtube/v3";
+
+/** YouTube's quota units for each call, and the free daily allowance. */
+export const QUOTA = { upload: 1600, thumbnail: 50, caption: 400, read: 1, daily: 10000 };
+
+// ---------------------------------------------------------------------------
+// Privacy: LOCKED TO PRIVATE.
+//
+// An app Google has not audited can only upload private videos (YouTube
+// forces them private anyway), and the owner wants every upload private
+// until that audit passes. To change this, ALL of these, in one reviewed PR:
+//   1. Google's API audit has passed (say when, in docs/decisions.md);
+//   2. set AUDIT_PASSED to true here;
+//   3. change the test in test/youtube.test.js that holds it false.
+// Even then an upload stays private unless --privacy=unlisted or public is
+// given. There is no environment variable or flag that skips this.
+// ---------------------------------------------------------------------------
+export const AUDIT_PASSED = false;
+const PRIVACIES = ["private", "unlisted", "public"];
+
+/**
+ * The privacy an upload gets: private, unless the audit has passed and
+ * another was asked for. Throws rather than quietly ignore an ask.
+ * @param {string} [asked]
+ * @param {boolean} [audited]
+ */
+export function privacyFor(asked = "private", audited = AUDIT_PASSED) {
+  if (!PRIVACIES.includes(asked)) throw new Error(`privacy is one of ${PRIVACIES.join(", ")}`);
+  if (asked !== "private" && !audited)
+    throw new Error("Uploads are locked to private until Google's API audit passes (see AUDIT_PASSED in tools/lib/youtube.mjs).");
+  return asked;
+}
+
+/** Text YouTube accepts in a title or description: no < or >. @param {string} s */
+const clean = (s) => s.replace(/[<>]/g, "").trim();
+
+/** The length YouTube counts for tags: a tag with a space is quoted. @param {string[]} tags */
+export const tagsLength = (tags) => tags.reduce((n, t) => n + t.length + (t.includes(" ") ? 2 : 0), 0) + Math.max(0, tags.length - 1);
+
+/**
+ * A story's title, description and tags, written for families and grown-up
+ * listeners, not only children.
+ * @param {Story} story
+ * @param {{ privacy?: string, audited?: boolean }} [opts]
+ */
+export function metadata(story, opts = {}) {
+  const lat = latinFor(story);
+  const url = `${ORIGIN}/${story.id}/`;
+  const long = `${story.titleEn} (${story.title}) · A Telugu story for the whole family`;
+  const title = clean(long.length <= 100 ? long : `${story.titleEn} (${story.title}) · Telugu story`).slice(0, 100);
+  const themes = story.themes.map((t) => THEMES.find((x) => x.id === t)?.titleEn).filter(Boolean);
+  const description = clean(
+    [
+      story.summary,
+      story.description,
+      `A story from ${story.place}.`,
+      `The moral: ${story.moral} (${lat(story.moral)})`,
+      `Listen with every word in Telugu, in English letters and in English: ${url}`,
+      "Turn on captions (CC) for the Telugu, with English letters underneath, for those who speak Telugu but don't read it.",
+      `Kathalu is Telugu stories told aloud, for families wherever they live: for children who hear too little Telugu told well, and for grown-ups who miss the stories they grew up with. A new story every week at ${ORIGIN}`,
+      `${story.narration.credit} The pictures are AI-generated. Every Telugu word is read by a person before it is recorded.`,
+      "#TeluguStories #TeluguKathalu #Kathalu",
+    ].join("\n\n"),
+  );
+  const wanted = [
+    "Telugu stories",
+    "Telugu kathalu",
+    "Telugu folk tales",
+    "Telugu audio story",
+    "Telugu story for family",
+    "Telugu moral stories",
+    "Telugu bedtime stories",
+    "village tales",
+    "Kathalu",
+    story.titleEn,
+    story.title,
+    ...themes.map((t) => `${t} stories`),
+  ];
+  /** @type {string[]} */
+  const tags = [];
+  for (const t of wanted.map(clean)) if (!tags.includes(t) && tagsLength([...tags, t]) <= 500) tags.push(t);
+  return {
+    snippet: { title, description, tags, categoryId: "24", defaultLanguage: "en", defaultAudioLanguage: "te" },
+    status: {
+      privacyStatus: privacyFor(opts.privacy, opts.audited),
+      selfDeclaredMadeForKids: false,
+      // The voice is computer-made and the pictures AI-generated; say so.
+      containsSyntheticMedia: true,
+      embeddable: true,
+      license: "youtube",
+    },
+  };
+}
+
+/** A file's SHA-256, in pieces, so a big video isn't read into memory at once. @param {string} path */
+function fileHash(path) {
+  const h = createHash("sha256");
+  const fd = openSync(path, "r");
+  const buf = Buffer.alloc(1 << 20);
+  try {
+    for (let n; (n = readSync(fd, buf, 0, buf.length, null)) > 0; ) h.update(buf.subarray(0, n));
+  } finally {
+    closeSync(fd);
+  }
+  return h.digest("hex");
+}
+
+/**
+ * The code the owner confirms an upload with: from the exact metadata and
+ * the exact files, so a change to any of them needs a fresh confirmation.
+ * @param {unknown} meta
+ * @param {string[]} files
+ */
+export function confirmCode(meta, files) {
+  return createHash("sha256")
+    .update(JSON.stringify(meta))
+    .update(files.map(fileHash).join(","))
+    .digest("hex")
+    .slice(0, 8);
+}
+
+// --- The service --------------------------------------------------------
+
+/** @param {string} name */
+function env(name) {
+  const v = process.env[name];
+  if (!v) throw new Error(`Set ${name} in the environment (never in the repo).`);
+  return v;
+}
+
+/** A failed response, as a sentence without anything secret in it. @param {Response} res @param {string} what */
+async function failure(res, what) {
+  let why = "";
+  try {
+    const j = await res.json();
+    why = j.error?.message ?? j.error_description ?? j.error ?? "";
+    const reason = j.error?.errors?.[0]?.reason;
+    if (reason) why = `${why} (${reason})`;
+  } catch {
+    /* not JSON */
+  }
+  return new Error(`${what} failed: HTTP ${res.status}${why ? `: ${why}` : ""}`);
+}
+
+/** An access token from the refresh token. Free: not counted against the quota. */
+export async function accessToken() {
+  const res = await fetch(TOKEN_URL, {
+    method: "POST",
+    headers: { "content-type": "application/x-www-form-urlencoded" },
+    body: new globalThis.URLSearchParams({
+      client_id: env("YOUTUBE_CLIENT_ID"),
+      client_secret: env("YOUTUBE_CLIENT_SECRET"),
+      refresh_token: env("YOUTUBE_REFRESH_TOKEN"),
+      grant_type: "refresh_token",
+    }),
+  });
+  if (!res.ok) throw await failure(res, "Getting an access token");
+  const j = await res.json();
+  return { token: /** @type {string} */ (j.access_token), scope: /** @type {string} */ (j.scope ?? ""), expiresIn: /** @type {number} */ (j.expires_in) };
+}
+
+/** The channel the token uploads to. 1 unit. @param {string} token */
+export async function myChannel(token) {
+  const res = await fetch(`${API}/channels?part=snippet,status&mine=true`, { headers: { authorization: `Bearer ${token}` } });
+  if (!res.ok) throw await failure(res, "channels.list");
+  const c = (await res.json()).items?.[0];
+  if (!c) throw new Error("The token has no YouTube channel.");
+  return { id: /** @type {string} */ (c.id), title: /** @type {string} */ (c.snippet.title), longUploads: /** @type {string} */ (c.status?.longUploadsStatus ?? "unknown") };
+}
+
+/** A video's privacy and processing, to check an upload. 1 unit. @param {string} token @param {string} videoId */
+export async function videoStatus(token, videoId) {
+  const res = await fetch(`${API}/videos?part=status,snippet,processingDetails&id=${encodeURIComponent(videoId)}`, { headers: { authorization: `Bearer ${token}` } });
+  if (!res.ok) throw await failure(res, "videos.list");
+  const v = (await res.json()).items?.[0];
+  if (!v) throw new Error(`No video ${videoId} on the channel.`);
+  return { title: v.snippet.title, privacy: v.status.privacyStatus, upload: v.status.uploadStatus, madeForKids: v.status.madeForKids ?? v.status.selfDeclaredMadeForKids ?? "not reported yet", processing: v.processingDetails?.processingStatus };
+}
+
+const CHUNK = 32 * 256 * 1024; // 8 MiB, a multiple of 256 KiB as YouTube asks
+
+/**
+ * A resumable upload (videos.insert, about 1,600 units): start a session,
+ * then send the file in 8 MiB pieces, asking where to carry on after a
+ * dropped connection.
+ * @param {string} token
+ * @param {string} file
+ * @param {unknown} meta
+ * @param {(sent: number, size: number) => void} [progress]
+ * @returns {Promise<string>} the video's id
+ */
+export async function uploadVideo(token, file, meta, progress = () => {}) {
+  const size = statSync(file).size;
+  const start = await fetch(`${UPLOAD}/videos?uploadType=resumable&part=snippet,status`, {
+    method: "POST",
+    headers: { authorization: `Bearer ${token}`, "content-type": "application/json; charset=UTF-8", "x-upload-content-type": "video/mp4", "x-upload-content-length": String(size) },
+    body: JSON.stringify(meta),
+  });
+  if (!start.ok) throw await failure(start, "Starting the upload");
+  const session = start.headers.get("location");
+  if (!session) throw new Error("The upload session came back without a location.");
+
+  const fd = openSync(file, "r");
+  try {
+    let sent = 0;
+    let retries = 0;
+    for (;;) {
+      const n = Math.min(CHUNK, size - sent);
+      const buf = Buffer.alloc(n);
+      readSync(fd, buf, 0, n, sent);
+      /** @type {Response} */
+      let res;
+      try {
+        res = await fetch(session, { method: "PUT", headers: { "content-length": String(n), "content-range": `bytes ${sent}-${sent + n - 1}/${size}` }, body: buf });
+      } catch (e) {
+        if (++retries > 5) throw e;
+        await sleep(2000 * retries);
+        sent = await uploadedSoFar(session, size);
+        continue;
+      }
+      if (res.status === 200 || res.status === 201) {
+        progress(size, size);
+        return /** @type {string} */ ((await res.json()).id);
+      }
+      if (res.status === 308) {
+        const range = res.headers.get("range");
+        sent = range ? Number(range.split("-")[1]) + 1 : 0;
+        retries = 0;
+        progress(sent, size);
+        continue;
+      }
+      if (res.status >= 500 && ++retries <= 5) {
+        await sleep(2000 * retries);
+        sent = await uploadedSoFar(session, size);
+        continue;
+      }
+      throw await failure(res, "Uploading");
+    }
+  } finally {
+    closeSync(fd);
+  }
+}
+
+/** How much of a resumable upload YouTube has. @param {string} session @param {number} size */
+async function uploadedSoFar(session, size) {
+  const res = await fetch(session, { method: "PUT", headers: { "content-length": "0", "content-range": `bytes */${size}` } });
+  if (res.status !== 308) throw await failure(res, "Asking where the upload got to");
+  const range = res.headers.get("range");
+  return range ? Number(range.split("-")[1]) + 1 : 0;
+}
+
+/** The thumbnail, a JPEG under 2 MB (thumbnails.set, 50 units). @param {string} token @param {string} videoId @param {string} jpeg */
+export async function setThumbnail(token, videoId, jpeg) {
+  const res = await fetch(`${UPLOAD}/thumbnails/set?videoId=${encodeURIComponent(videoId)}&uploadType=media`, {
+    method: "POST",
+    headers: { authorization: `Bearer ${token}`, "content-type": "image/jpeg" },
+    body: readFileSync(jpeg),
+  });
+  if (!res.ok) throw await failure(res, "thumbnails.set");
+}
+
+/**
+ * A caption track from a SubRip file (captions.insert, 400 units).
+ * @param {string} token @param {string} videoId @param {string} srt @param {{ language: string, name: string }} track
+ */
+export async function insertCaptions(token, videoId, srt, track) {
+  const boundary = `kathalu${Date.now()}`;
+  const body = Buffer.concat([
+    Buffer.from(`--${boundary}\r\ncontent-type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify({ snippet: { videoId, language: track.language, name: track.name, isDraft: false } })}\r\n`),
+    Buffer.from(`--${boundary}\r\ncontent-type: application/octet-stream\r\n\r\n`),
+    readFileSync(srt),
+    Buffer.from(`\r\n--${boundary}--\r\n`),
+  ]);
+  const res = await fetch(`${UPLOAD}/captions?uploadType=multipart&part=snippet`, {
+    method: "POST",
+    headers: { authorization: `Bearer ${token}`, "content-type": `multipart/related; boundary=${boundary}` },
+    body,
+  });
+  if (!res.ok) throw await failure(res, "captions.insert");
+  return /** @type {string} */ ((await res.json()).id);
+}

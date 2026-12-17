@@ -302,6 +302,12 @@ the URL to try.
   for now. `pnpm story video <id>` still works when they come back;
   Chillu Kunda's Phase 4 videos have the old narration, so make them again
   then.
+- **YouTube uploads** (2026-12-17): `pnpm story youtube <id>` shows the
+  metadata and a confirm code, and uploads private only with that code
+  (see "Uploading to YouTube" in `docs/kathalu/making-a-story.md`). Private
+  until Google's API audit passes; the privacy policy the audit reads is
+  `/privacy/`. The audit will want a contact on it, which waits on
+  `contact` in `scripts/site.mjs`.
 - **The owner's checks still open**: Phase 2 on a real phone (lock screen,
   headphones, "Then another" while locked, the sleep timer), Phase 3's
   English-letter spellings and the Telugu theme names, and Chillu Kunda's
