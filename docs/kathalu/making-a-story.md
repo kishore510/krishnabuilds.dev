@@ -28,7 +28,7 @@ it from there.
 | Record | `pnpm story record <id>` | The narration, Gemini TTS (`gemini-3.8-flash-tts`, voice Kore, with character voices if the draft has them), WAV to a 96 kbps MP3 | pennies |
 | Time | `pnpm story time <id>` | Pauses, a transcript of each piece (Sarvam `saarika`), the captions and scene times, and any word that didn't come back | pennies |
 | Assemble | `pnpm story assemble <id>` | Writes `stories/<id>/`: `story.json`, the pictures at 1376x768, the narration and `draft.md`, then checks it and prints the English letters again | free |
-| Video | `pnpm story video <id>` | `<id>.mp4` (1920x1080, the whole story) and `<id>-short.mp4` (1080x1920, under a minute) for YouTube | free, about 3 minutes |
+| Video | `pnpm story video <id>` | `<id>.mp4` (1920x1080, the whole story) and `<id>-short.mp4` (1080x1920, under a minute) for YouTube, with no captions in the picture, and `<id>.srt` to upload as captions | free, about 3 minutes |
 | Animate (optional) | `pnpm story animate <id> --go`, then `pnpm story video <id> --animated` | A moving clip for each stretch of each scene (`gemini-omni-1.2-flash`), then `<id>-animated.mp4` from them for YouTube | **costly**: about 25p a clip, about £5 a story; only when asked |
 
 `record` and `assemble` stop until the owner has read the Telugu. The read
@@ -196,9 +196,14 @@ assembling; a remake keeps the old times.
 ## The video
 
 `pnpm story video <id>` renders from the assembled story, on the same clock
-as the page: each picture with its camera, the captions in Telugu with the
-English letters under them, and the narration. The weather effects are left
-out. The Short is the opening, cut after the last sentence that ends by
+as the page: each picture with its camera, the title for the first few
+seconds, the narration, and the site at the end. The weather effects are
+left out. **No captions are burned into the picture** (the owner's call,
+2026-12-17): YouTube captions a video itself, and text a viewer can't turn
+off gets in the way. Instead `<id>.srt` is written beside the videos, each
+sentence in Telugu with its English letters under it: upload it to YouTube
+as the Telugu captions, which viewers can turn on and off. Add `--captions`
+to burn them in after all. The Short is the opening, cut after the last sentence that ends by
 54 seconds, with the picture in a turmeric frame on the vermilion page and
 "Hear how it ends at kathalu.krishnabuilds.dev". Upload both by hand, then
 put the link in the draft's `youtube` and assemble again.
@@ -228,8 +233,8 @@ matter of course.
   scene 3's clips again (older ones go to `clips/takes/`).
 - `pnpm story video <id> --animated` stitches them, free, on the
   narration's clock: each scene's clips forwards, then the last one
-  backwards, filled to the scene's length, with the captions, the
-  narration, and the clips' own sound quietly under it.
+  backwards, filled to the scene's length, with the narration and the
+  clips' own sound quietly under it (no captions, unless `--captions`).
 - Gemini's per-minute limit (a 429) is waited out and asked again.
 
 ## Before it ships

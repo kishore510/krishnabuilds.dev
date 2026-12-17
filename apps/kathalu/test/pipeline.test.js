@@ -7,7 +7,7 @@ import { latinFor } from "../scripts/translit.mjs";
 import { castFor, draftProblems, hasVoices, speechTagWarnings, NARRATOR, parseDraft, splitSpeakers, teluguHash, template } from "../tools/lib/draft.mjs";
 import { capPieces, compareCues, piecesFromSilences, sentences, timeStory, unLatin } from "../tools/lib/timing.mjs";
 import { clipPlan, finishGraph, hasSpeech, motionPrompt, sceneGraph } from "../tools/lib/animation.mjs";
-import { assTime, buildAss, camExpr, filterGraph, sceneFrames, shortCut } from "../tools/lib/video.mjs";
+import { assTime, buildAss, buildSrt, camExpr, filterGraph, sceneFrames, shortCut } from "../tools/lib/video.mjs";
 
 const read = (path) => readFileSync(`${APP_DIR}${path}`, "utf8");
 const story = JSON.parse(read("stories/chillu-kunda/story.json"));
@@ -204,10 +204,27 @@ describe("video", () => {
     expect(run(e.x, { on: 100, zoom: 1, iw: 1200 })).toBeCloseTo(0);
   });
 
-  it("writes subtitles with the English letters under each caption", () => {
-    const ass = buildAss({ title: "చిల్లు కుండ", titleEn: "The Leaky Pot", titleLat: "Chillu kunda", cues: [[0.5, 2, "ఒక {ఊరు}."]], lat: ["Oka ooru."], end: 5 }, "wide");
+  it("writes subtitles with the English letters under each caption, only when asked", () => {
+    const s = { title: "చిల్లు కుండ", titleEn: "The Leaky Pot", titleLat: "Chillu kunda", cues: /** @type {[number, number, string][]} */ ([[0.5, 2, "ఒక {ఊరు}."]]), lat: ["Oka ooru."], end: 5 };
+    const ass = buildAss({ ...s, captions: true }, "wide");
     expect(ass).toMatch(/Dialogue: 0,0:00:00.35,0:00:03.50,Cap,,0,0,0,,ఒక ఊరు\.\\N\{[^}]+\}Oka ooru\./);
     expect(assTime(3725.5)).toBe("1:02:05.50");
+    // By default the picture has the title and the site, and no captions.
+    const plain = buildAss(s, "wide");
+    expect(plain).not.toMatch(/,Cap,/);
+    expect(plain).toMatch(/,Title,/);
+    expect(plain).toMatch(/,Site,/);
+  });
+
+  it("writes the captions as an SRT file to upload", () => {
+    const srt = buildSrt(
+      [
+        [0.5, 2, "ఒక {ఊరు}."],
+        [2.4, 3725.5, "అంతే."],
+      ],
+      ["Oka ooru.", "Ante."],
+    );
+    expect(srt).toBe("1\n00:00:00,350 --> 00:00:02,250\nఒక ఊరు.\nOka ooru.\n\n2\n00:00:02,250 --> 01:02:07,000\nఅంతే.\nAnte.\n");
   });
 
   it("ends the Short after a whole sentence, before a minute", () => {

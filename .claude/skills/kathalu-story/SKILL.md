@@ -65,7 +65,9 @@ Telugu.
 - From the repo root: `pnpm turbo run build lint typecheck test
   --filter=@krishnabuilds/kathalu`. Fix spellings that read badly in the
   printed English letters under Spellings, and assemble again.
-- `pnpm story video <id>` and send the owner both MP4s to upload.
+- `pnpm story video <id>` and send the owner both MP4s to upload, and the
+  `.srt` for YouTube captions. No captions go in the picture unless the
+  owner asks (`--captions`).
 - Only if the owner asks for an animated video: `pnpm story animate <id>`
   shows the clips and cost (about £5 a story); with their go-ahead add
   `--go`, look at frames from every clip, then `pnpm story video <id>
