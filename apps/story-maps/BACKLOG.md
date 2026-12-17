@@ -10,7 +10,6 @@ The Indian Chronicles are complete.
 
 Every subject now has a story. Lives to add, in this order:
 
-- Adi Shankaracharya (`south-asia`: Kaladi to Kashi, the four mathas, Kedarnath; dates disputed, label tradition as tradition)
 - Ramakrishna Paramahamsa (`south-asia`: Kamarpukur and Dakshineswar)
 - Swami Vivekananda (`world`: the wandering years in India, Chicago 1893, Belur Math)
 - Einstein (`europe`)
@@ -75,6 +74,7 @@ Uranus and Neptune have had one visitor, Voyager 2, so they stay in The Voyager 
 
 ## Built
 
+- Adi Shankaracharya (`shankara`), 2026-12-17
 - Keeping Time (`keeping-time`), 2026-11-30
 - Missions to the Sun (`sun-missions`), 2026-11-24
 Newest first.
