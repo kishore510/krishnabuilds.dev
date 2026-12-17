@@ -82,9 +82,9 @@ export function metadata(story, opts = {}) {
       `The moral: ${story.moral} (${lat(story.moral)})`,
       `Listen with every word in Telugu, in English letters and in English: ${url}`,
       "Turn on captions (CC) for the Telugu, with English letters underneath, for those who speak Telugu but don't read it.",
-      `Kathalu is Telugu stories told aloud, for families wherever they live: for children who hear too little Telugu told well, and for grown-ups who miss the stories they grew up with. A new story every week at ${ORIGIN}`,
+      `Telugu Kathala Mandapam (తెలుగు కథల మండపం): Telugu stories told aloud, for families wherever they live, for children who hear too little Telugu told well, and for grown-ups who miss the stories they grew up with. A new story every week, here and at ${ORIGIN}`,
       `${story.narration.credit} The pictures are AI-generated. Every Telugu word is read by a person before it is recorded.`,
-      "#TeluguStories #TeluguKathalu #Kathalu",
+      "#TeluguKathalaMandapam #TeluguStories #TeluguKathalu",
     ].join("\n\n"),
   );
   const wanted = [
@@ -96,7 +96,8 @@ export function metadata(story, opts = {}) {
     "Telugu moral stories",
     "Telugu bedtime stories",
     "village tales",
-    "Kathalu",
+    "Telugu Kathala Mandapam",
+    "తెలుగు కథల మండపం",
     story.titleEn,
     story.title,
     ...themes.map((t) => `${t} stories`),

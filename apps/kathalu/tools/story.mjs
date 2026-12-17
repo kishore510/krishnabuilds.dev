@@ -37,7 +37,7 @@ import { castFor, draftProblems, hasVoices, speechTagWarnings, loadDraft, NARRAT
 import { animate, ANIMATE_MODEL, calls, IMAGE_MODEL, paint, speak, speakLines, transcribe, TTS_MODEL } from "./lib/services.mjs";
 import { budgetPence, clipPlan, COST_NOTE, finishGraph, hasSpeech, motionPrompt, pence, pounds, sceneGraph, TOKENS_PER_CLIP } from "./lib/animation.mjs";
 import { capPieces, compareCues, piecesFromSilences, sentences, timeStory, unLatin } from "./lib/timing.mjs";
-import { buildAss, buildCoverAss, buildSrt, coverGraph, filterGraph, sceneFrames, shortCut } from "./lib/video.mjs";
+import { buildAss, buildCoverAss, buildSrt, coverGraph, coverOverlaySvg, filterGraph, sceneFrames, shortCut } from "./lib/video.mjs";
 import { accessToken, confirmCode, insertCaptions, metadata, myChannel, privacyFor, QUOTA, setThumbnail, uploadVideo, videoStatus } from "./lib/youtube.mjs";
 
 const require = createRequire(import.meta.url);
@@ -422,16 +422,19 @@ function copyFonts(dir) {
 }
 
 /**
- * The YouTube cover, 1280x720: the story's first painting in a turmeric
- * frame, with its Telugu title large on a vermilion band and the English
- * title under it. Drawn with ffmpeg and the site's fonts, so it is free.
- * @param {Story} story @param {string} dir @param {string} out
+ * The YouTube cover, 1280x720: one of the story's paintings (the first,
+ * unless --cover=<n> picks another), its Telugu title large at the top, the
+ * English title under it, and the channel's name on a vermilion badge.
+ * Drawn with sharp and ffmpeg and the site's fonts, so it is free.
+ * @param {Story} story @param {string} dir @param {string} out @param {number} n
  */
-function makeCover(story, dir, out) {
+async function makeCover(story, dir, out, n) {
   const fonts = copyFonts(dir);
   const ass = `${dir}cover.ass`;
-  writeFileSync(ass, buildCoverAss({ title: story.title, titleEn: story.titleEn, titleLat: latinFor(story)(story.title) }));
-  ffmpeg(["-i", `${storyDir(story.id)}img/${story.scenes[0].img}`, "-filter_complex", coverGraph(ass, fonts), "-map", "[vout]", "-frames:v", "1", "-q:v", "3", out]);
+  writeFileSync(ass, buildCoverAss({ title: story.title, titleEn: story.titleEn, kind: story.series ? "A classic Telugu tale" : "A Telugu village tale" }));
+  const shapes = `${dir}cover-shapes.png`;
+  await sharp(Buffer.from(coverOverlaySvg())).png().toFile(shapes);
+  ffmpeg(["-i", `${storyDir(story.id)}img/${story.scenes[n - 1].img}`, "-i", shapes, "-filter_complex", coverGraph(ass, fonts), "-map", "[vout]", "-frames:v", "1", "-q:v", "3", out]);
 }
 
 async function cmdVideo() {
@@ -746,9 +749,11 @@ async function cmdYoutube() {
   mkdirSync(dir, { recursive: true });
   const meta = metadata(story, { privacy: flag("privacy") });
   const file = `${work(id)}video/${id}${rest.includes("--animated") ? "-animated" : ""}.mp4`;
-  // The cover: the first painting with the title on it, 1280x720 as YouTube likes.
+  // The cover: a painting with the title on it, 1280x720 as YouTube likes.
+  const coverAt = Number(flag("cover") ?? 1);
+  if (!Number.isInteger(coverAt) || coverAt < 1 || coverAt > story.scenes.length) throw new Error(`--cover is a scene number, 1 to ${story.scenes.length}`);
   const thumbnail = `${dir}thumbnail.jpg`;
-  makeCover(story, dir, thumbnail);
+  await makeCover(story, dir, thumbnail, coverAt);
   // The captions, as `pnpm story video` writes them: not burned in, so viewers can turn them off.
   const lat = latinFor(story);
   const srt = `${dir}${id}.srt`;
@@ -763,7 +768,7 @@ async function cmdYoutube() {
   say(`Made for kids:  ${meta.status.selfDeclaredMadeForKids} · AI-made content declared: ${meta.status.containsSyntheticMedia}`);
   const seconds = videoSeconds(file);
   say(`Video:          ${file} ${!existsSync(file) ? `(not made yet: pnpm story video ${id}, free, about 3 minutes)` : seconds ? `(${seconds.toFixed(0)} s, ${(statSync(file).size / 1e6).toFixed(1)} MB)` : "(not a whole video: still rendering, or broken)"}`);
-  say(`Thumbnail:      ${thumbnail} (cover: ${story.scenes[0].img} with the title, 1280x720, ${(statSync(thumbnail).size / 1e3).toFixed(0)} KB)`);
+  say(`Thumbnail:      ${thumbnail} (cover: ${story.scenes[coverAt - 1].img} with the title, 1280x720; --cover=<n> for another scene, ${(statSync(thumbnail).size / 1e3).toFixed(0)} KB)`);
   say(`Captions:       ${srt} (${story.cues.length} cues, Telugu with English letters, uploaded as a track)`);
   const units = QUOTA.read * 2 + QUOTA.upload + QUOTA.thumbnail + QUOTA.caption;
   say(`Cost:           about ${units} of YouTube's ${QUOTA.daily} free daily units; no money, no Gemini credit.`);
@@ -771,7 +776,7 @@ async function cmdYoutube() {
   if (!seconds) return say("\nNothing uploaded: make the video first.");
   const code = confirmCode(meta, [file, thumbnail, srt]);
   const given = flag("confirm");
-  if (!given) return say(`\nNothing uploaded. Show the owner all of the above; on their yes: pnpm story youtube ${id} --confirm=${code}`);
+  if (!given) return say(`\nNothing uploaded. Show the owner all of the above; on their yes: pnpm story youtube ${id}${coverAt > 1 ? ` --cover=${coverAt}` : ""} --confirm=${code}`);
   if (given !== code) throw new Error(`The confirm code is ${code} now, not ${given}: something changed since the owner saw it. Show them again.`);
   if (existsSync(record) && !rest.includes("--again")) throw new Error("Already uploaded; add --again to upload it a second time.");
   const { link } = await youtubeUpload({ file, meta, thumbnail, srt, record });

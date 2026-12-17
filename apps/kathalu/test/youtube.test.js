@@ -43,6 +43,8 @@ describe("metadata", () => {
     expect(meta.snippet.description).toContain("computer-made");
     expect(meta.snippet.description).toContain("AI-generated");
     expect(meta.snippet.defaultAudioLanguage).toBe("te");
+    expect(meta.snippet.description).toContain("Telugu Kathala Mandapam");
+    expect(meta.snippet.tags).toContain("Telugu Kathala Mandapam");
   });
 
   it("is for families, not marked made for kids", () => {

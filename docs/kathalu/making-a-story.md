@@ -234,13 +234,20 @@ come from the environment (`YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET`,
    and says its privacy. The video id goes in `youtube/uploaded.json`, and a
    second upload of the same story needs `--again`.
 
-**The cover** (the thumbnail) is the story's first painting in a turmeric
-frame, with the Telugu title large on a vermilion band, the English title
-under it (and the English letters, when they differ from the English and
-fit), and "కథలు Kathalu · a Telugu story" at the top. It is drawn with
-ffmpeg and the site's fonts, like the video's title card, so it is free:
-`buildCoverAss` and `coverGraph` in `tools/lib/video.mjs`. Look at
+**The cover** (the thumbnail) is one of the story's paintings, full size:
+the first, or another with `--cover=<n>` (a busy, happy scene sells a story
+best, but mind it doesn't give the ending away). On it, over a dark fade at
+the top, the Telugu title large in cream, the English title and "A Telugu
+village tale" (or "A classic Telugu tale" for a series) in turmeric under
+it, and the channel's name, **Telugu Kathala Mandapam** (తెలుగు కథల
+మండపం), on a vermilion badge in the bottom right. It is drawn with sharp,
+ffmpeg and the site's fonts, so it is free (`buildCoverAss`,
+`coverOverlaySvg` and `coverGraph` in `tools/lib/video.mjs`). Look at
 `$KATHALU_WORK/<id>/youtube/thumbnail.jpg` before saying yes.
+
+On YouTube the branding is the channel's, Telugu Kathala Mandapam, not
+Kathalu: the cover, the description and the tags. The description still
+links each story to its page on kathalu.krishnabuilds.dev.
 
 The text speaks to families and grown-ups, not only children, and the
 video is **not** marked made for kids (`selfDeclaredMadeForKids: false`).
