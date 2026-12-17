@@ -260,10 +260,16 @@ changing it takes a reviewed PR, with the audit's date in
 `docs/decisions.md`. There is no flag or variable that gets round it. Once
 public, put the link in the draft's `youtube` and assemble again.
 
+Before the dry run, render the video (`pnpm story video <id> wide`) and
+let it finish: the dry run checks the file with ffprobe and refuses a
+half-written one, and the confirm code covers the finished file.
+
 `pnpm story youtube check` says whether the token works and which channel
 it uploads to (1 unit). `pnpm story youtube test-clip --go` uploads a
 5-second private test card, with a thumbnail and a caption, to prove the
-whole path (about 2,052 units). Custom thumbnails need a phone-verified
+whole path (about 2,052 units), and `pnpm story youtube test-clip --delete`
+removes it (50 units; the token's `youtube.force-ssl` scope allows it).
+Nothing in the tool deletes a story's video. Custom thumbnails need a phone-verified
 channel; if one is refused, the upload still stands.
 
 ## The animated video (optional)

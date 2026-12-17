@@ -17,7 +17,7 @@
 //   pnpm story youtube <id>          what would go to YouTube, and a code to confirm it with
 //   pnpm story youtube <id> --confirm=<code>   upload it (private), on the owner's word
 //   pnpm story youtube check         the YouTube token works, and which channel it uploads to
-//   pnpm story youtube test-clip --go          a 5-second private test upload
+//   pnpm story youtube test-clip --go          a 5-second private test upload (--delete removes it)
 //
 // The work folder is $KATHALU_WORK/<id>/ (default ~/kathalu-work/<id>/),
 // outside the repo: drafts in progress, every painting and take, transcripts.
@@ -38,7 +38,7 @@ import { animate, ANIMATE_MODEL, calls, IMAGE_MODEL, paint, speak, speakLines, t
 import { budgetPence, clipPlan, COST_NOTE, finishGraph, hasSpeech, motionPrompt, pence, pounds, sceneGraph, TOKENS_PER_CLIP } from "./lib/animation.mjs";
 import { capPieces, compareCues, piecesFromSilences, sentences, timeStory, unLatin } from "./lib/timing.mjs";
 import { buildAss, buildCoverAss, buildSrt, coverGraph, coverOverlaySvg, filterGraph, sceneFrames, shortCut } from "./lib/video.mjs";
-import { accessToken, confirmCode, insertCaptions, metadata, myChannel, privacyFor, QUOTA, setThumbnail, uploadVideo, videoStatus } from "./lib/youtube.mjs";
+import { accessToken, confirmCode, deleteVideo, insertCaptions, metadata, myChannel, privacyFor, QUOTA, setThumbnail, uploadVideo, videoStatus } from "./lib/youtube.mjs";
 
 const require = createRequire(import.meta.url);
 const WORK = `${process.env.KATHALU_WORK ?? `${homedir()}/kathalu-work`}/`;
@@ -710,9 +710,22 @@ async function youtubeCheck() {
   say(`Cost: ${QUOTA.read} of YouTube's ${QUOTA.daily} free daily units; no money, no Gemini credit.`);
 }
 
-/** A 5-second private test clip: a vermilion card and silence. */
+/**
+ * A 5-second private test clip: a vermilion card and silence. --delete
+ * removes the one recorded in youtube-test/uploaded.json, and only that:
+ * there is deliberately no way here to delete a story's video.
+ */
 async function youtubeTestClip() {
   const dir = `${WORK}youtube-test/`;
+  if (rest.includes("--delete")) {
+    const record = `${dir}uploaded.json`;
+    if (!existsSync(record)) return say("No test clip recorded; nothing deleted.");
+    const { videoId } = readJson(record);
+    const { token } = await accessToken();
+    await deleteVideo(token, videoId);
+    keepOld(record);
+    return say(`Deleted the test clip ${videoId}. Cost: ${QUOTA.delete} of YouTube's ${QUOTA.daily} free daily units.`);
+  }
   mkdirSync(dir, { recursive: true });
   const file = `${dir}test-clip.mp4`;
   ffmpeg(["-f", "lavfi", "-i", "color=c=0xb8231a:s=1280x720:r=30:d=5", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono", "-t", "5", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", "-shortest", "-movflags", "+faststart", file]);

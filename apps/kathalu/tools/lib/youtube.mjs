@@ -26,7 +26,7 @@ const API = "https://www.googleapis.com/youtube/v3";
 const UPLOAD = "https://www.googleapis.com/upload/youtube/v3";
 
 /** YouTube's quota units for each call, and the free daily allowance. */
-export const QUOTA = { upload: 1600, thumbnail: 50, caption: 400, read: 1, daily: 10000 };
+export const QUOTA = { upload: 1600, thumbnail: 50, caption: 400, read: 1, delete: 50, daily: 10000 };
 
 // ---------------------------------------------------------------------------
 // Privacy: LOCKED TO PRIVATE.
@@ -304,4 +304,10 @@ export async function insertCaptions(token, videoId, srt, track) {
   });
   if (!res.ok) throw await failure(res, "captions.insert");
   return /** @type {string} */ ((await res.json()).id);
+}
+
+/** Deletes a video (videos.delete, 50 units; needs the youtube.force-ssl scope). @param {string} token @param {string} videoId */
+export async function deleteVideo(token, videoId) {
+  const res = await fetch(`${API}/videos?id=${encodeURIComponent(videoId)}`, { method: "DELETE", headers: { authorization: `Bearer ${token}` } });
+  if (res.status !== 204) throw await failure(res, "videos.delete");
 }
