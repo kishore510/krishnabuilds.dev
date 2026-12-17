@@ -33,7 +33,7 @@ import { castFor, draftProblems, hasVoices, speechTagWarnings, loadDraft, NARRAT
 import { animate, ANIMATE_MODEL, IMAGE_MODEL, paint, speak, speakLines, transcribe, TTS_MODEL } from "./lib/services.mjs";
 import { clipPlan, COST_NOTE, finishGraph, hasSpeech, motionPrompt, sceneGraph, TOKENS_PER_CLIP } from "./lib/animation.mjs";
 import { capPieces, compareCues, piecesFromSilences, sentences, timeStory, unLatin } from "./lib/timing.mjs";
-import { buildAss, filterGraph, sceneFrames, shortCut } from "./lib/video.mjs";
+import { buildAss, buildSrt, filterGraph, sceneFrames, shortCut } from "./lib/video.mjs";
 
 const require = createRequire(import.meta.url);
 const WORK = `${process.env.KATHALU_WORK ?? `${homedir()}/kathalu-work`}/`;
@@ -408,7 +408,11 @@ async function cmdVideo() {
   ])
     copyFileSync(require.resolve(`@fontsource/${pkg}/files/${file}`), `${fonts}${file}`);
 
-  if (rest.includes("--animated")) return videoAnimated(story, lat, dir, fonts);
+  // Captions are left out of the picture unless asked for; the .srt beside
+  // the video is for uploading to YouTube as captions viewers can turn off.
+  const captions = rest.includes("--captions");
+  writeFileSync(`${dir}${id}.srt`, buildSrt(story.cues, story.cues.map((c) => lat(c[2]))));
+  if (rest.includes("--animated")) return videoAnimated(story, lat, dir, fonts, captions);
   const asked = rest.filter((a) => !a.startsWith("--"));
   const cuts = asked.length ? asked : ["wide", "short"];
   for (const cut of /** @type {("wide" | "short")[]} */ (cuts)) {
@@ -418,7 +422,7 @@ async function cmdVideo() {
     const scenes = story.scenes.filter((s) => s.t < end);
     const cues = story.cues.filter((c) => c[0] < stop);
     const ass = `${dir}${cut}.ass`;
-    writeFileSync(ass, buildAss({ title: story.title, titleEn: story.titleEn, titleLat: lat(story.title), cues, lat: cues.map((c) => lat(c[2])), end }, cut));
+    writeFileSync(ass, buildAss({ title: story.title, titleEn: story.titleEn, titleLat: lat(story.title), cues, lat: cues.map((c) => lat(c[2])), end, captions }, cut));
     const graph = `${dir}${cut}.filter`;
     writeFileSync(graph, filterGraph({ scenes, end, ass, fonts, ...(short ? { fadeAt: stop } : {}) }, cut));
     const out = `${dir}${id}${short ? "-short" : ""}.mp4`;
@@ -426,7 +430,7 @@ async function cmdVideo() {
     const inputs = scenes.flatMap((s) => ["-i", `${storyDir(id)}img/${s.img}`]);
     ffmpeg([...inputs, "-i", `${storyDir(id)}narration.mp3`, "-filter_complex_script", graph, "-map", "[vout]", "-map", "[aout]", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", "-t", String(end), out]);
   }
-  say(`\nDone: ${dir}. Upload by hand, then add the link to the draft as youtube: and assemble again.`);
+  say(`\nDone: ${dir}. Upload by hand, with ${id}.srt as the Telugu captions, then add the link to the draft as youtube: and assemble again.`);
 }
 
 /** Whether a file has a sound track. @param {string} path */
@@ -493,10 +497,11 @@ async function cmdAnimate() {
 
 /**
  * The animated cut: each scene's clips, filled to its length, with the
- * captions, the narration, and the clips' own sound quietly under it.
- * @param {Story} story @param {(text: string) => string} lat @param {string} dir @param {string} fonts
+ * narration and the clips' own sound quietly under it (and the captions,
+ * with --captions).
+ * @param {Story} story @param {(text: string) => string} lat @param {string} dir @param {string} fonts @param {boolean} [captions]
  */
-async function videoAnimated(story, lat, dir, fonts) {
+async function videoAnimated(story, lat, dir, fonts, captions = false) {
   const clips = `${work(id)}clips/`;
   const log = existsSync(`${clips}clips.json`) ? readJson(`${clips}clips.json`) : {};
   const times = story.scenes.map((x) => x.t);
@@ -519,11 +524,11 @@ async function videoAnimated(story, lat, dir, fonts) {
   writeFileSync(`${segs}list.txt`, pieces.map((p) => `file '${p}'\n`).join(""));
   ffmpeg(["-f", "concat", "-safe", "0", "-i", `${segs}list.txt`, "-c", "copy", `${segs}joined.mp4`]);
   const ass = `${dir}animated.ass`;
-  writeFileSync(ass, buildAss({ title: story.title, titleEn: story.titleEn, titleLat: lat(story.title), cues: story.cues, lat: story.cues.map((c) => lat(c[2])), end }, "wide"));
+  writeFileSync(ass, buildAss({ title: story.title, titleEn: story.titleEn, titleLat: lat(story.title), cues: story.cues, lat: story.cues.map((c) => lat(c[2])), end, captions }, "wide"));
   const out = `${dir}${id}-animated.mp4`;
   say(`Rendering ${out} (${end.toFixed(0)} s)…`);
   ffmpeg(["-i", `${segs}joined.mp4`, "-i", `${storyDir(id)}narration.mp3`, "-filter_complex", finishGraph({ ass, fonts, end }), "-map", "[vout]", "-map", "[aout]", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", "-t", String(end), out]);
-  say(`\nDone: ${out}. Upload by hand.`);
+  say(`\nDone: ${out}. Upload by hand, with ${dir}${id}.srt as the Telugu captions.`);
 }
 
 function cmdNew() {

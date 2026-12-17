@@ -50,12 +50,35 @@ export function assTime(t) {
   return `${h}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}.${String(cs % 100).padStart(2, "0")}`;
 }
 
+/** @param {number} t */
+const srtTime = (t) => assTime(t).replace(/^(\d+):/, (_, h) => `${h.padStart(2, "0")}:`).replace(".", ",") + "0";
+
+/**
+ * The captions as a SubRip file, to upload to YouTube as captions viewers
+ * can turn on and off: each sentence in Telugu, its English letters under it,
+ * shown as on the page, from just before it until the next one starts.
+ * @param {[number, number, string][]} cues
+ * @param {string[]} lat
+ */
+export function buildSrt(cues, lat) {
+  return cues
+    .map(([start, stop, text], i) => {
+      const next = cues[i + 1] ? Math.max(stop, cues[i + 1][0] - 0.15) : stop + 1.5;
+      return `${i + 1}\n${srtTime(Math.max(0, start - 0.15))} --> ${srtTime(next)}\n${text.replace(/[{}]/g, "")}\n${lat[i] ?? ""}\n`;
+    })
+    .join("\n");
+}
+
 /** Text safe inside an ASS event. @param {string} text */
 const assText = (text) => text.replace(/\\/g, "＼").replace(/[{}]/g, "").replace(/\n/g, " ");
 
 /**
- * The subtitles for one cut.
- * @param {{ title: string, titleEn: string, titleLat: string, cues: [number, number, string][], lat: string[], end: number }} s
+ * The subtitles for one cut: the title card, the site at the end and, only
+ * when asked (`captions`), each sentence burned into the picture. By
+ * default the captions are left off: YouTube captions the video itself, and
+ * text that can't be turned off gets in the way (the owner's call,
+ * 2026-12-17). `buildSrt` writes them as a file to upload instead.
+ * @param {{ title: string, titleEn: string, titleLat: string, cues: [number, number, string][], lat: string[], end: number, captions?: boolean }} s
  * @param {"wide" | "short"} cut
  */
 export function buildAss(s, cut) {
@@ -92,10 +115,11 @@ export function buildAss(s, cut) {
   // As on the page: a caption shows from just before its sentence until the
   // next one starts.
   const tail = s.cues.length ? s.cues[s.cues.length - 1][1] + 1.5 : s.end;
-  s.cues.forEach(([start, , text], i) => {
-    const next = s.cues[i + 1] ? s.cues[i + 1][0] - 0.15 : Math.min(tail, s.end);
-    ev(Math.max(0, start - 0.15), next, "Cap", `${assText(text)}\\N{\\fnAlegreya Sans\\fs${la}\\c&H00A8D8F0&}${assText(s.lat[i] ?? "")}`);
-  });
+  if (s.captions)
+    s.cues.forEach(([start, , text], i) => {
+      const next = s.cues[i + 1] ? s.cues[i + 1][0] - 0.15 : Math.min(tail, s.end);
+      ev(Math.max(0, start - 0.15), next, "Cap", `${assText(text)}\\N{\\fnAlegreya Sans\\fs${la}\\c&H00A8D8F0&}${assText(s.lat[i] ?? "")}`);
+    });
   const siteLine = wide ? SITE : `Hear how it ends at\\N${SITE}`;
   ev(wide ? tail : Math.max(0, s.end - 4), s.end, "Site", siteLine);
   return `${lines.join("\n")}\n`;
