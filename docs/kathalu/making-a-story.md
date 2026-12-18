@@ -99,7 +99,7 @@ en: The English line.
   its look into `apps/kathalu/characters/`. A later draft names them under
   Characters with no look, and gets the same sheet. Kept so far: Veerayya Tata and the three children of
   Erramattipalle (Chillu Kunda), and for the Panchatantra Vishnusharma, the
-  three princes, and the crows Sthirajivi and Meghavarna (Paamu Veepu), and the owl Arimardana (Kaaki Gudlagooba).
+  three princes, and the crows Sthirajivi and Meghavarna (Paamu Veepu), and the owl Arimardana (Kaaki Gudlagooba); for the Tenali stories Tenali, King Krishnadevaraya and the royal priest Tathacharya (Rayala Sabhalo Ramakrishna).
 
 ### The Panchatantra series
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.17.0 (2026-12-18): the tenth story, and Tenali Ramakrishna's first
+
+- Rayala Sabhalo Ramakrishna (How Tenali Came to the Court), Tenali Ramakrishna part 1: Ramakrishna, a poor young poet from Tenali, walks all the way to Vijayanagara on the royal priest Tathacharya's promise, only to find the priest's door shut day after day. He talks his way past the palace guard in Tathacharya's own name, and when the priest tells the court that everything is illusion, Ramakrishna pulls his banana leaf away at lunch: "the food is maya, and so is your hunger." Ten painted scenes and a 4-minute narration in Telugu, with voices for Ramakrishna, King Krishnadevaraya, Tathacharya, the servant and the guard.
+- The first story told by a new narrator, Achernar, a softer, younger voice than Kore, on the owner's choice. The pictures are brighter and more comic than the village tales, for the Tenali stories' wit.
+- Tenali, the King and Tathacharya are kept as characters, for the Tenali stories to come.
+
 ## 0.16.0 (2026-12-17): a privacy page, and uploads to YouTube
 
 - A Privacy page (`/privacy/`), linked from every footer and the About page: what the site keeps (almost nothing) and how Kathalu's YouTube uploads use Google's YouTube API Services, with links to YouTube's terms and Google's privacy policy.
