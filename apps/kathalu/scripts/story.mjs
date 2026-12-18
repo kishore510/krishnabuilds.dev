@@ -27,11 +27,21 @@ export const SUMMARY_MAX = 100;
  * @typedef {{
  *   id: string, title: string, titleEn: string, description: string, place: string, moral: string,
  *   number: number, published: string, themes: string[], summary: string,
- *   series?: { id: string, part: number }, youtube?: string, translit?: Record<string, string>,
+ *   series?: { id: string, part: number }, youtube?: string, cover?: number, translit?: Record<string, string>,
  *   narration: { file: string, seconds: number, credit: string },
  *   lightning?: number[], scenes: Scene[], cues: [number, number, string][]
  * }} Story
  */
+
+/**
+ * The scene whose picture stands for the story on cards, link previews, the
+ * lock screen and the YouTube cover: `cover` (a scene number), else the first.
+ * A Panchatantra story opens in the ashram, so it names a scene of the tale.
+ * @param {Story} story
+ */
+export function coverScene(story) {
+  return story.scenes[(story.cover ?? 1) - 1] ?? story.scenes[0];
+}
 
 /** Every problem with one story, as sentences; empty if none. @param {Story} story @param {string} dir */
 export function problems(story, dir) {
@@ -49,6 +59,7 @@ export function problems(story, dir) {
   else if (story.summary.length > SUMMARY_MAX) out.push(`summary is ${story.summary.length} characters; keep it to ${SUMMARY_MAX}, one line on a card`);
   if (story.series && (typeof story.series.id !== "string" || !Number.isInteger(story.series.part) || story.series.part < 1)) out.push("series is { id, part } with part 1, 2, 3…");
   if (story.youtube !== undefined && !/^https:\/\/(www\.)?(youtube\.com|youtu\.be)\//.test(story.youtube)) out.push("youtube is a https://youtube.com/ or https://youtu.be/ link");
+  if (story.cover !== undefined && (!Number.isInteger(story.cover) || story.cover < 1 || story.cover > (story.scenes?.length ?? 0))) out.push("cover is the number of the scene whose picture stands for the story: 1 to the last scene");
   if (story.translit !== undefined) {
     if (typeof story.translit !== "object" || Array.isArray(story.translit)) out.push("translit is { Telugu word: its spelling in English letters }");
     else

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { libraryProblems, loadSeries, loadStories, problems, SUMMARY_MAX } from "../scripts/story.mjs";
+import { coverScene, libraryProblems, loadSeries, loadStories, problems, SUMMARY_MAX } from "../scripts/story.mjs";
 
 describe("stories", () => {
   it("every story passes its checks", () => {
@@ -34,6 +34,20 @@ describe("library fields", () => {
     expect(found).toMatch(/unknown theme "pirates"/);
     expect(found).toMatch(/summary is \d+ characters/);
     expect(found).toMatch(/published is a date/);
+  });
+
+  it("picks the cover scene, and catches one past the last scene", () => {
+    const { story, dir } = loadStories().find((s) => s.story.cover === undefined) ?? loadStories()[0];
+    expect(coverScene(story)).toBe(story.scenes[0]);
+    expect(coverScene({ ...story, cover: 2 })).toBe(story.scenes[1]);
+    expect(problems({ ...story, cover: story.scenes.length + 1 }, dir).join("\n")).toMatch(/cover is the number of the scene/);
+  });
+
+  it("gives every Panchatantra story a cover from the tale, not the ashram frame", () => {
+    for (const { story } of loadStories().filter((s) => s.story.series?.id === "panchatantra")) {
+      expect(story.cover ?? 1, story.id).toBeGreaterThan(1);
+      expect(story.cover ?? 1, story.id).toBeLessThan(story.scenes.length);
+    }
   });
 
   it("catches a bad translit spelling", () => {

@@ -37,6 +37,11 @@ chat or the repo.
   put any tag before it, or leave a plain అన్నాడు out; never "…," అన్నాడు,
   "…" (see "Speech tags" in `docs/kathalu/making-a-story.md`). When adapting
   the owner's script, propose these changes in the read-through.
+- Set `cover:` to the scene whose picture should sell the story (cards, link
+  previews, lock screen, YouTube thumbnail). A Panchatantra story must name
+  a scene of the tale, never the ashram frame: a busy, curious moment with
+  the main animals that doesn't give the ending away. Look at the contact
+  sheet after `make` and change it if a better scene came out.
 - `pnpm story check <id>` until it has no problems and no speech-tag warnings.
 
 ## 2. The owner reads the Telugu (stop here)
@@ -113,9 +118,10 @@ skip this step. Never print them.
 2. `pnpm story video <id> wide` (free, about 3 minutes; the Short isn't
    uploaded). Run it in the background and **wait for it to finish**: a
    half-written MP4 is refused ("not a whole video").
-3. Choose the cover: look at the contact sheet and pick a busy, warm scene
-   with the main people in it that **doesn't give the ending away**, or
-   scene 1. Gowri's Hotel used its last scene (`--cover=6`) by the owner's
+3. The cover is the draft's `cover:` scene (the same picture as the
+   site's card): a busy, warm scene with the main people in it that
+   **doesn't give the ending away**. `--cover=<n>` overrides it, but keep
+   the two the same: change `cover:` and assemble again instead. Gowri's Hotel used its last scene (`--cover=6`) by the owner's
    choice.
 4. The dry run: `pnpm story youtube <id> --cover=<n>`. It calls no upload
    endpoint. Send the owner the cover

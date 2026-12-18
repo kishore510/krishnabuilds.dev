@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.20.0 (2026-12-18): Panchatantra covers from the tale itself
+
+- A story can name a cover scene, the picture that stands for it: its card, the home page's newest story, its link preview, the lock screen and its YouTube thumbnail. The Panchatantra stories now show their tales, not the ashram that opens every one: the frog king riding the snake (The Frogs Who Rode the Snake), the old crow swooping in on the owl's crowning (Why the Crows and the Owls Became Enemies), and the hare leading the lion to the well (The Lion and the Clever Hare). A test holds every Panchatantra story to a cover from inside the tale.
+- Behind the scenes: `cover:` in a draft, used by `pnpm story youtube` as the thumbnail, and `pnpm story youtube <id> --thumbnail` gives an uploaded story a new thumbnail from it, on the owner's yes (50 units).
+
 ## 0.19.0 (2026-12-18): the twelfth story, Panchatantra 3
 
 - Simham, Kundelu (The Lion and the Clever Hare), Panchatantra part 3: the morning after the crows and the owls, the youngest prince asks Vishnusharma whether the strongest always wins. So he tells of Bhasuraka, a lion with plenty of strength and little kindness, whom the frightened animals promise one of their own each day. When the little hare's turn comes it takes its time, peeps into an old well on the way, and arrives late with a tale of another lion who calls himself king of the forest, hiding in a stone fort. Ten painted scenes (the ashram opening and close reused from Kaaki Gudlagooba) and a 3¼-minute narration in Telugu: Achernar tells it, with voices for Vishnusharma, the prince, the lion, the hare and the old doe.

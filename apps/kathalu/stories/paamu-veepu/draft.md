@@ -9,6 +9,7 @@ number: 6
 published: 2026-12-16
 themes: clever, animals
 series: panchatantra 1
+cover: 11
 summary: An old crow tells his king of a snake who gave frogs rides, and of what the ride cost.
 description: The teacher Vishnusharma tells three bored princes of a crow who won a war by bearing shame, and the crow tells his king of a snake who carried the frog king on its back. A Panchatantra tale in Telugu, with pictures that move and voices that tell it.
 place: an old teacher's forest ashram under a great banyan, and the crows, owls, snakes and frogs of his stories

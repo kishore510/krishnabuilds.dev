@@ -62,6 +62,7 @@ voice: Kore                     optional; Kore narrates every story
 direction: A line for the storyteller about this story's moods (repeat for more).
 style: stories/…/img/s1.jpg     optional: the picture whose look to paint in
 youtube: https://youtu.be/…     optional, once it is up
+cover: 8                        optional: the scene whose picture stands for the story
 
 ## Characters
 - veerayya: Who they are and how they look, every time: age, build, face, hair, clothes, colours.
@@ -112,6 +113,16 @@ warm gold in the ashram, the story Vishnusharma tells in one colour (night
 blue for the crows' war), and the tale told inside that in another (bright
 green and lotus pink for the snake's pond). Say the level and its colours at
 the start of each `paint` brief. `stories/paamu-veepu/draft.md` is the first.
+
+**Covers from the tale, not the frame.** The ashram opening is the same
+every time, so a Panchatantra story names a scene of the tale itself as its
+`cover:` (the owner's call, 2026-12-18): a busy, curious moment with the
+main animals in it that doesn't give the ending away, such as the frog king
+riding the snake, or the hare leading the lion to the well. The cover scene
+is the picture on the story's card, the home page's newest story, the link
+preview (`og.jpg`), the lock screen and the YouTube thumbnail. Any story can
+set one; without it, the first scene is used. A test holds every
+Panchatantra story to a cover from inside the tale.
 
 ## The narration
 
@@ -235,7 +246,7 @@ come from the environment (`YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET`,
    second upload of the same story needs `--again`.
 
 **The cover** (the thumbnail) is one of the story's paintings, full size:
-the first, or another with `--cover=<n>` (a busy, happy scene sells a story
+the draft's `cover` scene (else the first), or another with `--cover=<n>` (a busy, happy scene sells a story
 best, but mind it doesn't give the ending away). On it, over a dark fade at
 the top, the Telugu title large in cream, the English title and "A Telugu
 village tale" (or "A classic Telugu tale" for a series) in turmeric under
@@ -259,6 +270,10 @@ credits in Telugu with the English under each, ending with #తెలుగు�
 title, description and tags up to date, `pnpm story youtube <id> --update`
 shows them and a code, and `--update --confirm=<code>` sends them on the
 owner's yes (50 units; privacy, thumbnail and captions are left alone).
+To give an uploaded story a new thumbnail from its cover scene,
+`pnpm story youtube <id> --thumbnail` draws it and shows a code, and
+`--thumbnail --confirm=<code>` sets it on the owner's yes (50 units; the
+video, its text, privacy and captions are left alone).
 
 The text speaks to families and grown-ups, not only children, and the
 video is **not** marked made for kids (`selfDeclaredMadeForKids: false`).

@@ -9,6 +9,7 @@ number: 12
 published: 2026-12-18
 themes: clever, animals
 series: panchatantra 3
+cover: 8
 summary: A greedy lion wants a meal a day, until a little hare shows him the other king in the well.
 description: The princes ask Vishnusharma whether the strongest always wins, and he tells of the greedy lion Bhasuraka and the little hare who came late to be eaten, with a tale of another king hiding in the well. A Panchatantra tale in Telugu, with pictures that move and voices that tell it.
 place: an old teacher's forest ashram under a great banyan, and the lion's forest of his story
