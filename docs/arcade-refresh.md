@@ -259,4 +259,4 @@ Or name a game to jump the queue. The long form, if you want to spell it out
 | Chop Stall, was Slice Master (jumped the queue at the owner's request) | 2026-12-12 | #257 | 1.122.0 |
 | Slide (jumped the queue at the owner's request) | 2026-12-12 | #258 | 1.123.0 |
 | Inkgrid (jumped the queue at the owner's request) | 2026-12-12 | #259 | 1.124.0 |
-| Comet Watch | 2026-12-18 | #PR | 1.125.0 |
+| Comet Watch | 2026-12-18 | #305 | 1.125.0 |
