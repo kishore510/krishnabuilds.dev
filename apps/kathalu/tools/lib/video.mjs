@@ -223,5 +223,5 @@ export function coverOverlaySvg() {
  */
 export function coverGraph(ass, fonts) {
   const esc = (/** @type {string} */ p) => p.replace(/\\/g, "/").replace(/:/g, "\\:").replace(/'/g, "\\'");
-  return `[0:v]scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,setsar=1[pic];[pic][1:v]overlay=0:0,subtitles=filename='${esc(ass)}':fontsdir='${esc(fonts)}'[vout]`;
+  return `[0:v]scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,setsar=1[pic];[pic][1:v]overlay=0:0,ass='${esc(ass)}':fontsdir='${esc(fonts)}':shaping=complex[vout]`;
 }
