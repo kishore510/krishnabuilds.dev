@@ -249,6 +249,17 @@ On YouTube the branding is the channel's, Telugu Kathala Mandapam, not
 Kathalu: the cover, the description and the tags. The description still
 links each story to its page on kathalu.krishnabuilds.dev.
 
+**The description is in Telugu as well as English** (the owner's call,
+2026-12-18: it is a Telugu stories channel). It opens with the Telugu
+title and the first sentences of the story's first scene (read by the owner
+already, and they give nothing away), then the English summary, and gives
+the moral, the links, the captions note, the channel's blurb and the
+credits in Telugu with the English under each, ending with #తెలుగుకథలు.
+`test/youtube.test.js` holds the balance. To bring an uploaded story's
+title, description and tags up to date, `pnpm story youtube <id> --update`
+shows them and a code, and `--update --confirm=<code>` sends them on the
+owner's yes (50 units; privacy, thumbnail and captions are left alone).
+
 The text speaks to families and grown-ups, not only children, and the
 video is **not** marked made for kids (`selfDeclaredMadeForKids: false`).
 It is not labelled as altered or synthetic content (`containsSyntheticMedia: false`): YouTube asks for that label on realistic content a viewer could mistake for real, and painted storybook scenes are not (the owner's call, 2026-12-18). The description says the voices are computer-made and the pictures AI-generated.

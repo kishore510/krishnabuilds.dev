@@ -16,6 +16,7 @@
 //                                    pnpm story video <id> --animated
 //   pnpm story youtube <id>          what would go to YouTube, and a code to confirm it with
 //   pnpm story youtube <id> --confirm=<code>   upload it (private), on the owner's word
+//   pnpm story youtube <id> --update   new title, description and tags for an uploaded story (then --confirm=<code>)
 //   pnpm story youtube check         the YouTube token works, and which channel it uploads to
 //   pnpm story youtube test-clip --go          a 5-second private test upload (--delete removes it)
 //
@@ -38,7 +39,7 @@ import { animate, ANIMATE_MODEL, calls, IMAGE_MODEL, paint, speak, speakLines, t
 import { budgetPence, clipPlan, COST_NOTE, finishGraph, hasSpeech, motionPrompt, pence, pounds, sceneGraph, TOKENS_PER_CLIP } from "./lib/animation.mjs";
 import { capPieces, compareCues, piecesFromSilences, sentences, timeStory, unLatin } from "./lib/timing.mjs";
 import { buildAss, buildCoverAss, buildSrt, coverGraph, coverOverlaySvg, filterGraph, sceneFrames, shortCut } from "./lib/video.mjs";
-import { accessToken, confirmCode, deleteVideo, insertCaptions, metadata, myChannel, privacyFor, QUOTA, setThumbnail, uploadVideo, videoStatus } from "./lib/youtube.mjs";
+import { accessToken, confirmCode, deleteVideo, insertCaptions, metadata, myChannel, privacyFor, QUOTA, setThumbnail, updateSnippet, uploadVideo, videoStatus } from "./lib/youtube.mjs";
 
 const require = createRequire(import.meta.url);
 const WORK = `${process.env.KATHALU_WORK ?? `${homedir()}/kathalu-work`}/`;
@@ -750,6 +751,31 @@ async function youtubeTestClip() {
 }
 
 /**
+ * Brings an uploaded story's title, description and tags up to date
+ * (videos.update, 50 units), with the same look-then-confirm as an upload.
+ * Privacy, the video, its thumbnail and captions are left as they are.
+ * @param {Story} story @param {ReturnType<typeof metadata>} meta @param {string} record
+ */
+async function youtubeUpdate(story, meta, record) {
+  const videoId = flag("video") ?? (existsSync(record) ? readJson(record).videoId : story.youtube?.match(/(?:youtu\.be\/|v=)([\w-]{11})/)?.[1]);
+  if (!videoId) throw new Error("No uploaded video for this story: give --video=<id>.");
+  say(`Video:          https://youtu.be/${videoId} (privacy, video, thumbnail and captions unchanged)`);
+  say(`Title:          ${meta.snippet.title}`);
+  say(`Description:\n${meta.snippet.description.replace(/^/gm, "  | ")}`);
+  say(`Tags:           ${meta.snippet.tags.join(", ")}`);
+  const units = QUOTA.read + QUOTA.update + QUOTA.read;
+  say(`Cost:           about ${units} of YouTube's ${QUOTA.daily} free daily units; no money, no Gemini credit.`);
+  const code = confirmCode({ videoId, snippet: meta.snippet }, []);
+  const given = flag("confirm");
+  if (!given) return say(`\nNothing changed. Show the owner the above; on their yes: pnpm story youtube ${id} --update --confirm=${code}`);
+  if (given !== code) throw new Error(`The confirm code is ${code} now, not ${given}: something changed since the owner saw it. Show them again.`);
+  const { token } = await youtubeLogin();
+  await updateSnippet(token, videoId, meta.snippet);
+  const st = await videoStatus(token, videoId);
+  say(`Updated: "${st.title}", ${st.privacy}. Cost: about ${units} units.`);
+}
+
+/**
  * A story to YouTube. Without --confirm it only shows what would be sent,
  * and a code from the exact metadata and files: the owner reads it, and the
  * upload runs only with that code. Nothing is sent to YouTube without it.
@@ -761,6 +787,7 @@ async function cmdYoutube() {
   const dir = `${work(id)}youtube/`;
   mkdirSync(dir, { recursive: true });
   const meta = metadata(story, { privacy: flag("privacy") });
+  if (rest.includes("--update")) return youtubeUpdate(story, meta, `${dir}uploaded.json`);
   const file = `${work(id)}video/${id}${rest.includes("--animated") ? "-animated" : ""}.mp4`;
   // The cover: a painting with the title on it, 1280x720 as YouTube likes.
   const coverAt = Number(flag("cover") ?? 1);

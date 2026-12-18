@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.18.1 (2026-12-18): Sankranti Kites on YouTube, and Telugu in the YouTube descriptions
+
+- Sankranti Kites links to its video on YouTube ("▶ Watch on YouTube" on its page and its card).
+- Behind the scenes: a story's YouTube description is in Telugu as well as English, on the owner's word (it's a Telugu stories channel): it opens with the Telugu title and the story's first sentences, and gives the moral, the links, the captions note, the channel's blurb and the credits in Telugu with the English under each. `pnpm story youtube <id> --update` brings an uploaded story's title, description and tags up to date (50 units), with the same look-then-confirm as an upload.
+
 ## 0.18.0 (2026-12-18): the eleventh story, and the first for the Festivals shelf
 
 - Sankranti Gaalipataalu (Sankranti Kites): in Mamidipalle, Ramayya and Somayya haven't spoken for ten years, ever since they quarrelled over whose were the pods of the drumstick tree on the wall between their houses. At Sankranti each father sends his child up to the roof to cut down the other's kite, until the two strings tangle and both kites land in that very tree. Chinni and Bujji climb up and undo the knot instead of cutting it: "nobody has undone our fathers' knot in ten years; at least we can undo this one." Seven painted scenes and a 3-minute narration in Telugu: Achernar tells it, with voices for Chinni, Bujji and the two fathers.

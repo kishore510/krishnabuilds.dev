@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 import { APP_DIR } from "../scripts/story.mjs";
-import { AUDIT_PASSED, metadata, privacyFor, QUOTA, tagsLength } from "../tools/lib/youtube.mjs";
+import { AUDIT_PASSED, metadata, opening, privacyFor, QUOTA, tagsLength } from "../tools/lib/youtube.mjs";
 
 const story = JSON.parse(readFileSync(`${APP_DIR}stories/gowri-hotel/story.json`, "utf8"));
 
@@ -45,6 +45,30 @@ describe("metadata", () => {
     expect(meta.snippet.defaultAudioLanguage).toBe("te");
     expect(meta.snippet.description).toContain("Telugu Kathala Mandapam");
     expect(meta.snippet.tags).toContain("Telugu Kathala Mandapam");
+  });
+
+  it("is in Telugu as well as English (the owner's call, 2026-12-18)", () => {
+    const d = meta.snippet.description;
+    expect(d.startsWith(story.title)).toBe(true);
+    expect(d).toContain(`కథ ఇలా మొదలవుతుంది: ${opening(story)}`);
+    expect(d).toContain(`నీతి: ${story.moral}`);
+    expect(d).toContain("#తెలుగుకథలు");
+    const telugu = (d.match(/[\u0C00-\u0C7F]/g) ?? []).length;
+    const latin = (d.match(/[A-Za-z]/g) ?? []).length;
+    expect(telugu / latin).toBeGreaterThan(0.3);
+  });
+
+  it("opens with whole sentences from the first scene", () => {
+    const o = opening(story);
+    expect(story.scenes[0].te.startsWith(o.replace(/ …$/, ""))).toBe(true);
+    expect(o.length).toBeLessThanOrEqual(230);
+  });
+
+  it("fits every story's description in YouTube's 5,000 bytes", () => {
+    for (const id of ["gaalipatalu", "kobbari-lekka", "kaaki-gudlagooba", "rayala-sabha"]) {
+      const s = JSON.parse(readFileSync(`${APP_DIR}stories/${id}/story.json`, "utf8"));
+      expect(Buffer.byteLength(metadata(s).snippet.description)).toBeLessThanOrEqual(5000);
+    }
   });
 
   it("is for families, not marked made for kids", () => {

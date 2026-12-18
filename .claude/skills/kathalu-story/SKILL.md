@@ -153,6 +153,10 @@ What we learned making it (2026-12-17):
   not marked made for kids, and not labelled altered or synthetic content
   (painted storybook scenes aren't realistic); the description still says
   the voices are computer-made and the pictures AI-generated.
+- **The description is in Telugu as well as English** (the owner's call,
+  2026-12-18): `metadata()` in `tools/lib/youtube.mjs` builds it, with a
+  test holding the balance. Keep it that way when changing the text; to
+  fix an uploaded story's text, `pnpm story youtube <id> --update`.
 - Captions go up as a Telugu track from the `.srt` (Telugu, English
   letters under it); nothing is burned into the picture.
 - The channel takes custom thumbnails and caption tracks through the API.
