@@ -4,6 +4,7 @@
 
 - Simham, Kundelu (The Lion and the Clever Hare), Panchatantra part 3: the morning after the crows and the owls, the youngest prince asks Vishnusharma whether the strongest always wins. So he tells of Bhasuraka, a lion with plenty of strength and little kindness, whom the frightened animals promise one of their own each day. When the little hare's turn comes it takes its time, peeps into an old well on the way, and arrives late with a tale of another lion who calls himself king of the forest, hiding in a stone fort. Ten painted scenes (the ashram opening and close reused from Kaaki Gudlagooba) and a 3¼-minute narration in Telugu: Achernar tells it, with voices for Vishnusharma, the prince, the lion, the hare and the old doe.
 - It links to its video on YouTube ("▶ Watch on YouTube" on its page and its card).
+- The lion Bhasuraka and the silver-grey hare are kept as characters, for Panchatantra tales to come.
 
 ## 0.18.1 (2026-12-18): Sankranti Kites on YouTube, and Telugu in the YouTube descriptions
 
