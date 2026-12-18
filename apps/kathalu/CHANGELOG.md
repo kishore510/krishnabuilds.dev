@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.17.1 (2026-12-18): Tenali 1 on YouTube
+
+- How Tenali Came to the Court links to its video on YouTube ("▶ Watch on YouTube" on its page and its card).
+
 ## 0.17.0 (2026-12-18): the tenth story, and Tenali Ramakrishna's first
 
 - Rayala Sabhalo Ramakrishna (How Tenali Came to the Court), Tenali Ramakrishna part 1: Ramakrishna, a poor young poet from Tenali, walks all the way to Vijayanagara on the royal priest Tathacharya's promise, only to find the priest's door shut day after day. He talks his way past the palace guard in Tathacharya's own name, and when the priest tells the court that everything is illusion, Ramakrishna pulls his banana leaf away at lunch: "the food is maya, and so is your hunger." Ten painted scenes and a 4-minute narration in Telugu, with voices for Ramakrishna, King Krishnadevaraya, Tathacharya, the servant and the guard.
