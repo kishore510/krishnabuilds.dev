@@ -17,6 +17,7 @@
 //   pnpm story youtube <id>          what would go to YouTube, and a code to confirm it with
 //   pnpm story youtube <id> --confirm=<code>   upload it (private), on the owner's word
 //   pnpm story youtube <id> --update   new title, description and tags for an uploaded story (then --confirm=<code>)
+//   pnpm story youtube <id> --thumbnail   a new cover for an uploaded story, from its cover scene (then --confirm=<code>)
 //   pnpm story youtube check         the YouTube token works, and which channel it uploads to
 //   pnpm story youtube test-clip --go          a 5-second private test upload (--delete removes it)
 //
@@ -387,6 +388,7 @@ async function cmdAssemble() {
     summary: d.summary,
     ...(d.series ? { series: d.series } : {}),
     ...(d.youtube ? { youtube: d.youtube } : {}),
+    ...(d.cover ? { cover: d.cover } : {}),
     ...(Object.keys(d.translit).length ? { translit: d.translit } : {}),
     narration: {
       file: "narration.mp3",
@@ -776,6 +778,33 @@ async function youtubeUpdate(story, meta, record) {
 }
 
 /**
+ * A new thumbnail for an uploaded story (thumbnails.set, 50 units): the cover
+ * drawn from the story's cover scene (or --cover=<n>), with the same
+ * look-then-confirm as an upload. The video, its text, privacy and captions
+ * are left as they are.
+ * @param {Story} story @param {string} dir @param {string} record
+ */
+async function youtubeThumbnail(story, dir, record) {
+  const videoId = flag("video") ?? (existsSync(record) ? readJson(record).videoId : story.youtube?.match(/(?:youtu\.be\/|v=)([\w-]{11})/)?.[1]);
+  if (!videoId) throw new Error("No uploaded video for this story: give --video=<id>.");
+  const coverAt = Number(flag("cover") ?? story.cover ?? 1);
+  if (!Number.isInteger(coverAt) || coverAt < 1 || coverAt > story.scenes.length) throw new Error(`--cover is a scene number, 1 to ${story.scenes.length}`);
+  const thumbnail = `${dir}thumbnail.jpg`;
+  await makeCover(story, dir, thumbnail, coverAt);
+  say(`Video:          https://youtu.be/${videoId} (video, text, privacy and captions unchanged)`);
+  say(`Thumbnail:      ${thumbnail} (cover: ${story.scenes[coverAt - 1].img} with the title, 1280x720, ${(statSync(thumbnail).size / 1e3).toFixed(0)} KB)`);
+  const units = QUOTA.thumbnail;
+  say(`Cost:           about ${units} of YouTube's ${QUOTA.daily} free daily units; no money, no Gemini credit.`);
+  const code = confirmCode({ videoId, thumbnail: true }, [thumbnail]);
+  const given = flag("confirm");
+  if (!given) return say(`\nNothing changed. Show the owner the cover; on their yes: pnpm story youtube ${id} --thumbnail${coverAt !== (story.cover ?? 1) ? ` --cover=${coverAt}` : ""} --confirm=${code}`);
+  if (given !== code) throw new Error(`The confirm code is ${code} now, not ${given}: something changed since the owner saw it. Show them again.`);
+  const { token } = await accessToken();
+  await setThumbnail(token, videoId, thumbnail);
+  say(`Thumbnail set on https://youtu.be/${videoId}. Cost: about ${units} units.`);
+}
+
+/**
  * A story to YouTube. Without --confirm it only shows what would be sent,
  * and a code from the exact metadata and files: the owner reads it, and the
  * upload runs only with that code. Nothing is sent to YouTube without it.
@@ -788,9 +817,10 @@ async function cmdYoutube() {
   mkdirSync(dir, { recursive: true });
   const meta = metadata(story, { privacy: flag("privacy") });
   if (rest.includes("--update")) return youtubeUpdate(story, meta, `${dir}uploaded.json`);
+  if (rest.includes("--thumbnail")) return youtubeThumbnail(story, dir, `${dir}uploaded.json`);
   const file = `${work(id)}video/${id}${rest.includes("--animated") ? "-animated" : ""}.mp4`;
   // The cover: a painting with the title on it, 1280x720 as YouTube likes.
-  const coverAt = Number(flag("cover") ?? 1);
+  const coverAt = Number(flag("cover") ?? story.cover ?? 1);
   if (!Number.isInteger(coverAt) || coverAt < 1 || coverAt > story.scenes.length) throw new Error(`--cover is a scene number, 1 to ${story.scenes.length}`);
   const thumbnail = `${dir}thumbnail.jpg`;
   await makeCover(story, dir, thumbnail, coverAt);
@@ -816,7 +846,7 @@ async function cmdYoutube() {
   if (!seconds) return say("\nNothing uploaded: make the video first.");
   const code = confirmCode(meta, [file, thumbnail, srt]);
   const given = flag("confirm");
-  if (!given) return say(`\nNothing uploaded. Show the owner all of the above; on their yes: pnpm story youtube ${id}${coverAt > 1 ? ` --cover=${coverAt}` : ""} --confirm=${code}`);
+  if (!given) return say(`\nNothing uploaded. Show the owner all of the above; on their yes: pnpm story youtube ${id}${coverAt !== (story.cover ?? 1) ? ` --cover=${coverAt}` : ""} --confirm=${code}`);
   if (given !== code) throw new Error(`The confirm code is ${code} now, not ${given}: something changed since the owner saw it. Show them again.`);
   if (existsSync(record) && !rest.includes("--again")) throw new Error("Already uploaded; add --again to upload it a second time.");
   const { link } = await youtubeUpload({ file, meta, thumbnail, srt, record });

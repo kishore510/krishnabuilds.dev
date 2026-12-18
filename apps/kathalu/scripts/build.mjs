@@ -3,10 +3,10 @@
 //   dist/index.html       the home page: the newest story, then the series, then a row per theme
 //   dist/<id>/index.html  one page per story, with its data and the player inlined
 //   dist/<id>/img/, dist/<id>/narration.mp3   its pictures and its voice
-//   dist/<id>/card.webp   a small picture for the story's card, made from s1.jpg
-//   dist/<id>/art.jpg     a square picture for the lock screen, made from s1.jpg
+//   dist/<id>/card.webp   a small picture for the story's card, made from the cover scene's picture
+//   dist/<id>/art.jpg     a square picture for the lock screen, made from the cover scene's picture
 //   dist/themes/<theme>/, dist/series/<series>/   a page of stories per theme and series
-//   dist/<id>/og.jpg      the story's link preview, 1200x630, made from s1.jpg
+//   dist/<id>/og.jpg      the story's link preview, 1200x630, made from the cover scene's picture
 //   dist/about/           who makes Kathalu and how
 //   dist/privacy/         the privacy policy (the site, and the YouTube uploads)
 //   dist/feed.xml, dist/podcast.jpg   the podcast feed and its cover
@@ -22,7 +22,7 @@ import sharp from "sharp";
 
 import { COVER, feedXml } from "./feed.mjs";
 import { minutes, playNext, playOrder, seriesShelves, themeShelves } from "./library.mjs";
-import { APP_DIR, loadSeries, loadStories, THEMES } from "./story.mjs";
+import { APP_DIR, coverScene, loadSeries, loadStories, THEMES } from "./story.mjs";
 import { SITE, siteProblems } from "./site.mjs";
 import { latinFor } from "./translit.mjs";
 
@@ -181,11 +181,11 @@ for (const { story, dir } of stories) {
   mkdirSync(out, { recursive: true });
   cpSync(`${dir}img`, `${out}img`, { recursive: true });
   cpSync(`${dir}${story.narration.file}`, `${out}${story.narration.file}`);
-  await sharp(`${dir}img/${story.scenes[0].img}`).resize(CARD.width, CARD.height, { fit: "cover" }).webp({ quality: 62 }).toFile(`${out}card.webp`);
+  await sharp(`${dir}img/${coverScene(story).img}`).resize(CARD.width, CARD.height, { fit: "cover" }).webp({ quality: 62 }).toFile(`${out}card.webp`);
   // Square artwork for the lock screen and headphone controls.
-  await sharp(`${dir}img/${story.scenes[0].img}`).resize(ART, ART, { fit: "cover" }).jpeg({ quality: 78 }).toFile(`${out}art.jpg`);
+  await sharp(`${dir}img/${coverScene(story).img}`).resize(ART, ART, { fit: "cover" }).jpeg({ quality: 78 }).toFile(`${out}art.jpg`);
   // Its own link preview, so a story shared on WhatsApp shows its picture.
-  await sharp(`${dir}img/${story.scenes[0].img}`).resize(OG.width, OG.height, { fit: "cover" }).jpeg({ quality: 76, mozjpeg: true }).toFile(`${out}og.jpg`);
+  await sharp(`${dir}img/${coverScene(story).img}`).resize(OG.width, OG.height, { fit: "cover" }).jpeg({ quality: 76, mozjpeg: true }).toFile(`${out}og.jpg`);
   const next = playNext(story, all);
   const inSeries = story.series && seriesById.get(story.series.id);
   const m = Math.round(story.narration.seconds / 60);
@@ -219,7 +219,7 @@ for (const { story, dir } of stories) {
           inSeries && story.series
             ? { "@type": "CreativeWorkSeries", name: inSeries.titleEn, url: `${ORIGIN}/series/${inSeries.id}/` }
             : { "@type": "CreativeWorkSeries", name: "Kathalu", url: `${ORIGIN}/` },
-      }, { image: { src: `/${story.id}/og.jpg`, alt: story.scenes[0].alt }, type: "article" }),
+      }, { image: { src: `/${story.id}/og.jpg`, alt: coverScene(story).alt }, type: "article" }),
       body: `<header class="k-top"><h1 lang="te">${esc(story.title)}</h1><p><span lang="te-Latn">${esc(titleLat)}</span> · ${esc(story.titleEn)} · ${inSeries && story.series ? `<a href="/series/${inSeries.id}/">${esc(inSeries.titleEn)}</a>, part ${story.series.part}` : "a village tale, told in Telugu"}</p><a class="k-home-link" href="/">All stories</a></header>
 <main>
 <div class="k-frame"><div>
@@ -323,7 +323,7 @@ const chips = [
   ...themes.map(({ theme }) => `<a href="/themes/${theme.id}/">${esc(theme.titleEn)}</a>`),
 ].join("");
 const hero = `<article class="k-new">
-<a class="k-new-pic" href="/${newest.id}/" aria-label="Play ${esc(newest.titleEn)}"><img src="/${newest.id}/img/${newest.scenes[0].img}" alt="${esc(newest.scenes[0].alt)}" fetchpriority="high"><span class="k-ribbon"><span lang="te">కొత్త కథ</span> · Newest story</span><span class="k-play" aria-hidden="true"></span></a>
+<a class="k-new-pic" href="/${newest.id}/" aria-label="Play ${esc(newest.titleEn)}"><img src="/${newest.id}/img/${coverScene(newest).img}" alt="${esc(coverScene(newest).alt)}" fetchpriority="high"><span class="k-ribbon"><span lang="te">కొత్త కథ</span> · Newest story</span><span class="k-play" aria-hidden="true"></span></a>
 <div class="k-new-words">
 <p class="k-when">${seriesLine(newest) ? `${esc(seriesLine(newest))} · ` : ""}${longDate(newest.published)}</p>
 <h2><a href="/${newest.id}/" lang="te">${esc(newest.title)}</a></h2>
@@ -377,7 +377,7 @@ for (const { theme, stories: list } of themes) {
     render({
       title: `${title} · Kathalu`,
       description,
-      head: headTags(`/themes/${theme.id}/`, title, description, { "@context": "https://schema.org", "@type": "CollectionPage", name: title, url: `${ORIGIN}/themes/${theme.id}/`, description }, { image: { src: `/${list[0].id}/og.jpg`, alt: list[0].scenes[0].alt } }),
+      head: headTags(`/themes/${theme.id}/`, title, description, { "@context": "https://schema.org", "@type": "CollectionPage", name: title, url: `${ORIGIN}/themes/${theme.id}/`, description }, { image: { src: `/${list[0].id}/og.jpg`, alt: coverScene(list[0]).alt } }),
       body: `${pageTop(theme.title, `${theme.titleEn} · ${list.length} ${list.length === 1 ? "story" : "stories"}, newest first`)}
 <main class="k-list">
 ${grid(list)}
@@ -398,7 +398,7 @@ for (const { series: s, stories: list } of series) {
     render({
       title: `${s.titleEn} · ${s.title} · Kathalu`,
       description,
-      head: headTags(`/series/${s.id}/`, `${s.titleEn} · ${s.title}`, description, { "@context": "https://schema.org", "@type": "CreativeWorkSeries", name: s.titleEn, alternateName: s.title, url: `${ORIGIN}/series/${s.id}/`, description, inLanguage: "te" }, { image: { src: `/${list[0].id}/og.jpg`, alt: list[0].scenes[0].alt } }),
+      head: headTags(`/series/${s.id}/`, `${s.titleEn} · ${s.title}`, description, { "@context": "https://schema.org", "@type": "CreativeWorkSeries", name: s.titleEn, alternateName: s.title, url: `${ORIGIN}/series/${s.id}/`, description, inLanguage: "te" }, { image: { src: `/${list[0].id}/og.jpg`, alt: coverScene(list[0]).alt } }),
       body: `${pageTop(s.title, `${s.titleEn} · ${list.length} ${list.length === 1 ? "story" : "stories"}, in order`)}
 <main class="k-list">
 <p class="k-blurb">${esc(s.blurb)}</p>

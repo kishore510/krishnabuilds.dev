@@ -9,6 +9,7 @@ number: 7
 published: 2026-12-16
 themes: clever, animals
 series: panchatantra 2
+cover: 5
 summary: The birds are about to crown the owl, until an old crow tells them of a hare and the Moon.
 description: The princes ask Vishnusharma how the war between the crows and the owls began, and he tells of the day the birds nearly crowned the owl, and of the old crow who stopped them with a tale of a clever hare who sent the elephants away in the Moon's name. A Panchatantra tale in Telugu, with pictures that move and voices that tell it.
 place: an old teacher's forest ashram under a great banyan, and the birds, hares and elephants of his stories
