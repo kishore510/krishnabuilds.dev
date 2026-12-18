@@ -150,7 +150,9 @@ What we learned making it (2026-12-17):
   thin text on vermilion, and look at it shrunk to about 240 px wide before
   showing it.
 - Text speaks to families and grown-ups, not only children; the video is
-  not marked made for kids, and it declares the AI-made voice and pictures.
+  not marked made for kids, and not labelled altered or synthetic content
+  (painted storybook scenes aren't realistic); the description still says
+  the voices are computer-made and the pictures AI-generated.
 - Captions go up as a Telugu track from the `.srt` (Telugu, English
   letters under it); nothing is burned into the picture.
 - The channel takes custom thumbnails and caption tracks through the API.

@@ -1,0 +1,171 @@
+{
+  "id": "rayala-sabha",
+  "title": "రాయల సభలో రామకృష్ణ",
+  "titleEn": "How Tenali Came to the Court",
+  "description": "Ramakrishna, a poor young poet from Tenali, walks all the way to Vijayanagara to recite before King Krishnadevaraya, but the royal priest who promised to help keeps his door shut. A Telugu tale of how Tenali Ramakrishna talked his way into the court, with painted pictures and a voice that tells it.",
+  "place": "Tenali, and the court of Krishnadevaraya at Vijayanagara",
+  "moral": "తెలివి ఉన్నవాడికి ఏ తలుపూ మూసి ఉండదు.",
+  "number": 10,
+  "published": "2026-12-18",
+  "themes": ["clever"],
+  "summary": "A poor young poet, a royal priest who keeps his door shut, and a lesson about illusion at lunch.",
+  "series": {
+    "id": "tenali",
+    "part": 1
+  },
+  "translit": {
+    "రామకృష్ణ": "Ramakrishna",
+    "తెనాలి": "Tenali",
+    "తాతాచార్యుల": "Tathacharyula",
+    "శ్రీకృష్ణదేవరాయలు": "Srikrishnadevarayalu",
+    "రాయల": "Rayala",
+    "రాయలు": "Rayalu",
+    "విజయనగర": "Vijayanagara",
+    "భువనవిజయ": "Bhuvanavijaya"
+  },
+  "narration": {
+    "file": "narration.mp3",
+    "seconds": 237.61,
+    "credit": "Told in Telugu by computer-made voices (Google Gemini: “Achernar” tells the story; “Sadachbia”, “Rasalgethi”, “Schedar”, “Orus” and “Alnilam” speak for the people in it)."
+  },
+  "scenes": [
+    {
+      "img": "s1.jpg",
+      "alt": "Young Ramakrishna sits by the village temple tank with his palm-leaf poems, dreaming of the road ahead",
+      "t": 0,
+      "fx": "sun",
+      "cam": [1.04, 0, 0, 1.22, -6, 3],
+      "te": "అనగనగా, కృష్ణా నది దగ్గర తెనాలి అనే ఊరు ఉండేది. ఆ ఊళ్లో రామకృష్ణ అనే పేద యువకుడు ఉండేవాడు. జేబులో చిల్లిగవ్వ లేదు, కానీ నోటి నిండా పద్యాలు, బుర్ర నిండా తెలివి. విజయనగరంలో శ్రీకృష్ణదేవరాయలు కవులను ఎంతో గౌరవిస్తారని విని, రామకృష్ణ ఇలా అనుకున్నాడు: \"ఒక్కసారైనా రాయల సభలో నా పద్యం వినిపించాలి!\"",
+      "en": "Once upon a time, near the river Krishna, there was a village called Tenali. In that village lived a poor young man called Ramakrishna. He hadn't a penny in his pocket, but his mouth was full of poems and his head full of wit. He had heard that in Vijayanagara, King Krishnadevaraya honoured poets greatly, and Ramakrishna thought: \"Just once, I must recite my poem in Rayalu's court!\""
+    },
+    {
+      "img": "s2.jpg",
+      "alt": "The royal priest Tathacharya pats his full belly as Ramakrishna kneels before him with folded hands",
+      "t": 25.72,
+      "fx": "lamp",
+      "cam": [1.2, 6, 4, 1.04, 0, 0],
+      "te": "ఒక రోజు రాయల రాజగురువు తాతాచార్యులు తెనాలికి వచ్చారు. రామకృష్ణ ఆయనకు కాళ్లు కడిగి, కడుపు నిండా భోజనం పెట్టి, ఎన్నో సేవలు చేశాడు. తర్వాత వినయంగా అడిగాడు: \"గురువుగారూ, నన్ను రాయల సభకు తీసుకెళ్తారా?\" తాతాచార్యులు పొట్ట నిమురుకుంటూ అన్నారు: \"అలాగే నాయనా, విజయనగరానికి రా. నేను చూసుకుంటాను.\"",
+      "en": "One day Rayalu's royal priest, Tathacharya, came to Tenali. Ramakrishna washed his feet, fed him till he was full, and served him in every way he could. Then he asked humbly: \"Guruji, will you take me to Rayalu's court?\" Tathacharya patted his belly and said: \"Of course, my boy. Come to Vijayanagara. I'll see to it.\""
+    },
+    {
+      "img": "s3.jpg",
+      "alt": "Dusty from the road, Ramakrishna stares at the gem bazaar, elephants and temples of Vijayanagara",
+      "t": 47.89,
+      "fx": "dust",
+      "cam": [1.04, 0, 0, 1.22, 4, -4],
+      "te": "రామకృష్ణ తన తాటాకు పద్యాల కట్టను భుజాన వేసుకుని, ఎన్నో రోజులు నడిచి విజయనగరం చేరాడు. అక్కడి బజారులో ముత్యాలు, రత్నాలు రాసులుగా పోసి అమ్ముతున్నారు. ఏనుగులు, గుర్రాలు, రాతి గుడులు. రామకృష్ణ కళ్లు పెద్దవి చేసి చూశాడు: \"ఆహా, ఇదే రాయల నగరం!\"",
+      "en": "Ramakrishna put his bundle of palm-leaf poems on his shoulder, walked for many days, and reached Vijayanagara. In its bazaar, pearls and gems were sold in heaps. Elephants, horses, stone temples! Ramakrishna stared with wide eyes: \"Aha, so this is Rayalu's city!\""
+    },
+    {
+      "img": "s4.jpg",
+      "alt": "A servant blocks Ramakrishna at the priest's door while Tathacharya shuts the window above",
+      "t": 67.28,
+      "fx": "clouds",
+      "cam": [1.22, -6, 4, 1.04, 0, 0],
+      "te": "రామకృష్ణ నేరుగా తాతాచార్యుల ఇంటికి వెళ్లాడు. గుమ్మం దగ్గర నౌకరు అడ్డుకున్నాడు: \"గురువుగారికి తీరిక లేదు. రేపు రా.\" మర్నాడు వెళ్లాడు, మళ్లీ అదే మాట. ఆ మర్నాడూ అదే మాట. ఒక రోజు పైకిటికీలోంచి తాతాచార్యులు కనిపించారు. రామకృష్ణను చూడగానే, ఆయన చటుక్కున కిటికీ మూసేశారు!",
+      "en": "Ramakrishna went straight to Tathacharya's house. At the door a servant stopped him: \"Guruji has no time. Come tomorrow.\" He went the next day, and heard the same words. And the day after, the same again. Then one day he saw Tathacharya at an upstairs window. The moment the priest saw Ramakrishna, he snapped the window shut!"
+    },
+    {
+      "img": "s5.jpg",
+      "alt": "At the palace gate Ramakrishna grins up at a big guard with a spear, who starts to step aside",
+      "t": 88.67,
+      "fx": "sun",
+      "cam": [1.04, 0, 0, 1.2, -4, -2],
+      "te": "ఆ రోజు రాయల సభలో తాతాచార్యులు ప్రవచనం చెబుతారని నగరమంతా చెప్పుకుంటోంది. రామకృష్ణ కోట ద్వారం దగ్గరికి వెళ్లాడు. బల్లెం పట్టుకున్న కాపలావాడు గద్దించాడు: \"ఎవరు నువ్వు? చిరిగిన పంచెతో రాజసభకా?\" రామకృష్ణ తడుముకోకుండా జవాబిచ్చాడు: \"రాజగురువు తాతాచార్యులే నన్ను విజయనగరానికి రమ్మని పిలిచారు. కావాలంటే వెళ్లి ఆయన్నే అడుగు!\" రాజగురువు పేరు వినగానే కాపలావాడు బెదిరిపోయి, దారి ఇచ్చేశాడు.",
+      "en": "That day, the whole city was saying that Tathacharya would give a sermon in Rayalu's court. Ramakrishna went to the palace gate. The guard with the spear barked: \"Who are you? Coming to the royal court in a torn dhoti?\" Without missing a beat, Ramakrishna answered: \"The royal priest Tathacharya himself told me to come to Vijayanagara. Go and ask him if you like!\" At the royal priest's name the guard took fright and stepped aside."
+    },
+    {
+      "img": "s6.jpg",
+      "alt": "In the golden court, Tathacharya lectures before King Krishnadevaraya while Ramakrishna grins at the back",
+      "t": 119.5,
+      "fx": "sparkle",
+      "cam": [1.2, -4, 4, 1.04, 0, 0],
+      "te": "భువనవిజయం సభ బంగారంలా మెరిసిపోతోంది. సింహాసనం మీద శ్రీకృష్ణదేవరాయలు కూర్చున్నారు. చుట్టూ కవులు, పండితులు. తాతాచార్యులు లేచి గంభీరంగా చెప్పారు: \"మహారాజా, ఈ లోకమంతా మాయ. మనం చూసేది, తినేది, ఏదీ నిజం కాదు.\" పండితులంతా తలలు ఊపారు. వెనక నిలబడ్డ రామకృష్ణ మాత్రం ముసిముసిగా నవ్వుకున్నాడు.",
+      "en": "The Bhuvanavijayam hall shone like gold. On the throne sat King Krishnadevaraya, with poets and scholars all around. Tathacharya stood and declared grandly: \"Maharaja, this whole world is an illusion. Nothing we see, nothing we eat, is real.\" All the scholars nodded. But at the back, Ramakrishna was quietly chuckling."
+    },
+    {
+      "img": "s7.jpg",
+      "alt": "Ramakrishna bows before the curious king while Tathacharya turns his face away",
+      "t": 144.44,
+      "fx": "sparkle",
+      "cam": [1.04, 0, 0, 1.22, 6, -2],
+      "te": "రాయలు అది గమనించారు: \"ఎవరయ్యా నువ్వు? ఎందుకు నవ్వుతున్నావు?\" రామకృష్ణ ముందుకు వచ్చి నమస్కరించాడు: \"ప్రభూ, నేను తెనాలి రామకృష్ణను. గురువుగారి మాట నిజమో కాదో, మధ్యాహ్నం భోజనాల దగ్గర తేలిపోతుంది.\" తాతాచార్యులు అతన్ని గుర్తుపట్టి, ముఖం తిప్పుకున్నారు. రాయలు ఆసక్తిగా నవ్వారు: \"సరే, చూద్దాం!\"",
+      "en": "Rayalu noticed: \"Who are you? Why are you laughing?\" Ramakrishna came forward and bowed: \"My lord, I am Ramakrishna of Tenali. Whether Guruji's words are true will be settled at lunch.\" Tathacharya recognised him and turned his face away. Rayalu smiled with interest: \"Very well, let's see!\""
+    },
+    {
+      "img": "s8.jpg",
+      "alt": "At the feast Ramakrishna slides the priest's banana leaf away just as Tathacharya reaches for a sweet",
+      "t": 166.66,
+      "fx": "lamp",
+      "cam": [1.2, 4, 4, 1.04, 0, 0],
+      "te": "మధ్యాహ్నం విందు వడ్డించారు. అరిటాకుల నిండా పులిహోర, బూరెలు, గారెలు, పాయసం. తాతాచార్యులు ఆత్రంగా బూరె అందుకోబోయారు. రామకృష్ణ చటుక్కున ఆకును పక్కకు లాగి, వినయంగా అన్నాడు: \"గురువుగారూ, ఈ భోజనం మాయ. మీ ఆకలి కూడా మాయే. మాయను తింటే కడుపు ఎలా నిండుతుంది?\"",
+      "en": "At midday the feast was served. Banana leaves heaped with tamarind rice, sweet poornalu, vadas and payasam. Tathacharya reached eagerly for a sweet. Quick as a flash, Ramakrishna slid the leaf aside and said humbly: \"Guruji, this food is an illusion. Your hunger is an illusion too. How can eating an illusion fill your stomach?\""
+    },
+    {
+      "img": "s9.jpg",
+      "alt": "The whole hall laughs, the king loudest, as a red-faced Tathacharya grabs his leaf back",
+      "t": 190.91,
+      "fx": "petals",
+      "cam": [1.04, 0, 0, 1.2, -6, 2],
+      "te": "సభంతా పకపకా నవ్వింది. తాతాచార్యుల ముఖం ఎర్రబడింది: \"సరే, సరే! ఆకలి మాయ కాదు, నిజమే. ముందు నా ఆకు నాకు ఇచ్చెయ్!\" రాయలు కడుపుబ్బ నవ్వారు. తర్వాత రామకృష్ణ రాయల మీద తాను రాసిన పద్యాన్ని చక్కగా పాడి వినిపించాడు.",
+      "en": "The whole hall burst out laughing. Tathacharya went red in the face: \"All right, all right! Hunger is no illusion, it's real. Just give me back my leaf!\" Rayalu laughed till his sides ached. Then Ramakrishna sang, beautifully, the poem he had written about Rayalu."
+    },
+    {
+      "img": "s10.jpg",
+      "alt": "The king puts his pearl necklace round Ramakrishna's neck as the court applauds and Tathacharya looks on sideways",
+      "t": 210.06,
+      "fx": "petals",
+      "cam": [1.2, -4, 4, 1.04, 0, 0],
+      "te": "రాయలు సంతోషంగా అన్నారు: \"ఇంత తెలివి, ఇంత చక్కటి కవిత్వం ఒక్కచోట దొరకడం అరుదు. ఈ రోజు నుంచి నువ్వు మా ఆస్థాన కవివి!\" రాయలు తన మెడలోని ముత్యాల హారాన్ని రామకృష్ణ మెడలో వేశారు. ఆ రోజు నుంచి తెనాలి రామకృష్ణ భువనవిజయంలో కొలువు తీరాడు. తాతాచార్యులు మాత్రం అప్పటినుంచీ అతన్ని ఓ కంట కనిపెడుతూనే ఉన్నారు. తెలివి ఉన్నవాడికి ఏ తలుపూ మూసి ఉండదు.",
+      "en": "Rayalu said happily: \"Such wit and such fine poetry are rarely found together. From today, you are our court poet!\" And Rayalu put the pearl necklace from his own neck around Ramakrishna's. From that day on, Tenali Ramakrishna had his place in the Bhuvanavijayam court. But from then on, Tathacharya kept one eye on him. For a clever person, no door stays shut."
+    }
+  ],
+  "cues": [
+    [0, 3.92, "అనగనగా, కృష్ణా నది దగ్గర తెనాలి అనే ఊరు ఉండేది."],
+    [4.51, 7.41, "ఆ ఊళ్లో రామకృష్ణ అనే పేద యువకుడు ఉండేవాడు."],
+    [7.72, 13.25, "జేబులో చిల్లిగవ్వ లేదు, కానీ నోటి నిండా పద్యాలు, బుర్ర నిండా తెలివి."],
+    [13.88, 24.72, "విజయనగరంలో శ్రీకృష్ణదేవరాయలు కవులను ఎంతో గౌరవిస్తారని విని, రామకృష్ణ ఇలా అనుకున్నాడు: \"ఒక్కసారైనా రాయల సభలో నా పద్యం వినిపించాలి!\""],
+    [25.72, 29.79, "ఒక రోజు రాయల రాజగురువు తాతాచార్యులు తెనాలికి వచ్చారు."],
+    [29.79, 35.18, "రామకృష్ణ ఆయనకు కాళ్లు కడిగి, కడుపు నిండా భోజనం పెట్టి, ఎన్నో సేవలు చేశాడు."],
+    [35.64, 40.16, "తర్వాత వినయంగా అడిగాడు: \"గురువుగారూ, నన్ను రాయల సభకు తీసుకెళ్తారా?\""],
+    [40.77, 46.84, "తాతాచార్యులు పొట్ట నిమురుకుంటూ అన్నారు: \"అలాగే నాయనా, విజయనగరానికి రా. నేను చూసుకుంటాను.\""],
+    [47.89, 53.14, "రామకృష్ణ తన తాటాకు పద్యాల కట్టను భుజాన వేసుకుని, ఎన్నో రోజులు నడిచి విజయనగరం చేరాడు."],
+    [53.56, 57.19, "అక్కడి బజారులో ముత్యాలు, రత్నాలు రాసులుగా పోసి అమ్ముతున్నారు."],
+    [57.95, 60.32, "ఏనుగులు, గుర్రాలు, రాతి గుడులు."],
+    [61.21, 66.27, "రామకృష్ణ కళ్లు పెద్దవి చేసి చూశాడు: \"ఆహా, ఇదే రాయల నగరం!\""],
+    [67.28, 70.44, "రామకృష్ణ నేరుగా తాతాచార్యుల ఇంటికి వెళ్లాడు."],
+    [70.79, 74.85, "గుమ్మం దగ్గర నౌకరు అడ్డుకున్నాడు: \"గురువుగారికి తీరిక లేదు. రేపు రా.\""],
+    [75.6, 77.89, "మర్నాడు వెళ్లాడు, మళ్లీ అదే మాట."],
+    [78.49, 79.76, "ఆ మర్నాడూ అదే మాట."],
+    [80.29, 83.57, "ఒక రోజు పైకిటికీలోంచి తాతాచార్యులు కనిపించారు."],
+    [84.29, 87.67, "రామకృష్ణను చూడగానే, ఆయన చటుక్కున కిటికీ మూసేశారు!"],
+    [88.67, 94.48, "ఆ రోజు రాయల సభలో తాతాచార్యులు ప్రవచనం చెబుతారని నగరమంతా చెప్పుకుంటోంది."],
+    [95.08, 97.14, "రామకృష్ణ కోట ద్వారం దగ్గరికి వెళ్లాడు."],
+    [97.6, 104.13, "బల్లెం పట్టుకున్న కాపలావాడు గద్దించాడు: \"ఎవరు నువ్వు? చిరిగిన పంచెతో రాజసభకా?\""],
+    [105.2, 113.89, "రామకృష్ణ తడుముకోకుండా జవాబిచ్చాడు: \"రాజగురువు తాతాచార్యులే నన్ను విజయనగరానికి రమ్మని పిలిచారు. కావాలంటే వెళ్లి ఆయన్నే అడుగు!\""],
+    [114.64, 118.5, "రాజగురువు పేరు వినగానే కాపలావాడు బెదిరిపోయి, దారి ఇచ్చేశాడు."],
+    [119.5, 122.43, "భువనవిజయం సభ బంగారంలా మెరిసిపోతోంది."],
+    [122.43, 126.09, "సింహాసనం మీద శ్రీకృష్ణదేవరాయలు కూర్చున్నారు."],
+    [126.09, 127.82, "చుట్టూ కవులు, పండితులు."],
+    [127.82, 137.63, "తాతాచార్యులు లేచి గంభీరంగా చెప్పారు: \"మహారాజా, ఈ లోకమంతా మాయ. మనం చూసేది, తినేది, ఏదీ నిజం కాదు.\""],
+    [138.29, 139.75, "పండితులంతా తలలు ఊపారు."],
+    [139.75, 143.44, "వెనక నిలబడ్డ రామకృష్ణ మాత్రం ముసిముసిగా నవ్వుకున్నాడు."],
+    [144.44, 148.08, "రాయలు అది గమనించారు: \"ఎవరయ్యా నువ్వు? ఎందుకు నవ్వుతున్నావు?\""],
+    [148.65, 157.13, "రామకృష్ణ ముందుకు వచ్చి నమస్కరించాడు: \"ప్రభూ, నేను తెనాలి రామకృష్ణను. గురువుగారి మాట నిజమో కాదో, మధ్యాహ్నం భోజనాల దగ్గర తేలిపోతుంది.\""],
+    [157.8, 160.5, "తాతాచార్యులు అతన్ని గుర్తుపట్టి, ముఖం తిప్పుకున్నారు."],
+    [161.05, 165.65, "రాయలు ఆసక్తిగా నవ్వారు: \"సరే, చూద్దాం!\""],
+    [166.66, 168.25, "మధ్యాహ్నం విందు వడ్డించారు."],
+    [168.93, 173.8, "అరిటాకుల నిండా పులిహోర, బూరెలు, గారెలు, పాయసం."],
+    [174.88, 177.55, "తాతాచార్యులు ఆత్రంగా బూరె అందుకోబోయారు."],
+    [178.37, 189.91, "రామకృష్ణ చటుక్కున ఆకును పక్కకు లాగి, వినయంగా అన్నాడు: \"గురువుగారూ, ఈ భోజనం మాయ. మీ ఆకలి కూడా మాయే. మాయను తింటే కడుపు ఎలా నిండుతుంది?\""],
+    [190.91, 192.68, "సభంతా పకపకా నవ్వింది."],
+    [193.3, 200.3, "తాతాచార్యుల ముఖం ఎర్రబడింది: \"సరే, సరే! ఆకలి మాయ కాదు, నిజమే. ముందు నా ఆకు నాకు ఇచ్చెయ్!\""],
+    [201.21, 202.95, "రాయలు కడుపుబ్బ నవ్వారు."],
+    [203.68, 209.06, "తర్వాత రామకృష్ణ రాయల మీద తాను రాసిన పద్యాన్ని చక్కగా పాడి వినిపించాడు."],
+    [210.06, 220.17, "రాయలు సంతోషంగా అన్నారు: \"ఇంత తెలివి, ఇంత చక్కటి కవిత్వం ఒక్కచోట దొరకడం అరుదు. ఈ రోజు నుంచి నువ్వు మా ఆస్థాన కవివి!\""],
+    [220.8, 224.89, "రాయలు తన మెడలోని ముత్యాల హారాన్ని రామకృష్ణ మెడలో వేశారు."],
+    [225.4, 229.48, "ఆ రోజు నుంచి తెనాలి రామకృష్ణ భువనవిజయంలో కొలువు తీరాడు."],
+    [229.9, 234.17, "తాతాచార్యులు మాత్రం అప్పటినుంచీ అతన్ని ఓ కంట కనిపెడుతూనే ఉన్నారు."],
+    [234.84, 237.61, "తెలివి ఉన్నవాడికి ఏ తలుపూ మూసి ఉండదు."]
+  ]
+}

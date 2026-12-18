@@ -99,7 +99,7 @@ en: The English line.
   its look into `apps/kathalu/characters/`. A later draft names them under
   Characters with no look, and gets the same sheet. Kept so far: Veerayya Tata and the three children of
   Erramattipalle (Chillu Kunda), and for the Panchatantra Vishnusharma, the
-  three princes, and the crows Sthirajivi and Meghavarna (Paamu Veepu), and the owl Arimardana (Kaaki Gudlagooba).
+  three princes, and the crows Sthirajivi and Meghavarna (Paamu Veepu), and the owl Arimardana (Kaaki Gudlagooba); for the Tenali stories Tenali, King Krishnadevaraya and the royal priest Tathacharya (Rayala Sabhalo Ramakrishna).
 
 ### The Panchatantra series
 
@@ -251,7 +251,7 @@ links each story to its page on kathalu.krishnabuilds.dev.
 
 The text speaks to families and grown-ups, not only children, and the
 video is **not** marked made for kids (`selfDeclaredMadeForKids: false`).
-It declares the AI-made voice and pictures (`containsSyntheticMedia`).
+It is not labelled as altered or synthetic content (`containsSyntheticMedia: false`): YouTube asks for that label on realistic content a viewer could mistake for real, and painted storybook scenes are not (the owner's call, 2026-12-18). The description says the voices are computer-made and the pictures AI-generated.
 
 **Private only, for now.** Google forces an unaudited app's uploads private,
 and the owner wants every upload private until the API audit passes. The

@@ -62,6 +62,9 @@ const clean = (s) => s.replace(/[<>]/g, "").trim();
 /** The length YouTube counts for tags: a tag with a space is quoted. @param {string[]} tags */
 export const tagsLength = (tags) => tags.reduce((n, t) => n + t.length + (t.includes(" ") ? 2 : 0), 0) + Math.max(0, tags.length - 1);
 
+/** The tag that says what kind of tale a series' stories are. */
+const SERIES_TAG = /** @type {Record<string, string>} */ ({ tenali: "Tenali Ramakrishna tales", panchatantra: "Panchatantra stories" });
+
 /**
  * A story's title, description and tags, written for families and grown-up
  * listeners, not only children.
@@ -95,7 +98,8 @@ export function metadata(story, opts = {}) {
     "Telugu story for family",
     "Telugu moral stories",
     "Telugu bedtime stories",
-    "village tales",
+    // What kind of tale: the series' own name where it has one.
+    SERIES_TAG[story.series?.id ?? ""] ?? "village tales",
     "Telugu Kathala Mandapam",
     "తెలుగు కథల మండపం",
     story.titleEn,
@@ -110,8 +114,12 @@ export function metadata(story, opts = {}) {
     status: {
       privacyStatus: privacyFor(opts.privacy, opts.audited),
       selfDeclaredMadeForKids: false,
-      // The voice is computer-made and the pictures AI-generated; say so.
-      containsSyntheticMedia: true,
+      // YouTube's "altered or synthetic content" label is for realistic
+      // content a viewer could mistake for real people or events. Painted
+      // storybook scenes and a storyteller's voice are neither (the owner's
+      // call, 2026-12-18); the description still says the voices are
+      // computer-made and the pictures AI-generated.
+      containsSyntheticMedia: false,
       embeddable: true,
       license: "youtube",
     },

@@ -49,7 +49,7 @@ describe("metadata", () => {
 
   it("is for families, not marked made for kids", () => {
     expect(meta.status.selfDeclaredMadeForKids).toBe(false);
-    expect(meta.status.containsSyntheticMedia).toBe(true);
+    expect(meta.status.containsSyntheticMedia).toBe(false);
   });
 
   it("costs what the docs say", () => {

@@ -307,6 +307,6 @@ describe("the YouTube cover", () => {
     expect(coverOverlaySvg()).toContain('fill="#8a1810"');
     const g = coverGraph("/w/cover.ass", "/w/fonts/");
     expect(g).toMatch(/^\[0:v\]scale=1280:720/);
-    expect(g).toContain("[pic][1:v]overlay=0:0,subtitles=filename='/w/cover.ass':fontsdir='/w/fonts/'[vout]");
+    expect(g).toContain("[pic][1:v]overlay=0:0,ass='/w/cover.ass':fontsdir='/w/fonts/':shaping=complex[vout]");
   });
 });
