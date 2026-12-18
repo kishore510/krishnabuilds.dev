@@ -180,7 +180,7 @@ gentle music, themes to unlock and daily challenges with streaks.
 | Shard Rush (`shard-rush`) | Match shards, cascades | Flag: match-3 classics. Gem shine and cascade juice, level map with goals, boosters | M |
 | Mosaica (`mosaica`) | Stack and clear tiles | Flag: falling-block classics (keep its ceramic look, never their look or name). Kiln themes, effects, music that layers with lines. Rebuilt upright as one firing per run with gold seams and ash; the Courtyard lays every row you fire (see 2a) | M |
 | Slide (`slide`) | Sliding tile puzzle | Picture packs, slide sounds, move-count stars. Rebuilt upright as a lantern show: twenty painted slides in five stories, tiles in place projected on a theatre screen, focus graded against an exact par instead of stars (see 2a) | S |
-| Comet Watch (`comet-watch`) | Clear the sky patch by patch | Night-sky art and twinkle, satisfying reveals, daily board, streaks | S |
+| Comet Watch (`comet-watch`) | Clear the sky patch by patch | Night-sky art and twinkle, satisfying reveals, daily board, streaks. Rebuilt upright as one sky a night that follows the real moon (dark and wide at new moon, small and moonlit at full), never a guess, a lens that cracks instead of losing at once, a moon log of nights and a catalogue of great comets (see 2a) | S |
 | Solitaire (`solitaire`) | Klondike | Card backs and tables to unlock, smooth card flights, daily deal, win animation | S |
 | Sudoku (`sudoku`) | Number logic | Calm themes, pencil marks polish, daily puzzle and streak. Rebuilt upright as a belfry: grids graded by a human-style solver, and a tower of nine technique bells cast and tuned by the logic you use (see 2a) | S |
 | Inkgrid (`inkgrid`) | Fill the grid, reveal a picture | Picture packs and reveal animation, daily puzzle. Rebuilt upright as one river scroll: twenty panels in five stretches that share their edges, so a finished panel's ink carries into the next; each picture washes in colour and comes alive; seals for no hints instead of a daily (see 2a) | S |
@@ -259,3 +259,4 @@ Or name a game to jump the queue. The long form, if you want to spell it out
 | Chop Stall, was Slice Master (jumped the queue at the owner's request) | 2026-12-12 | #257 | 1.122.0 |
 | Slide (jumped the queue at the owner's request) | 2026-12-12 | #258 | 1.123.0 |
 | Inkgrid (jumped the queue at the owner's request) | 2026-12-12 | #259 | 1.124.0 |
+| Comet Watch | 2026-12-18 | #305 | 1.125.0 |
