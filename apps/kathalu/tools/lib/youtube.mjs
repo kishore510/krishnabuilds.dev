@@ -110,8 +110,12 @@ export function metadata(story, opts = {}) {
     status: {
       privacyStatus: privacyFor(opts.privacy, opts.audited),
       selfDeclaredMadeForKids: false,
-      // The voice is computer-made and the pictures AI-generated; say so.
-      containsSyntheticMedia: true,
+      // YouTube's "altered or synthetic content" label is for realistic
+      // content a viewer could mistake for real people or events. Painted
+      // storybook scenes and a storyteller's voice are neither (the owner's
+      // call, 2026-12-18); the description still says the voices are
+      // computer-made and the pictures AI-generated.
+      containsSyntheticMedia: false,
       embeddable: true,
       license: "youtube",
     },
