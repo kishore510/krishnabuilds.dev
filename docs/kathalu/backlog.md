@@ -48,7 +48,7 @@ original.
 | 10 | Tenali | **How Tenali came to the court**: a poor young poet talks his way past the guards to King Krishnadevaraya | clever | 4 min · 10 | 3: Tenali, the King, a rival courtier; keep all three | £0.90 | #297 |
 | 11 | Village | **Sankranti kites**: two rival families and a tangled kite string that ties them together | festivals, together | 3 min · 7 | 2 | £0.60 | #299 |
 | 12 | Panchatantra | **The lion and the clever hare** (Book 1): a hare leads a greedy lion to his "rival" in the well | clever, animals | 4 min · 10, 2 ashram scenes reused | 2 | £0.75 | #301 |
-| 13 | Tenali | **The thieves who watered the garden**: Tenali gets burglars to dig his dry garden | clever, fields | 3 min · 8 | 1: the thieves | £0.55 | |
+| 13 | Tenali | **The thieves who watered the garden**: Tenali gets burglars to dig his dry garden | clever, fields | 3 min · 8 | 1: the thieves | £0.55 | #303 |
 | 14 | Village | **The lazy son-in-law**: a newly married man who won't work, and his wife's clever plan | clever, kind | 3 min · 7 | 2 | £0.60 | |
 | 15 | Panchatantra | **The crane and the crab** (Book 1): the crane who "rescued" the fish | clever, animals | 3 min · 8, 2 reused | 2 | £0.60 | |
 | 16 | Tenali | **The cat that wouldn't drink milk**: the King gives every house a cat and a cow | clever, animals | 3 min · 8 | 1: the cat | £0.55 | |

@@ -1,0 +1,140 @@
+{
+  "id": "dongala-thota",
+  "title": "తోటకు నీళ్లు పోసిన దొంగలు",
+  "titleEn": "The Thieves Who Watered the Garden",
+  "description": "In a scorching summer, Tenali Ramakrishna's garden is dying and his well is too deep to draw by hand, until he spots two thieves hiding by his house. A Telugu tale of how Tenali got burglars to water his garden all night, with painted pictures and a voice that tells it.",
+  "place": "Tenali Ramakrishna's house and garden in Vijayanagara, in a hot summer",
+  "moral": "తెలివి ఉంటే దొంగలు కూడా పనివాళ్లు అవుతారు.",
+  "number": 13,
+  "published": "2026-12-18",
+  "themes": ["clever", "fields"],
+  "summary": "A dry summer garden, two thieves in the bushes, and a trunk dropped down the well.",
+  "series": {
+    "id": "tenali",
+    "part": 2
+  },
+  "cover": 5,
+  "translit": {
+    "రామకృష్ణ": "Ramakrishna",
+    "తెనాలి": "Tenali",
+    "రాయల": "Rayala",
+    "రాయలు": "Rayalu",
+    "విజయనగర": "Vijayanagara",
+    "కమల": "Kamala"
+  },
+  "narration": {
+    "file": "narration.mp3",
+    "seconds": 190.01,
+    "credit": "Told in Telugu by computer-made voices (Google Gemini: “Achernar” tells the story; “Sadachbia”, “Aoede”, “Algenib” and “Alnilam” speak for the people in it)."
+  },
+  "scenes": [
+    {
+      "img": "s1.jpg",
+      "alt": "On a scorching day, Ramakrishna wipes his brow by a deep well beside his drooping garden",
+      "t": 0,
+      "fx": "heat",
+      "cam": [1.04, 0, 0, 1.22, -6, 3],
+      "te": "అది ఎండాకాలం. విజయనగరంలో ఎండలు మండిపోతున్నాయి. తెనాలి రామకృష్ణ ఇంటి వెనక ఒక చిన్న తోట ఉంది. అందులో వంకాయ, బెండ, మల్లె మొక్కలు ఎండిపోయి తలలు వాల్చేశాయి. బావి చాలా లోతు. ఒక్కడే చేదతో నీళ్లు తోడి తోడి రామకృష్ణ చేతులు నొప్పెట్టాయి. చెమట తుడుచుకుంటూ ఇలా అనుకున్నాడు: \"ఈ బావిని తోడేవాళ్లు ఎవరైనా దొరికితే ఎంత బాగుండు!\"",
+      "en": "It was summer, and Vijayanagara was baking in the heat. Behind Tenali Ramakrishna's house was a little garden. Its brinjals, okra and jasmine had dried up and hung their heads. The well was very deep. Drawing water with a bucket all by himself, Ramakrishna's arms ached. Wiping away the sweat, he thought: \"If only I could find someone to draw this well for me!\""
+    },
+    {
+      "img": "s2.jpg",
+      "alt": "Ramakrishna walks home at sunset, glancing sideways at two thieves hiding behind a hedge",
+      "t": 27.76,
+      "fx": "dust",
+      "cam": [1.2, 6, 4, 1.04, 0, 0],
+      "te": "ఆ సాయంత్రం రామకృష్ణ రాయల సభ నుంచి ఇంటికి వస్తుంటే, ఇంటి పక్కనున్న పొదల వెనక ఏదో కదిలింది. ఇద్దరు మనుషులు అక్కడ దాక్కుని, అతని ఇంటి వైపే చూస్తూ గుసగుసలాడుతున్నారు. రామకృష్ణ వాళ్లను చూడనట్టే నడిచాడు, కానీ మనసులో అనుకున్నాడు: \"ఓహో, దొంగలు! ఈ రాత్రికి నా ఇంటి మీదే కన్ను. సరే, మంచి పనివాళ్లు దొరికారు!\"",
+      "en": "That evening, as Ramakrishna came home from Rayalu's court, something moved behind the bushes beside his house. Two men were hiding there, staring at his house and whispering. Ramakrishna walked on as if he hadn't seen them, but he thought: \"Oho, thieves! Tonight they have their eye on my house. Well, well, I've found myself some fine workers!\""
+    },
+    {
+      "img": "s3.jpg",
+      "alt": "By the open window, Ramakrishna speaks loudly and winks at his puzzled wife Kamala beside an old iron trunk",
+      "t": 54.49,
+      "fx": "lamp",
+      "cam": [1.04, 0, 0, 1.2, 4, -3],
+      "te": "ఇంట్లోకి వెళ్లి, కిటికీ దగ్గర నిలబడి, భార్య కమలతో గట్టిగా అన్నాడు: \"కమలా, ఊళ్లో దొంగలు తిరుగుతున్నారట. మన నగలూ, వెండి సామాన్లూ ఇంట్లో ఉంచడం క్షేమం కాదు. అన్నీ ఆ పాత ఇనప పెట్టెలో పెట్టి బావిలో పడేద్దాం. బావిలో ఎవరూ వెతకరు!\" కమల ముందు తెల్లబోయింది. తర్వాత భర్త కన్ను గీటడం చూసి, ఆమె కూడా గట్టిగా అంది: \"అవునండీ, అదే మంచి ఆలోచన!\"",
+      "en": "He went inside, stood by the window, and said loudly to his wife Kamala: \"Kamala, they say there are thieves about in town. It isn't safe to keep our jewels and silver in the house. Let's put it all in that old iron trunk and drop it down the well. Nobody ever looks in a well!\" At first Kamala stared, puzzled. Then she saw her husband wink, and she said loudly too: \"Yes, that's a fine idea!\""
+    },
+    {
+      "img": "s4.jpg",
+      "alt": "By moonlight Ramakrishna and Kamala tip the heavy trunk into the well while the thieves rub their hands in the bushes",
+      "t": 81.02,
+      "fx": "fireflies",
+      "cam": [1.2, -4, 4, 1.04, 0, 0],
+      "te": "లోపల ఇద్దరూ నవ్వు ఆపుకుంటూ పెట్టె నిండా రాళ్లూ, ఇటుక ముక్కలూ నింపారు. చీకటి పడ్డాక ఆ బరువైన పెట్టెను మోసుకెళ్లి బావిలో పడేశారు. బావిలో \"బుడుంగ్!\" అని పెద్ద చప్పుడైంది. పొదల వెనక దొంగలు చేతులు రుద్దుకున్నారు: \"ఇక ఆ పెట్టె మనదే!\"",
+      "en": "Inside, trying not to laugh, the two of them filled the trunk with stones and bits of brick. After dark they carried the heavy trunk out and dropped it down the well. \"Splash!\" went the well, loudly. Behind the bushes, the thieves rubbed their hands: \"That trunk is ours now!\""
+    },
+    {
+      "img": "s5.jpg",
+      "alt": "At midnight the thieves pour out bucket after bucket while Ramakrishna quietly steers the water to his plants",
+      "t": 100.4,
+      "fx": "fireflies",
+      "cam": [1.04, 0, 0, 1.22, 6, 2],
+      "te": "అర్ధరాత్రి దొంగలు బావి దగ్గరికి చేరారు. పెట్టె నీళ్ల అడుగున ఉంది, అందుకని ముందు బావి ఖాళీ చెయ్యాలి. ఇద్దరూ చేదతో ఒకదాని తర్వాత ఒకటి నీళ్లు తోడి పక్కనే పారబోశారు. ఆ నీళ్లు కాలువలో పారుతూ తోటలోకి వెళ్లాయి. చీకట్లో రామకృష్ణ చిన్న పారతో కాలువను మెల్లగా ఒక్కో పాదుకు మళ్లిస్తున్నాడు. ముందు వంకాయలు, తర్వాత బెండ, తర్వాత మల్లెలు.",
+      "en": "At midnight the thieves crept to the well. The trunk was at the bottom of the water, so first they had to empty the well. Bucket after bucket, the two of them drew up water and poured it out beside the well. The water ran along the channel into the garden. In the dark, Ramakrishna, with a little spade, was quietly turning the channel to one bed after another. First the brinjals, then the okra, then the jasmine."
+    },
+    {
+      "img": "s6.jpg",
+      "alt": "At dawn the muddy thieves open the trunk and find nothing but stones and bricks",
+      "t": 128.69,
+      "fx": "sun",
+      "cam": [1.2, 0, -4, 1.04, 0, 0],
+      "te": "తెల్లవారే సరికి దొంగల చేతులు బొబ్బలెక్కాయి, నడుములు వంగిపోయాయి. ఎట్టకేలకు బావి అడుగు కనిపించింది. ఇద్దరూ కలిసి ఆ బరువైన పెట్టెను పైకి లాగి, ఆత్రంగా మూత తెరిచారు. లోపల రాళ్లూ, ఇటుక ముక్కలూ! ఇద్దరూ ఒకరి ముఖం ఒకరు చూసుకున్నారు: \"మోసం! అంతా మోసం!\"",
+      "en": "By dawn the thieves' hands were blistered and their backs were bent. At last the bottom of the well showed. Together they hauled the heavy trunk up and eagerly threw open the lid. Inside were stones and bits of brick! The two of them stared at each other: \"Tricked! We've been tricked!\""
+    },
+    {
+      "img": "s7.jpg",
+      "alt": "In the green, soaked garden Ramakrishna waves cheerfully as the two thieves flee, leaving their rope and bucket",
+      "t": 151.29,
+      "fx": "sun",
+      "cam": [1.04, 0, 0, 1.2, -4, 3],
+      "te": "అప్పుడే రామకృష్ణ నవ్వుతూ బయటికి వచ్చాడు: \"నమస్కారం అన్నలూ! ఎండాకాలం అంతా తడవని నా తోట, ఈ ఒక్క రాత్రిలో నిండుగా తడిసిపోయింది. మీ కూలి ఎంత? వచ్చే వారం కూడా రండి!\" దొంగలు తాడూ చేదా అక్కడే వదిలేసి, వెనక్కి తిరిగి చూడకుండా పరుగో పరుగు!",
+      "en": "Just then Ramakrishna came out, smiling: \"Good morning, brothers! My garden, which stayed dry all summer, has had a good soaking in a single night. What do I owe you for the work? Do come again next week!\" The thieves dropped the rope and the bucket right there and ran, without once looking back!"
+    },
+    {
+      "img": "s8.jpg",
+      "alt": "At court Ramakrishna acts out the thieves drawing water, and the king roars with laughter",
+      "t": 169,
+      "fx": "petals",
+      "cam": [1.2, 4, 4, 1.04, 0, 0],
+      "te": "ఆ రోజు సభలో రామకృష్ణ ఈ సంగతి చెప్పగానే రాయలు కడుపుబ్బ నవ్వారు: \"రామకృష్ణా, దొంగలకు దొంగతనం బదులు సేద్యం నేర్పావే!\" ఆ రోజు నుంచి ఆ దొంగలు రామకృష్ణ ఇంటి వైపు కన్నెత్తి కూడా చూడలేదు. తోట మాత్రం ఆ వేసవంతా పచ్చగా కళకళలాడింది. తెలివి ఉంటే దొంగలు కూడా పనివాళ్లు అవుతారు.",
+      "en": "That day at court, when Ramakrishna told the tale, Rayalu laughed till his sides ached: \"Ramakrishna, you've taught thieves farming instead of thieving!\" From that day on, those thieves never so much as glanced at Ramakrishna's house. And the garden stayed green and blooming all summer long. With wit, even thieves become workers."
+    }
+  ],
+  "cues": [
+    [0, 0.98, "అది ఎండాకాలం."],
+    [1.5, 3.68, "విజయనగరంలో ఎండలు మండిపోతున్నాయి."],
+    [4.12, 7.56, "తెనాలి రామకృష్ణ ఇంటి వెనక ఒక చిన్న తోట ఉంది."],
+    [8.01, 13.26, "అందులో వంకాయ, బెండ, మల్లె మొక్కలు ఎండిపోయి తలలు వాల్చేశాయి."],
+    [13.83, 15.31, "బావి చాలా లోతు."],
+    [15.7, 20.52, "ఒక్కడే చేదతో నీళ్లు తోడి తోడి రామకృష్ణ చేతులు నొప్పెట్టాయి."],
+    [21.1, 26.76, "చెమట తుడుచుకుంటూ ఇలా అనుకున్నాడు: \"ఈ బావిని తోడేవాళ్లు ఎవరైనా దొరికితే ఎంత బాగుండు!\""],
+    [27.76, 34.8, "ఆ సాయంత్రం రామకృష్ణ రాయల సభ నుంచి ఇంటికి వస్తుంటే, ఇంటి పక్కనున్న పొదల వెనక ఏదో కదిలింది."],
+    [35.69, 40.37, "ఇద్దరు మనుషులు అక్కడ దాక్కుని, అతని ఇంటి వైపే చూస్తూ గుసగుసలాడుతున్నారు."],
+    [41.34, 53.49, "రామకృష్ణ వాళ్లను చూడనట్టే నడిచాడు, కానీ మనసులో అనుకున్నాడు: \"ఓహో, దొంగలు! ఈ రాత్రికి నా ఇంటి మీదే కన్ను. సరే, మంచి పనివాళ్లు దొరికారు!\""],
+    [54.49, 71.53, "ఇంట్లోకి వెళ్లి, కిటికీ దగ్గర నిలబడి, భార్య కమలతో గట్టిగా అన్నాడు: \"కమలా, ఊళ్లో దొంగలు తిరుగుతున్నారట. మన నగలూ, వెండి సామాన్లూ ఇంట్లో ఉంచడం క్షేమం కాదు. అన్నీ ఆ పాత ఇనప పెట్టెలో పెట్టి బావిలో పడేద్దాం. బావిలో ఎవరూ వెతకరు!\""],
+    [72.44, 73.67, "కమల ముందు తెల్లబోయింది."],
+    [74.16, 80.02, "తర్వాత భర్త కన్ను గీటడం చూసి, ఆమె కూడా గట్టిగా అంది: \"అవునండీ, అదే మంచి ఆలోచన!\""],
+    [81.02, 86.28, "లోపల ఇద్దరూ నవ్వు ఆపుకుంటూ పెట్టె నిండా రాళ్లూ, ఇటుక ముక్కలూ నింపారు."],
+    [86.61, 90.91, "చీకటి పడ్డాక ఆ బరువైన పెట్టెను మోసుకెళ్లి బావిలో పడేశారు."],
+    [91.22, 94.38, "బావిలో \"బుడుంగ్!\" అని పెద్ద చప్పుడైంది."],
+    [95.17, 99.4, "పొదల వెనక దొంగలు చేతులు రుద్దుకున్నారు: \"ఇక ఆ పెట్టె మనదే!\""],
+    [100.4, 102.74, "అర్ధరాత్రి దొంగలు బావి దగ్గరికి చేరారు."],
+    [103.34, 107.95, "పెట్టె నీళ్ల అడుగున ఉంది, అందుకని ముందు బావి ఖాళీ చెయ్యాలి."],
+    [108.31, 112.91, "ఇద్దరూ చేదతో ఒకదాని తర్వాత ఒకటి నీళ్లు తోడి పక్కనే పారబోశారు."],
+    [113.56, 117.23, "ఆ నీళ్లు కాలువలో పారుతూ తోటలోకి వెళ్లాయి."],
+    [117.54, 123.62, "చీకట్లో రామకృష్ణ చిన్న పారతో కాలువను మెల్లగా ఒక్కో పాదుకు మళ్లిస్తున్నాడు."],
+    [124.3, 127.69, "ముందు వంకాయలు, తర్వాత బెండ, తర్వాత మల్లెలు."],
+    [128.69, 133.51, "తెల్లవారే సరికి దొంగల చేతులు బొబ్బలెక్కాయి, నడుములు వంగిపోయాయి."],
+    [134.2, 136.55, "ఎట్టకేలకు బావి అడుగు కనిపించింది."],
+    [137.01, 141.99, "ఇద్దరూ కలిసి ఆ బరువైన పెట్టెను పైకి లాగి, ఆత్రంగా మూత తెరిచారు."],
+    [142.97, 145.47, "లోపల రాళ్లూ, ఇటుక ముక్కలూ!"],
+    [146.4, 150.29, "ఇద్దరూ ఒకరి ముఖం ఒకరు చూసుకున్నారు: \"మోసం! అంతా మోసం!\""],
+    [151.29, 162.05, "అప్పుడే రామకృష్ణ నవ్వుతూ బయటికి వచ్చాడు: \"నమస్కారం అన్నలూ! ఎండాకాలం అంతా తడవని నా తోట, ఈ ఒక్క రాత్రిలో నిండుగా తడిసిపోయింది. మీ కూలి ఎంత? వచ్చే వారం కూడా రండి!\""],
+    [162.7, 168, "దొంగలు తాడూ చేదా అక్కడే వదిలేసి, వెనక్కి తిరిగి చూడకుండా పరుగో పరుగు!"],
+    [169, 178.9, "ఆ రోజు సభలో రామకృష్ణ ఈ సంగతి చెప్పగానే రాయలు కడుపుబ్బ నవ్వారు: \"రామకృష్ణా, దొంగలకు దొంగతనం బదులు సేద్యం నేర్పావే!\""],
+    [179.5, 183.74, "ఆ రోజు నుంచి ఆ దొంగలు రామకృష్ణ ఇంటి వైపు కన్నెత్తి కూడా చూడలేదు."],
+    [184.2, 187.32, "తోట మాత్రం ఆ వేసవంతా పచ్చగా కళకళలాడింది."],
+    [187.7, 190.01, "తెలివి ఉంటే దొంగలు కూడా పనివాళ్లు అవుతారు."]
+  ]
+}
