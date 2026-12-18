@@ -99,6 +99,7 @@ games/solitaire/             — Solitaire (canvas Klondike where every deal can
 games/crate-stack/           — Crate Stack (canvas cargo tower on a quay with real balance, held upright; index.html, style.css and ES modules in js/; see "Crate Stack notes")
 games/slide/                 — Slide (canvas lantern show: twenty painted slides to slide back together, projected on a theatre screen, five shows to watch; held upright; index.html, style.css and ES modules in js/, with a generated scramble bank; see "Slide notes")
 games/inkgrid/               — Inkgrid (canvas picture-logic river scroll: twenty panels in five stretches that share their edges, washed in colour when finished; held upright; index.html, style.css and ES modules in js/, with a generated bank of givens; see "Inkgrid notes")
+games/comet-watch/           — Comet Watch (canvas comet spotting under the real moon: sweep clouds, no guess ever needed, a nightly sky, a moon log and a catalogue of great comets; held upright; index.html, style.css and ES modules in js/; see "Comet Watch notes")
 games/sudoku/                — Sudoku (canvas belfry: grids graded by a human-style solver, a tower of nine technique bells; held upright; index.html, style.css and ES modules in js/, with a generated puzzle bank; see "Sudoku notes")
 games/dojo-duel/index.html    — Dojo Duel (canvas, landscape fullscreen 1v1 fighter vs CPU; see "Dojo Duel notes" below for its layout and tuning tables)
 games/tennis/index.html       — Tennis (canvas, landscape fullscreen like Dojo Duel: left-thumb stick, right-thumb swipes; World Tour, quick match, practice; page, rendering, sound and input)
@@ -2836,6 +2837,118 @@ difficulty.
   `openTower`, `openResult`, `openMenu`, `right(i)` (place cell i's digit as
   a player would) and `step(n)` (the solver's next placements, by hand).
   Nothing in the game uses it.
+
+## Comet Watch notes
+
+Comet spotting from a hill with a little observatory (`games/comet-watch/`,
+rebuilt in 1.125.0; the July version was one inline page: a dark 360x540 box
+under the nav bar, flat tiles, Easy / Medium / Hard, a mine ended the game,
+random boards that could need a guess, beeps, no music and per-tab best
+times in `sessionStorage`). Same file layout as Inkgrid. The genre is the
+classic hidden-mine grid; its names, look and rules on top are its own:
+clouds over a night sky, comets behind some of them, a lens that cracks.
+Shaped apart from the other refreshes (`docs/arcade-refresh.md`, 2a): **held
+upright** (a tall grid of clouds wants the phone's height, and the thumb
+reaches every cell; a wide screen would only shrink the cells); **one sky a
+night that follows the real moon**, not a map or levels: the moon's phase
+on the player's date sets tonight's field (new moon: a dark 11 x 16 sky of
+36 comets; full moon: a moonlit 8 x 10 of 12), the same sky for everyone.
+Its own hooks are **no guess ever** (every sky opens with a patch and is
+proved solvable from it by a human-style solver), **the lens** (sweeping a
+comet cracks it instead of ending the night; three cracks cloud it over),
+the **moon log** (this moon's nights round a ring, each at its real phase:
+lit if watched, a gold ring if clean; a streak of nights) and the
+**catalogue** (every cleared sky's great comet, named and drawn from its
+seed, flies across the sky when it clears). **Free watch** plays any of the
+four fields any time, with best times; it doesn't count for the moon log.
+
+- **Files (`js/`):** `sky.js` (nights on the local calendar, the moon's age
+  and illumination from a known new moon, phase names, lunations, `FIELDS`,
+  `fieldFor(day)`, `nightSeed`, `cometOf(seed)` names and looks; pure),
+  `logic.js` (neighbours, the solver: knowledge, `step` with rules `clear`,
+  `full`, `pair`, `count`, `solve`; `makeSky` (seeded tries until solvable);
+  a sky in play: `sweep`, `toggleMark`, `chord`, cracks, win, `hintFor`,
+  `toSave` / `fromSave`; pure), `data.js` (teaching hints, the clock),
+  `save.js`, `audio.js` (Inkgrid's engine: a puff and glass notes climbing
+  ring by ring as open sky floods out, a chime for a mark, breaking glass
+  for a crack, a shimmer for a clear, the great comet's whoosh; a song per
+  field plus the title), `gfx.js`, `fx.js` (Inkgrid's, with cloud wisps,
+  glass shards and falling stars), `board.js` (layout, the night backdrop,
+  the hill and dome, cloud sprites, cells, cracks, hints, input, the clear
+  and the cloud-over, the moon and comet drawings the screens reuse),
+  `ui.js` (DOM screens: title, Free watch, How to play, result, moon log,
+  catalogue, menu, settings), `main.js` (fit, loop, keys, the title scene,
+  test handle).
+- **The moon (`sky.js`):** night 1 is 1 January 2024 on the player's own
+  calendar (UTC midnights of the local date, as Lexigrid). The moon's age is
+  read at 22:00 UTC of the night from the new moon of 6 Jan 2000 18:14 UTC
+  and a 29.530588853-day month (good to well under a day; tested against
+  known full and new moons). Illumination under 0.15 is `dark`, under 0.5
+  `deep`, under 0.85 `half`, else `moon`. A lunation's nights are those
+  sharing `lunation(day)` (29 or 30).
+- **No guess (`logic.js`):** the opening is a cell near the middle plus its
+  eight neighbours, kept clear of comets. The solver reads only swept
+  numbers: `clear` (a number with all its comets known), `full` (as many
+  clouds left as comets needed), `pair` (two numbers within two cells that
+  share clouds: if a needs `|a only|` more comets than b, a's own clouds are
+  comets and b's own are clear; subset cases fall out of it) and `count`
+  (comets left in the whole sky). `makeSky` reseeds until the solver clears
+  the sky from the opening: about 1.3 tries on a moonlit sky and 4.7 on a
+  dark one, under 2 ms. Same seed, same sky everywhere (integer PRNG).
+- **Play:** tap a cloud in Sweep mode to sweep it; hold it (0.38 s) or use
+  Mark to mark it; tap a number whose marks add up to sweep the rest round
+  it (`chord`; a wrong mark cracks). Clear sky floods breadth-first, and the
+  clouds puff away ring by ring with a rising note each. Marks are never
+  needed to win: sweeping every clear cloud wins. A crack shows the comet,
+  shakes, and leaves a crack in the glass; three lose the sky. Tonight's
+  sky can be tried again after a loss, but a clean watch needs the first
+  try, no cracks and no hints.
+- **Hints (`hintFor`):** a wrong mark first; otherwise the solver's first
+  deduction from the player's own swept cells and right marks, with why.
+  Tap 1 lights the cells (green to sweep, gold to mark, blue the numbers it
+  came from) with the text above the tool bar or at the top, away from the
+  cells; tap 2 does it. Hints cost the clean watch, nothing else.
+- **Layout:** logical width 360, height 600-800 following the screen. HUD
+  46 (tonight's moon at its real phase, the sky's name and phase, comets
+  left); the field (cells up to 36 px: 31 px for 11 x 16 on a 360 x 640
+  phone); the hill (70: three lenses, the tool bar Sweep / Mark / Hint in
+  DOM, the clock). The title shows tonight's moon big over the hill and
+  dome. A phone held sideways gets the turn-it-upright card.
+- **Feel:** each field has its own night (`LOOKS`: darker and starrier for
+  darker skies, a galaxy haze, twinkling stars, shooting stars) and cloud
+  colour; clouds breathe gently. A clear lights every comet gold nearest the
+  last sweep first, then the great comet streaks off the top with
+  "CLEAR SKIES!" and falling stars. A cloud-over fills the sky with fog from
+  the hill. Music layers with how much clear sky is swept (bass from 22%,
+  arpeggio and percussion from 50%, the tune from 80%). Levels measured
+  offline: music peaks about 0.22-0.27, a single sweep 0.43, a wide opening
+  0.9, a mark 0.43, a crack 0.58, a clear 0.78. Calm effects (or
+  `prefers-reduced-motion`) drops the shake, flashes, breathing clouds,
+  shooting stars and most particles.
+- **Chrome:** portrait fullscreen like Hoops (`data-fullscreen="portrait"`,
+  `data-guide="off"`); every play button calls `kbEnterFullscreen`; during a
+  sky `kbSetChromeHidden(true)` and `body.playing`. The hidden `#playPing`
+  carries `data-kb-play`.
+- **Storage:** `localStorage` `cometWatchSave` (nights watched with time and
+  clean, tries per night, Free watch bests per field, the catalogue (seed,
+  night, field; up to 500), longest streak, settings, mode, hints seen, and
+  the sky in progress as seed, field, night and cell states, so a reload
+  resumes it; validated by `sanitize` in `save.js`, and `fromSave` drops a
+  save that doesn't fit its sky). The old per-tab mute carries over once;
+  the old per-tab best times are not carried over.
+- **Balance (`scripts/comet-watch-bot.mjs`):** a logician (follows the
+  solver) clears every sky with no cracks; steady (a hunch on 4% of moves)
+  clears 88-100% with about 0.4-1.1 cracks; sloppy (a hunch a fifth of the
+  time) clears 76% of moonlit skies but under 10% of deep and dark ones.
+- **Testing:** `node --test scripts/comet-watch.test.mjs` (in the package's
+  test script): nights, known moon phases, lunations, fields, names, the
+  solver's rules against the truth, skies (seeded, solvable, open start), a
+  sky in play, chords and wrong marks, hints, save and resume, the save
+  file, the bots. `window.cometWatch` exposes `app`, `S`, `SAVE`, `L`, `A`,
+  `V`, `B`, `U`, `SKY`, `persist`, `fit`, `playNight(day)`, `playFree(field,
+  seed)`, `resume`, the `open*` screens, `tap(i, mode)`, `follow(n)` (show
+  and do n hints) and `solve()` (sweep every clear cloud). Nothing in the
+  game uses it.
 
 ## Inkgrid notes
 

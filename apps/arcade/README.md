@@ -46,7 +46,7 @@ array is the source of truth. As of 1.79.0, by category, oldest first:
 - **Slide** (`games/slide/`, 2026-07-11): A lantern show in twenty painted slides: slide each picture back together and bring it into focus.
 - **Shard Rush** (`games/shard-rush/`, 2026-07-19): Match shards to light twelve stained-glass windows, then race the clock in Rush.
 - **Mosaica** (`games/mosaica/`, 2026-07-26): Drop glazed tiles, fire full rows, and lay every row you fire in your own courtyard.
-- **Comet Watch** (`games/comet-watch/`, 2026-07-30): Clear the night sky, one patch at a time.
+- **Comet Watch** (`games/comet-watch/`, 2026-07-30): Sweep the clouds and find the comets, no guessing needed. Tonight's sky follows the real moon, and every sky names a great comet.
 - **Solitaire** (`games/solitaire/`, 2026-07-30): Klondike where every deal can be won. Each feat paints a card in your own deck, from pencil sketch to colour.
 - **Sudoku** (`games/sudoku/`, 2026-07-31): Every digit rings a bell. Graded by logic, never a guess; cast a bell for each technique.
 - **Inkgrid** (`games/inkgrid/`, 2026-07-31): A river in twenty ink panels: work out each picture from its number clues and wash it in colour, from the spring to the sea.
