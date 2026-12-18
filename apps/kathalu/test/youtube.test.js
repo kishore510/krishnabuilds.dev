@@ -47,6 +47,13 @@ describe("metadata", () => {
     expect(meta.snippet.tags).toContain("Telugu Kathala Mandapam");
   });
 
+  it("tags a Panchatantra story as Panchatantra tales, not folk tales", () => {
+    const tags = metadata({ ...story, series: { id: "panchatantra", part: 3 } }).snippet.tags;
+    expect(tags).toContain("Panchatantra tales");
+    expect(tags).not.toContain("Telugu folk tales");
+    expect(meta.snippet.tags).toContain("Telugu folk tales");
+  });
+
   it("is in Telugu as well as English (the owner's call, 2026-12-18)", () => {
     const d = meta.snippet.description;
     expect(d.startsWith(story.title)).toBe(true);
