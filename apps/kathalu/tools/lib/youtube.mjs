@@ -63,7 +63,10 @@ const clean = (s) => s.replace(/[<>]/g, "").trim();
 export const tagsLength = (tags) => tags.reduce((n, t) => n + t.length + (t.includes(" ") ? 2 : 0), 0) + Math.max(0, tags.length - 1);
 
 /** The tag that says what kind of tale a series' stories are. */
-const SERIES_TAG = /** @type {Record<string, string>} */ ({ tenali: "Tenali Ramakrishna tales", panchatantra: "Panchatantra stories" });
+const SERIES_TAG = /** @type {Record<string, string>} */ ({ tenali: "Tenali Ramakrishna tales", panchatantra: "Panchatantra tales" });
+
+/** Series whose tag stands in place of "Telugu folk tales" (the owner's call for Panchatantra, 2026-12-18). */
+const NOT_FOLK = new Set(["panchatantra"]);
 
 /**
  * The first sentences of the story's first scene, for the description: a
@@ -110,7 +113,7 @@ export function metadata(story, opts = {}) {
   const wanted = [
     "Telugu stories",
     "Telugu kathalu",
-    "Telugu folk tales",
+    ...(NOT_FOLK.has(story.series?.id ?? "") ? [] : ["Telugu folk tales"]),
     "Telugu audio story",
     "Telugu story for family",
     "Telugu moral stories",
