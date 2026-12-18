@@ -15,6 +15,7 @@ place: an old teacher's forest ashram under a great banyan, and the lion's fores
 moral: బలం కన్నా బుద్ధి గొప్పది. చిన్నవాళ్ళైనా తెలివితో పెద్ద ఆపదను దాటవచ్చు.
 voice: Achernar
 style: stories/gowri-hotel/img/s6.jpg
+youtube: https://youtu.be/REStxhwXn8A
 
 ## Characters
 
