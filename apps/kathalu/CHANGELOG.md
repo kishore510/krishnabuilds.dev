@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.22.0 (2026-12-18): the fourteenth story
+
+- Illarikam Alludu (The Lazy Son-in-Law): in Kothapalli, Gopalam marries Sita, moves into her father's house and decides that a son-in-law is a guest, and guests don't work. While Narasayya sweats in the paddy, his son-in-law snores on the veranda cot ("no son-in-law came to our house; a cot with a moustache came!"). So Sita starts serving the meals: hills of rice and ghee for those who hold the plough, and one polite spoonful for the guest. Seven painted scenes and a 3-minute narration in Telugu: Achernar tells it, with voices for Gopalam, Sita and Narasayya.
+
 ## 0.21.0 (2026-12-18): the thirteenth story, Tenali 2
 
 - Totaku Neellu Posina Dongalu (The Thieves Who Watered the Garden), Tenali Ramakrishna part 2: in a scorching summer Ramakrishna's garden is dying and his well is too deep to draw by hand, until he spots two thieves hiding by his house. He tells his wife Kamala, loudly, by the open window, that their jewels are going down the well in the old iron trunk, and the thieves spend all night emptying it while he quietly steers the water to his brinjals, okra and jasmine. Eight painted scenes and a 3-minute narration in Telugu: Achernar tells it, with voices for Tenali, Kamala, the thieves and King Krishnadevaraya.
