@@ -11,6 +11,7 @@ summary: A poor young poet, a royal priest who keeps his door shut, and a lesson
 description: Ramakrishna, a poor young poet from Tenali, walks all the way to Vijayanagara to recite before King Krishnadevaraya, but the royal priest who promised to help keeps his door shut. A Telugu tale of how Tenali Ramakrishna talked his way into the court, with painted pictures and a voice that tells it.
 place: Tenali, and the court of Krishnadevaraya at Vijayanagara
 moral: తెలివి ఉన్నవాడికి ఏ తలుపూ మూసి ఉండదు.
+youtube: https://youtu.be/rFm20QDpLwI
 style: stories/gowri-hotel/img/s6.jpg
 voice: Achernar
 direction: Tell young Ramakrishna's hopes warmly, the shut doors with a sigh, the court grandly, and the lunch with mischief.
