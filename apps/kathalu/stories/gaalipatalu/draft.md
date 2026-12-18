@@ -11,6 +11,7 @@ description: Two neighbours who haven't spoken for ten years over a drumstick tr
 place: Mamidipalle, a village of tiled roofs and rooftop terraces, at Sankranti
 moral: కలిసి ఉంటే ఎంత ఎత్తుకైనా ఎగరొచ్చు.
 style: stories/gowri-hotel/img/s6.jpg
+youtube: https://youtu.be/I_QlQyZQALM
 voice: Achernar
 direction: Tell the festival brightly, the fathers' quarrel with gentle humour, the tangle with excitement, and the ending warmly.
 

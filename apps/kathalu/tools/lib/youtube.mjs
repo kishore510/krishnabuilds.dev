@@ -26,7 +26,7 @@ const API = "https://www.googleapis.com/youtube/v3";
 const UPLOAD = "https://www.googleapis.com/upload/youtube/v3";
 
 /** YouTube's quota units for each call, and the free daily allowance. */
-export const QUOTA = { upload: 1600, thumbnail: 50, caption: 400, read: 1, delete: 50, daily: 10000 };
+export const QUOTA = { upload: 1600, thumbnail: 50, caption: 400, read: 1, update: 50, delete: 50, daily: 10000 };
 
 // ---------------------------------------------------------------------------
 // Privacy: LOCKED TO PRIVATE.
@@ -66,6 +66,21 @@ export const tagsLength = (tags) => tags.reduce((n, t) => n + t.length + (t.incl
 const SERIES_TAG = /** @type {Record<string, string>} */ ({ tenali: "Tenali Ramakrishna tales", panchatantra: "Panchatantra stories" });
 
 /**
+ * The first sentences of the story's first scene, for the description: a
+ * Telugu taste of the story that gives nothing away. The owner has read it.
+ * @param {Story} story
+ */
+export function opening(story, max = 220) {
+  const sentences = story.scenes[0].te.match(/[^.!?]+[.!?]+["”]?\s*/g) ?? [story.scenes[0].te];
+  let out = "";
+  for (const s of sentences) {
+    if (out && out.length + s.length > max) return `${out.trim()} …`;
+    out += s;
+  }
+  return out.trim();
+}
+
+/**
  * A story's title, description and tags, written for families and grown-up
  * listeners, not only children.
  * @param {Story} story
@@ -79,15 +94,17 @@ export function metadata(story, opts = {}) {
   const themes = story.themes.map((t) => THEMES.find((x) => x.id === t)?.titleEn).filter(Boolean);
   const description = clean(
     [
+      `${story.title} · ${story.titleEn}`,
+      `కథ ఇలా మొదలవుతుంది: ${opening(story)}`,
       story.summary,
       story.description,
       `A story from ${story.place}.`,
-      `The moral: ${story.moral} (${lat(story.moral)})`,
-      `Listen with every word in Telugu, in English letters and in English: ${url}`,
-      "Turn on captions (CC) for the Telugu, with English letters underneath, for those who speak Telugu but don't read it.",
-      `Telugu Kathala Mandapam (తెలుగు కథల మండపం): Telugu stories told aloud, for families wherever they live, for children who hear too little Telugu told well, and for grown-ups who miss the stories they grew up with. A new story every week, here and at ${ORIGIN}`,
-      `${story.narration.credit} The pictures are AI-generated. Every Telugu word is read by a person before it is recorded.`,
-      "#TeluguKathalaMandapam #TeluguStories #TeluguKathalu",
+      `నీతి: ${story.moral}\nThe moral: ${lat(story.moral)}`,
+      `ప్రతి మాటను తెలుగులో, ఇంగ్లీష్ అక్షరాల్లో, ఇంగ్లీష్‌లో చదువుతూ వినండి: ${url}\nListen with every word in Telugu, in English letters and in English: ${url}`,
+      "తెలుగు ఉపశీర్షికల కోసం CC నొక్కండి; తెలుగు చదవలేని వారి కోసం కింద ఇంగ్లీష్ అక్షరాలు కూడా ఉంటాయి.\nTurn on captions (CC) for the Telugu, with English letters underneath, for those who speak Telugu but don't read it.",
+      `తెలుగు కథల మండపం: చెప్పి వినిపించే తెలుగు కథలు. ఎక్కడ ఉన్నా కుటుంబమంతా కలిసి వినడానికి, చిన్నప్పుడు విన్న కథలు మళ్లీ గుర్తు చేసుకోవడానికి. ప్రతి వారం ఒక కొత్త కథ.\nTelugu Kathala Mandapam: Telugu stories told aloud, for families wherever they live, for children who hear too little Telugu told well, and for grown-ups who miss the stories they grew up with. A new story every week, here and at ${ORIGIN}`,
+      `గొంతులు కంప్యూటర్‌తో చేసినవి, బొమ్మలు AI తో గీసినవి. ప్రతి తెలుగు మాటనూ రికార్డు చేసే ముందు ఒకరు చదివి సరిచూశారు.\n${story.narration.credit} The pictures are AI-generated. Every Telugu word is read by a person before it is recorded.`,
+      "#తెలుగుకథలు #TeluguKathalaMandapam #TeluguStories #TeluguKathalu",
     ].join("\n\n"),
   );
   const wanted = [
@@ -200,6 +217,20 @@ export async function myChannel(token) {
   const c = (await res.json()).items?.[0];
   if (!c) throw new Error("The token has no YouTube channel.");
   return { id: /** @type {string} */ (c.id), title: /** @type {string} */ (c.snippet.title), longUploads: /** @type {string} */ (c.status?.longUploadsStatus ?? "unknown") };
+}
+
+/**
+ * Replaces a video's title, description, tags and category (videos.update,
+ * part=snippet, 50 units). Privacy and everything else stay as they are.
+ * @param {string} token @param {string} videoId @param {ReturnType<typeof metadata>["snippet"]} snippet
+ */
+export async function updateSnippet(token, videoId, snippet) {
+  const res = await fetch(`${API}/videos?part=snippet`, {
+    method: "PUT",
+    headers: { authorization: `Bearer ${token}`, "content-type": "application/json" },
+    body: JSON.stringify({ id: videoId, snippet }),
+  });
+  if (!res.ok) throw await failure(res, "videos.update");
 }
 
 /** A video's privacy and processing, to check an upload. 1 unit. @param {string} token @param {string} videoId */
