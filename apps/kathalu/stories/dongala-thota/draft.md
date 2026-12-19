@@ -93,6 +93,7 @@ en: At midnight the thieves crept to the well. The trunk was at the bottom of th
 
 fx: sun
 cam: 1.2 0 -4 1.04 0 0
+beat: before 4 28 8 54 62: it is the moment just before they look inside. The trunk's lid is only just lifting, a dark crack, so nothing inside it can be seen and there are no bricks or stones in or by the trunk. The thin man in the blue turban grins greedily, eyes wide with hope; the round man rubs his palms together in front of his chest, grinning with delight, his hands no longer on his head
 who: thieves
 paint: Bright, vivid, cheerful colours in pink early-dawn light, lively comic expressions, in the spirit of a funny tale. Beside the well, the two exhausted, muddy thieves have hauled up the dripping iron trunk and flung open its lid: it is full of nothing but stones and broken bricks. Their jaws drop and their eyes bulge in comic shock. Around them the garden is soaked and glistening.
 alt: At dawn the muddy thieves open the trunk and find nothing but stones and bricks
@@ -103,6 +104,7 @@ en: By dawn the thieves' hands were blistered and their backs were bent. At last
 
 fx: sun
 cam: 1.04 0 0 1.2 -4 3
+depth: the four people: the two running men, the bald man waving and the woman in the green sari in the doorway. Paint the stone well, the potted plants, the garden path, the open doorway and the wall of the hut where they were, and leave the bucket, the coiled rope and the puddles
 who: tenali, kamala, thieves
 paint: Bright, vivid, cheerful colours and fresh morning sunshine, lively comic expressions, in the spirit of a funny tale. The garden is lush, green and wet, the jasmine in bloom. Ramakrishna strolls out smiling and waving cheerfully, Kamala laughing behind him in the doorway. The two muddy thieves are running away in a panic, legs flying, their rope and bucket dropped by the well.
 alt: In the green, soaked garden Ramakrishna waves cheerfully as the two thieves flee, leaving their rope and bucket

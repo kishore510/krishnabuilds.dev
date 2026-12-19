@@ -79,6 +79,11 @@
       "t": 128.69,
       "fx": "sun",
       "cam": [1.2, 0, -4, 1.04, 0, 0],
+      "beat": {
+        "img": "s6b.jpg",
+        "t": 142.97,
+        "before": true
+      },
       "te": "తెల్లవారే సరికి దొంగల చేతులు బొబ్బలెక్కాయి, నడుములు వంగిపోయాయి. ఎట్టకేలకు బావి అడుగు కనిపించింది. ఇద్దరూ కలిసి ఆ బరువైన పెట్టెను పైకి లాగి, ఆత్రంగా మూత తెరిచారు. లోపల రాళ్లూ, ఇటుక ముక్కలూ! ఇద్దరూ ఒకరి ముఖం ఒకరు చూసుకున్నారు: \"మోసం! అంతా మోసం!\"",
       "en": "By dawn the thieves' hands were blistered and their backs were bent. At last the bottom of the well showed. Together they hauled the heavy trunk up and eagerly threw open the lid. Inside were stones and bits of brick! The two of them stared at each other: \"Tricked! We've been tricked!\""
     },
@@ -88,6 +93,10 @@
       "t": 151.29,
       "fx": "sun",
       "cam": [1.04, 0, 0, 1.2, -4, 3],
+      "depth": {
+        "back": "s7-back.jpg",
+        "front": "s7-front.png"
+      },
       "te": "అప్పుడే రామకృష్ణ నవ్వుతూ బయటికి వచ్చాడు: \"నమస్కారం అన్నలూ! ఎండాకాలం అంతా తడవని నా తోట, ఈ ఒక్క రాత్రిలో నిండుగా తడిసిపోయింది. మీ కూలి ఎంత? వచ్చే వారం కూడా రండి!\" దొంగలు తాడూ చేదా అక్కడే వదిలేసి, వెనక్కి తిరిగి చూడకుండా పరుగో పరుగు!",
       "en": "Just then Ramakrishna came out, smiling: \"Good morning, brothers! My garden, which stayed dry all summer, has had a good soaking in a single night. What do I owe you for the work? Do come again next week!\" The thieves dropped the rope and the bucket right there and ran, without once looking back!"
     },

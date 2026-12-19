@@ -48,6 +48,22 @@ describe("stories", () => {
     expect(found).toMatch(/scene 3: a flash has a time t/);
   });
 
+  it("catches a beat with no picture or outside its scene, depth with moving areas, and too many beats", () => {
+    const [{ story, dir }] = loadStories();
+    const broken = JSON.parse(JSON.stringify(story));
+    broken.scenes[0].beat = { img: "nope.jpg", t: 1 };
+    broken.scenes[1].beat = { img: broken.scenes[1].img, t: broken.scenes[2].t + 1 };
+    broken.scenes[2].depth = { back: "nope.jpg", front: broken.scenes[2].img };
+    broken.scenes[2].areas = [{ kind: "flame", box: [0, 0, 10, 10] }];
+    broken.scenes[3].beat = { img: broken.scenes[3].img, t: broken.scenes[3].t + 1 };
+    const found = problems(broken, dir).join("\n");
+    expect(found).toMatch(/scene 1: a beat is \{ img, t, before\? \}/);
+    expect(found).toMatch(/scene 2: a beat's time t is inside the scene/);
+    expect(found).toMatch(/scene 3: depth is \{ back, front \}/);
+    expect(found).toMatch(/scene 3: depth goes in a scene without moving areas/);
+    expect(found).toMatch(/two beats a story at most/);
+  });
+
   it("catches a scene out of order and a missing picture", () => {
     const [{ story, dir }] = loadStories();
     const broken = JSON.parse(JSON.stringify(story));

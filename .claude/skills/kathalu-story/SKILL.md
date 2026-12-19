@@ -81,6 +81,13 @@ Telugu.
   helps (`glow` at a lamp, with `fx: none`; `dusk`; a `flash` or `shadow`
   in a spooky scene). Look at the painting with a 10% grid to read the
   boxes. See "Staging" in `docs/kathalu/making-a-story.md`.
+  A `beat:` (one changed picture on the key line) and `depth:` (the people
+  drifting against the background) cost about 5p each and are kept for special stories (the owner's call, 2026-12-19):
+  not in every story. Add one when the owner asks for it, or, where a story
+  has a clear punchline moment (a face that should change) or a wide
+  outdoor scene with people moving through it, offer it to the owner with
+  its cost and add it only on their yes. Then `pnpm story beat|depth <id>
+  <n>`, look at the result, and leave depth out if its edges are rough.
 
 ## 4. Listen
 

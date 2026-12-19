@@ -6,9 +6,10 @@ import { describe, expect, it } from "vitest";
 import { APP_DIR } from "../scripts/story.mjs";
 import { latinFor } from "../scripts/translit.mjs";
 import { castFor, draftProblems, hasVoices, moveStart, staging, speechTagWarnings, NARRATOR, parseDraft, splitSpeakers, teluguHash, template } from "../tools/lib/draft.mjs";
+import { bridge, fillHoles, peopleMask } from "../tools/lib/layers.mjs";
 import { capPieces, compareCues, piecesFromSilences, sentences, timeStory, unLatin } from "../tools/lib/timing.mjs";
 import { budgetPence, clipPlan, finishGraph, hasSpeech, motionPrompt, pence, pounds, sceneGraph, TOKENS_PER_CLIP } from "../tools/lib/animation.mjs";
-import { assTime, buildAss, buildCoverAss, buildSrt, camExpr, CHANNEL, coverGraph, coverLayout, coverOverlaySvg, filterGraph, MOTION, sceneFrames, shortCut } from "../tools/lib/video.mjs";
+import { assTime, buildAss, buildCoverAss, buildSrt, camExpr, CHANNEL, coverGraph, coverLayout, coverOverlaySvg, filterGraph, MOTION, sceneFrames, shortCut, videoPictures } from "../tools/lib/video.mjs";
 
 const read = (path) => readFileSync(`${APP_DIR}${path}`, "utf8");
 const story = JSON.parse(read("stories/chillu-kunda/story.json"));
@@ -391,6 +392,91 @@ describe("life: moving areas and light (src/life.js)", () => {
     expect(found).toMatch(/scene 1: light: flash starts at a speaker/);
     text = read("stories/chillu-kunda/draft.md").replace(/^(fx: .*)$/gm, "$1\narea: leaves 0 0 20 20");
     expect(draftProblems(parseDraft(text)).join("\n")).toMatch(/moving areas in every scene/);
+  });
+});
+
+describe("layers: a beat and depth (V3)", () => {
+  it("fades a beat in on its line, or out where it comes before", () => {
+    expect(MOTION.beatOp({ beat: { t: 10 } }, 9)).toBe(0);
+    expect(MOTION.beatOp({ beat: { t: 10 } }, 10.3)).toBeCloseTo(0.5);
+    expect(MOTION.beatOp({ beat: { t: 10 } }, 11)).toBe(1);
+    expect(MOTION.beatOp({ beat: { t: 10, before: true } }, 9)).toBe(1);
+    expect(MOTION.beatOp({ beat: { t: 10, before: true } }, 11)).toBe(0);
+    expect(MOTION.beatOp({}, 11)).toBe(0);
+  });
+
+  it("moves the front a little further than the back, and holds still where the camera does", () => {
+    const d = MOTION.deeper({ t: 5, cam: [1, 0, 0, 1.2, -4, 2], move: [8, 1.3, 0, 10] });
+    expect(d.cam[0]).toBe(1);
+    expect(d.cam[3]).toBeCloseTo(1 + 0.2 * (1 + MOTION.DEPTH));
+    expect(d.cam[4]).toBeCloseTo(-4 * (1 + MOTION.DEPTH));
+    expect(d.move[0]).toBe(8);
+    expect(d.move[1]).toBeCloseTo(1 + 0.3 * (1 + MOTION.DEPTH));
+    expect(MOTION.deeper({ t: 0, cam: [1, 0, 0, 1, 0, 0] }).cam).toEqual([1, 0, 0, 1, 0, 0]);
+  });
+
+  it("bridges a notch, fills a hole, and finds the people a plate takes out", () => {
+    const w = 20;
+    const h = 20;
+    const m = new Uint8Array(w * h);
+    // A ring with a gap of one pixel at the top.
+    for (let y = 5; y < 15; y++) for (let x = 5; x < 15; x++) if (y === 5 || y === 14 || x === 5 || x === 14) m[y * w + x] = 1;
+    m[5 * w + 10] = 0;
+    const b = bridge(m, w, h, 3);
+    expect(b[5 * w + 10]).toBe(1);
+    const f = fillHoles(b, w, h);
+    expect(f[10 * w + 10]).toBe(1);
+    expect(f[0]).toBe(0);
+    const px = (/** @type {(x: number, y: number) => number} */ v) => {
+      const p = Buffer.alloc(200 * 120 * 3);
+      for (let y = 0; y < 120; y++) for (let x = 0; x < 200; x++) p.fill(v(x, y), (y * 200 + x) * 3, (y * 200 + x) * 3 + 3);
+      return { w: 200, h: 120, px: p };
+    };
+    const painting = px((x, y) => (x >= 80 && x < 120 && y >= 30 && y < 100 ? 200 : 60));
+    const plate = px(() => 60);
+    const mask = peopleMask(painting, plate);
+    expect(mask[60 * 200 + 100]).toBe(1);
+    expect(mask[10 * 200 + 10]).toBe(0);
+  });
+
+  it("reads beat and depth lines and stages them, and keeps beats few", () => {
+    const text = read("stories/chillu-kunda/draft.md")
+      .replace("fx: heat\n", "fx: heat\nbeat: before 3 20 10 40 60: he grins\n")
+      .replace(/(## Scene 2\n\nfx: [a-z]+\n)/, "$1depth: the boy\n");
+    const d = parseDraft(text);
+    expect(draftProblems(d)).toEqual([]);
+    expect(d.scenes[0].beat).toEqual({ before: true, from: "before 3", box: [20, 10, 40, 60], change: "he grins" });
+    const staged = staging(d, story.scenes.map((s) => s.t), story.cues, story.narration.seconds);
+    expect(staged[0].beat).toEqual({ img: "s1b.jpg", t: story.cues[2][0], before: true });
+    expect(staged[1].depth).toEqual({ back: "s2-back.jpg", front: "s2-front.png" });
+    const many = read("stories/chillu-kunda/draft.md").replace(/^(fx: .*)$/gm, "$1\nbeat: after 2 0 0 50 50: a change");
+    expect(draftProblems(parseDraft(many)).join("\n")).toMatch(/two beats a story at most/);
+    const bad = read("stories/chillu-kunda/draft.md").replace("fx: heat\n", "fx: heat\nbeat: soon 3 20 10 40 60\narea: water 0 0 10 10\n");
+    const found = draftProblems(parseDraft(bad)).join("\n");
+    expect(found).toMatch(/scene 1: beat is "<before\|after>/);
+    expect(found).toMatch(/scene 1: a beat goes in a scene without moving areas or depth/);
+  });
+
+  it("lays a depth scene's front on the deeper camera, and a beat's picture fading on its line", () => {
+    const scenes = [
+      { t: 0, img: "s1.jpg", cam: [1, 0, 0, 1.2, 0, 0], depth: { back: "s1-back.jpg", front: "s1-front.png" } },
+      { t: 10, img: "s2.jpg", cam: [1, 0, 0, 1, 0, 0], beat: { img: "s2b.jpg", t: 14, before: true } },
+      { t: 20, img: "s3.jpg", cam: [1, 0, 0, 1, 0, 0], cut: "black" },
+    ];
+    expect(videoPictures(scenes)).toEqual({
+      main: ["s1-back.jpg", "s2.jpg", "s3.jpg"],
+      layers: [
+        { scene: 0, kind: "front", img: "s1-front.png" },
+        { scene: 1, kind: "beat", img: "s2b.jpg" },
+      ],
+    });
+    const g = filterGraph({ scenes, end: 30, ass: "/w/x.ass", fonts: "/w/f/", overlay: true }, "wide");
+    // Inputs: 3 pictures, the narration (3), the weather (4), then the front (5) and the beat (6).
+    expect(g).toMatch(/\[5:v\]format=rgba,scale=5504:3072[^;]*\[l0_0\]/);
+    expect(g).toMatch(/\[b0_0\]\[l0_0\]overlay=0:0,format=yuv420p\[b0_1\]/);
+    expect(g).toMatch(/\[6:v\][^;]*fade=t=out:st=4:d=0.6:alpha=1\[l1_0\]/);
+    expect(g).toMatch(/\[b1_1\]null,fade=t=out:st=9.5:d=0.5\[v1\]/);
+    expect(g).toMatch(/\[4:v\]format=rgba\[fx\]/);
   });
 });
 

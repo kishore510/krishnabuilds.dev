@@ -26,6 +26,15 @@
 //                              smoke, leaves, cloth)
 //   light: glow 75 40         (optional, one or two: glow x% y%, dusk, dawn,
 //                              flash <who|n>, shadow <who|n> x% y% w% h%)
+//   beat: before 4 28 8 54 62: the thin man grins
+//                             (optional, two a story at most: a second
+//                              version of the picture, repainted inside the
+//                              box x% y% w% h% with this one change, shown
+//                              until (before) or from (after) a speaker's
+//                              first line or sentence n, crossfaded; about 5p)
+//   depth: the two running men (optional: who to lift off the background so
+//                              they drift against it as the camera moves;
+//                              wide outdoor scenes only; about 5p)
 //   who: veerayya, children
 //   paint: what the picture shows, for the painter
 //   alt: the picture's alt text
@@ -41,7 +50,7 @@ import { AREAS, EFFECTS, isBox, LIGHTS, SUMMARY_MAX, THEMES } from "../../script
 /**
  * @typedef {{ who: string, text: string }} SpokenLine a stretch of the Telugu and who says it (NARRATOR, or a speaker under Voices)
  * @typedef {{ kind: string, words: string[] }} DraftLight a light line: its kind and the words after it
- * @typedef {{ fx: string, cam: number[], cut: string, move: { from: string, to: number[] } | null, areas: { kind: string, box: number[] }[], light: DraftLight[], who: string[], paint: string, alt: string, te: string, en: string, speakers: string[], lines: SpokenLine[], badMarks: string[] }} DraftScene
+ * @typedef {{ fx: string, cam: number[], cut: string, move: { from: string, to: number[] } | null, areas: { kind: string, box: number[] }[], light: DraftLight[], beat: { before: boolean, from: string, box: number[], change: string } | null, depth: string, who: string[], paint: string, alt: string, te: string, en: string, speakers: string[], lines: SpokenLine[], badMarks: string[] }} DraftScene
  * @typedef {{ id: string, look: string }} DraftCharacter
  * @typedef {{
  *   id: string, title: string, titleEn: string, number: number, published: string, themes: string[],
@@ -52,7 +61,7 @@ import { AREAS, EFFECTS, isBox, LIGHTS, SUMMARY_MAX, THEMES } from "../../script
  */
 
 const HEAD_KEYS = ["id", "title", "titleEn", "number", "published", "themes", "series", "summary", "description", "place", "moral", "youtube", "cover", "coverEn", "style", "voice", "direction"];
-const SCENE_KEYS = ["fx", "cam", "cut", "move", "area", "light", "who", "paint", "alt", "te", "en"];
+const SCENE_KEYS = ["fx", "cam", "cut", "move", "area", "light", "beat", "depth", "who", "paint", "alt", "te", "en"];
 const KEY = /^([A-Za-z]+):\s*(.*)$/;
 // Scene keys that can come more than once.
 const MANY = ["area", "light"];
@@ -197,6 +206,8 @@ export function parseDraft(text) {
         const [kind, ...words] = l.trim().split(/[\s,]+/);
         return { kind, words };
       }),
+      beat: parseBeat(s.beat),
+      depth: (s.depth ?? "").trim(),
       who: (s.who ?? "").split(/[,\s]+/).filter(Boolean),
       paint: (s.paint ?? "").trim(),
       alt: (s.alt ?? "").trim(),
@@ -251,12 +262,21 @@ export function draftProblems(d) {
       else if (l.kind === "flash" && l.words.length !== 1) out.push(`${at}: light: flash <who or sentence number>`);
       else if (l.kind === "shadow" && !isBox(nums)) out.push(`${at}: light: shadow <who or sentence number> x% y% w% h%, the box it passes across`);
     }
+    if (s.beat) {
+      const b = s.beat;
+      if (!b.change || !isBox(b.box) || !/^(before|after)$/.test(b.from.split(" ")[0])) out.push(`${at}: beat is "<before|after> <who or sentence number> x% y% w% h%: the one change", such as "beat: after 3 20 10 40 60: he grins"`);
+      else if (!from(b.from.split(" ")[1])) out.push(`${at}: beat starts at a speaker with a line in this scene, or a sentence number`);
+      else if (b.from.split(" ")[1] === "1" && !b.before) out.push(`${at}: a beat after sentence 1 is the whole scene: repaint the picture instead`);
+      if (s.areas.length || s.depth) out.push(`${at}: a beat goes in a scene without moving areas or depth`);
+    }
+    if (s.depth && s.areas.length) out.push(`${at}: depth goes in a scene without moving areas`);
     if (s.te && /[A-Za-z]/.test(s.te)) out.push(`${at}: te has English letters in it`);
     for (const w of s.who) if (!chars.has(w)) out.push(`${at}: who names "${w}", who is not under Characters`);
     for (const b of s.badMarks) out.push(`${at}: the speaker mark ${b} should be an id under Voices just before a quote: [veerayya] "..."`);
     for (const w of new Set(s.speakers)) if (!(w in d.voices)) out.push(`${at}: "${w}" speaks a line but has no voice under Voices`);
     if (new Set(s.speakers).size > 9) out.push(`${at}: more than nine speakers besides the narrator in one scene`);
   });
+  if (d.scenes.filter((s) => s.beat).length > 2) out.push("two beats a story at most");
   if (d.scenes.length > 2 && d.scenes.every((s) => s.areas.length)) out.push("moving areas in every scene: leave most scenes still");
   for (const [who, voice] of Object.entries(d.voices)) {
     if (who === NARRATOR) out.push(`voices: the narrator's voice is the draft's voice: line, not one under Voices`);
@@ -301,6 +321,15 @@ function parseMove(text) {
   const words = (text ?? "").trim().split(/[\s,]+/).filter(Boolean);
   if (!words.length) return null;
   return { from: words[0], to: words.slice(1).map(Number) };
+}
+
+/** A scene's beat line, "<before|after> <who or n> x y w h: change", or null. @param {string | undefined} text */
+function parseBeat(text) {
+  const t = (text ?? "").trim();
+  if (!t) return null;
+  const colon = t.indexOf(":");
+  const words = (colon < 0 ? t : t.slice(0, colon)).split(/[\s,]+/).filter(Boolean);
+  return { before: words[0] === "before", from: words.slice(0, 2).join(" "), box: words.slice(2).map(Number), change: colon < 0 ? "" : t.slice(colon + 1).trim() };
 }
 
 /** Words to match a line against a caption: no quotes, no punctuation. @param {string} text */
@@ -358,6 +387,8 @@ export function staging(d, times, cues, seconds) {
       if (t === null) throw new Error(`scene ${i + 1}: can't find where the ${l.kind} starts ("${l.words[0]}") in the captions`);
       return { kind: l.kind, t, ...(l.kind === "shadow" ? { box: l.words.slice(1).map(Number) } : {}) };
     });
+    const bt = s.beat ? lineStart(s, s.beat.from.split(" ")[1], own) : null;
+    if (s.beat && bt === null) throw new Error(`scene ${i + 1}: can't find where the beat is ("${s.beat.from}") in the captions`);
     return {
       fx: s.fx,
       cam: s.cam,
@@ -365,6 +396,8 @@ export function staging(d, times, cues, seconds) {
       ...(s.move && at !== null ? { move: [at, ...s.move.to] } : {}),
       ...(s.areas.length ? { areas: s.areas } : {}),
       ...(light.length ? { light } : {}),
+      ...(s.beat && bt !== null ? { beat: { img: `s${i + 1}b.jpg`, t: bt, ...(s.beat.before ? { before: true } : {}) } } : {}),
+      ...(s.depth ? { depth: { back: `s${i + 1}-back.jpg`, front: `s${i + 1}-front.png` } } : {}),
     };
   });
 }

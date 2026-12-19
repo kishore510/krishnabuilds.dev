@@ -8,11 +8,19 @@
 // its end. With `move` ([at, scale, x%, y%]) the first move ends at `at` (a
 // line's start) and a second one runs from there to the end of the scene.
 // Into a scene: a crossfade, or with `cut: "black"`, a fade through black.
+// A `beat` ({ img, t, before }) is a second picture of the scene that
+// crossfades in at t (or, `before`, shows until t and crossfades out). With
+// `depth` ({ back, front }) the people (front) drift a little against the
+// scene behind them (back) as the camera moves: their camera goes DEPTH
+// further.
 window.kathaluMotion = (() => {
   /** Seconds: a crossfade, and a fade out to black and in from it. */
   const FADE = { cross: 0.6, out: 0.5, in: 0.7 };
   /** The lightning flash: its length in seconds and its brightness at even steps. */
   const FLASH = { d: 0.6, at: [0.85, 0.1, 0.6, 0] };
+  /** How much further the front layer's camera goes than the back's, and a beat's crossfade in seconds. */
+  const DEPTH = 0.15;
+  const BEAT = 0.6;
   const clamp01 = (/** @type {number} */ k) => Math.max(0, Math.min(1, k));
   const ease = (/** @type {number} */ k) => (k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2);
 
@@ -44,6 +52,25 @@ window.kathaluMotion = (() => {
     const lim = (sc - 1) * 50;
     const cl = (/** @type {number} */ v) => Math.max(-lim, Math.min(lim, v));
     return [sc, cl(a[1] + (b[1] - a[1]) * e), cl(a[2] + (b[2] - a[2]) * e)];
+  }
+
+  /**
+   * The front layer's camera: the scene's, gone DEPTH further, so the
+   * people drift against what is behind them.
+   * @param {{ t: number, cam: number[], move?: number[] }} s
+   */
+  function deeper(s) {
+    const z = (/** @type {number} */ v) => 1 + (v - 1) * (1 + DEPTH);
+    const c = s.cam;
+    const m = s.move;
+    return { t: s.t, cam: [z(c[0]), c[1] * (1 + DEPTH), c[2] * (1 + DEPTH), z(c[3]), c[4] * (1 + DEPTH), c[5] * (1 + DEPTH)], ...(m ? { move: [m[0], z(m[1]), m[2] * (1 + DEPTH), m[3] * (1 + DEPTH)] } : {}) };
+  }
+
+  /** How much of a scene's beat picture shows at time t, 0 to 1. @param {{ beat?: { t: number, before?: boolean } }} s @param {number} t */
+  function beatOp(s, t) {
+    if (!s.beat) return 0;
+    const p = clamp01((t - s.beat.t) / BEAT);
+    return s.beat.before ? 1 - p : p;
   }
 
   /** How long the fade to black before scene i takes: FADE.out, less in a short scene. @param {{ t: number }[]} S @param {number} i */
@@ -88,5 +115,5 @@ window.kathaluMotion = (() => {
     return 0;
   }
 
-  return { FADE, FLASH, ease, sceneAt, camAt, outFor, look, flashAt };
+  return { FADE, FLASH, DEPTH, BEAT, ease, sceneAt, camAt, deeper, beatOp, outFor, look, flashAt };
 })();
