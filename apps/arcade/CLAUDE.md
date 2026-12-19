@@ -100,6 +100,7 @@ games/crate-stack/           — Crate Stack (canvas cargo tower on a quay with 
 games/slide/                 — Slide (canvas lantern show: twenty painted slides to slide back together, projected on a theatre screen, five shows to watch; held upright; index.html, style.css and ES modules in js/, with a generated scramble bank; see "Slide notes")
 games/inkgrid/               — Inkgrid (canvas picture-logic river scroll: twenty panels in five stretches that share their edges, washed in colour when finished; held upright; index.html, style.css and ES modules in js/, with a generated bank of givens; see "Inkgrid notes")
 games/comet-watch/           — Comet Watch (canvas comet spotting under the real moon: sweep clouds, no guess ever needed, a nightly sky, a moon log and a catalogue of great comets; held upright; index.html, style.css and ES modules in js/; see "Comet Watch notes")
+games/crosstown/             — Crosstown (canvas crossword drawn as a town at dusk: streets light their lamps, a landmark of circled letters, 32 neighbourhoods in eight quarters and a night shift; held upright; index.html, style.css and ES modules in js/, with a hand-written clue bank; see "Crosstown notes")
 games/sudoku/                — Sudoku (canvas belfry: grids graded by a human-style solver, a tower of nine technique bells; held upright; index.html, style.css and ES modules in js/, with a generated puzzle bank; see "Sudoku notes")
 games/dojo-duel/index.html    — Dojo Duel (canvas, landscape fullscreen 1v1 fighter vs CPU; see "Dojo Duel notes" below for its layout and tuning tables)
 games/tennis/index.html       — Tennis (canvas, landscape fullscreen like Dojo Duel: left-thumb stick, right-thumb swipes; World Tour, quick match, practice; page, rendering, sound and input)
@@ -2949,6 +2950,109 @@ four fields any time, with best times; it doesn't count for the moon log.
   seed)`, `resume`, the `open*` screens, `tap(i, mode)`, `follow(n)` (show
   and do n hints) and `solve()` (sweep every clear cloud). Nothing in the
   game uses it.
+
+## Crosstown notes
+
+A crossword drawn as a little town at dusk (`games/crosstown/`, rebuilt in
+1.126.0 from Word Search and renamed, the old address redirects; the July
+Word Search was one inline page: a 360x540 box under the nav bar, six
+categories of fifteen words, random letters, beeps and per-tab best times).
+The owner asked for a crossword in its place. The genre is the freeform
+crossword (criss-cross); the town, the landmark and the rest are its own.
+Shaped apart from the other refreshes (`docs/arcade-refresh.md`, 2a): **held
+upright** (a grid over a keyboard is a phone in one hand; the grid gets the
+height); **a town that fills in**, not stars or a daily: 32 fixed
+neighbourhoods in eight quarters (Harbour, Market, Park, Station, Theatre,
+Workshop, School, Observatory Hill), each a crossword whose white squares are
+streets and whose empty squares are houses, trees, gardens and ponds. Its own
+hooks are **lit streets** (a street right letter by letter lights the lamps at
+both its ends and the windows along it; gold if no help, white if a 💡 or ✓
+touched it), **crossings** (one letter that finishes two streets) and the
+**landmark** (circled squares hold its letters in no order; name it early from
+its clue for an early bird, or after every street is lit to finish). **Night
+shift** (open once the Harbour is lit) builds a fresh grid from any open
+quarter. A letter wheel was considered and turned down (owner asked,
+2026-12-19): it is Word Circle's mechanic and the look of the best-known
+word-connect apps; the keyboard stays, with Easy streets as the assist.
+
+- **Files (`js/`):** `bank.js` (the clue bank: 44-46 words per quarter, 3-9
+  letters, written for this game, family-friendly, no words spelt differently
+  in British and American English), `data.js` (`QUARTERS` with looks and
+  songs, `specFor`, `SHIFT_SPEC`, `OPEN_AFTER`, `HINTS`), `cross.js` (the
+  rules, pure: seeded `rng`, `buildGrid`, numbering, `pickMystery`,
+  `neighbourhood(qi, n)`, `shiftPuzzle`, a puzzle in play, `toSave` /
+  `fromSave`; tested by `scripts/crosstown.test.mjs`), `audio.js` (Comet
+  Watch's engine: wooden taps climbing the scale along a street, a bell per
+  lamp, a match strike for the lantern, the clock tower for the landmark; a
+  song per quarter plus title and night shift), `gfx.js`, `fx.js` (sparks,
+  comic words, motes, paper lanterns rising at the end), `save.js`,
+  `board.js` (layout, the town pre-rendered once per puzzle, lamps, windows,
+  the landmark tower, tiles, the landmark strip, clue bar, keyboard, input,
+  the flow), `ui.js` (DOM screens: title, town map, How to play, result,
+  menu, settings), `main.js` (fit, loop, keys, the title's lit CROSS/TOWN
+  logo over a row of houses, test handle).
+- **Grids (`buildGrid`):** 30 seeded attempts; each places a 5-8 letter word
+  across, then repeatedly the word and spot (among the next 14 words) with
+  the most crossings, keeping the grid compact and near square, within
+  11 x 11. Usual rules: letters agree, no words side by side, nothing on
+  either end, every word crosses one already placed. The best attempt by
+  words placed, then crossings beyond a tree, then area. Grids are sparse
+  (about one crossing per word, as a magazine criss-cross): clues carry
+  most of the solving, crossings and the landmark help. The tests check every
+  run of letters is exactly a placed word.
+- **The town:** `neighbourhood(qi, n)` builds from the quarter's bank with
+  `hashStr(id:n)`; words and landmarks of the quarter's earlier grids are put
+  last (`pen`), and a landmark never repeats in a quarter. Sizes ramp 7-12
+  streets (`specFor`). **Changing the bank or the generator changes every
+  grid**, and a saved letter string that no longer fits is dropped by
+  `fromSave`; done records keep their counts. A quarter opens when two of
+  the one before are lit; neighbourhood n opens when n-1 is lit.
+- **The landmark (`pickMystery`):** a bank word not on the grid (and not
+  inside or containing a grid word), 4-7 letters, whose letters each get a
+  different square, spread over at least three streets. Known letters show
+  in the strip under the HUD (sorted, so their order gives nothing away).
+  Tap the strip (or 3, /) to type a guess; a wrong one shakes the tower.
+  💡 in landmark mode shows its next letter (named that way it counts as
+  "with the lantern"). Grades: 3 early, 2 named, 1 lantern.
+- **Play:** tap a square to pick its street, tap it again to turn; the clue
+  bar's ‹ › step through clues (unsolved first), tapping its middle turns.
+  A full street is checked at once: right locks and lights it, wrong
+  wobbles. The cursor moves to the next empty square, and on to the next
+  unsolved street. 💡 the right letter in this square (or the street's first
+  wrong one); ✓ marks wrong letters in red. Easy streets (a setting) fades
+  keys not in the answer.
+- **Layout:** logical width 360, height 600-800. HUD 44, landmark strip at
+  46 (28 tall), the town from 80 to the clue bar (54) above the keyboard
+  (three rows, keys 42-48 tall, letters about 31 wide). Cells up to 40 px,
+  29 on a 360 x 640 phone at 11 x 11 (26 on the shortest screen). Hints show over the strip, toasts
+  just above the clue bar.
+- **Music:** pad and bell; bass from 20% of streets lit, arpeggio and
+  percussion from 50%, the tune from 80%. Levels measured offline: music
+  peaks about 0.15-0.18, a key tap 0.26, a wrong street 0.34, a lantern
+  0.31, a lit street 0.71, the landmark 0.54, the finish 0.77.
+- **Chrome:** portrait fullscreen like Hoops (`data-fullscreen="portrait"`,
+  `data-guide="off"`); every play button calls `kbEnterFullscreen`; in play
+  `kbSetChromeHidden(true)` and `body.playing`. The hidden `#playPing`
+  carries `data-kb-play`, clicked when a puzzle starts fresh (not a resume).
+- **Storage:** `localStorage` `crosstownSave`: `done` per neighbourhood (gold
+  streets, streets, each street's 2 gold / 1 helped, landmark grade, best
+  time), night shifts and their gold, totals, settings, hints seen, and
+  `games`: every puzzle in play by key (letters, help, landmark, time,
+  cursor), so each neighbourhood keeps its letters; `last` is the one played
+  last. Validated by `sanitize`. The old per-tab mute carries over once; the
+  old best times are not carried over.
+- **Balance (`scripts/crosstown-bot.mjs`):** bots that know 85%, 65% and 40%
+  of answers (working the rest out once 50-75% of their letters are in) all
+  finish every neighbourhood; sharp lights about 88% gold with about 3-5
+  lanterns a grid, steady about 65%, sloppy about 40%.
+- **Testing:** `node --test scripts/crosstown.test.mjs` (in the package's
+  test script): the bank, all 32 grids and 96 night shifts (fit, no stray
+  words, connected, numbering, landmarks), seeding, play, crossings, the
+  lantern and check, the landmark, save and resume, the save file and
+  opening order, the bots. `window.crosstown` exposes `app`, `S`, `SAVE`,
+  `X`, `A`, `V`, `B`, `U`, `D`, `persist`, `fit`, `playNb(qi, n)`,
+  `playShift(qi, seed)`, `playOn`, the `open*` screens, `type(keys)`,
+  `solveWord(wi)` and `solve()`. Nothing in the game uses it.
 
 ## Inkgrid notes
 

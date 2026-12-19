@@ -905,3 +905,20 @@ The owner chose to build Phase 6 (finding listeners) before Phase 5 (multi-voice
 ## 2026-12-17 — Kathalu: uploading to YouTube from the pipeline, private until the audit
 
 Kathalu's videos go to its YouTube channel with `pnpm story youtube <id>`, using the YouTube Data API v3 (a resumable upload, then the thumbnail and the `.srt` as a caption track), instead of by hand. It authenticates as the channel with an OAuth refresh token from the environment, never the repo. Nothing uploads until the owner has seen the exact title, description, tags, thumbnail and captions: the dry run prints them with a code made from them, and the upload runs only with that code. Uploads are locked to private (`AUDIT_PASSED = false` in `tools/lib/youtube.mjs`, held by a test) because Google forces an unaudited app's uploads private anyway, and the owner wants it so until the audit passes; changing it is a reviewed PR that records the audit here. Videos are not marked made for kids (the stories are for families together, and "made for kids" turns off comments and the mini-player), and they declare the AI-made voice and pictures. It costs no money and no Gemini credit: about 2,052 of YouTube's 10,000 free daily API units a story. A privacy policy at `/privacy/` covers the site and the upload tool, for the OAuth consent screen and the audit.
+
+## 2026-12-19 — Arcade: Word Search becomes Crosstown
+
+The owner asked for Word Search to become a crossword. It is rebuilt as
+Crosstown (new folder `games/crosstown/`, the old address redirects): a
+freeform crossword drawn as a town at dusk, where each answer is a street
+that lights its lamps when it is right. Clues are a hand-written bank per
+quarter, not a dictionary, because good crossword clues can't be generated
+and a large word list without clues makes unfair grids; grids are built
+from the bank by a seeded generator, so the 32 neighbourhoods are the same
+for everyone and night shifts are endless. The reason to come back is the
+town map filling in and a landmark per neighbourhood (circled letters, named
+early for an early bird), not stars or a daily, which other games already
+use. The owner asked whether a letter wheel should replace the keyboard;
+it stays a keyboard, because the wheel is Word Circle's own mechanic and the
+signature look of the best-known word-connect apps, and Easy streets (keys
+not in the answer fade) gives the same help without it.
