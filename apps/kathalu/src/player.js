@@ -196,6 +196,10 @@
     const cx = cv.getContext("2d");
     // The weather: drawn every frame, unless motion is reduced.
     const FX = window.kathaluFx(Math.random);
+    // Small life in the painting and the light over it (src/life.js).
+    const LIFE = window.kathaluLife();
+    let cw = 0;
+    let ch = 0;
     played.add(data.id);
 
     dotsEl.innerHTML = S.map((s, i) => `<button type="button" aria-label="Scene ${i + 1}"><i></i></button>`).join("");
@@ -435,6 +439,8 @@
       const b = cv.getBoundingClientRect();
       const d = Math.min(2, window.devicePixelRatio || 1);
       FX.size(b.width, b.height);
+      cw = b.width;
+      ch = b.height;
       cv.width = b.width * d;
       cv.height = b.height * d;
       cx.setTransform(d, 0, 0, d, 0, 0);
@@ -492,6 +498,11 @@
       if (reduce) return;
       // The scene's own clock, so the kite and the egret pause with the story.
       FX.draw(cx, S[i].fx, t, au.paused ? 0 : dt);
+      const s = S[i];
+      if (s.areas || s.light) {
+        const end = endOf(i);
+        LIFE.draw(cx, cw, ch, s, imgs[i].complete ? imgs[i] : null, KM.camAt(s, end, t), t, Math.min(1, Math.max(0, (t - s.t) / (end - s.t))), "cover", KM.flashAt);
+      }
     }
     raf = requestAnimationFrame(frame);
 

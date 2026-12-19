@@ -75,8 +75,12 @@ Telugu.
   through black instead of crossfading; and, in one or two scenes at most
   where a line is the moment, `move: <who> scale x% y%` to push gently
   towards the speaker as their line starts (hold the first move still or
-  nearly so). Never a move in every scene. See "Staging" in
-  `docs/kathalu/making-a-story.md`.
+  nearly so). Never a move in every scene. Then, in a few scenes only,
+  one or two `area:` boxes round a flame, water, smoke, leaves or cloth
+  (never a face, hand or body; box a flame tightly), and `light:` where it
+  helps (`glow` at a lamp, with `fx: none`; `dusk`; a `flash` or `shadow`
+  in a spooky scene). Look at the painting with a 10% grid to read the
+  boxes. See "Staging" in `docs/kathalu/making-a-story.md`.
 
 ## 4. Listen
 

@@ -215,7 +215,7 @@ that gap: see "Notes for the next phase".
   without it, a scene moves as now.
 - Cost: no Gemini credit, only build time.
 
-### Phase V2: small, local life, and the light
+### Phase V2: small, local life, and the light (done)
 
 - **Moving areas.** While making a story, Claude looks at each painting and
   marks one or two rough areas in the draft, each with a kind: a flame
@@ -368,7 +368,27 @@ the URL to try.
 
 ## Notes for the next phase
 
-- **Next: Phase V2** (see "Visuals"). The visuals phases run alongside the
+- **Next: Phase V3** (see "Visuals"), a trial: it spends a little Gemini
+  credit, so say what before spending it.
+- **From Phase V2** (0.27.0): `src/life.js` draws a scene's `areas` (flame,
+  water, smoke, leaves, cloth: the painting's own pixels bent inside a
+  soft-edged box, in rows, or in columns for cloth in a wide box) and its
+  `light` (glow, dusk, dawn, flash, shadow) under the weather, on the page
+  and in the video's overlay. It needs the picture and the camera, so the
+  overlay renderer loads the paintings as data URLs and lays them as
+  zoompan does ("fill"; the page uses "cover"); `test/pipeline.test.js`
+  holds that registration to the video's camera. Drawing takes nearer twice
+  the story's length with areas (324 s for 180 s). Draft lines `area:` and
+  `light:` may repeat; `staging()` turns `flash`/`shadow` speakers or
+  sentence numbers into times with `lineStart()`. `fx: none` is new, for a
+  scene whose light is a `glow`. **For V3**: a second picture for a beat
+  could be a scene field (`alt2`-style picture plus a time from
+  `lineStart`) crossfaded in `motion.js`'s `look()` and in the video's graph
+  (an extra input overlaid with a `fade` at that time); depth needs the
+  cutout as a picture with alpha, laid over the scene with its own, smaller
+  camera move, again in both places. Chintachettu Deyyam is V2's proof (its
+  draft was made from story.json in V2; never re-record from it: it is an
+  ElevenLabs story). The visuals phases run alongside the
   story backlog and don't hold it up; "Do the next phase of Kathalu" takes
   the first V phase with no row in Progress.
 - **From Phase V1** (0.26.0): the camera, fades and lightning are pure
@@ -458,3 +478,4 @@ the URL to try.
 | 1b: find any story | 2026-12-19 | #308 | 0.24.0 | https://kathalu.krishnabuilds.dev/all/ |
 | Plan: visuals phases V1–V3 | 2026-12-19 | #310 | (none) | (no build) |
 | V1: weather in the video, crossfades, camera on the words | 2026-12-19 | #311 | 0.26.0 | https://kathalu.krishnabuilds.dev/chillu-kunda/ |
+| V2: small, local life, and the light | 2026-12-19 | #312 | 0.27.0 | https://kathalu.krishnabuilds.dev/chintachettu-deyyam/ |

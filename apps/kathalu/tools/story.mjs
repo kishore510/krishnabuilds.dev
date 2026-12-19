@@ -439,7 +439,14 @@ function cmdStage() {
   if (bad.length) throw new Error(`stories/${id}: ${bad.join("\n")}`);
   writeFileSync(path, storyJson(story));
   staged.forEach((s, i) => {
-    const extra = [s.cut ? `cut ${s.cut}` : "", s.move ? `move at ${s.move[0]} s to ${s.move.slice(1).join(" ")}` : ""].filter(Boolean).join(", ");
+    const extra = [
+      s.cut ? `cut ${s.cut}` : "",
+      s.move ? `move at ${s.move[0]} s to ${s.move.slice(1).join(" ")}` : "",
+      ...(s.areas ?? []).map((x) => `${x.kind} in ${x.box.join(" ")}`),
+      ...(s.light ?? []).map((l) => [`light ${l.kind}`, l.at ? `at ${l.at.join(" ")}` : "", l.t !== undefined ? `at ${l.t} s` : "", l.box ? `across ${l.box.join(" ")}` : ""].filter(Boolean).join(" ")),
+    ]
+      .filter(Boolean)
+      .join(", ");
     say(`Scene ${i + 1}: ${s.fx}, cam ${s.cam.join(" ")}${extra ? `, ${extra}` : ""}`);
   });
   say(`\nWritten stories/${id}/story.json. Next: pnpm build and look at it; pnpm story video ${id} for YouTube.`);
@@ -508,7 +515,7 @@ async function cmdVideo() {
     else {
       say(`Drawing the weather in headless Chromium (${full.toFixed(0)} s of frames)…`);
       const t0 = Date.now();
-      await renderOverlay(story, full, `${weather}.part.mkv`, say);
+      await renderOverlay(story, storyDir(id), full, `${weather}.part.mkv`, say);
       renameSync(`${weather}.part.mkv`, weather);
       say(`Weather drawn in ${((Date.now() - t0) / 1000).toFixed(0)} s: ${weather}`);
     }

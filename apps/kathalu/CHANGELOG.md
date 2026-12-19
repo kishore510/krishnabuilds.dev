@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.27.0 (2026-12-19): small life in the paintings, and the light
+
+- A scene can now have one or two small things that really move: a flame that flickers, water that shimmers, smoke that drifts up, leaves or cloth that sway. The painting's own pixels bend a little inside a soft-edged box, so nothing new is painted in, and no face, hand or body ever moves.
+- Light over a scene: a lamp's warm light that breathes, dusk or dawn creeping in, a single lightning flash on a line, a shadow passing a doorway.
+- The Ghost in the Tamarind Tree is the first story staged this way: the ghost's sheet ripples in the tree while the lantern glows, the brass lamp's flames flicker as Ammulu asks Tata her question, her clay lamp flickers by the dhoti swaying on the branch, and a torch burns on the way up the hill. Most scenes stay still.
+- The YouTube videos get the same, drawn from the paintings themselves.
+- With reduced motion, none of it moves.
+
 ## 0.26.0 (2026-12-19): softer changes between pictures, and the weather on YouTube
 
 - Pictures now crossfade into each other over about half a second, on the story's clock, so jumping or pausing mid-change stays in step. Where a story jumps in time or place, it fades through black instead: The Leaky Pot does this at "A week went by".
