@@ -347,4 +347,4 @@ the URL to try.
 | 4: a repeatable story pipeline | 2026-12-16 | #277 | 0.9.0 | (tools only) https://kathalu.krishnabuilds.dev/chillu-kunda/ |
 | 6: finding listeners | 2026-12-16 | #278 | 0.10.0 | https://kathalu.krishnabuilds.dev/about/ |
 | 5: multi-voice narration | 2026-12-16 | #279 | 0.11.0 | https://kathalu.krishnabuilds.dev/chillu-kunda/ |
-| 1b: find any story | 2026-12-19 | #PR | 0.24.0 | https://kathalu.krishnabuilds.dev/all/ |
+| 1b: find any story | 2026-12-19 | #308 | 0.24.0 | https://kathalu.krishnabuilds.dev/all/ |
