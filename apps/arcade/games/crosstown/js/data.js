@@ -38,10 +38,10 @@ export const OPEN_AFTER = 2;
 export const HINTS = {
   start: 'Tap a square to pick a street, then type. Tap the same square again to turn the other way.',
   solved: 'Right! A street lights its lamps when every letter is right.',
-  wrong: 'Not quite: one of those letters is wrong. Try another, or tap 💡 for a letter.',
+  wrong: 'Not quite: one of those letters is wrong. Try another, or tap 💡 at the top for a letter.',
   landmark: 'The circled squares hold the landmark\'s letters, in any order. Tap the landmark to name it early.',
   tools: 'Streets you had help on glow white instead of gold.',
-  finale: 'Every street is lit. Now name the landmark from the circled letters!',
+  finale: 'Every street is lit. Now name the landmark: its letters are laid out above the clue.',
   crossing: 'One letter finished two streets at once: a crossing!',
 };
 

@@ -21,7 +21,9 @@ export const setPx = (px) => { if (Math.abs(px - PX) > 0.01) { PX = px; cache = 
 // landmark strip (30), the town and grid, the clue bar (54), the keyboard
 // (three rows of keys 42-48 tall) at the bottom where the thumbs are.
 export const LY = {};
-const ROWS = ['QWERTYUIOP', 'ASDFGHJKL*', '?ZXCVBNM<'];
+// letters only (and ⌫): the lantern and the check sit up by the menu, out of
+// the way of fingers typing, so help is never taken by accident
+const ROWS = ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM<'];
 export function layout(H) {
   LY.H = H; LY.hud = 44; LY.stripY = 46; LY.stripH = 28;
   LY.kh = Math.round(clamp(42 + (H - 600) / 25, 42, 48)); LY.kg = 6;
@@ -32,7 +34,7 @@ export function layout(H) {
   const unit = (V.W - 8 - 9 * 5) / 10;
   LY.keys = [];
   ROWS.forEach((row, ri) => {
-    const ws = [...row].map((ch) => (ch === '?' || ch === '<' ? unit * 1.5 : unit));
+    const ws = [...row].map((ch) => (ch === '<' ? unit * 1.5 : unit));
     const tot = ws.reduce((a, b) => a + b, 0) + (row.length - 1) * 5;
     let x = (V.W - tot) / 2;
     [...row].forEach((ch, i) => { LY.keys.push({ ch, x, y: LY.kbY + 6 + ri * (LY.kh + LY.kg), w: ws[i], h: LY.kh }); x += ws[i] + 5; });
@@ -104,7 +106,7 @@ function announce() {
 export function tapCell(idx) {
   if (!S.p || S.won || !S.puz.cells[idx]) return;
   if (S.mode === 'mys' && !S.finale) S.mode = 'grid';
-  if (S.finale) { hooks.toast('Name the landmark: type it, or tap 💡 for a letter.'); return; }
+  if (S.finale) { hooks.toast('Name the landmark: tap its letters above the clue, or 💡 at the top for one.'); return; }
   if (idx === S.cur) { if (S.puz.cw[idx].length > 1) S.dir = S.dir === 'A' ? 'D' : 'A'; }
   else { S.cur = idx; fixDir(); }
   S.bad.clear(); A.sfx.tick(); hooks.changed(); announce();
@@ -288,6 +290,8 @@ export function pointerDown(x, y) {
   // keyboard
   for (const k of LY.keys) if (x >= k.x - 2.5 && x <= k.x + k.w + 2.5 && y >= k.y - 3 && y <= k.y + k.h + 3) { pressKey(k.ch); return; }
   if (S.won) return;
+  // the landmark's letter tray: tap a letter to use it
+  if (S.mode === 'mys' && LY.tray) for (const t of LY.tray) if (x >= t.x - 2 && x <= t.x + t.w + 2 && y >= t.y - 4 && y <= t.y + t.h + 4) { if (t.ch !== '?' && !t.used) pressKey(t.ch); return; }
   // clue bar arrows, or the bar itself turns the street
   if (y >= LY.clueY && y <= LY.clueY + LY.clueH) {
     if (S.mode === 'mys') { if (!S.finale) toggleMystery(); return; }
@@ -433,6 +437,7 @@ export function draw() {
   drawParts();
   drawHud(c, t);
   drawStrip(c, t);
+  drawTray(c, t);
   drawClue(c, t);
   drawKeys(c, t);
 }
@@ -535,6 +540,34 @@ function drawHud(c) {
   c.font = '800 11px system-ui, sans-serif'; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillStyle = 'rgba(255,247,232,.85)';
   c.fillText(hudInfo.sub + '  ·  ' + S.p.solved.size + '/' + S.puz.words.length + ' lit', 12, 33);
 }
+// Naming the landmark: its circled letters laid out as tiles above the clue
+// (letters not found yet show as ?), so the anagram can be worked with the
+// clue in view. Tiles used in the guess fade; tap one to use it.
+function drawTray(c, t) {
+  LY.tray = null;
+  if (S.mode !== 'mys' || S.won || S.p.mys.solved) return;
+  const ans = S.puz.mys.ans, n = ans.length, known = X.knownCircles(S.p).map((i) => S.puz.cells[i]);
+  // a fixed shuffle of the found letters, so their order gives nothing away
+  const order = known.map((ch, k) => ({ ch, r: hash(S.puz.seed % 991 + k * 13.7 + ch.charCodeAt(0)) })).sort((a, b) => a.r - b.r).map((o) => o.ch);
+  while (order.length < n) order.push('?');
+  const left = {}; S.guess.forEach((g) => { if (g) left[g] = (left[g] || 0) + 1; });
+  const tw = 34, gap = 6, w = n * tw + (n - 1) * gap, h = 58, x0 = (V.W - w) / 2, y = LY.clueY - h - 8;
+  roundRect(x0 - 12, y, w + 24, h, 14); c.fillStyle = 'rgba(42,15,44,.82)'; c.fill(); c.lineWidth = 2.5; c.strokeStyle = OUT; c.stroke();
+  c.font = '900 9.5px system-ui, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#f6c3ff';
+  c.fillText(known.length < n ? 'CIRCLED LETTERS FOUND SO FAR' : 'THE CIRCLED LETTERS: TAP OR TYPE', V.W / 2, y + 10);
+  LY.tray = [];
+  order.forEach((ch, k) => {
+    const x = x0 + k * (tw + gap), ty = y + 18, used = ch !== '?' && left[ch] > 0;
+    if (used) left[ch]--;
+    const bob = V.reduced || used || ch === '?' ? 0 : Math.sin(t * 3 + k) * 1.2;
+    roundRect(x, ty + 3, tw, 32, 7); c.fillStyle = OUT; c.fill();
+    roundRect(x, ty + bob, tw, 32, 7);
+    c.fillStyle = ch === '?' ? '#5a4a6e' : used ? '#8a7f92' : '#fff7e8'; c.fill(); c.lineWidth = 2; c.strokeStyle = ch === '?' ? '#b5179e' : OUT; c.stroke();
+    c.font = '900 18px system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif'; c.fillStyle = ch === '?' ? '#d9b8ec' : used ? '#5b5266' : OUT;
+    c.fillText(ch, x + tw / 2, ty + 17 + bob);
+    LY.tray.push({ x, y: ty, w: tw, h: 32, ch, used });
+  });
+}
 function drawStrip(c, t) {
   const n = S.puz.mys.ans.length, known = X.knownCircles(S.p).map((i) => S.puz.cells[i]).sort();
   const solved = S.p.mys.solved, on = S.mode === 'mys';
@@ -592,16 +625,16 @@ function drawKeys(c, t) {
   let want = null;
   if (SAVE.easy && S.p && !S.won) want = new Set(S.mode === 'mys' ? S.puz.mys.ans : S.puz.words[curWord()].ans);
   for (const k of LY.keys) {
-    const pressed = t - (S.keyAt[k.ch] ?? -9) < 0.12, special = k.ch === '<' || k.ch === '*' || k.ch === '?';
+    const pressed = t - (S.keyAt[k.ch] ?? -9) < 0.12, special = k.ch === '<';
     const dim = want && !special && !want.has(k.ch);
-    const off = (k.ch === '?' && S.mode === 'mys') || S.won;
+    const off = S.won;
     const yy = k.y + (pressed ? 2 : 0);
     if (!pressed) { roundRect(k.x, k.y + 3, k.w, k.h, 8); c.fillStyle = OUT; c.fill(); }
     roundRect(k.x, yy, k.w, k.h, 8);
-    c.fillStyle = k.ch === '*' ? '#ffd166' : k.ch === '?' ? '#c8f7a8' : k.ch === '<' ? '#ffd0c2' : '#fff7e8';
+    c.fillStyle = k.ch === '<' ? '#ffd0c2' : '#fff7e8';
     if (dim || off) c.fillStyle = mix(c.fillStyle, '#241a33', 0.55);
     c.fill(); c.lineWidth = 2; c.strokeStyle = OUT; c.stroke();
-    const txt = k.ch === '<' ? '⌫' : k.ch === '*' ? '💡' : k.ch === '?' ? '✓' : k.ch;
+    const txt = k.ch === '<' ? '⌫' : k.ch;
     c.font = `900 ${special ? 17 : 17}px system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle';
     c.fillStyle = dim || off ? 'rgba(42,15,44,.45)' : OUT; c.fillText(txt, k.x + k.w / 2, yy + k.h / 2 + 1);
   }
