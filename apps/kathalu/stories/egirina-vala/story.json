@@ -1,0 +1,268 @@
+{
+  "id": "egirina-vala",
+  "title": "ఎగిరిన వల",
+  "titleEn": "The Net That Flew",
+  "description": "The princes ask Vishnusharma why anyone needs friends, and he tells of the dove king Chitragriva, whose flock flew off with the hunter's net, and the little mouse who set them free. A Panchatantra tale in Telugu, with pictures that move and voices that tell it.",
+  "place": "an old teacher's forest ashram under a great banyan, and the green forest of his story",
+  "moral": "కలిసి ఉంటే ఎంత పెద్ద కష్టమైనా దాటగలం. ఆపదలో ఆదుకునేవాడే నిజమైన స్నేహితుడు.",
+  "number": 18,
+  "published": "2026-12-19",
+  "themes": ["together", "animals"],
+  "summary": "A hunter's net falls on a flock of doves, and their king tells them all to fly up together.",
+  "series": {
+    "id": "panchatantra",
+    "part": 5
+  },
+  "cover": 7,
+  "translit": {
+    "విష్ణుశర్మ": "Vishnusharma",
+    "చిత్రగ్రీవుడు": "Chitragreevudu",
+    "హిరణ్యకుడు": "Hiranyakudu",
+    "చిత్రగ్రీవుడి": "Chitragreevudi",
+    "చిత్రగ్రీవా": "Chitragreeva"
+  },
+  "narration": {
+    "file": "narration.mp3",
+    "seconds": 208.46,
+    "credit": "Told in Telugu by computer-made voices (Google Gemini: “Achernar” tells the story; “Puck”, “Sadaltager”, “Leda”, “Charon”, “Orus” and “Laomedeia” speak for the people in it)."
+  },
+  "scenes": [
+    {
+      "img": "s1.jpg",
+      "alt": "In golden morning light, the three princes run eagerly to their old teacher under the banyan.",
+      "t": 0,
+      "fx": "sun",
+      "cam": [1.04, 0, 0, 1.2, -6, 3],
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [20, 0, 60, 20]
+        }
+      ],
+      "te": "మర్నాడు పొద్దున్నే రాకుమారులు ఆశ్రమానికి పరుగెత్తుకుంటూ వచ్చారు. చిన్న రాకుమారుడు చెయ్యి ఎత్తి అడిగాడు: \"గురువుగారూ, మనం బలంగా ఉంటే చాలదా? స్నేహితులు ఎందుకు?\" విష్ణుశర్మ చిరునవ్వు నవ్వాడు. \"అయితే విను. ఒక పావురాల రాజుకీ, ఒక చిన్న ఎలుకకీ జరిగిన కథ చెప్తాను.\"",
+      "en": "Early the next morning the princes came running to the ashram. The youngest raised his hand and asked, \"Teacher, isn't it enough to be strong? Why do we need friends?\" Vishnusharma smiled. \"Then listen. I'll tell you what happened to a king of the doves and a little mouse.\""
+    },
+    {
+      "img": "s2.jpg",
+      "alt": "In the morning, a flock of doves flies out of a tall tree, with their king in front.",
+      "t": 20.44,
+      "fx": "sun",
+      "cam": [1.04, 0, 0, 1.22, 4, -3],
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [87, 37, 12, 20]
+        },
+        {
+          "kind": "water",
+          "box": [38, 63, 34, 9]
+        }
+      ],
+      "te": "ఒక అడవిలో ఒక పెద్ద చెట్టు మీద వందలాది పావురాలు ఉండేవి. వాటి రాజు పేరు చిత్రగ్రీవుడు. అతని మెడ మీద రంగురంగుల చుక్కలు మెరిసేవి. చిత్రగ్రీవుడు తెలివైనవాడు, మంచివాడు. రోజూ పొద్దున్నే పావురాలన్నీ రాజు వెనకాల వరుసగా ఎగిరి వెళ్ళి, గింజలు ఏరుకుని, సాయంత్రానికి తిరిగి వచ్చేవి.",
+      "en": "In a forest, hundreds of doves lived in a big tree. Their king was called Chitragriva. Colourful spots shone on his neck. Chitragriva was wise and kind. Every morning all the doves flew out in a line behind their king, picked up grains, and came back by evening."
+    },
+    {
+      "img": "s3.jpg",
+      "alt": "In a sunny clearing, a hunter hides behind a bush, holding the cord of a net spread over scattered rice.",
+      "t": 44.01,
+      "fx": "sun",
+      "cam": [1.2, -5, 2, 1.04, 0, 0],
+      "cut": "black",
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [0, 0, 40, 25]
+        },
+        {
+          "kind": "leaves",
+          "box": [72, 0, 28, 25]
+        }
+      ],
+      "te": "ఒక రోజు ఒక వేటగాడు ఆ అడవికి వచ్చాడు. ఒక పచ్చిక మైదానంలో నేల మీద తెల్లటి బియ్యపు గింజలు చల్లాడు. వాటి మీద ఒక పెద్ద వల పరిచాడు. తర్వాత ఒక ముళ్ళ పొద వెనకాల దాక్కుని, ఊపిరి బిగబట్టి ఎదురు చూశాడు.",
+      "en": "One day a hunter came to that forest. In a grassy clearing, he scattered white rice grains on the ground. Over them he spread a big net. Then he hid behind a thorny bush, held his breath, and waited."
+    },
+    {
+      "img": "s4.jpg",
+      "alt": "Young doves dive excitedly towards rice in a clearing, as the dove king turns back to warn them.",
+      "t": 59.84,
+      "fx": "clouds",
+      "cam": [1.04, 0, 0, 1.04, 0, 0],
+      "move": [72.92, 1.28, -12, 8],
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [0, 15, 22, 35]
+        },
+        {
+          "kind": "leaves",
+          "box": [82, 0, 18, 30]
+        }
+      ],
+      "te": "పావురాలు ఎగురుతూ ఉంటే కింద బియ్యం మెరుస్తూ కనిపించింది. చిన్న పావురాలు సంబరంగా అరిచాయి: \"రాజా, అటు చూడండి! ఎంత బియ్యమో!\" చిత్రగ్రీవుడు ఆలోచించాడు. \"ఆగండి! ఈ అడవిలో మనుషులు ఎవరూ ఉండరు. మరి అక్కడ బియ్యం ఎలా వచ్చింది? ఇందులో ఏదో మోసం ఉంది.\" కానీ ఆకలితో ఉన్న చిన్న పావురాలు ఆగలేదు. రివ్వున కిందికి దిగాయి.",
+      "en": "As the doves flew, they saw rice shining down below. The young doves cried out in delight, \"King, look over there! What a lot of rice!\" Chitragriva thought about it. \"Wait! No people live in this forest. So how did rice get there? There's some trick in this.\" But the hungry young doves didn't stop. They swooped down."
+    },
+    {
+      "img": "s5.jpg",
+      "alt": "The net has fallen over the doves, who flap in panic, as the hunter steps out from behind a bush.",
+      "t": 86.98,
+      "fx": "dust",
+      "cam": [1.04, 0, 0, 1.2, 3, 3],
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [0, 0, 30, 25]
+        },
+        {
+          "kind": "leaves",
+          "box": [55, 0, 20, 28]
+        }
+      ],
+      "te": "చిత్రగ్రీవుడు తన వాళ్ళను ఒంటరిగా వదలలేక, వాళ్ళ వెనకాలే దిగాడు. పావురాలు గింజలు ముట్టుకున్నాయో లేదో, వేటగాడు తాడు లాగాడు. వల పావురాలన్నిటి మీదా పడింది! అవి భయంతో రెక్కలు కొట్టుకున్నాయి. కొట్టుకున్న కొద్దీ వల ఇంకా బిగుసుకుంది. పొద వెనకాల నుంచి వేటగాడు కర్ర పట్టుకుని సంతోషంగా బయటకు వచ్చాడు.",
+      "en": "Chitragriva couldn't leave his flock alone, so he came down after them. The doves had barely touched the grain when the hunter pulled the cord. The net fell over all the doves! They beat their wings in fright. The more they struggled, the tighter the net became. The hunter came out happily from behind the bush, holding a stick."
+    },
+    {
+      "img": "s6.jpg",
+      "alt": "Under the net, the doves look to their king, who stands tall and tells them to get ready.",
+      "t": 107.93,
+      "fx": "dust",
+      "cam": [1.04, 0, 0, 1.04, 0, 0],
+      "move": [110.44, 1.3, 0, 6],
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [0, 0, 30, 30]
+        },
+        {
+          "kind": "leaves",
+          "box": [65, 0, 35, 28]
+        }
+      ],
+      "te": "చిత్రగ్రీవుడు గట్టిగా అన్నాడు: \"భయపడకండి! విడివిడిగా కొట్టుకుంటే మనం ఎవ్వరం బతకం. అందరం ఒక్కసారే ఎగురుదాం. వలతో సహా! ఒకటి, రెండు, మూడు!\" పావురాలన్నీ ఒకేసారి రెక్కలు విప్పి, ఒక్కసారిగా పైకి ఎగిరాయి.",
+      "en": "Chitragriva said firmly, \"Don't be afraid! If we each struggle on our own, none of us will live. Let's all fly at once. Net and all! One, two, three!\" All the doves spread their wings at the same moment and flew up together."
+    },
+    {
+      "img": "s7.jpg",
+      "alt": "The doves fly up into the sky together, carrying the net, as the hunter runs after them below.",
+      "t": 123.8,
+      "fx": "clouds",
+      "cam": [1.2, -4, -3, 1.04, 0, 0],
+      "depth": {
+        "back": "s7-back.jpg",
+        "front": "s7-front.png"
+      },
+      "te": "వల గాల్లోకి లేచింది! వేటగాడు నోరెళ్ళబెట్టాడు. కింద పరుగెత్తుతూ అరిచాడు: \"అయ్యో, నా వల! నా వల!\" కొండలు దాటి, వాగులు దాటి పరుగెత్తాడు. కానీ పావురాలు ఇంకా ఇంకా పైకి ఎగిరాయి. చివరికి వేటగాడు అలిసిపోయి, నేల మీద కూలబడ్డాడు.",
+      "en": "The net rose into the air! The hunter's mouth fell open. Running along below, he shouted, \"Oh no, my net! My net!\" He ran over hills and across streams. But the doves flew higher and higher. In the end the hunter grew tired and sank down on the ground."
+    },
+    {
+      "img": "s8.jpg",
+      "alt": "The doves, still in the net, land by a tamarind tree, and a little mouse peeps out of its hole.",
+      "t": 144.29,
+      "fx": "sun",
+      "cam": [1.04, 0, 0, 1.22, -3, 4],
+      "move": [162.91, 1.3, -10, -8],
+      "areas": [
+        {
+          "kind": "water",
+          "box": [0, 42, 30, 18]
+        },
+        {
+          "kind": "leaves",
+          "box": [0, 5, 35, 20]
+        }
+      ],
+      "te": "పావురాలు ఒక చింతచెట్టు దగ్గర దిగాయి. ఆ చెట్టు మొదట్లో ఒక చిన్న కన్నం ఉంది. చిత్రగ్రీవుడు పిలిచాడు: \"హిరణ్యకా, మిత్రమా! బయటికి రా!\" కన్నంలోంచి ఒక చిన్న ఎలుక తొంగి చూసింది. అది హిరణ్యకుడు, చిత్రగ్రీవుడి పాత స్నేహితుడు. \"అయ్యో, చిత్రగ్రీవా! ఇదేం గతి? ఉండు, ఇప్పుడే వస్తాను!\"",
+      "en": "The doves landed near a tamarind tree. At the foot of that tree was a little hole. Chitragriva called, \"Hiranyaka, my friend! Come out!\" A little mouse peeped out of the hole. It was Hiranyaka, Chitragriva's old friend. \"Oh no, Chitragriva! What's happened to you? Wait, I'm coming right now!\""
+    },
+    {
+      "img": "s9.jpg",
+      "alt": "The mouse gnaws through the net, and the freed doves burst up happily as their king watches.",
+      "t": 167.91,
+      "fx": "sparkle",
+      "cam": [1.04, 0, 0, 1.2, 4, 2],
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [15, 0, 55, 22]
+        }
+      ],
+      "te": "హిరణ్యకుడు ముందు రాజు చుట్టూ ఉన్న తాళ్ళను కొరకబోయాడు. చిత్రగ్రీవుడు ఆపాడు: \"వద్దు, మిత్రమా. ముందు నా వాళ్ళ తాళ్ళు కొరుకు. నావి చివర.\" హిరణ్యకుడు మురిసిపోయాడు. \"నువ్వే నిజమైన రాజువి!\" తన పదునైన పళ్ళతో టకటకా తాళ్ళన్నీ కొరికేశాడు. పావురాలన్నీ స్వేచ్ఛగా ఎగిరాయి.",
+      "en": "Hiranyaka was about to gnaw the cords round the king first. Chitragriva stopped him: \"No, my friend. Gnaw my flock's cords first. Mine last.\" Hiranyaka was delighted. \"You are a true king!\" With his sharp teeth he chewed through all the cords, snip, snip. All the doves flew free."
+    },
+    {
+      "img": "s10.jpg",
+      "alt": "Under the banyan, the youngest prince jumps to his feet, determined, as old Vishnusharma smiles at him.",
+      "t": 187.71,
+      "fx": "none",
+      "cam": [1.2, 5, 3, 1.04, 0, 0],
+      "cut": "black",
+      "areas": [
+        {
+          "kind": "flame",
+          "box": [50.5, 76, 2.4, 6]
+        }
+      ],
+      "light": [
+        {
+          "kind": "glow",
+          "at": [51.5, 80]
+        }
+      ],
+      "te": "దీపం వెలిగే వేళకు కథ ముగిసింది. చిన్న రాకుమారుడు లేచి నిలబడి గుండె మీద చెయ్యి వేసుకున్నాడు. \"గురువుగారూ, ఇక మేం ముగ్గురం ఎప్పుడూ కలిసే ఉంటాం!\" విష్ణుశర్మ ముచ్చటగా నవ్వాడు. \"అదే ఈ కథలో నీతి, నాయనా.\" కలిసి ఉంటే ఎంత పెద్ద కష్టమైనా దాటగలం. ఆపదలో ఆదుకునేవాడే నిజమైన స్నేహితుడు.",
+      "en": "By the time the lamp was lit, the story was over. The youngest prince stood up and put his hand on his heart. \"Teacher, from now on the three of us will always stick together!\" Vishnusharma laughed fondly. \"That's the lesson in this story, my boy.\" Together, we can get through any trouble, however big. The one who helps you in danger is a true friend."
+    }
+  ],
+  "cues": [
+    [0, 4.06, "మర్నాడు పొద్దున్నే రాకుమారులు ఆశ్రమానికి పరుగెత్తుకుంటూ వచ్చారు."],
+    [4.87, 11.05, "చిన్న రాకుమారుడు చెయ్యి ఎత్తి అడిగాడు: \"గురువుగారూ, మనం బలంగా ఉంటే చాలదా? స్నేహితులు ఎందుకు?\""],
+    [11.76, 13.38, "విష్ణుశర్మ చిరునవ్వు నవ్వాడు."],
+    [14.02, 19.42, "\"అయితే విను. ఒక పావురాల రాజుకీ, ఒక చిన్న ఎలుకకీ జరిగిన కథ చెప్తాను.\""],
+    [20.44, 24.77, "ఒక అడవిలో ఒక పెద్ద చెట్టు మీద వందలాది పావురాలు ఉండేవి."],
+    [25.69, 27.73, "వాటి రాజు పేరు చిత్రగ్రీవుడు."],
+    [28.43, 31.1, "అతని మెడ మీద రంగురంగుల చుక్కలు మెరిసేవి."],
+    [32.02, 34.71, "చిత్రగ్రీవుడు తెలివైనవాడు, మంచివాడు."],
+    [35.5, 43.01, "రోజూ పొద్దున్నే పావురాలన్నీ రాజు వెనకాల వరుసగా ఎగిరి వెళ్ళి, గింజలు ఏరుకుని, సాయంత్రానికి తిరిగి వచ్చేవి."],
+    [44.01, 46.36, "ఒక రోజు ఒక వేటగాడు ఆ అడవికి వచ్చాడు."],
+    [46.91, 50.82, "ఒక పచ్చిక మైదానంలో నేల మీద తెల్లటి బియ్యపు గింజలు చల్లాడు."],
+    [51.35, 53.56, "వాటి మీద ఒక పెద్ద వల పరిచాడు."],
+    [54.21, 58.84, "తర్వాత ఒక ముళ్ళ పొద వెనకాల దాక్కుని, ఊపిరి బిగబట్టి ఎదురు చూశాడు."],
+    [59.84, 63.89, "పావురాలు ఎగురుతూ ఉంటే కింద బియ్యం మెరుస్తూ కనిపించింది."],
+    [64.52, 70.01, "చిన్న పావురాలు సంబరంగా అరిచాయి: \"రాజా, అటు చూడండి! ఎంత బియ్యమో!\""],
+    [70.56, 72.37, "చిత్రగ్రీవుడు ఆలోచించాడు."],
+    [72.92, 80.42, "\"ఆగండి! ఈ అడవిలో మనుషులు ఎవరూ ఉండరు. మరి అక్కడ బియ్యం ఎలా వచ్చింది? ఇందులో ఏదో మోసం ఉంది.\""],
+    [81.14, 84.2, "కానీ ఆకలితో ఉన్న చిన్న పావురాలు ఆగలేదు."],
+    [84.54, 85.98, "రివ్వున కిందికి దిగాయి."],
+    [86.98, 91.14, "చిత్రగ్రీవుడు తన వాళ్ళను ఒంటరిగా వదలలేక, వాళ్ళ వెనకాలే దిగాడు."],
+    [91.58, 95.21, "పావురాలు గింజలు ముట్టుకున్నాయో లేదో, వేటగాడు తాడు లాగాడు."],
+    [95.71, 97.6, "వల పావురాలన్నిటి మీదా పడింది!"],
+    [97.6, 99.88, "అవి భయంతో రెక్కలు కొట్టుకున్నాయి."],
+    [100.43, 102.68, "కొట్టుకున్న కొద్దీ వల ఇంకా బిగుసుకుంది."],
+    [103.09, 106.92, "పొద వెనకాల నుంచి వేటగాడు కర్ర పట్టుకుని సంతోషంగా బయటకు వచ్చాడు."],
+    [107.93, 118.49, "చిత్రగ్రీవుడు గట్టిగా అన్నాడు: \"భయపడకండి! విడివిడిగా కొట్టుకుంటే మనం ఎవ్వరం బతకం. అందరం ఒక్కసారే ఎగురుదాం. వలతో సహా! ఒకటి, రెండు, మూడు!\""],
+    [119.11, 122.8, "పావురాలన్నీ ఒకేసారి రెక్కలు విప్పి, ఒక్కసారిగా పైకి ఎగిరాయి."],
+    [123.8, 125.42, "వల గాల్లోకి లేచింది!"],
+    [125.93, 127.56, "వేటగాడు నోరెళ్ళబెట్టాడు."],
+    [128.2, 132.41, "కింద పరుగెత్తుతూ అరిచాడు: \"అయ్యో, నా వల! నా వల!\""],
+    [133.08, 135.87, "కొండలు దాటి, వాగులు దాటి పరుగెత్తాడు."],
+    [136.3, 139.25, "కానీ పావురాలు ఇంకా ఇంకా పైకి ఎగిరాయి."],
+    [139.84, 143.28, "చివరికి వేటగాడు అలిసిపోయి, నేల మీద కూలబడ్డాడు."],
+    [144.29, 146.57, "పావురాలు ఒక చింతచెట్టు దగ్గర దిగాయి."],
+    [147.2, 150.18, "ఆ చెట్టు మొదట్లో ఒక చిన్న కన్నం ఉంది."],
+    [150.97, 154.93, "చిత్రగ్రీవుడు పిలిచాడు: \"హిరణ్యకా, మిత్రమా! బయటికి రా!\""],
+    [155.47, 158.26, "కన్నంలోంచి ఒక చిన్న ఎలుక తొంగి చూసింది."],
+    [158.8, 162.05, "అది హిరణ్యకుడు, చిత్రగ్రీవుడి పాత స్నేహితుడు."],
+    [162.91, 166.9, "\"అయ్యో, చిత్రగ్రీవా! ఇదేం గతి? ఉండు, ఇప్పుడే వస్తాను!\""],
+    [167.91, 171, "హిరణ్యకుడు ముందు రాజు చుట్టూ ఉన్న తాళ్ళను కొరకబోయాడు."],
+    [171.63, 177.34, "చిత్రగ్రీవుడు ఆపాడు: \"వద్దు, మిత్రమా. ముందు నా వాళ్ళ తాళ్ళు కొరుకు. నావి చివర.\""],
+    [177.78, 179.13, "హిరణ్యకుడు మురిసిపోయాడు."],
+    [179.63, 180.95, "\"నువ్వే నిజమైన రాజువి!\""],
+    [181.43, 184.34, "తన పదునైన పళ్ళతో టకటకా తాళ్ళన్నీ కొరికేశాడు."],
+    [185.02, 186.71, "పావురాలన్నీ స్వేచ్ఛగా ఎగిరాయి."],
+    [187.71, 189.66, "దీపం వెలిగే వేళకు కథ ముగిసింది."],
+    [190.39, 193.87, "చిన్న రాకుమారుడు లేచి నిలబడి గుండె మీద చెయ్యి వేసుకున్నాడు."],
+    [194.58, 197.38, "\"గురువుగారూ, ఇక మేం ముగ్గురం ఎప్పుడూ కలిసే ఉంటాం!\""],
+    [197.96, 199.81, "విష్ణుశర్మ ముచ్చటగా నవ్వాడు."],
+    [200.17, 202.23, "\"అదే ఈ కథలో నీతి, నాయనా.\""],
+    [202.88, 205.31, "కలిసి ఉంటే ఎంత పెద్ద కష్టమైనా దాటగలం."],
+    [205.8, 208.46, "ఆపదలో ఆదుకునేవాడే నిజమైన స్నేహితుడు."]
+  ]
+}

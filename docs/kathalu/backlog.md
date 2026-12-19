@@ -53,7 +53,7 @@ original.
 | 15 | Panchatantra | **The crane and the crab** (Book 1): the crane who "rescued" the fish | clever, animals | 3 min · 8, 2 reused | 2 | £0.60 | #306 |
 | 16 | Tenali | **The cat that wouldn't drink milk**: the King gives every house a cat and a cow | clever, animals | 3 min · 8 | 1: the cat | £0.55 | #315 |
 | 17 | Village | **The ghost at the ferry**: a lantern on the river at night, and a brave boatman's daughter | spooky, kind | 3 min · 8 | 2 | £0.65 | #317 |
-| 18 | Panchatantra | **The dove king and the hunter's net** (Book 2): the doves fly off together, net and all | together, animals | 4 min · 10, 2 reused | 2 | £0.75 | |
+| 18 | Panchatantra | **The dove king and the hunter's net** (Book 2): the doves fly off together, net and all | together, animals | 4 min · 10, 2 reused | 2 | £0.75 | #318 |
 | 19 | Tenali | **The guard's share**: Tenali asks for his reward in lashes, and gives the greedy guard half | clever | 3 min · 8 | 1: the guard | £0.55 | |
 | 20 | Village | **The greedy landlord's well**: a landlord who sells a well but not the water in it | clever, fields | 3 min · 8 | 2 | £0.65 | |
 | 21 | Panchatantra | **Four friends** (Book 2): a crow, a mouse, a tortoise and a deer save each other | friends, animals | 4 min · 10, 2 reused | 3 | £0.80 | |
