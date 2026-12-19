@@ -41,7 +41,8 @@
       "alt": "At dawn, Veerayya taps a tiny hole in the bottom of the pot while three village children point and laugh",
       "t": 33.78,
       "fx": "sun",
-      "cam": [1.05, 0, 0, 1.25, 6, -4],
+      "cam": [1.04, 0, 0, 1.1, 0, 3],
+      "move": [49.72, 1.32, 0, 13],
       "te": "తెల్లవారుజామున, ఆ కుండ అడుగున ఒక చిన్న చిల్లు పెట్టాడు. \"అదేంటి వీరయ్య తాతా, చిల్లు కుండ ఎందుకు?\" అని పిల్లలు పకపకా నవ్వారు. వీరయ్య చిరునవ్వు నవ్వి, \"చూస్తూ ఉండండి,\" అన్నాడు.",
       "en": "At dawn he made a tiny hole in the bottom of the pot. \"What's this, Veerayya Tata, a pot with a hole?\" laughed the children. Veerayya just smiled: \"Wait and see.\""
     },
@@ -60,6 +61,7 @@
       "t": 73.02,
       "fx": "sparkle",
       "cam": [1.04, 0, 0, 1.2, -6, -4],
+      "cut": "black",
       "te": "వారం గడిచింది. ఊరి పొలాల్లో మొక్కలు వాడిపోయి తలలు వాల్చాయి. కానీ వీరయ్య మడిలో మాత్రం ఆకులు పచ్చగా నిగనిగలాడుతున్నాయి. పిల్లలు పరుగు పరుగున వెళ్లి, ఊరందరినీ పిలుచుకొచ్చారు.",
       "en": "A week went by. In the village fields the plants wilted and hung their heads, but in Veerayya's patch the leaves shone green. The children ran to bring the whole village."
     },

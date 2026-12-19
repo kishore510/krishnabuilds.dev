@@ -82,6 +82,8 @@ const shell = read(`${APP_DIR}src/page.html`);
 const styles = [fontCss, read(require.resolve("@krishnabuilds/tokens/tokens.css")), read(`${APP_DIR}src/kathalu.css`)].join("\n");
 const prepaint = read(`${APP_DIR}src/prepaint.js`).trim();
 const player = read(`${APP_DIR}src/player.js`);
+const motion = read(`${APP_DIR}src/motion.js`);
+const fxJs = read(`${APP_DIR}src/fx.js`);
 const home = read(`${APP_DIR}src/home.js`);
 const allJs = read(`${APP_DIR}src/all.js`);
 const listens = read(`${APP_DIR}src/listens.js`);
@@ -202,7 +204,7 @@ for (const { story, dir } of stories) {
   const rows = story.scenes
     .map((s, i) => `<div class="k-row"><img src="img/${s.img}" alt="Play scene ${i + 1}" data-i="${i}" loading="lazy" tabindex="0"><div class="k-say"><p class="te" lang="te">${esc(s.te)}</p><p class="lat" lang="te-Latn">${esc(lat(s.te))}</p></div><p class="en">${esc(s.en)}</p></div>`)
     .join("\n");
-  const data = { id: story.id, title: story.title, titleEn: story.titleEn, after: playOrder(story, all).map((s) => ({ id: s.id, title: s.title })), scenes: story.scenes.map(({ t, fx, cam, en }) => ({ t, fx, cam, en })), cues: story.cues, lat: story.cues.map((c) => lat(c[2])), lightning: story.lightning ?? [], moral: story.moral, narration: story.narration };
+  const data = { id: story.id, title: story.title, titleEn: story.titleEn, after: playOrder(story, all).map((s) => ({ id: s.id, title: s.title })), scenes: story.scenes.map(({ t, fx, cam, en, cut, move }) => ({ t, fx, cam, en, ...(cut ? { cut } : {}), ...(move ? { move } : {}) })), cues: story.cues, lat: story.cues.map((c) => lat(c[2])), lightning: story.lightning ?? [], moral: story.moral, narration: story.narration };
   const title = `${story.title} · ${story.titleEn}`;
   writeFileSync(
     `${out}index.html`,
@@ -275,6 +277,8 @@ ${footer(story.narration.credit, REMEMBERS)}
 <audio id="k-audio" src="${story.narration.file}" preload="metadata"></audio>
 <script>
 ${listens}
+${motion}
+${fxJs}
 ${player}
 </script>`,
     }),

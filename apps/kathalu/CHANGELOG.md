@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.26.0 (2026-12-19): softer changes between pictures, and the weather on YouTube
+
+- Pictures now crossfade into each other over about half a second, on the story's clock, so jumping or pausing mid-change stays in step. Where a story jumps in time or place, it fades through black instead: The Leaky Pot does this at "A week went by".
+- The camera can follow the words: a scene can hold wide, then push gently towards whoever speaks as their line starts. The Leaky Pot moves in on Veerayya Tata as he says "Wait and see".
+- The weather on the YouTube videos is now the site's own: the rain, fireflies, lamp glow, dust, sparkles, petals, kite and lightning are drawn by the same code, frame by frame, and fade with their pictures. The videos have the same crossfades and camera too.
+- With reduced motion, the pictures change with a plain cut, as before, and nothing else moves.
+- Behind the scenes: the camera and fades live in `src/motion.js` and the weather in `src/fx.js`, shared by the page and the video tool; a draft scene can say `cut: black` and `move: <who> scale x y`, and `pnpm story stage <id>` restages a story without recording it again.
+
 ## 0.25.0 (2026-12-19): most popular first
 
 - All stories can be sorted "Most popular": the most-listened stories first, from the listen counts the cards already show (newest first among stories with the same count). It is offered once the counts have loaded, so it never shows an empty ranking.

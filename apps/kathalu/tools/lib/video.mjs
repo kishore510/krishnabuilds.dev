@@ -3,29 +3,60 @@
 // picture with its camera, the captions in Telugu with English letters under
 // them, and the narration. Two cuts: the whole story at 1920x1080 for
 // YouTube, and a vertical one under a minute for Shorts, with the picture in
-// a turmeric frame on the vermilion page. The weather effects are left out.
-// This module only writes text (the subtitles and the ffmpeg filter graph);
-// tools/story.mjs runs ffmpeg.
+// a turmeric frame on the vermilion page. The fades between scenes and the
+// camera follow src/motion.js, as the page does; the weather is drawn by the
+// page's own src/fx.js in headless Chromium (tools/lib/overlay.mjs) and laid
+// over the pictures. This module only writes text (the subtitles and the
+// ffmpeg filter graph); tools/story.mjs runs ffmpeg.
+
+import { readFileSync } from "node:fs";
+import { runInNewContext } from "node:vm";
 
 export const FPS = 30;
+
+/**
+ * The page's motion numbers and functions (src/motion.js), run here so the
+ * video's fades and lightning follow the same ones.
+ * @type {{ FADE: { cross: number, out: number, in: number }, FLASH: { d: number, at: number[] }, outFor: (S: { t: number }[], i: number) => number, look: (S: { t: number, cut?: string }[], t: number) => { i: number, op: number, prev: number, fx: number }, camAt: (s: { t: number, cam: number[], move?: number[] }, end: number, t: number) => number[], flashAt: (bolts: number[], t: number) => number }}
+ */
+export const MOTION = (() => {
+  /** @type {{ window: Record<string, any> }} */
+  const ctx = { window: {} };
+  runInNewContext(readFileSync(new URL("../../src/motion.js", import.meta.url), "utf8"), ctx);
+  return ctx.window.kathaluMotion;
+})();
 const RED = "0xb8231a";
 const GOLD = "0xf3b52f";
 export const SITE = "kathalu.krishnabuilds.dev";
 
 /**
- * The camera of one scene as zoompan expressions, to match the player: an
- * eased move from [scale, x%, y%] to the next, the shift clamped so no edge
- * shows. `on` is the frame within the scene.
- * @param {number[]} cam @param {number} frames
+ * The camera of one scene as zoompan expressions, to match the player
+ * (camAt in src/motion.js): an eased move from [scale, x%, y%] to the next,
+ * the shift clamped so no edge shows; with `move`, a second move from frame
+ * `at` to the scene's end. `on` is the frame within the scene; past the end
+ * (while the next scene crossfades in) the camera holds.
+ * @param {number[]} cam @param {number} frames @param {{ at: number, to: number[] }} [move]
  */
-export function camExpr(cam, frames) {
+export function camExpr(cam, frames, move) {
   const [z0, x0, y0, z1, x1, y1] = cam;
-  const k = `(on/${Math.max(1, frames - 1)})`;
-  const ease = `if(lt(${k},0.5),2*${k}*${k},1-pow(2-2*${k},2)/2)`;
-  const z = `(${z0}+${z1 - z0}*${ease})`;
+  const ease = (/** @type {string} */ k) => `if(lt(${k},0.5),2*${k}*${k},1-pow(2-2*${k},2)/2)`;
+  const k1 = `min(1,on/${Math.max(1, move ? move.at : frames - 1)})`;
+  const lerp = (/** @type {number} */ a, /** @type {number} */ b, /** @type {string} */ e) => `(${a}+${b - a}*${e})`;
+  const e1 = ease(k1);
+  let z = lerp(z0, z1, e1);
+  let rx = lerp(x0, x1, e1);
+  let ry = lerp(y0, y1, e1);
+  if (move) {
+    const [z2, x2, y2] = move.to;
+    const e2 = ease(`min(1,max(0,(on-${move.at})/${Math.max(1, frames - 1 - move.at)}))`);
+    const two = (/** @type {string} */ a, /** @type {string} */ b) => `if(lt(on,${move.at}),${a},${b})`;
+    z = two(z, lerp(z1, z2, e2));
+    rx = two(rx, lerp(x1, x2, e2));
+    ry = two(ry, lerp(y1, y2, e2));
+  }
   const m = `((zoom-1)*50)`;
-  const sx = `max(-${m},min(${m},${x0}+${x1 - x0}*${ease}))`;
-  const sy = `max(-${m},min(${m},${y0}+${y1 - y0}*${ease}))`;
+  const sx = `max(-${m},min(${m},${rx}))`;
+  const sy = `max(-${m},min(${m},${ry}))`;
   // translate(x%) scale(z) about the centre: the window's centre sits x%/z
   // of the width from the picture's centre, the other way.
   return {
@@ -127,30 +158,57 @@ export function buildAss(s, cut) {
 
 /**
  * The ffmpeg filter graph for one cut. Inputs 0..n-1 are the scenes'
- * pictures, input n the narration.
- * @param {{ scenes: { cam: number[], t: number }[], end: number, ass: string, fonts: string, fadeAt?: number }} s
+ * pictures, input n the narration, and input n+1, with `overlay`, the
+ * weather (a video with see-through pixels, 1920x1080, from the story's
+ * start). Each scene crossfades in over the last, or with `cut: "black"`
+ * the last fades to black and it fades in from black, as on the page.
+ * @param {{ scenes: { cam: number[], t: number, cut?: string, move?: number[] }[], end: number, ass: string, fonts: string, fadeAt?: number, overlay?: boolean }} s
  * @param {"wide" | "short"} cut
  */
 export function filterGraph(s, cut) {
+  const S = s.scenes;
   const frames = sceneFrames(
-    s.scenes.map((x) => x.t),
+    S.map((x) => x.t),
     s.end,
   );
   const size = cut === "wide" ? "1920x1080" : "1032x576";
-  const parts = s.scenes.map((scene, i) => {
-    const e = camExpr(scene.cam, frames[i]);
+  const { FADE } = MOTION;
+  const cross = Math.round(FADE.cross * FPS);
+  const starts = frames.map((_, i) => frames.slice(0, i).reduce((a, b) => a + b, 0));
+  const parts = S.map((scene, i) => {
+    const next = S[i + 1];
+    // A scene that crossfades into the next runs on under it, holding still.
+    const d = frames[i] + (next && next.cut !== "black" ? cross : 0);
+    const move = scene.move ? { at: Math.round((scene.move[0] - scene.t) * FPS), to: scene.move.slice(1) } : undefined;
+    const e = camExpr(scene.cam, frames[i], move);
+    let fades = "";
+    if (i > 0 && scene.cut === "black") fades += `,fade=t=in:st=0:d=${FADE.in}`;
+    if (next && next.cut === "black") {
+      const o = Math.round(MOTION.outFor(S, i + 1) * FPS);
+      fades += `,fade=t=out:st=${(frames[i] - o) / FPS}:d=${o / FPS}`;
+    }
     // Zooming from a large copy keeps the slow camera from stepping.
-    return `[${i}:v]scale=5504:3072,setsar=1,zoompan=z='${e.z}':x='${e.x}':y='${e.y}':d=${frames[i]}:s=${size}:fps=${FPS}[v${i}]`;
+    return `[${i}:v]scale=5504:3072,setsar=1,zoompan=z='${e.z}':x='${e.x}':y='${e.y}':d=${d}:s=${size}:fps=${FPS},settb=1/${FPS}${fades}[v${i}]`;
   });
-  const n = s.scenes.length;
-  const joined = `${s.scenes.map((_, i) => `[v${i}]`).join("")}concat=n=${n}:v=1:a=0`;
-  const frame = cut === "wide" ? "" : `,pad=1056:600:12:12:color=${GOLD},pad=1080:1920:12:440:color=${RED}`;
+  // Joined one by one: a crossfade from the next scene's start, or straight
+  // on after a fade to black.
+  const joins = [];
+  let acc = "v0";
+  for (let i = 1; i < S.length; i++) {
+    const to = `j${i}`;
+    joins.push(S[i].cut === "black" ? `[${acc}][v${i}]concat=n=2:v=1:a=0,settb=1/${FPS}[${to}]` : `[${acc}][v${i}]xfade=transition=fade:duration=${cross / FPS}:offset=${starts[i] / FPS}[${to}]`);
+    acc = to;
+  }
+  const n = S.length;
+  const weather = s.overlay ? [`[${n + 1}:v]${cut === "wide" ? "" : `scale=${size.replace("x", ":")},`}format=rgba[fx]`, `[${acc}][fx]overlay=0:0:eof_action=pass[pic]`] : [];
+  const pic = s.overlay ? "[pic]" : `[${acc}]`;
+  const frame = cut === "wide" ? "" : `pad=1056:600:12:12:color=${GOLD},pad=1080:1920:12:440:color=${RED},`;
   const ass = s.ass.replace(/[\\':]/g, (c) => `\\${c}`);
   const fonts = s.fonts.replace(/[\\':]/g, (c) => `\\${c}`);
-  const video = `${joined}${frame},ass='${ass}':fontsdir='${fonts}':shaping=complex,format=yuv420p[vout]`;
+  const video = `${pic}${frame}ass='${ass}':fontsdir='${fonts}':shaping=complex,format=yuv420p[vout]`;
   const fade = s.fadeAt !== undefined ? `,afade=t=out:st=${s.fadeAt}:d=1.2` : "";
   const audio = `[${n}:a]apad${fade},atrim=0:${s.end}[aout]`;
-  return [...parts, video, audio].join(";\n");
+  return [...parts, ...joins, ...weather, video, audio].join(";\n");
 }
 
 /** Where the short cut ends: after the last sentence that is done by `max` seconds. @param {[number, number, string][]} cues @param {number} [max] */

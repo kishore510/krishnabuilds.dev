@@ -4,10 +4,10 @@ import { describe, expect, it } from "vitest";
 
 import { APP_DIR } from "../scripts/story.mjs";
 import { latinFor } from "../scripts/translit.mjs";
-import { castFor, draftProblems, hasVoices, speechTagWarnings, NARRATOR, parseDraft, splitSpeakers, teluguHash, template } from "../tools/lib/draft.mjs";
+import { castFor, draftProblems, hasVoices, moveStart, staging, speechTagWarnings, NARRATOR, parseDraft, splitSpeakers, teluguHash, template } from "../tools/lib/draft.mjs";
 import { capPieces, compareCues, piecesFromSilences, sentences, timeStory, unLatin } from "../tools/lib/timing.mjs";
 import { budgetPence, clipPlan, finishGraph, hasSpeech, motionPrompt, pence, pounds, sceneGraph, TOKENS_PER_CLIP } from "../tools/lib/animation.mjs";
-import { assTime, buildAss, buildCoverAss, buildSrt, camExpr, CHANNEL, coverGraph, coverLayout, coverOverlaySvg, filterGraph, sceneFrames, shortCut } from "../tools/lib/video.mjs";
+import { assTime, buildAss, buildCoverAss, buildSrt, camExpr, CHANNEL, coverGraph, coverLayout, coverOverlaySvg, filterGraph, MOTION, sceneFrames, shortCut } from "../tools/lib/video.mjs";
 
 const read = (path) => readFileSync(`${APP_DIR}${path}`, "utf8");
 const story = JSON.parse(read("stories/chillu-kunda/story.json"));
@@ -23,6 +23,27 @@ describe("draft.md", () => {
     expect(draft.scenes.map((s) => s.te)).toEqual(story.scenes.map((s) => s.te));
     expect(draft.scenes.map((s) => s.cam)).toEqual(story.scenes.map((s) => s.cam));
     expect(draft.characters.map((c) => c.id)).toEqual(["veerayya", "erramatti-children"]);
+  });
+
+  it("reads a scene's cut and second move, and finds when the move starts", () => {
+    expect(draft.scenes[4].cut).toBe("black");
+    expect(draft.scenes[2].move).toEqual({ from: "veerayya", to: [1.32, 0, 13] });
+    const cues = story.cues.filter((c) => c[0] >= story.scenes[2].t && c[0] < story.scenes[3].t);
+    // "చూస్తూ ఉండండి" starts about halfway into its sentence, at 50.04 s in the recording.
+    const at = moveStart(draft.scenes[2], cues);
+    expect(at).toBeGreaterThan(49.4);
+    expect(at).toBeLessThan(50.1);
+    expect(moveStart({ ...draft.scenes[2], move: { from: "2", to: [1.2, 0, 0] } }, cues)).toBe(cues[1][0]);
+    const staged = staging(draft, story.scenes.map((s) => s.t), story.cues, story.narration.seconds);
+    expect(staged.map((s) => s.cut ?? "")).toEqual(story.scenes.map((s) => s.cut ?? ""));
+    expect(staged[2].move).toEqual(story.scenes[2].move);
+  });
+
+  it("catches a move by someone with no line in the scene, and a cut that isn't black", () => {
+    const text = read("stories/chillu-kunda/draft.md").replace("move: veerayya", "move: villagers").replace("cut: black", "cut: wipe");
+    const found = draftProblems(parseDraft(text)).join("\n");
+    expect(found).toMatch(/scene 3: move starts at "villagers"/);
+    expect(found).toMatch(/scene 5: cut is "black"/);
   });
 
   it("a new draft's template reads back with no problems", () => {
@@ -231,9 +252,81 @@ describe("video", () => {
     expect(shortCut(story.cues)).toBeLessThanOrEqual(54);
     expect(story.cues.some((c) => c[1] === shortCut(story.cues))).toBe(true);
     const g = filterGraph({ scenes: story.scenes.slice(0, 2), end: 30, ass: "/w/x.ass", fonts: "/w/f/", fadeAt: 27 }, "short");
-    expect(g).toMatch(/concat=n=2/);
+    expect(g).toMatch(/xfade=transition=fade/);
     expect(g).toMatch(/pad=1080:1920/);
     expect(g).toMatch(/afade=t=out:st=27/);
+  });
+});
+
+describe("motion: the fades and the camera (src/motion.js)", () => {
+  const S = [
+    { t: 0, cam: [1, 0, 0, 1, 0, 0] },
+    { t: 10, cam: [1, 0, 0, 1.2, 5, 0] },
+    { t: 20, cam: [1, 0, 0, 1, 0, 0], cut: "black" },
+  ];
+
+  it("crossfades into a scene over the last, and fades through black where marked", () => {
+    expect(MOTION.look(S, 5)).toEqual({ i: 0, op: 1, prev: -1, fx: 1 });
+    // Halfway through the crossfade into scene 2: scene 1 under it.
+    const mid = MOTION.look(S, 10 + MOTION.FADE.cross / 2);
+    expect([mid.i, mid.prev]).toEqual([1, 0]);
+    expect(mid.op).toBeCloseTo(0.5);
+    expect(mid.fx).toBeCloseTo(0.5);
+    // Fading out to black before scene 3, then in from black, with nothing under it.
+    const out = MOTION.look(S, 20 - MOTION.FADE.out / 2);
+    expect(out.i).toBe(1);
+    expect(out.op).toBeCloseTo(0.5);
+    expect(out.prev).toBe(-1);
+    expect(MOTION.look(S, 20).op).toBe(0);
+    expect(MOTION.look(S, 20 + MOTION.FADE.in)).toEqual({ i: 2, op: 1, prev: -1, fx: 1 });
+  });
+
+  it("flashes the lightning and stops", () => {
+    expect(MOTION.flashAt([4], 3.9)).toBe(0);
+    expect(MOTION.flashAt([4], 4.4)).toBeCloseTo(0.6);
+    expect(MOTION.flashAt([4], 4)).toBeCloseTo(0.85);
+    expect(MOTION.flashAt([4], 4.59)).toBeCloseTo(0.05, 1);
+    expect(MOTION.flashAt([4], 4 + MOTION.FLASH.d)).toBeCloseTo(0);
+    expect(MOTION.flashAt([4], 4.7)).toBe(0);
+  });
+
+  it("moves the camera a second time from a line's start, in the video as on the page", () => {
+    const run = (expr, vars) => Function(...Object.keys(vars), "iff", "lt", "max", "min", "pow", `return ${expr.replace(/\bif\(/g, "iff(")}`)(...Object.values(vars), (c, a, b) => (c ? a : b), (a, b) => a < b, Math.max, Math.min, Math.pow);
+    const scene = { t: 10, cam: [1.04, 0, 0, 1.1, 0, 3], move: [16, 1.32, 0, 13] };
+    const end = 20;
+    // Held until the move, then pushed in to its end.
+    expect(MOTION.camAt(scene, end, 16)).toEqual([1.1, 0, 3]);
+    expect(MOTION.camAt(scene, end, 20)[0]).toBeCloseTo(1.32);
+    expect(MOTION.camAt(scene, end, 20)[2]).toBeCloseTo(13);
+    const frames = 300;
+    const e = camExpr(scene.cam, frames, { at: 180, to: [1.32, 0, 13] });
+    for (const t of [10, 12, 15.9, 16, 17, 18.5, 19.95]) {
+      const on = Math.round((t - 10) * 30);
+      // The video's frame on, against the page's time t at the same moment.
+      const [sc, , y] = MOTION.camAt(scene, end, 10 + (on <= 180 ? (on / 180) * 6 : 6 + ((on - 180) / 119) * 4));
+      const zoom = run(e.z, { on });
+      expect(zoom).toBeCloseTo(sc, 3);
+      // y as a share of the picture, back from zoompan's window position.
+      const ih = 1000;
+      const win = run(e.y, { on, zoom, ih });
+      expect(((ih / 2 - ih / (2 * zoom) - win) * 100 * zoom) / ih).toBeCloseTo(y, 2);
+    }
+  });
+
+  it("writes the fades and the weather into the graph", () => {
+    const scenes = [
+      { t: 0, cam: [1, 0, 0, 1, 0, 0] },
+      { t: 10, cam: [1, 0, 0, 1, 0, 0] },
+      { t: 20, cam: [1, 0, 0, 1, 0, 0], cut: "black" },
+    ];
+    const g = filterGraph({ scenes, end: 30, ass: "/w/x.ass", fonts: "/w/f/", overlay: true }, "wide");
+    // Scene 1 runs on under scene 2 for the crossfade; scene 2 fades out to black.
+    expect(g).toMatch(/\[0:v\][^;]*d=318:/);
+    expect(g).toMatch(/\[1:v\][^;]*d=300:[^;]*fade=t=out:st=9.5:d=0.5\[v1\]/);
+    expect(g).toMatch(/\[2:v\][^;]*fade=t=in:st=0:d=0.7\[v2\]/);
+    expect(g).toMatch(/\[v0\]\[v1\]xfade=transition=fade:duration=0.6:offset=10\[j1\]/);
+    expect(g).toMatch(/\[j1\]\[v2\]concat=n=2/);
+    expect(g).toMatch(/\[4:v\]format=rgba\[fx\];\n\[j2\]\[fx\]overlay/);
   });
 });
 

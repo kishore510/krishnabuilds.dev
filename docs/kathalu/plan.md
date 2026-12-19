@@ -175,10 +175,11 @@ principles above (one phase per session, merged and released), but **they
 don't hold up new stories**: the backlog goes on alongside them, and a story
 made between phases simply gets what has landed so far.
 
-Where things stand: the site's player moves each picture with its camera
-(`cam`) and draws a weather layer over it (`fx`, in `src/player.js`). The
-YouTube video (`tools/lib/video.mjs`) has the camera only, with hard cuts
-between scenes; the weather layer isn't in it.
+Where things stood before V1: the site's player moved each picture with its
+camera (`cam`) and drew a weather layer over it (`fx`, in `src/player.js`).
+The YouTube video (`tools/lib/video.mjs`) had the camera only, with hard
+cuts between scenes; the weather layer wasn't in it. V1 (0.26.0) closed
+that gap: see "Notes for the next phase".
 
 **Rules for every V phase:**
 
@@ -196,7 +197,7 @@ between scenes; the weather layer isn't in it.
 - **The owner judges by eye.** Each phase remakes one existing story's video
   as the proof, and the owner watches it before merging.
 
-### Phase V1: the video catches up, and the camera follows the words
+### Phase V1: the video catches up, and the camera follows the words (done)
 
 - **Weather in the video.** Draw the player's own `fx` layer frame by frame
   in headless Chromium (pre-installed in the cloud container) and lay it
@@ -367,9 +368,28 @@ the URL to try.
 
 ## Notes for the next phase
 
-- **Next: Phase V1** (see "Visuals"). The visuals phases run alongside the
+- **Next: Phase V2** (see "Visuals"). The visuals phases run alongside the
   story backlog and don't hold it up; "Do the next phase of Kathalu" takes
   the first V phase with no row in Progress.
+- **From Phase V1** (0.26.0): the camera, fades and lightning are pure
+  functions in `src/motion.js`, and the weather is `kathaluFx(rand)` in
+  `src/fx.js`; both are inlined before the player and run by the video tool
+  too (`MOTION` in `tools/lib/video.mjs` runs `motion.js` in `node:vm`;
+  `tools/lib/overlay.mjs` draws `fx.js` in headless Chromium and pipes PNGs
+  to ffmpeg as a see-through FFV1 video, cached as `weather-<hash>.mkv`). It
+  was fast enough (about 1.3 times the story's length), so the ffmpeg
+  fallback wasn't needed. **V2's moving areas and light layers belong in
+  the same two places**: draw them in `fx.js` (or a sibling inlined the same
+  way) from data in the scene, so the overlay renderer picks them up with
+  nothing else to do, and add their scene fields to `overlayKey` so the
+  cache redraws. Draft keys go in `SCENE_KEYS` in `tools/lib/draft.mjs` and
+  reach `story.json` through `staging()`, which `assemble` and `pnpm story
+  stage <id>` both use; check them in `problems()` in `scripts/story.mjs`
+  and pass them to the page in `data.scenes` in `scripts/build.mjs`. The
+  overlay draws at 960x540 CSS pixels, so sizes in `fx.js` are page
+  pixels. Chillu Kunda is V1's proof (scene 3 `move`, scene 5 `cut:
+  black`); story 17's ghost at the ferry is the natural V2 proof once it
+  exists, else Chintachettu Deyyam (spooky shelf).
 - **Phases 1 to 6 are done.** Phase 1b (0.24.0) added `/all/` and
   `/search.json` (`scripts/search.mjs`, `src/all.js`, `test/search.test.js`):
   a new story is in both with nothing to do. Search folds spellings
@@ -437,3 +457,4 @@ the URL to try.
 | 5: multi-voice narration | 2026-12-16 | #279 | 0.11.0 | https://kathalu.krishnabuilds.dev/chillu-kunda/ |
 | 1b: find any story | 2026-12-19 | #308 | 0.24.0 | https://kathalu.krishnabuilds.dev/all/ |
 | Plan: visuals phases V1–V3 | 2026-12-19 | #310 | (none) | (no build) |
+| V1: weather in the video, crossfades, camera on the words | 2026-12-19 | #311 | 0.26.0 | https://kathalu.krishnabuilds.dev/chillu-kunda/ |

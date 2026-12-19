@@ -25,6 +25,8 @@ characters/<who>.jpg, .json kept character sheets and looks, for characters who 
 series/<id>.json            a series: Telugu and English names and a one-line blurb
 src/page.html               the shell every page is rendered into
 src/player.js               the story player (inlined)
+src/motion.js               the camera, fades and lightning on the story's clock (inlined; the video tool runs it too)
+src/fx.js                   the weather drawn over the pictures (inlined; the video tool draws it in headless Chromium)
 src/home.js                 the home page's "Carry on" link (inlined)
 src/all.js                  the All stories page's search, sort and filters (inlined, after fold and pick)
 src/listens.js              listen counts on cards and story pages, and counting a play (inlined)
@@ -38,17 +40,18 @@ scripts/site.mjs            the owner's settings: WhatsApp channel, contact (emp
 scripts/feed.mjs            the podcast feed, feed.xml; test/feed.test.js
 scripts/build.mjs           the build: story, home, All stories, theme, series, About and Privacy pages, card, preview (og.jpg) and lock-screen pictures, the feed and its cover, fonts, 404, sitemap, SEO tags
 public/                     favicon and og.jpg (the site's link preview; each story gets its own from s1.jpg)
-tools/story.mjs             the story pipeline (pnpm story …), not part of the build; tools/lib/ (animation.mjs: the optional animated cut; youtube.mjs: the upload, test/youtube.test.js), test/pipeline.test.js
+tools/story.mjs             the story pipeline (pnpm story …), not part of the build; tools/lib/ (video.mjs: the video's ffmpeg graph; overlay.mjs: the weather for the video; animation.mjs: the optional animated cut; youtube.mjs: the upload, test/youtube.test.js), test/pipeline.test.js
 ```
 
 ## How a story plays
 
 - **One recording, one clock.** Everything follows `audio.currentTime`: which picture shows, where the camera is, the weather, the caption and the progress bar. Pausing and jumping need no timers.
-- **Scenes.** Each has a start time `t` (the first is 0), a picture, an effect `fx` (one of `EFFECTS` in `scripts/story.mjs`) and a camera `cam`: `[scale, x%, y%, scale, x%, y%]`, from the start of the scene to its end, eased. Scales are 1 or more; the player clamps the shift so no edge shows.
+- **Scenes.** Each has a start time `t` (the first is 0), a picture, an effect `fx` (one of `EFFECTS` in `scripts/story.mjs`) and a camera `cam`: `[scale, x%, y%, scale, x%, y%]`, from the start of the scene to its end, eased. Scales are 1 or more; the player clamps the shift so no edge shows. Optionally `move: [at, scale, x%, y%]`, a second camera move from a line's start (`at`, seconds) to the scene's end, and `cut: "black"`, a fade through black into the scene where the story jumps in time or place; otherwise scenes crossfade. The numbers are in `src/motion.js`, which the video follows too (see "Staging" in `docs/kathalu/making-a-story.md`).
+- **The site and the video match.** The YouTube video draws the same weather (`src/fx.js` in headless Chromium), fades and camera. An effect added to one goes in the other, or in neither.
 - **Captions** are `[start, end, text]` in seconds, one sentence each, from the recording: cut at its pauses and each piece transcribed (Sarvam `saarika`, at most 30 s a request), or a forced alignment where one is to hand. Audio tags such as `[whispering]` are left out.
 - **Words**: the caption and the story text below are in Telugu (the default), Telugu with English letters under it, or English, as chosen with the buttons under the player. The choice is a class on `<html>` (`k-w-te`, `k-w-both`, `k-w-en`) that the styles follow, so it outlasts a "Then another" swap. The English letters are made at build time (`scripts/translit.mjs`): the cues' go in the page data as `lat`, the scenes' in the story text.
 - **Lightning** flashes at the times in `lightning`.
-- **Reduced motion** turns off the camera and the weather; the pictures still change.
+- **Reduced motion** turns off the camera, the fades and the weather; the pictures still change, with a cut.
 
 ## Bedtime
 
@@ -60,7 +63,7 @@ tools/story.mjs             the story pipeline (pnpm story …), not part of the
 
 ## Making a story
 
-With the pipeline: `pnpm story new|check|approve|paint|keep|record|time|make|assemble|video <id>` (`make` is paint, record and time in one go) and `youtube <id>` (shows what would go to YouTube, then uploads it private only with the confirm code the owner said yes to) (and, only when the owner asks, the costly `animate <id> --go --budget=<pounds>` for an animated YouTube cut: about £8.60 a story, never past the owner's budget), from a `draft.md` in a work folder outside the repo (`$KATHALU_WORK`, default `~/kathalu-work`). The steps, the draft format and what each one costs are in `docs/kathalu/making-a-story.md`; a session can be told "Make the next Kathalu story" (the `kathalu-story` skill), which takes the next row of `docs/kathalu/backlog.md`, one story per session. The rules that hold whatever the tools do:
+With the pipeline: `pnpm story new|check|approve|paint|keep|record|time|make|assemble|stage|video <id>` (`make` is paint, record and time in one go) and `youtube <id>` (shows what would go to YouTube, then uploads it private only with the confirm code the owner said yes to) (and, only when the owner asks, the costly `animate <id> --go --budget=<pounds>` for an animated YouTube cut: about £8.60 a story, never past the owner's budget), from a `draft.md` in a work folder outside the repo (`$KATHALU_WORK`, default `~/kathalu-work`). The steps, the draft format and what each one costs are in `docs/kathalu/making-a-story.md`; a session can be told "Make the next Kathalu story" (the `kathalu-story` skill), which takes the next row of `docs/kathalu/backlog.md`, one story per session. The rules that hold whatever the tools do:
 
 - **The stories.** An original village tale, or a classic (Panchatantra, Tenali Ramakrishna) retold in our own words. Never copy a particular book's or magazine's text or pictures, never adapt a story still under copyright, and keep clear of the old magazines' names, look and signature series (see the plan's principle 3).
 - **The owner reads the Telugu** before it is recorded. `pnpm story approve` records their read against the exact words; run it only on their word. `record` and `assemble` refuse without it.

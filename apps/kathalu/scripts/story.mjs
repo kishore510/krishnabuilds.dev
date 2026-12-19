@@ -22,7 +22,7 @@ const THEME_IDS = THEMES.map((t) => t.id);
 export const SUMMARY_MAX = 100;
 
 /**
- * @typedef {{ img: string, alt: string, t: number, fx: string, cam: number[], te: string, en: string }} Scene
+ * @typedef {{ img: string, alt: string, t: number, fx: string, cam: number[], te: string, en: string, cut?: string, move?: number[] }} Scene
  * @typedef {{ id: string, title: string, titleEn: string, blurb: string }} Series
  * @typedef {{
  *   id: string, title: string, titleEn: string, description: string, place: string, moral: string,
@@ -84,6 +84,12 @@ export function problems(story, dir) {
     if (!Array.isArray(s.cam) || s.cam.length !== 6 || s.cam[0] < 1 || s.cam[3] < 1) out.push(`${at}: cam is [scale, x%, y%, scale, x%, y%] with scales of 1 or more`);
     if (i === 0 ? s.t !== 0 : s.t <= story.scenes[i - 1].t) out.push(`${at}: starts at ${s.t}, out of order (the first starts at 0)`);
     if (n && s.t >= n.seconds) out.push(`${at}: starts after the narration ends`);
+    if (s.cut !== undefined && (s.cut !== "black" || i === 0)) out.push(`${at}: cut is "black" (a fade through black into the scene), and not on the first scene`);
+    if (s.move !== undefined) {
+      const end = i < story.scenes.length - 1 ? story.scenes[i + 1].t : (n?.seconds ?? Infinity);
+      if (!Array.isArray(s.move) || s.move.length !== 4 || s.move.some((v) => !Number.isFinite(v)) || s.move[1] < 1) out.push(`${at}: move is [at, scale, x%, y%], a second camera move from a line's start, scale 1 or more`);
+      else if (!(s.move[0] > s.t && s.move[0] < end - 1)) out.push(`${at}: move starts at ${s.move[0]}, outside the scene (${s.t} to ${end}, less a second)`);
+    }
   });
   let prev = -1;
   story.cues.forEach(([start, end, text], i) => {

@@ -55,7 +55,8 @@ en: "How will the crop live on so little water?" the villagers fretted. At the e
 ## Scene 3
 
 fx: sun
-cam: 1.05 0 0 1.25 6 -4
+cam: 1.04 0 0 1.1 0 3
+move: veerayya 1.32 0 13
 who: veerayya, erramatti-children
 paint: At dawn, Veerayya taps a tiny hole in the bottom of the pot while three village children point and laugh.
 alt: At dawn, Veerayya taps a tiny hole in the bottom of the pot while three village children point and laugh
@@ -76,6 +77,7 @@ en: In his brinjal patch he dug a hole among the plants, buried the pot up to it
 
 fx: sparkle
 cam: 1.04 0 0 1.2 -6 -4
+cut: black
 who: veerayya, erramatti-children
 paint: A week later, beside brown and drooping fields, Veerayya's brinjal patch shines green, and the children run to fetch the whole village.
 alt: A week later, beside brown and drooping fields, Veerayya's brinjal patch shines green, and the children run to fetch the whole village
