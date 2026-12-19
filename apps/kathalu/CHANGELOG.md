@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.28.1 (2026-12-19): livelier stories
+
+- New stories are staged with something moving in most scenes (flames, water, smoke, leaves, cloth, light or a camera push on the words), not just a few: the draft check no longer asks for most scenes to be still. Still nothing moves a face, mouth or limb.
+
 ## 0.28.0 (2026-12-19): a second picture for the key moment, and depth
 
 - A scene can now change at its key moment: the same painting with one change, such as a face breaking into a grin, fades in (or out) on the line. The Thieves Who Watered the Garden tries it: the thieves grin as the trunk's lid lifts, and their grins fade as the bricks are found.

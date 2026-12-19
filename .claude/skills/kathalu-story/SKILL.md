@@ -72,14 +72,17 @@ Telugu.
 - Offer to keep a character for later stories (`pnpm story keep <id> <who>`).
 - Stage the scenes, looking at each painting (free): `cut: black` on a scene
   where the story jumps in time or place ("a week went by"), so it fades
-  through black instead of crossfading; and, in one or two scenes at most
-  where a line is the moment, `move: <who> scale x% y%` to push gently
-  towards the speaker as their line starts (hold the first move still or
-  nearly so). Never a move in every scene. Then, in a few scenes only,
-  one or two `area:` boxes round a flame, water, smoke, leaves or cloth
-  (never a face, hand or body; box a flame tightly), and `light:` where it
-  helps (`glow` at a lamp, with `fx: none`; `dusk`; a `flash` or `shadow`
-  in a spooky scene). Look at the painting with a 10% grid to read the
+  through black instead of crossfading. **Make most scenes lively** (the
+  owner's call, 2026-12-19: things happening keep viewers, children above
+  all, watching): give most scenes something that visibly moves, leaving
+  only the odd scene still. In the scenes where a line is the moment,
+  `move: <who> scale x% y%` pushes towards the speaker as their line starts
+  (hold the first move still or nearly so). In most scenes, one or two
+  `area:` boxes round whatever in the painting would really move: a flame,
+  water, smoke, leaves or cloth (never a face, hand or body; box a flame
+  tightly). Add `light:` where it helps (`glow` at a lamp, with `fx: none`;
+  `dusk`; a `flash` or `shadow` in a spooky scene). Don't pile everything
+  into one scene. Look at the painting with a 10% grid to read the
   boxes. See "Staging" in `docs/kathalu/making-a-story.md`.
   A `beat:` (one changed picture on the key line) and `depth:` (the people
   drifting against the background) cost about 5p each and are kept for special stories (the owner's call, 2026-12-19):

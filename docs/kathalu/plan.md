@@ -187,8 +187,10 @@ that gap: see "Notes for the next phase".
   animation look artificial. Life comes from the camera, the light, the
   weather and the small things that would really move: flames, water,
   smoke, leaves, cloth.
-- **Restraint.** At most one or two moving areas a scene, never every scene,
-  and never two effects fighting in one scene.
+- **Restraint in a scene.** At most one or two moving areas a scene, and
+  never two effects fighting in one scene. Across a story, though, most
+  scenes have something moving (the owner's call, 2026-12-19, after V2:
+  things happening keep viewers, children above all, engaged).
 - **The site and the video match.** An effect added to one is added to the
   other, or is left out of both.
 - **Reduced motion** on the site still turns all of it off.
@@ -506,3 +508,4 @@ the URL to try.
 | V1: weather in the video, crossfades, camera on the words | 2026-12-19 | #311 | 0.26.0 | https://kathalu.krishnabuilds.dev/chillu-kunda/ |
 | V2: small, local life, and the light | 2026-12-19 | #312 | 0.27.0 | https://kathalu.krishnabuilds.dev/chintachettu-deyyam/ |
 | V3: a beat and depth (kept for special stories) | 2026-12-19 | #313 | 0.28.0 | https://kathalu.krishnabuilds.dev/dongala-thota/ |
+| Livelier staging: most scenes move | 2026-12-19 | #314 | 0.28.1 | (staging rule for new stories) |
