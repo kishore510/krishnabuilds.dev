@@ -1,7 +1,8 @@
 # Changelog
 
-## 0.31.1 (2026-12-19): the channel's end screen
+## 0.31.1 (2026-12-19): the channel's opening and end screen
 
+- Every whole-story YouTube video now opens with the channel's sound signature: a short veena phrase (Sa, Pa, Sa) for 2 seconds while the first picture fades in under a title card (the Telugu title large, the English title and series, and Telugu Kathala Mandapam on a red tag), before the narration starts. The captions file moves with it. The website and the Shorts are unchanged.
 - Every whole-story YouTube video now ends with the channel's own end screen for 7 seconds: Telugu Kathala Mandapam in the old-magazine frame, with a frame for the next story and a circle for subscribing, which the owner fills in with YouTube's end screen elements. The card's garbled Telugu "subscribe" was redrawn as సబ్‌స్క్రైబ్. The Short is left as it was.
 
 ## 0.31.0 (2026-12-19): the eighteenth story, Panchatantra 5

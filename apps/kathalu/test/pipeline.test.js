@@ -9,7 +9,7 @@ import { castFor, draftProblems, hasVoices, moveStart, staging, speechTagWarning
 import { bridge, fillHoles, peopleMask } from "../tools/lib/layers.mjs";
 import { capPieces, compareCues, piecesFromSilences, sentences, timeStory, unLatin } from "../tools/lib/timing.mjs";
 import { budgetPence, clipPlan, finishGraph, hasSpeech, motionPrompt, pence, pounds, sceneGraph, TOKENS_PER_CLIP } from "../tools/lib/animation.mjs";
-import { assTime, buildAss, buildCoverAss, buildSrt, camExpr, CHANNEL, coverGraph, coverLayout, coverOverlaySvg, END_SCREEN, filterGraph, MOTION, sceneFrames, shortCut, videoPictures } from "../tools/lib/video.mjs";
+import { assTime, buildAss, buildCoverAss, buildSrt, camExpr, CHANNEL, coverGraph, coverLayout, coverOverlaySvg, END_SCREEN, filterGraph, INTRO, MOTION, sceneFrames, shortCut, videoPictures } from "../tools/lib/video.mjs";
 
 const read = (path) => readFileSync(`${APP_DIR}${path}`, "utf8");
 const story = JSON.parse(read("stories/chillu-kunda/story.json"));
@@ -329,6 +329,29 @@ describe("motion: the fades and the camera (src/motion.js)", () => {
     expect(g).toMatch(/\[v0\]\[v1\]xfade=transition=fade:duration=0.6:offset=10\[j1\]/);
     expect(g).toMatch(/\[j1\]\[v2\]concat=n=2/);
     expect(g).toMatch(/\[4:v\]format=rgba\[fx\];\n\[j2\]\[fx\]overlay/);
+  });
+
+  it("opens the wide cut with the veena and the title card, and moves everything on", () => {
+    const scenes = [{ t: 0, cam: [1, 0, 0, 1, 0, 0] }];
+    const g = filterGraph({ scenes, end: 30, ass: "/w/x.ass", fonts: "/w/f/", overlay: true, endScreen: 3, intro: 4 }, "wide");
+    expect(g).toMatch(new RegExp(`tpad=start_duration=${INTRO.seconds}:start_mode=clone,fade=t=in`));
+    expect(g).toMatch(new RegExp(`\\[2:v\\]format=rgba,tpad=start_duration=${INTRO.seconds}:color=black@0\\[fx\\]`));
+    expect(g).toMatch(new RegExp(`adelay=${INTRO.seconds * 1000}:all=1`));
+    expect(g).toMatch(/\[4:a\]volume=[\d.]+,apad\[veena\]/);
+    expect(g).toMatch(new RegExp(`trim=duration=${30 + INTRO.seconds}\\[story\\]`));
+    expect(g).toMatch(new RegExp(`atrim=0:${30 + INTRO.seconds + END_SCREEN.seconds}\\[aout\\]`));
+    // The subtitles and the captions come later by the same.
+    const s = { title: "ఎగిరిన వల", titleEn: "The Net That Flew", titleLat: "Egirina vala", cues: /** @type {[number, number, string][]} */ ([[0.5, 2, "ఒక ఊరు."]]), lat: ["Oka ooru."], end: 30, intro: INTRO.seconds, kind: "A Panchatantra tale" };
+    const ass = buildAss(s, "wide");
+    expect(ass).toMatch(/,Card,,0,0,0,,\{\\pos\(960,215\)[^}]*\}ఎగిరిన వల/);
+    expect(ass).toMatch(/The Net That Flew · A Panchatantra tale/);
+    expect(ass).toMatch(/,Channel,/);
+    expect(ass).not.toMatch(/,Title,/);
+    // The site line follows the last caption (2 s + 1.5 s), moved on by the opening.
+    expect(ass).toContain(`Dialogue: 0,${assTime(2 + 1.5 + INTRO.seconds)},${assTime(30 + INTRO.seconds)},Site,`);
+    expect(buildSrt([[0.5, 2, "ఒక ఊరు."]], ["Oka ooru."], 2)).toMatch(/^1\n00:00:02,350 --> /);
+    // The Short is as it was.
+    expect(buildAss(s, "short")).toMatch(/,Title,/);
   });
 
   it("adds the channel's end screen after the story, with silent sound under it", () => {

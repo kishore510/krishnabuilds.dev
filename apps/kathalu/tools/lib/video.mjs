@@ -37,6 +37,15 @@ export const SITE = "kathalu.krishnabuilds.dev";
  * video, so it lasts long enough for them. Not on the Short: Shorts have
  * no end screens.
  */
+/**
+ * The channel's opening on the wide cut (the owner's, 2026-12-19): the first
+ * painting fades in with the story's title as a card, while the veena
+ * (`tools/assets/veena.mp3`, the sound signature, the same on every
+ * episode) plays under it; the narration starts `seconds` in. Not on the
+ * Short, where viewers swipe away in the first second.
+ */
+export const INTRO = { file: "tools/assets/veena.mp3", seconds: 2, volume: 0.55, fadeIn: 0.5 };
+
 export const END_SCREEN = { file: "tools/assets/end-screen.jpg", seconds: 7, fadeIn: 0.6 };
 
 /**
@@ -100,12 +109,13 @@ const srtTime = (t) => assTime(t).replace(/^(\d+):/, (_, h) => `${h.padStart(2, 
  * shown as on the page, from just before it until the next one starts.
  * @param {[number, number, string][]} cues
  * @param {string[]} lat
+ * @param {number} [offset] seconds to move every caption on by (the opening, on the wide cut)
  */
-export function buildSrt(cues, lat) {
+export function buildSrt(cues, lat, offset = 0) {
   return cues
     .map(([start, stop, text], i) => {
       const next = cues[i + 1] ? Math.max(stop, cues[i + 1][0] - 0.15) : stop + 1.5;
-      return `${i + 1}\n${srtTime(Math.max(0, start - 0.15))} --> ${srtTime(next)}\n${text.replace(/[{}]/g, "")}\n${lat[i] ?? ""}\n`;
+      return `${i + 1}\n${srtTime(offset + Math.max(0, start - 0.15))} --> ${srtTime(offset + next)}\n${text.replace(/[{}]/g, "")}\n${lat[i] ?? ""}\n`;
     })
     .join("\n");
 }
@@ -119,7 +129,11 @@ const assText = (text) => text.replace(/\\/g, "＼").replace(/[{}]/g, "").replac
  * default the captions are left off: YouTube captions the video itself, and
  * text that can't be turned off gets in the way (the owner's call,
  * 2026-12-17). `buildSrt` writes them as a file to upload instead.
- * @param {{ title: string, titleEn: string, titleLat: string, cues: [number, number, string][], lat: string[], end: number, captions?: boolean }} s
+ * With `intro` (seconds, the wide cut only), everything comes that much
+ * later and the title is the opening card: large and centred high, on a
+ * soft dark shadow so it reads on a busy painting, with the series and the
+ * channel's name, fading out a few seconds into the story.
+ * @param {{ title: string, titleEn: string, titleLat: string, cues: [number, number, string][], lat: string[], end: number, captions?: boolean, intro?: number, kind?: string }} s
  * @param {"wide" | "short"} cut
  */
 export function buildAss(s, cut) {
@@ -146,13 +160,28 @@ export function buildAss(s, cut) {
     `Style: Title,Ramaraja,${wide ? 88 : 96},&H002FB5F3,&H00FFFFFF,&H00070B3A,&H80000000,0,0,0,0,100,100,0,0,1,${wide ? 4 : 0},${wide ? 2 : 0},${wide ? 7 : 8},${wide ? 70 : 60},60,${wide ? 50 : 170},1`,
     `Style: Site,Alegreya Sans,${wide ? 44 : 52},&H00E0F6FF,&H00FFFFFF,&H00070B3A,&H80000000,0,0,0,0,100,100,0,0,1,${wide ? 3 : 0},0,${wide ? 5 : 2},60,60,${wide ? 0 : 160},1`,
     "",
+    "Style: Card,Noto Sans Telugu,150,&H00E0F6FF,&H00FFFFFF,&H001A1F5B,&H64000000,-1,0,0,0,100,100,0,0,1,9,4,5,0,0,0,1",
+    "Style: CardEn,Alegreya Sans,62,&H00E0F6FF,&H00FFFFFF,&H001A1F5B,&H64000000,-1,0,0,0,100,100,0,0,1,5,3,5,0,0,0,1",
+    "Style: Channel,Noto Sans Telugu,60,&H00E0F6FF,&H00FFFFFF,&H001F2A8A,&H00000000,-1,0,0,0,100,100,0,0,3,14,0,2,0,0,48,1",
+    "",
     "[Events]",
     "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
   ];
-  const ev = (/** @type {number} */ a, /** @type {number} */ b, /** @type {string} */ style, /** @type {string} */ text) => lines.push(`Dialogue: 0,${assTime(a)},${assTime(b)},${style},,0,0,0,,${text}`);
+  const off = wide ? (s.intro ?? 0) : 0;
+  const ev = (/** @type {number} */ a, /** @type {number} */ b, /** @type {string} */ style, /** @type {string} */ text, layer = 0) => lines.push(`Dialogue: ${layer},${assTime(off + a)},${assTime(off + b)},${style},,0,0,0,,${text}`);
   const sub = `{\\fnAlegreya Sans\\fs${wide ? 44 : 50}\\c&H002FB5F3&}`;
-  const titleEnd = wide ? 5 : s.end;
-  ev(0, titleEnd, "Title", `${assText(s.title)}\\N${sub}${assText(s.titleLat)} · ${assText(s.titleEn)}`);
+  if (off) {
+    // The opening card, from just after the fade-in until 2.6 s into the story.
+    const [a, b] = [0.2 - off, 2.6];
+    const fad = "\\fad(500,700)";
+    ev(a, b, "Card", `{\\pos(960,280)\\p1\\bord0\\shad0\\1c&H000000&\\1a&HA0&\\blur40${fad}}m -760 -190 l 760 -190 l 760 190 l -760 190{\\p0}`, 0);
+    ev(a, b, "Card", `{\\pos(960,215)${fad}}${assText(s.title)}`, 1);
+    ev(a + 0.3, b, "CardEn", `{\\pos(960,345)${fad}}${assText(s.titleEn)}${s.kind ? ` · ${assText(s.kind)}` : ""}`, 1);
+    ev(a, b, "Channel", `{${fad}}తెలుగు కథల మండపం  {\\fnAlegreya Sans\\fs54}·  Telugu Kathala Mandapam`, 1);
+  } else {
+    const titleEnd = wide ? 5 : s.end;
+    ev(0, titleEnd, "Title", `${assText(s.title)}\\N${sub}${assText(s.titleLat)} · ${assText(s.titleEn)}`);
+  }
   // As on the page: a caption shows from just before its sentence until the
   // next one starts.
   const tail = s.cues.length ? s.cues[s.cues.length - 1][1] + 1.5 : s.end;
@@ -196,7 +225,11 @@ export function videoPictures(scenes) {
  * scene on its line. With `endScreen` (the input number of END_SCREEN's
  * picture, looped), the card follows the story for END_SCREEN.seconds,
  * fading in from black, and the sound runs on silent under it.
- * @param {{ scenes: VideoScene[], end: number, ass: string, fonts: string, fadeAt?: number, overlay?: boolean, endScreen?: number }} s
+ * With `intro` (the input number of INTRO's sound), the first picture
+ * holds still for INTRO.seconds at the start, fading in from black, the
+ * weather and the narration come that much later, and the veena plays
+ * under the opening.
+ * @param {{ scenes: VideoScene[], end: number, ass: string, fonts: string, fadeAt?: number, overlay?: boolean, endScreen?: number, intro?: number }} s
  * @param {"wide" | "short"} cut
  */
 export function filterGraph(s, cut) {
@@ -253,13 +286,16 @@ export function filterGraph(s, cut) {
     acc = to;
   }
   const n = S.length;
-  const weather = s.overlay ? [`[${n + 1}:v]${cut === "wide" ? "" : `scale=${size.replace("x", ":")},`}format=rgba[fx]`, `[${acc}][fx]overlay=0:0:eof_action=pass[pic]`] : [];
+  const lead = s.intro !== undefined ? INTRO.seconds : 0;
+  const opening = lead ? [`[${acc}]tpad=start_duration=${lead}:start_mode=clone,fade=t=in:st=0:d=${INTRO.fadeIn}[open]`] : [];
+  if (lead) acc = "open";
+  const weather = s.overlay ? [`[${n + 1}:v]${cut === "wide" ? "" : `scale=${size.replace("x", ":")},`}format=rgba${lead ? `,tpad=start_duration=${lead}:color=black@0` : ""}[fx]`, `[${acc}][fx]overlay=0:0:eof_action=pass[pic]`] : [];
   const pic = s.overlay ? "[pic]" : `[${acc}]`;
   const frame = cut === "wide" ? "" : `pad=1056:600:12:12:color=${GOLD},pad=1080:1920:12:440:color=${RED},`;
   const ass = s.ass.replace(/[\\':]/g, (c) => `\\${c}`);
   const fonts = s.fonts.replace(/[\\':]/g, (c) => `\\${c}`);
   const card = s.endScreen !== undefined;
-  const video = `${pic}${frame}ass='${ass}':fontsdir='${fonts}':shaping=complex,format=yuv420p${card ? `,trim=duration=${s.end}` : ""}[${card ? "story" : "vout"}]`;
+  const video = `${pic}${frame}ass='${ass}':fontsdir='${fonts}':shaping=complex,format=yuv420p${card ? `,trim=duration=${s.end + lead}` : ""}[${card ? "story" : "vout"}]`;
   const end = card
     ? [
         `[${s.endScreen}:v]scale=${size.replace("x", ":")},setsar=1,fps=${FPS},format=yuv420p,trim=duration=${END_SCREEN.seconds},setpts=PTS-STARTPTS,fade=t=in:st=0:d=${END_SCREEN.fadeIn}[card]`,
@@ -267,8 +303,11 @@ export function filterGraph(s, cut) {
       ]
     : [];
   const fade = s.fadeAt !== undefined ? `,afade=t=out:st=${s.fadeAt}:d=1.2` : "";
-  const audio = `[${n}:a]apad${fade},atrim=0:${card ? s.end + END_SCREEN.seconds : s.end}[aout]`;
-  return [...parts, ...joins, ...weather, video, ...end, audio].join(";\n");
+  const total = s.end + lead + (card ? END_SCREEN.seconds : 0);
+  const audio = lead
+    ? [`[${n}:a]adelay=${lead * 1000}:all=1,apad${fade}[story_a]`, `[${s.intro}:a]volume=${INTRO.volume},apad[veena]`, `[veena][story_a]amix=inputs=2:normalize=0:duration=first,atrim=0:${total}[aout]`]
+    : [`[${n}:a]apad${fade},atrim=0:${total}[aout]`];
+  return [...parts, ...joins, ...opening, ...weather, video, ...end, ...audio].join(";\n");
 }
 
 /** Where the short cut ends: after the last sentence that is done by `max` seconds. @param {[number, number, string][]} cues @param {number} [max] */
