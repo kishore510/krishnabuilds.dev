@@ -6,6 +6,7 @@
 //   dist/<id>/card.webp   a small picture for the story's card, made from the cover scene's picture
 //   dist/<id>/art.jpg     a square picture for the lock screen, made from the cover scene's picture
 //   dist/themes/<theme>/, dist/series/<series>/   a page of stories per theme and series
+//   dist/all/, dist/search.json   every story, with sort, filters and search, and its index
 //   dist/<id>/og.jpg      the story's link preview, 1200x630, made from the cover scene's picture
 //   dist/about/           who makes Kathalu and how
 //   dist/privacy/         the privacy policy (the site, and the YouTube uploads)
@@ -21,6 +22,7 @@ import { createRequire } from "node:module";
 import sharp from "sharp";
 
 import { COVER, feedXml } from "./feed.mjs";
+import { fold, LENGTHS, pick, searchIndex } from "./search.mjs";
 import { minutes, playNext, playOrder, seriesShelves, themeShelves } from "./library.mjs";
 import { APP_DIR, coverScene, loadSeries, loadStories, THEMES } from "./story.mjs";
 import { SITE, siteProblems } from "./site.mjs";
@@ -81,6 +83,7 @@ const styles = [fontCss, read(require.resolve("@krishnabuilds/tokens/tokens.css"
 const prepaint = read(`${APP_DIR}src/prepaint.js`).trim();
 const player = read(`${APP_DIR}src/player.js`);
 const home = read(`${APP_DIR}src/home.js`);
+const allJs = read(`${APP_DIR}src/all.js`);
 const listens = read(`${APP_DIR}src/listens.js`);
 
 /** @param {{ lang?: string, title: string, description: string, head?: string, body: string }} page */
@@ -158,7 +161,7 @@ function seriesLine(story) {
 /** One story's card. @param {import("./story.mjs").Story} story @param {{ part?: boolean }} [opts] */
 function card(story, opts = {}) {
   const top = opts.part && story.series ? `Part ${story.series.part}` : seriesLine(story);
-  return `<li><a class="k-tile" href="/${story.id}/"><span class="k-pic"><img src="/${story.id}/card.webp" width="${CARD.width}" height="${CARD.height}" alt="" loading="lazy" decoding="async"><span class="k-len">${minutes(story)} min</span></span><span class="k-words">${top ? `<small>${esc(top)}</small>` : ""}<b lang="te">${esc(story.title)}</b><em>${esc(story.titleEn)}</em><span>${esc(story.summary)}</span><span class="k-heard" data-listens="${story.id}" hidden></span></span></a></li>`;
+  return `<li data-id="${story.id}"><a class="k-tile" href="/${story.id}/"><span class="k-pic"><img src="/${story.id}/card.webp" width="${CARD.width}" height="${CARD.height}" alt="" loading="lazy" decoding="async"><span class="k-len">${minutes(story)} min</span></span><span class="k-words">${top ? `<small>${esc(top)}</small>` : ""}<b lang="te">${esc(story.title)}</b><em>${esc(story.titleEn)}</em><span>${esc(story.summary)}</span><span class="k-heard" data-listens="${story.id}" hidden></span></span></a></li>`;
 }
 
 /** A row of cards that scrolls sideways on a phone. @param {import("./story.mjs").Story[]} list @param {{ part?: boolean }} [opts] */
@@ -170,8 +173,11 @@ const grid = (list, opts) => `<ul class="k-grid">\n${list.map((s) => card(s, opt
 /** A section heading in Telugu and English, with an optional link. @param {string} te @param {string} en @param {string} [href] @param {string} [more] */
 const shelfHead = (te, en, href, more) => `<div class="k-shelf-head"><h2><span lang="te">${esc(te)}</span> ${esc(en)}</h2>${href ? `<a href="${href}">${esc(more ?? "See all")} →</a>` : ""}</div>`;
 
+/** The links at the right of a page's header. */
+const topLinks = `<nav class="k-home-link" aria-label="Kathalu"><a href="/">Home</a><a href="/all/">All stories</a></nav>`;
+
 /** Header for a page that isn't a story or the home page. @param {string} te @param {string} en */
-const pageTop = (te, en) => `<header class="k-top"><h1 lang="te">${esc(te)}</h1><p>${esc(en)}</p><a class="k-home-link" href="/">All stories</a></header>`;
+const pageTop = (te, en) => `<header class="k-top"><h1 lang="te">${esc(te)}</h1><p>${esc(en)}</p>${topLinks}</header>`;
 
 const themes = themeShelves(all);
 const series = seriesShelves(all, seriesById);
@@ -220,7 +226,7 @@ for (const { story, dir } of stories) {
             ? { "@type": "CreativeWorkSeries", name: inSeries.titleEn, url: `${ORIGIN}/series/${inSeries.id}/` }
             : { "@type": "CreativeWorkSeries", name: "Kathalu", url: `${ORIGIN}/` },
       }, { image: { src: `/${story.id}/og.jpg`, alt: coverScene(story).alt }, type: "article" }),
-      body: `<header class="k-top"><h1 lang="te">${esc(story.title)}</h1><p><span lang="te-Latn">${esc(titleLat)}</span> · ${esc(story.titleEn)} · ${inSeries && story.series ? `<a href="/series/${inSeries.id}/">${esc(inSeries.titleEn)}</a>, part ${story.series.part}` : "a village tale, told in Telugu"}</p><a class="k-home-link" href="/">All stories</a></header>
+      body: `<header class="k-top"><h1 lang="te">${esc(story.title)}</h1><p><span lang="te-Latn">${esc(titleLat)}</span> · ${esc(story.titleEn)} · ${inSeries && story.series ? `<a href="/series/${inSeries.id}/">${esc(inSeries.titleEn)}</a>, part ${story.series.part}` : "a village tale, told in Telugu"}</p>${topLinks}</header>
 <main>
 <div class="k-frame"><div>
 <div class="k-stage" id="k-stage">
@@ -319,6 +325,7 @@ const newest = all[0];
 // "A new story every week": the ways to hear of the next one.
 const follow = `<section class="k-follow"><h2><span lang="te">ప్రతి వారం ఒక కొత్త కథ</span> A new story every week</h2><p>${SITE.whatsapp ? `<a href="${esc(SITE.whatsapp)}" rel="noopener">Follow on WhatsApp</a>` : ""}<a href="/feed.xml">Podcast feed</a></p><p>For the podcast, add this link in your podcast app: <span class="k-url">${ORIGIN}/feed.xml</span></p></section>`;
 const chips = [
+  `<a href="/all/">All ${all.length} stories</a>`,
   ...series.map(({ series: s }) => `<a href="/series/${s.id}/">${esc(s.titleEn)}</a>`),
   ...themes.map(({ theme }) => `<a href="/themes/${theme.id}/">${esc(theme.titleEn)}</a>`),
 ].join("");
@@ -349,14 +356,14 @@ writeFileSync(
     title: HOME.title,
     description: HOME.description,
     head: headTags("/", HOME.title, HOME.description, { "@context": "https://schema.org", "@type": "WebSite", name: "Kathalu", url: `${ORIGIN}/`, description: HOME.description }),
-    body: `<header class="k-masthead"><h1 lang="te">కథలు</h1><p>Telugu tales, told aloud.<br>A new story every week.</p></header>
+    body: `<header class="k-masthead"><h1 lang="te">కథలు</h1><p>Telugu tales, told aloud.<br>A new story every week.</p><a class="k-search" href="/all/?search" aria-label="Search the stories"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15 15l6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Search</span></a></header>
 <nav class="k-quick" aria-label="Series and themes">${chips}</nav>
 <main class="k-home">
 <a class="k-carry" id="k-carry" href="/" hidden></a>
 ${hero}
 ${seriesShelf}
 ${themeShelvesHtml}
-<p class="k-about">Kathalu means stories. Village tales, fables and old favourites, told aloud in Telugu, with painted pictures that move and every word in Telugu and English. ${all.length} stories so far. <a href="/about/">About Kathalu</a>.</p>
+<p class="k-about">Kathalu means stories. Village tales, fables and old favourites, told aloud in Telugu, with painted pictures that move and every word in Telugu and English. <a href="/all/">${all.length} stories so far</a>. <a href="/about/">About Kathalu</a>.</p>
 ${follow}
 </main>
 ${footer("", REMEMBERS)}
@@ -412,12 +419,53 @@ ${listens}
   );
 }
 
+// Every story on one page, newest first. With the search index the page
+// sorts, filters and searches them on the device; without it, it is the list.
+writeFileSync(`${DIST}search.json`, JSON.stringify(searchIndex(all, seriesById)));
+{
+  const title = "All stories · అన్ని కథలు";
+  const description = `Every Telugu story on Kathalu, ${all.length} so far: search them in Telugu or English, sort them, or filter by theme, series and length.`;
+  /** @param {string} name @param {string} label @param {[string, string][]} options */
+  const select = (name, label, options) => `<label><span>${esc(label)}</span><select name="${name}">${options.map(([v, text]) => `<option value="${esc(v)}">${esc(text)}</option>`).join("")}</select></label>`;
+  mkdirSync(`${DIST}all`, { recursive: true });
+  writeFileSync(
+    `${DIST}all/index.html`,
+    render({
+      title: `${title} · Kathalu`,
+      description,
+      head: headTags("/all/", title, description, { "@context": "https://schema.org", "@type": "CollectionPage", name: "All stories", url: `${ORIGIN}/all/`, description }),
+      body: `${pageTop("అన్ని కథలు", `All stories · ${all.length}, newest first`)}
+<main class="k-list">
+<form class="k-find" id="k-find" role="search" hidden>
+<label class="k-q"><span>Search</span><input type="search" name="q" placeholder="Search: tenali, తెనాలి, crow…" autocomplete="off" enterkeyhint="search"></label>
+${select("sort", "Sort", [["", "Newest"], ["oldest", "Oldest"], ["shortest", "Shortest"], ["az", "A to Z"]])}
+${select("theme", "Theme", [["", "Any theme"], ...themes.map(({ theme }) => /** @type {[string, string]} */ ([theme.id, theme.titleEn]))])}
+${select("series", "Series", [["", "Any series"], ...series.map(({ series: s }) => /** @type {[string, string]} */ ([s.id, s.titleEn]))])}
+${select("len", "Length", [["", "Any length"], ...LENGTHS.map((l) => /** @type {[string, string]} */ ([l.id, l.label]))])}
+<p class="k-count"><span id="k-count" aria-live="polite"></span><button type="reset">Clear</button></p>
+</form>
+<p class="k-none" id="k-none" hidden>No story matches that yet. <button type="button" id="k-clear">Clear the search</button></p>
+<ul class="k-grid" id="k-all">
+${all.map((s) => card(s)).join("\n")}
+</ul>
+</main>
+${footer()}
+<script>
+${listens}
+const fold = ${fold.toString()};
+const pick = ${pick.toString()};
+${allJs}
+</script>`,
+    }),
+  );
+}
+
 writeFileSync(
   `${DIST}404.html`,
   render({
     title: "Not found · Kathalu",
     description: "This page isn't here.",
-    body: `<main class="k-404"><h1 lang="te">కథ దొరకలేదు</h1><p>There's no story here. <a href="/">See all the stories</a>.</p></main>`,
+    body: `<main class="k-404"><h1 lang="te">కథ దొరకలేదు</h1><p>There's no story here. <a href="/all/">See all the stories</a>.</p></main>`,
   }),
 );
 
@@ -478,7 +526,7 @@ await sharp({ create: { width: COVER, height: COVER, channels: 3, background: "#
   .jpeg({ quality: 74, mozjpeg: true })
   .toFile(`${DIST}podcast.jpg`);
 
-const urls = ["/", "/about/", "/privacy/", ...all.map((s) => `/${s.id}/`), ...themes.map(({ theme }) => `/themes/${theme.id}/`), ...series.map(({ series: x }) => `/series/${x.id}/`)];
+const urls = ["/", "/all/", "/about/", "/privacy/", ...all.map((s) => `/${s.id}/`), ...themes.map(({ theme }) => `/themes/${theme.id}/`), ...series.map(({ series: x }) => `/series/${x.id}/`)];
 writeFileSync(
   `${DIST}sitemap.xml`,
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((p) => `  <url><loc>${ORIGIN}${p}</loc></url>`).join("\n")}\n</urlset>\n`,

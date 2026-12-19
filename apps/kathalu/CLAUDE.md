@@ -26,15 +26,17 @@ series/<id>.json            a series: Telugu and English names and a one-line bl
 src/page.html               the shell every page is rendered into
 src/player.js               the story player (inlined)
 src/home.js                 the home page's "Carry on" link (inlined)
+src/all.js                  the All stories page's search, sort and filters (inlined, after fold and pick)
 src/listens.js              listen counts on cards and story pages, and counting a play (inlined)
 worker/index.js             the Worker: the static site and the listen counter; test/worker.test.js
 src/kathalu.css             page styles
 scripts/story.mjs           loads stories and series and checks them, and the THEMES list; test/story.test.js
 scripts/translit.mjs        Telugu in easy English letters, at build time; test/translit.test.js
+scripts/search.mjs          the search index (search.json), fold and pick for /all/; test/search.test.js
 scripts/library.mjs         theme and series shelves, what to play next and the play order; test/library.test.js
 scripts/site.mjs            the owner's settings: WhatsApp channel, contact (empty ones are left out)
 scripts/feed.mjs            the podcast feed, feed.xml; test/feed.test.js
-scripts/build.mjs           the build: story, home, theme, series, About and Privacy pages, card, preview (og.jpg) and lock-screen pictures, the feed and its cover, fonts, 404, sitemap, SEO tags
+scripts/build.mjs           the build: story, home, All stories, theme, series, About and Privacy pages, card, preview (og.jpg) and lock-screen pictures, the feed and its cover, fonts, 404, sitemap, SEO tags
 public/                     favicon and og.jpg (the site's link preview; each story gets its own from s1.jpg)
 tools/story.mjs             the story pipeline (pnpm story …), not part of the build; tools/lib/ (animation.mjs: the optional animated cut; youtube.mjs: the upload, test/youtube.test.js), test/pipeline.test.js
 ```

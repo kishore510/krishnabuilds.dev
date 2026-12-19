@@ -16,6 +16,8 @@ const browser = {
   navigator: "readonly",
   setInterval: "readonly",
   URL: "readonly",
+  URLSearchParams: "readonly",
+  setTimeout: "readonly",
   Infinity: "readonly",
   isFinite: "readonly",
   matchMedia: "readonly",
