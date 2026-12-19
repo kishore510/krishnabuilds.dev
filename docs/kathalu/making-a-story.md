@@ -95,7 +95,11 @@ en: The English line.
 
 How a scene moves, set in the draft and the same on the site and in the
 video (`src/motion.js`). Nothing here moves a face, a mouth or a limb: life
-comes from the camera, the light and the weather. Use it sparingly.
+comes from the camera, the light and the weather. **Make most scenes
+lively** (the owner's call, 2026-12-19): most scenes get something that
+visibly moves, such as a moving area, a light or a camera move on the
+words, with only the odd scene left still. Don't stack every effect in
+one scene.
 
 - **The camera** (`cam`): from `[scale, x%, y%]` at the scene's start to the
   second three at its end, eased. A positive x% moves the picture right, so
@@ -113,8 +117,7 @@ comes from the camera, the light and the weather. Use it sparingly.
 - **Between scenes**: a 0.6 s crossfade. `cut: black` on a scene where the
   story jumps in time or place fades the last scene out to black (0.5 s)
   and this one in from it (0.7 s). The weather fades with its picture.
-- **Moving areas** (`area`, optional, one or two a scene, and never in
-  every scene): after painting, look at each picture and put a rough box
+- **Moving areas** (`area`, one or two a scene, in most scenes): after painting, look at each picture and put a rough box
   round something that would really move. `area: <kind> x% y% w% h%`, the
   box's top-left corner and size in percent of the picture (a 10% grid over
   the painting makes this quick: `ffmpeg -i s4.jpg -vf

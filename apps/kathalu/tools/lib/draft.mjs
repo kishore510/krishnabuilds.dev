@@ -277,7 +277,6 @@ export function draftProblems(d) {
     if (new Set(s.speakers).size > 9) out.push(`${at}: more than nine speakers besides the narrator in one scene`);
   });
   if (d.scenes.filter((s) => s.beat).length > 2) out.push("two beats a story at most");
-  if (d.scenes.length > 2 && d.scenes.every((s) => s.areas.length)) out.push("moving areas in every scene: leave most scenes still");
   for (const [who, voice] of Object.entries(d.voices)) {
     if (who === NARRATOR) out.push(`voices: the narrator's voice is the draft's voice: line, not one under Voices`);
     else if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(who)) out.push(`voices: "${who}" should be an id: lower case words joined by -`);

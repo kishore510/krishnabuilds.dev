@@ -383,7 +383,7 @@ describe("life: moving areas and light (src/life.js)", () => {
     ]);
   });
 
-  it("catches too many areas, a box off the picture, a glow with no place, and life in every scene", () => {
+  it("catches too many areas, a box off the picture, and a glow with no place, but allows life in every scene", () => {
     let text = read("stories/chillu-kunda/draft.md").replace("fx: heat\n", "fx: heat\narea: flame 1 1 5 5\narea: smoke 1 1 5 5\narea: water 90 90 20 5\nlight: glow\nlight: flash villagers\n");
     let found = draftProblems(parseDraft(text)).join("\n");
     expect(found).toMatch(/scene 1: one or two moving areas/);
@@ -391,7 +391,7 @@ describe("life: moving areas and light (src/life.js)", () => {
     expect(found).toMatch(/scene 1: light: glow x% y%/);
     expect(found).toMatch(/scene 1: light: flash starts at a speaker/);
     text = read("stories/chillu-kunda/draft.md").replace(/^(fx: .*)$/gm, "$1\narea: leaves 0 0 20 20");
-    expect(draftProblems(parseDraft(text)).join("\n")).toMatch(/moving areas in every scene/);
+    expect(draftProblems(parseDraft(text))).toEqual([]);
   });
 });
 
