@@ -301,6 +301,9 @@ describe("the YouTube cover", () => {
     const long = buildCoverAss({ title: "కాకులకూ గుడ్లగూబలకూ పగ ఎందుకు?", titleEn: "Why the Crows and the Owls Became Enemies", kind: "A classic Telugu tale" });
     expect(long).not.toContain("A classic Telugu tale");
     expect(long).toContain("Style: Title,Mandali,108,");
+    expect(gowri).toContain("{\\pos(640,196)}Gowri's Hotel");
+    const low = buildCoverAss({ title: "అబద్ధాల కొంగ", titleEn: "The Crane's Sweet Lies", kind: "A Panchatantra tale", enY: 400 });
+    expect(low).toContain(",EnBand,,0,0,0,,{\\pos(640,400)}The Crane's Sweet Lies · A Panchatantra tale");
   });
 
   it("lays the shapes over the painting, then the words", () => {

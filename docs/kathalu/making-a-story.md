@@ -63,6 +63,7 @@ direction: A line for the storyteller about this story's moods (repeat for more)
 style: stories/…/img/s1.jpg     optional: the picture whose look to paint in
 youtube: https://youtu.be/…     optional, once it is up
 cover: 8                        optional: the scene whose picture stands for the story
+coverEn: 400                    optional: move the YouTube cover's English line down (200-560 of 720) onto a dark band, into a quiet part of a busy picture
 
 ## Characters
 - veerayya: Who they are and how they look, every time: age, build, face, hair, clothes, colours.
@@ -249,7 +250,7 @@ come from the environment (`YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET`,
 the draft's `cover` scene (else the first), or another with `--cover=<n>` (a busy, happy scene sells a story
 best, but mind it doesn't give the ending away). On it, over a dark fade at
 the top, the Telugu title large in cream, the English title and "A Telugu
-village tale" (or "A classic Telugu tale" for a series) in turmeric under
+village tale" (or "A Panchatantra tale", "A Tenali Ramakrishna tale" for a series) in turmeric under
 it, and the channel's name, **Telugu Kathala Mandapam** (తెలుగు కథల
 మండపం), on a vermilion badge in the bottom right. It is drawn with sharp,
 ffmpeg and the site's fonts, so it is free (`buildCoverAss`,

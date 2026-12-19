@@ -35,12 +35,12 @@ import { EFFECTS, SUMMARY_MAX, THEMES } from "../../scripts/story.mjs";
  * @typedef {{
  *   id: string, title: string, titleEn: string, number: number, published: string, themes: string[],
  *   summary: string, description: string, place: string, moral: string,
- *   series?: { id: string, part: number }, youtube?: string, cover?: number, style?: string, voice: string, direction: string[],
+ *   series?: { id: string, part: number }, youtube?: string, cover?: number, coverEn?: number, style?: string, voice: string, direction: string[],
  *   characters: DraftCharacter[], translit: Record<string, string>, voices: Record<string, string>, scenes: DraftScene[]
  * }} Draft
  */
 
-const HEAD_KEYS = ["id", "title", "titleEn", "number", "published", "themes", "series", "summary", "description", "place", "moral", "youtube", "cover", "style", "voice", "direction"];
+const HEAD_KEYS = ["id", "title", "titleEn", "number", "published", "themes", "series", "summary", "description", "place", "moral", "youtube", "cover", "coverEn", "style", "voice", "direction"];
 const SCENE_KEYS = ["fx", "cam", "who", "paint", "alt", "te", "en"];
 const KEY = /^([A-Za-z]+):\s*(.*)$/;
 // Who reads everything that is not marked as someone's line.
@@ -158,6 +158,7 @@ export function parseDraft(text) {
     ...(series ? { series: sm ? { id: sm[1], part: Number(sm[2]) } : { id: series, part: NaN } } : {}),
     ...(one("youtube") ? { youtube: one("youtube") } : {}),
     ...(one("cover") ? { cover: Number(one("cover")) } : {}),
+    ...(one("coverEn") ? { coverEn: Number(one("coverEn")) } : {}),
     ...(one("style") ? { style: one("style") } : {}),
     voice: one("voice") || "Kore",
     direction: (head.direction ?? []).map((d) => d.trim()).filter(Boolean),
@@ -189,6 +190,7 @@ export function draftProblems(d) {
   for (const t of d.themes) if (!themeIds.includes(t)) out.push(`unknown theme "${t}" (one of: ${themeIds.join(", ")})`);
   if (d.series && !Number.isInteger(d.series.part)) out.push('series is "<id> <part>", such as "tenali 3"');
   if (d.cover !== undefined && (!Number.isInteger(d.cover) || d.cover < 1 || d.cover > d.scenes.length)) out.push("cover is the number of the scene whose picture stands for the story");
+  if (d.coverEn !== undefined && !(Number.isInteger(d.coverEn) && d.coverEn >= 200 && d.coverEn <= 560)) out.push("coverEn is how far down the YouTube cover (720 high) its English line goes: 200 to 560");
   for (const [te, lat] of Object.entries(d.translit)) {
     if (!/^[ఀ-౿]+$/.test(te)) out.push(`spellings: "${te}" should be one Telugu word`);
     if (!/^[A-Za-z'-]+$/.test(lat)) out.push(`spellings: "${te}" should be spelled in plain English letters`);

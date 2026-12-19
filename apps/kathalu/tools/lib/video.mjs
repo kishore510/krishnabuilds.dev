@@ -168,8 +168,11 @@ export const CHANNEL = { te: "తెలుగు కథల మండపం", en:
  * title and what kind of tale it is in turmeric under it; and the channel's
  * name on a deep vermilion badge in the bottom right, its words in
  * near-white (9.5:1 and 8.8:1 against the badge) so they read when small. Sized to read on a phone,
- * where a thumbnail is about 170 px wide.
- * @param {{ title: string, titleEn: string, kind: string }} s
+ * where a thumbnail is about 170 px wide. The English line sits well
+ * below the title, clear of a stacked letter such as the ధ in ద్ధ; a draft's
+ * `coverEn` (enY) moves it further down, onto a dark band, into a quiet
+ * part of a picture whose top is busy.
+ * @param {{ title: string, titleEn: string, kind: string, enY?: number }} s
  */
 export function buildCoverAss(s) {
   const n = [...s.title].length;
@@ -188,13 +191,14 @@ export function buildCoverAss(s) {
     "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
     `Style: Title,Mandali,${size},&H00E0F6FF,&H00FFFFFF,&H00101820,&H80000000,0,0,0,0,100,100,0,0,1,2,4,8,50,50,8,1`,
     "Style: En,Alegreya Sans,50,&H0080D8F6,&H00FFFFFF,&H00101820,&H80000000,1,0,0,0,100,100,0,0,1,3,3,8,50,50,0,1",
+    "Style: EnBand,Alegreya Sans,50,&H0080D8F6,&H00FFFFFF,&H50101820,&H00000000,1,0,0,0,100,100,0,0,3,14,0,8,50,50,0,1",
     "Style: Badge,Mandali,58,&H00FFFFFF,&H00FFFFFF,&H00080C3A,&H00000000,0,0,0,0,100,100,0,0,1,1.5,0,5,0,0,0,1",
     "Style: BadgeEn,Alegreya Sans,34,&H00E0F6FF,&H00FFFFFF,&H00080C3A,&H00000000,1,0,0,0,100,100,0,0,1,1,0,5,0,0,0,1",
     "",
     "[Events]",
     "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
     ev("Title", assText(s.title)),
-    ev("En", `{\\pos(640,${Math.round(size * 0.72) + 44})}${assText(en)}`),
+    s.enY ? ev("EnBand", `{\\pos(640,${s.enY})}${assText(en)}`) : ev("En", `{\\pos(640,${Math.round(size * 0.8) + 44})}${assText(en)}`),
     ev("Badge", `{\\pos(${BADGE.x + BADGE.w / 2},${BADGE.y + 42})}${CHANNEL.te}`),
     ev("BadgeEn", `{\\pos(${BADGE.x + BADGE.w / 2},${BADGE.y + 88})}${CHANNEL.en}`),
   ].join("\n")}\n`;

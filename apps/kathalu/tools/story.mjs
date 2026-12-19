@@ -389,6 +389,7 @@ async function cmdAssemble() {
     ...(d.series ? { series: d.series } : {}),
     ...(d.youtube ? { youtube: d.youtube } : {}),
     ...(d.cover ? { cover: d.cover } : {}),
+    ...(d.coverEn ? { coverEn: d.coverEn } : {}),
     ...(Object.keys(d.translit).length ? { translit: d.translit } : {}),
     narration: {
       file: "narration.mp3",
@@ -424,6 +425,12 @@ function copyFonts(dir) {
   return fonts;
 }
 
+/** What kind of tale the cover says it is: "A Panchatantra tale", "A Tenali Ramakrishna tale", else a village tale. @param {Story} story */
+function coverKind(story) {
+  const series = story.series && loadSeries().get(story.series.id);
+  return series ? `A ${series.titleEn} tale` : "A Telugu village tale";
+}
+
 /**
  * The YouTube cover, 1280x720: one of the story's paintings (the first,
  * unless --cover=<n> picks another), its Telugu title large at the top, the
@@ -434,7 +441,7 @@ function copyFonts(dir) {
 async function makeCover(story, dir, out, n) {
   const fonts = copyFonts(dir);
   const ass = `${dir}cover.ass`;
-  writeFileSync(ass, buildCoverAss({ title: story.title, titleEn: story.titleEn, kind: story.series ? "A classic Telugu tale" : "A Telugu village tale" }));
+  writeFileSync(ass, buildCoverAss({ title: story.title, titleEn: story.titleEn, kind: coverKind(story), enY: story.coverEn }));
   const shapes = `${dir}cover-shapes.png`;
   await sharp(Buffer.from(coverOverlaySvg())).png().toFile(shapes);
   ffmpeg(["-i", `${storyDir(story.id)}img/${story.scenes[n - 1].img}`, "-i", shapes, "-filter_complex", coverGraph(ass, fonts), "-map", "[vout]", "-frames:v", "1", "-q:v", "3", out]);
