@@ -13,6 +13,7 @@ moral: భయంతో చూస్తే దెయ్యం కనిపిస�
 style: stories/gowri-hotel/img/s6.jpg
 voice: Achernar
 cover: 5
+coverEn: 480
 direction: Tell the ghost with a shiver, Kanakam's courage quietly, and the ending warmly.
 
 ## Characters
