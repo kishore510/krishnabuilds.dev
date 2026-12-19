@@ -3,7 +3,8 @@
 // card is already on the page, newest first, so without this (or if
 // /search.json can't be fetched) the page is simply the whole list. The
 // choices are kept in the address (?q=…&theme=…), so a filtered list can be
-// shared or come back to; nothing is sent anywhere.
+// shared or come back to; nothing is sent anywhere. "Most popular" (most listens first) is
+// offered only once the listen counts (src/listens.js) have arrived.
 /* global fold, pick */
 {
   const form = document.getElementById("k-find");
@@ -38,9 +39,15 @@
     history.replaceState(history.state, "", url);
   }
 
+  const counts = window.kathaluListens.get().catch(() => null);
   fetch("/search.json")
     .then((res) => (res.ok ? res.json() : Promise.reject()))
-    .then((index) => {
+    .then((index) => counts.then((heard) => [index, heard]))
+    .then(([index, heard]) => {
+      if (heard) {
+        for (const e of index) e.listens = heard[e.id] || 0;
+        form.elements.sort.add(new Option("Most popular", "listens"), 1);
+      }
       const params = new URLSearchParams(location.search);
       for (const f of fields) {
         const v = params.get(f);

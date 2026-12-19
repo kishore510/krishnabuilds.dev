@@ -4,6 +4,8 @@
 // (from the first listen; raise it to hide small counts). The player calls count() on the first
 // play of a story and fill() after "Then another" swaps a page in. If the
 // API can't be reached (a local preview, an outage) nothing is shown.
+// get() gives the counts ({ id: n }), or null if they couldn't be fetched;
+// the All stories page sorts by them.
 {
   const SHOW = 1;
   let counts = null;
@@ -25,6 +27,7 @@
     .catch(() => {});
   window.kathaluListens = {
     fill: (root) => ready.then(() => fill(root)),
+    get: () => ready.then(() => counts),
     count(id) {
       fetch(`/api/listen/${id}`, { method: "POST", keepalive: true })
         .then((res) => (res.ok ? res.json() : null))
