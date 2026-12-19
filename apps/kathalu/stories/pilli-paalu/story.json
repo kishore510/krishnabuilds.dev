@@ -1,0 +1,238 @@
+{
+  "id": "pilli-paalu",
+  "title": "పాలు తాగని పిల్లి",
+  "titleEn": "The Cat That Wouldn't Drink Milk",
+  "description": "When rats overrun Vijayanagara, King Krishnadevaraya gives every house a cat and a cow to keep it in milk, but months later Tenali Ramakrishna's cat is the only thin one. A Telugu tale of the cat that wouldn't drink milk, with painted pictures and a voice that tells it.",
+  "place": "Vijayanagara, at Tenali Ramakrishna's house and in Krishnadevaraya's court, in a year of rats",
+  "moral": "కడుపు నిండిన పిల్లి ఎలుకను పట్టదు.",
+  "number": 16,
+  "published": "2026-12-19",
+  "themes": ["clever", "animals"],
+  "summary": "Rats in Vijayanagara, a cat and a cow for every house, and one cat that runs from milk.",
+  "series": {
+    "id": "tenali",
+    "part": 3
+  },
+  "cover": 6,
+  "translit": {
+    "రామకృష్ణ": "Ramakrishna",
+    "తెనాలి": "Tenali",
+    "తాతాచార్యుల": "Tathacharyula",
+    "శ్రీకృష్ణదేవరాయలు": "Srikrishnadevarayalu",
+    "రాయల": "Rayala",
+    "రాయలు": "Rayalu",
+    "విజయనగర": "Vijayanagara",
+    "కమల": "Kamala"
+  },
+  "narration": {
+    "file": "narration.mp3",
+    "seconds": 193.46,
+    "credit": "Told in Telugu by computer-made voices (Google Gemini: “Achernar” tells the story; “Alnilam”, “Aoede”, “Sadachbia” and “Rasalgethi” speak for the people in it)."
+  },
+  "scenes": [
+    {
+      "img": "s1.jpg",
+      "alt": "In the golden court, rats scamper across the floor as the king makes an announcement and the priest hops in alarm",
+      "t": 0,
+      "fx": "sun",
+      "cam": [1.04, 0, 0, 1.06, 0, 1],
+      "move": [16.54, 1.25, 0, 8],
+      "te": "ఒక ఏడాది విజయనగరంలో ఎలుకల బెడద పట్టుకుంది. ఇళ్లలో బియ్యం బస్తాలకు చిల్లులు, వంటింట్లో పిండి కుండలు బోర్లా, రాత్రంతా కిచకిచలే. రాజభవనంలో కూడా ఎలుకలు గంతులేశాయి. శ్రీకృష్ణదేవరాయలు సభలో ఒక ఆజ్ఞ వేశారు: \"ఊళ్లో ప్రతి ఇంటికీ ఒక పిల్లిని ఇస్తాం. పిల్లికి పాలు కావాలి కదా, అందుకే దానితో పాటు ఒక పాడి ఆవును కూడా ఇస్తాం!\"",
+      "en": "One year, Vijayanagara was overrun by rats. In the houses, rice sacks were full of holes, flour pots were tipped over in the kitchens, and all night long there was squeaking. Even in the palace the rats ran riot. In his court, Srikrishnadevarayalu gave an order: \"We will give a cat to every house in the city. A cat needs milk, of course, so with it we will give a milking cow too!\""
+    },
+    {
+      "img": "s2.jpg",
+      "alt": "In the firelit kitchen, the kitten dunks its face into a steaming pot of milk as Kamala turns in surprise",
+      "t": 25.24,
+      "fx": "none",
+      "cam": [1.2, -4, 3, 1.04, 0, 0],
+      "areas": [
+        {
+          "kind": "flame",
+          "box": [24, 76, 13, 8]
+        },
+        {
+          "kind": "smoke",
+          "box": [19, 26, 11, 32]
+        }
+      ],
+      "light": [
+        {
+          "kind": "glow",
+          "at": [30, 82]
+        }
+      ],
+      "te": "రామకృష్ణ ఇంటికి కూడా ఒక బుజ్జి పిల్లీ, ఒక తెల్ల ఆవూ వచ్చాయి. కమల మురిసిపోయింది. ఆ సాయంత్రం ఆవు పాలు పితికి, పొయ్యి మీద కాచింది. గిన్నెలోంచి ఆవిరి పొగలు కక్కుతోంది. ఆ కమ్మని వాసనకు బుజ్జి పిల్లి ఆగలేకపోయింది. ఊదుకోకుండా, ఆగకుండా, మూతి మొత్తం వేడి వేడి పాలలో ముంచేసింది!",
+      "en": "To Ramakrishna's house, too, came a little kitten and a white cow. Kamala was delighted. That evening she milked the cow and boiled the milk on the stove. Steam was rising from the pot. At that lovely smell, the little kitten couldn't wait. Without blowing, without waiting, it dunked its whole face into the steaming hot milk!"
+    },
+    {
+      "img": "s3.jpg",
+      "alt": "The startled kitten springs away from the hot milk while Kamala pities it and Ramakrishna laughs with an idea",
+      "t": 45.17,
+      "fx": "none",
+      "cam": [1.04, 0, 0, 1.04, 0, 0],
+      "move": [62.78, 1.25, -8, 8],
+      "areas": [
+        {
+          "kind": "flame",
+          "box": [9, 45, 9, 21]
+        },
+        {
+          "kind": "smoke",
+          "box": [32, 33, 8, 27]
+        }
+      ],
+      "light": [
+        {
+          "kind": "glow",
+          "at": [13, 60]
+        }
+      ],
+      "te": "\"మ్యావ్!\" అని అరుస్తూ పిల్లి ఎగిరి గంతేసింది. మూతి చురుక్కుమంది, మీసాలు వణికాయి. గిన్నె వైపు ఒక్కసారి చూసి, తోక ఎత్తి పరుగు తీసింది. కమల బాధపడింది: \"అయ్యో, పాపం బుజ్జిది! ఇక పాలు ముట్టదేమో!\" రామకృష్ణ నవ్వుతూ కన్ను గీటాడు: \"ముట్టకపోతేనే మంచిది, కమలా. రేపటి నుంచి ఈ పాలు మనకి. పిల్లికి ఆహారం ఇంట్లో ఎలుకలే!\"",
+      "en": "\"Miaow!\" cried the kitten, and sprang into the air. Its nose stung, its whiskers trembled. It took one look at the pot, put its tail up and ran. Kamala felt sorry for it: \"Oh, the poor little thing! Now it'll never touch milk!\" Ramakrishna laughed and winked: \"All the better if it doesn't, Kamala. From tomorrow this milk is for us. The cat can dine on the rats in the house!\""
+    },
+    {
+      "img": "s4.jpg",
+      "alt": "In the sunny courtyard the lean cat pounces on a rat while Kamala churns butter beside the white cow",
+      "t": 69.94,
+      "fx": "sun",
+      "cam": [1.04, 0, 0, 1.2, -5, 3],
+      "cut": "black",
+      "areas": [
+        {
+          "kind": "cloth",
+          "box": [2, 9, 5, 22]
+        },
+        {
+          "kind": "cloth",
+          "box": [91, 33, 9, 8]
+        }
+      ],
+      "te": "నెలలు గడిచాయి. బుజ్జి పిల్లి సన్నగా, చురుగ్గా పెరిగింది. పాలు కనిపిస్తే చాలు, దూరంగా పారిపోయేది. కానీ ఎలుక కనిపిస్తే మాత్రం ఒక్క దూకులో పట్టేసేది. రామకృష్ణ ఇంట్లో ఒక్క ఎలుక కూడా మిగల్లేదు. ఆవు పాలతో కమల పెరుగు తోడేది, వెన్న చిలికేది. ఇద్దరూ కడుపు నిండా మజ్జిగ తాగేవారు.",
+      "en": "Months went by. The little kitten grew up lean and quick. The moment it saw milk, it ran far away. But the moment it saw a rat, it caught it in a single leap. Not one rat was left in Ramakrishna's house. With the cow's milk Kamala set curd and churned butter, and the two of them drank their fill of buttermilk."
+    },
+    {
+      "img": "s5.jpg",
+      "alt": "A fat grey cat snores on a cushion while rats carry off rice past its nose, and Tathacharya gapes in the doorway",
+      "t": 93.16,
+      "fx": "none",
+      "cam": [1.2, 4, -3, 1.04, 0, 0],
+      "areas": [
+        {
+          "kind": "flame",
+          "box": [46.5, 39, 2.6, 7]
+        },
+        {
+          "kind": "flame",
+          "box": [54, 39, 2.6, 7]
+        }
+      ],
+      "light": [
+        {
+          "kind": "glow",
+          "at": [51, 48]
+        }
+      ],
+      "te": "ఊళ్లో మిగతా ఇళ్లలో మాత్రం కథ వేరు. పిల్లులకు రోజూ గిన్నెల నిండా పాలు. అవి లావుగా, బద్దకంగా తయారయ్యాయి. తాతాచార్యుల పిల్లి అయితే చిన్న దిండులా ఉబ్బిపోయింది. అది గురక పెట్టి నిద్రపోతుంటే, దాని ముక్కు పక్కనుంచే ఎలుకలు దర్జాగా బియ్యం ఎత్తుకుపోతున్నాయి!",
+      "en": "In the other houses of the city, though, it was a different story. The cats got bowls full of milk every day. They grew fat and lazy. Tathacharya's cat swelled up like a little pillow. While it slept and snored, the rats strolled right past its nose and carried off the rice!"
+    },
+    {
+      "img": "s6.jpg",
+      "alt": "In court, a row of fat cats and one thin one; Tathacharya points and laughs, the king frowns, Ramakrishna smiles",
+      "t": 113.9,
+      "fx": "sparkle",
+      "cam": [1.04, 0, 0, 1.06, 0, 1],
+      "cut": "black",
+      "move": [127.57, 1.28, -5, -2],
+      "areas": [
+        {
+          "kind": "cloth",
+          "box": [81, 0, 8, 25]
+        }
+      ],
+      "te": "ఒక రోజు రాయలు, ప్రతి ఒక్కరూ తమ పిల్లిని సభకు తీసుకురావాలని చాటింపు వేయించారు. సభ నిండా లావు లావు పిల్లులే. వాటి మధ్యలో రామకృష్ణ పిల్లి ఒక్కటే సన్నగా ఉంది. తాతాచార్యులు వెటకారంగా నవ్వారు: \"చూశారా మహారాజా! పిల్లి పాలన్నీ రామకృష్ణే తాగేశాడు!\" రాయలు కనుబొమ్మలు ముడివేశారు: \"రామకృష్ణా, ఏమిటిది?\"",
+      "en": "One day Rayalu had it announced that everyone must bring their cat to court. The court was full of fat, fat cats. In the middle of them, Ramakrishna's cat alone was thin. Tathacharya laughed mockingly: \"Do you see, Your Majesty? Ramakrishna has drunk all the cat's milk himself!\" Rayalu knitted his brows: \"Ramakrishna, what is this?\""
+    },
+    {
+      "img": "s7.jpg",
+      "alt": "Ramakrishna's cat leaps from a pillar onto a rat while the fat cats yawn beside an untouched bowl of milk",
+      "t": 137.14,
+      "fx": "dust",
+      "cam": [1.04, 0, 0, 1.2, -4, 2],
+      "areas": [
+        {
+          "kind": "water",
+          "box": [72, 73, 13, 5]
+        },
+        {
+          "kind": "cloth",
+          "box": [89, 0, 8, 28]
+        }
+      ],
+      "te": "రామకృష్ణ వినయంగా చేతులు జోడించాడు: \"మహారాజా, నా పిల్లి పాలు తాగదు. కావాలంటే మీరే చూడండి.\" ఒక సేవకుడు వెండి గిన్నె నిండా పాలు తెచ్చి పిల్లి ముందు పెట్టాడు. పాలు చూడగానే పిల్లి బొచ్చు నిక్కబొడుచుకుంది. ఒక్క గెంతులో స్తంభం ఎక్కి కూర్చుంది. సరిగ్గా అప్పుడే ఒక ఎలుక సభ మధ్యలోంచి పరుగెత్తింది. లావు పిల్లులు ఆవలిస్తూ అలాగే పడుకున్నాయి. రామకృష్ణ పిల్లి మాత్రం స్తంభం మీద నుంచి దూకి, దాన్ని పట్టేసింది!",
+      "en": "Ramakrishna folded his hands humbly: \"Your Majesty, my cat doesn't drink milk. See for yourself, if you like.\" A servant brought a silver bowl full of milk and set it before the cat. The moment it saw the milk, the cat's fur stood on end. In a single bound it was up a pillar. Just then a rat ran across the middle of the court. The fat cats only yawned and lay where they were. But Ramakrishna's cat leapt down from the pillar and caught it!"
+    },
+    {
+      "img": "s8.jpg",
+      "alt": "The king laughs and hands Ramakrishna a bag of gold as his proud cat sits at his feet",
+      "t": 165.71,
+      "fx": "petals",
+      "cam": [1.06, 0, 0, 1.08, 0, 2],
+      "move": [178.39, 1.22, -5, 6],
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [91, 20, 9, 14]
+        }
+      ],
+      "te": "రామకృష్ణ నవ్వుతూ అన్నాడు: \"మహారాజా, మీరు పిల్లులను ఇచ్చింది ఎలుకలను పట్టడానికి కదా? పాలతో కడుపు నిండిన పిల్లి ఎలుకను ఎందుకు పట్టుకుంటుంది?\" రాయలు కడుపుబ్బ నవ్వారు: \"పిల్లి పాలు తాగకపోయినా, ఆ పాలు వృథా కాలేదని నాకు తెలుసులే, రామకృష్ణా!\" ఆ రోజు నుంచి ఊళ్లో పిల్లులకు పాలు సగానికి తగ్గించారు. ఇళ్లలో ఎలుకలు కూడా తగ్గిపోయాయి. కడుపు నిండిన పిల్లి ఎలుకను పట్టదు.",
+      "en": "Ramakrishna smiled and said: \"Your Majesty, you gave us the cats to catch rats, didn't you? Why would a cat whose belly is full of milk chase a rat?\" Rayalu laughed till his sides ached: \"Your cat may not drink milk, Ramakrishna, but I know very well that milk didn't go to waste!\" From that day, the city's cats got half as much milk. And the rats in the houses grew fewer too. A cat with a full belly catches no rats."
+    }
+  ],
+  "cues": [
+    [0, 2.95, "ఒక ఏడాది విజయనగరంలో ఎలుకల బెడద పట్టుకుంది."],
+    [3.69, 9.92, "ఇళ్లలో బియ్యం బస్తాలకు చిల్లులు, వంటింట్లో పిండి కుండలు బోర్లా, రాత్రంతా కిచకిచలే."],
+    [10.33, 12.86, "రాజభవనంలో కూడా ఎలుకలు గంతులేశాయి."],
+    [13.81, 24.23, "శ్రీకృష్ణదేవరాయలు సభలో ఒక ఆజ్ఞ వేశారు: \"ఊళ్లో ప్రతి ఇంటికీ ఒక పిల్లిని ఇస్తాం. పిల్లికి పాలు కావాలి కదా, అందుకే దానితో పాటు ఒక పాడి ఆవును కూడా ఇస్తాం!\""],
+    [25.24, 28.83, "రామకృష్ణ ఇంటికి కూడా ఒక బుజ్జి పిల్లీ, ఒక తెల్ల ఆవూ వచ్చాయి."],
+    [29.22, 30.56, "కమల మురిసిపోయింది."],
+    [30.56, 33.54, "ఆ సాయంత్రం ఆవు పాలు పితికి, పొయ్యి మీద కాచింది."],
+    [33.98, 35.98, "గిన్నెలోంచి ఆవిరి పొగలు కక్కుతోంది."],
+    [36.66, 39.35, "ఆ కమ్మని వాసనకు బుజ్జి పిల్లి ఆగలేకపోయింది."],
+    [39.89, 44.17, "ఊదుకోకుండా, ఆగకుండా, మూతి మొత్తం వేడి వేడి పాలలో ముంచేసింది!"],
+    [45.17, 48.07, "\"మ్యావ్!\" అని అరుస్తూ పిల్లి ఎగిరి గంతేసింది."],
+    [48.65, 51.11, "మూతి చురుక్కుమంది, మీసాలు వణికాయి."],
+    [51.58, 54.69, "గిన్నె వైపు ఒక్కసారి చూసి, తోక ఎత్తి పరుగు తీసింది."],
+    [55.35, 60.39, "కమల బాధపడింది: \"అయ్యో, పాపం బుజ్జిది! ఇక పాలు ముట్టదేమో!\""],
+    [60.39, 68.93, "రామకృష్ణ నవ్వుతూ కన్ను గీటాడు: \"ముట్టకపోతేనే మంచిది, కమలా. రేపటి నుంచి ఈ పాలు మనకి. పిల్లికి ఆహారం ఇంట్లో ఎలుకలే!\""],
+    [69.94, 70.84, "నెలలు గడిచాయి."],
+    [71.44, 74.65, "బుజ్జి పిల్లి సన్నగా, చురుగ్గా పెరిగింది."],
+    [74.99, 77.91, "పాలు కనిపిస్తే చాలు, దూరంగా పారిపోయేది."],
+    [78.55, 81.83, "కానీ ఎలుక కనిపిస్తే మాత్రం ఒక్క దూకులో పట్టేసేది."],
+    [82.28, 85.26, "రామకృష్ణ ఇంట్లో ఒక్క ఎలుక కూడా మిగల్లేదు."],
+    [86.09, 89.79, "ఆవు పాలతో కమల పెరుగు తోడేది, వెన్న చిలికేది."],
+    [89.79, 92.15, "ఇద్దరూ కడుపు నిండా మజ్జిగ తాగేవారు."],
+    [93.16, 95.47, "ఊళ్లో మిగతా ఇళ్లలో మాత్రం కథ వేరు."],
+    [96.12, 99.01, "పిల్లులకు రోజూ గిన్నెల నిండా పాలు."],
+    [99.01, 101.79, "అవి లావుగా, బద్దకంగా తయారయ్యాయి."],
+    [102.64, 106.38, "తాతాచార్యుల పిల్లి అయితే చిన్న దిండులా ఉబ్బిపోయింది."],
+    [106.38, 112.89, "అది గురక పెట్టి నిద్రపోతుంటే, దాని ముక్కు పక్కనుంచే ఎలుకలు దర్జాగా బియ్యం ఎత్తుకుపోతున్నాయి!"],
+    [113.9, 118.64, "ఒక రోజు రాయలు, ప్రతి ఒక్కరూ తమ పిల్లిని సభకు తీసుకురావాలని చాటింపు వేయించారు."],
+    [119.12, 121.05, "సభ నిండా లావు లావు పిల్లులే."],
+    [121.44, 124.59, "వాటి మధ్యలో రామకృష్ణ పిల్లి ఒక్కటే సన్నగా ఉంది."],
+    [125.07, 131.45, "తాతాచార్యులు వెటకారంగా నవ్వారు: \"చూశారా మహారాజా! పిల్లి పాలన్నీ రామకృష్ణే తాగేశాడు!\""],
+    [132.2, 136.13, "రాయలు కనుబొమ్మలు ముడివేశారు: \"రామకృష్ణా, ఏమిటిది?\""],
+    [137.14, 144.64, "రామకృష్ణ వినయంగా చేతులు జోడించాడు: \"మహారాజా, నా పిల్లి పాలు తాగదు. కావాలంటే మీరే చూడండి.\""],
+    [145.34, 148.7, "ఒక సేవకుడు వెండి గిన్నె నిండా పాలు తెచ్చి పిల్లి ముందు పెట్టాడు."],
+    [149.12, 151.79, "పాలు చూడగానే పిల్లి బొచ్చు నిక్కబొడుచుకుంది."],
+    [152.22, 154.21, "ఒక్క గెంతులో స్తంభం ఎక్కి కూర్చుంది."],
+    [154.61, 157.85, "సరిగ్గా అప్పుడే ఒక ఎలుక సభ మధ్యలోంచి పరుగెత్తింది."],
+    [158.29, 160.78, "లావు పిల్లులు ఆవలిస్తూ అలాగే పడుకున్నాయి."],
+    [161.22, 164.7, "రామకృష్ణ పిల్లి మాత్రం స్తంభం మీద నుంచి దూకి, దాన్ని పట్టేసింది!"],
+    [165.71, 175.78, "రామకృష్ణ నవ్వుతూ అన్నాడు: \"మహారాజా, మీరు పిల్లులను ఇచ్చింది ఎలుకలను పట్టడానికి కదా? పాలతో కడుపు నిండిన పిల్లి ఎలుకను ఎందుకు పట్టుకుంటుంది?\""],
+    [176.57, 183.6, "రాయలు కడుపుబ్బ నవ్వారు: \"పిల్లి పాలు తాగకపోయినా, ఆ పాలు వృథా కాలేదని నాకు తెలుసులే, రామకృష్ణా!\""],
+    [184.22, 187.55, "ఆ రోజు నుంచి ఊళ్లో పిల్లులకు పాలు సగానికి తగ్గించారు."],
+    [188.27, 190.18, "ఇళ్లలో ఎలుకలు కూడా తగ్గిపోయాయి."],
+    [191.03, 193.46, "కడుపు నిండిన పిల్లి ఎలుకను పట్టదు."]
+  ]
+}
