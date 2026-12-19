@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.31.1 (2026-12-19): the channel's opening and end screen
+
+- Every whole-story YouTube video now opens with the channel's sound signature: a short veena phrase (Sa, Pa, Sa) for 2 seconds while the first picture fades in under a title card (the Telugu title large, the English title and series, and Telugu Kathala Mandapam on a red tag), before the narration starts. The captions file moves with it. The website and the Shorts are unchanged.
+- Every whole-story YouTube video now ends with the channel's own end screen for 7 seconds: Telugu Kathala Mandapam in the old-magazine frame, with a frame for the next story and a circle for subscribing, which the owner fills in with YouTube's end screen elements. The card's garbled Telugu "subscribe" was redrawn as సబ్‌స్క్రైబ్. The Short is left as it was.
+
 ## 0.31.0 (2026-12-19): the eighteenth story, Panchatantra 5
 
 - Egirina Vala (The Net That Flew), Panchatantra part 5: the princes ask Vishnusharma why anyone needs friends, and he tells of Chitragriva, king of the doves. A hunter scatters rice under a net in a forest where nobody lives; the king smells a trick, but the hungry young doves swoop down and the net falls on them all. Instead of struggling one by one, the king has them fly up together, net and all, leaving the hunter running below, and takes them to his old friend Hiranyaka the mouse, who gnaws them free, the king's own cords last, at the king's wish. Ten painted scenes (the ashram frame pictures reused) and a 3½-minute narration in Telugu: Achernar tells it, with voices for Vishnusharma, the prince, the dove king, the young doves, the hunter and the mouse. Staged with something moving in every scene: leaves, river water, the lamp's flame and glow, and the camera on the dove king's and the mouse's lines. As the flock lifts the net into the sky, the doves, the net and the hunter drift against the forest (depth).

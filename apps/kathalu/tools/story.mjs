@@ -42,7 +42,7 @@ import { castFor, draftProblems, staging, hasVoices, speechTagWarnings, loadDraf
 import { animate, ANIMATE_MODEL, calls, IMAGE_MODEL, paint, speak, speakLines, transcribe, TTS_MODEL } from "./lib/services.mjs";
 import { budgetPence, clipPlan, COST_NOTE, finishGraph, hasSpeech, motionPrompt, pence, pounds, sceneGraph, TOKENS_PER_CLIP } from "./lib/animation.mjs";
 import { capPieces, compareCues, piecesFromSilences, sentences, timeStory, unLatin } from "./lib/timing.mjs";
-import { buildAss, buildCoverAss, buildSrt, coverGraph, coverLayout, coverOverlaySvg, filterGraph, sceneFrames, shortCut, videoPictures } from "./lib/video.mjs";
+import { buildAss, buildCoverAss, buildSrt, coverGraph, coverLayout, coverOverlaySvg, END_SCREEN, filterGraph, INTRO, sceneFrames, shortCut, videoPictures } from "./lib/video.mjs";
 import { overlayKey, renderOverlay } from "./lib/overlay.mjs";
 import { beatPicture, depthLayers } from "./lib/layers.mjs";
 import { accessToken, confirmCode, deleteVideo, insertCaptions, metadata, myChannel, privacyFor, QUOTA, setThumbnail, updateSnippet, uploadVideo, videoStatus } from "./lib/youtube.mjs";
@@ -567,8 +567,12 @@ async function cmdVideo() {
   // Captions are left out of the picture unless asked for; the .srt beside
   // the video is for uploading to YouTube as captions viewers can turn off.
   const captions = rest.includes("--captions");
-  writeFileSync(`${dir}${id}.srt`, buildSrt(story.cues, story.cues.map((c) => lat(c[2]))));
-  if (rest.includes("--animated")) return videoAnimated(story, lat, dir, fonts, captions);
+  const animated = rest.includes("--animated");
+  // The whole-story video opens with the channel's veena and title card
+  // (--no-intro leaves it off); its captions come that much later too.
+  const intro = !animated && !rest.includes("--no-intro") ? INTRO.seconds : 0;
+  writeFileSync(`${dir}${id}.srt`, buildSrt(story.cues, story.cues.map((c) => lat(c[2])), intro));
+  if (animated) return videoAnimated(story, lat, dir, fonts, captions);
   const asked = rest.filter((a) => !a.startsWith("--"));
   const cuts = asked.length ? asked : ["wide", "short"];
   // The weather, drawn once for the whole story by the page's own effects
@@ -593,15 +597,22 @@ async function cmdVideo() {
     const scenes = story.scenes.filter((s) => s.t < end);
     const cues = story.cues.filter((c) => c[0] < stop);
     const ass = `${dir}${cut}.ass`;
-    writeFileSync(ass, buildAss({ title: story.title, titleEn: story.titleEn, titleLat: lat(story.title), cues, lat: cues.map((c) => lat(c[2])), end, captions }, cut));
+    const lead = short ? 0 : intro;
+    writeFileSync(ass, buildAss({ title: story.title, titleEn: story.titleEn, titleLat: lat(story.title), cues, lat: cues.map((c) => lat(c[2])), end, captions, intro: lead, kind: coverKind(story) }, cut));
     const graph = `${dir}${cut}.filter`;
-    writeFileSync(graph, filterGraph({ scenes, end, ass, fonts, overlay: !!weather, ...(short ? { fadeAt: stop } : {}) }, cut));
-    const out = `${dir}${id}${short ? "-short" : ""}.mp4`;
-    say(`Rendering ${out} (${end.toFixed(0)} s)…`);
     const pics = videoPictures(scenes);
+    // The channel's end screen follows the story on the wide cut (--no-end-screen leaves it off).
+    const card = !short && !rest.includes("--no-end-screen");
+    const cardInput = scenes.length + 1 + (weather ? 1 : 0) + pics.layers.length;
+    const veenaInput = cardInput + (card ? 1 : 0);
+    writeFileSync(graph, filterGraph({ scenes, end, ass, fonts, overlay: !!weather, ...(short ? { fadeAt: stop } : {}), ...(card ? { endScreen: cardInput } : {}), ...(lead ? { intro: veenaInput } : {}) }, cut));
+    const out = `${dir}${id}${short ? "-short" : ""}.mp4`;
+    const length = end + lead + (card ? END_SCREEN.seconds : 0);
+    say(`Rendering ${out} (${length.toFixed(0)} s${lead ? `, with the ${lead} s opening` : ""}${card ? `, with the ${END_SCREEN.seconds} s end screen` : ""})…`);
     const inputs = pics.main.flatMap((f) => ["-i", `${storyDir(id)}img/${f}`]);
     const layers = pics.layers.flatMap((l) => ["-i", `${storyDir(id)}img/${l.img}`]);
-    ffmpeg([...inputs, "-i", `${storyDir(id)}narration.mp3`, ...(weather ? ["-i", weather] : []), ...layers, "-filter_complex_script", graph, "-map", "[vout]", "-map", "[aout]", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", "-t", String(end), out]);
+    const cardIn = card ? ["-loop", "1", "-framerate", "30", "-t", String(END_SCREEN.seconds), "-i", `${APP_DIR}${END_SCREEN.file}`] : [];
+    ffmpeg([...inputs, "-i", `${storyDir(id)}narration.mp3`, ...(weather ? ["-i", weather] : []), ...layers, ...cardIn, ...(lead ? ["-i", `${APP_DIR}${INTRO.file}`] : []), "-filter_complex_script", graph, "-map", "[vout]", "-map", "[aout]", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", "-t", String(length), out]);
   }
   say(`\nDone: ${dir}. Upload by hand, with ${id}.srt as the Telugu captions, then add the link to the draft as youtube: and assemble again.`);
 }
@@ -983,7 +994,10 @@ async function cmdYoutube() {
   // The captions, as `pnpm story video` writes them: not burned in, so viewers can turn them off.
   const lat = latinFor(story);
   const srt = `${dir}${id}.srt`;
-  writeFileSync(srt, buildSrt(story.cues, story.cues.map((c) => lat(c[2]))));
+  // The video's own captions (`pnpm story video` writes them on its clock, the opening included), else fresh ones.
+  const made = `${work(id)}video/${id}.srt`;
+  if (!rest.includes("--animated") && existsSync(made)) copyFileSync(made, srt);
+  else writeFileSync(srt, buildSrt(story.cues, story.cues.map((c) => lat(c[2]))));
   const record = `${dir}uploaded.json`;
 
   say(`Title:          ${meta.snippet.title}`);
