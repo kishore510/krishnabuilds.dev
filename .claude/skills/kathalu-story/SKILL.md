@@ -81,6 +81,9 @@ Telugu.
   helps (`glow` at a lamp, with `fx: none`; `dusk`; a `flash` or `shadow`
   in a spooky scene). Look at the painting with a 10% grid to read the
   boxes. See "Staging" in `docs/kathalu/making-a-story.md`.
+  A `beat:` (one changed picture on the key line) and `depth:` (the people
+  drifting against the background) cost about 5p each and are a trial
+  (Phase V3): add them only once the owner has kept them, or asks.
 
 ## 4. Listen
 

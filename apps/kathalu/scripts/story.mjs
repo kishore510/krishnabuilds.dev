@@ -29,7 +29,9 @@ export const SUMMARY_MAX = 100;
 /**
  * @typedef {{ kind: string, box: number[] }} Area a moving area: a flame, water, smoke, leaves or cloth, in a box of the picture
  * @typedef {{ kind: string, at?: number[], t?: number, box?: number[] }} Light light over a scene: glow (at), dusk, dawn, flash (t), shadow (t, box)
- * @typedef {{ img: string, alt: string, t: number, fx: string, cam: number[], te: string, en: string, cut?: string, move?: number[], areas?: Area[], light?: Light[] }} Scene
+ * @typedef {{ img: string, t: number, before?: boolean }} Beat a second version of the picture with one change, crossfaded on a line at t (shown until t if before)
+ * @typedef {{ back: string, front: string }} Depth the picture as two layers, the people (front, with alpha) lifted off the background (back)
+ * @typedef {{ img: string, alt: string, t: number, fx: string, cam: number[], te: string, en: string, cut?: string, move?: number[], areas?: Area[], light?: Light[], beat?: Beat, depth?: Depth }} Scene
  * @typedef {{ id: string, title: string, titleEn: string, blurb: string }} Series
  * @typedef {{
  *   id: string, title: string, titleEn: string, description: string, place: string, moral: string,
@@ -107,12 +109,25 @@ export function problems(story, dir) {
           if (l.kind === "shadow" && !isBox(l.box)) out.push(`${at}: a shadow passes across a box: [x%, y%, w%, h%] inside the picture`);
         }
     }
+    if (s.beat !== undefined) {
+      const end = i < story.scenes.length - 1 ? story.scenes[i + 1].t : (n?.seconds ?? Infinity);
+      const b = s.beat;
+      if (!b || typeof b.img !== "string" || !existsSync(`${dir}img/${b.img}`)) out.push(`${at}: a beat is { img, t, before? } with its picture in img/`);
+      else if (!(Number.isFinite(b.t) && b.t > s.t && b.t < end - 0.6)) out.push(`${at}: a beat's time t is inside the scene`);
+      if (s.areas || s.depth) out.push(`${at}: a beat goes in a scene without moving areas or depth`);
+    }
+    if (s.depth !== undefined) {
+      const d = s.depth;
+      if (!d || [d.back, d.front].some((f) => typeof f !== "string" || !existsSync(`${dir}img/${f}`))) out.push(`${at}: depth is { back, front } with both pictures in img/`);
+      if (s.areas) out.push(`${at}: depth goes in a scene without moving areas`);
+    }
     if (s.move !== undefined) {
       const end = i < story.scenes.length - 1 ? story.scenes[i + 1].t : (n?.seconds ?? Infinity);
       if (!Array.isArray(s.move) || s.move.length !== 4 || s.move.some((v) => !Number.isFinite(v)) || s.move[1] < 1) out.push(`${at}: move is [at, scale, x%, y%], a second camera move from a line's start, scale 1 or more`);
       else if (!(s.move[0] > s.t && s.move[0] < end - 1)) out.push(`${at}: move starts at ${s.move[0]}, outside the scene (${s.t} to ${end}, less a second)`);
     }
   });
+  if (story.scenes.filter((s) => s.beat).length > 2) out.push("two beats a story at most");
   let prev = -1;
   story.cues.forEach(([start, end, text], i) => {
     if (!(start > prev) || !(end > start) || !text) out.push(`caption ${i + 1} is out of order, empty or ends before it starts`);

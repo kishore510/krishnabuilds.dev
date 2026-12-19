@@ -160,7 +160,9 @@
     const LAT = data.lat || [];
     const BOLTS = data.lightning || [];
     const stage = $("k-stage");
-    const imgs = [...stage.querySelectorAll("img")];
+    const imgs = [...stage.querySelectorAll("img:not(.k-layer)")];
+    // A scene's extra pictures: a beat, and depth's back and front.
+    const layers = imgs.map((_, k) => ({ beat: stage.querySelector(`[data-beat="${k}"]`), back: stage.querySelector(`[data-back="${k}"]`), front: stage.querySelector(`[data-front="${k}"]`) }));
     const cv = $("k-fx");
     const card = $("k-card");
     const nextLink = $("k-next");
@@ -467,13 +469,24 @@
         FX.spawn(S[i].fx);
         en.textContent = S[i].en;
       }
+      const show = (el, op, cam) => {
+        if (!el) return;
+        if (el.style.opacity !== String(op)) el.style.opacity = String(op);
+        if (op && cam) el.style.transform = `translate(${cam[1]}%,${cam[2]}%) scale(${cam[0]})`;
+      };
       imgs.forEach((im, k) => {
         const op = k === i ? L.op : k === L.prev ? 1 : 0;
-        if (im.style.opacity !== String(op)) im.style.opacity = String(op);
-        if (op && !reduce) {
-          const [sc, x, y] = KM.camAt(S[k], endOf(k), t);
-          im.style.transform = `translate(${x}%,${y}%) scale(${sc})`;
-        }
+        const lay = layers[k];
+        const cam = op && !reduce ? KM.camAt(S[k], endOf(k), t) : null;
+        // Depth: the back and the front in place of the picture, once both
+        // have loaded; the front's camera goes a little further.
+        const deep = !reduce && lay.back && lay.front && lay.back.complete && lay.front.complete;
+        show(im, deep ? 0 : op, cam);
+        show(lay.back, deep ? op : 0, cam);
+        show(lay.front, deep ? op : 0, deep && op ? KM.camAt(KM.deeper(S[k]), endOf(k), t) : null);
+        // A beat: its picture fades in on its line (with reduced motion, it cuts).
+        const b = S[k].beat;
+        show(lay.beat, b ? op * (reduce ? Number(b.before ? t < b.t : t >= b.t) : KM.beatOp(S[k], t)) : 0, cam);
       });
       cv.style.opacity = String(L.fx);
       dots.forEach((d, j) => {

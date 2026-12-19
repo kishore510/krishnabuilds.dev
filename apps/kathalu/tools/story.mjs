@@ -12,6 +12,8 @@
 //   pnpm story time <id>             captions and scene times from the recording
 //   pnpm story assemble <id>         write stories/<id>/ from the work folder
 //   pnpm story stage <id>            camera, effects, cuts and moves from the draft into story.json (no re-recording)
+//   pnpm story beat <id> <n>         optional: scene n repainted with its beat's one change (about 5p; --again repaints)
+//   pnpm story depth <id> <n>        optional: scene n's people lifted off the background (about 5p; --again repaints)
 //   pnpm story video <id>            the MP4s for YouTube and Shorts
 //   pnpm story animate <id> [n] --go optional, costly: a moving clip per scene, for
 //                                    pnpm story video <id> --animated
@@ -40,8 +42,9 @@ import { castFor, draftProblems, staging, hasVoices, speechTagWarnings, loadDraf
 import { animate, ANIMATE_MODEL, calls, IMAGE_MODEL, paint, speak, speakLines, transcribe, TTS_MODEL } from "./lib/services.mjs";
 import { budgetPence, clipPlan, COST_NOTE, finishGraph, hasSpeech, motionPrompt, pence, pounds, sceneGraph, TOKENS_PER_CLIP } from "./lib/animation.mjs";
 import { capPieces, compareCues, piecesFromSilences, sentences, timeStory, unLatin } from "./lib/timing.mjs";
-import { buildAss, buildCoverAss, buildSrt, coverGraph, coverLayout, coverOverlaySvg, filterGraph, sceneFrames, shortCut } from "./lib/video.mjs";
+import { buildAss, buildCoverAss, buildSrt, coverGraph, coverLayout, coverOverlaySvg, filterGraph, sceneFrames, shortCut, videoPictures } from "./lib/video.mjs";
 import { overlayKey, renderOverlay } from "./lib/overlay.mjs";
+import { beatPicture, depthLayers } from "./lib/layers.mjs";
 import { accessToken, confirmCode, deleteVideo, insertCaptions, metadata, myChannel, privacyFor, QUOTA, setThumbnail, updateSnippet, uploadVideo, videoStatus } from "./lib/youtube.mjs";
 
 const require = createRequire(import.meta.url);
@@ -443,6 +446,8 @@ function cmdStage() {
       s.cut ? `cut ${s.cut}` : "",
       s.move ? `move at ${s.move[0]} s to ${s.move.slice(1).join(" ")}` : "",
       ...(s.areas ?? []).map((x) => `${x.kind} in ${x.box.join(" ")}`),
+      s.beat ? `beat ${s.beat.img} ${s.beat.before ? "until" : "from"} ${s.beat.t} s` : "",
+      s.depth ? `depth ${s.depth.back} + ${s.depth.front}` : "",
       ...(s.light ?? []).map((l) => [`light ${l.kind}`, l.at ? `at ${l.at.join(" ")}` : "", l.t !== undefined ? `at ${l.t} s` : "", l.box ? `across ${l.box.join(" ")}` : ""].filter(Boolean).join(" ")),
     ]
       .filter(Boolean)
@@ -450,6 +455,67 @@ function cmdStage() {
     say(`Scene ${i + 1}: ${s.fx}, cam ${s.cam.join(" ")}${extra ? `, ${extra}` : ""}`);
   });
   say(`\nWritten stories/${id}/story.json. Next: pnpm build and look at it; pnpm story video ${id} for YouTube.`);
+}
+
+/** What a repaint keeps: everything but the one change. */
+const KEEP =
+  "Keep everything else exactly as it is: the same picture, the same framing and size, the same drawing style, line work and colours, every other thing in the same place. Do not add any text.";
+
+/**
+ * One repaint of a scene's picture for a beat or depth (about 5p), kept in
+ * the work folder's paint/ and used again unless --again. The picture is
+ * the story's own, so the story is assembled first.
+ * @param {number} n @param {string} name @param {string} prompt
+ */
+async function repaint(n, name, prompt) {
+  const painting = `${storyDir(id)}img/s${n}.jpg`;
+  if (!existsSync(painting)) throw new Error(`Scene ${n} has no picture in stories/${id}/img/: assemble it first`);
+  const dir = `${work(id)}paint/`;
+  mkdirSync(dir, { recursive: true });
+  const path = `${dir}s${n}-${name}-raw.jpg`;
+  if (existsSync(path) && !rest.includes("--again")) say(`Using ${path} (--again repaints it, about 5p)`);
+  else {
+    say(`Repainting scene ${n} (${IMAGE_MODEL}, about 5p)…`);
+    await savePicture(await paint(`Edit this picture. ${prompt} ${KEEP}`, [painting]), path);
+  }
+  return { painting, raw: path };
+}
+
+/** The scene a beat or depth command is for, from its draft. @param {"beat" | "depth"} what */
+function layerScene(what) {
+  const n = Number(rest[0]);
+  const s = loadDraft(draftPath(id)).scenes[n - 1];
+  if (!s) throw new Error(`pnpm story ${what} ${id} <scene number> [--again]`);
+  if (!s[what]) throw new Error(`Scene ${n} has no ${what}: line in the draft`);
+  return { n, s };
+}
+
+/**
+ * A beat: the scene's picture repainted with one change, used inside the
+ * beat's box, into stories/<id>/img/s<n>b.jpg. Then stage it.
+ */
+async function cmdBeat() {
+  const { n, s } = layerScene("beat");
+  const b = /** @type {NonNullable<typeof s.beat>} */ (s.beat);
+  const { painting, raw } = await repaint(n, "beat", `Change only this: ${b.change}.`);
+  const out = `${storyDir(id)}img/s${n}b.jpg`;
+  await beatPicture(painting, raw, b.box, out);
+  say(`Written ${out}: look at it beside s${n}.jpg, then pnpm story stage ${id}.`);
+}
+
+/**
+ * Depth: the scene's picture repainted without its people (the plate), and
+ * from the two, the back and the front layers into stories/<id>/img/.
+ */
+async function cmdDepth() {
+  const { n, s } = layerScene("depth");
+  const { painting, raw } = await repaint(n, "back", `Remove only these: ${s.depth}. Paint what would be behind them instead, so the place is empty of them.`);
+  const back = `${storyDir(id)}img/s${n}-back.jpg`;
+  const front = `${storyDir(id)}img/s${n}-front.png`;
+  const cover = await depthLayers(painting, raw, back, front);
+  say(`Written ${back} and ${front}: the people cover ${(cover * 100).toFixed(0)}% of the picture.`);
+  if (cover < 0.02 || cover > 0.4) say("That is a lot or very little: look at the front layer, and leave depth out if its edges are not clean.");
+  say(`Look at the front layer's edges, then pnpm story stage ${id}.`);
 }
 
 /** The fonts the video and the cover draw with, into <dir>fonts/. @param {string} dir */
@@ -532,8 +598,10 @@ async function cmdVideo() {
     writeFileSync(graph, filterGraph({ scenes, end, ass, fonts, overlay: !!weather, ...(short ? { fadeAt: stop } : {}) }, cut));
     const out = `${dir}${id}${short ? "-short" : ""}.mp4`;
     say(`Rendering ${out} (${end.toFixed(0)} s)…`);
-    const inputs = scenes.flatMap((s) => ["-i", `${storyDir(id)}img/${s.img}`]);
-    ffmpeg([...inputs, "-i", `${storyDir(id)}narration.mp3`, ...(weather ? ["-i", weather] : []), "-filter_complex_script", graph, "-map", "[vout]", "-map", "[aout]", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", "-t", String(end), out]);
+    const pics = videoPictures(scenes);
+    const inputs = pics.main.flatMap((f) => ["-i", `${storyDir(id)}img/${f}`]);
+    const layers = pics.layers.flatMap((l) => ["-i", `${storyDir(id)}img/${l.img}`]);
+    ffmpeg([...inputs, "-i", `${storyDir(id)}narration.mp3`, ...(weather ? ["-i", weather] : []), ...layers, "-filter_complex_script", graph, "-map", "[vout]", "-map", "[aout]", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", "-t", String(end), out]);
   }
   say(`\nDone: ${dir}. Upload by hand, with ${id}.srt as the Telugu captions, then add the link to the draft as youtube: and assemble again.`);
 }
@@ -942,7 +1010,7 @@ async function cmdYoutube() {
 }
 
 /** @type {Record<string, () => unknown>} */
-const COMMANDS = { youtube: cmdYoutube, new: cmdNew, check: cmdCheck, approve: cmdApprove, paint: () => cmdPaint(rest), keep: cmdKeep, record: cmdRecord, time: cmdTime, assemble: cmdAssemble, stage: cmdStage, video: cmdVideo, animate: cmdAnimate, make: cmdMake };
+const COMMANDS = { youtube: cmdYoutube, new: cmdNew, check: cmdCheck, approve: cmdApprove, paint: () => cmdPaint(rest), keep: cmdKeep, record: cmdRecord, time: cmdTime, assemble: cmdAssemble, stage: cmdStage, beat: cmdBeat, depth: cmdDepth, video: cmdVideo, animate: cmdAnimate, make: cmdMake };
 if (!cmd || !(cmd in COMMANDS) || !id) {
   say(`pnpm story <${Object.keys(COMMANDS).join("|")}> <id>`);
   process.exit(1);

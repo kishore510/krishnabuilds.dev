@@ -17,7 +17,7 @@ export const FPS = 30;
 /**
  * The page's motion numbers and functions (src/motion.js), run here so the
  * video's fades and lightning follow the same ones.
- * @type {{ FADE: { cross: number, out: number, in: number }, FLASH: { d: number, at: number[] }, outFor: (S: { t: number }[], i: number) => number, look: (S: { t: number, cut?: string }[], t: number) => { i: number, op: number, prev: number, fx: number }, camAt: (s: { t: number, cam: number[], move?: number[] }, end: number, t: number) => number[], flashAt: (bolts: number[], t: number) => number }}
+ * @type {{ FADE: { cross: number, out: number, in: number }, FLASH: { d: number, at: number[] }, outFor: (S: { t: number }[], i: number) => number, look: (S: { t: number, cut?: string }[], t: number) => { i: number, op: number, prev: number, fx: number }, camAt: (s: { t: number, cam: number[], move?: number[] }, end: number, t: number) => number[], flashAt: (bolts: number[], t: number) => number, BEAT: number, DEPTH: number, deeper: (s: { t: number, cam: number[], move?: number[] }) => { t: number, cam: number[], move?: number[] }, beatOp: (s: { beat?: { t: number, before?: boolean } }, t: number) => number }}
  */
 export const MOTION = (() => {
   /** @type {{ window: Record<string, any> }} */
@@ -157,12 +157,34 @@ export function buildAss(s, cut) {
 }
 
 /**
+ * @typedef {{ cam: number[], t: number, cut?: string, move?: number[], img?: string, beat?: { img: string, t: number, before?: boolean }, depth?: { back: string, front: string } }} VideoScene
+ */
+
+/**
+ * The pictures the video reads, in input order: each scene's picture (the
+ * back layer where it has depth), then, after the narration and the
+ * weather, the depth scenes' fronts and the beats' pictures.
+ * @param {VideoScene[]} scenes
+ */
+export function videoPictures(scenes) {
+  const main = scenes.map((s) => (s.depth ? s.depth.back : /** @type {string} */ (s.img)));
+  /** @type {{ scene: number, kind: "front" | "beat", img: string }[]} */
+  const layers = [];
+  scenes.forEach((s, i) => s.depth && layers.push({ scene: i, kind: "front", img: s.depth.front }));
+  scenes.forEach((s, i) => s.beat && layers.push({ scene: i, kind: "beat", img: s.beat.img }));
+  return { main, layers };
+}
+
+/**
  * The ffmpeg filter graph for one cut. Inputs 0..n-1 are the scenes'
  * pictures, input n the narration, and input n+1, with `overlay`, the
  * weather (a video with see-through pixels, 1920x1080, from the story's
- * start). Each scene crossfades in over the last, or with `cut: "black"`
- * the last fades to black and it fades in from black, as on the page.
- * @param {{ scenes: { cam: number[], t: number, cut?: string, move?: number[] }[], end: number, ass: string, fonts: string, fadeAt?: number, overlay?: boolean }} s
+ * start); then the layers in videoPictures' order. Each scene crossfades in
+ * over the last, or with `cut: "black"` the last fades to black and it
+ * fades in from black, as on the page. A depth scene's front moves on the
+ * deeper camera over its back; a beat's picture fades in (or out) over the
+ * scene on its line.
+ * @param {{ scenes: VideoScene[], end: number, ass: string, fonts: string, fadeAt?: number, overlay?: boolean }} s
  * @param {"wide" | "short"} cut
  */
 export function filterGraph(s, cut) {
@@ -175,6 +197,8 @@ export function filterGraph(s, cut) {
   const { FADE } = MOTION;
   const cross = Math.round(FADE.cross * FPS);
   const starts = frames.map((_, i) => frames.slice(0, i).reduce((a, b) => a + b, 0));
+  const first = S.length + 1 + (s.overlay ? 1 : 0);
+  const layers = videoPictures(S).layers.map((l, k) => ({ ...l, input: first + k }));
   const parts = S.map((scene, i) => {
     const next = S[i + 1];
     // A scene that crossfades into the next runs on under it, holding still.
@@ -188,7 +212,24 @@ export function filterGraph(s, cut) {
       fades += `,fade=t=out:st=${(frames[i] - o) / FPS}:d=${o / FPS}`;
     }
     // Zooming from a large copy keeps the slow camera from stepping.
-    return `[${i}:v]scale=5504:3072,setsar=1,zoompan=z='${e.z}':x='${e.x}':y='${e.y}':d=${d}:s=${size}:fps=${FPS},settb=1/${FPS}${fades}[v${i}]`;
+    const zoom = (/** @type {{ z: string, x: string, y: string }} */ c) => `scale=5504:3072,setsar=1,zoompan=z='${c.z}':x='${c.x}':y='${c.y}':d=${d}:s=${size}:fps=${FPS},settb=1/${FPS}`;
+    const own = layers.filter((l) => l.scene === i);
+    if (!own.length) return `[${i}:v]${zoom(e)}${fades}[v${i}]`;
+    const lines = [`[${i}:v]${zoom(e)}[b${i}_0]`];
+    own.forEach((l, k) => {
+      let pic;
+      if (l.kind === "front") {
+        const deep = MOTION.deeper(scene);
+        const dm = deep.move ? { at: Math.round((deep.move[0] - scene.t) * FPS), to: deep.move.slice(1) } : undefined;
+        pic = `format=rgba,${zoom(camExpr(deep.cam, frames[i], dm))}`;
+      } else {
+        const b = /** @type {{ t: number, before?: boolean }} */ (scene.beat);
+        pic = `${zoom(e)},format=yuva420p,fade=t=${b.before ? "out" : "in"}:st=${Math.round((b.t - scene.t) * 100) / 100}:d=${MOTION.BEAT}:alpha=1`;
+      }
+      lines.push(`[${l.input}:v]${pic}[l${i}_${k}]`, `[b${i}_${k}][l${i}_${k}]overlay=0:0,format=yuv420p[b${i}_${k + 1}]`);
+    });
+    lines.push(`[b${i}_${own.length}]null${fades}[v${i}]`);
+    return lines.join(";\n");
   });
   // Joined one by one: a crossfade from the next scene's start, or straight
   // on after a fade to black.
