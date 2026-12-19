@@ -7,7 +7,7 @@ import { latinFor } from "../scripts/translit.mjs";
 import { castFor, draftProblems, hasVoices, speechTagWarnings, NARRATOR, parseDraft, splitSpeakers, teluguHash, template } from "../tools/lib/draft.mjs";
 import { capPieces, compareCues, piecesFromSilences, sentences, timeStory, unLatin } from "../tools/lib/timing.mjs";
 import { budgetPence, clipPlan, finishGraph, hasSpeech, motionPrompt, pence, pounds, sceneGraph, TOKENS_PER_CLIP } from "../tools/lib/animation.mjs";
-import { assTime, buildAss, buildCoverAss, buildSrt, camExpr, CHANNEL, coverGraph, coverOverlaySvg, filterGraph, sceneFrames, shortCut } from "../tools/lib/video.mjs";
+import { assTime, buildAss, buildCoverAss, buildSrt, camExpr, CHANNEL, coverGraph, coverLayout, coverOverlaySvg, filterGraph, sceneFrames, shortCut } from "../tools/lib/video.mjs";
 
 const read = (path) => readFileSync(`${APP_DIR}${path}`, "utf8");
 const story = JSON.parse(read("stories/chillu-kunda/story.json"));
@@ -300,11 +300,18 @@ describe("the YouTube cover", () => {
     expect(CHANNEL.en).toBe("Telugu Kathala Mandapam");
     const long = buildCoverAss({ title: "కాకులకూ గుడ్లగూబలకూ పగ ఎందుకు?", titleEn: "Why the Crows and the Owls Became Enemies", kind: "A classic Telugu tale" });
     expect(long).not.toContain("A classic Telugu tale");
-    expect(long).toContain("Style: Title,Mandali,108,");
+    expect(long).toContain("Style: Title,Noto Sans Telugu,86,");
+    // The owner's look: a bold title, top left, and the English on a band under it.
+    expect(gowri).toContain("Style: Title,Noto Sans Telugu,150,");
+    expect(coverLayout({ title: "గౌరి హోటల్", titleEn: "Gowri's Hotel", kind: "A Telugu village tale" }).band.y).toBe(267);
+    const crane = { title: "అబద్ధాల కొంగ", titleEn: "The Crane's Sweet Lies", kind: "A Panchatantra tale", enY: 400 };
+    expect(buildCoverAss(crane)).toContain(",En,,0,0,0,,{\\pos(640,438)}The Crane's Sweet Lies · A Panchatantra tale");
+    expect(coverLayout(crane).band).toMatchObject({ y: 400, h: 76 });
   });
 
   it("lays the shapes over the painting, then the words", () => {
-    expect(coverOverlaySvg()).toContain('fill="#8a1810"');
+    expect(coverOverlaySvg({ x: 100, y: 400, w: 600, h: 76 })).toContain('fill="#8a1810"');
+    expect(coverOverlaySvg({ x: 100, y: 400, w: 600, h: 76 })).toContain('<rect x="100" y="400" width="600" height="76" rx="16" fill="#5c1a12"');
     const g = coverGraph("/w/cover.ass", "/w/fonts/");
     expect(g).toMatch(/^\[0:v\]scale=1280:720/);
     expect(g).toContain("[pic][1:v]overlay=0:0,ass='/w/cover.ass':fontsdir='/w/fonts/':shaping=complex[vout]");

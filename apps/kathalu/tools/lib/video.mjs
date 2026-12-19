@@ -163,18 +163,33 @@ export function shortCut(cues, max = 54) {
 export const CHANNEL = { te: "తెలుగు కథల మండపం", en: "Telugu Kathala Mandapam" };
 
 /**
- * The YouTube cover's words, as subtitles drawn on one frame (1280x720):
- * the Telugu title large in cream at the top, over a dark fade; the English
- * title and what kind of tale it is in turmeric under it; and the channel's
- * name on a deep vermilion badge in the bottom right, its words in
- * near-white (9.5:1 and 8.8:1 against the badge) so they read when small. Sized to read on a phone,
- * where a thumbnail is about 170 px wide.
- * @param {{ title: string, titleEn: string, kind: string }} s
+ * Where the cover's words and shapes go (1280x720), in the owner's look
+ * (2026-12-19): the Telugu title large and bold at the top left, cream with a
+ * thick dark-maroon outline; the English title and what kind of tale it is
+ * on a deep-red band with a gold edge, under the title or, with a draft's
+ * `coverEn` (enY), further down in a quiet part of the picture; and the
+ * channel's name on a deep vermilion badge in the bottom right, near-white
+ * so it reads small. Sized to read on a phone, where a thumbnail is about
+ * 170 px wide. The band's width is estimated from the text.
+ * @param {{ title: string, titleEn: string, kind: string, enY?: number }} s
+ */
+export function coverLayout(s) {
+  const n = [...s.title].length;
+  const size = n <= 12 ? 150 : n <= 18 ? 120 : 86;
+  const en = s.titleEn.length + s.kind.length > 46 ? s.titleEn : `${s.titleEn} · ${s.kind}`;
+  const enSize = 54;
+  const w = Math.min(1200, Math.round(en.length * enSize * 0.3) + 90);
+  const h = 76;
+  const y = s.enY ?? Math.round(28 + size * 1.5 + 14);
+  return { size, en, enSize, band: { x: Math.round(640 - w / 2), y, w, h } };
+}
+
+/**
+ * The YouTube cover's words, as subtitles drawn on one frame (see coverLayout).
+ * @param {{ title: string, titleEn: string, kind: string, enY?: number }} s
  */
 export function buildCoverAss(s) {
-  const n = [...s.title].length;
-  const size = n <= 12 ? 190 : n <= 18 ? 150 : 108;
-  const en = s.titleEn.length + s.kind.length > 46 ? s.titleEn : `${s.titleEn} · ${s.kind}`;
+  const { size, en, enSize, band } = coverLayout(s);
   const ev = (/** @type {string} */ style, /** @type {string} */ text) => `Dialogue: 0,0:00:00.00,0:00:05.00,${style},,0,0,0,,${text}`;
   return `${[
     "[Script Info]",
@@ -186,33 +201,38 @@ export function buildCoverAss(s) {
     "",
     "[V4+ Styles]",
     "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
-    `Style: Title,Mandali,${size},&H00E0F6FF,&H00FFFFFF,&H00101820,&H80000000,0,0,0,0,100,100,0,0,1,2,4,8,50,50,8,1`,
-    "Style: En,Alegreya Sans,50,&H0080D8F6,&H00FFFFFF,&H00101820,&H80000000,1,0,0,0,100,100,0,0,1,3,3,8,50,50,0,1",
-    "Style: Badge,Mandali,58,&H00FFFFFF,&H00FFFFFF,&H00080C3A,&H00000000,0,0,0,0,100,100,0,0,1,1.5,0,5,0,0,0,1",
-    "Style: BadgeEn,Alegreya Sans,34,&H00E0F6FF,&H00FFFFFF,&H00080C3A,&H00000000,1,0,0,0,100,100,0,0,1,1,0,5,0,0,0,1",
+    `Style: Title,Noto Sans Telugu,${size},&H00E0F6FF,&H00FFFFFF,&H00080A3A,&H90000000,-1,0,0,0,100,100,0,0,1,7,5,7,60,60,24,1`,
+    `Style: En,Alegreya Sans,${enSize},&H00E0F6FF,&H00FFFFFF,&H00080A3A,&H00000000,-1,0,0,0,100,100,0,0,1,1,0,5,0,0,0,1`,
+    "Style: Badge,Noto Sans Telugu,58,&H00FFFFFF,&H00FFFFFF,&H00080C3A,&H00000000,-1,0,0,0,100,100,0,0,1,1.5,0,5,0,0,0,1",
+    "Style: BadgeEn,Alegreya Sans,42,&H00E0F6FF,&H00FFFFFF,&H00080C3A,&H00000000,-1,0,0,0,100,100,0,0,1,1,0,5,0,0,0,1",
     "",
     "[Events]",
     "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
     ev("Title", assText(s.title)),
-    ev("En", `{\\pos(640,${Math.round(size * 0.72) + 44})}${assText(en)}`),
-    ev("Badge", `{\\pos(${BADGE.x + BADGE.w / 2},${BADGE.y + 42})}${CHANNEL.te}`),
-    ev("BadgeEn", `{\\pos(${BADGE.x + BADGE.w / 2},${BADGE.y + 88})}${CHANNEL.en}`),
+    ev("En", `{\\pos(640,${band.y + band.h / 2})}${assText(en)}`),
+    ev("Badge", `{\\pos(${BADGE.x + BADGE.w / 2},${BADGE.y + 46})}${CHANNEL.te}`),
+    ev("BadgeEn", `{\\pos(${BADGE.x + BADGE.w / 2},${BADGE.y + 100})}${CHANNEL.en}`),
   ].join("\n")}\n`;
 }
 
 /** Where the badge sits on the cover. */
-export const BADGE = { x: 1280 - 28 - 360, y: 720 - 28 - 116, w: 360, h: 116 };
+export const BADGE = { x: 1280 - 28 - 400, y: 720 - 28 - 132, w: 400, h: 132 };
 
 /**
- * The cover's shapes, as an SVG laid over the painting: a dark fade down
- * from the top, behind the title, and the badge, a rounded vermilion box.
+ * The cover's shapes, as an SVG laid over the painting: a soft dark fade down
+ * from the top, behind the title; the English title's band, deep red with a
+ * gold edge; and the badge, a rounded vermilion box.
+ * @param {{ x: number, y: number, w: number, h: number }} band
  */
-export function coverOverlaySvg() {
+export function coverOverlaySvg(band) {
+  const box = (/** @type {{ x: number, y: number, w: number, h: number }} */ b, /** @type {string} */ fill) =>
+    `<rect x="${b.x + 3}" y="${b.y + 5}" width="${b.w}" height="${b.h}" rx="16" fill="#000" fill-opacity="0.35"/>
+<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="16" fill="${fill}" stroke="#f3b52f" stroke-width="3"/>`;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720">
-<defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0.72"/><stop offset="0.55" stop-color="#000" stop-opacity="0.35"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient></defs>
-<rect width="1280" height="330" fill="url(#fade)"/>
-<rect x="${BADGE.x + 3}" y="${BADGE.y + 5}" width="${BADGE.w}" height="${BADGE.h}" rx="16" fill="#000" fill-opacity="0.35"/>
-<rect x="${BADGE.x}" y="${BADGE.y}" width="${BADGE.w}" height="${BADGE.h}" rx="16" fill="#8a1810" stroke="#f3b52f" stroke-width="3"/>
+<defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0.45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient></defs>
+<rect width="1280" height="300" fill="url(#fade)"/>
+${box(band, "#5c1a12")}
+${box(BADGE, "#8a1810")}
 </svg>`;
 }
 

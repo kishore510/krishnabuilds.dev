@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.23.1 (2026-12-19): a new look for the YouTube covers
+
+- Behind the scenes: the YouTube cover's English line sits a little lower, clear of a stacked letter such as the ధ in అబద్ధాల, and a draft's `coverEn:` can move it down onto a dark band, into a quiet part of a busy picture. The Crane's Sweet Lies uses it, so the English title sits in the empty sand rather than over the crane.
+- The YouTube covers take the owner's look: the Telugu title large and bold (Noto Sans Telugu Bold) at the top left with a dark outline, the English title on a deep-red band with a gold edge, and a bigger channel badge. Covers already on YouTube keep theirs.
+- `pnpm story youtube <id> --picture=<file>` uploads a cover the owner made instead of drawing one. The Crane's Sweet Lies goes up with the owner's own.
+- A series story's cover names its series: "A Panchatantra tale" or "A Tenali Ramakrishna tale", in place of "A classic Telugu tale".
+
 ## 0.23.0 (2026-12-19): the fifteenth story, Panchatantra 4
 
 - Abaddhaala Konga (The Crane's Sweet Lies), Panchatantra part 4: the morning after the lion and the hare, the youngest prince asks Vishnusharma whether everyone who speaks sweetly is good. So he tells of an old crane, too old to catch fish, who stands sadly by a lotus lake and tells the fish that no rain will fall for twelve years. He sweetly offers to carry them, one a day, to a great lake beyond the hill, until the crab rides along, holding tight round his neck, and looks down. Eight painted scenes (the ashram opening and close reused from Kaaki Gudlagooba) and a 3¼-minute narration in Telugu: Achernar tells it, with voices for Vishnusharma, the prince, the crane, the crab and the fish.

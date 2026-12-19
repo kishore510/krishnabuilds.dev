@@ -10,6 +10,7 @@ published: 2026-12-19
 themes: clever, animals
 series: panchatantra 4
 cover: 5
+coverEn: 400
 summary: An old crane promises the fish a bigger lake, until a crab rides along and looks down.
 description: The princes ask Vishnusharma whether everyone who speaks sweetly is good, and he tells of an old crane who offers to carry the fish of a drying lake to a new one, one by one, and the crab who held on tight. A Panchatantra tale in Telugu, with pictures that move and voices that tell it.
 place: an old teacher's forest ashram under a great banyan, and the lotus lake of his story
