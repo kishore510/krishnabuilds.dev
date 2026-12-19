@@ -184,7 +184,7 @@ gentle music, themes to unlock and daily challenges with streaks.
 | Solitaire (`solitaire`) | Klondike | Card backs and tables to unlock, smooth card flights, daily deal, win animation | S |
 | Sudoku (`sudoku`) | Number logic | Calm themes, pencil marks polish, daily puzzle and streak. Rebuilt upright as a belfry: grids graded by a human-style solver, and a tower of nine technique bells cast and tuned by the logic you use (see 2a) | S |
 | Inkgrid (`inkgrid`) | Fill the grid, reveal a picture | Picture packs and reveal animation, daily puzzle. Rebuilt upright as one river scroll: twenty panels in five stretches that share their edges, so a finished panel's ink carries into the next; each picture washes in colour and comes alive; seals for no hints instead of a daily (see 2a) | S |
-| Word Search (`word-search`) | Find every word | Themed packs, swipe juice, daily puzzle | S |
+| ~~Word Search~~ Crosstown (`crosstown`) | Find every word | Rebuilt and renamed at the owner's request as a crossword: a town at dusk where answers are streets that light up, a landmark spelt in circled squares, 32 neighbourhoods in eight quarters and a night shift (see `docs/decisions.md`, 2026-12-19) | M |
 | Lexigrid (`lexigrid`) | A word a day | Flag: daily-word classics (the old one used their green / yellow / grey). Keyboard feel, streak and stats, share card. Rebuilt upright as a print room: a shuffled daily order (the old one was alphabetical), marks with shapes, a Proof Book with late editions and tile finishes (see 2a) | S |
 | Word Circle (`word-circle`) | Swipe the circle | A real dictionary so circles never repeat, a road of places, bonus words and an ink economy, a Word Book, gentle music. Rebuilt upright (see 2a) | M |
 | Globe Quiz (`globe-quiz`) | Capitals or flags | Animated globe, more categories, map progression, streaks. Rebuilt upright as one flight per run over a painted globe, with an Atlas of stamps (see 2a) | S |
@@ -260,3 +260,4 @@ Or name a game to jump the queue. The long form, if you want to spell it out
 | Slide (jumped the queue at the owner's request) | 2026-12-12 | #258 | 1.123.0 |
 | Inkgrid (jumped the queue at the owner's request) | 2026-12-12 | #259 | 1.124.0 |
 | Comet Watch | 2026-12-18 | #305 | 1.125.0 |
+| Crosstown, was Word Search (jumped the queue at the owner's request) | 2026-12-19 | – | 1.126.0 |

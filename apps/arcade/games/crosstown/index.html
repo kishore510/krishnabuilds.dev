@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Crosstown · Arcade · krishnabuilds</title>
+<meta name="description" content="Play Crosstown free in your browser. A crossword town at dusk: every answer is a street. Light its lamps, name each landmark, and light up eight quarters.">
+<link rel="canonical" href="https://arcade.krishnabuilds.dev/games/crosstown/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="krishnabuilds">
+<meta property="og:title" content="Crosstown · Arcade · krishnabuilds">
+<meta property="og:description" content="Play Crosstown free in your browser. A crossword town at dusk: every answer is a street. Light its lamps, name each landmark, and light up eight quarters.">
+<meta property="og:url" content="https://arcade.krishnabuilds.dev/games/crosstown/">
+<meta property="og:image" content="https://krishnabuilds.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Crosstown","description":"Play Crosstown free in your browser. A crossword town at dusk: every answer is a street. Light its lamps, name each landmark, and light up eight quarters.","url":"https://arcade.krishnabuilds.dev/games/crosstown/","gamePlatform":"Web browser","playMode":"SinglePlayer","isAccessibleForFree":true,"isPartOf":{"@type":"WebSite","name":"Arcade","url":"https://arcade.krishnabuilds.dev/"}}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="rotateHint"><div class="icon">📱</div><div>Crosstown is played upright.<br>Turn your phone to portrait.</div></div>
+<div id="wrap">
+  <div id="stage">
+    <canvas id="cv" role="img" aria-label="A crossword drawn as a little town at dusk: the answers are streets, with houses, trees and lamps in between."></canvas>
+    <div id="sr" class="sr" aria-live="polite"></div>
+    <div id="topBtns">
+      <button id="muteBtn" type="button" aria-label="Sound">♪</button>
+      <button id="menuBtn" type="button" aria-label="Menu">≡</button>
+    </div>
+    <div id="hint" aria-live="polite"></div>
+    <div id="toast" aria-live="polite"></div>
+    <button id="playPing" type="button" data-kb-play hidden></button>
+
+    <div class="screen show" id="title">
+      <h1 class="sr">Crosstown</h1>
+      <div class="tag">Every answer is a street. Light up the town.</div>
+      <div class="col">
+        <button class="btn go" id="contBtn" type="button">Start<small></small></button>
+        <button class="btn alt" id="townBtn" type="button">Town map<small></small></button>
+        <button class="btn alt" id="shiftBtn" type="button">Night shift<small></small></button>
+      </div>
+      <div class="row">
+        <button class="btn alt sm" id="howBtn" type="button">How to play</button>
+        <button class="btn alt sm" id="settingsBtn" type="button" aria-label="Settings">⚙︎ Settings</button>
+      </div>
+    </div>
+
+    <div class="screen" id="town">
+      <div class="card wide">
+        <div class="tabs"><h2>Town map</h2><span class="spacer"></span><button class="btn alt sm" id="townDone" type="button">Done</button></div>
+        <p class="small" id="townSum"></p>
+        <div id="quarters"></div>
+        <p class="small">Each neighbourhood is a crossword. Light all four in a quarter, and the next quarter opens after two. A gold plot had every street lit without help; a red flag is a landmark named early.</p>
+      </div>
+    </div>
+
+    <div class="screen dim" id="howto">
+      <div class="card">
+        <h2>How to play</h2>
+        <p>Every answer is a <b>street</b>. <b>Tap a square</b> to pick its street, read the clue under the town, and type. Tap the same square again, or the clue, to turn the other way; ‹ and › step through the clues.</p>
+        <p>When every letter of a street is right, its <b>lamps light</b> and its letters lock. One letter that finishes two streets at once is a <b>crossing</b>.</p>
+        <p>Stuck? <b>💡</b> puts in the right letter, and <b>✓</b> marks any wrong ones in the street. Streets you had help on glow <b>white</b> instead of gold.</p>
+        <p>The <b>circled squares</b> hold the letters of the neighbourhood's <b>landmark</b>, in any order. Tap the landmark strip at the top to name it as soon as you can guess it: early is an <b>early bird</b>. Once every street is lit, you name it to finish.</p>
+        <p>Light neighbourhoods to fill the <b>town map</b>, quarter by quarter, from the Harbour to Observatory Hill. Once the Harbour is lit, <b>Night shift</b> gives you a fresh grid whenever you like.</p>
+        <p class="small">Keys: type letters, Backspace, arrows move, Space turns, Enter or Tab next clue, 1 lantern, 2 check, 3 or / the landmark, Escape the menu, 0 sound. <b>Easy streets</b> in Settings fades the keys that aren't in the answer.</p>
+        <div class="row"><button class="btn go" id="howDone" type="button">Got it</button></div>
+      </div>
+    </div>
+
+    <div class="screen" id="result">
+      <div class="card">
+        <p class="small caps" id="resTag"></p>
+        <h2 id="resTitle">All lit!</h2>
+        <div class="bigtime" id="resTime"></div>
+        <div id="resLamps"></div>
+        <p class="small" id="resGold"></p>
+        <p id="resLm"></p>
+        <p class="resnote" id="resNote"></p>
+        <div class="row"><button class="btn go" id="resNext" type="button">Next</button></div>
+        <div class="row">
+          <button class="btn alt sm" id="resTown" type="button">Town map</button>
+          <button class="btn alt sm" id="resHome" type="button">Home</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen dim" id="menu">
+      <div class="card">
+        <h2>Menu</h2>
+        <p class="small" id="menuInfo"></p>
+        <div class="row"><button class="btn go" id="menuResume" type="button">Back to the streets</button></div>
+        <div class="row">
+          <button class="btn alt sm" id="menuHow" type="button">How to play</button>
+          <button class="btn alt sm" id="menuSettings" type="button">Settings</button>
+          <button class="btn alt sm" id="menuTown" type="button">Town map</button>
+        </div>
+        <div class="row"><button class="btn alt sm" id="menuHome" type="button">Home</button></div>
+        <p class="small">Your letters are saved as you go, in every neighbourhood, so you can leave and come back.</p>
+      </div>
+    </div>
+
+    <div class="screen dim" id="settings">
+      <div class="card">
+        <h2>Settings</h2>
+        <div class="sliders"></div>
+        <p class="small">Calm effects turns down the wobble, sparks and lanterns. Easy streets fades the keys whose letters aren't in the answer.</p>
+        <div class="row"><button class="btn go" id="settingsDone" type="button">Done</button></div>
+      </div>
+    </div>
+    <div id="wipe"></div>
+  </div>
+</div>
+<script type="module" src="js/main.js"></script>
+<script src="../../assets/version.js"></script>
+<script src="../../assets/game-embed.js" data-guide="off" data-fullscreen="portrait"></script>
+</body>
+</html>
