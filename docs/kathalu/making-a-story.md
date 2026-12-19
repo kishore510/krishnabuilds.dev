@@ -320,7 +320,14 @@ sentence in Telugu with its English letters under it: upload it to YouTube
 as the Telugu captions, which viewers can turn on and off. Add `--captions`
 to burn them in after all. The Short is the opening, cut after the last sentence that ends by
 54 seconds, with the picture in a turmeric frame on the vermilion page and
-"Hear how it ends at kathalu.krishnabuilds.dev". Upload with `pnpm story youtube <id>`
+"Hear how it ends at kathalu.krishnabuilds.dev". **The whole-story video
+ends with the channel's end screen** (`tools/assets/end-screen.jpg`, the
+owner's card, 2026-12-19): 7 seconds after the story, faded in from black,
+with a frame for "Next story" and a circle for "Subscribe". YouTube's end
+screen elements can't be set through the API, so the owner adds them in
+YouTube Studio (Editor, End screen) and places them over the frame and the
+circle; "Import from video" copies the layout from the last one. The Short has
+none (Shorts have no end screens); `--no-end-screen` leaves it off. Upload with `pnpm story youtube <id>`
 (below), or by hand.
 
 ## Uploading to YouTube

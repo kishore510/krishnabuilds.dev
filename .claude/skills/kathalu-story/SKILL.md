@@ -157,7 +157,10 @@ skip this step. Never print them.
    again rather than re-running the dry run to get a new code yourself.
    Never upload on your own judgement, and never upload a story twice
    (`--again`) unless they ask.
-6. Tell the owner the link and that it is **private**. Uploads stay
+6. Tell the owner the link and that it is **private**. The video ends
+   with the channel's 7-second end screen; remind them to add the "Next
+   story" and "Subscribe" elements over it in YouTube Studio (the API
+   can't set them). Uploads stay
    private until Google's API audit passes (`AUDIT_PASSED` in
    `tools/lib/youtube.mjs`, held by a test; never change it unless the
    owner says the audit has passed, in its own PR). While private, don't

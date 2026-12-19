@@ -9,7 +9,7 @@ import { castFor, draftProblems, hasVoices, moveStart, staging, speechTagWarning
 import { bridge, fillHoles, peopleMask } from "../tools/lib/layers.mjs";
 import { capPieces, compareCues, piecesFromSilences, sentences, timeStory, unLatin } from "../tools/lib/timing.mjs";
 import { budgetPence, clipPlan, finishGraph, hasSpeech, motionPrompt, pence, pounds, sceneGraph, TOKENS_PER_CLIP } from "../tools/lib/animation.mjs";
-import { assTime, buildAss, buildCoverAss, buildSrt, camExpr, CHANNEL, coverGraph, coverLayout, coverOverlaySvg, filterGraph, MOTION, sceneFrames, shortCut, videoPictures } from "../tools/lib/video.mjs";
+import { assTime, buildAss, buildCoverAss, buildSrt, camExpr, CHANNEL, coverGraph, coverLayout, coverOverlaySvg, END_SCREEN, filterGraph, MOTION, sceneFrames, shortCut, videoPictures } from "../tools/lib/video.mjs";
 
 const read = (path) => readFileSync(`${APP_DIR}${path}`, "utf8");
 const story = JSON.parse(read("stories/chillu-kunda/story.json"));
@@ -329,6 +329,18 @@ describe("motion: the fades and the camera (src/motion.js)", () => {
     expect(g).toMatch(/\[v0\]\[v1\]xfade=transition=fade:duration=0.6:offset=10\[j1\]/);
     expect(g).toMatch(/\[j1\]\[v2\]concat=n=2/);
     expect(g).toMatch(/\[4:v\]format=rgba\[fx\];\n\[j2\]\[fx\]overlay/);
+  });
+
+  it("adds the channel's end screen after the story, with silent sound under it", () => {
+    const scenes = [{ t: 0, cam: [1, 0, 0, 1, 0, 0] }];
+    const g = filterGraph({ scenes, end: 30, ass: "/w/x.ass", fonts: "/w/f/", endScreen: 2 }, "wide");
+    expect(g).toMatch(/trim=duration=30\[story\]/);
+    expect(g).toMatch(new RegExp(`\\[2:v\\]scale=1920:1080[^;]*trim=duration=${END_SCREEN.seconds}[^;]*fade=t=in`));
+    expect(g).toMatch(/\[story\]\[card\]concat=n=2:v=1:a=0\[vout\]/);
+    expect(g).toMatch(new RegExp(`atrim=0:${30 + END_SCREEN.seconds}\\[aout\\]`));
+    expect(END_SCREEN.seconds).toBeGreaterThanOrEqual(5);
+    // Without it, nothing changes.
+    expect(filterGraph({ scenes, end: 30, ass: "/w/x.ass", fonts: "/w/f/" }, "wide")).not.toMatch(/\[card\]/);
   });
 });
 

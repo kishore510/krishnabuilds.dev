@@ -42,7 +42,7 @@ import { castFor, draftProblems, staging, hasVoices, speechTagWarnings, loadDraf
 import { animate, ANIMATE_MODEL, calls, IMAGE_MODEL, paint, speak, speakLines, transcribe, TTS_MODEL } from "./lib/services.mjs";
 import { budgetPence, clipPlan, COST_NOTE, finishGraph, hasSpeech, motionPrompt, pence, pounds, sceneGraph, TOKENS_PER_CLIP } from "./lib/animation.mjs";
 import { capPieces, compareCues, piecesFromSilences, sentences, timeStory, unLatin } from "./lib/timing.mjs";
-import { buildAss, buildCoverAss, buildSrt, coverGraph, coverLayout, coverOverlaySvg, filterGraph, sceneFrames, shortCut, videoPictures } from "./lib/video.mjs";
+import { buildAss, buildCoverAss, buildSrt, coverGraph, coverLayout, coverOverlaySvg, END_SCREEN, filterGraph, sceneFrames, shortCut, videoPictures } from "./lib/video.mjs";
 import { overlayKey, renderOverlay } from "./lib/overlay.mjs";
 import { beatPicture, depthLayers } from "./lib/layers.mjs";
 import { accessToken, confirmCode, deleteVideo, insertCaptions, metadata, myChannel, privacyFor, QUOTA, setThumbnail, updateSnippet, uploadVideo, videoStatus } from "./lib/youtube.mjs";
@@ -595,13 +595,18 @@ async function cmdVideo() {
     const ass = `${dir}${cut}.ass`;
     writeFileSync(ass, buildAss({ title: story.title, titleEn: story.titleEn, titleLat: lat(story.title), cues, lat: cues.map((c) => lat(c[2])), end, captions }, cut));
     const graph = `${dir}${cut}.filter`;
-    writeFileSync(graph, filterGraph({ scenes, end, ass, fonts, overlay: !!weather, ...(short ? { fadeAt: stop } : {}) }, cut));
-    const out = `${dir}${id}${short ? "-short" : ""}.mp4`;
-    say(`Rendering ${out} (${end.toFixed(0)} s)…`);
     const pics = videoPictures(scenes);
+    // The channel's end screen follows the story on the wide cut (--no-end-screen leaves it off).
+    const card = !short && !rest.includes("--no-end-screen");
+    const cardInput = scenes.length + 1 + (weather ? 1 : 0) + pics.layers.length;
+    writeFileSync(graph, filterGraph({ scenes, end, ass, fonts, overlay: !!weather, ...(short ? { fadeAt: stop } : {}), ...(card ? { endScreen: cardInput } : {}) }, cut));
+    const out = `${dir}${id}${short ? "-short" : ""}.mp4`;
+    const length = card ? end + END_SCREEN.seconds : end;
+    say(`Rendering ${out} (${length.toFixed(0)} s${card ? `, with the ${END_SCREEN.seconds} s end screen` : ""})…`);
     const inputs = pics.main.flatMap((f) => ["-i", `${storyDir(id)}img/${f}`]);
     const layers = pics.layers.flatMap((l) => ["-i", `${storyDir(id)}img/${l.img}`]);
-    ffmpeg([...inputs, "-i", `${storyDir(id)}narration.mp3`, ...(weather ? ["-i", weather] : []), ...layers, "-filter_complex_script", graph, "-map", "[vout]", "-map", "[aout]", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", "-t", String(end), out]);
+    const cardIn = card ? ["-loop", "1", "-framerate", "30", "-t", String(END_SCREEN.seconds), "-i", `${APP_DIR}${END_SCREEN.file}`] : [];
+    ffmpeg([...inputs, "-i", `${storyDir(id)}narration.mp3`, ...(weather ? ["-i", weather] : []), ...layers, ...cardIn, "-filter_complex_script", graph, "-map", "[vout]", "-map", "[aout]", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", "-t", String(length), out]);
   }
   say(`\nDone: ${dir}. Upload by hand, with ${id}.srt as the Telugu captions, then add the link to the draft as youtube: and assemble again.`);
 }

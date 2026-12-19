@@ -30,6 +30,16 @@ const GOLD = "0xf3b52f";
 export const SITE = "kathalu.krishnabuilds.dev";
 
 /**
+ * The channel's end screen (the owner's, 2026-12-19): a still card after the
+ * story on the wide cut, with a frame for "Next story" and a circle for
+ * "Subscribe" that the owner fills in YouTube Studio's end screen editor.
+ * YouTube shows end screen elements over the last 5 to 20 seconds of a
+ * video, so it lasts long enough for them. Not on the Short: Shorts have
+ * no end screens.
+ */
+export const END_SCREEN = { file: "tools/assets/end-screen.jpg", seconds: 7, fadeIn: 0.6 };
+
+/**
  * The camera of one scene as zoompan expressions, to match the player
  * (camAt in src/motion.js): an eased move from [scale, x%, y%] to the next,
  * the shift clamped so no edge shows; with `move`, a second move from frame
@@ -183,8 +193,10 @@ export function videoPictures(scenes) {
  * over the last, or with `cut: "black"` the last fades to black and it
  * fades in from black, as on the page. A depth scene's front moves on the
  * deeper camera over its back; a beat's picture fades in (or out) over the
- * scene on its line.
- * @param {{ scenes: VideoScene[], end: number, ass: string, fonts: string, fadeAt?: number, overlay?: boolean }} s
+ * scene on its line. With `endScreen` (the input number of END_SCREEN's
+ * picture, looped), the card follows the story for END_SCREEN.seconds,
+ * fading in from black, and the sound runs on silent under it.
+ * @param {{ scenes: VideoScene[], end: number, ass: string, fonts: string, fadeAt?: number, overlay?: boolean, endScreen?: number }} s
  * @param {"wide" | "short"} cut
  */
 export function filterGraph(s, cut) {
@@ -246,10 +258,17 @@ export function filterGraph(s, cut) {
   const frame = cut === "wide" ? "" : `pad=1056:600:12:12:color=${GOLD},pad=1080:1920:12:440:color=${RED},`;
   const ass = s.ass.replace(/[\\':]/g, (c) => `\\${c}`);
   const fonts = s.fonts.replace(/[\\':]/g, (c) => `\\${c}`);
-  const video = `${pic}${frame}ass='${ass}':fontsdir='${fonts}':shaping=complex,format=yuv420p[vout]`;
+  const card = s.endScreen !== undefined;
+  const video = `${pic}${frame}ass='${ass}':fontsdir='${fonts}':shaping=complex,format=yuv420p${card ? `,trim=duration=${s.end}` : ""}[${card ? "story" : "vout"}]`;
+  const end = card
+    ? [
+        `[${s.endScreen}:v]scale=${size.replace("x", ":")},setsar=1,fps=${FPS},format=yuv420p,trim=duration=${END_SCREEN.seconds},setpts=PTS-STARTPTS,fade=t=in:st=0:d=${END_SCREEN.fadeIn}[card]`,
+        `[story][card]concat=n=2:v=1:a=0[vout]`,
+      ]
+    : [];
   const fade = s.fadeAt !== undefined ? `,afade=t=out:st=${s.fadeAt}:d=1.2` : "";
-  const audio = `[${n}:a]apad${fade},atrim=0:${s.end}[aout]`;
-  return [...parts, ...joins, ...weather, video, audio].join(";\n");
+  const audio = `[${n}:a]apad${fade},atrim=0:${card ? s.end + END_SCREEN.seconds : s.end}[aout]`;
+  return [...parts, ...joins, ...weather, video, ...end, audio].join(";\n");
 }
 
 /** Where the short cut ends: after the last sentence that is done by `max` seconds. @param {[number, number, string][]} cues @param {number} [max] */
