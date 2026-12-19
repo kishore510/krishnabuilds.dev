@@ -106,10 +106,8 @@ en: That night Kanakam took an oar and went to the boat. Rangayya came running a
 fx: none
 cam: 1.04 0 0 1.04 0 0
 move: subbayya 1.3 8 6
-area: flame 51 44 2.5 7
-area: water 30 12 25 12
 light: glow 52 47
-light: shadow 1 30 15 25 80
+beat: before subbayya 28 18 22 82: the thin old man is hidden in darkness, only a tall black shadowy silhouette with no face to be seen, like a ghost standing in the night; the lantern beside him still glows
 who: kanakam, rangayya
 paint: Night on the sandbank island in the river, white sand, watermelon vines with a few big striped green watermelons, and a broken palm-leaf hut blown half down. A very thin old man of about seventy, with white stubble, a bald head with a few white hairs, a torn white vest and a faded dhoti, holds up a hurricane lantern with a trembling hand, tears of joy in his eyes. The boat has just touched the sand: the girl jumps out towards him, smiling, and her father, his oar fallen, stares in surprise and relief. Warm lantern light on all three faces, dark blue night around.
 alt: On the sandbank, thin old Subbayya holds up his lantern with tears of joy as Kanakam runs to him from the boat

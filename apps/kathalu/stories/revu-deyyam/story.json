@@ -146,27 +146,17 @@
       "fx": "none",
       "cam": [1.04, 0, 0, 1.04, 0, 0],
       "move": [139.4, 1.3, 8, 6],
-      "areas": [
-        {
-          "kind": "flame",
-          "box": [51, 44, 2.5, 7]
-        },
-        {
-          "kind": "water",
-          "box": [30, 12, 25, 12]
-        }
-      ],
       "light": [
         {
           "kind": "glow",
           "at": [52, 47]
-        },
-        {
-          "kind": "shadow",
-          "t": 126.31,
-          "box": [30, 15, 25, 80]
         }
       ],
+      "beat": {
+        "img": "s6b.jpg",
+        "t": 139.4,
+        "before": true
+      },
       "te": "లంకకి దగ్గర కాగానే, దీపం పక్కన ఒక పొడవాటి నీడ కనిపించింది. రంగయ్య చేతిలోంచి తెడ్డు జారిపోయింది! అప్పుడు ఒక బలహీనమైన గొంతు వినిపించింది: \"ఎవరైనా వచ్చారా? దేవుడా, వచ్చారా!\" అది సుబ్బయ్య తాత! గాలివానకి తాత పడవ కొట్టుకుపోయింది, గుడిసె కూలిపోయింది. మూడు వారాలుగా పుచ్చకాయలు తింటూ, రోజూ రాత్రి దీపం ఊపుతూ, ఎవరైనా వస్తారని ఎదురుచూస్తున్నాడు.",
       "en": "As they neared the sandbank, a tall shadow appeared beside the lamp. The oar slipped out of Rangayya's hands! Then a weak voice called out: \"Has someone come? Oh God, has someone come!\" It was Subbayya Tata! The storm had carried off his boat and knocked down his hut. For three weeks he had lived on watermelons, swinging his lamp every night, waiting for someone to come."
     },
