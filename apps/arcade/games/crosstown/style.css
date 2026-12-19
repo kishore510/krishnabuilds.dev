@@ -156,3 +156,7 @@ p { margin: calc(4px * var(--s, 1)) 0; font-size: calc(13px * var(--s, 1)); line
 .resnote { font-weight: 900; margin: 0 0 calc(4px * var(--s, 1)); min-height: 1em; }
 .resnote.new { display: inline-block; background: #ffd166; border: calc(2px * var(--s, 1)) solid var(--ink); border-radius: 99px; padding: calc(2px * var(--s, 1)) calc(10px * var(--s, 1)); animation: bump .6s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .resnote.new, .lamp { animation: none; } }
+/* the lantern and the check, by the menu */
+#topBtns .tool { background: #ffd166; }
+#topBtns #checkBtn { background: #c8f7a8; margin-right: calc(6px * var(--s, 1)); }
+#topBtns button:disabled { opacity: .4; cursor: default; }

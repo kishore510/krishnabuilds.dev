@@ -5,7 +5,7 @@ import { app, SAVE, persist, nbKey, isDone, doneIn, quarterOpen, nbOpen, shiftOp
 import * as A from './audio.js';
 import * as X from './cross.js';
 import { QUARTERS, NB, OPEN_AFTER, HINTS, fmtT } from './data.js';
-import { S, begin, hooks, hudInfo, drawMini } from './board.js';
+import { S, begin, hooks, hudInfo, drawMini, useLantern, useCheck } from './board.js';
 import { V } from './gfx.js';
 
 const $ = (id) => document.getElementById(id);
@@ -50,11 +50,18 @@ hooks.toast = toast;
 hooks.say = (t) => { $('sr').textContent = t; };
 hooks.teach = (k) => { if (SAVE.hintsSeen[k] || !HINTS[k]) return; SAVE.hintsSeen[k] = true; persist(); setTimeout(() => showHint(HINTS[k]), 500); };
 hooks.finish = () => openResult();
+hooks.changed = () => {
+  const on = !!S.p && !S.won;
+  $('lanternBtn').disabled = !on || S.p.mys.solved && S.mode === 'mys';
+  $('checkBtn').disabled = !on || S.mode === 'mys';
+};
+$('lanternBtn').addEventListener('click', () => { A.initAudio(); useLantern(); });
+$('checkBtn').addEventListener('click', () => { A.initAudio(); useCheck(); });
 
 // ---------- starting a puzzle ----------
 let shiftQ = 0;
 const puzName = (puz) => (puz.kind === 'shift' ? 'Night shift' : QUARTERS[puz.qi].name);
-const puzSub = (puz) => (puz.kind === 'shift' ? QUARTERS[puz.qi].name + ' streets' : 'Neighbourhood ' + (puz.n + 1) + ' of ' + NB);
+const puzSub = (puz) => (puz.kind === 'shift' ? QUARTERS[puz.qi].name : 'Neighbourhood ' + (puz.n + 1) + ' of ' + NB);
 function startPuz(puz) {
   const saved = SAVE.games[puz.kind === 'shift' ? 'shift' : nbKey(puz.qi, puz.n)];
   hudInfo.title = puzName(puz); hudInfo.sub = puzSub(puz);

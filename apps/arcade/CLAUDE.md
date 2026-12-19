@@ -3012,6 +3012,12 @@ word-connect apps; the keyboard stays, with Easy streets as the assist.
   different square, spread over at least three streets. Known letters show
   in the strip under the HUD (sorted, so their order gives nothing away).
   Tap the strip (or 3, /) to type a guess; a wrong one shakes the tower.
+  While naming it, a tray of tiles above the clue bar (`drawTray`, hit boxes
+  in `LY.tray`) lays out the circled letters found so far in a fixed
+  shuffle, '?' for the rest; tap a tile to type it (used ones fade). Once
+  every street is lit the tray holds them all, so the anagram is solved
+  with the clue in view. It covers the grid's bottom rows, which aren't
+  being edited then.
   💡 in landmark mode shows its next letter (named that way it counts as
   "with the lantern"). Grades: 3 early, 2 named, 1 lantern.
 - **Play:** tap a square to pick its street, tap it again to turn; the clue
@@ -3019,7 +3025,10 @@ word-connect apps; the keyboard stays, with Easy streets as the assist.
   A full street is checked at once: right locks and lights it, wrong
   wobbles. The cursor moves to the next empty square, and on to the next
   unsolved street. 💡 the right letter in this square (or the street's first
-  wrong one); ✓ marks wrong letters in red. Easy streets (a setting) fades
+  wrong one); ✓ marks wrong letters in red. 💡 and ✓ are DOM buttons in
+  `#topBtns` (`#lanternBtn`, `#checkBtn`, beside music and menu; disabled
+  in `hooks.changed` when they can't help), not keys: the keyboard is
+  letters and ⌫ only (1 and 2 still work on a real keyboard). Easy streets (a setting) fades
   keys not in the answer.
 - **Layout:** logical width 360, height 600-800. HUD 44, landmark strip at
   46 (28 tall), the town from 80 to the clue bar (54) above the keyboard
