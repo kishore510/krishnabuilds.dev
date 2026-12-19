@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.23.0 (2026-12-19): the fifteenth story, Panchatantra 4
+
+- Abaddhaala Konga (The Crane's Sweet Lies), Panchatantra part 4: the morning after the lion and the hare, the youngest prince asks Vishnusharma whether everyone who speaks sweetly is good. So he tells of an old crane, too old to catch fish, who stands sadly by a lotus lake and tells the fish that no rain will fall for twelve years. He sweetly offers to carry them, one a day, to a great lake beyond the hill, until the crab rides along, holding tight round his neck, and looks down. Eight painted scenes (the ashram opening and close reused from Kaaki Gudlagooba) and a 3¼-minute narration in Telugu: Achernar tells it, with voices for Vishnusharma, the prince, the crane, the crab and the fish.
+
 ## 0.22.0 (2026-12-18): the fourteenth story
 
 - Illarikam Alludu (The Lazy Son-in-Law): in Kothapalli, Gopalam marries Sita, moves into her father's house and decides that a son-in-law is a guest, and guests don't work. While Narasayya sweats in the paddy, his son-in-law snores on the veranda cot ("no son-in-law came to our house; a cot with a moustache came!"). So Sita starts serving the meals: hills of rice and ghee for those who hold the plough, and one polite spoonful for the guest. Seven painted scenes and a 3-minute narration in Telugu: Achernar tells it, with voices for Gopalam, Sita and Narasayya.
