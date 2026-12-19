@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 
-import { coverScene, libraryProblems, loadSeries, loadStories, problems, SUMMARY_MAX } from "../scripts/story.mjs";
+import { readFileSync } from "node:fs";
+import { runInNewContext } from "node:vm";
+
+import { APP_DIR, AREAS, coverScene, libraryProblems, LIGHTS, loadSeries, loadStories, problems, SUMMARY_MAX } from "../scripts/story.mjs";
 
 describe("stories", () => {
   it("every story passes its checks", () => {
@@ -23,6 +26,26 @@ describe("stories", () => {
     const found = problems(broken, dir).join("\n");
     expect(found).toMatch(/scene 1: cut is "black"/);
     expect(found).toMatch(/scene 2: move starts at/);
+  });
+
+  it("checks the same kinds of area and light that the page draws", () => {
+    const ctx = { window: {}, document: {}, Math };
+    runInNewContext(readFileSync(`${APP_DIR}src/life.js`, "utf8"), ctx);
+    const life = ctx.window.kathaluLife();
+    expect(life.AREAS).toEqual(AREAS);
+    expect(life.LIGHTS).toEqual(LIGHTS);
+  });
+
+  it("catches an unknown area, a box off the picture and a flash with no time", () => {
+    const [{ story, dir }] = loadStories();
+    const broken = JSON.parse(JSON.stringify(story));
+    broken.scenes[0].areas = [{ kind: "fire", box: [0, 0, 10, 10] }];
+    broken.scenes[1].areas = [{ kind: "flame", box: [95, 0, 10, 10] }];
+    broken.scenes[2].light = [{ kind: "flash" }];
+    const found = problems(broken, dir).join("\n");
+    expect(found).toMatch(/scene 1: an area is/);
+    expect(found).toMatch(/scene 2: an area is/);
+    expect(found).toMatch(/scene 3: a flash has a time t/);
   });
 
   it("catches a scene out of order and a missing picture", () => {

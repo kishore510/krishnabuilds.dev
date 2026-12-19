@@ -5,7 +5,12 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 
 export const APP_DIR = new URL("../", import.meta.url).pathname;
-export const EFFECTS = ["heat", "lamp", "dust", "sun", "clouds", "rain", "sparkle", "petals", "fireflies"];
+export const EFFECTS = ["heat", "lamp", "dust", "sun", "clouds", "rain", "sparkle", "petals", "fireflies", "none"];
+/** Kinds of moving area and of light (drawn by src/life.js; test/story.test.js holds the two lists together). */
+export const AREAS = ["flame", "water", "smoke", "leaves", "cloth"];
+export const LIGHTS = ["glow", "dusk", "dawn", "flash", "shadow"];
+/** A box in percent of the picture, [x, y, w, h], inside it. @param {unknown} b */
+export const isBox = (b) => Array.isArray(b) && b.length === 4 && b.every((v) => Number.isFinite(v)) && b[0] >= 0 && b[1] >= 0 && b[2] >= 2 && b[3] >= 2 && b[0] + b[2] <= 100 && b[1] + b[3] <= 100;
 
 /** The themes a story can have, in the order the home page shows them. */
 export const THEMES = [
@@ -22,7 +27,9 @@ const THEME_IDS = THEMES.map((t) => t.id);
 export const SUMMARY_MAX = 100;
 
 /**
- * @typedef {{ img: string, alt: string, t: number, fx: string, cam: number[], te: string, en: string, cut?: string, move?: number[] }} Scene
+ * @typedef {{ kind: string, box: number[] }} Area a moving area: a flame, water, smoke, leaves or cloth, in a box of the picture
+ * @typedef {{ kind: string, at?: number[], t?: number, box?: number[] }} Light light over a scene: glow (at), dusk, dawn, flash (t), shadow (t, box)
+ * @typedef {{ img: string, alt: string, t: number, fx: string, cam: number[], te: string, en: string, cut?: string, move?: number[], areas?: Area[], light?: Light[] }} Scene
  * @typedef {{ id: string, title: string, titleEn: string, blurb: string }} Series
  * @typedef {{
  *   id: string, title: string, titleEn: string, description: string, place: string, moral: string,
@@ -85,6 +92,21 @@ export function problems(story, dir) {
     if (i === 0 ? s.t !== 0 : s.t <= story.scenes[i - 1].t) out.push(`${at}: starts at ${s.t}, out of order (the first starts at 0)`);
     if (n && s.t >= n.seconds) out.push(`${at}: starts after the narration ends`);
     if (s.cut !== undefined && (s.cut !== "black" || i === 0)) out.push(`${at}: cut is "black" (a fade through black into the scene), and not on the first scene`);
+    if (s.areas !== undefined) {
+      if (!Array.isArray(s.areas) || s.areas.length < 1 || s.areas.length > 2) out.push(`${at}: areas are one or two moving areas, no more`);
+      else for (const a of s.areas) if (!AREAS.includes(a.kind) || !isBox(a.box)) out.push(`${at}: an area is { kind: one of ${AREAS.join(", ")}, box: [x%, y%, w%, h%] inside the picture }`);
+    }
+    if (s.light !== undefined) {
+      const end = i < story.scenes.length - 1 ? story.scenes[i + 1].t : (n?.seconds ?? Infinity);
+      if (!Array.isArray(s.light) || s.light.length < 1 || s.light.length > 2) out.push(`${at}: light is one or two layers, no more`);
+      else
+        for (const l of s.light) {
+          if (!LIGHTS.includes(l.kind)) out.push(`${at}: unknown light "${l.kind}" (one of ${LIGHTS.join(", ")})`);
+          if (l.kind === "glow" && !(Array.isArray(l.at) && l.at.length === 2 && l.at.every((v) => Number.isFinite(v) && v >= 0 && v <= 100))) out.push(`${at}: a glow is at [x%, y%] of the picture`);
+          if ((l.kind === "flash" || l.kind === "shadow") && !(Number.isFinite(l.t) && /** @type {number} */ (l.t) >= s.t && /** @type {number} */ (l.t) < end)) out.push(`${at}: a ${l.kind} has a time t inside the scene`);
+          if (l.kind === "shadow" && !isBox(l.box)) out.push(`${at}: a shadow passes across a box: [x%, y%, w%, h%] inside the picture`);
+        }
+    }
     if (s.move !== undefined) {
       const end = i < story.scenes.length - 1 ? story.scenes[i + 1].t : (n?.seconds ?? Infinity);
       if (!Array.isArray(s.move) || s.move.length !== 4 || s.move.some((v) => !Number.isFinite(v)) || s.move[1] < 1) out.push(`${at}: move is [at, scale, x%, y%], a second camera move from a line's start, scale 1 or more`);

@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { runInNewContext } from "node:vm";
 
 import { describe, expect, it } from "vitest";
 
@@ -327,6 +328,69 @@ describe("motion: the fades and the camera (src/motion.js)", () => {
     expect(g).toMatch(/\[v0\]\[v1\]xfade=transition=fade:duration=0.6:offset=10\[j1\]/);
     expect(g).toMatch(/\[j1\]\[v2\]concat=n=2/);
     expect(g).toMatch(/\[4:v\]format=rgba\[fx\];\n\[j2\]\[fx\]overlay/);
+  });
+});
+
+describe("life: moving areas and light (src/life.js)", () => {
+  // life.js run here as the page runs it, without a page.
+  const ctx = { window: {}, document: {}, Math };
+  runInNewContext(read("src/life.js"), ctx);
+  const LIFE = ctx.window.kathaluLife();
+
+  it("lays a picture point where the video's camera puts it", () => {
+    const run = (expr, vars) => Function(...Object.keys(vars), "iff", "lt", "max", "min", "pow", `return ${expr.replace(/\bif\(/g, "iff(")}`)(...Object.values(vars), (c, a, b) => (c ? a : b), (a, b) => a < b, Math.max, Math.min, Math.pow);
+    const cam = [1.2, -8, 4, 1.2, -8, 4];
+    const e = camExpr(cam, 100);
+    const [iw, ih] = [5504, 3072];
+    const zoom = run(e.z, { on: 0 });
+    const wx = run(e.x, { on: 0, zoom, iw });
+    const wy = run(e.y, { on: 0, zoom, ih });
+    const P = LIFE.place({ naturalWidth: 1376, naturalHeight: 768 }, 960, 540, [1.2, -8, 4], "fill");
+    for (const [u, v] of [[0.5, 0.5], [0.3, 0.7], [0.8, 0.2]]) {
+      // Where zoompan's window puts the picture point, on a 960x540 frame.
+      const X = ((u * iw - wx) / (iw / zoom)) * 960;
+      const Y = ((v * ih - wy) / (ih / zoom)) * 540;
+      expect(P.ax + P.bx * u).toBeCloseTo(X, 6);
+      expect(P.ay + P.by * v).toBeCloseTo(Y, 6);
+    }
+  });
+
+  it("holds leaves at their foot, cloth at its top, and keeps every sway small", () => {
+    expect(LIFE.sway("leaves", 1, 3.3, 5)).toBeCloseTo(0);
+    expect(LIFE.sway("cloth", 0, 3.3, 5)).toBeCloseTo(0);
+    expect(LIFE.sway("flame", 1, 3.3, 5)).toBeCloseTo(0);
+    for (const kind of ["leaves", "cloth", "water", "flame"])
+      for (let t = 0; t < 20; t += 0.37)
+        for (const f of [0, 0.3, 0.7, 1]) expect(Math.abs(LIFE.sway(kind, f, t, 5))).toBeLessThanOrEqual(5 * 2.1);
+  });
+
+  it("reads area and light lines, and works out when a flash or shadow comes", () => {
+    const text = read("stories/chillu-kunda/draft.md").replace(
+      "fx: heat\n",
+      "fx: heat\narea: water 10 70 30 20\narea: leaves 0 0 20 30\nlight: flash 3\nlight: shadow 2 50 20 20 50\n",
+    );
+    const d = parseDraft(text);
+    expect(draftProblems(d)).toEqual([]);
+    expect(d.scenes[0].areas).toEqual([
+      { kind: "water", box: [10, 70, 30, 20] },
+      { kind: "leaves", box: [0, 0, 20, 30] },
+    ]);
+    const staged = staging(d, story.scenes.map((s) => s.t), story.cues, story.narration.seconds);
+    expect(staged[0].light).toEqual([
+      { kind: "flash", t: story.cues[2][0] },
+      { kind: "shadow", t: story.cues[1][0], box: [50, 20, 20, 50] },
+    ]);
+  });
+
+  it("catches too many areas, a box off the picture, a glow with no place, and life in every scene", () => {
+    let text = read("stories/chillu-kunda/draft.md").replace("fx: heat\n", "fx: heat\narea: flame 1 1 5 5\narea: smoke 1 1 5 5\narea: water 90 90 20 5\nlight: glow\nlight: flash villagers\n");
+    let found = draftProblems(parseDraft(text)).join("\n");
+    expect(found).toMatch(/scene 1: one or two moving areas/);
+    expect(found).toMatch(/scene 1: area is "<kind> x% y% w% h%"/);
+    expect(found).toMatch(/scene 1: light: glow x% y%/);
+    expect(found).toMatch(/scene 1: light: flash starts at a speaker/);
+    text = read("stories/chillu-kunda/draft.md").replace(/^(fx: .*)$/gm, "$1\narea: leaves 0 0 20 20");
+    expect(draftProblems(parseDraft(text)).join("\n")).toMatch(/moving areas in every scene/);
   });
 });
 

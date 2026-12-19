@@ -27,6 +27,7 @@ src/page.html               the shell every page is rendered into
 src/player.js               the story player (inlined)
 src/motion.js               the camera, fades and lightning on the story's clock (inlined; the video tool runs it too)
 src/fx.js                   the weather drawn over the pictures (inlined; the video tool draws it in headless Chromium)
+src/life.js                 moving areas (flame, water, smoke, leaves, cloth) and light over a scene (inlined; the video tool draws it too)
 src/home.js                 the home page's "Carry on" link (inlined)
 src/all.js                  the All stories page's search, sort and filters (inlined, after fold and pick)
 src/listens.js              listen counts on cards and story pages, and counting a play (inlined)
@@ -46,12 +47,12 @@ tools/story.mjs             the story pipeline (pnpm story …), not part of the
 ## How a story plays
 
 - **One recording, one clock.** Everything follows `audio.currentTime`: which picture shows, where the camera is, the weather, the caption and the progress bar. Pausing and jumping need no timers.
-- **Scenes.** Each has a start time `t` (the first is 0), a picture, an effect `fx` (one of `EFFECTS` in `scripts/story.mjs`) and a camera `cam`: `[scale, x%, y%, scale, x%, y%]`, from the start of the scene to its end, eased. Scales are 1 or more; the player clamps the shift so no edge shows. Optionally `move: [at, scale, x%, y%]`, a second camera move from a line's start (`at`, seconds) to the scene's end, and `cut: "black"`, a fade through black into the scene where the story jumps in time or place; otherwise scenes crossfade. The numbers are in `src/motion.js`, which the video follows too (see "Staging" in `docs/kathalu/making-a-story.md`).
+- **Scenes.** Each has a start time `t` (the first is 0), a picture, an effect `fx` (one of `EFFECTS` in `scripts/story.mjs`) and a camera `cam`: `[scale, x%, y%, scale, x%, y%]`, from the start of the scene to its end, eased. Scales are 1 or more; the player clamps the shift so no edge shows. Optionally `move: [at, scale, x%, y%]`, a second camera move from a line's start (`at`, seconds) to the scene's end, and `cut: "black"`, a fade through black into the scene where the story jumps in time or place; otherwise scenes crossfade. Optionally `areas` (one or two `{ kind, box }`: a flame, water, smoke, leaves or cloth whose own pixels bend a little inside a soft box) and `light` (one or two: `glow` at a point, `dusk`, `dawn`, a `flash` or a passing `shadow` at a time), drawn by `src/life.js` under the weather. `fx: "none"` draws no weather. The numbers are in `src/motion.js`, which the video follows too (see "Staging" in `docs/kathalu/making-a-story.md`).
 - **The site and the video match.** The YouTube video draws the same weather (`src/fx.js` in headless Chromium), fades and camera. An effect added to one goes in the other, or in neither.
 - **Captions** are `[start, end, text]` in seconds, one sentence each, from the recording: cut at its pauses and each piece transcribed (Sarvam `saarika`, at most 30 s a request), or a forced alignment where one is to hand. Audio tags such as `[whispering]` are left out.
 - **Words**: the caption and the story text below are in Telugu (the default), Telugu with English letters under it, or English, as chosen with the buttons under the player. The choice is a class on `<html>` (`k-w-te`, `k-w-both`, `k-w-en`) that the styles follow, so it outlasts a "Then another" swap. The English letters are made at build time (`scripts/translit.mjs`): the cues' go in the page data as `lat`, the scenes' in the story text.
 - **Lightning** flashes at the times in `lightning`.
-- **Reduced motion** turns off the camera, the fades and the weather; the pictures still change, with a cut.
+- **Reduced motion** turns off the camera, the fades, the weather, the moving areas and the light; the pictures still change, with a cut.
 
 ## Bedtime
 

@@ -21,6 +21,11 @@
 //                              from the scene's third sentence)
 //   cut: black                (optional: fade through black into this scene,
 //                              where the story jumps in time or place)
+//   area: flame 73 30 6 12    (optional, one or two: a moving area, kind and
+//                              box x% y% w% h% of the picture: flame, water,
+//                              smoke, leaves, cloth)
+//   light: glow 75 40         (optional, one or two: glow x% y%, dusk, dawn,
+//                              flash <who|n>, shadow <who|n> x% y% w% h%)
 //   who: veerayya, children
 //   paint: what the picture shows, for the painter
 //   alt: the picture's alt text
@@ -31,11 +36,12 @@
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 
-import { EFFECTS, SUMMARY_MAX, THEMES } from "../../scripts/story.mjs";
+import { AREAS, EFFECTS, isBox, LIGHTS, SUMMARY_MAX, THEMES } from "../../scripts/story.mjs";
 
 /**
  * @typedef {{ who: string, text: string }} SpokenLine a stretch of the Telugu and who says it (NARRATOR, or a speaker under Voices)
- * @typedef {{ fx: string, cam: number[], cut: string, move: { from: string, to: number[] } | null, who: string[], paint: string, alt: string, te: string, en: string, speakers: string[], lines: SpokenLine[], badMarks: string[] }} DraftScene
+ * @typedef {{ kind: string, words: string[] }} DraftLight a light line: its kind and the words after it
+ * @typedef {{ fx: string, cam: number[], cut: string, move: { from: string, to: number[] } | null, areas: { kind: string, box: number[] }[], light: DraftLight[], who: string[], paint: string, alt: string, te: string, en: string, speakers: string[], lines: SpokenLine[], badMarks: string[] }} DraftScene
  * @typedef {{ id: string, look: string }} DraftCharacter
  * @typedef {{
  *   id: string, title: string, titleEn: string, number: number, published: string, themes: string[],
@@ -46,8 +52,10 @@ import { EFFECTS, SUMMARY_MAX, THEMES } from "../../scripts/story.mjs";
  */
 
 const HEAD_KEYS = ["id", "title", "titleEn", "number", "published", "themes", "series", "summary", "description", "place", "moral", "youtube", "cover", "coverEn", "style", "voice", "direction"];
-const SCENE_KEYS = ["fx", "cam", "cut", "move", "who", "paint", "alt", "te", "en"];
+const SCENE_KEYS = ["fx", "cam", "cut", "move", "area", "light", "who", "paint", "alt", "te", "en"];
 const KEY = /^([A-Za-z]+):\s*(.*)$/;
+// Scene keys that can come more than once.
+const MANY = ["area", "light"];
 // Who reads everything that is not marked as someone's line.
 export const NARRATOR = "narrator";
 // A speaker mark: an id in square brackets just before a quote.
@@ -87,7 +95,7 @@ export function splitSpeakers(marked) {
 export function parseDraft(text) {
   /** @type {Record<string, string[]>} */
   const head = {};
-  /** @type {Record<string, string>[]} */
+  /** @type {Record<string, any>[]} */
   const scenes = [];
   /** @type {DraftCharacter[]} */
   const characters = [];
@@ -133,6 +141,12 @@ export function parseDraft(text) {
         open = { to: head[k[1]], key: k[1] };
       } else {
         const scene = scenes[scenes.length - 1];
+        if (MANY.includes(k[1])) {
+          const list = /** @type {string[]} */ (/** @type {unknown} */ ((scene[k[1]] ??= /** @type {any} */ ([]))));
+          list.push(k[2]);
+          open = { to: list, key: k[1] };
+          return;
+        }
         if (k[1] in scene) throw new Error(`${where}: scene ${scenes.length} already has ${k[1]}`);
         scene[k[1]] = k[2];
         open = { to: scene, key: k[1] };
@@ -175,6 +189,14 @@ export function parseDraft(text) {
       cam: (s.cam ?? "").trim().split(/[\s,]+/).filter(Boolean).map(Number),
       cut: (s.cut ?? "").trim(),
       move: parseMove(s.move),
+      areas: (s.area ?? []).map((/** @type {string} */ a) => {
+        const [kind, ...box] = a.trim().split(/[\s,]+/);
+        return { kind, box: box.map(Number) };
+      }),
+      light: (s.light ?? []).map((/** @type {string} */ l) => {
+        const [kind, ...words] = l.trim().split(/[\s,]+/);
+        return { kind, words };
+      }),
       who: (s.who ?? "").split(/[,\s]+/).filter(Boolean),
       paint: (s.paint ?? "").trim(),
       alt: (s.alt ?? "").trim(),
@@ -216,12 +238,26 @@ export function draftProblems(d) {
       else if (!/^\d+$/.test(s.move.from) && !s.speakers.includes(s.move.from)) out.push(`${at}: move starts at "${s.move.from}", who has no line in this scene (give a speaker with a marked line here, or a sentence number)`);
       else if (s.move.from === "1") out.push(`${at}: move from sentence 1 is the scene's start: change cam instead`);
     }
+    if (s.areas.length > 2) out.push(`${at}: one or two moving areas a scene, no more`);
+    for (const a of s.areas) if (!AREAS.includes(a.kind) || !isBox(a.box)) out.push(`${at}: area is "<kind> x% y% w% h%", kind one of ${AREAS.join(", ")}, the box inside the picture`);
+    if (s.light.length > 2) out.push(`${at}: one or two light layers a scene, no more`);
+    const from = (/** @type {string | undefined} */ w) => w !== undefined && (/^\d+$/.test(w) || s.speakers.includes(w));
+    for (const l of s.light) {
+      const nums = l.words.slice(l.kind === "glow" ? 0 : 1).map(Number);
+      if (!LIGHTS.includes(l.kind)) out.push(`${at}: light is one of ${LIGHTS.join(", ")}`);
+      else if (l.kind === "glow" && !(nums.length === 2 && nums.every((v) => Number.isFinite(v) && v >= 0 && v <= 100))) out.push(`${at}: light: glow x% y%, where the lamp or fire is`);
+      else if ((l.kind === "dusk" || l.kind === "dawn") && l.words.length) out.push(`${at}: light: ${l.kind} takes nothing after it`);
+      else if ((l.kind === "flash" || l.kind === "shadow") && !from(l.words[0])) out.push(`${at}: light: ${l.kind} starts at a speaker with a line in this scene, or a sentence number`);
+      else if (l.kind === "flash" && l.words.length !== 1) out.push(`${at}: light: flash <who or sentence number>`);
+      else if (l.kind === "shadow" && !isBox(nums)) out.push(`${at}: light: shadow <who or sentence number> x% y% w% h%, the box it passes across`);
+    }
     if (s.te && /[A-Za-z]/.test(s.te)) out.push(`${at}: te has English letters in it`);
     for (const w of s.who) if (!chars.has(w)) out.push(`${at}: who names "${w}", who is not under Characters`);
     for (const b of s.badMarks) out.push(`${at}: the speaker mark ${b} should be an id under Voices just before a quote: [veerayya] "..."`);
     for (const w of new Set(s.speakers)) if (!(w in d.voices)) out.push(`${at}: "${w}" speaks a line but has no voice under Voices`);
     if (new Set(s.speakers).size > 9) out.push(`${at}: more than nine speakers besides the narrator in one scene`);
   });
+  if (d.scenes.length > 2 && d.scenes.every((s) => s.areas.length)) out.push("moving areas in every scene: leave most scenes still");
   for (const [who, voice] of Object.entries(d.voices)) {
     if (who === NARRATOR) out.push(`voices: the narrator's voice is the draft's voice: line, not one under Voices`);
     else if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(who)) out.push(`voices: "${who}" should be an id: lower case words joined by -`);
@@ -279,8 +315,16 @@ const bare = (text) => text.replace(/["“”‘’'.,!?;:—-]/g, " ").replace(
  * @param {DraftScene} scene @param {[number, number, string][]} cues the scene's own captions
  */
 export function moveStart(scene, cues) {
-  if (!scene.move || !cues.length) return null;
-  const from = scene.move.from;
+  return scene.move ? lineStart(scene, scene.move.from, cues) : null;
+}
+
+/**
+ * When something starts in a scene: the start of its nth sentence (`from`
+ * a number), or the moment a speaker's first line in it starts.
+ * @param {DraftScene} scene @param {string} from @param {[number, number, string][]} cues the scene's own captions
+ */
+export function lineStart(scene, from, cues) {
+  if (!cues.length) return null;
   if (/^\d+$/.test(from)) {
     const c = cues[Number(from) - 1];
     return c ? c[0] : null;
@@ -298,22 +342,29 @@ export function moveStart(scene, cues) {
 
 /**
  * The staging of each scene in story.json, from the draft and the scene
- * times: its effect, camera, cut and second move.
+ * times: its effect, camera, cut, second move, moving areas and light.
  * @param {Draft} d @param {number[]} times @param {[number, number, string][]} cues @param {number} seconds
  */
 export function staging(d, times, cues, seconds) {
   return d.scenes.map((s, i) => {
     const end = times[i + 1] ?? seconds;
-    const at = moveStart(
-      s,
-      cues.filter((c) => c[0] >= times[i] - 0.2 && c[0] < end - 0.2),
-    );
+    const own = cues.filter((c) => c[0] >= times[i] - 0.2 && c[0] < end - 0.2);
+    const at = moveStart(s, own);
     if (s.move && at === null) throw new Error(`scene ${i + 1}: can't find where the move starts ("${s.move.from}") in the captions`);
+    const light = s.light.map(/** @returns {import("../../scripts/story.mjs").Light} */ (l) => {
+      if (l.kind === "glow") return { kind: l.kind, at: l.words.map(Number) };
+      if (l.kind !== "flash" && l.kind !== "shadow") return { kind: l.kind };
+      const t = lineStart(s, l.words[0], own);
+      if (t === null) throw new Error(`scene ${i + 1}: can't find where the ${l.kind} starts ("${l.words[0]}") in the captions`);
+      return { kind: l.kind, t, ...(l.kind === "shadow" ? { box: l.words.slice(1).map(Number) } : {}) };
+    });
     return {
       fx: s.fx,
       cam: s.cam,
       ...(s.cut ? { cut: s.cut } : {}),
       ...(s.move && at !== null ? { move: [at, ...s.move.to] } : {}),
+      ...(s.areas.length ? { areas: s.areas } : {}),
+      ...(light.length ? { light } : {}),
     };
   });
 }

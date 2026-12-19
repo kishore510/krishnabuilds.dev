@@ -81,6 +81,8 @@ fx: heat                        one of EFFECTS in scripts/story.mjs
 cam: 1.04 0 0 1.22 -8 4         start scale x% y%, end scale x% y%
 move: veerayya 1.32 0 13        optional: a second move, from veerayya's line (or "3": the 3rd sentence)
 cut: black                      optional: fade through black into this scene
+area: flame 45.8 64 2.8 9       optional, one or two: a moving area, kind x% y% w% h% of the picture
+light: glow 50 69               optional, one or two: glow x% y%, dusk, dawn, flash <who|n>, shadow <who|n> x% y% w% h%
 who: veerayya, erramatti-children
 paint: What the picture shows, for the painter.
 alt: The same, shorter, for someone who can't see it.
@@ -110,8 +112,34 @@ comes from the camera, the light and the weather. Use it sparingly.
 - **Between scenes**: a 0.6 s crossfade. `cut: black` on a scene where the
   story jumps in time or place fades the last scene out to black (0.5 s)
   and this one in from it (0.7 s). The weather fades with its picture.
-- **Reduced motion** on the site turns off the camera, the fades and the
-  weather.
+- **Moving areas** (`area`, optional, one or two a scene, and never in
+  every scene): after painting, look at each picture and put a rough box
+  round something that would really move. `area: <kind> x% y% w% h%`, the
+  box's top-left corner and size in percent of the picture (a 10% grid over
+  the painting makes this quick: `ffmpeg -i s4.jpg -vf
+  "drawgrid=w=iw/10:h=ih/10:c=yellow" grid.png`). The painting's own pixels
+  bend a little inside the box, softened to nothing at its edge (`src/life.js`):
+  - `flame`: flickers, stretches a little from its foot; box each flame
+    tightly, not the lamp round it (Chintachettu Deyyam scene 4 boxes the
+    lamp's two flames, not its brass spire);
+  - `water`: a fine shimmer with a few glints;
+  - `smoke`: soft puffs rising from the foot of the box (drawn, not bent);
+  - `leaves`: sway, held still at the foot of the box;
+  - `cloth`: sways, held at its top; in a box wider than tall (cloth
+    streaming sideways) it ripples up and down, held at its left end, so
+    put the fixed end on the left (the ghost's sheet in scene 2, its face
+    left out of the box).
+  Never box a face, a hand or a body: only a flame, water, smoke, leaves or
+  cloth.
+- **Light** (`light`, optional, one or two a scene): `glow x% y%`, a lamp's
+  or fire's warm light that breathes (use `fx: none` with it, not `lamp`,
+  whose glow sits in a fixed place); `dusk` (warmth, then dark, creeping in
+  over the scene) or `dawn` (the reverse); `flash <who|n>`, one lightning
+  flash as that speaker's line or the nth sentence starts; `shadow <who|n>
+  x% y% w% h%`, a soft shadow passing across the box, left to right, over
+  2.5 s (someone passing a doorway). They suit the spooky shelf.
+- **Reduced motion** on the site turns off the camera, the fades, the
+  weather, the moving areas and the light.
 
 To restage a story that is already in, change its `stories/<id>/draft.md`
 and run `pnpm story stage <id>`: the recording and the timing stay.
@@ -246,14 +274,18 @@ assembling; a remake keeps the old times.
 `pnpm story video <id>` renders from the assembled story, on the same clock
 as the page: each picture with its camera, the title for the first few
 seconds, the narration, and the site at the end, with the same crossfades,
-fades through black and second camera moves as the page. **The weather is
+fades through black, second camera moves, moving areas and light as the
+page. **The weather is
 the page's own**: `tools/lib/overlay.mjs` draws `src/fx.js` frame by frame
 in headless Chromium (Playwright, which the cloud container has; not a
 dependency of the app) on the story's clock, at a desktop page's size and
 twice its pixels, with a seeded random, and pipes the frames to ffmpeg as a
 see-through video (`weather-<hash>.mkv` in the video folder) that is laid
-over the pictures, lightning included. It takes about 1.3 times the story's
-length (134 s for Chillu Kunda's 107 s) and is drawn again only when the
+over the pictures, lightning included. The moving areas are drawn from the
+paintings themselves, laid as the video's camera lays them, so they sit
+exactly over the picture. It takes about 1.3 times the story's length (134 s
+for Chillu Kunda's 107 s), nearer twice with moving areas (324 s for
+Chintachettu Deyyam's 180 s), and is drawn again only when the
 scenes, the lightning or the effects' code change. `--no-weather` leaves it
 out. **No captions are burned into the picture** (the owner's call,
 2026-12-17): YouTube captions a video itself, and text a viewer can't turn
