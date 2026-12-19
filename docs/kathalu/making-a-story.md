@@ -186,7 +186,7 @@ and run `pnpm story stage <id>`: the recording and the timing stay.
   its look into `apps/kathalu/characters/`. A later draft names them under
   Characters with no look, and gets the same sheet. Kept so far: Veerayya Tata and the three children of
   Erramattipalle (Chillu Kunda), and for the Panchatantra Vishnusharma, the
-  three princes, and the crows Sthirajivi and Meghavarna (Paamu Veepu), and the owl Arimardana (Kaaki Gudlagooba); for the Tenali stories Tenali, King Krishnadevaraya and the royal priest Tathacharya (Rayala Sabhalo Ramakrishna); and the village children Chinni and Bujji (Sankranti Gaalipataalu); and for the Panchatantra the lion Bhasuraka and the silver-grey hare (Simham, Kundelu); and for the Tenali stories his wife Kamala and the pair of thieves (Totaku Neellu Posina Dongalu).
+  three princes, and the crows Sthirajivi and Meghavarna (Paamu Veepu), and the owl Arimardana (Kaaki Gudlagooba); for the Tenali stories Tenali, King Krishnadevaraya and the royal priest Tathacharya (Rayala Sabhalo Ramakrishna); and the village children Chinni and Bujji (Sankranti Gaalipataalu); and for the Panchatantra the lion Bhasuraka and the silver-grey hare (Simham, Kundelu); and for the Tenali stories his wife Kamala and the pair of thieves (Totaku Neellu Posina Dongalu), and his ginger tabby cat (Paalu Taagani Pilli).
 
 ### The Panchatantra series
 
