@@ -8,7 +8,9 @@ improved in the phases below, so the library has room to grow and each new
 story takes an afternoon, not a day.
 
 **No new stories until every phase here is done.** Re-recording or
-repainting an existing story as part of a phase is fine.
+repainting an existing story as part of a phase is fine. (That held for
+Phases 1 to 6, now done. The visuals phases V1 to V3 run alongside new
+stories.)
 
 Every phase session reads this file first, then the root `CLAUDE.md` and
 `apps/kathalu/CLAUDE.md`.
@@ -164,6 +166,84 @@ environment (`GEMINI_API_KEY`; Sarvam through its own key).
 - An "About" page: who makes it, how (AI voice and pictures, stories
   written and checked by people), and a contact.
 
+## Visuals: more life than pan and zoom (added 2026-12-19)
+
+The owner asked for pictures with a bit more life than pan and zoom, without
+the animated video (`pnpm story animate`, about £8.60 a story) and without
+scenes looking artificial or distracting. These phases follow the
+principles above (one phase per session, merged and released), but **they
+don't hold up new stories**: the backlog goes on alongside them, and a story
+made between phases simply gets what has landed so far.
+
+Where things stand: the site's player moves each picture with its camera
+(`cam`) and draws a weather layer over it (`fx`, in `src/player.js`). The
+YouTube video (`tools/lib/video.mjs`) has the camera only, with hard cuts
+between scenes; the weather layer isn't in it.
+
+**Rules for every V phase:**
+
+- **Nothing that moves a face, a mouth or a limb.** That is what makes cheap
+  animation look artificial. Life comes from the camera, the light, the
+  weather and the small things that would really move: flames, water,
+  smoke, leaves, cloth.
+- **Restraint.** At most one or two moving areas a scene, never every scene,
+  and never two effects fighting in one scene.
+- **The site and the video match.** An effect added to one is added to the
+  other, or is left out of both.
+- **Reduced motion** on the site still turns all of it off.
+- **Free first.** V1 and V2 spend no Gemini credit. V3 spends a little and
+  says what before spending it.
+- **The owner judges by eye.** Each phase remakes one existing story's video
+  as the proof, and the owner watches it before merging.
+
+### Phase V1: the video catches up, and the camera follows the words
+
+- **Weather in the video.** Draw the player's own `fx` layer frame by frame
+  in headless Chromium (pre-installed in the cloud container) and lay it
+  over the video, so the fireflies and rain on YouTube are the same ones as
+  on the site. Prove it on one story first; if it is too slow or doesn't
+  match, rebuild the effects in ffmpeg instead and say why.
+- **Soft transitions.** A short crossfade (about 0.6 s) between scenes in
+  place of the hard cut, and a slow fade through black where the story
+  jumps in time or place (a draft mark on that scene). The same on the
+  site.
+- **Camera moves on the words.** A scene can have a second camera move,
+  timed to a line, not only one move from its start to its end: hold wide,
+  then push gently towards the speaker as their line starts. The speaker
+  marks and timings already say when each line starts. Optional per scene;
+  without it, a scene moves as now.
+- Cost: no Gemini credit, only build time.
+
+### Phase V2: small, local life, and the light
+
+- **Moving areas.** While making a story, Claude looks at each painting and
+  marks one or two rough areas in the draft, each with a kind: a flame
+  (flicker), water (a gentle shimmer), smoke (drifting up from a point),
+  leaves or cloth (a very slight sway). Soft effects run only inside the
+  area, so rough areas are enough. Many scenes have none.
+- **Light over time.** A lamp-lit room whose light breathes, warmth creeping
+  in as evening falls, a single lightning flash in a storm, a shadow passing
+  a doorway: colour and brightness layers over time, chosen per scene.
+  They suit the spooky shelf (story 17, the ghost at the ferry) especially.
+- The `kathalu-story` skill gains the step: mark the areas and the light
+  after painting, before timing.
+- Cost: no Gemini credit.
+
+### Phase V3: a second picture for the key moment, and depth (a trial)
+
+- **Two versions of a beat.** For a story's punchline, Gemini repaints the
+  same picture with one change (a straight face becomes a grin, the cat
+  turns away from the milk), and the scene crossfades between them on the
+  line. About 5p an edit; one or two a story at most.
+- **Depth, carefully.** Lift the characters off the background (a free
+  local cutout model, or a background with the characters painted out,
+  about 5p) so the foreground drifts slightly against the background as
+  the camera moves. Wide outdoor scenes only, the movement kept tiny, and
+  only where the cutout's edges are clean: rubbery edges look worse than
+  none.
+- Tried on one story. The owner decides whether each becomes part of the
+  pipeline, is kept for special stories, or is dropped.
+
 ## Later, not in this plan
 
 ### Most loved: sorting by listens
@@ -287,7 +367,10 @@ the URL to try.
 
 ## Notes for the next phase
 
-- **Every phase is done.** Phase 1b (0.24.0) added `/all/` and
+- **Next: Phase V1** (see "Visuals"). The visuals phases run alongside the
+  story backlog and don't hold it up; "Do the next phase of Kathalu" takes
+  the first V phase with no row in Progress.
+- **Phases 1 to 6 are done.** Phase 1b (0.24.0) added `/all/` and
   `/search.json` (`scripts/search.mjs`, `src/all.js`, `test/search.test.js`):
   a new story is in both with nothing to do. Search folds spellings
   (`fold`: th/t, aa/a, ee/i, oo/u, doubled letters), and Telugu typed in
@@ -353,3 +436,4 @@ the URL to try.
 | 6: finding listeners | 2026-12-16 | #278 | 0.10.0 | https://kathalu.krishnabuilds.dev/about/ |
 | 5: multi-voice narration | 2026-12-16 | #279 | 0.11.0 | https://kathalu.krishnabuilds.dev/chillu-kunda/ |
 | 1b: find any story | 2026-12-19 | #308 | 0.24.0 | https://kathalu.krishnabuilds.dev/all/ |
+| Plan: visuals phases V1–V3 | 2026-12-19 | #310 | (none) | (no build) |
