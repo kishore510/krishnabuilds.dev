@@ -1,0 +1,263 @@
+{
+  "id": "revu-deyyam",
+  "title": "రేవు దెయ్యం",
+  "titleEn": "The Ghost at the Ferry",
+  "description": "Every night a lantern swings in the middle of the Godavari, and the whole village says it is the ferry ghost, until the boatman's daughter notices it can count. A Telugu village tale with pictures that move and a voice that tells it.",
+  "place": "Lankapalem, a ferry village on the Godavari, in early summer",
+  "moral": "భయంతో చూస్తే దెయ్యం కనిపిస్తుంది, దయతో చూస్తే మనిషి కనిపిస్తాడు.",
+  "number": 17,
+  "published": "2026-12-19",
+  "themes": ["spooky", "kind"],
+  "summary": "A lantern swinging on the dark river every night, and a boatman's daughter who rows out to it.",
+  "cover": 5,
+  "coverEn": 480,
+  "translit": {
+    "లంకపాలెం": "Lankapalem",
+    "రంగయ్య": "Rangayya",
+    "కనకం": "Kanakam",
+    "కనకా": "Kanaka",
+    "సుబ్బయ్య": "Subbayya",
+    "గోదావరి": "Godavari"
+  },
+  "narration": {
+    "file": "narration.mp3",
+    "seconds": 205.01,
+    "credit": "Told in Telugu by computer-made voices (Google Gemini: “Achernar” tells the story; “Orus”, “Leda”, “Iapetus” and “Algenib” speak for the people in it)."
+  },
+  "scenes": [
+    {
+      "img": "s1.jpg",
+      "alt": "Rangayya poles the ferry boat full of villagers out from the ghat while Kanakam sits at the bow with an oar",
+      "t": 0,
+      "fx": "sun",
+      "cam": [1.04, 0, 0, 1.2, -4, 2],
+      "areas": [
+        {
+          "kind": "water",
+          "box": [25, 37, 35, 12]
+        },
+        {
+          "kind": "leaves",
+          "box": [0, 0, 30, 22]
+        }
+      ],
+      "te": "అనగనగా గోదావరి ఒడ్డున లంకపాలెం అనే ఊరు ఉండేది. ఆ ఊరి రేవులో రంగయ్య పడవ నడిపేవాడు. అతని కూతురు కనకం పదకొండేళ్ల పిల్ల. తెడ్డు వేయడం, ఈత కొట్టడం, నదిలో ఎక్కడ లోతు, ఎక్కడ ఇసుక, అన్నీ కనకానికి తెలుసు. పొద్దున్నుంచి సాయంత్రం దాకా రంగయ్య పడవ అటూ ఇటూ తిరుగుతూనే ఉండేది.",
+      "en": "Long ago, on the banks of the Godavari, there was a village called Lankapalem. At its ferry, Rangayya rowed the boat. His daughter Kanakam was eleven. Rowing, swimming, where the river was deep and where it was sand, Kanakam knew it all. From morning till evening, Rangayya's boat went back and forth across the river."
+    },
+    {
+      "img": "s2.jpg",
+      "alt": "At night, frightened villagers on the ghat steps point at a lantern swinging far out on the dark river",
+      "t": 24.36,
+      "fx": "none",
+      "cam": [1.04, 0, 0, 1.18, 0, -4],
+      "areas": [
+        {
+          "kind": "water",
+          "box": [40, 30, 22, 18]
+        },
+        {
+          "kind": "flame",
+          "box": [50, 18, 2.5, 6]
+        }
+      ],
+      "light": [
+        {
+          "kind": "glow",
+          "at": [51, 22]
+        }
+      ],
+      "te": "ఒక వేసవిలో పెద్ద గాలివాన వచ్చి వెళ్ళింది. ఆ తర్వాత ఒక వింత మొదలైంది. రోజూ రాత్రి నది మధ్యలో ఒక దీపం కనిపించేది. అది పైకి లేచేది, కిందకి దిగేది, అటూ ఇటూ ఊగేది. రేవు దగ్గర ఊరి వాళ్లు గుసగుసలాడారు: \"అది రేవు దెయ్యం! రాత్రి పడవ ఎక్కితే నీళ్లలోకి లాగేస్తుంది!\" ఆ రోజు నుంచి చీకటి పడ్డాక ఎవ్వరూ నది దాటలేదు.",
+      "en": "One summer a great storm came and went. After that, something strange began. Every night a lamp appeared in the middle of the river. It rose, it dipped, it swung this way and that. At the ferry the villagers whispered: \"That's the ferry ghost! Get in a boat at night, and it'll pull you under!\" From that day on, nobody crossed the river after dark."
+    },
+    {
+      "img": "s3.jpg",
+      "alt": "Outside their hut at night, Kanakam counts on her fingers as she watches the far-off lantern, while Rangayya mends a net",
+      "t": 50.45,
+      "fx": "fireflies",
+      "cam": [1.04, 0, 0, 1.04, 0, 0],
+      "move": [66.55, 1.3, 14, -6],
+      "areas": [
+        {
+          "kind": "flame",
+          "box": [56, 76, 2.5, 7]
+        },
+        {
+          "kind": "water",
+          "box": [0, 38, 45, 12]
+        }
+      ],
+      "light": [
+        {
+          "kind": "glow",
+          "at": [57, 80]
+        }
+      ],
+      "te": "కనకం రోజూ రాత్రి గుడిసె ముందు కూర్చుని ఆ దీపాన్ని చూసేది. ఆమెకు ఒక సంగతి అర్థమైంది. దీపం ఎప్పుడూ ఒకే చోట ఉంటుంది. మూడు సార్లు ఊగుతుంది, ఆగుతుంది. మళ్ళీ మూడు సార్లు ఊగుతుంది. కనకం నాన్నతో అంది: \"నాన్నా, దెయ్యానికి లెక్కలు రావు కదా? ఆ దీపం ఎవరో మనల్ని పిలుస్తున్నట్టుంది.\" రంగయ్య భయంగా తల ఊపాడు: \"ఊరుకో తల్లీ. రాత్రి పూట నది జోలికి పోవద్దు.\"",
+      "en": "Every night Kanakam sat in front of their hut and watched that lamp. She noticed something. The lamp was always in the same place. It swung three times, then stopped. Then three times again. Kanakam said to her father: \"Nanna, ghosts can't count, can they? It's as if someone is calling us with that lamp.\" Rangayya shook his head fearfully: \"Hush, my dear. Don't go near the river at night.\""
+    },
+    {
+      "img": "s4.jpg",
+      "alt": "At the morning market, Kanakam asks the market women about Subbayya Tata beside his empty watermelon spot",
+      "t": 79.33,
+      "fx": "sun",
+      "cam": [1.2, -4, 2, 1.04, 0, 0],
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [55, 0, 40, 18]
+        }
+      ],
+      "te": "మర్నాడు పొద్దున కనకం సంతకి వెళ్లి అందరినీ అడిగింది: \"లంకలో పుచ్చకాయలు పండించే సుబ్బయ్య తాతని ఎవరైనా చూశారా?\" ఎవ్వరూ చూడలేదు. గాలివాన వచ్చిన రోజు నుంచీ తాత ఒడ్డుకు రాలేదు. కనకం గుండె దడదడలాడింది. ఆ దీపం కనిపించేది సరిగ్గా ఆ లంక దగ్గరే!",
+      "en": "The next morning Kanakam went to the market and asked everyone: \"Has anyone seen Subbayya Tata, who grows watermelons on the sandbank?\" Nobody had. Since the day of the storm, the old man hadn't come to shore. Kanakam's heart pounded. That lamp shone right by that very sandbank!"
+    },
+    {
+      "img": "s5.jpg",
+      "alt": "In the misty night, Kanakam holds up a lamp at the bow as Rangayya rows towards the swinging lantern",
+      "t": 98.96,
+      "fx": "none",
+      "cam": [1.04, 0, 0, 1.22, 4, -2],
+      "cut": "black",
+      "areas": [
+        {
+          "kind": "water",
+          "box": [46, 34, 12, 16]
+        },
+        {
+          "kind": "flame",
+          "box": [30, 55, 2.5, 6]
+        }
+      ],
+      "light": [
+        {
+          "kind": "glow",
+          "at": [51, 28]
+        },
+        {
+          "kind": "glow",
+          "at": [31, 59]
+        }
+      ],
+      "te": "ఆ రాత్రి కనకం తెడ్డు పట్టుకుని పడవ దగ్గరకి వెళ్ళింది. రంగయ్య పరిగెత్తుకొచ్చి అరిచాడు: \"కనకం, ఆగు! ఎక్కడికి?\" \"దెయ్యమైతే వెనక్కి వచ్చేద్దాం నాన్నా. మనిషైతే, మనం వెళ్లకపోతే ఇంకెవరు వెళ్తారు?\" రంగయ్య ఒక క్షణం ఆగి, పడవ ఎక్కాడు. చీకటి నదిలో, పొగమంచులో, ఇద్దరూ నెమ్మదిగా తెడ్డు వేశారు. దీపం దగ్గరవుతూ వచ్చింది.",
+      "en": "That night Kanakam took an oar and went to the boat. Rangayya came running and shouted: \"Kanakam, stop! Where are you going?\" \"If it's a ghost, we'll come straight back, Nanna. If it's a person, and we don't go, who will?\" Rangayya stood still a moment, then climbed into the boat. Through the dark river and the mist, the two of them rowed slowly. The lamp came closer and closer."
+    },
+    {
+      "img": "s6.jpg",
+      "alt": "On the sandbank, thin old Subbayya holds up his lantern with tears of joy as Kanakam runs to him from the boat",
+      "t": 126.31,
+      "fx": "none",
+      "cam": [1.04, 0, 0, 1.04, 0, 0],
+      "move": [139.4, 1.3, 8, 6],
+      "light": [
+        {
+          "kind": "glow",
+          "at": [52, 47]
+        }
+      ],
+      "beat": {
+        "img": "s6b.jpg",
+        "t": 139.4,
+        "before": true
+      },
+      "te": "లంకకి దగ్గర కాగానే, దీపం పక్కన ఒక పొడవాటి నీడ కనిపించింది. రంగయ్య చేతిలోంచి తెడ్డు జారిపోయింది! అప్పుడు ఒక బలహీనమైన గొంతు వినిపించింది: \"ఎవరైనా వచ్చారా? దేవుడా, వచ్చారా!\" అది సుబ్బయ్య తాత! గాలివానకి తాత పడవ కొట్టుకుపోయింది, గుడిసె కూలిపోయింది. మూడు వారాలుగా పుచ్చకాయలు తింటూ, రోజూ రాత్రి దీపం ఊపుతూ, ఎవరైనా వస్తారని ఎదురుచూస్తున్నాడు.",
+      "en": "As they neared the sandbank, a tall shadow appeared beside the lamp. The oar slipped out of Rangayya's hands! Then a weak voice called out: \"Has someone come? Oh God, has someone come!\" It was Subbayya Tata! The storm had carried off his boat and knocked down his hut. For three weeks he had lived on watermelons, swinging his lamp every night, waiting for someone to come."
+    },
+    {
+      "img": "s7.jpg",
+      "alt": "At dawn the boat brings Subbayya Tata in, a watermelon in his lap, as the amazed villagers crowd the ghat steps",
+      "t": 158.45,
+      "fx": "sun",
+      "cam": [1.2, 0, -2, 1.04, 0, 0],
+      "cut": "black",
+      "areas": [
+        {
+          "kind": "water",
+          "box": [40, 34, 12, 18]
+        },
+        {
+          "kind": "leaves",
+          "box": [70, 0, 30, 20]
+        }
+      ],
+      "light": [
+        {
+          "kind": "dawn"
+        }
+      ],
+      "te": "తెల్లవారుతుండగా పడవ రేవుకి తిరిగొచ్చింది. రేవు మీద ఊరంతా గుమిగూడింది. పడవలో దెయ్యం లేదు. సుబ్బయ్య తాత ఒళ్లో ఒక పెద్ద పుచ్చకాయ పెట్టుకుని నవ్వుతూ కూర్చున్నాడు! ఊరి వాళ్లు సిగ్గుతో తలలు దించుకున్నారు: \"అయ్యో! ఇన్ని రోజులూ మనం భయపడింది తాత దీపానికా?\"",
+      "en": "As day broke, the boat came back to the ferry. The whole village had gathered on the steps. There was no ghost in the boat. Subbayya Tata sat there smiling, a big watermelon in his lap! The villagers hung their heads in shame: \"Oh no! All these days, we were afraid of Tata's lamp?\""
+    },
+    {
+      "img": "s8.jpg",
+      "alt": "At dusk Subbayya Tata gives Kanakam the best watermelon slice, while Rangayya hangs a lantern on the ferry",
+      "t": 178.56,
+      "fx": "fireflies",
+      "cam": [1.04, 0, 0, 1.2, -4, -2],
+      "cut": "black",
+      "areas": [
+        {
+          "kind": "flame",
+          "box": [72, 31, 2.5, 6]
+        },
+        {
+          "kind": "leaves",
+          "box": [0, 0, 25, 20]
+        }
+      ],
+      "light": [
+        {
+          "kind": "glow",
+          "at": [73, 34]
+        }
+      ],
+      "te": "ఆ వారమే ఊరంతా కలిసి లంకలో తాతకి కొత్త గుడిసె కట్టింది. ఆ వేసవిలో సుబ్బయ్య తాత పుచ్చకాయలు ఊరంతటికీ పంచాడు. అన్నిటికంటే తియ్యని ముక్క కనకానికి ఇచ్చాడు: \"అందరికీ దెయ్యం కనిపించింది తల్లీ. నీకు మాత్రమే మనిషి కనిపించాడు.\" ఇప్పుడు రంగయ్య పడవ ముందు రోజూ రాత్రి ఒక దీపం వెలుగుతుంది. భయంతో చూస్తే దెయ్యం కనిపిస్తుంది, దయతో చూస్తే మనిషి కనిపిస్తాడు.",
+      "en": "That very week, the whole village came together and built Tata a new hut on the sandbank. That summer Subbayya Tata shared his watermelons with all the village. The sweetest slice of all, he gave to Kanakam: \"Everyone saw a ghost, my dear. Only you saw a person.\" Now a lamp shines every night at the front of Rangayya's boat. Look with fear, and you see a ghost. Look with kindness, and you see a person."
+    }
+  ],
+  "cues": [
+    [0, 3.69, "అనగనగా గోదావరి ఒడ్డున లంకపాలెం అనే ఊరు ఉండేది."],
+    [4.32, 7.18, "ఆ ఊరి రేవులో రంగయ్య పడవ నడిపేవాడు."],
+    [7.73, 10.45, "అతని కూతురు కనకం పదకొండేళ్ల పిల్ల."],
+    [10.86, 17.77, "తెడ్డు వేయడం, ఈత కొట్టడం, నదిలో ఎక్కడ లోతు, ఎక్కడ ఇసుక, అన్నీ కనకానికి తెలుసు."],
+    [18.44, 23.28, "పొద్దున్నుంచి సాయంత్రం దాకా రంగయ్య పడవ అటూ ఇటూ తిరుగుతూనే ఉండేది."],
+    [24.36, 26.95, "ఒక వేసవిలో పెద్ద గాలివాన వచ్చి వెళ్ళింది."],
+    [27.52, 29.3, "ఆ తర్వాత ఒక వింత మొదలైంది."],
+    [29.88, 32.83, "రోజూ రాత్రి నది మధ్యలో ఒక దీపం కనిపించేది."],
+    [33.42, 36.97, "అది పైకి లేచేది, కిందకి దిగేది, అటూ ఇటూ ఊగేది."],
+    [37.52, 45.37, "రేవు దగ్గర ఊరి వాళ్లు గుసగుసలాడారు: \"అది రేవు దెయ్యం! రాత్రి పడవ ఎక్కితే నీళ్లలోకి లాగేస్తుంది!\""],
+    [46.1, 49.45, "ఆ రోజు నుంచి చీకటి పడ్డాక ఎవ్వరూ నది దాటలేదు."],
+    [50.45, 54.11, "కనకం రోజూ రాత్రి గుడిసె ముందు కూర్చుని ఆ దీపాన్ని చూసేది."],
+    [54.67, 56.35, "ఆమెకు ఒక సంగతి అర్థమైంది."],
+    [56.9, 59.19, "దీపం ఎప్పుడూ ఒకే చోట ఉంటుంది."],
+    [59.85, 62.04, "మూడు సార్లు ఊగుతుంది, ఆగుతుంది."],
+    [62.7, 64.31, "మళ్ళీ మూడు సార్లు ఊగుతుంది."],
+    [65.01, 72.69, "కనకం నాన్నతో అంది: \"నాన్నా, దెయ్యానికి లెక్కలు రావు కదా? ఆ దీపం ఎవరో మనల్ని పిలుస్తున్నట్టుంది.\""],
+    [73.5, 78.32, "రంగయ్య భయంగా తల ఊపాడు: \"ఊరుకో తల్లీ. రాత్రి పూట నది జోలికి పోవద్దు.\""],
+    [79.33, 87.24, "మర్నాడు పొద్దున కనకం సంతకి వెళ్లి అందరినీ అడిగింది: \"లంకలో పుచ్చకాయలు పండించే సుబ్బయ్య తాతని ఎవరైనా చూశారా?\""],
+    [87.84, 89, "ఎవ్వరూ చూడలేదు."],
+    [89, 92.46, "గాలివాన వచ్చిన రోజు నుంచీ తాత ఒడ్డుకు రాలేదు."],
+    [92.86, 94.82, "కనకం గుండె దడదడలాడింది."],
+    [94.82, 97.96, "ఆ దీపం కనిపించేది సరిగ్గా ఆ లంక దగ్గరే!"],
+    [98.96, 102.29, "ఆ రాత్రి కనకం తెడ్డు పట్టుకుని పడవ దగ్గరకి వెళ్ళింది."],
+    [103.14, 107.41, "రంగయ్య పరిగెత్తుకొచ్చి అరిచాడు: \"కనకం, ఆగు! ఎక్కడికి?\""],
+    [108.41, 114.11, "\"దెయ్యమైతే వెనక్కి వచ్చేద్దాం నాన్నా. మనిషైతే, మనం వెళ్లకపోతే ఇంకెవరు వెళ్తారు?\""],
+    [114.9, 117.52, "రంగయ్య ఒక క్షణం ఆగి, పడవ ఎక్కాడు."],
+    [118.3, 122.94, "చీకటి నదిలో, పొగమంచులో, ఇద్దరూ నెమ్మదిగా తెడ్డు వేశారు."],
+    [123.71, 125.29, "దీపం దగ్గరవుతూ వచ్చింది."],
+    [126.31, 130.65, "లంకకి దగ్గర కాగానే, దీపం పక్కన ఒక పొడవాటి నీడ కనిపించింది."],
+    [131.17, 133.65, "రంగయ్య చేతిలోంచి తెడ్డు జారిపోయింది!"],
+    [134.36, 143.14, "అప్పుడు ఒక బలహీనమైన గొంతు వినిపించింది: \"ఎవరైనా వచ్చారా? దేవుడా, వచ్చారా!\""],
+    [143.89, 145.09, "అది సుబ్బయ్య తాత!"],
+    [145.51, 149.86, "గాలివానకి తాత పడవ కొట్టుకుపోయింది, గుడిసె కూలిపోయింది."],
+    [150.42, 157.45, "మూడు వారాలుగా పుచ్చకాయలు తింటూ, రోజూ రాత్రి దీపం ఊపుతూ, ఎవరైనా వస్తారని ఎదురుచూస్తున్నాడు."],
+    [158.45, 161.04, "తెల్లవారుతుండగా పడవ రేవుకి తిరిగొచ్చింది."],
+    [161.67, 163.77, "రేవు మీద ఊరంతా గుమిగూడింది."],
+    [164.42, 165.77, "పడవలో దెయ్యం లేదు."],
+    [166.38, 170.46, "సుబ్బయ్య తాత ఒళ్లో ఒక పెద్ద పుచ్చకాయ పెట్టుకుని నవ్వుతూ కూర్చున్నాడు!"],
+    [171.26, 177.55, "ఊరి వాళ్లు సిగ్గుతో తలలు దించుకున్నారు: \"అయ్యో! ఇన్ని రోజులూ మనం భయపడింది తాత దీపానికా?\""],
+    [178.56, 182.47, "ఆ వారమే ఊరంతా కలిసి లంకలో తాతకి కొత్త గుడిసె కట్టింది."],
+    [182.47, 186.21, "ఆ వేసవిలో సుబ్బయ్య తాత పుచ్చకాయలు ఊరంతటికీ పంచాడు."],
+    [186.67, 195.59, "అన్నిటికంటే తియ్యని ముక్క కనకానికి ఇచ్చాడు: \"అందరికీ దెయ్యం కనిపించింది తల్లీ. నీకు మాత్రమే మనిషి కనిపించాడు.\""],
+    [196.22, 199.74, "ఇప్పుడు రంగయ్య పడవ ముందు రోజూ రాత్రి ఒక దీపం వెలుగుతుంది."],
+    [200.43, 205.01, "భయంతో చూస్తే దెయ్యం కనిపిస్తుంది, దయతో చూస్తే మనిషి కనిపిస్తాడు."]
+  ]
+}
