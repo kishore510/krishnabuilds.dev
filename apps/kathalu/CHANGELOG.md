@@ -1,11 +1,11 @@
 # Changelog
 
-## 0.28.0 (2026-12-19): a second picture for the key moment, and depth (a trial)
+## 0.28.0 (2026-12-19): a second picture for the key moment, and depth
 
 - A scene can now change at its key moment: the same painting with one change, such as a face breaking into a grin, fades in (or out) on the line. The Thieves Who Watered the Garden tries it: the thieves grin as the trunk's lid lifts, and their grins fade as the bricks are found.
 - Depth: in a wide outdoor scene, the people can be lifted off the background so they drift very slightly against it as the camera moves. The same story tries it as the thieves run off past Tenali.
 - Both are on the site and in the YouTube video. With reduced motion, the changed picture appears with a cut and nothing drifts.
-- A trial: the owner decides whether each stays for every story, only special ones, or goes. Each costs about 5p of Gemini a scene (`pnpm story beat`, `pnpm story depth`).
+- Both are kept for special stories, not every one. Each costs about 5p of Gemini a scene (`pnpm story beat`, `pnpm story depth`).
 
 ## 0.27.0 (2026-12-19): small life in the paintings, and the light
 

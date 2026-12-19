@@ -230,7 +230,7 @@ that gap: see "Notes for the next phase".
   after painting, before timing.
 - Cost: no Gemini credit.
 
-### Phase V3: a second picture for the key moment, and depth (built as a trial; the owner decides)
+### Phase V3: a second picture for the key moment, and depth (done: kept for special stories)
 
 - **Two versions of a beat.** For a story's punchline, Gemini repaints the
   same picture with one change (a straight face becomes a grin, the cat
@@ -243,7 +243,10 @@ that gap: see "Notes for the next phase".
   only where the cutout's edges are clean: rubbery edges look worse than
   none.
 - Tried on one story. The owner decides whether each becomes part of the
-  pipeline, is kept for special stories, or is dropped.
+  pipeline, is kept for special stories, or is dropped. **Decided
+  (2026-12-19): both are kept for special stories**, offered with their
+  cost where a story has a clear punchline moment or a wide outdoor scene,
+  and added on the owner's yes or ask.
 
 ## Later, not in this plan
 
@@ -368,12 +371,14 @@ the URL to try.
 
 ## Notes for the next phase
 
-- **Next: the owner's call on V3.** Both V3 features are built and in the
-  pipeline as optional draft lines, proved on Dongala Thota (Tenali 2):
-  scene 6 has a beat and scene 7 depth. The owner decides, per the plan,
-  whether each stays for every story, only for special stories, or is
-  dropped (then take out its draft key, command and player code). With the
-  visuals phases done, the story backlog is next.
+- **Next: the story backlog.** The visuals phases are done. New stories are
+  staged with V1 and V2 as a matter of course (crossfades, `cut: black`,
+  camera moves on the words, moving areas and light, livelier rather than
+  sparer, as the owner asked), and V3's beat and depth are kept for special
+  stories: offered with their cost where a story has a clear punchline
+  moment or a wide outdoor scene, added on the owner's yes (the
+  `kathalu-story` skill says so). Proved on Dongala Thota (Tenali 2):
+  scene 6 has a beat and scene 7 depth.
 - **From Phase V3** (0.28.0): a scene's `beat` (`{ img, t, before? }`) is a
   second picture faded in over the scene on its line (`before`: shown until
   the line, then faded out), and `depth` (`{ back, front }`) swaps the
@@ -500,4 +505,4 @@ the URL to try.
 | Plan: visuals phases V1–V3 | 2026-12-19 | #310 | (none) | (no build) |
 | V1: weather in the video, crossfades, camera on the words | 2026-12-19 | #311 | 0.26.0 | https://kathalu.krishnabuilds.dev/chillu-kunda/ |
 | V2: small, local life, and the light | 2026-12-19 | #312 | 0.27.0 | https://kathalu.krishnabuilds.dev/chintachettu-deyyam/ |
-| V3: a beat and depth (a trial) | 2026-12-19 | #313 | 0.28.0 | https://kathalu.krishnabuilds.dev/dongala-thota/ |
+| V3: a beat and depth (kept for special stories) | 2026-12-19 | #313 | 0.28.0 | https://kathalu.krishnabuilds.dev/dongala-thota/ |

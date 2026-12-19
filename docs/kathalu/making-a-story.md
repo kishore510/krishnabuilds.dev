@@ -139,7 +139,7 @@ comes from the camera, the light and the weather. Use it sparingly.
   flash as that speaker's line or the nth sentence starts; `shadow <who|n>
   x% y% w% h%`, a soft shadow passing across the box, left to right, over
   2.5 s (someone passing a doorway). They suit the spooky shelf.
-- **A beat** (`beat`, optional, two a story at most, a trial): the scene's
+- **A beat** (`beat`, optional, two a story at most, kept for special stories (the owner's call, 2026-12-19)): the scene's
   picture again with one change, for its key moment (a straight face
   becomes a grin), crossfaded on a line. `beat: <before|after> <who|n> x% y%
   w% h%: the change`. `after`: the changed picture fades in as that line
@@ -151,7 +151,7 @@ comes from the camera, the light and the weather. Use it sparingly.
   beat <id> <n>` (about 5p) and look at `s<n>b.jpg` beside `s<n>.jpg`. Only
   a changed expression or a small thing moved: it is a picture swap, not
   animation.
-- **Depth** (`depth`, optional, a trial): the people lifted off the
+- **Depth** (`depth`, optional, kept for special stories (the owner's call, 2026-12-19)): the people lifted off the
   background, so they drift a little against it as the camera moves (their
   camera goes 15% further). `depth: <who to paint out, and what is behind
   them>`, on a wide outdoor scene with a camera move, never with moving
