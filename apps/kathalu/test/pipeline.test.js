@@ -533,6 +533,8 @@ describe("animated video", () => {
   });
 });
 
+const gowriShort = () => ({ title: "గౌరి హోటల్", titleEn: "Gowri's Hotel", kind: "A Telugu village tale" });
+
 describe("the YouTube cover", () => {
   it("puts the Telugu title at the top, the English under it, and the channel on the badge", () => {
     const gowri = buildCoverAss({ title: "గౌరి హోటల్", titleEn: "Gowri's Hotel", kind: "A Telugu village tale" });
@@ -542,7 +544,13 @@ describe("the YouTube cover", () => {
     expect(gowri).toContain(CHANNEL.en);
     expect(CHANNEL.en).toBe("Telugu Kathala Mandapam");
     const long = buildCoverAss({ title: "కాకులకూ గుడ్లగూబలకూ పగ ఎందుకు?", titleEn: "Why the Crows and the Owls Became Enemies", kind: "A classic Telugu tale" });
-    expect(long).not.toContain("A classic Telugu tale");
+    // A long title keeps the kind of tale, on a second line in a taller band.
+    expect(long).toContain(",Sub,,0,0,0,,{\\pos(640,");
+    expect(long).toContain("A classic Telugu tale");
+    expect(long).not.toContain("Enemies · A classic");
+    const cat = { title: "పాలు తాగని పిల్లి", titleEn: "The Cat That Wouldn't Drink Milk", kind: "A Tenali Ramakrishna tale" };
+    expect(coverLayout(cat)).toMatchObject({ en: cat.titleEn, sub: cat.kind, band: { h: 110 } });
+    expect(buildCoverAss(gowriShort())).not.toContain(",Sub,");
     expect(long).toContain("Style: Title,Noto Sans Telugu,86,");
     // The owner's look: a bold title, top left, and the English on a band under it.
     expect(gowri).toContain("Style: Title,Noto Sans Telugu,150,");

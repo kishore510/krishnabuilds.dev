@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.29.1 (2026-12-19): the series name on every YouTube cover
+
+- A YouTube cover with a long English title used to drop "A Tenali Ramakrishna tale" (or "A Panchatantra tale") from its band. Now the series name goes on a second line instead, so every cover says which series it belongs to. The Cat That Wouldn't Drink Milk is the first with it.
+
 ## 0.29.0 (2026-12-19): the sixteenth story, Tenali 3
 
 - Paalu Taagani Pilli (The Cat That Wouldn't Drink Milk), Tenali Ramakrishna part 3: rats overrun Vijayanagara, so King Krishnadevaraya gives every house a cat, and a cow to keep it in milk. Ramakrishna's kitten burns its nose on hot milk and never touches milk again, so the milk goes to Ramakrishna and Kamala and the cat lives on rats, while everyone else's cats grow fat and lazy. When the king calls the cats to court, Tathacharya laughs at the one thin cat, until a bowl of milk sends it up a pillar and a rat runs across the hall. Eight painted scenes and a 3¼-minute narration in Telugu: Achernar tells it, with voices for Tenali, Kamala, Tathacharya and the king. Staged with something moving in most scenes: stove flames and steam, a lamp's glow, cloth, leaves, the milk's shimmer and the camera on the words.
