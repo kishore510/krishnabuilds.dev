@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.24.0 (2026-12-19): all the stories on one page, and search
+
+- A new "All stories" page (`/all/`): every story as a card, newest first, with a search box, a sort (newest, oldest, shortest, A to Z) and filters for theme, series and length. The choices stay in the page's address, so a filtered list can be shared.
+- Search runs on your device as you type; nothing is sent anywhere. It looks at the titles in Telugu, English letters and English, the summary, the place, the people in the story, and its series and themes, and is forgiving about spelling: "tenali", "thenaali" and "తెనాలి" find the same stories.
+- A search button on the home page, an "All 15 stories" link at the start of the quick links, and "Home" and "All stories" at the top of every page.
+
 ## 0.23.1 (2026-12-19): a new look for the YouTube covers
 
 - Behind the scenes: the YouTube cover's English line sits a little lower, clear of a stacked letter such as the ధ in అబద్ధాల, and a draft's `coverEn:` can move it down onto a dark band, into a quiet part of a busy picture. The Crane's Sweet Lies uses it, so the English title sits in the empty sand rather than over the crane.

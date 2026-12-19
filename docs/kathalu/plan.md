@@ -75,9 +75,9 @@ would be a long, unordered list within three months.
 - Small card images (a 640x360 WebP of `s1.jpg` made at build time with
   `sharp`) and lazy loading.
 
-### Phase 1b: find any story
+### Phase 1b: find any story (done)
 
-Worth doing once there are about 20 stories; until then the rows are enough.
+Planned for about 20 stories; the owner asked for it at 15.
 
 - An "All stories" page (`/all/`), linked from the home page and the story
   header: every story as a card, with sort (newest, oldest, shortest, A to
@@ -282,8 +282,12 @@ the URL to try.
 
 ## Notes for the next phase
 
-- **Every phase is done but 1b**, which waits for about 20 stories. New
-  stories can start: "Make the next Kathalu story" (the `kathalu-story`
+- **Every phase is done.** Phase 1b (0.24.0) added `/all/` and
+  `/search.json` (`scripts/search.mjs`, `src/all.js`, `test/search.test.js`):
+  a new story is in both with nothing to do. Search folds spellings
+  (`fold`: th/t, aa/a, ee/i, oo/u, doubled letters), and Telugu typed in
+  the script matches the Telugu titles, series and theme names, not the
+  story text. New stories go on: "Make the next Kathalu story" (the `kathalu-story`
   skill), one story per session, from **`docs/kathalu/backlog.md`**: the
   owner's plan to 30 stories, with the budget (about £1 a story at most).
 - **From Phase 5**: character voices are speaker marks in a draft's `te`
@@ -343,3 +347,4 @@ the URL to try.
 | 4: a repeatable story pipeline | 2026-12-16 | #277 | 0.9.0 | (tools only) https://kathalu.krishnabuilds.dev/chillu-kunda/ |
 | 6: finding listeners | 2026-12-16 | #278 | 0.10.0 | https://kathalu.krishnabuilds.dev/about/ |
 | 5: multi-voice narration | 2026-12-16 | #279 | 0.11.0 | https://kathalu.krishnabuilds.dev/chillu-kunda/ |
+| 1b: find any story | 2026-12-19 | #PR | 0.24.0 | https://kathalu.krishnabuilds.dev/all/ |
