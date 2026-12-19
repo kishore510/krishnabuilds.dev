@@ -265,6 +265,7 @@ export const CHANNEL = { te: "తెలుగు కథల మండపం", en:
  * Where the cover's words and shapes go (1280x720), in the owner's look
  * (2026-12-19): the Telugu title large and bold at the top left, cream with a
  * thick dark-maroon outline; the English title and what kind of tale it is
+ * (on a second line when the title is long)
  * on a deep-red band with a gold edge, under the title or, with a draft's
  * `coverEn` (enY), further down in a quiet part of the picture; and the
  * channel's name on a deep vermilion badge in the bottom right, near-white
@@ -275,12 +276,16 @@ export const CHANNEL = { te: "తెలుగు కథల మండపం", en:
 export function coverLayout(s) {
   const n = [...s.title].length;
   const size = n <= 12 ? 150 : n <= 18 ? 120 : 86;
-  const en = s.titleEn.length + s.kind.length > 46 ? s.titleEn : `${s.titleEn} · ${s.kind}`;
+  // A long English title puts the kind of tale on a second line, so it is never left off.
+  const two = s.titleEn.length + s.kind.length > 46;
+  const en = two ? s.titleEn : `${s.titleEn} · ${s.kind}`;
+  const sub = two ? s.kind : "";
   const enSize = 54;
-  const w = Math.min(1200, Math.round(en.length * enSize * 0.3) + 90);
-  const h = 76;
+  const subSize = 40;
+  const w = Math.min(1200, Math.round(Math.max(en.length * enSize, sub.length * subSize) * 0.3) + 90);
+  const h = two ? 110 : 76;
   const y = s.enY ?? Math.round(28 + size * 1.5 + 14);
-  return { size, en, enSize, band: { x: Math.round(640 - w / 2), y, w, h } };
+  return { size, en, enSize, sub, subSize, band: { x: Math.round(640 - w / 2), y, w, h } };
 }
 
 /**
@@ -288,7 +293,7 @@ export function coverLayout(s) {
  * @param {{ title: string, titleEn: string, kind: string, enY?: number }} s
  */
 export function buildCoverAss(s) {
-  const { size, en, enSize, band } = coverLayout(s);
+  const { size, en, enSize, sub, subSize, band } = coverLayout(s);
   const ev = (/** @type {string} */ style, /** @type {string} */ text) => `Dialogue: 0,0:00:00.00,0:00:05.00,${style},,0,0,0,,${text}`;
   return `${[
     "[Script Info]",
@@ -302,13 +307,15 @@ export function buildCoverAss(s) {
     "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
     `Style: Title,Noto Sans Telugu,${size},&H00E0F6FF,&H00FFFFFF,&H00080A3A,&H90000000,-1,0,0,0,100,100,0,0,1,7,5,7,60,60,24,1`,
     `Style: En,Alegreya Sans,${enSize},&H00E0F6FF,&H00FFFFFF,&H00080A3A,&H00000000,-1,0,0,0,100,100,0,0,1,1,0,5,0,0,0,1`,
+    `Style: Sub,Alegreya Sans,${subSize},&H0080D8F3,&H00FFFFFF,&H00080A3A,&H00000000,-1,0,0,0,100,100,0,0,1,1,0,5,0,0,0,1`,
     "Style: Badge,Noto Sans Telugu,58,&H00FFFFFF,&H00FFFFFF,&H00080C3A,&H00000000,-1,0,0,0,100,100,0,0,1,1.5,0,5,0,0,0,1",
     "Style: BadgeEn,Alegreya Sans,42,&H00E0F6FF,&H00FFFFFF,&H00080C3A,&H00000000,-1,0,0,0,100,100,0,0,1,1,0,5,0,0,0,1",
     "",
     "[Events]",
     "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
     ev("Title", assText(s.title)),
-    ev("En", `{\\pos(640,${band.y + band.h / 2})}${assText(en)}`),
+    ev("En", `{\\pos(640,${sub ? band.y + 40 : band.y + band.h / 2})}${assText(en)}`),
+    ...(sub ? [ev("Sub", `{\\pos(640,${band.y + 84})}${assText(sub)}`)] : []),
     ev("Badge", `{\\pos(${BADGE.x + BADGE.w / 2},${BADGE.y + 46})}${CHANNEL.te}`),
     ev("BadgeEn", `{\\pos(${BADGE.x + BADGE.w / 2},${BADGE.y + 100})}${CHANNEL.en}`),
   ].join("\n")}\n`;

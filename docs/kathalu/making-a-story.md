@@ -350,7 +350,7 @@ best, but mind it doesn't give the ending away). On it, in the owner's look
 (2026-12-19): the Telugu title large and bold (Noto Sans Telugu Bold) at the
 top left, cream with a thick dark-maroon outline; the English title and "A
 Telugu village tale" (or "A Panchatantra tale", "A Tenali Ramakrishna tale"
-for a series) on a deep-red band with a gold edge under it, or lower with the
+for a series; on a second line when the English title is long, so it is never left off) on a deep-red band with a gold edge under it, or lower with the
 draft's `coverEn:` (a pixel row of the 720-high cover) where the picture's
 middle is quiet; and the channel's name, **Telugu Kathala Mandapam** (తెలుగు
 కథల మండపం), on a vermilion badge in the bottom right. It is drawn with sharp,

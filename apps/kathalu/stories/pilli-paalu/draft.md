@@ -15,6 +15,7 @@ style: stories/gowri-hotel/img/s6.jpg
 voice: Achernar
 direction: Tell the plague of rats with comic alarm, the kitten's hot milk with a giggle, the fat cats lazily, and the court with mischief and laughter.
 cover: 6
+coverEn: 200
 
 ## Characters
 
