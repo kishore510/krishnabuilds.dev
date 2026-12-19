@@ -70,6 +70,13 @@ Telugu.
   brief didn't ask for. Each repaint is about 5p. Repaint what the owner
   asks.
 - Offer to keep a character for later stories (`pnpm story keep <id> <who>`).
+- Stage the scenes, looking at each painting (free): `cut: black` on a scene
+  where the story jumps in time or place ("a week went by"), so it fades
+  through black instead of crossfading; and, in one or two scenes at most
+  where a line is the moment, `move: <who> scale x% y%` to push gently
+  towards the speaker as their line starts (hold the first move still or
+  nearly so). Never a move in every scene. See "Staging" in
+  `docs/kathalu/making-a-story.md`.
 
 ## 4. Listen
 
@@ -115,7 +122,8 @@ skip this step. Never print them.
 
 1. `pnpm story youtube check` (1 unit): the token works and names the
    channel. Stop and tell the owner if it fails.
-2. `pnpm story video <id> wide` (free, about 3 minutes; the Short isn't
+2. `pnpm story video <id> wide` (free; about 3 minutes, plus drawing the
+   site's weather in headless Chromium, about 1.3 times the story's length; the Short isn't
    uploaded). Run it in the background and **wait for it to finish**: a
    half-written MP4 is refused ("not a whole video").
 3. The cover is the draft's `cover:` scene (the same picture as the

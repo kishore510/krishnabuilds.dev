@@ -11,6 +11,7 @@
 //   pnpm story record <id>           the narration, Gemini TTS, WAV to MP3
 //   pnpm story time <id>             captions and scene times from the recording
 //   pnpm story assemble <id>         write stories/<id>/ from the work folder
+//   pnpm story stage <id>            camera, effects, cuts and moves from the draft into story.json (no re-recording)
 //   pnpm story video <id>            the MP4s for YouTube and Shorts
 //   pnpm story animate <id> [n] --go optional, costly: a moving clip per scene, for
 //                                    pnpm story video <id> --animated
@@ -35,11 +36,12 @@ import sharp from "sharp";
 
 import { APP_DIR, loadSeries, libraryProblems, loadStories, problems } from "../scripts/story.mjs";
 import { latinFor } from "../scripts/translit.mjs";
-import { castFor, draftProblems, hasVoices, speechTagWarnings, loadDraft, NARRATOR, parseDraft, teluguHash, template } from "./lib/draft.mjs";
+import { castFor, draftProblems, staging, hasVoices, speechTagWarnings, loadDraft, NARRATOR, parseDraft, teluguHash, template } from "./lib/draft.mjs";
 import { animate, ANIMATE_MODEL, calls, IMAGE_MODEL, paint, speak, speakLines, transcribe, TTS_MODEL } from "./lib/services.mjs";
 import { budgetPence, clipPlan, COST_NOTE, finishGraph, hasSpeech, motionPrompt, pence, pounds, sceneGraph, TOKENS_PER_CLIP } from "./lib/animation.mjs";
 import { capPieces, compareCues, piecesFromSilences, sentences, timeStory, unLatin } from "./lib/timing.mjs";
 import { buildAss, buildCoverAss, buildSrt, coverGraph, coverLayout, coverOverlaySvg, filterGraph, sceneFrames, shortCut } from "./lib/video.mjs";
+import { overlayKey, renderOverlay } from "./lib/overlay.mjs";
 import { accessToken, confirmCode, deleteVideo, insertCaptions, metadata, myChannel, privacyFor, QUOTA, setThumbnail, updateSnippet, uploadVideo, videoStatus } from "./lib/youtube.mjs";
 
 const require = createRequire(import.meta.url);
@@ -374,6 +376,7 @@ async function cmdAssemble() {
   if (timing.audio === rec) copyFileSync(rec, `${dir}narration.mp3`);
   else if (timing.audio !== `${dir}narration.mp3`) copyFileSync(timing.audio, `${dir}narration.mp3`);
 
+  const staged = staging(d, timing.sceneTimes, timing.cues, timing.seconds);
   /** @type {Story} */
   const story = {
     id: d.id,
@@ -398,7 +401,7 @@ async function cmdAssemble() {
     },
     // Lightning is set by hand after timing; a remake keeps the old times.
     ...(old?.lightning ? { lightning: old.lightning } : {}),
-    scenes: d.scenes.map((s, i) => ({ img: `s${i + 1}.jpg`, alt: s.alt, t: timing.sceneTimes[i], fx: s.fx, cam: s.cam, te: s.te, en: s.en })),
+    scenes: d.scenes.map((s, i) => ({ img: `s${i + 1}.jpg`, alt: s.alt, t: timing.sceneTimes[i], ...staged[i], te: s.te, en: s.en })),
     cues: timing.cues,
   };
   writeFileSync(`${dir}story.json`, storyJson(story));
@@ -408,6 +411,38 @@ async function cmdAssemble() {
   say(`Written stories/${id}/: story.json, draft.md, img/, narration.mp3.\n`);
   say(readThrough(d));
   say(`\nNext: pnpm build, then listen through once; pnpm story video ${id} for YouTube.`);
+}
+
+/**
+ * A story's camera, effects, cuts and moves, from its draft, into its
+ * story.json: the recording, the timing and the words stay as they are. For
+ * restaging a story that is already in, without recording it again.
+ */
+function cmdStage() {
+  const path = `${storyDir(id)}story.json`;
+  const story = /** @type {Story} */ (readJson(path));
+  const d = parseDraft(readFileSync(draftPath(id), "utf8"));
+  const found = draftProblems(d);
+  if (found.length) throw new Error(`Draft problems:\n${found.join("\n")}`);
+  if (d.scenes.length !== story.scenes.length) throw new Error(`The draft has ${d.scenes.length} scenes and the story ${story.scenes.length}: assemble it instead`);
+  const staged = staging(
+    d,
+    story.scenes.map((s) => s.t),
+    story.cues,
+    story.narration.seconds,
+  );
+  story.scenes = story.scenes.map((s, i) => {
+    const { img, alt, t, te, en } = s;
+    return { img, alt, t, ...staged[i], te, en };
+  });
+  const bad = problems(story, storyDir(id));
+  if (bad.length) throw new Error(`stories/${id}: ${bad.join("\n")}`);
+  writeFileSync(path, storyJson(story));
+  staged.forEach((s, i) => {
+    const extra = [s.cut ? `cut ${s.cut}` : "", s.move ? `move at ${s.move[0]} s to ${s.move.slice(1).join(" ")}` : ""].filter(Boolean).join(", ");
+    say(`Scene ${i + 1}: ${s.fx}, cam ${s.cam.join(" ")}${extra ? `, ${extra}` : ""}`);
+  });
+  say(`\nWritten stories/${id}/story.json. Next: pnpm build and look at it; pnpm story video ${id} for YouTube.`);
 }
 
 /** The fonts the video and the cover draw with, into <dir>fonts/. @param {string} dir */
@@ -463,6 +498,21 @@ async function cmdVideo() {
   if (rest.includes("--animated")) return videoAnimated(story, lat, dir, fonts, captions);
   const asked = rest.filter((a) => !a.startsWith("--"));
   const cuts = asked.length ? asked : ["wide", "short"];
+  // The weather, drawn once for the whole story by the page's own effects
+  // and kept until the scenes or the effects change. --no-weather leaves it out.
+  let weather = "";
+  if (!rest.includes("--no-weather")) {
+    const full = Math.round((story.narration.seconds + 3) * 100) / 100;
+    weather = `${dir}weather-${overlayKey(story, full)}.mkv`;
+    if (existsSync(weather)) say(`Weather: ${weather} (already drawn)`);
+    else {
+      say(`Drawing the weather in headless Chromium (${full.toFixed(0)} s of frames)…`);
+      const t0 = Date.now();
+      await renderOverlay(story, full, `${weather}.part.mkv`, say);
+      renameSync(`${weather}.part.mkv`, weather);
+      say(`Weather drawn in ${((Date.now() - t0) / 1000).toFixed(0)} s: ${weather}`);
+    }
+  }
   for (const cut of /** @type {("wide" | "short")[]} */ (cuts)) {
     const short = cut === "short";
     const stop = short ? shortCut(story.cues) : story.narration.seconds;
@@ -472,11 +522,11 @@ async function cmdVideo() {
     const ass = `${dir}${cut}.ass`;
     writeFileSync(ass, buildAss({ title: story.title, titleEn: story.titleEn, titleLat: lat(story.title), cues, lat: cues.map((c) => lat(c[2])), end, captions }, cut));
     const graph = `${dir}${cut}.filter`;
-    writeFileSync(graph, filterGraph({ scenes, end, ass, fonts, ...(short ? { fadeAt: stop } : {}) }, cut));
+    writeFileSync(graph, filterGraph({ scenes, end, ass, fonts, overlay: !!weather, ...(short ? { fadeAt: stop } : {}) }, cut));
     const out = `${dir}${id}${short ? "-short" : ""}.mp4`;
     say(`Rendering ${out} (${end.toFixed(0)} s)…`);
     const inputs = scenes.flatMap((s) => ["-i", `${storyDir(id)}img/${s.img}`]);
-    ffmpeg([...inputs, "-i", `${storyDir(id)}narration.mp3`, "-filter_complex_script", graph, "-map", "[vout]", "-map", "[aout]", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", "-t", String(end), out]);
+    ffmpeg([...inputs, "-i", `${storyDir(id)}narration.mp3`, ...(weather ? ["-i", weather] : []), "-filter_complex_script", graph, "-map", "[vout]", "-map", "[aout]", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", "-t", String(end), out]);
   }
   say(`\nDone: ${dir}. Upload by hand, with ${id}.srt as the Telugu captions, then add the link to the draft as youtube: and assemble again.`);
 }
@@ -885,7 +935,7 @@ async function cmdYoutube() {
 }
 
 /** @type {Record<string, () => unknown>} */
-const COMMANDS = { youtube: cmdYoutube, new: cmdNew, check: cmdCheck, approve: cmdApprove, paint: () => cmdPaint(rest), keep: cmdKeep, record: cmdRecord, time: cmdTime, assemble: cmdAssemble, video: cmdVideo, animate: cmdAnimate, make: cmdMake };
+const COMMANDS = { youtube: cmdYoutube, new: cmdNew, check: cmdCheck, approve: cmdApprove, paint: () => cmdPaint(rest), keep: cmdKeep, record: cmdRecord, time: cmdTime, assemble: cmdAssemble, stage: cmdStage, video: cmdVideo, animate: cmdAnimate, make: cmdMake };
 if (!cmd || !(cmd in COMMANDS) || !id) {
   say(`pnpm story <${Object.keys(COMMANDS).join("|")}> <id>`);
   process.exit(1);

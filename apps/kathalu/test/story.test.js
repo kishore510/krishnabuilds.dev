@@ -15,6 +15,16 @@ describe("stories", () => {
     }
   });
 
+  it("catches a cut that isn't black and a move outside its scene", () => {
+    const [{ story, dir }] = loadStories();
+    const broken = JSON.parse(JSON.stringify(story));
+    broken.scenes[0].cut = "black";
+    broken.scenes[1].move = [broken.scenes[2].t + 5, 1.2, 0, 0];
+    const found = problems(broken, dir).join("\n");
+    expect(found).toMatch(/scene 1: cut is "black"/);
+    expect(found).toMatch(/scene 2: move starts at/);
+  });
+
   it("catches a scene out of order and a missing picture", () => {
     const [{ story, dir }] = loadStories();
     const broken = JSON.parse(JSON.stringify(story));

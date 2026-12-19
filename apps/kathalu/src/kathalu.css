@@ -56,7 +56,7 @@ main { max-width: 1240px; margin: 0 auto; padding: 0 max(4vw, 16px) 40px; }
 .k-stage { position: relative; aspect-ratio: 16 / 9; overflow: hidden; cursor: pointer; }
 .k-stage img {
   position: absolute; inset: 0; width: 100%; height: 100%;
-  object-fit: cover; opacity: 0; transition: opacity 1.4s ease;
+  object-fit: cover; opacity: 0;
   will-change: transform, opacity;
 }
 .k-stage img.on { opacity: 1; }
@@ -239,9 +239,6 @@ button:focus-visible, a:focus-visible, img:focus-visible { outline: 3px solid va
 
 .k-404 { padding-top: 60px; color: #fff6e0; }
 
-@media (prefers-reduced-motion: reduce) {
-  .k-stage img { transition: none; }
-}
 
 /* Bedtime: Listen only, And then another, the sleep timer. */
 .k-bed { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 6px; max-width: 560px; background: var(--paper); padding: 0 clamp(10px, 2vw, 20px) 14px; }

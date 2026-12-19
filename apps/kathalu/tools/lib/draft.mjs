@@ -16,6 +16,11 @@
 //   ## Scene 1
 //   fx: heat
 //   cam: 1.04 0 0 1.22 -8 4
+//   move: veerayya 1.3 0 12   (optional: a second camera move, from the start
+//                              of veerayya's first line here, or "move: 3 …"
+//                              from the scene's third sentence)
+//   cut: black                (optional: fade through black into this scene,
+//                              where the story jumps in time or place)
 //   who: veerayya, children
 //   paint: what the picture shows, for the painter
 //   alt: the picture's alt text
@@ -30,7 +35,7 @@ import { EFFECTS, SUMMARY_MAX, THEMES } from "../../scripts/story.mjs";
 
 /**
  * @typedef {{ who: string, text: string }} SpokenLine a stretch of the Telugu and who says it (NARRATOR, or a speaker under Voices)
- * @typedef {{ fx: string, cam: number[], who: string[], paint: string, alt: string, te: string, en: string, speakers: string[], lines: SpokenLine[], badMarks: string[] }} DraftScene
+ * @typedef {{ fx: string, cam: number[], cut: string, move: { from: string, to: number[] } | null, who: string[], paint: string, alt: string, te: string, en: string, speakers: string[], lines: SpokenLine[], badMarks: string[] }} DraftScene
  * @typedef {{ id: string, look: string }} DraftCharacter
  * @typedef {{
  *   id: string, title: string, titleEn: string, number: number, published: string, themes: string[],
@@ -41,7 +46,7 @@ import { EFFECTS, SUMMARY_MAX, THEMES } from "../../scripts/story.mjs";
  */
 
 const HEAD_KEYS = ["id", "title", "titleEn", "number", "published", "themes", "series", "summary", "description", "place", "moral", "youtube", "cover", "coverEn", "style", "voice", "direction"];
-const SCENE_KEYS = ["fx", "cam", "who", "paint", "alt", "te", "en"];
+const SCENE_KEYS = ["fx", "cam", "cut", "move", "who", "paint", "alt", "te", "en"];
 const KEY = /^([A-Za-z]+):\s*(.*)$/;
 // Who reads everything that is not marked as someone's line.
 export const NARRATOR = "narrator";
@@ -168,6 +173,8 @@ export function parseDraft(text) {
     scenes: scenes.map((s) => ({
       fx: (s.fx ?? "").trim(),
       cam: (s.cam ?? "").trim().split(/[\s,]+/).filter(Boolean).map(Number),
+      cut: (s.cut ?? "").trim(),
+      move: parseMove(s.move),
       who: (s.who ?? "").split(/[,\s]+/).filter(Boolean),
       paint: (s.paint ?? "").trim(),
       alt: (s.alt ?? "").trim(),
@@ -202,6 +209,13 @@ export function draftProblems(d) {
     if (!EFFECTS.includes(s.fx)) out.push(`${at}: fx is one of ${EFFECTS.join(", ")}`);
     if (s.cam.length !== 6 || s.cam.some((v) => !Number.isFinite(v)) || s.cam[0] < 1 || s.cam[3] < 1) out.push(`${at}: cam is six numbers, "scale x% y% scale x% y%", scales 1 or more`);
     for (const key of /** @type {const} */ (["paint", "alt", "te", "en"])) if (!s[key]) out.push(`${at}: ${key} is missing`);
+    if (s.cut && (s.cut !== "black" || i === 0)) out.push(`${at}: cut is "black", to fade through black into a scene where the story jumps in time or place (not the first)`);
+    if (s.move) {
+      const [sc, x, y] = s.move.to;
+      if (s.move.to.length !== 3 || [sc, x, y].some((v) => !Number.isFinite(v)) || sc < 1) out.push(`${at}: move is "<who or sentence number> scale x% y%", such as "move: veerayya 1.3 0 12", scale 1 or more`);
+      else if (!/^\d+$/.test(s.move.from) && !s.speakers.includes(s.move.from)) out.push(`${at}: move starts at "${s.move.from}", who has no line in this scene (give a speaker with a marked line here, or a sentence number)`);
+      else if (s.move.from === "1") out.push(`${at}: move from sentence 1 is the scene's start: change cam instead`);
+    }
     if (s.te && /[A-Za-z]/.test(s.te)) out.push(`${at}: te has English letters in it`);
     for (const w of s.who) if (!chars.has(w)) out.push(`${at}: who names "${w}", who is not under Characters`);
     for (const b of s.badMarks) out.push(`${at}: the speaker mark ${b} should be an id under Voices just before a quote: [veerayya] "..."`);
@@ -244,6 +258,64 @@ export function speechTagWarnings(d) {
     });
   });
   return out;
+}
+
+/** A scene's move line, "<who or n> scale x y", or null. @param {string | undefined} text */
+function parseMove(text) {
+  const words = (text ?? "").trim().split(/[\s,]+/).filter(Boolean);
+  if (!words.length) return null;
+  return { from: words[0], to: words.slice(1).map(Number) };
+}
+
+/** Words to match a line against a caption: no quotes, no punctuation. @param {string} text */
+const bare = (text) => text.replace(/["“”‘’'.,!?;:—-]/g, " ").replace(/\s+/g, " ").trim();
+
+/**
+ * When a scene's second camera move starts, from the recording's captions:
+ * the start of its nth sentence, or the moment the speaker's first line in
+ * the scene starts, read off the caption it is in (a quote inside a longer
+ * sentence starts that far along it, by its letters). Null if the line
+ * can't be found in the captions.
+ * @param {DraftScene} scene @param {[number, number, string][]} cues the scene's own captions
+ */
+export function moveStart(scene, cues) {
+  if (!scene.move || !cues.length) return null;
+  const from = scene.move.from;
+  if (/^\d+$/.test(from)) {
+    const c = cues[Number(from) - 1];
+    return c ? c[0] : null;
+  }
+  const line = scene.lines.find((l) => l.who === from);
+  if (!line) return null;
+  const head = bare(line.text).split(" ").slice(0, 3).join(" ");
+  for (const [start, end, text] of cues) {
+    const b = bare(text);
+    const at = b.indexOf(head);
+    if (at >= 0) return Math.round((start + ((end - start) * at) / Math.max(1, b.length)) * 100) / 100;
+  }
+  return null;
+}
+
+/**
+ * The staging of each scene in story.json, from the draft and the scene
+ * times: its effect, camera, cut and second move.
+ * @param {Draft} d @param {number[]} times @param {[number, number, string][]} cues @param {number} seconds
+ */
+export function staging(d, times, cues, seconds) {
+  return d.scenes.map((s, i) => {
+    const end = times[i + 1] ?? seconds;
+    const at = moveStart(
+      s,
+      cues.filter((c) => c[0] >= times[i] - 0.2 && c[0] < end - 0.2),
+    );
+    if (s.move && at === null) throw new Error(`scene ${i + 1}: can't find where the move starts ("${s.move.from}") in the captions`);
+    return {
+      fx: s.fx,
+      cam: s.cam,
+      ...(s.cut ? { cut: s.cut } : {}),
+      ...(s.move && at !== null ? { move: [at, ...s.move.to] } : {}),
+    };
+  });
 }
 
 /** Reads and checks a draft file. Throws with every problem. @param {string} path */

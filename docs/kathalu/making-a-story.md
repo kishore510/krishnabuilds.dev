@@ -29,7 +29,8 @@ it from there.
 | Record | `pnpm story record <id>` | The narration, Gemini TTS (`gemini-3.8-flash-tts`, voice Kore, with character voices if the draft has them), WAV to a 96 kbps MP3 | pennies |
 | Time | `pnpm story time <id>` | Pauses, a transcript of each piece (Sarvam `saarika`), the captions and scene times, and any word that didn't come back | pennies |
 | Assemble | `pnpm story assemble <id>` | Writes `stories/<id>/`: `story.json`, the pictures at 1376x768, the narration and `draft.md`, then checks it and prints the English letters again | free |
-| Video | `pnpm story video <id>` | `<id>.mp4` (1920x1080, the whole story) and `<id>-short.mp4` (1080x1920, under a minute) for YouTube, with no captions in the picture, and `<id>.srt` to upload as captions | free, about 3 minutes |
+| Stage | `pnpm story stage <id>` | Copies the draft's `fx`, `cam`, `cut` and `move` into an assembled story's `story.json`, keeping its recording and timing: for restaging a story that is already in | free |
+| Video | `pnpm story video <id>` | `<id>.mp4` (1920x1080, the whole story) and `<id>-short.mp4` (1080x1920, under a minute) for YouTube, with the site's weather, crossfades and camera, no captions in the picture, and `<id>.srt` to upload as captions | free, about 3 minutes plus the weather (about 1.3 times the story's length, drawn once) |
 | YouTube | `pnpm story youtube <id>`, then on the owner's yes `pnpm story youtube <id> --confirm=<code>` | Shows the title, description, tags, the cover (the first picture with the title on it), captions (`<id>.srt`), privacy and made-for-kids, and a code; with the code, uploads the video **private**, then the thumbnail and the captions | free: no money, no Gemini; about 2,052 of YouTube's 10,000 free daily API units (upload 1,600, captions 400, thumbnail 50, reads 2) |
 | Animate (optional) | `pnpm story animate <id> --go --budget=<pounds>`, then `pnpm story video <id> --animated` | A moving clip for each stretch of each scene (`gemini-omni-1.2-flash`), then `<id>-animated.mp4` from them for YouTube | **costly**: about 43p a clip, about £8.60 a story (more than everything else together); only when the owner asks, within their budget |
 
@@ -78,12 +79,42 @@ coverEn: 400                    optional: move the YouTube cover's English line 
 ## Scene 1
 fx: heat                        one of EFFECTS in scripts/story.mjs
 cam: 1.04 0 0 1.22 -8 4         start scale x% y%, end scale x% y%
+move: veerayya 1.32 0 13        optional: a second move, from veerayya's line (or "3": the 3rd sentence)
+cut: black                      optional: fade through black into this scene
 who: veerayya, erramatti-children
 paint: What the picture shows, for the painter.
 alt: The same, shorter, for someone who can't see it.
 te: The Telugu of this scene, one paragraph; [veerayya] "…" gives a quote a voice.
 en: The English line.
 ```
+
+## Staging
+
+How a scene moves, set in the draft and the same on the site and in the
+video (`src/motion.js`). Nothing here moves a face, a mouth or a limb: life
+comes from the camera, the light and the weather. Use it sparingly.
+
+- **The camera** (`cam`): from `[scale, x%, y%]` at the scene's start to the
+  second three at its end, eased. A positive x% moves the picture right, so
+  the camera looks further left; a positive y% looks higher.
+- **Camera on the words** (`move`, optional): `move: <who> scale x% y%` ends
+  the first move when that speaker's first marked line in the scene starts,
+  and moves on from there to the end of the scene. "Hold wide, then push
+  gently towards the speaker": make `cam`'s two ends equal or nearly so, and
+  aim the move at the speaker's face (Chillu Kunda scene 3: `cam: 1.04 0 0
+  1.1 0 3`, `move: veerayya 1.32 0 13`). `move: 3 …` starts it at the
+  scene's third sentence instead. The time comes from the captions:
+  `assemble` and `stage` find the sentence with the line in it and go that
+  far along it by its letters (for Chillu Kunda, 49.72 s against 50.04 s in
+  the recording). One or two scenes a story, not every one.
+- **Between scenes**: a 0.6 s crossfade. `cut: black` on a scene where the
+  story jumps in time or place fades the last scene out to black (0.5 s)
+  and this one in from it (0.7 s). The weather fades with its picture.
+- **Reduced motion** on the site turns off the camera, the fades and the
+  weather.
+
+To restage a story that is already in, change its `stories/<id>/draft.md`
+and run `pnpm story stage <id>`: the recording and the timing stay.
 
 ## Pictures
 
@@ -214,8 +245,17 @@ assembling; a remake keeps the old times.
 
 `pnpm story video <id>` renders from the assembled story, on the same clock
 as the page: each picture with its camera, the title for the first few
-seconds, the narration, and the site at the end. The weather effects are
-left out. **No captions are burned into the picture** (the owner's call,
+seconds, the narration, and the site at the end, with the same crossfades,
+fades through black and second camera moves as the page. **The weather is
+the page's own**: `tools/lib/overlay.mjs` draws `src/fx.js` frame by frame
+in headless Chromium (Playwright, which the cloud container has; not a
+dependency of the app) on the story's clock, at a desktop page's size and
+twice its pixels, with a seeded random, and pipes the frames to ffmpeg as a
+see-through video (`weather-<hash>.mkv` in the video folder) that is laid
+over the pictures, lightning included. It takes about 1.3 times the story's
+length (134 s for Chillu Kunda's 107 s) and is drawn again only when the
+scenes, the lightning or the effects' code change. `--no-weather` leaves it
+out. **No captions are burned into the picture** (the owner's call,
 2026-12-17): YouTube captions a video itself, and text a viewer can't turn
 off gets in the way. Instead `<id>.srt` is written beside the videos, each
 sentence in Telugu with its English letters under it: upload it to YouTube
