@@ -141,6 +141,9 @@ importers:
       '@fontsource/mandali':
         specifier: 5.3.1
         version: 5.3.1
+      '@fontsource/noto-sans-telugu':
+        specifier: 5.3.1
+        version: 5.3.1
       '@fontsource/ramaraja':
         specifier: 5.3.1
         version: 5.3.1
@@ -1076,6 +1079,9 @@ packages:
 
   '@fontsource/mandali@5.3.1':
     resolution: {integrity: sha512-4Jcob7P4F9c4YUqCkPm/wQhAeqK+/6AyafkIpZ6AeGtyVRg9sXtr+4gp385J1e/mjA3m7UalcCNpS1Wa2Ot2HA==}
+
+  '@fontsource/noto-sans-telugu@5.3.1':
+    resolution: {integrity: sha512-Pt7YnSesEVAEU7X1o+vpfP3FbaHiKtr9Gk+AWKLyXuze3tbneovBmVLReFmJx7SpvqKRt3M+jt64O+jiLzLBVA==}
 
   '@fontsource/ramaraja@5.3.1':
     resolution: {integrity: sha512-jUr3WIRdYEmaODRyjeUPGsUT8C1dRk5wuGWZ4FFAklzEHmAVGtE/9D/VKZG30LlvKHAZFo+W/KzbSB1bUpOIUA==}
@@ -3541,6 +3547,8 @@ snapshots:
   '@fontsource/alegreya-sans@5.3.1': {}
 
   '@fontsource/mandali@5.3.1': {}
+
+  '@fontsource/noto-sans-telugu@5.3.1': {}
 
   '@fontsource/ramaraja@5.3.1': {}
 

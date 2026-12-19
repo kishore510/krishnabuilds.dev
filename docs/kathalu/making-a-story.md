@@ -248,13 +248,18 @@ come from the environment (`YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET`,
 
 **The cover** (the thumbnail) is one of the story's paintings, full size:
 the draft's `cover` scene (else the first), or another with `--cover=<n>` (a busy, happy scene sells a story
-best, but mind it doesn't give the ending away). On it, over a dark fade at
-the top, the Telugu title large in cream, the English title and "A Telugu
-village tale" (or "A Panchatantra tale", "A Tenali Ramakrishna tale" for a series) in turmeric under
-it, and the channel's name, **Telugu Kathala Mandapam** (తెలుగు కథల
-మండపం), on a vermilion badge in the bottom right. It is drawn with sharp,
-ffmpeg and the site's fonts, so it is free (`buildCoverAss`,
-`coverOverlaySvg` and `coverGraph` in `tools/lib/video.mjs`). Look at
+best, but mind it doesn't give the ending away). On it, in the owner's look
+(2026-12-19): the Telugu title large and bold (Noto Sans Telugu Bold) at the
+top left, cream with a thick dark-maroon outline; the English title and "A
+Telugu village tale" (or "A Panchatantra tale", "A Tenali Ramakrishna tale"
+for a series) on a deep-red band with a gold edge under it, or lower with the
+draft's `coverEn:` (a pixel row of the 720-high cover) where the picture's
+middle is quiet; and the channel's name, **Telugu Kathala Mandapam** (తెలుగు
+కథల మండపం), on a vermilion badge in the bottom right. It is drawn with sharp,
+ffmpeg and the fonts, so it is free (`coverLayout`, `buildCoverAss`,
+`coverOverlaySvg` and `coverGraph` in `tools/lib/video.mjs`). If the owner
+makes a cover of their own, `--picture=<file>` uploads that instead (made
+1280x720; give it again with `--confirm`). Look at
 `$KATHALU_WORK/<id>/youtube/thumbnail.jpg` before saying yes.
 
 On YouTube the branding is the channel's, Telugu Kathala Mandapam, not

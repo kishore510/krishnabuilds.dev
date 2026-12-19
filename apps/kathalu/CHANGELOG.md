@@ -1,8 +1,10 @@
 # Changelog
 
-## 0.23.1 (2026-12-19): a clearer YouTube cover
+## 0.23.1 (2026-12-19): a new look for the YouTube covers
 
 - Behind the scenes: the YouTube cover's English line sits a little lower, clear of a stacked letter such as the ధ in అబద్ధాల, and a draft's `coverEn:` can move it down onto a dark band, into a quiet part of a busy picture. The Crane's Sweet Lies uses it, so the English title sits in the empty sand rather than over the crane.
+- The YouTube covers take the owner's look: the Telugu title large and bold (Noto Sans Telugu Bold) at the top left with a dark outline, the English title on a deep-red band with a gold edge, and a bigger channel badge. Covers already on YouTube keep theirs.
+- `pnpm story youtube <id> --picture=<file>` uploads a cover the owner made instead of drawing one. The Crane's Sweet Lies goes up with the owner's own.
 - A series story's cover names its series: "A Panchatantra tale" or "A Tenali Ramakrishna tale", in place of "A classic Telugu tale".
 
 ## 0.23.0 (2026-12-19): the fifteenth story, Panchatantra 4

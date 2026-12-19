@@ -148,10 +148,14 @@ What we learned making it (2026-12-17):
   (తెలుగు కథల మండపం), not Kathalu: the cover's badge, the description, the
   hashtags and the tags. The description still links to the story's page
   on kathalu.krishnabuilds.dev.
-- **The cover** is drawn, not painted (free): the painting full-bleed, the
-  Telugu title large in cream at the top over a dark fade, the English
-  title and "A Telugu village tale" in turmeric under it, and the channel
-  on a deep red badge. The owner wants it to **read well at phone size**:
+- **The cover** is drawn, not painted (free), in the owner's look
+  (2026-12-19): the painting full-bleed, the Telugu title large and bold at
+  the top left with a dark-maroon outline, the English title and "A
+  Panchatantra tale" (or the story's kind) on a deep-red band with a gold
+  edge, and the channel on a deep red badge. Where the English band would
+  cover the main animals or people, set `coverEn:` in the draft to move it
+  into a quiet part of the picture. If the owner sends a cover of their
+  own, upload it with `--picture=<file>`. The owner wants it to **read well at phone size**:
   keep text on the badge near-white on deep red (about 9:1), never gold or
   thin text on vermilion, and look at it shrunk to about 240 px wide before
   showing it.

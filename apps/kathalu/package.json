@@ -14,6 +14,7 @@
   "devDependencies": {
     "@fontsource/alegreya-sans": "5.3.1",
     "@fontsource/mandali": "5.3.1",
+    "@fontsource/noto-sans-telugu": "5.3.1",
     "@fontsource/ramaraja": "5.3.1",
     "@krishnabuilds/config": "workspace:*",
     "@krishnabuilds/tokens": "workspace:*",

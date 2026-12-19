@@ -39,7 +39,7 @@ import { castFor, draftProblems, hasVoices, speechTagWarnings, loadDraft, NARRAT
 import { animate, ANIMATE_MODEL, calls, IMAGE_MODEL, paint, speak, speakLines, transcribe, TTS_MODEL } from "./lib/services.mjs";
 import { budgetPence, clipPlan, COST_NOTE, finishGraph, hasSpeech, motionPrompt, pence, pounds, sceneGraph, TOKENS_PER_CLIP } from "./lib/animation.mjs";
 import { capPieces, compareCues, piecesFromSilences, sentences, timeStory, unLatin } from "./lib/timing.mjs";
-import { buildAss, buildCoverAss, buildSrt, coverGraph, coverOverlaySvg, filterGraph, sceneFrames, shortCut } from "./lib/video.mjs";
+import { buildAss, buildCoverAss, buildSrt, coverGraph, coverLayout, coverOverlaySvg, filterGraph, sceneFrames, shortCut } from "./lib/video.mjs";
 import { accessToken, confirmCode, deleteVideo, insertCaptions, metadata, myChannel, privacyFor, QUOTA, setThumbnail, updateSnippet, uploadVideo, videoStatus } from "./lib/youtube.mjs";
 
 const require = createRequire(import.meta.url);
@@ -420,6 +420,8 @@ function copyFonts(dir) {
     ["ramaraja", "ramaraja-telugu-400-normal.woff"],
     ["ramaraja", "ramaraja-latin-400-normal.woff"],
     ["alegreya-sans", "alegreya-sans-latin-400-normal.woff"],
+    ["alegreya-sans", "alegreya-sans-latin-700-normal.woff"],
+    ["noto-sans-telugu", "noto-sans-telugu-telugu-700-normal.woff"],
   ])
     copyFileSync(require.resolve(`@fontsource/${pkg}/files/${file}`), `${fonts}${file}`);
   return fonts;
@@ -441,9 +443,10 @@ function coverKind(story) {
 async function makeCover(story, dir, out, n) {
   const fonts = copyFonts(dir);
   const ass = `${dir}cover.ass`;
-  writeFileSync(ass, buildCoverAss({ title: story.title, titleEn: story.titleEn, kind: coverKind(story), enY: story.coverEn }));
+  const words = { title: story.title, titleEn: story.titleEn, kind: coverKind(story), enY: story.coverEn };
+  writeFileSync(ass, buildCoverAss(words));
   const shapes = `${dir}cover-shapes.png`;
-  await sharp(Buffer.from(coverOverlaySvg())).png().toFile(shapes);
+  await sharp(Buffer.from(coverOverlaySvg(coverLayout(words).band))).png().toFile(shapes);
   ffmpeg(["-i", `${storyDir(story.id)}img/${story.scenes[n - 1].img}`, "-i", shapes, "-filter_complex", coverGraph(ass, fonts), "-map", "[vout]", "-frames:v", "1", "-q:v", "3", out]);
 }
 
@@ -784,6 +787,27 @@ async function youtubeUpdate(story, meta, record) {
   say(`Updated: "${st.title}", ${st.privacy}. Cost: about ${units} units.`);
 }
 
+/** The cover flags to give again with --confirm, so the same thumbnail is made. */
+function again() {
+  return ["cover", "picture"].map((f) => (flag(f) ? ` --${f}=${flag(f)}` : "")).join("");
+}
+
+/**
+ * The YouTube thumbnail, into out: the owner's own picture with --picture=<file>
+ * (made 1280x720), else the cover drawn from scene n. Says which it is.
+ * @param {Story} story @param {string} dir @param {string} out @param {number} n
+ */
+async function thumbnailFor(story, dir, out, n) {
+  const picture = flag("picture");
+  if (!picture) {
+    await makeCover(story, dir, out, n);
+    return `cover: ${story.scenes[n - 1].img} with the title`;
+  }
+  if (!existsSync(picture)) throw new Error(`--picture: no file at ${picture}`);
+  await sharp(picture).resize(1280, 720, { fit: "cover" }).jpeg({ quality: 90 }).toFile(out);
+  return `the owner's own picture, ${picture}`;
+}
+
 /**
  * A new thumbnail for an uploaded story (thumbnails.set, 50 units): the cover
  * drawn from the story's cover scene (or --cover=<n>), with the same
@@ -797,14 +821,14 @@ async function youtubeThumbnail(story, dir, record) {
   const coverAt = Number(flag("cover") ?? story.cover ?? 1);
   if (!Number.isInteger(coverAt) || coverAt < 1 || coverAt > story.scenes.length) throw new Error(`--cover is a scene number, 1 to ${story.scenes.length}`);
   const thumbnail = `${dir}thumbnail.jpg`;
-  await makeCover(story, dir, thumbnail, coverAt);
+  const what = await thumbnailFor(story, dir, thumbnail, coverAt);
   say(`Video:          https://youtu.be/${videoId} (video, text, privacy and captions unchanged)`);
-  say(`Thumbnail:      ${thumbnail} (cover: ${story.scenes[coverAt - 1].img} with the title, 1280x720, ${(statSync(thumbnail).size / 1e3).toFixed(0)} KB)`);
+  say(`Thumbnail:      ${thumbnail} (${what}, 1280x720, ${(statSync(thumbnail).size / 1e3).toFixed(0)} KB)`);
   const units = QUOTA.thumbnail;
   say(`Cost:           about ${units} of YouTube's ${QUOTA.daily} free daily units; no money, no Gemini credit.`);
   const code = confirmCode({ videoId, thumbnail: true }, [thumbnail]);
   const given = flag("confirm");
-  if (!given) return say(`\nNothing changed. Show the owner the cover; on their yes: pnpm story youtube ${id} --thumbnail${coverAt !== (story.cover ?? 1) ? ` --cover=${coverAt}` : ""} --confirm=${code}`);
+  if (!given) return say(`\nNothing changed. Show the owner the cover; on their yes: pnpm story youtube ${id} --thumbnail${again()} --confirm=${code}`);
   if (given !== code) throw new Error(`The confirm code is ${code} now, not ${given}: something changed since the owner saw it. Show them again.`);
   const { token } = await accessToken();
   await setThumbnail(token, videoId, thumbnail);
@@ -830,7 +854,7 @@ async function cmdYoutube() {
   const coverAt = Number(flag("cover") ?? story.cover ?? 1);
   if (!Number.isInteger(coverAt) || coverAt < 1 || coverAt > story.scenes.length) throw new Error(`--cover is a scene number, 1 to ${story.scenes.length}`);
   const thumbnail = `${dir}thumbnail.jpg`;
-  await makeCover(story, dir, thumbnail, coverAt);
+  const what = await thumbnailFor(story, dir, thumbnail, coverAt);
   // The captions, as `pnpm story video` writes them: not burned in, so viewers can turn them off.
   const lat = latinFor(story);
   const srt = `${dir}${id}.srt`;
@@ -845,7 +869,7 @@ async function cmdYoutube() {
   say(`Made for kids:  ${meta.status.selfDeclaredMadeForKids} · AI-made content declared: ${meta.status.containsSyntheticMedia}`);
   const seconds = videoSeconds(file);
   say(`Video:          ${file} ${!existsSync(file) ? `(not made yet: pnpm story video ${id}, free, about 3 minutes)` : seconds ? `(${seconds.toFixed(0)} s, ${(statSync(file).size / 1e6).toFixed(1)} MB)` : "(not a whole video: still rendering, or broken)"}`);
-  say(`Thumbnail:      ${thumbnail} (cover: ${story.scenes[coverAt - 1].img} with the title, 1280x720; --cover=<n> for another scene, ${(statSync(thumbnail).size / 1e3).toFixed(0)} KB)`);
+  say(`Thumbnail:      ${thumbnail} (${what}, 1280x720; --cover=<n> for another scene, --picture=<file> for the owner's own, ${(statSync(thumbnail).size / 1e3).toFixed(0)} KB)`);
   say(`Captions:       ${srt} (${story.cues.length} cues, Telugu with English letters, uploaded as a track)`);
   const units = QUOTA.read * 2 + QUOTA.upload + QUOTA.thumbnail + QUOTA.caption;
   say(`Cost:           about ${units} of YouTube's ${QUOTA.daily} free daily units; no money, no Gemini credit.`);
@@ -853,7 +877,7 @@ async function cmdYoutube() {
   if (!seconds) return say("\nNothing uploaded: make the video first.");
   const code = confirmCode(meta, [file, thumbnail, srt]);
   const given = flag("confirm");
-  if (!given) return say(`\nNothing uploaded. Show the owner all of the above; on their yes: pnpm story youtube ${id}${coverAt !== (story.cover ?? 1) ? ` --cover=${coverAt}` : ""} --confirm=${code}`);
+  if (!given) return say(`\nNothing uploaded. Show the owner all of the above; on their yes: pnpm story youtube ${id}${again()} --confirm=${code}`);
   if (given !== code) throw new Error(`The confirm code is ${code} now, not ${given}: something changed since the owner saw it. Show them again.`);
   if (existsSync(record) && !rest.includes("--again")) throw new Error("Already uploaded; add --again to upload it a second time.");
   const { link } = await youtubeUpload({ file, meta, thumbnail, srt, record });
