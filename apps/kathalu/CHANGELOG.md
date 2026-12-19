@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.25.0 (2026-12-19): most popular first
+
+- All stories can be sorted "Most popular": the most-listened stories first, from the listen counts the cards already show (newest first among stories with the same count). It is offered once the counts have loaded, so it never shows an empty ranking.
+
 ## 0.24.0 (2026-12-19): all the stories on one page, and search
 
 - A new "All stories" page (`/all/`): every story as a card, newest first, with a search box, a sort (newest, oldest, shortest, A to Z) and filters for theme, series and length. The choices stay in the page's address, so a filtered list can be shared.

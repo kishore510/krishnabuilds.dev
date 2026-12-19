@@ -81,6 +81,8 @@ export function searchIndex(stories, series) {
       ...(story.series ? { series: story.series.id, part: story.series.part } : {}),
       themes: story.themes,
       k: [...new Set(words.map(fold))].join(" | "),
+      /** @type {number | undefined} filled in the page from /api/listens */
+      listens: undefined,
     };
   });
 }
@@ -110,6 +112,8 @@ export function pick(index, want, foldText) {
     oldest: (a, b) => a.n - b.n,
     shortest: (a, b) => a.sec - b.sec || b.n - a.n,
     az: (a, b) => a.en.localeCompare(b.en, "en", { sensitivity: "base" }),
+    // Listens are added to the entries in the page, from /api/listens.
+    listens: (a, b) => (b.listens ?? 0) - (a.listens ?? 0) || b.n - a.n,
   };
   // A series filter reads best in part order, unless a sort was chosen.
   const order = want.sort && by[want.sort] ? by[want.sort] : want.series ? (/** @type {Entry} */ a, /** @type {Entry} */ b) => (a.part ?? 0) - (b.part ?? 0) : by.newest;

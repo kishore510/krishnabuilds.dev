@@ -175,6 +175,11 @@ has "Most read". The counts are fetched in the page, so the shelf is filled
 in the browser, with the newest stories as the fallback when the API can't
 be reached.
 
+Started 2026-12-19 at the owner's ask: `/all/` has a "Most popular" sort
+(0.25.0; `listens` in `pick`, the counts from `kathaluListens.get()` in
+`src/listens.js`). The home shelf and the theme and series sorts are still
+to do.
+
 ### A contact, and sending a story idea (parked)
 
 Parked by the owner on 2026-12-16. Until then the About page's "Get in

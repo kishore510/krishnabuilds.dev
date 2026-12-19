@@ -41,6 +41,13 @@ describe("search", () => {
     expect(pick(index, { len: "short" }, fold).every((e) => e.len === "short")).toBe(true);
   });
 
+  it("sorts the most listened first, newest first among equals", () => {
+    const heard = index.map((e, i) => ({ ...e, listens: i === 3 ? 50 : i === 5 ? 9 : 0 }));
+    const order = pick(heard, { sort: "listens" }, fold).map((e) => e.id);
+    expect(order.slice(0, 2)).toEqual([index[3].id, index[5].id]);
+    expect(order.slice(2)).toEqual(index.filter((_, i) => i !== 3 && i !== 5).map((e) => e.id));
+  });
+
   it("puts every story in a length band", () => {
     expect([1, 2, 3, 4, 9].map(lengthBand)).toEqual(["short", "short", "medium", "long", "long"]);
   });
