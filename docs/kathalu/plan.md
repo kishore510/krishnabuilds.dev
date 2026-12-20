@@ -278,7 +278,7 @@ TVs, where families watch). So, from backlog #21 on, stories are made in
   child growing up, a question the princes keep asking) that pays off in
   the third.
 - **Bridges in the video only.** Between stories the video has a short
-  narrated bridge, one or two lines over a picture from the next story
+  narrated bridge, one or two lines over a picture that matches its words
   ("Dasara was not over yet. On the ninth day, a painter came to court…"),
   so the video plays as one tale. The site's pages don't have them, so each
   page still stands alone.

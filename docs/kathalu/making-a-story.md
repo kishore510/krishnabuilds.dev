@@ -455,9 +455,15 @@ video. A set is `apps/kathalu/sets/<set-id>.json`:
   video shows once); its page keeps every scene.
 - `bridges`: one before the second story and one before the third: one or
   two lines of Telugu (and the English, for the read-through), spoken by
-  `voice` (Achernar unless named) over a picture from the next story
-  (`<story>/<picture>`), with a slow push in. The video only: the pages
-  don't have them, so each still stands alone.
+  `voice` (Achernar unless named) over a picture (`<story>/<picture>`),
+  with a slow push in. The video only: the pages don't have them, so each
+  still stands alone. **The picture must match the bridge's words**: a
+  bridge about the frame (the princes after lunch) goes over a frame
+  picture, such as the next story's own opening scene that the set leaves
+  out, never over the next tale's first scene, or the tale seems to start
+  and then jump back (the owner's catch, Set A, 2026-12-20). The stories
+  are cut just before their videos show the site's name, so it doesn't
+  flash up between them.
 - `open` (optional): the opening card's picture, else the first story's
   first. `cover`: the YouTube thumbnail's picture; `coverEn` as in a draft.
   `kind` (optional) for the card and cover: by default "Three Tenali
