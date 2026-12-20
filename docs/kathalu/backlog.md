@@ -134,7 +134,7 @@ Erramattipalle", ~9 min.
 
 | Set | Stories | Est. | PR | YouTube |
 |---|---|---|---|---|
-| A: One day at the ashram (on YouTube: Friends, Wits or Learning?) | 21, 22, 23 | £1.80 (made for about £2.30) | #328 | https://youtu.be/42HXQNmwfWs (private) |
+| A: One day at the ashram (on YouTube: Friends, Wits or Learning?) | 21, 22, 23 | £1.80 (made for about £2.30) | #328 | https://youtu.be/uyXiX0y6dNU (private) |
 | B: One Dasara at Vijayanagara | 24, 25, 26 | £1.40 | | |
 | C: A year in Erramattipalle | 27, 28, 29 | £1.45 | | |
 
