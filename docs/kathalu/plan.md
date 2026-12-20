@@ -250,6 +250,88 @@ that gap: see "Notes for the next phase".
   cost where a story has a clear punchline moment or a wide outdoor scene,
   and added on the owner's yes or ask.
 
+## Collections: several stories in one YouTube video (added 2026-12-20)
+
+Most Kathalu videos are 3 to 4 minutes. Full YouTube monetisation needs
+1,000 subscribers and 4,000 public watch hours in the last 12 months, and
+longer videos earn far more watch time per view (and are autoplayed more on
+TVs, where families watch). So, alongside the single stories, the pipeline
+can make a **collection**: one new video of three or four stories back to
+back, about 10 to 15 minutes, with chapters so viewers can skip to any
+story. Later, a series with five or six stories can get a longer collection
+of 20 to 30 minutes.
+
+- **Additions, not replacements.** The single-story videos stay as they
+  are and keep coming; each is how people searching for that tale find the
+  channel. Nothing already uploaded is changed or re-uploaded. Keep the
+  channel mostly single stories, roughly one collection for every three or
+  four new stories, so it never looks like reused or mass-produced content
+  when YouTube reviews it for monetisation.
+- **Themed, never random.** A collection holds stories that belong
+  together: one series in order (Tenali 1 to 3, Panchatantra 1 to 3) or
+  village tales sharing a theme (spooky, kind, festivals). Each has its own
+  title in Telugu and English, e.g. "తెనాలి రామకృష్ణ కథలు | 3 Tenali
+  Ramakrishna Tales".
+- **More than a plain stitch.** A short title card before each story (its
+  Telugu and English titles over its cover picture), one end screen at the
+  very end (each story's own end screen is left out), its own cover, and a
+  Telugu and English description with chapter timestamps (YouTube turns
+  them into sections) and links to each story's page on the site.
+- **Free to make.** Every story's pictures, narration and staging are in
+  the repo, so a session re-renders each story's video
+  (`pnpm story video <id>`) and joins them with ffmpeg: no Gemini credit.
+  The cover is put together from the stories' covers, also free. An
+  optional narrated opening line ("ఈ రోజు మూడు తెనాలి కథలు…") costs a few
+  pence of speech: offered with its cost, made only on the owner's yes.
+- **A record in the repo.** Each collection is a file,
+  `apps/kathalu/collections/<id>.json`: its title, titleEn, the story ids in
+  order and, once uploaded, its YouTube link. That is how a later session
+  knows which stories are already in a collection, since each story is made
+  in its own session.
+- **Upload as now.** The existing YouTube step: a dry run (title,
+  description with chapters, tags, cover) shown to the owner, then a private
+  upload only on their yes, not made for kids, not labelled as altered
+  content, captions as an `.srt` (the stories' own, shifted to their place
+  in the collection).
+
+### How to ask for one
+
+In a new session on the krishnabuilds.dev environment, say one of:
+
+> Make the next Kathalu collection.
+
+The session reads `apps/kathalu/collections/`, finds the first series (or
+theme of village tales) with three stories not yet in a collection, tells
+the owner which stories it picked and the title, and waits for a yes or a
+change before rendering.
+
+> Make a Kathalu collection of Tenali 1 to 3.
+>
+> Make a Kathalu collection of rayala-sabha, dongala-thota and pilli-paalu.
+>
+> Make a Kathalu collection of three spooky village tales.
+
+Stories can be named by series and part, by id, or by English title; the
+order given is the order in the video. A story may be in one short
+collection and, later, in its series' longer one, but not in two
+collections of the same length.
+
+### Phase C1: the collection step (not started)
+
+- `pnpm story collection <id>` in `tools/story.mjs`: reads
+  `collections/<id>.json`, renders any story video not already in the work
+  folder, joins them with the title cards and one end screen, writes the
+  chapters, the joined `.srt` and the cover, into
+  `$KATHALU_WORK/collections/<id>/`.
+- `pnpm story youtube <id> --collection`: the existing dry run and
+  confirm-code upload, for a collection.
+- The `kathalu-story` skill (or a small `kathalu-collection` section of
+  it) knows the phrases above. When a new story completes a set of three
+  in a series that are not yet collected, the story session says so in one
+  line at the end, and builds nothing unasked.
+- Proof: Tenali 1 to 3 (rayala-sabha, dongala-thota, pilli-paalu),
+  rendered and shown to the owner as a dry run; uploaded only on their yes.
+
 ## Later, not in this plan
 
 ### Most loved: sorting by listens
@@ -370,6 +452,10 @@ The session takes the first phase with no row in the Progress table, tells
 the owner which one it is, builds it, then branches, opens a PR, waits for
 CI, squash merges and watches the deploy finish. It ends by giving the owner
 the URL to try.
+
+For a YouTube collection (several stories in one video), say instead
+"Make the next Kathalu collection", or name the stories; see "How to ask
+for one" under Collections above.
 
 ## Notes for the next phase
 
@@ -509,3 +595,4 @@ the URL to try.
 | V2: small, local life, and the light | 2026-12-19 | #312 | 0.27.0 | https://kathalu.krishnabuilds.dev/chintachettu-deyyam/ |
 | V3: a beat and depth (kept for special stories) | 2026-12-19 | #313 | 0.28.0 | https://kathalu.krishnabuilds.dev/dongala-thota/ |
 | Livelier staging: most scenes move | 2026-12-19 | #314 | 0.28.1 | (staging rule for new stories) |
+| Plan: YouTube collections | 2026-12-20 | (this PR) | (none) | (no build) |
