@@ -13,7 +13,7 @@ moral: దురాశ దుఃఖానికి చేటు.
 style: stories/gowri-hotel/img/s6.jpg
 voice: Achernar
 cover: 5
-coverEn: 440
+coverEn: right
 direction: Tell the landlord's trick with a wink, Lakshmi's answer with quiet relish, and the ending warmly.
 
 ## Characters
