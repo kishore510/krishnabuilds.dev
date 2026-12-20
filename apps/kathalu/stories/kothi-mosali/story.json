@@ -1,0 +1,228 @@
+{
+  "id": "kothi-mosali",
+  "title": "కోతి, మొసలి",
+  "titleEn": "The Monkey and the Crocodile",
+  "description": "The middle prince says quick wits matter most, and Vishnusharma tells of a kind monkey, a crocodile friend who carried him off on his back, and the heart the monkey said he had left in the tree. A Panchatantra tale in Telugu, with pictures that move and voices that tell it.",
+  "place": "an old teacher's forest ashram under a great banyan, and the wide river of his story",
+  "moral": "ఆపద వచ్చినప్పుడు భయపడకుండా ఆలోచించేవాడే బయటపడతాడు. మోసం చేసే స్నేహం ఎన్నాళ్ళో నిలవదు.",
+  "number": 22,
+  "published": "2026-12-20",
+  "themes": ["clever", "friends", "animals"],
+  "summary": "A monkey shares his sweet fruit with a crocodile, until the crocodile's wife wants his heart.",
+  "series": {
+    "id": "panchatantra",
+    "part": 7
+  },
+  "cover": 5,
+  "translit": {
+    "విష్ణుశర్మ": "Vishnusharma"
+  },
+  "narration": {
+    "file": "narration.mp3",
+    "seconds": 197.67,
+    "credit": "Told in Telugu by computer-made voices (Google Gemini: “Achernar” tells the story; “Sadachbia”, “Sadaltager”, “Umbriel”, “Kore” and “Algenib” speak for the people in it)."
+  },
+  "scenes": [
+    {
+      "img": "s1.jpg",
+      "alt": "Under the banyan in the afternoon heat, three princes slouch on a mat, yawning, before their old teacher.",
+      "t": 0,
+      "fx": "sun",
+      "cam": [1.04, 0, 0, 1.2, -6, 3],
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [0, 0, 100, 18]
+        }
+      ],
+      "te": "మధ్యాహ్నం భోజనం అయ్యాక, రాకుమారులు మర్రిచెట్టు నీడలో ఆవలిస్తూ కూర్చున్నారు. పొద్దున పెద్ద రాకుమారుడు స్నేహితులే గొప్ప అని గెలిచినట్టు సంబరపడ్డాడు. కానీ రెండో రాకుమారుడు ఒప్పుకోలేదు. \"గురువుగారూ, స్నేహితుడే మోసం చేస్తే? అప్పుడు కాపాడేది తెలివే కదా!\" విష్ణుశర్మ కళ్ళు మెరిశాయి. \"మంచి ప్రశ్న. అయితే ఒక కోతికీ, ఒక మొసలికీ జరిగిన కథ విను.\"",
+      "en": "After the midday meal, the princes sat yawning in the shade of the banyan. That morning the eldest prince had crowed that good friends were greatest. But the middle prince didn't agree. \"Teacher, what if a friend tricks you? Then it's wits that save you, isn't it?\" Vishnusharma's eyes twinkled. \"A good question. Then listen to what happened to a monkey and a crocodile.\""
+    },
+    {
+      "img": "s2.jpg",
+      "alt": "A monkey on a jamun tree by the river tosses purple fruit down to a crocodile on the bank.",
+      "t": 27.38,
+      "fx": "sun",
+      "cam": [1.04, 0, 0, 1.06, 0, 0],
+      "move": [42.5, 1.25, -6, 8],
+      "areas": [
+        {
+          "kind": "water",
+          "box": [0, 45, 40, 12]
+        },
+        {
+          "kind": "leaves",
+          "box": [0, 0, 35, 20]
+        }
+      ],
+      "te": "ఒక పెద్ద నది ఒడ్డున ఒక నేరేడు చెట్టు ఉండేది. దాని మీద ఒక కోతి ఉండేది. ఒక రోజు ఒక మొసలి ఈదుకుంటూ వచ్చి, అలసటగా ఒడ్డున పడుకుంది. కోతి దయతో తియ్యటి నేరేడు పళ్ళు కిందికి విసిరింది. \"తిను మిత్రమా, ఇవి చాలా తియ్యగా ఉంటాయి!\" మొసలి పళ్ళు తిని మురిసిపోయింది. ఆ రోజు నుంచి రోజూ వచ్చేది. ఇద్దరూ గంటల తరబడి కబుర్లు చెప్పుకునేవారు.",
+      "en": "On the bank of a big river stood a jamun tree. A monkey lived in it. One day a crocodile swam up and lay down tiredly on the bank. The monkey kindly threw down some sweet jamun fruits. \"Eat, my friend, they're very sweet!\" The crocodile ate them and was delighted. From that day on he came every day. The two chatted for hours on end."
+    },
+    {
+      "img": "s3.jpg",
+      "alt": "On a muddy island, the crocodile hangs his head as his sulking wife turns her snout away.",
+      "t": 54.06,
+      "fx": "none",
+      "cam": [1.04, 0, 0, 1.04, 0, 0],
+      "cut": "black",
+      "move": [60.69, 1.25, -8, 0],
+      "areas": [
+        {
+          "kind": "water",
+          "box": [40, 20, 60, 12]
+        }
+      ],
+      "light": [
+        {
+          "kind": "dusk"
+        }
+      ],
+      "te": "మొసలి రోజూ కొన్ని పళ్ళు ఇంటికి తీసుకెళ్ళి తన భార్యకు ఇచ్చేది. ఒక రోజు భార్య మెల్లగా అంది: \"ఇంత తియ్యటి పళ్ళు రోజూ తినే ఆ కోతి గుండె ఇంకెంత తియ్యగా ఉంటుందో! నాకు ఆ గుండె కావాలి. తెచ్చి ఇవ్వకపోతే నేను తినను, తాగను!\" మొసలి గుండె గుభేలుమంది. \"అయ్యో, అతను నా స్నేహితుడు!\" కానీ భార్య మొండిగా ముఖం తిప్పుకుంది. పాపం, మొసలి ఏం చేయాలో తెలియక తల దించుకుంది.",
+      "en": "Every day the crocodile took some fruit home to his wife. One day his wife said slowly, \"If the fruit he eats every day is so sweet, how much sweeter that monkey's heart must be! I want that heart. If you don't bring it, I won't eat or drink!\" The crocodile's heart sank. \"Oh no, he's my friend!\" But his wife stubbornly turned her face away. Poor crocodile hung his head, not knowing what to do."
+    },
+    {
+      "img": "s4.jpg",
+      "alt": "The monkey rides happily on the crocodile's back as he swims out into the wide river.",
+      "t": 84.15,
+      "fx": "clouds",
+      "cam": [1.2, -4, 2, 1.04, 0, 0],
+      "areas": [
+        {
+          "kind": "water",
+          "box": [0, 78, 100, 22]
+        },
+        {
+          "kind": "leaves",
+          "box": [0, 0, 30, 30]
+        }
+      ],
+      "te": "మర్నాడు మొసలి కోతి దగ్గరికి వచ్చి తియ్యగా పిలిచింది. \"మిత్రమా, మా ఆవిడ నిన్ను భోజనానికి పిలిచింది. నా వీపు మీద ఎక్కు. నదికి అవతల ఉన్న మా ఇంటికి తీసుకెళ్తాను.\" కోతి సంబరపడింది. గెంతుతూ మొసలి వీపు మీద ఎక్కి కూర్చుంది. మొసలి నెమ్మదిగా నది మధ్యలోకి ఈదుకుంటూ వెళ్ళింది.",
+      "en": "The next day the crocodile came to the monkey and called sweetly, \"My friend, my wife has invited you for a meal. Climb on my back. I'll take you to our home across the river.\" The monkey was thrilled. He hopped onto the crocodile's back and sat down. The crocodile swam slowly out into the middle of the river."
+    },
+    {
+      "img": "s5.jpg",
+      "alt": "In the middle of the river, the monkey grins and points back at his tree as the crocodile turns to look.",
+      "t": 104,
+      "fx": "clouds",
+      "cam": [1.04, 0, 0, 1.04, 0, 0],
+      "move": [122.04, 1.28, -4, 4],
+      "areas": [
+        {
+          "kind": "water",
+          "box": [0, 88, 100, 12]
+        },
+        {
+          "kind": "water",
+          "box": [0, 13, 60, 12]
+        }
+      ],
+      "te": "నది మధ్యలోకి వచ్చారు. చుట్టూ లోతైన నీళ్ళు. ఇక కోతి తప్పించుకోలేదని మొసలి నిజం చెప్పేసింది. \"నన్ను క్షమించు మిత్రమా. మా ఆవిడకు నీ గుండె కావాలట.\" కోతి గుండె దడదడలాడింది. కానీ భయపడితే బతకలేను అనుకుంది. వెంటనే నవ్వుతూ అంది: \"అయ్యో, ఈ మాట ముందే చెప్పొచ్చుగా! నా గుండెను నేను నేరేడు చెట్టు మీదే దాచి పెట్టాను. పద, వెనక్కి వెళ్ళి తెచ్చుకుందాం.\"",
+      "en": "They reached the middle of the river. Deep water all around. Sure that the monkey couldn't escape now, the crocodile told him the truth. \"Forgive me, my friend. My wife wants your heart.\" The monkey's heart pounded. But he thought, if I panic, I won't live. At once he said with a laugh, \"Oh, you should have told me sooner! I keep my heart hidden up in the jamun tree. Come, let's go back and fetch it.\""
+    },
+    {
+      "img": "s6.jpg",
+      "alt": "The monkey leaps from the crocodile's back up into the jamun tree.",
+      "t": 130.72,
+      "fx": "sun",
+      "cam": [1.04, 0, 0, 1.2, 3, -4],
+      "areas": [
+        {
+          "kind": "water",
+          "box": [58, 72, 28, 14]
+        },
+        {
+          "kind": "leaves",
+          "box": [5, 0, 30, 25]
+        }
+      ],
+      "te": "తెలివితక్కువ మొసలి అది నిజమే అనుకుంది. వెనక్కి తిరిగి ఒడ్డుకు ఈదింది. ఒడ్డు రాగానే కోతి ఒక్క గెంతులో నేరేడు చెట్టు ఎక్కేసింది. కొమ్మ మీద కూర్చుని గట్టిగా ఊపిరి పీల్చుకుంది. మొసలి కింద నుంచి అడిగింది: \"మిత్రమా, గుండె దొరికిందా? త్వరగా రా!\"",
+      "en": "The foolish crocodile believed it. He turned round and swam back to the bank. As soon as they reached it, the monkey sprang up into the jamun tree in a single leap. He sat on a branch and took a deep breath. The crocodile called from below, \"My friend, have you found your heart? Come quickly!\""
+    },
+    {
+      "img": "s7.jpg",
+      "alt": "The monkey laughs safely high in the jamun tree as the crocodile sinks into the river, ashamed.",
+      "t": 151.42,
+      "fx": "sun",
+      "cam": [1.2, 0, -4, 1.04, 0, 0],
+      "move": [154.09, 1.25, -10, 8],
+      "areas": [
+        {
+          "kind": "water",
+          "box": [0, 58, 50, 12]
+        },
+        {
+          "kind": "leaves",
+          "box": [0, 0, 30, 25]
+        }
+      ],
+      "te": "కోతి పకపకా నవ్వింది. \"ఓరి పిచ్చి మొసలీ! గుండెను ఎవరైనా చెట్టు మీద దాచుకుంటారా? మోసం చేసేవాడితో ఇక నాకు స్నేహం లేదు. నీ దారిన నువ్వు వెళ్ళు.\" మొసలి సిగ్గుతో తల దించుకుని, నీళ్ళలోకి మెల్లగా మునిగిపోయింది. కోతి మాత్రం హాయిగా నేరేడు పళ్ళు తింటూ కూర్చుంది.",
+      "en": "The monkey burst out laughing. \"You silly crocodile! Does anyone keep their heart up a tree? I'm no friend of one who tricks me. Go your own way.\" The crocodile hung his head in shame and slowly sank into the water. And the monkey sat happily eating jamun fruit."
+    },
+    {
+      "img": "s8.jpg",
+      "alt": "Under the banyan in late afternoon, the middle prince grins and taps his head as his brothers frown.",
+      "t": 172.04,
+      "fx": "sun",
+      "cam": [1.2, 5, 3, 1.04, 0, 0],
+      "cut": "black",
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [0, 0, 100, 20]
+        }
+      ],
+      "te": "సాయంత్రం ఎండ వాలుతోంది. రెండో రాకుమారుడు తన తల మీద వేలు పెట్టి చూపిస్తూ నవ్వాడు. \"చూశారా? స్నేహితుడే మోసం చేశాడు. కోతిని కాపాడింది తెలివే!\" పెద్ద రాకుమారుడు ఏమీ అనలేకపోయాడు. విష్ణుశర్మ మెల్లగా అన్నాడు: \"ఆగు, నాయనా. ఇంకో కథ మిగిలే ఉంది.\" ఆపద వచ్చినప్పుడు భయపడకుండా ఆలోచించేవాడే బయటపడతాడు. మోసం చేసే స్నేహం ఎన్నాళ్ళో నిలవదు.",
+      "en": "The afternoon sun was sinking. The middle prince tapped a finger on his head and laughed. \"See? It was a friend who tricked him. What saved the monkey was wits!\" The eldest prince couldn't say a word. Vishnusharma said gently, \"Wait, my boy. There's one more story left.\" The one who thinks instead of panicking when danger comes is the one who gets away. A friendship built on tricks never lasts long."
+    }
+  ],
+  "cues": [
+    [0, 5.29, "మధ్యాహ్నం భోజనం అయ్యాక, రాకుమారులు మర్రిచెట్టు నీడలో ఆవలిస్తూ కూర్చున్నారు."],
+    [5.95, 10.96, "పొద్దున పెద్ద రాకుమారుడు స్నేహితులే గొప్ప అని గెలిచినట్టు సంబరపడ్డాడు."],
+    [11.38, 13.62, "కానీ రెండో రాకుమారుడు ఒప్పుకోలేదు."],
+    [14.29, 18.79, "\"గురువుగారూ, స్నేహితుడే మోసం చేస్తే? అప్పుడు కాపాడేది తెలివే కదా!\""],
+    [19.46, 20.93, "విష్ణుశర్మ కళ్ళు మెరిశాయి."],
+    [21.83, 26.37, "\"మంచి ప్రశ్న. అయితే ఒక కోతికీ, ఒక మొసలికీ జరిగిన కథ విను.\""],
+    [27.38, 30.02, "ఒక పెద్ద నది ఒడ్డున ఒక నేరేడు చెట్టు ఉండేది."],
+    [30.42, 32.25, "దాని మీద ఒక కోతి ఉండేది."],
+    [32.9, 37.61, "ఒక రోజు ఒక మొసలి ఈదుకుంటూ వచ్చి, అలసటగా ఒడ్డున పడుకుంది."],
+    [38.39, 41.8, "కోతి దయతో తియ్యటి నేరేడు పళ్ళు కిందికి విసిరింది."],
+    [42.5, 44.94, "\"తిను మిత్రమా, ఇవి చాలా తియ్యగా ఉంటాయి!\""],
+    [45.64, 48.23, "మొసలి పళ్ళు తిని మురిసిపోయింది."],
+    [48.23, 50.24, "ఆ రోజు నుంచి రోజూ వచ్చేది."],
+    [50.62, 53.06, "ఇద్దరూ గంటల తరబడి కబుర్లు చెప్పుకునేవారు."],
+    [54.06, 57.82, "మొసలి రోజూ కొన్ని పళ్ళు ఇంటికి తీసుకెళ్ళి తన భార్యకు ఇచ్చేది."],
+    [58.37, 70.75, "ఒక రోజు భార్య మెల్లగా అంది: \"ఇంత తియ్యటి పళ్ళు రోజూ తినే ఆ కోతి గుండె ఇంకెంత తియ్యగా ఉంటుందో! నాకు ఆ గుండె కావాలి. తెచ్చి ఇవ్వకపోతే నేను తినను, తాగను!\""],
+    [71.47, 73.15, "మొసలి గుండె గుభేలుమంది."],
+    [73.85, 75.75, "\"అయ్యో, అతను నా స్నేహితుడు!\""],
+    [76.39, 78.77, "కానీ భార్య మొండిగా ముఖం తిప్పుకుంది."],
+    [79.41, 83.15, "పాపం, మొసలి ఏం చేయాలో తెలియక తల దించుకుంది."],
+    [84.15, 87.52, "మర్నాడు మొసలి కోతి దగ్గరికి వచ్చి తియ్యగా పిలిచింది."],
+    [88.22, 94.88, "\"మిత్రమా, మా ఆవిడ నిన్ను భోజనానికి పిలిచింది. నా వీపు మీద ఎక్కు. నదికి అవతల ఉన్న మా ఇంటికి తీసుకెళ్తాను.\""],
+    [95.32, 96.52, "కోతి సంబరపడింది."],
+    [96.94, 99.24, "గెంతుతూ మొసలి వీపు మీద ఎక్కి కూర్చుంది."],
+    [99.71, 103, "మొసలి నెమ్మదిగా నది మధ్యలోకి ఈదుకుంటూ వెళ్ళింది."],
+    [104, 105.32, "నది మధ్యలోకి వచ్చారు."],
+    [105.74, 107.28, "చుట్టూ లోతైన నీళ్ళు."],
+    [107.7, 110.65, "ఇక కోతి తప్పించుకోలేదని మొసలి నిజం చెప్పేసింది."],
+    [111.86, 115.83, "\"నన్ను క్షమించు మిత్రమా. మా ఆవిడకు నీ గుండె కావాలట.\""],
+    [116.39, 118.11, "కోతి గుండె దడదడలాడింది."],
+    [118.11, 120.18, "కానీ భయపడితే బతకలేను అనుకుంది."],
+    [120.65, 129.7, "వెంటనే నవ్వుతూ అంది: \"అయ్యో, ఈ మాట ముందే చెప్పొచ్చుగా! నా గుండెను నేను నేరేడు చెట్టు మీదే దాచి పెట్టాను. పద, వెనక్కి వెళ్ళి తెచ్చుకుందాం.\""],
+    [130.72, 133.35, "తెలివితక్కువ మొసలి అది నిజమే అనుకుంది."],
+    [134.06, 136.13, "వెనక్కి తిరిగి ఒడ్డుకు ఈదింది."],
+    [136.57, 140.91, "ఒడ్డు రాగానే కోతి ఒక్క గెంతులో నేరేడు చెట్టు ఎక్కేసింది."],
+    [141.38, 144.58, "కొమ్మ మీద కూర్చుని గట్టిగా ఊపిరి పీల్చుకుంది."],
+    [144.96, 150.4, "మొసలి కింద నుంచి అడిగింది: \"మిత్రమా, గుండె దొరికిందా? త్వరగా రా!\""],
+    [151.42, 153.11, "కోతి పకపకా నవ్వింది."],
+    [154.09, 162.29, "\"ఓరి పిచ్చి మొసలీ! గుండెను ఎవరైనా చెట్టు మీద దాచుకుంటారా? మోసం చేసేవాడితో ఇక నాకు స్నేహం లేదు. నీ దారిన నువ్వు వెళ్ళు.\""],
+    [163.19, 167.49, "మొసలి సిగ్గుతో తల దించుకుని, నీళ్ళలోకి మెల్లగా మునిగిపోయింది."],
+    [168.09, 171.04, "కోతి మాత్రం హాయిగా నేరేడు పళ్ళు తింటూ కూర్చుంది."],
+    [172.04, 173.57, "సాయంత్రం ఎండ వాలుతోంది."],
+    [174.02, 177.29, "రెండో రాకుమారుడు తన తల మీద వేలు పెట్టి చూపిస్తూ నవ్వాడు."],
+    [178.13, 182.51, "\"చూశారా? స్నేహితుడే మోసం చేశాడు. కోతిని కాపాడింది తెలివే!\""],
+    [183.29, 185.43, "పెద్ద రాకుమారుడు ఏమీ అనలేకపోయాడు."],
+    [185.74, 190.91, "విష్ణుశర్మ మెల్లగా అన్నాడు: \"ఆగు, నాయనా. ఇంకో కథ మిగిలే ఉంది.\""],
+    [191.73, 195.01, "ఆపద వచ్చినప్పుడు భయపడకుండా ఆలోచించేవాడే బయటపడతాడు."],
+    [195.39, 197.67, "మోసం చేసే స్నేహం ఎన్నాళ్ళో నిలవదు."]
+  ]
+}
