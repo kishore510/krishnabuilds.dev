@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.32.2 (2026-12-20): The Guard's Share, scene 7 repainted
+
+- The Guard's Share's seventh picture had a headless half-body leaning behind the king's throne. It was repainted with everyone whole (the king now on the right, handing Ramakrishna the gold as Bheemanna marches off with his broom), and the king's stern-then-laughing beat was made again to match. The YouTube upload keeps the old picture.
+
 ## 0.32.1 (2026-12-20): a lamp-lit end screen with a soft veena
 
 - The 7-second end screen after every whole-story YouTube video is no longer silent and still: its six oil lamps flicker and glow, and a slow, soft veena phrase (Pa, Ga, Ri, Sa in Mohanam, then the high Sa) plays under it over a low drone, quieter than the opening veena, fading out by the end. The "Next story" frame and the "Subscribe" circle stay still, so YouTube's end screen elements still sit on them. Only videos rendered from now on change; the website is unchanged.
