@@ -179,7 +179,8 @@ What we learned making it (2026-12-17):
   Panchatantra tale" (or the story's kind) on a deep-red band with a gold
   edge, and the channel on a deep red badge. Where the English band would
   cover the main animals or people, set `coverEn:` in the draft to move it
-  into a quiet part of the picture. If the owner sends a cover of their
+  into a quiet part of the picture (`coverEn: right` for the top right
+  corner, beside the title). If the owner sends a cover of their
   own, upload it with `--picture=<file>`. The owner wants it to **read well at phone size**:
   keep text on the badge near-white on deep red (about 9:1), never gold or
   thin text on vermilion, and look at it shrunk to about 240 px wide before

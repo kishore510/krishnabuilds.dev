@@ -335,11 +335,12 @@ export const CHANNEL = { te: "తెలుగు కథల మండపం", en:
  * thick dark-maroon outline; the English title and what kind of tale it is
  * (on a second line when the title is long)
  * on a deep-red band with a gold edge, under the title or, with a draft's
- * `coverEn` (enY), further down in a quiet part of the picture; and the
+ * `coverEn` (enY), further down in a quiet part of the picture, or with
+ * `coverEn: right`, in the top right corner, beside the title; and the
  * channel's name on a deep vermilion badge in the bottom right, near-white
  * so it reads small. Sized to read on a phone, where a thumbnail is about
  * 170 px wide. The band's width is estimated from the text.
- * @param {{ title: string, titleEn: string, kind: string, enY?: number }} s
+ * @param {{ title: string, titleEn: string, kind: string, enY?: number | "right" }} s
  */
 export function coverLayout(s) {
   const n = [...s.title].length;
@@ -352,16 +353,18 @@ export function coverLayout(s) {
   const subSize = 40;
   const w = Math.min(1200, Math.round(Math.max(en.length * enSize, sub.length * subSize) * 0.3) + 90);
   const h = two ? 110 : 76;
+  if (s.enY === "right") return { size, en, enSize, sub, subSize, band: { x: 1280 - 28 - w, y: 28, w, h } };
   const y = s.enY ?? Math.round(28 + size * 1.5 + 14);
   return { size, en, enSize, sub, subSize, band: { x: Math.round(640 - w / 2), y, w, h } };
 }
 
 /**
  * The YouTube cover's words, as subtitles drawn on one frame (see coverLayout).
- * @param {{ title: string, titleEn: string, kind: string, enY?: number }} s
+ * @param {{ title: string, titleEn: string, kind: string, enY?: number | "right" }} s
  */
 export function buildCoverAss(s) {
   const { size, en, enSize, sub, subSize, band } = coverLayout(s);
+  const cx = s.enY === "right" ? Math.round(band.x + band.w / 2) : 640;
   const ev = (/** @type {string} */ style, /** @type {string} */ text) => `Dialogue: 0,0:00:00.00,0:00:05.00,${style},,0,0,0,,${text}`;
   return `${[
     "[Script Info]",
@@ -382,8 +385,8 @@ export function buildCoverAss(s) {
     "[Events]",
     "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
     ev("Title", assText(s.title)),
-    ev("En", `{\\pos(640,${sub ? band.y + 40 : band.y + band.h / 2})}${assText(en)}`),
-    ...(sub ? [ev("Sub", `{\\pos(640,${band.y + 84})}${assText(sub)}`)] : []),
+    ev("En", `{\\pos(${cx},${sub ? band.y + 40 : band.y + band.h / 2})}${assText(en)}`),
+    ...(sub ? [ev("Sub", `{\\pos(${cx},${band.y + 84})}${assText(sub)}`)] : []),
     ev("Badge", `{\\pos(${BADGE.x + BADGE.w / 2},${BADGE.y + 46})}${CHANNEL.te}`),
     ev("BadgeEn", `{\\pos(${BADGE.x + BADGE.w / 2},${BADGE.y + 100})}${CHANNEL.en}`),
   ].join("\n")}\n`;
