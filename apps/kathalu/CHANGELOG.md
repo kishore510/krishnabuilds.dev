@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.33.0 (2026-12-20): the twentieth story, The Greedy Landlord's Well
+
+- Baavi Neellu (The Greedy Landlord's Well), a village tale: in a dry summer in Erramattipalle, the farmer Ramayya and his wife Lakshmi spend five years' savings on landlord Bhushanam garu's old well, and the very next morning he stops them at it with his stick: he sold them the well, he says, not the water, and every pot will cost a rupee. Lakshmi reads the paper by the lamp, and at the panchayat under the banyan tree, with Veerayya Tata as the elder, she agrees: the water is his, so he must take it out of their well today, or pay them rent for keeping it there. When his own well runs dry, she fills his pot for nothing. Eight painted scenes and a 3½-minute narration in Telugu: Achernar tells it, with voices for Ramayya, Lakshmi, Bhushanam garu and Veerayya Tata. Staged with something moving in every scene: neem and banyan leaves, the water in the well and the splash from the pot, the lamp's flame and glow, a towel on the hut wall, and the camera on the landlord's, Lakshmi's and Veerayya Tata's lines.
+
 ## 0.32.2 (2026-12-20): The Guard's Share, scene 7 repainted
 
 - The Guard's Share's seventh picture had a headless half-body leaning behind the king's throne. It was repainted with everyone whole (the king now on the right, handing Ramakrishna the gold as Bheemanna marches off with his broom), and the king's stern-then-laughing beat was made again to match. The YouTube upload keeps the old picture.

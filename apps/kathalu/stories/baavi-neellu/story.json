@@ -1,0 +1,216 @@
+{
+  "id": "baavi-neellu",
+  "title": "బావి నీళ్ళు",
+  "titleEn": "The Greedy Landlord's Well",
+  "description": "Ramayya and Lakshmi spend five years' savings on the landlord's old well, and next morning he says the water is still his. A Telugu village tale with pictures that move and a voice that tells it.",
+  "place": "Erramattipalle, a red-soil village in a dry summer",
+  "moral": "దురాశ దుఃఖానికి చేటు.",
+  "number": 20,
+  "published": "2026-12-20",
+  "themes": ["clever", "fields"],
+  "summary": "A landlord sells a farmer his well, but not the water in it, until the farmer's wife speaks up.",
+  "cover": 5,
+  "translit": {
+    "ఎర్రమట్టిపల్లె": "Erramattipalle",
+    "రామయ్య": "Ramayya",
+    "లక్ష్మి": "Lakshmi",
+    "లక్ష్మీ": "Lakshmi",
+    "భూషణం": "Bhushanam",
+    "వీరయ్య": "Veerayya"
+  },
+  "narration": {
+    "file": "narration.mp3",
+    "seconds": 201.98,
+    "credit": "Told in Telugu by computer-made voices (Google Gemini: “Achernar” tells the story; “Charon”, “Fenrir”, “Despina” and “Algenib” speak for the people in it)."
+  },
+  "scenes": [
+    {
+      "img": "s1.jpg",
+      "alt": "Ramayya looks at his dried-up crops while Lakshmi carries water pots past the landlord's old well next door",
+      "t": 0,
+      "fx": "heat",
+      "cam": [1.04, 0, 0, 1.2, -6, 3],
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [50, 0, 50, 25]
+        },
+        {
+          "kind": "water",
+          "box": [70, 52, 14, 5]
+        }
+      ],
+      "te": "అనగనగా ఎర్రమట్టిపల్లె అనే ఊరిలో రామయ్య, లక్ష్మి అనే రైతు దంపతులు ఉండేవారు. వాళ్లకి ఒక చిన్న పొలం ఉంది, కానీ నీళ్లు లేవు. రోజూ లక్ష్మి దూరంగా ఉన్న చెరువు నుంచి బిందెలతో నీళ్లు మోసుకొచ్చేది. రామయ్య ఎండిపోతున్న మొక్కలను చూసి నిట్టూర్చేవాడు. వాళ్ల పొలం పక్కనే భూషణం గారి పొలం ఉంది. అందులో ఒక పెద్ద పాత బావి, నిండా చల్లని నీళ్లు!",
+      "en": "Long ago, in a village called Erramattipalle, lived a farmer couple, Ramayya and Lakshmi. They had a small field, but no water. Every day Lakshmi carried water in pots from the faraway tank. Ramayya would look at the drying plants and sigh. Right next to their field was Bhushanam garu's field. In it was a big old well, full of cool water!"
+    },
+    {
+      "img": "s2.jpg",
+      "alt": "On his veranda, Bhushanam garu signs a paper with a sly smile as Ramayya and Lakshmi hand over their savings",
+      "t": 29.29,
+      "fx": "sun",
+      "cam": [1.04, 0, 0, 1.06, 0, 0],
+      "move": [42.58, 1.3, -14, 4],
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [25, 8, 55, 20]
+        }
+      ],
+      "te": "భూషణం గారు ఊరిలో పెద్ద భూస్వామి. ఆయనకి ఇంకో కొత్త బావి కూడా ఉంది. అందుకే రామయ్య ధైర్యం చేసి అడిగాడు: \"అయ్యా, ఆ పాత బావిని మాకు అమ్ముతారా?\" భూషణం గారు మీసం దువ్వుకుంటూ అన్నారు: \"అమ్ముతాను. వెయ్యి రూపాయలు.\" అది రామయ్య, లక్ష్మి ఐదేళ్లుగా దాచుకున్న డబ్బంతా. అయినా ఇచ్చేశారు. భూషణం గారు కాగితం రాసి సంతకం పెట్టారు. కానీ ఆయన పెదవుల మీద ఒక కొంటె నవ్వు ఉంది.",
+      "en": "Bhushanam garu was the big landlord of the village. He had another, newer well too. So Ramayya plucked up his courage and asked: \"Sir, will you sell us that old well?\" Twirling his moustache, Bhushanam garu said: \"I'll sell it. A thousand rupees.\" That was all the money Ramayya and Lakshmi had saved in five years. Still, they paid it. Bhushanam garu wrote out a paper and signed it. But there was a sly smile on his lips."
+    },
+    {
+      "img": "s3.jpg",
+      "alt": "At dawn Bhushanam garu blocks the well with his stick as Ramayya lowers a pot and Lakshmi looks on startled",
+      "t": 56.98,
+      "fx": "sun",
+      "cam": [1.04, 0, 0, 1.06, 0, 0],
+      "move": [69.29, 1.28, -12, 6],
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [25, 0, 75, 18]
+        }
+      ],
+      "te": "మర్నాడు తెల్లవారుజామునే రామయ్య, లక్ష్మి బిందెలు, తాడు తీసుకుని బావి దగ్గరకి వెళ్లారు. తాడు బావిలోకి దించారో లేదో, భూషణం గారు కర్ర పట్టుకుని వచ్చి అడ్డు నిలబడ్డారు: \"ఆగండి! నేను మీకు అమ్మింది బావిని మాత్రమే. బావిలో నీళ్లు నావి. ఒక్కో బిందెకి ఒక్కో రూపాయి కట్టాలి!\" రామయ్యకి నోట మాట రాలేదు.",
+      "en": "Early the next morning, Ramayya and Lakshmi took their pots and a rope and went to the well. They had barely let the rope down when Bhushanam garu came with his stick and stood in their way: \"Stop! What I sold you was only the well. The water in the well is mine. You pay a rupee for every pot!\" Ramayya was speechless."
+    },
+    {
+      "img": "s4.jpg",
+      "alt": "By the oil lamp, Lakshmi reads the paper and begins to smile while Ramayya sits slumped against the wall",
+      "t": 80.12,
+      "fx": "none",
+      "cam": [1.04, 0, 0, 1.04, 0, 0],
+      "cut": "black",
+      "move": [96.57, 1.3, -12, 2],
+      "areas": [
+        {
+          "kind": "flame",
+          "box": [50.5, 72, 2.2, 8]
+        },
+        {
+          "kind": "cloth",
+          "box": [4, 0, 6, 32]
+        }
+      ],
+      "light": [
+        {
+          "kind": "glow",
+          "at": [51.5, 80]
+        }
+      ],
+      "te": "ఆ రాత్రి రామయ్య దిగాలుగా కూర్చున్నాడు: \"మోసపోయాం లక్ష్మీ. ఐదేళ్ల కష్టం నీళ్లపాలైంది.\" లక్ష్మి దీపం వెలుగులో ఆ కాగితాన్ని మళ్ళీ మళ్ళీ చదివింది. ఆలోచించింది. తర్వాత చిన్నగా నవ్వింది: \"బాధపడకండి. రేపు పంచాయితీకి వెళ్దాం. భూషణం గారి మాటే ఆయనకి తిరిగి ఇద్దాం.\"",
+      "en": "That night Ramayya sat downcast: \"We've been cheated, Lakshmi. Five years of hard work, gone down the drain.\" In the lamplight, Lakshmi read the paper again and again. She thought. Then she smiled a little: \"Don't be sad. Tomorrow let's go to the panchayat. We'll hand Bhushanam garu's own words back to him.\""
+    },
+    {
+      "img": "s5.jpg",
+      "alt": "Under the banyan tree, Bhushanam garu waves the paper at the panchayat as Veerayya Tata, Ramayya, Lakshmi and the village look on",
+      "t": 102.96,
+      "fx": "sun",
+      "cam": [1.04, 0, 0, 1.08, 0, 0],
+      "cut": "black",
+      "move": [124.01, 1.25, 1, -4],
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [0, 0, 100, 22]
+        }
+      ],
+      "te": "మర్నాడు మర్రిచెట్టు కింద పంచాయితీ కూర్చుంది. ఊరంతా చూడ్డానికి వచ్చింది. పెద్దగా వీరయ్య తాత కూర్చున్నాడు. భూషణం గారు కాగితం పైకెత్తి చూపించారు: \"ఇదిగో, చదవండి! బావి అమ్మాను, నీళ్లు అమ్మలేదు. నీళ్లు కావాలంటే డబ్బు కట్టాల్సిందే!\" వీరయ్య తాత కాగితం చూసి, లక్ష్మి వైపు తిరిగాడు: \"అమ్మా, నువ్వేమంటావు?\"",
+      "en": "The next day the panchayat sat under the banyan tree. The whole village came to watch. Veerayya Tata sat as the elder. Bhushanam garu held the paper up high: \"Here, read it! I sold the well, not the water. If they want water, they must pay!\" Veerayya Tata looked at the paper and turned to Lakshmi: \"And what do you say, amma?\""
+    },
+    {
+      "img": "s6.jpg",
+      "alt": "Lakshmi answers the landlord calmly while the whole panchayat bursts out laughing and Bhushanam garu gapes",
+      "t": 126.5,
+      "fx": "sun",
+      "cam": [1.04, 0, 0, 1.2, -2, 2],
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [0, 0, 100, 18]
+        }
+      ],
+      "te": "లక్ష్మి నెమ్మదిగా లేచి నిలబడింది: \"భూషణం గారు చెప్పింది నిజమే. బావి మాది, నీళ్లు ఆయనవి. అందుకే ఆయన్ని ఒక్కటే అడుగుతున్నాం. ఆయన నీళ్లని ఈ రోజే మా బావిలోంచి తీసుకెళ్లిపోమనండి. లేకపోతే, మా బావిలో ఆయన నీళ్లు ఉంచుకున్నందుకు రోజుకి పది రూపాయలు అద్దె కట్టమనండి!\" పంచాయితీ అంతా ఒక్కసారిగా ఘొల్లున నవ్వింది.",
+      "en": "Lakshmi slowly stood up: \"What Bhushanam garu says is true. The well is ours, and the water is his. So we ask him just one thing. Tell him to take his water out of our well today. If not, tell him to pay us ten rupees a day in rent, for keeping his water in our well!\" The whole panchayat burst out laughing."
+    },
+    {
+      "img": "s7.jpg",
+      "alt": "Red-faced and sweating, Bhushanam garu mops his head as Veerayya Tata raises his hand to give the ruling",
+      "t": 152.72,
+      "fx": "sun",
+      "cam": [1.04, 0, 0, 1.04, 0, 0],
+      "move": [164.38, 1.25, -10, 4],
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [0, 0, 100, 15]
+        }
+      ],
+      "te": "భూషణం గారి ముఖం ఎర్రబడింది. చెమటలు పట్టాయి. బావి నిండా ఉన్న నీళ్లని ఎలా తోడతారు? ఎక్కడ పోస్తారు? వీరయ్య తాత నవ్వు ఆపుకుని తీర్పు చెప్పాడు: \"లక్ష్మి అడిగింది న్యాయమే. సాయంత్రం లోపల మీ నీళ్లు తీసుకెళ్లండి, లేదా అద్దె కట్టండి.\" భూషణం గారు తల దించుకున్నారు: \"వద్దు, వద్దు! బావీ వాళ్లదే, నీళ్లూ వాళ్లవే!\"",
+      "en": "Bhushanam garu's face went red. He broke into a sweat. How could anyone draw out a whole well full of water? And pour it where? Holding back his laughter, Veerayya Tata gave his ruling: \"What Lakshmi asks is fair. By this evening, take your water away, or pay the rent.\" Bhushanam garu hung his head: \"No, no! The well is theirs, and the water is theirs too!\""
+    },
+    {
+      "img": "s8.jpg",
+      "alt": "By the well in the green field, Lakshmi kindly fills Bhushanam garu's pot as the villagers draw water",
+      "t": 177.3,
+      "fx": "sun",
+      "cam": [1.2, 0, -2, 1.04, 0, 0],
+      "cut": "black",
+      "areas": [
+        {
+          "kind": "water",
+          "box": [50, 62, 14, 30]
+        },
+        {
+          "kind": "leaves",
+          "box": [30, 0, 65, 25]
+        }
+      ],
+      "te": "ఆ ఏడాది రామయ్య పొలం పచ్చగా కళకళలాడింది. దాహంతో వచ్చిన వాళ్లెవరికైనా లక్ష్మి ఆ బావి నీళ్లు ఉచితంగా ఇచ్చేది. ఒక రోజు ఆ ఎండలకి భూషణం గారి కొత్త బావి ఎండిపోయింది. ఆయన సిగ్గుపడుతూ బిందె పట్టుకుని వచ్చారు. లక్ష్మి నవ్వుతూ ఆ బిందె నింపి ఇచ్చింది: \"తీసుకెళ్లండి. ఈ నీళ్లు అందరివీ.\" దురాశ దుఃఖానికి చేటు.",
+      "en": "That year Ramayya's field grew lush and green. Anyone who came thirsty, Lakshmi gave them water from the well for free. One day, in that heat, Bhushanam garu's new well ran dry. Shamefaced, he came with a pot in his hands. Smiling, Lakshmi filled the pot for him: \"Take it. This water belongs to everyone.\" Greed only brings grief."
+    }
+  ],
+  "cues": [
+    [0, 5.91, "అనగనగా ఎర్రమట్టిపల్లె అనే ఊరిలో రామయ్య, లక్ష్మి అనే రైతు దంపతులు ఉండేవారు."],
+    [6.51, 10.19, "వాళ్లకి ఒక చిన్న పొలం ఉంది, కానీ నీళ్లు లేవు."],
+    [11.06, 15.74, "రోజూ లక్ష్మి దూరంగా ఉన్న చెరువు నుంచి బిందెలతో నీళ్లు మోసుకొచ్చేది."],
+    [16.48, 19.75, "రామయ్య ఎండిపోతున్న మొక్కలను చూసి నిట్టూర్చేవాడు."],
+    [20.6, 23.4, "వాళ్ల పొలం పక్కనే భూషణం గారి పొలం ఉంది."],
+    [23.96, 28.28, "అందులో ఒక పెద్ద పాత బావి, నిండా చల్లని నీళ్లు!"],
+    [29.29, 31.51, "భూషణం గారు ఊరిలో పెద్ద భూస్వామి."],
+    [31.51, 33.64, "ఆయనకి ఇంకో కొత్త బావి కూడా ఉంది."],
+    [34.12, 39.23, "అందుకే రామయ్య ధైర్యం చేసి అడిగాడు: \"అయ్యా, ఆ పాత బావిని మాకు అమ్ముతారా?\""],
+    [39.71, 44.5, "భూషణం గారు మీసం దువ్వుకుంటూ అన్నారు: \"అమ్ముతాను. వెయ్యి రూపాయలు.\""],
+    [45.26, 48.77, "అది రామయ్య, లక్ష్మి ఐదేళ్లుగా దాచుకున్న డబ్బంతా."],
+    [48.77, 49.97, "అయినా ఇచ్చేశారు."],
+    [50.61, 53.3, "భూషణం గారు కాగితం రాసి సంతకం పెట్టారు."],
+    [53.3, 55.98, "కానీ ఆయన పెదవుల మీద ఒక కొంటె నవ్వు ఉంది."],
+    [56.98, 62.84, "మర్నాడు తెల్లవారుజామునే రామయ్య, లక్ష్మి బిందెలు, తాడు తీసుకుని బావి దగ్గరకి వెళ్లారు."],
+    [63.48, 76.39, "తాడు బావిలోకి దించారో లేదో, భూషణం గారు కర్ర పట్టుకుని వచ్చి అడ్డు నిలబడ్డారు: \"ఆగండి! నేను మీకు అమ్మింది బావిని మాత్రమే. బావిలో నీళ్లు నావి. ఒక్కో బిందెకి ఒక్కో రూపాయి కట్టాలి!\""],
+    [76.98, 79.12, "రామయ్యకి నోట మాట రాలేదు."],
+    [80.12, 87.73, "ఆ రాత్రి రామయ్య దిగాలుగా కూర్చున్నాడు: \"మోసపోయాం లక్ష్మీ. ఐదేళ్ల కష్టం నీళ్లపాలైంది.\""],
+    [88.51, 92.41, "లక్ష్మి దీపం వెలుగులో ఆ కాగితాన్ని మళ్ళీ మళ్ళీ చదివింది."],
+    [93.15, 94, "ఆలోచించింది."],
+    [94.7, 101.95, "తర్వాత చిన్నగా నవ్వింది: \"బాధపడకండి. రేపు పంచాయితీకి వెళ్దాం. భూషణం గారి మాటే ఆయనకి తిరిగి ఇద్దాం.\""],
+    [102.96, 105.57, "మర్నాడు మర్రిచెట్టు కింద పంచాయితీ కూర్చుంది."],
+    [106.09, 107.5, "ఊరంతా చూడ్డానికి వచ్చింది."],
+    [108.06, 109.79, "పెద్దగా వీరయ్య తాత కూర్చున్నాడు."],
+    [110.3, 119.59, "భూషణం గారు కాగితం పైకెత్తి చూపించారు: \"ఇదిగో, చదవండి! బావి అమ్మాను, నీళ్లు అమ్మలేదు. నీళ్లు కావాలంటే డబ్బు కట్టాల్సిందే!\""],
+    [120.28, 125.5, "వీరయ్య తాత కాగితం చూసి, లక్ష్మి వైపు తిరిగాడు: \"అమ్మా, నువ్వేమంటావు?\""],
+    [126.5, 148.35, "లక్ష్మి నెమ్మదిగా లేచి నిలబడింది: \"భూషణం గారు చెప్పింది నిజమే. బావి మాది, నీళ్లు ఆయనవి. అందుకే ఆయన్ని ఒక్కటే అడుగుతున్నాం. ఆయన నీళ్లని ఈ రోజే మా బావిలోంచి తీసుకెళ్లిపోమనండి. లేకపోతే, మా బావిలో ఆయన నీళ్లు ఉంచుకున్నందుకు రోజుకి పది రూపాయలు అద్దె కట్టమనండి!\""],
+    [149.07, 151.71, "పంచాయితీ అంతా ఒక్కసారిగా ఘొల్లున నవ్వింది."],
+    [152.72, 154.66, "భూషణం గారి ముఖం ఎర్రబడింది."],
+    [155.2, 156.18, "చెమటలు పట్టాయి."],
+    [156.73, 159.25, "బావి నిండా ఉన్న నీళ్లని ఎలా తోడతారు?"],
+    [159.92, 160.83, "ఎక్కడ పోస్తారు?"],
+    [161.53, 169.94, "వీరయ్య తాత నవ్వు ఆపుకుని తీర్పు చెప్పాడు: \"లక్ష్మి అడిగింది న్యాయమే. సాయంత్రం లోపల మీ నీళ్లు తీసుకెళ్లండి, లేదా అద్దె కట్టండి.\""],
+    [170.78, 176.3, "భూషణం గారు తల దించుకున్నారు: \"వద్దు, వద్దు! బావీ వాళ్లదే, నీళ్లూ వాళ్లవే!\""],
+    [177.3, 180.64, "ఆ ఏడాది రామయ్య పొలం పచ్చగా కళకళలాడింది."],
+    [181.2, 185.96, "దాహంతో వచ్చిన వాళ్లెవరికైనా లక్ష్మి ఆ బావి నీళ్లు ఉచితంగా ఇచ్చేది."],
+    [186.62, 190.59, "ఒక రోజు ఆ ఎండలకి భూషణం గారి కొత్త బావి ఎండిపోయింది."],
+    [191.1, 193.45, "ఆయన సిగ్గుపడుతూ బిందె పట్టుకుని వచ్చారు."],
+    [194.26, 199.71, "లక్ష్మి నవ్వుతూ ఆ బిందె నింపి ఇచ్చింది: \"తీసుకెళ్లండి. ఈ నీళ్లు అందరివీ.\""],
+    [200.38, 201.98, "దురాశ దుఃఖానికి చేటు."]
+  ]
+}
