@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.32.0 (2026-12-20): the nineteenth story, Tenali 4, and no more stray kite and bird
+
+- Kaapalavaadi Vaata (The Guard's Share), Tenali Ramakrishna part 4: Bheemanna, the greedy new guard at the palace gate, takes something from everyone who passes and turns away old Somayya Tata, who brings the first mangoes of his tree to the king every year. Ramakrishna carries the basket in himself, agreeing to give the guard half of whatever reward he gets, and when the king tells him to name it he asks for a hundred lashes, and for Bheemanna's fifty to be given first. Bheemanna falls at the king's feet before a single lash lands; he must give back all he took and sweep the stables for a month, and Ramakrishna gives the king's gold to the old farmer. Eight painted scenes and a 3¼-minute narration in Telugu: Achernar tells it, with voices for Tenali, the king, Tathacharya, the guard and the farmer. Staged with moving leaves in the mango and banyan trees and the camera on the key lines; in the last court scene the king's face is stern until he can't help laughing (a beat).
+- The weather no longer draws a kite (with falling petals) or a white bird (with sparkles) flying across the picture, in every story: they turned up in scenes that had nothing to do with kites or birds, and the bird didn't look like one. Only YouTube videos rendered from now on change.
+
 ## 0.31.1 (2026-12-19): the channel's opening and end screen
 
 - Every whole-story YouTube video now opens with the channel's sound signature: a short veena phrase (Sa, Pa, Sa) for 2 seconds while the first picture fades in under a title card (the Telugu title large, the English title and series, and Telugu Kathala Mandapam on a red tag), before the narration starts. The captions file moves with it. The website and the Shorts are unchanged.

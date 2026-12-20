@@ -1,5 +1,7 @@
 // The weather and small life drawn over each picture: rain, fireflies, a
-// lamp's glow, dust, petals and a kite, an egret. Inlined into every story
+// lamp's glow, dust, sparkles and petals. Nothing that flies across the
+// sky (no kite, no bird): the owner's call, 2026-12-20, since a drawn shape
+// that isn't in the story's picture distracts from it. Inlined into every story
 // page before the player, and loaded by the video tool in headless Chromium
 // (tools/lib/overlay.mjs), so YouTube gets the same weather as the site.
 //
@@ -39,76 +41,6 @@ window.kathaluFx = (rand) => {
     P = [];
     for (let i = 0; i < (COUNT[fx] || 0); i++) P.push(mk(fx, true));
   }
-  function egret(t) {
-    const k = (t % 14) / 14;
-    const x = -60 + k * (W + 120);
-    const y = H * (0.25 - 0.1 * Math.sin(k * 3.1));
-    const f = Math.sin(t * 7) * 0.6;
-    cx.save();
-    cx.translate(x, y);
-    cx.scale(W / 900, W / 900);
-    cx.strokeStyle = "#21160f";
-    cx.fillStyle = "#fff";
-    cx.lineWidth = 2;
-    cx.beginPath();
-    cx.ellipse(0, 0, 16, 6, 0, 0, 6.3);
-    cx.fill();
-    cx.stroke();
-    cx.beginPath();
-    cx.moveTo(-4, 0);
-    cx.quadraticCurveTo(-10, -20 * f - 4, -26, -26 * f);
-    cx.quadraticCurveTo(-6, -6, 8, 0);
-    cx.fill();
-    cx.stroke();
-    cx.beginPath();
-    cx.moveTo(14, -2);
-    cx.lineTo(24, -8);
-    cx.stroke();
-    cx.fillStyle = "#f3b52f";
-    cx.beginPath();
-    cx.moveTo(24, -8);
-    cx.lineTo(34, -7);
-    cx.lineTo(24, -6);
-    cx.fill();
-    cx.restore();
-  }
-  function kite(t) {
-    const x = W * (0.55 + 0.05 * Math.sin(t * 0.7));
-    const y = H * (0.16 + 0.03 * Math.sin(t * 1.3));
-    cx.save();
-    cx.translate(x, y);
-    cx.rotate(Math.sin(t * 1.1) * 0.2);
-    cx.scale(W / 900, W / 900);
-    cx.fillStyle = "#d6336c";
-    cx.strokeStyle = "#21160f";
-    cx.lineWidth = 2;
-    cx.beginPath();
-    cx.moveTo(0, -22);
-    cx.lineTo(16, 0);
-    cx.lineTo(0, 22);
-    cx.lineTo(-16, 0);
-    cx.closePath();
-    cx.fill();
-    cx.stroke();
-    cx.fillStyle = "#f3b52f";
-    cx.beginPath();
-    cx.moveTo(0, -22);
-    cx.lineTo(16, 0);
-    cx.lineTo(0, 0);
-    cx.closePath();
-    cx.fill();
-    cx.beginPath();
-    cx.moveTo(0, 22);
-    for (let i = 1; i < 6; i++) cx.lineTo(Math.sin(t * 4 + i) * 6, 22 + i * 9);
-    cx.stroke();
-    cx.strokeStyle = "rgba(33,22,15,.5)";
-    cx.lineWidth = 1;
-    cx.beginPath();
-    cx.moveTo(0, 0);
-    cx.lineTo(-400, 800);
-    cx.stroke();
-    cx.restore();
-  }
   function glow(x, y, r, rgb, a) {
     const g = cx.createRadialGradient(x, y, 0, x, y, r);
     g.addColorStop(0, `rgba(${rgb},${a})`);
@@ -147,7 +79,6 @@ window.kathaluFx = (rand) => {
         cx.fill();
         cx.restore();
       }
-      kite(t);
     } else if (fx === "dust") {
       for (const p of P) {
         p.x += p.vx * dt;
@@ -181,7 +112,6 @@ window.kathaluFx = (rand) => {
         cx.closePath();
         cx.fill();
       }
-      egret(t);
     } else if (fx === "fireflies") {
       for (const p of P) {
         p.p += p.s * dt;

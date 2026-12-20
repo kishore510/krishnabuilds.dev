@@ -1,0 +1,216 @@
+{
+  "id": "kaapalavaadi-vaata",
+  "title": "కాపలావాడి వాటా",
+  "titleEn": "The Guard's Share",
+  "description": "A greedy new guard at Krishnadevaraya's palace gate turns away an old farmer bringing mangoes for the king, and demands half of whatever Tenali Ramakrishna is given. So Tenali asks the king for a hundred lashes. A Telugu Tenali tale, with painted pictures and a voice that tells it.",
+  "place": "Vijayanagara, at the royal palace gate and in Krishnadevaraya's court, in mango season",
+  "moral": "పరుల సొమ్ములో సగం అడిగినవాడికి, శిక్షలో కూడా సగం దక్కుతుంది.",
+  "number": 19,
+  "published": "2026-12-20",
+  "themes": ["clever"],
+  "summary": "A greedy palace guard wants half of every reward, so Tenali asks the king for a hundred lashes.",
+  "series": {
+    "id": "tenali",
+    "part": 4
+  },
+  "cover": 4,
+  "coverEn": 450,
+  "translit": {
+    "రామకృష్ణ": "Ramakrishna",
+    "రాయల": "Rayala",
+    "రాయలు": "Rayalu",
+    "విజయనగర": "Vijayanagara",
+    "తాతాచార్యుల": "Tathacharyula",
+    "భీమన్న": "Bheemanna",
+    "సోమయ్య": "Somayya"
+  },
+  "narration": {
+    "file": "narration.mp3",
+    "seconds": 201.17,
+    "credit": "Told in Telugu by computer-made voices (Google Gemini: “Achernar” tells the story; “Orus”, “Enceladus”, “Sadachbia”, “Alnilam” and “Rasalgethi” speak for the people in it)."
+  },
+  "scenes": [
+    {
+      "img": "s1.jpg",
+      "alt": "At the palace gate, the burly guard blocks old Somayya with his spear, a pot and brinjals piled beside him",
+      "t": 0,
+      "fx": "sun",
+      "cam": [1.04, 0, 0, 1.06, 0, 1],
+      "move": [30.82, 1.25, 8, 6],
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [72, 0, 26, 16]
+        },
+        {
+          "kind": "leaves",
+          "box": [0, 0, 14, 14]
+        }
+      ],
+      "te": "విజయనగరంలో రాజభవనం గుమ్మం దగ్గర కొత్తగా ఒక కాపలావాడు వచ్చాడు. వాడి పేరు భీమన్న. కోర మీసాలు, చేతిలో బల్లెం, కడుపు నిండా అత్యాశ. రాయల దర్శనానికి ఎవరు వచ్చినా, భీమన్న ముందు చెయ్యి చాపేవాడు. కుమ్మరి ఒక కుండ ఇచ్చి లోపలికి వెళ్లాడు. కూరగాయలమ్మి గుప్పెడు వంకాయలు ఇచ్చి లోపలికి వెళ్లింది. అప్పుడు సోమయ్య తాత అనే ముసలి రైతు, నెత్తిన మామిడిపళ్ల బుట్టతో వచ్చాడు. భీమన్న బల్లెం అడ్డం పెట్టాడు: \"ఆగు తాతా! బుట్టలో సగం పళ్లు నాకు. అప్పుడే లోపలికి!\"",
+      "en": "At the gate of the royal palace in Vijayanagara, there was a new guard. His name was Bheemanna. A bristling moustache, a spear in his hand, and a belly full of greed. Whoever came to see Rayalu, Bheemanna held out his hand first. The potter gave him a pot and went in. The vegetable seller gave him a handful of brinjals and went in. Then an old farmer called Somayya Tata came along, with a basket of mangoes on his head. Bheemanna blocked the way with his spear: \"Stop, grandpa! Half the mangoes in that basket are mine. Then you can go in!\""
+    },
+    {
+      "img": "s2.jpg",
+      "alt": "Under a banyan tree, Ramakrishna crouches beside the sad old farmer and his mangoes, an idea dawning",
+      "t": 35.46,
+      "fx": "sun",
+      "cam": [1.2, -4, 3, 1.04, 0, 0],
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [2, 0, 58, 12]
+        },
+        {
+          "kind": "leaves",
+          "box": [86, 0, 14, 16]
+        }
+      ],
+      "te": "సోమయ్య తాత బతిమాలాడు: \"అయ్యా, ఇవి మా చెట్టు తొలి కాపు. ఏటా రాయలవారికే ఇస్తాను.\" భీమన్న వినలేదు. తాతను దూరంగా తోసేశాడు. తాత మర్రిచెట్టు కింద దిగులుగా కూర్చున్నాడు. సరిగ్గా అప్పుడే రామకృష్ణ అటుగా వచ్చాడు. జరిగిందంతా విని, చిన్నగా నవ్వాడు: \"తాతా, ఆ బుట్ట నాకు ఇవ్వు. నీ పళ్లు రాయలకే చేరుతాయి, ఒక్క పండు కూడా తగ్గకుండా!\"",
+      "en": "Somayya Tata pleaded: \"Sir, these are the first fruit of our tree. Every year I give them to Rayalu himself.\" Bheemanna wouldn't listen. He pushed the old man away. The old man sat sadly under a banyan tree. Just then Ramakrishna came that way. He heard all that had happened, and smiled a little: \"Grandpa, give me that basket. Your mangoes will reach Rayalu, every last one of them!\""
+    },
+    {
+      "img": "s3.jpg",
+      "alt": "At the palace gate, the greedy guard wags a finger at Ramakrishna, who nods with the mango basket on his hip",
+      "t": 64.39,
+      "fx": "sun",
+      "cam": [1.04, 0, 0, 1.04, 0, 0],
+      "move": [84.06, 1.25, 2, 6],
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [0, 2, 22, 26]
+        },
+        {
+          "kind": "leaves",
+          "box": [76, 0, 24, 25]
+        }
+      ],
+      "te": "రామకృష్ణ బుట్ట పట్టుకుని గుమ్మం దగ్గరికి వెళ్లాడు. కొత్త కాపలావాడికి రామకృష్ణ ఎవరో తెలీదు. \"ఏయ్! పళ్లు పోతే పోనీ. కానీ లోపల రాజుగారు నీకు ఏ బహుమానం ఇచ్చినా, అందులో సగం నాది. ఒప్పుకుంటేనే లోపలికి!\" రామకృష్ణ వెంటనే తల ఊపాడు: \"సరే భీమన్నా. ఏది ఇచ్చినా సగం నీదే. మాట అంటే మాటే!\" భీమన్న మీసం మెలేసి, సంతోషంగా దారి ఇచ్చాడు.",
+      "en": "Ramakrishna took the basket and went to the gate. The new guard didn't know who Ramakrishna was. \"Hey! Never mind the mangoes. But whatever reward the king gives you in there, half of it is mine. Agree, and you can go in!\" Ramakrishna nodded at once: \"All right, Bheemanna. Whatever I'm given, half is yours. A promise is a promise!\" Bheemanna twirled his moustache and happily let him through."
+    },
+    {
+      "img": "s4.jpg",
+      "alt": "In the golden court, the king holds up a mango as Ramakrishna asks his reward, the courtiers gasp and Tathacharya sniggers",
+      "t": 93.55,
+      "fx": "sparkle",
+      "cam": [1.04, 0, 0, 1.06, 0, 1],
+      "cut": "black",
+      "move": [109.01, 1.25, 8, 6],
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [9, 4, 19, 18]
+        }
+      ],
+      "te": "సభలో రామకృష్ణ మామిడిపళ్ల బుట్టను రాయల ముందు పెట్టాడు. రాయలు ఒక పండు రుచి చూసి మురిసిపోయారు: \"ఆహా, తేనెలా తియ్యగా ఉంది! రామకృష్ణా, ఏ బహుమానం కావాలో కోరుకో.\" రామకృష్ణ చేతులు జోడించాడు: \"మహారాజా, నాకు వంద కొరడా దెబ్బలు కావాలి.\" సభ అంతా ఉలిక్కిపడింది. తాతాచార్యులు కిసుక్కున నవ్వారు: \"వీడికి మతి పోయింది మహారాజా!\"",
+      "en": "In court, Ramakrishna set the basket of mangoes before Rayalu. Rayalu tasted one and was delighted: \"Aha, sweet as honey! Ramakrishna, ask for any reward you like.\" Ramakrishna folded his hands: \"Your Majesty, I would like a hundred lashes of the whip.\" The whole court gave a start. Tathacharya sniggered: \"He's lost his mind, Your Majesty!\""
+    },
+    {
+      "img": "s5.jpg",
+      "alt": "A puzzled soldier raises a whip, but Ramakrishna holds up his hand to stop him as the bewildered king leans forward",
+      "t": 120.74,
+      "fx": "none",
+      "cam": [1.04, 0, 0, 1.04, 0, 0],
+      "move": [132.95, 1.22, -10, 5],
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [30, 0, 42, 9]
+        }
+      ],
+      "te": "రాయలకు ఏమీ అర్థం కాలేదు. అయినా మాట ఇచ్చారు కదా. ఒక సైనికుడు కొరడా పట్టుకుని ముందుకు వచ్చాడు. కొరడా గాల్లోకి లేచింది. అంతలో రామకృష్ణ చెయ్యి ఎత్తాడు: \"ఆగండి! ఈ బహుమానం నా ఒక్కడిదే కాదు, మహారాజా. గుమ్మం దగ్గర భీమన్నకు సగం ఇస్తానని మాట ఇచ్చాను. ముందు వాడి యాభై దెబ్బలు వాడికి ఇప్పించండి!\"",
+      "en": "Rayalu couldn't make sense of it. But he had given his word, after all. A soldier stepped forward with a whip. The whip rose into the air. Just then Ramakrishna raised his hand: \"Wait! This reward isn't mine alone, Your Majesty. I promised half of it to Bheemanna at the gate. Have his fifty lashes given to him first!\""
+    },
+    {
+      "img": "s6.jpg",
+      "alt": "The guard lies flat before the throne begging forgiveness, his spear dropped, as the king stares sternly",
+      "t": 143.13,
+      "fx": "dust",
+      "cam": [1.04, 0, 0, 1.2, -4, 2],
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [5, 0, 25, 28]
+        }
+      ],
+      "te": "సైనికులు భీమన్నను సభకు లాక్కొచ్చారు. కొరడాను చూడగానే వాడి కోర మీసాలు వణికాయి, బల్లెం కింద పడింది. రాయల కాళ్ల మీద పడ్డాడు: \"తప్పైపోయింది మహారాజా! వచ్చిన ప్రతి ఒక్కరి దగ్గరా ఏదో ఒకటి లాక్కున్నాను. ఇంకెప్పుడూ చెయ్యి చాపను!\"",
+      "en": "The soldiers dragged Bheemanna into the court. The moment he saw the whip, his bristling moustache trembled and his spear clattered to the floor. He fell at Rayalu's feet: \"I've done wrong, Your Majesty! From everyone who came, I grabbed something. I'll never hold out my hand again!\""
+    },
+    {
+      "img": "s7.jpg",
+      "alt": "The king laughs and gives Ramakrishna a bag of gold, as the guard trudges off with a broom on his shoulder",
+      "t": 159.73,
+      "fx": "petals",
+      "cam": [1.06, 0, 0, 1.08, 0, 2],
+      "move": [164.91, 1.22, 5, 8],
+      "beat": {
+        "img": "s7b.jpg",
+        "t": 161.21,
+        "before": true
+      },
+      "te": "రాయలు కోపంగా చూశారు. కానీ రామకృష్ణ తెలివికి నవ్వు ఆపుకోలేకపోయారు: \"భీమన్నా, నువ్వు లాక్కున్నదంతా ఎవరిది వాళ్లకు తిరిగి ఇచ్చెయ్యి. నెల రోజులు గుర్రపుశాల ఊడ్చు! రామకృష్ణా, ఇదిగో నీ అసలు బహుమానం.\" రాయలు రామకృష్ణ చేతిలో బంగారు నాణేల సంచి పెట్టారు.",
+      "en": "Rayalu glared at him. But he couldn't help laughing at Ramakrishna's cleverness: \"Bheemanna, give back everything you grabbed, to whoever it belongs. And for a month, you'll sweep the stables! Ramakrishna, here is your real reward.\" Rayalu put a bag of gold coins in Ramakrishna's hand."
+    },
+    {
+      "img": "s8.jpg",
+      "alt": "Under the banyan tree, Ramakrishna gives the bag of gold to old Somayya, who laughs with happy tears",
+      "t": 179.83,
+      "fx": "sun",
+      "cam": [1.2, 4, -3, 1.04, 0, 0],
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [0, 0, 65, 12]
+        },
+        {
+          "kind": "leaves",
+          "box": [80, 0, 20, 18]
+        }
+      ],
+      "te": "రామకృష్ణ ఆ సంచిని నేరుగా మర్రిచెట్టు దగ్గరికి తీసుకెళ్లి, సోమయ్య తాత చేతిలో పెట్టాడు: \"తాతా, పళ్లు నీవి. బహుమానం కూడా నీదే!\" తాత కళ్లలో ఆనందంతో నీళ్లు తిరిగాయి. ఆ రోజు నుంచి రాజభవనం గుమ్మం దగ్గర ఎవరూ చెయ్యి చాపలేదు. పరుల సొమ్ములో సగం అడిగినవాడికి, శిక్షలో కూడా సగం దక్కుతుంది.",
+      "en": "Ramakrishna took the bag straight to the banyan tree and put it in Somayya Tata's hands: \"Grandpa, the mangoes were yours. The reward is yours too!\" The old man's eyes filled with happy tears. From that day on, nobody held out a hand at the palace gate. Whoever asks for half of someone else's share gets half of the punishment too."
+    }
+  ],
+  "cues": [
+    [0, 5.04, "విజయనగరంలో రాజభవనం గుమ్మం దగ్గర కొత్తగా ఒక కాపలావాడు వచ్చాడు."],
+    [5.4, 6.52, "వాడి పేరు భీమన్న."],
+    [7.14, 10.75, "కోర మీసాలు, చేతిలో బల్లెం, కడుపు నిండా అత్యాశ."],
+    [11.37, 15.68, "రాయల దర్శనానికి ఎవరు వచ్చినా, భీమన్న ముందు చెయ్యి చాపేవాడు."],
+    [16.2, 18.52, "కుమ్మరి ఒక కుండ ఇచ్చి లోపలికి వెళ్లాడు."],
+    [19.42, 22.5, "కూరగాయలమ్మి గుప్పెడు వంకాయలు ఇచ్చి లోపలికి వెళ్లింది."],
+    [22.92, 28.03, "అప్పుడు సోమయ్య తాత అనే ముసలి రైతు, నెత్తిన మామిడిపళ్ల బుట్టతో వచ్చాడు."],
+    [28.58, 34.45, "భీమన్న బల్లెం అడ్డం పెట్టాడు: \"ఆగు తాతా! బుట్టలో సగం పళ్లు నాకు. అప్పుడే లోపలికి!\""],
+    [35.46, 42.41, "సోమయ్య తాత బతిమాలాడు: \"అయ్యా, ఇవి మా చెట్టు తొలి కాపు. ఏటా రాయలవారికే ఇస్తాను.\""],
+    [43.3, 44.37, "భీమన్న వినలేదు."],
+    [44.75, 46.49, "తాతను దూరంగా తోసేశాడు."],
+    [47.11, 49.62, "తాత మర్రిచెట్టు కింద దిగులుగా కూర్చున్నాడు."],
+    [50.17, 52.95, "సరిగ్గా అప్పుడే రామకృష్ణ అటుగా వచ్చాడు."],
+    [53.55, 63.39, "జరిగిందంతా విని, చిన్నగా నవ్వాడు: \"తాతా, ఆ బుట్ట నాకు ఇవ్వు. నీ పళ్లు రాయలకే చేరుతాయి, ఒక్క పండు కూడా తగ్గకుండా!\""],
+    [64.39, 67.13, "రామకృష్ణ బుట్ట పట్టుకుని గుమ్మం దగ్గరికి వెళ్లాడు."],
+    [67.77, 69.94, "కొత్త కాపలావాడికి రామకృష్ణ ఎవరో తెలీదు."],
+    [70.64, 81.1, "\"ఏయ్! పళ్లు పోతే పోనీ. కానీ లోపల రాజుగారు నీకు ఏ బహుమానం ఇచ్చినా, అందులో సగం నాది. ఒప్పుకుంటేనే లోపలికి!\""],
+    [81.61, 88.57, "రామకృష్ణ వెంటనే తల ఊపాడు: \"సరే భీమన్నా. ఏది ఇచ్చినా సగం నీదే. మాట అంటే మాటే!\""],
+    [89.26, 92.54, "భీమన్న మీసం మెలేసి, సంతోషంగా దారి ఇచ్చాడు."],
+    [93.55, 97.15, "సభలో రామకృష్ణ మామిడిపళ్ల బుట్టను రాయల ముందు పెట్టాడు."],
+    [97.47, 106.23, "రాయలు ఒక పండు రుచి చూసి మురిసిపోయారు: \"ఆహా, తేనెలా తియ్యగా ఉంది! రామకృష్ణా, ఏ బహుమానం కావాలో కోరుకో.\""],
+    [106.84, 112.09, "రామకృష్ణ చేతులు జోడించాడు: \"మహారాజా, నాకు వంద కొరడా దెబ్బలు కావాలి.\""],
+    [112.69, 114.43, "సభ అంతా ఉలిక్కిపడింది."],
+    [115.07, 119.74, "తాతాచార్యులు కిసుక్కున నవ్వారు: \"వీడికి మతి పోయింది మహారాజా!\""],
+    [120.74, 122.79, "రాయలకు ఏమీ అర్థం కాలేదు."],
+    [123.16, 125.17, "అయినా మాట ఇచ్చారు కదా."],
+    [125.73, 128.16, "ఒక సైనికుడు కొరడా పట్టుకుని ముందుకు వచ్చాడు."],
+    [128.85, 130.3, "కొరడా గాల్లోకి లేచింది."],
+    [130.82, 142.13, "అంతలో రామకృష్ణ చెయ్యి ఎత్తాడు: \"ఆగండి! ఈ బహుమానం నా ఒక్కడిదే కాదు, మహారాజా. గుమ్మం దగ్గర భీమన్నకు సగం ఇస్తానని మాట ఇచ్చాను. ముందు వాడి యాభై దెబ్బలు వాడికి ఇప్పించండి!\""],
+    [143.13, 145.47, "సైనికులు భీమన్నను సభకు లాక్కొచ్చారు."],
+    [145.97, 149.87, "కొరడాను చూడగానే వాడి కోర మీసాలు వణికాయి, బల్లెం కింద పడింది."],
+    [150.24, 158.73, "రాయల కాళ్ల మీద పడ్డాడు: \"తప్పైపోయింది మహారాజా! వచ్చిన ప్రతి ఒక్కరి దగ్గరా ఏదో ఒకటి లాక్కున్నాను. ఇంకెప్పుడూ చెయ్యి చాపను!\""],
+    [159.73, 161.21, "రాయలు కోపంగా చూశారు."],
+    [161.21, 175.01, "కానీ రామకృష్ణ తెలివికి నవ్వు ఆపుకోలేకపోయారు: \"భీమన్నా, నువ్వు లాక్కున్నదంతా ఎవరిది వాళ్లకు తిరిగి ఇచ్చెయ్యి. నెల రోజులు గుర్రపుశాల ఊడ్చు! రామకృష్ణా, ఇదిగో నీ అసలు బహుమానం.\""],
+    [175.57, 178.82, "రాయలు రామకృష్ణ చేతిలో బంగారు నాణేల సంచి పెట్టారు."],
+    [179.83, 189.16, "రామకృష్ణ ఆ సంచిని నేరుగా మర్రిచెట్టు దగ్గరికి తీసుకెళ్లి, సోమయ్య తాత చేతిలో పెట్టాడు: \"తాతా, పళ్లు నీవి. బహుమానం కూడా నీదే!\""],
+    [189.98, 192.21, "తాత కళ్లలో ఆనందంతో నీళ్లు తిరిగాయి."],
+    [192.95, 196.45, "ఆ రోజు నుంచి రాజభవనం గుమ్మం దగ్గర ఎవరూ చెయ్యి చాపలేదు."],
+    [197.12, 201.17, "పరుల సొమ్ములో సగం అడిగినవాడికి, శిక్షలో కూడా సగం దక్కుతుంది."]
+  ]
+}
