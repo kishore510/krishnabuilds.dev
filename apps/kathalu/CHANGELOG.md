@@ -1,8 +1,8 @@
 # Changelog
 
-## 0.35.0 (2026-12-20): Set A, One Day at the Ashram (Panchatantra 6, 7 and 8)
+## 0.35.0 (2026-12-20): Set A, Friends, Wits or Learning? (Panchatantra 6, 7 and 8)
 
-- The first story set: three linked Panchatantra tales told by Vishnusharma from morning to evening, while the three princes argue about what matters most. Each is its own page on the site and stands alone; YouTube gets one video of the three, with narrated bridges and chapters.
+- The first story set: three linked Panchatantra tales told by Vishnusharma from morning to evening, while the three princes argue about what matters most. Each is its own page on the site and stands alone; YouTube gets one video of the three, స్నేహమా? తెలివా? చదువా? · Friends, Wits or Learning?, with narrated bridges and chapters.
 - Naluguru Snehitulu (Four Friends), the morning: the eldest prince says good friends matter most. The crow Laghupatanaka befriends Hiranyaka the mouse (from The Net That Flew), the tortoise Manthara and the deer Chitranga join them by the lake, and when the hunter carries off the slow tortoise, the deer plays dead with the crow on his head while the mouse gnaws the tortoise free. Eight scenes, about 4 minutes.
 - Kothi, Mosali (The Monkey and the Crocodile), the afternoon: the middle prince says quick wits matter most. A monkey shares his jamun fruit with a crocodile, whose wife wants the monkey's sweet heart; halfway across the river the monkey says he left it up the tree. Eight scenes, about 3¼ minutes.
 - Simhaanni Batikinchina Panditulu (The Lion-Makers), the evening, told gently: the youngest prince says learning matters most. Three scholars bring a lion back to life while their friend Subuddhi, with no learning but plenty of sense, climbs a tree first and pulls them up after him; by the end the youngest sees that friends, wits and learning are all no use without plain sense. Eight scenes, about 3½ minutes.
