@@ -250,87 +250,105 @@ that gap: see "Notes for the next phase".
   cost where a story has a clear punchline moment or a wide outdoor scene,
   and added on the owner's yes or ask.
 
-## Collections: several stories in one YouTube video (added 2026-12-20)
+## Story sets: three linked stories, one YouTube video (added 2026-12-20)
 
 Most Kathalu videos are 3 to 4 minutes. Full YouTube monetisation needs
 1,000 subscribers and 4,000 public watch hours in the last 12 months, and
 longer videos earn far more watch time per view (and are autoplayed more on
-TVs, where families watch). So, alongside the single stories, the pipeline
-can make a **collection**: one new video of three or four stories back to
-back, about 10 to 15 minutes, with chapters so viewers can skip to any
-story.
+TVs, where families watch). So, from backlog #21 on, stories are made in
+**sets of three linked stories**, one set per session:
 
-- **New stories only.** The 20 stories made before this plan (#1 to #20)
-  stay exactly as they are and are not put into collections. From backlog
-  #21 on, each story still gets its own video as now (how people searching
-  for that tale find the channel), and is also joined into a collection.
-  Nothing already uploaded is changed or re-uploaded. Keep the
-  channel mostly single stories, roughly one collection for every three or
-  four new stories, so it never looks like reused or mass-produced content
-  when YouTube reviews it for monetisation.
-- **Grouped, never random.** A collection holds stories that belong
-  together, by shelf: the remaining Tenali stories, the remaining village
-  tales, the remaining Panchatantra stories (the list is in
-  `docs/kathalu/backlog.md`). Each has its own title in Telugu and English,
-  e.g. "తెనాలి రామకృష్ణ కథలు | 3 Tenali Ramakrishna Tales".
-- **More than a plain stitch.** A short title card before each story (its
-  Telugu and English titles over its cover picture), one end screen at the
-  very end (each story's own end screen is left out), its own cover, and a
-  Telugu and English description with chapter timestamps (YouTube turns
-  them into sections) and links to each story's page on the site.
-- **Free to make.** Every story's pictures, narration and staging are in
-  the repo, so a session re-renders each story's video
-  (`pnpm story video <id>`) and joins them with ffmpeg: no Gemini credit.
-  The cover is put together from the stories' covers, also free. An
-  optional narrated opening line ("ఈ రోజు మూడు తెనాలి కథలు…") costs a few
-  pence of speech: offered with its cost, made only on the owner's yes.
-- **A record in the repo.** The collections are planned as a table in
-  `docs/kathalu/backlog.md` ("YouTube collections"), and each one made is a
-  file, `apps/kathalu/collections/<id>.json`: its title, titleEn, the story
-  ids in order and, once uploaded, its YouTube link. That is how a later
-  session knows which stories are already in a collection, since each story
-  is made in its own session. The site's build ignores it: the website keeps
-  one page per story.
-- **Upload as now.** The existing YouTube step: a dry run (title,
-  description with chapters, tags, cover) shown to the owner, then a private
-  upload only on their yes, not made for kids, not labelled as altered
-  content, captions as an `.srt` (the stories' own, shifted to their place
-  in the collection).
+- **On the site, nothing changes.** Each story is its own page, as now, in
+  its series and theme shelves, and stands on its own: someone who opens
+  one page gets a whole story, with no "as you heard last time".
+- **On YouTube, one video per set**, about 10 to 12 minutes, with chapters
+  so viewers can skip to any story. The set's stories are not also
+  uploaded one by one (the owner's choice, 2026-12-20); the owner can still
+  ask for a single story's upload.
+- **The 20 stories made before this (#1 to #20) stay exactly as they are**,
+  on the site and on YouTube. They are not put into sets or re-uploaded.
 
-### How to ask for one
+### What makes the three feel linked
 
-In a new session on the krishnabuilds.dev environment, say one of:
+- **One world and one stretch of time.** The three happen in the same place
+  over one season or day (one Dasara at the court, one year in a village,
+  one day at the ashram), told in order.
+- **The same people.** Kept characters come back across the three; at
+  least one carries a small thread through the set (a rival's grudge, a
+  child growing up, a question the princes keep asking) that pays off in
+  the third.
+- **Bridges in the video only.** Between stories the video has a short
+  narrated bridge, one or two lines over a picture from the next story
+  ("Dasara was not over yet. On the ninth day, a painter came to court…"),
+  so the video plays as one tale. The site's pages don't have them, so each
+  page still stands alone.
+- **Planned together.** All three drafts are written before anything is
+  painted, so the thread, the shared places and the shared characters are
+  decided once.
 
-> Make the next Kathalu collection.
+### Cheaper per story
 
-The session takes the first row of "YouTube collections" in
-`docs/kathalu/backlog.md` with no PR whose stories all exist (the stories from
-#21 to #30 have their places there), tells the owner the stories
-and the title, and waits for a yes or a change before rendering. It fills
-in the row's PR and YouTube link.
+- **Character sheets once.** A new character in the set is painted once and
+  kept (`pnpm story keep`), then named in the other two stories with no look.
+- **Shared places.** A place that appears in more than one story (the
+  court, the ashram, the village square) is painted once and its picture
+  reused; the scene's `paint` brief is written to match. The Panchatantra
+  ashram frame and the Tenali court reuse the pictures already in the repo.
+- **Fewer pictures per story.** With shared places, a story needs about 7
+  new scenes rather than 8 to 10.
+- Roughly **£1.40 to £2 a set** (about 45p to 65p a story), against 60p to
+  85p a story made alone. Bridges are a few pence of speech.
 
-> Make the Kathalu Tenali collection.
+### Credits, and not losing work
 
-Or name the stories (by id or English title); the order given is the order
-in the video. Only stories from #21 on go into collections.
+- **Before painting, the session says what the set will cost** (images and
+  speech requests, by story) and asks the owner to check their Gemini credit
+  covers it, with a margin: about **£2.50** for a set.
+- **Each story is saved as soon as it is finished.** Its `stories/<id>/`
+  folder is committed and pushed to the set's branch the moment it is
+  timed, so a session that ends early (or credit that runs out) loses
+  nothing already paid for. A new session told **"Finish the Kathalu set"**
+  carries on from the branch.
+- If Gemini answers 429 (per-minute quota), wait a minute and record the
+  missing scenes with `--scene=N`, as now.
 
-### Phase C1: the collection step (not started; build it when the first collection is due, after story #28)
+### How to ask
 
-- `pnpm story collection <id>` in `tools/story.mjs`: reads
-  `collections/<id>.json`, renders any story video not already in the work
-  folder, joins them with the title cards and one end screen, writes the
-  chapters, the joined `.srt` and the cover, into
-  `$KATHALU_WORK/collections/<id>/`.
-- `pnpm story youtube <id> --collection`: the existing dry run and
-  confirm-code upload, for a collection.
-- The `kathalu-story` skill (or a small `kathalu-collection` section of
-  it) knows the phrases above. When a new story is the "Ready after" of a
-  collection in the backlog, the story session says so in one line at the
-  end, and builds nothing unasked.
-- Proof: the first collection due, Tenali tales (#22, #25, #28), rendered
-  and shown to the owner as a dry run; uploaded only on their yes. Until
-  #28 exists, the step can be tested on any three stories locally, but
-  never uploaded: the stories before #21 are not collected.
+In a new session on the krishnabuilds.dev environment, say:
+
+> Make the next Kathalu set.
+
+The session takes the first set in `docs/kathalu/backlog.md` with no PR,
+tells the owner the three stories, the thread that links them and the
+estimated cost, and waits for a yes. Then it writes the three drafts and
+shows them; on the owner's approval it paints, records and times each
+story (saving each as it goes), builds the site, renders the one video
+with chapters and bridges, shows the YouTube dry run (title, description
+in Telugu and English with chapters, tags, cover) and uploads it private
+only on the owner's yes. One PR and one version for the set; merge and
+deploy as now. It fills in the set's PR and YouTube link in the backlog.
+
+### Phase C1: the set step (not started; do this before the next story)
+
+- `pnpm story set <set-id>`: reads `apps/kathalu/sets/<set-id>.json` (the
+  set's title and titleEn, the three story ids in order, and each bridge's
+  Telugu line and picture), renders each story's video, records the bridges
+  (Gemini speech, a few pence), and joins them: an opening title card, the
+  stories with their bridges, chapters, one end screen at the very end
+  (each story's own end screen left out), one `.srt` (the stories' own,
+  shifted to their place) and the set's cover, into `$KATHALU_WORK/sets/<set-id>/`.
+  The site's build ignores `sets/`.
+- `pnpm story youtube <set-id> --set`: the existing dry run and
+  confirm-code upload, for a set.
+- The `kathalu-story` skill learns "Make the next Kathalu set" and "Finish
+  the Kathalu set": three drafts planned together, shared sheets and
+  places, the cost up front, each story pushed as it is finished.
+  "Make the next Kathalu story" still makes a single story when the owner
+  wants one.
+- Proof: a set made locally from three existing Tenali stories (rayala-sabha,
+  dongala-thota, pilli-paalu) to check the joining, bridges and chapters,
+  shown to the owner, **never uploaded** (those stories stay as they are).
+  The first real set is the next one in the backlog.
 
 ## Later, not in this plan
 
@@ -453,9 +471,9 @@ the owner which one it is, builds it, then branches, opens a PR, waits for
 CI, squash merges and watches the deploy finish. It ends by giving the owner
 the URL to try.
 
-For a YouTube collection (several stories in one video), say instead
-"Make the next Kathalu collection", or name the stories; see "How to ask
-for one" under Collections above.
+From backlog #21 on, stories are made three at a time: say "Make the
+next Kathalu set" (or "Finish the Kathalu set" to carry one on); see
+"Story sets" above.
 
 ## Notes for the next phase
 
@@ -595,4 +613,4 @@ for one" under Collections above.
 | V2: small, local life, and the light | 2026-12-19 | #312 | 0.27.0 | https://kathalu.krishnabuilds.dev/chintachettu-deyyam/ |
 | V3: a beat and depth (kept for special stories) | 2026-12-19 | #313 | 0.28.0 | https://kathalu.krishnabuilds.dev/dongala-thota/ |
 | Livelier staging: most scenes move | 2026-12-19 | #314 | 0.28.1 | (staging rule for new stories) |
-| Plan: YouTube collections | 2026-12-20 | #326 | (none) | (no build) |
+| Plan: story sets, one YouTube video per three stories | 2026-12-20 | #326 | (none) | (no build) |
