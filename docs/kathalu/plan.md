@@ -595,4 +595,4 @@ for one" under Collections above.
 | V2: small, local life, and the light | 2026-12-19 | #312 | 0.27.0 | https://kathalu.krishnabuilds.dev/chintachettu-deyyam/ |
 | V3: a beat and depth (kept for special stories) | 2026-12-19 | #313 | 0.28.0 | https://kathalu.krishnabuilds.dev/dongala-thota/ |
 | Livelier staging: most scenes move | 2026-12-19 | #314 | 0.28.1 | (staging rule for new stories) |
-| Plan: YouTube collections | 2026-12-20 | (this PR) | (none) | (no build) |
+| Plan: YouTube collections | 2026-12-20 | #326 | (none) | (no build) |
