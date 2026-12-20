@@ -8,9 +8,17 @@
   },
   "voice": "Achernar",
   "stories": [
-    { "id": "naluguru-snehitulu" },
-    { "id": "kothi-mosali", "from": 2 },
-    { "id": "simham-pandithulu", "from": 2 }
+    {
+      "id": "naluguru-snehitulu"
+    },
+    {
+      "id": "kothi-mosali",
+      "from": 2
+    },
+    {
+      "id": "simham-pandithulu",
+      "from": 2
+    }
   ],
   "bridges": [
     {
@@ -24,5 +32,6 @@
       "img": "simham-pandithulu/s2.jpg"
     }
   ],
-  "cover": "kothi-mosali/s5.jpg"
+  "cover": "kothi-mosali/s5.jpg",
+  "coverEn": "right"
 }
