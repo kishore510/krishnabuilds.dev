@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.35.1 (2026-12-20): smoother joins between a set's stories
+
+- A set's bridges now go over a picture that matches their words. In Set A they had been spoken over the next tale's first painting while telling of the princes, so the tale seemed to start, jump back to the ashram, then start again; they now go over the ashram pictures (the princes after lunch, and at lamp-lighting). Each story is also cut just before its video shows the site's name, which had flashed up between stories.
+
 ## 0.35.0 (2026-12-20): Set A, Friends, Wits or Learning? (Panchatantra 6, 7 and 8)
 
 - The first story set: three linked Panchatantra tales told by Vishnusharma from morning to evening, while the three princes argue about what matters most. Each is its own page on the site and stands alone; YouTube gets one video of the three, స్నేహమా? తెలివా? చదువా? · Friends, Wits or Learning?, with narrated bridges and chapters.

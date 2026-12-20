@@ -68,7 +68,10 @@ describe("the set's video", () => {
 
   it("cuts a story to its scenes, to leave out each page's own frame", () => {
     const s = /** @type {import("../scripts/story.mjs").Story} */ (all.get("rayala-sabha"));
-    expect(storyRange(s, {})).toEqual({ start: 0, end: s.narration.seconds + 3 });
+    // Cut before the site's name, which the story's own video shows 1.5 s after its last caption.
+    const last = s.cues[s.cues.length - 1][1];
+    expect(storyRange(s, {}).end).toBeCloseTo(Math.min(s.narration.seconds + 3, last + 1.4), 2);
+    expect(storyRange(s, {}).end).toBeLessThan(last + 1.5);
     expect(storyRange(s, { from: 2, to: 9 })).toEqual({ start: s.scenes[1].t, end: s.scenes[9].t });
   });
 

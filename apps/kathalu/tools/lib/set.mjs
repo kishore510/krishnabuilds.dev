@@ -113,8 +113,11 @@ export function storyRange(story, s) {
   const from = s.from ?? 1;
   const to = s.to ?? n;
   const start = story.scenes[from - 1].t;
-  // The whole story's video runs 3 s past the narration (the site's name).
-  const end = to < n ? story.scenes[to].t : story.narration.seconds + 3;
+  // The whole story's video runs 3 s past the narration and shows the site's
+  // name from 1.5 s after the last caption (tools/lib/video.mjs); the set cuts
+  // just before that, so the name doesn't flash up between stories.
+  const last = story.cues?.length ? story.cues[story.cues.length - 1][1] : story.narration.seconds;
+  const end = to < n ? story.scenes[to].t : Math.min(story.narration.seconds + 3, Math.round((last + 1.4) * 100) / 100);
   return { start, end };
 }
 
