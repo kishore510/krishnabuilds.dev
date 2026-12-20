@@ -147,6 +147,26 @@ export function metadata(story, opts = {}) {
 }
 
 /**
+ * The stories' voice credits as one sentence: where each is the usual
+ * Gemini line, one narrator line and every other voice once; otherwise each
+ * different credit in turn.
+ * @param {string[]} list
+ */
+export function setCredits(list) {
+  const lines = [...new Set(list)];
+  const re = /^Told in Telugu by computer-made voices \(Google Gemini: “([^”]+)” tells the story(?:; (.+) speaks? for the people in it)?\)\.$/;
+  const parsed = lines.map((c) => re.exec(c));
+  if (lines.length < 2 || parsed.some((m) => !m)) return lines.join(" ");
+  const narrators = [...new Set(parsed.map((m) => m?.[1] ?? ""))];
+  const others = [...new Set(parsed.flatMap((m) => [...(m?.[2] ?? "").matchAll(/“([^”]+)”/g)].map((x) => x[1])))].filter((v) => !narrators.includes(v));
+  const q = (/** @type {string[]} */ vs) => vs.map((v) => `“${v}”`);
+  const join = (/** @type {string[]} */ vs) => (vs.length < 2 ? vs.join("") : `${vs.slice(0, -1).join(", ")} and ${vs.at(-1)}`);
+  const tell = `${join(q(narrators))} ${narrators.length > 1 ? "tell" : "tells"} the stories`;
+  const speak = others.length ? `; ${join(q(others))} ${others.length > 1 ? "speak" : "speaks"} for the people in them` : "";
+  return `Told in Telugu by computer-made voices (Google Gemini: ${tell}${speak}).`;
+}
+
+/**
  * A set's title, description and tags (docs/kathalu/plan.md, "Story sets"):
  * one video of three linked stories, with chapters so viewers can skip to
  * any of them. Telugu as well as English, as a single story's.
@@ -158,7 +178,7 @@ export function metadata(story, opts = {}) {
 export function setMetadata(set, stories, chapters, opts = {}) {
   const long = `${set.titleEn} (${set.title}) · Three Telugu stories for the whole family`;
   const title = clean(long.length <= 100 ? long : `${set.titleEn} (${set.title}) · Telugu stories`).slice(0, 100);
-  const credits = [...new Set(stories.map((s) => s.narration.credit))].join(" ");
+  const credits = setCredits(stories.map((s) => s.narration.credit));
   const description = clean(
     [
       `${set.title} · ${set.titleEn}`,
