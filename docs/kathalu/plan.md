@@ -328,7 +328,7 @@ in Telugu and English with chapters, tags, cover) and uploads it private
 only on the owner's yes. One PR and one version for the set; merge and
 deploy as now. It fills in the set's PR and YouTube link in the backlog.
 
-### Phase C1: the set step (not started; do this before the next story)
+### Phase C1: the set step (done)
 
 - `pnpm story set <set-id>`: reads `apps/kathalu/sets/<set-id>.json` (the
   set's title and titleEn, the three story ids in order, and each bridge's
@@ -477,7 +477,28 @@ next Kathalu set" (or "Finish the Kathalu set" to carry one on); see
 
 ## Notes for the next phase
 
-- **Next: the story backlog.** The visuals phases are done. New stories are
+- **Next: the first set.** Phase C1 is done: say "Make the next Kathalu
+  set" for Set A (#21–23) in `docs/kathalu/backlog.md`. Check the Gemini
+  credit first: C1's session found it used up (a 402, "prepayment credits
+  are depleted"), so the proof's bridges were left silent.
+- **From Phase C1** (0.34.0): `pnpm story set <set-id>` reads
+  `sets/<set-id>.json` (titles, `about`, three stories with optional
+  `from`/`to` scene cuts, two bridges, the cover), records each bridge
+  once (Gemini speech, `--check`/`--approve` for the owner's read), renders
+  each story's own wide video with `--no-intro --no-end-screen --name=set`
+  (a child run of `pnpm story video`, kept until its `story.json` is
+  newer), and joins: a 4½ s opening card with the veena, the stories with
+  their bridges, one end screen, each part faded in and out through
+  black, in one ffmpeg concat. Chapters start at each story's bridge (the
+  first at 0:00); the `.srt` is the stories' captions moved to their place
+  plus the bridges' lines. `pnpm story youtube <set-id> --set` is the dry
+  run and confirm-code upload, with `setMetadata()` in
+  `tools/lib/youtube.mjs`. A set with `proof: true` can't be uploaded;
+  `--quiet-bridges` lets a proof set be joined with no Gemini credit. The
+  pure parts are in `tools/lib/set.mjs`, tested in `test/set.test.js`.
+  The proof is `sets/proof-tenali.json` (Rayala Sabha, Dongala Thota,
+  Pilli Paalu), made locally and never uploaded.
+- **The story backlog.** The visuals phases are done. New stories are
   staged with V1 and V2 as a matter of course (crossfades, `cut: black`,
   camera moves on the words, moving areas and light, livelier rather than
   sparer, as the owner asked), and V3's beat and depth are kept for special
@@ -614,3 +635,4 @@ next Kathalu set" (or "Finish the Kathalu set" to carry one on); see
 | V3: a beat and depth (kept for special stories) | 2026-12-19 | #313 | 0.28.0 | https://kathalu.krishnabuilds.dev/dongala-thota/ |
 | Livelier staging: most scenes move | 2026-12-19 | #314 | 0.28.1 | (staging rule for new stories) |
 | Plan: story sets, one YouTube video per three stories | 2026-12-20 | #326 | (none) | (no build) |
+| C1: the set step | 2026-12-20 | PRNUM | 0.34.0 | (tools only) |

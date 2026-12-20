@@ -23,6 +23,7 @@ stories/<id>/narration.mp3  the whole story, one recording
 stories/<id>/draft.md       the draft it was made from (the pipeline's input; not read by the build)
 characters/<who>.jpg, .json kept character sheets and looks, for characters who come back
 series/<id>.json            a series: Telugu and English names and a one-line blurb
+sets/<set-id>.json          a set: three linked stories as one YouTube video (the video only; the site doesn't read it)
 src/page.html               the shell every page is rendered into
 src/player.js               the story player (inlined)
 src/motion.js               the camera, fades and lightning on the story's clock (inlined; the video tool runs it too)
@@ -41,7 +42,7 @@ scripts/site.mjs            the owner's settings: WhatsApp channel, contact (emp
 scripts/feed.mjs            the podcast feed, feed.xml; test/feed.test.js
 scripts/build.mjs           the build: story, home, All stories, theme, series, About and Privacy pages, card, preview (og.jpg) and lock-screen pictures, the feed and its cover, fonts, 404, sitemap, SEO tags
 public/                     favicon and og.jpg (the site's link preview; each story gets its own from s1.jpg)
-tools/story.mjs             the story pipeline (pnpm story …), not part of the build; tools/lib/ (video.mjs: the video's ffmpeg graph; overlay.mjs: the weather for the video; layers.mjs: a beat's picture and depth's layers from a Gemini repaint; animation.mjs: the optional animated cut; youtube.mjs: the upload, test/youtube.test.js), test/pipeline.test.js
+tools/story.mjs             the story pipeline (pnpm story …), not part of the build; tools/lib/ (video.mjs: the video's ffmpeg graph; overlay.mjs: the weather for the video; layers.mjs: a beat's picture and depth's layers from a Gemini repaint; animation.mjs: the optional animated cut; set.mjs: a set's timeline, chapters, captions and joins, test/set.test.js; youtube.mjs: the upload, test/youtube.test.js), test/pipeline.test.js
 ```
 
 ## How a story plays
@@ -64,7 +65,7 @@ tools/story.mjs             the story pipeline (pnpm story …), not part of the
 
 ## Making a story
 
-With the pipeline: `pnpm story new|check|approve|paint|keep|record|time|make|assemble|stage|video <id>` (`make` is paint, record and time in one go) and `youtube <id>` (shows what would go to YouTube, then uploads it private only with the confirm code the owner said yes to) (and, only when the owner asks, the costly `animate <id> --go --budget=<pounds>` for an animated YouTube cut: about £8.60 a story, never past the owner's budget), from a `draft.md` in a work folder outside the repo (`$KATHALU_WORK`, default `~/kathalu-work`). The steps, the draft format and what each one costs are in `docs/kathalu/making-a-story.md`; a session can be told "Make the next Kathalu story" (the `kathalu-story` skill), which takes the next row of `docs/kathalu/backlog.md`, one story per session. The rules that hold whatever the tools do:
+With the pipeline: `pnpm story new|check|approve|paint|keep|record|time|make|assemble|stage|video <id>` (`make` is paint, record and time in one go) and `set <set-id>` (three assembled stories joined into one YouTube video with bridges and chapters; `youtube <set-id> --set` uploads it) and `youtube <id>` (shows what would go to YouTube, then uploads it private only with the confirm code the owner said yes to) (and, only when the owner asks, the costly `animate <id> --go --budget=<pounds>` for an animated YouTube cut: about £8.60 a story, never past the owner's budget), from a `draft.md` in a work folder outside the repo (`$KATHALU_WORK`, default `~/kathalu-work`). The steps, the draft format and what each one costs are in `docs/kathalu/making-a-story.md`; a session can be told "Make the next Kathalu story" (the `kathalu-story` skill), which takes the next row of `docs/kathalu/backlog.md`, one story per session. The rules that hold whatever the tools do:
 
 - **The stories.** An original village tale, or a classic (Panchatantra, Tenali Ramakrishna) retold in our own words. Never copy a particular book's or magazine's text or pictures, never adapt a story still under copyright, and keep clear of the old magazines' names, look and signature series (see the plan's principle 3).
 - **The owner reads the Telugu** before it is recorded. `pnpm story approve` records their read against the exact words; run it only on their word. `record` and `assemble` refuse without it.

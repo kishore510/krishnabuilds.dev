@@ -1,0 +1,333 @@
+// @ts-check
+// A set: three linked stories as one YouTube video (docs/kathalu/plan.md,
+// "Story sets"). On the site nothing changes: each story keeps its own page.
+// The video is an opening card with the set's title and the veena, then each
+// story's own wide video (no opening, no end screen) with a short narrated
+// bridge before the second and the third, then the channel's end screen once,
+// at the very end. Chapters start at each story (a bridge belongs to the
+// story it leads into), and the captions are the stories' own, moved to
+// their place, with the bridges' lines added.
+//
+// A set is apps/kathalu/sets/<set-id>.json. This module only plans and
+// writes text (the timeline, chapters, captions and ffmpeg graphs);
+// tools/story.mjs records the bridges and runs ffmpeg.
+
+import { createHash } from "node:crypto";
+
+import { buildSrt, camExpr, END_SCREEN, FPS, INTRO } from "./video.mjs";
+
+/** @typedef {import("../../scripts/story.mjs").Story} Story */
+
+/**
+ * @typedef {{
+ *   id: string,
+ *   title: string,
+ *   titleEn: string,
+ *   about: { te: string, en: string },
+ *   kind?: string,
+ *   voice?: string,
+ *   proof?: boolean,
+ *   stories: { id: string, from?: number, to?: number }[],
+ *   bridges: { te: string, en: string, img: string }[],
+ *   open?: string,
+ *   cover: string,
+ *   coverEn?: number | "right",
+ * }} StorySet
+ */
+
+/** The narrator of the bridges, unless the set names another: the one the recent stories use. */
+export const SET_VOICE = "Achernar";
+
+/** The opening card: the set's title over a picture, with the channel's veena. */
+export const SET_OPEN = { seconds: 4.5 };
+
+/** A bridge: quiet before and after the line, over a picture from the next story. */
+export const BRIDGE = { lead: 0.8, tail: 1.2 };
+
+/** Every part fades in from black and out to black, so the joins are soft. */
+export const JOIN_FADE = 0.5;
+
+const SIZE = "1920x1080";
+
+/**
+ * What is wrong with a set, as sentences: empty when it can be made.
+ * @param {StorySet} set
+ * @param {Map<string, Story>} stories every story in the library, by id
+ * @param {(path: string) => boolean} exists whether a file under stories/ is there
+ */
+export function setProblems(set, stories, exists) {
+  const out = [];
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(set.id ?? "")) out.push("id: lowercase words joined by hyphens");
+  for (const k of /** @type {const} */ (["title", "titleEn"])) if (!set[k]?.trim()) out.push(`${k}: missing`);
+  if (!set.about?.te?.trim() || !set.about?.en?.trim()) out.push("about: a line in Telugu (te) and in English (en), for the description");
+  if (!Array.isArray(set.stories) || set.stories.length !== 3) out.push("stories: three, in the order they are told");
+  const ids = (set.stories ?? []).map((s) => s.id);
+  if (new Set(ids).size !== ids.length) out.push("stories: the same story twice");
+  for (const [i, s] of (set.stories ?? []).entries()) {
+    const story = stories.get(s.id);
+    if (!story) {
+      out.push(`stories[${i}]: no story ${s.id} in stories/`);
+      continue;
+    }
+    const n = story.scenes.length;
+    const from = s.from ?? 1;
+    const to = s.to ?? n;
+    if (!Number.isInteger(from) || !Number.isInteger(to) || from < 1 || to > n || from > to) out.push(`stories[${i}] (${s.id}): from and to are scene numbers, 1 to ${n}, from no later than to`);
+  }
+  if (!Array.isArray(set.bridges) || set.bridges.length !== Math.max(0, ids.length - 1)) out.push("bridges: one before each story but the first");
+  for (const [i, b] of (set.bridges ?? []).entries()) {
+    if (!b.te?.trim()) out.push(`bridges[${i}]: te, the Telugu line, is missing`);
+    if (!b.en?.trim()) out.push(`bridges[${i}]: en, the English, is missing`);
+    if (b.te && b.te.length > 400) out.push(`bridges[${i}]: one or two lines, not a scene (${b.te.length} characters)`);
+    if (!picture(b.img, exists)) out.push(`bridges[${i}]: img is <story>/<picture>, a picture in stories/ (${b.img})`);
+  }
+  if (set.open !== undefined && !picture(set.open, exists)) out.push(`open: no picture at stories/${set.open}`);
+  if (!picture(set.cover, exists)) out.push(`cover: no picture at stories/${set.cover}`);
+  if (set.coverEn !== undefined && set.coverEn !== "right" && !(Number.isInteger(set.coverEn) && set.coverEn >= 0 && set.coverEn <= 600)) out.push("coverEn: right, or the English band's top in cover pixels (0 to 600)");
+  return out;
+}
+
+/** @param {string | undefined} img @param {(path: string) => boolean} exists */
+function picture(img, exists) {
+  const m = /^([a-z0-9-]+)\/([\w-]+\.(?:jpg|png))$/.exec(img ?? "");
+  return !!m && exists(`${m[1]}/img/${m[2]}`);
+}
+
+/** A set's picture (story/picture.jpg) as a path under stories/. @param {string} img */
+export const picturePath = (img) => img.replace("/", "/img/");
+
+/**
+ * What kind of tales the set is, for the opening card and the cover.
+ * @param {StorySet} set @param {Story[]} stories @param {Map<string, { titleEn: string }>} series
+ */
+export function setKind(set, stories, series) {
+  if (set.kind) return set.kind;
+  const ids = new Set(stories.map((s) => s.series?.id ?? ""));
+  const one = ids.size === 1 ? series.get([...ids][0]) : undefined;
+  return one ? `Three ${one.titleEn} tales` : "Three Telugu village tales";
+}
+
+/** Where a story is cut for the set: from its scene `from` to the end of scene `to` (seconds in its own video). @param {Story} story @param {{ from?: number, to?: number }} s */
+export function storyRange(story, s) {
+  const n = story.scenes.length;
+  const from = s.from ?? 1;
+  const to = s.to ?? n;
+  const start = story.scenes[from - 1].t;
+  // The whole story's video runs 3 s past the narration (the site's name).
+  const end = to < n ? story.scenes[to].t : story.narration.seconds + 3;
+  return { start, end };
+}
+
+/**
+ * @typedef {{ kind: "open", at: number, seconds: number }
+ *   | { kind: "story", at: number, seconds: number, id: string, start: number, end: number }
+ *   | { kind: "bridge", at: number, seconds: number, n: number, speech: number }
+ *   | { kind: "end", at: number, seconds: number }} Part
+ */
+
+/**
+ * The set's timeline: every part in order, with where it starts in the
+ * joined video. Times are rounded to frames so the joins don't drift.
+ * @param {StorySet} set @param {Map<string, Story>} stories @param {number[]} speech each bridge's recording, in seconds
+ * @returns {Part[]}
+ */
+export function setParts(set, stories, speech) {
+  const frames = (/** @type {number} */ s) => Math.round(s * FPS) / FPS;
+  /** @type {Part[]} */
+  const parts = [];
+  let at = 0;
+  /** @param {Part} p */
+  const add = (p) => {
+    parts.push(p);
+    at = frames(at + p.seconds);
+  };
+  add({ kind: "open", at, seconds: SET_OPEN.seconds });
+  set.stories.forEach((s, i) => {
+    if (i > 0) {
+      const sp = speech[i - 1];
+      if (!(sp > 0)) throw new Error(`Bridge ${i} has no recording yet`);
+      add({ kind: "bridge", at, n: i, speech: sp, seconds: frames(BRIDGE.lead + sp + BRIDGE.tail) });
+    }
+    const story = /** @type {Story} */ (stories.get(s.id));
+    const { start, end } = storyRange(story, s);
+    add({ kind: "story", at, id: s.id, start, end, seconds: frames(end - start) });
+  });
+  add({ kind: "end", at, seconds: END_SCREEN.seconds });
+  return parts;
+}
+
+/** The joined video's length. @param {Part[]} parts */
+export const setSeconds = (parts) => {
+  const last = parts[parts.length - 1];
+  return Math.round((last.at + last.seconds) * 100) / 100;
+};
+
+/** A time as YouTube's chapters write it: 0:00, 4:05, 1:02:03. @param {number} t */
+export function chapterTime(t) {
+  const s = Math.floor(t);
+  const h = Math.floor(s / 3600);
+  const m = Math.floor(s / 60) % 60;
+  const ss = String(s % 60).padStart(2, "0");
+  return h ? `${h}:${String(m).padStart(2, "0")}:${ss}` : `${m}:${ss}`;
+}
+
+/**
+ * The chapters: one for each story, from the bridge that leads into it (the
+ * first from 0:00, with the opening). YouTube wants the first at 0:00, at
+ * least three, and each 10 seconds or more.
+ * @param {Part[]} parts @param {Map<string, Story>} stories
+ */
+export function chapters(parts, stories) {
+  /** @type {{ t: number, id: string, line: string }[]} */
+  const out = [];
+  parts.forEach((p, i) => {
+    if (p.kind !== "story") return;
+    const prev = parts[i - 1];
+    const t = out.length === 0 ? 0 : prev?.kind === "bridge" ? prev.at : p.at;
+    const s = /** @type {Story} */ (stories.get(p.id));
+    out.push({ t, id: p.id, line: `${chapterTime(t)} ${s.titleEn} · ${s.title}` });
+  });
+  return out;
+}
+
+/**
+ * The set's captions as SubRip: each story's own, moved to its place in the
+ * joined video, and each bridge's line while it is spoken.
+ * @param {Part[]} parts @param {StorySet} set @param {Map<string, Story>} stories
+ * @param {(story: Story) => (text: string) => string} latin English letters for a story's words
+ */
+export function setSrt(parts, set, stories, latin) {
+  /** @type {[number, number, string][]} */
+  const cues = [];
+  /** @type {string[]} */
+  const lat = [];
+  const r2 = (/** @type {number} */ x) => Math.round(x * 100) / 100;
+  for (const [i, p] of parts.entries()) {
+    if (p.kind === "story") {
+      const s = /** @type {Story} */ (stories.get(p.id));
+      const l = latin(s);
+      for (const c of s.cues) {
+        if (c[0] < p.start - 0.05 || c[0] >= p.end) continue;
+        cues.push([r2(p.at + c[0] - p.start), r2(p.at + Math.min(c[1], p.end) - p.start), c[2]]);
+        lat.push(l(c[2]));
+      }
+    }
+    if (p.kind === "bridge") {
+      const b = set.bridges[p.n - 1];
+      const next = parts[i + 1];
+      const l = latin(/** @type {Story} */ (stories.get(next?.kind === "story" ? next.id : "")));
+      cues.push([r2(p.at + BRIDGE.lead), r2(p.at + BRIDGE.lead + p.speech), b.te]);
+      lat.push(l(b.te));
+    }
+  }
+  return buildSrt(cues, lat);
+}
+
+/** Text safe inside an ASS event. @param {string} text */
+const assText = (text) => text.replace(/\\/g, "＼").replace(/[{}]/g, "").replace(/\n/g, " ");
+
+/**
+ * The opening card's words, as subtitles: the set's Telugu title large, the
+ * English title and what kind of tales under it, and the channel, as the
+ * single story's opening card has them.
+ * @param {{ title: string, titleEn: string, kind: string }} s
+ */
+export function openAss(s) {
+  const fad = "\\fad(600,700)";
+  const [a, b] = ["0:00:00.30", `0:00:0${(SET_OPEN.seconds - 0.1).toFixed(2)}`];
+  const ev = (/** @type {number} */ layer, /** @type {string} */ style, /** @type {string} */ text, start = a) => `Dialogue: ${layer},${start},${b},${style},,0,0,0,,${text}`;
+  return `${[
+    "[Script Info]",
+    "ScriptType: v4.00+",
+    "PlayResX: 1920",
+    "PlayResY: 1080",
+    "WrapStyle: 0",
+    "ScaledBorderAndShadow: yes",
+    "",
+    "[V4+ Styles]",
+    "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
+    `Style: Card,Noto Sans Telugu,${[...s.title].length > 18 ? 112 : 140},&H00E0F6FF,&H00FFFFFF,&H001A1F5B,&H64000000,-1,0,0,0,100,100,0,0,1,9,4,5,0,0,0,1`,
+    "Style: CardEn,Alegreya Sans,62,&H00E0F6FF,&H00FFFFFF,&H001A1F5B,&H64000000,-1,0,0,0,100,100,0,0,1,5,3,5,0,0,0,1",
+    "Style: Kind,Alegreya Sans,50,&H0080D8F3,&H00FFFFFF,&H001A1F5B,&H64000000,-1,0,0,0,100,100,0,0,1,4,2,5,0,0,0,1",
+    "Style: Channel,Noto Sans Telugu,60,&H00E0F6FF,&H00FFFFFF,&H001F2A8A,&H00000000,-1,0,0,0,100,100,0,0,3,14,0,2,0,0,48,1",
+    "",
+    "[Events]",
+    "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
+    ev(0, "Card", `{\\pos(960,330)\\p1\\bord0\\shad0\\1c&H000000&\\1a&HA0&\\blur40${fad}}m -820 -230 l 820 -230 l 820 230 l -820 230{\\p0}`),
+    ev(1, "Card", `{\\pos(960,250)${fad}}${assText(s.title)}`),
+    ev(1, "CardEn", `{\\pos(960,390)${fad}}${assText(s.titleEn)}`, "0:00:00.60"),
+    ev(1, "Kind", `{\\pos(960,470)${fad}}${assText(s.kind)}`, "0:00:00.90"),
+    ev(1, "Channel", `{${fad}}తెలుగు కథల మండపం  {\\fnAlegreya Sans\\fs54}·  Telugu Kathala Mandapam`),
+  ].join("\n")}\n`;
+}
+
+/** A path safe inside an ffmpeg filter option. @param {string} p */
+const esc = (p) => p.replace(/[\\':]/g, (c) => `\\${c}`);
+
+/**
+ * The opening card's ffmpeg graph: the picture (input 0) on a slow push in,
+ * the words, and the veena (input 1), all fading in from black.
+ * @param {string} ass @param {string} fonts
+ */
+export function openGraph(ass, fonts) {
+  const frames = Math.round(SET_OPEN.seconds * FPS);
+  const e = camExpr([1, 0, 0, 1.06, 0, -2], frames);
+  return [
+    `[0:v]scale=5504:3072,setsar=1,zoompan=z='${e.z}':x='${e.x}':y='${e.y}':d=${frames}:s=${SIZE}:fps=${FPS},ass='${esc(ass)}':fontsdir='${esc(fonts)}':shaping=complex,format=yuv420p,trim=duration=${SET_OPEN.seconds}[vout]`,
+    `[1:a]aresample=44100,volume=${INTRO.volume},apad,atrim=0:${SET_OPEN.seconds}[aout]`,
+  ].join(";\n");
+}
+
+/**
+ * A bridge's ffmpeg graph: the picture (input 0) on a slow push in, the
+ * narrated line (input 1) after a short quiet, then quiet to the end.
+ * @param {number} seconds the bridge's length
+ */
+export function bridgeGraph(seconds) {
+  const frames = Math.round(seconds * FPS);
+  const e = camExpr([1.02, 0, 0, 1.1, 0, 0], frames);
+  return [
+    `[0:v]scale=5504:3072,setsar=1,zoompan=z='${e.z}':x='${e.x}':y='${e.y}':d=${frames}:s=${SIZE}:fps=${FPS},format=yuv420p,trim=duration=${seconds}[vout]`,
+    `[1:a]aresample=44100,adelay=${Math.round(BRIDGE.lead * 1000)}:all=1,apad,atrim=0:${seconds}[aout]`,
+  ].join(";\n");
+}
+
+/**
+ * The join: every part (input i is parts[i], a story's already cut to its
+ * range with -ss and -t) made the same size, rate and sound, faded in from
+ * black and out to black, and joined end to end. The end screen fades in
+ * only, as the single story's does.
+ * @param {Part[]} parts
+ */
+export function joinGraph(parts) {
+  const FMT = "aformat=sample_rates=44100:channel_layouts=stereo";
+  const lines = parts.map((p, i) => {
+    const d = p.seconds;
+    const out = p.kind === "end" ? "" : `,fade=t=out:st=${(d - JOIN_FADE).toFixed(3)}:d=${JOIN_FADE}`;
+    const aout = p.kind === "end" ? "" : `,afade=t=out:st=${(d - JOIN_FADE).toFixed(3)}:d=${JOIN_FADE}`;
+    const fin = p.kind === "end" ? END_SCREEN.fadeIn : JOIN_FADE;
+    return [
+      `[${i}:v]scale=${SIZE.replace("x", ":")},setsar=1,fps=${FPS},format=yuv420p,trim=duration=${d},setpts=PTS-STARTPTS,fade=t=in:st=0:d=${fin}${out}[v${i}]`,
+      `[${i}:a]aresample=44100,${FMT},apad,atrim=0:${d},asetpts=PTS-STARTPTS,afade=t=in:st=0:d=${fin}${aout}[a${i}]`,
+    ].join(";\n");
+  });
+  const ins = parts.map((_, i) => `[v${i}][a${i}]`).join("");
+  return [...lines, `${ins}concat=n=${parts.length}:v=1:a=1[vout][aout]`].join(";\n");
+}
+
+/** What the owner read of a set: the bridges' Telugu and who reads them. @param {StorySet} set */
+export const bridgesHash = (set) =>
+  createHash("sha256")
+    .update(JSON.stringify([set.voice ?? SET_VOICE, set.bridges.map((b) => b.te)]))
+    .digest("hex")
+    .slice(0, 16);
+
+/**
+ * A set may go to YouTube unless it is a proof: a set made from stories
+ * already on the channel, to check the joining, never to upload.
+ * @param {StorySet} set
+ */
+export function uploadable(set) {
+  if (set.proof) throw new Error(`${set.id} is a proof set (proof: true): it is never uploaded. Its stories are already on the channel.`);
+  return true;
+}
