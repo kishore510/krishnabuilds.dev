@@ -354,13 +354,15 @@ describe("motion: the fades and the camera (src/motion.js)", () => {
     expect(buildAss(s, "short")).toMatch(/,Title,/);
   });
 
-  it("adds the channel's end screen after the story, with silent sound under it", () => {
+  it("adds the channel's end screen after the story, with its own sound under it", () => {
     const scenes = [{ t: 0, cam: [1, 0, 0, 1, 0, 0] }];
     const g = filterGraph({ scenes, end: 30, ass: "/w/x.ass", fonts: "/w/f/", endScreen: 2 }, "wide");
     expect(g).toMatch(/trim=duration=30\[story\]/);
     expect(g).toMatch(new RegExp(`\\[2:v\\]scale=1920:1080[^;]*trim=duration=${END_SCREEN.seconds}[^;]*fade=t=in`));
     expect(g).toMatch(/\[story\]\[card\]concat=n=2:v=1:a=0\[vout\]/);
-    expect(g).toMatch(new RegExp(`atrim=0:${30 + END_SCREEN.seconds}\\[aout\\]`));
+    expect(g).toMatch(/atrim=0:30,aformat=[^;]*\[told\]/);
+    expect(g).toMatch(new RegExp(`\\[2:a\\][^;]*atrim=0:${END_SCREEN.seconds}[^;]*afade=t=in[^;]*\\[outro\\]`));
+    expect(g).toMatch(new RegExp(`\\[told\\]\\[outro\\]concat=n=2:v=0:a=1,atrim=0:${30 + END_SCREEN.seconds}\\[aout\\]`));
     expect(END_SCREEN.seconds).toBeGreaterThanOrEqual(5);
     // Without it, nothing changes.
     expect(filterGraph({ scenes, end: 30, ass: "/w/x.ass", fonts: "/w/f/" }, "wide")).not.toMatch(/\[card\]/);

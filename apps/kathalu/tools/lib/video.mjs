@@ -30,8 +30,9 @@ const GOLD = "0xf3b52f";
 export const SITE = "kathalu.krishnabuilds.dev";
 
 /**
- * The channel's end screen (the owner's, 2026-12-19): a still card after the
- * story on the wide cut, with a frame for "Next story" and a circle for
+ * The channel's end screen (the owner's, 2026-12-19): a card after the
+ * story on the wide cut (made by tools/assets/end-screen.mjs: since
+ * 2026-12-20 its oil lamps flicker and a soft veena outro plays under it), with a frame for "Next story" and a circle for
  * "Subscribe" that the owner fills in YouTube Studio's end screen editor.
  * YouTube shows end screen elements over the last 5 to 20 seconds of a
  * video, so it lasts long enough for them. Not on the Short: Shorts have
@@ -46,7 +47,7 @@ export const SITE = "kathalu.krishnabuilds.dev";
  */
 export const INTRO = { file: "tools/assets/veena.mp3", seconds: 2, volume: 0.55, fadeIn: 0.5 };
 
-export const END_SCREEN = { file: "tools/assets/end-screen.jpg", seconds: 7, fadeIn: 0.6 };
+export const END_SCREEN = { file: "tools/assets/end-screen.mp4", seconds: 7, fadeIn: 0.6 };
 
 /**
  * The camera of one scene as zoompan expressions, to match the player
@@ -223,8 +224,9 @@ export function videoPictures(scenes) {
  * fades in from black, as on the page. A depth scene's front moves on the
  * deeper camera over its back; a beat's picture fades in (or out) over the
  * scene on its line. With `endScreen` (the input number of END_SCREEN's
- * picture, looped), the card follows the story for END_SCREEN.seconds,
- * fading in from black, and the sound runs on silent under it.
+ * video: the card with its lamps flickering, and the veena outro), the card
+ * follows the story for END_SCREEN.seconds, fading in from black, with its
+ * own sound.
  * With `intro` (the input number of INTRO's sound), the first picture
  * holds still for INTRO.seconds at the start, fading in from black, the
  * weather and the narration come that much later, and the veena plays
@@ -304,9 +306,17 @@ export function filterGraph(s, cut) {
     : [];
   const fade = s.fadeAt !== undefined ? `,afade=t=out:st=${s.fadeAt}:d=1.2` : "";
   const total = s.end + lead + (card ? END_SCREEN.seconds : 0);
+  // The story's sound runs to the end of the story; the end screen brings
+  // its own (the veena outro), faded in with the card.
+  const storyEnd = s.end + lead;
+  const out = card ? "told" : "aout";
+  const until = card ? storyEnd : total;
+  // Both halves the same before they are joined.
+  const FMT = ",aformat=sample_rates=44100:channel_layouts=stereo";
   const audio = lead
-    ? [`[${n}:a]adelay=${lead * 1000}:all=1,apad${fade}[story_a]`, `[${s.intro}:a]volume=${INTRO.volume},apad[veena]`, `[veena][story_a]amix=inputs=2:normalize=0:duration=first,atrim=0:${total}[aout]`]
-    : [`[${n}:a]apad${fade},atrim=0:${total}[aout]`];
+    ? [`[${n}:a]adelay=${lead * 1000}:all=1,apad${fade}[story_a]`, `[${s.intro}:a]volume=${INTRO.volume},apad[veena]`, `[veena][story_a]amix=inputs=2:normalize=0:duration=first,atrim=0:${until}${card ? FMT : ""}[${out}]`]
+    : [`[${n}:a]apad${fade},atrim=0:${until}${card ? FMT : ""}[${out}]`];
+  if (card) audio.push(`[${s.endScreen}:a]aresample=44100,apad,atrim=0:${END_SCREEN.seconds},asetpts=PTS-STARTPTS,afade=t=in:st=0:d=${END_SCREEN.fadeIn}${FMT}[outro]`, `[told][outro]concat=n=2:v=0:a=1,atrim=0:${total}[aout]`);
   return [...parts, ...joins, ...opening, ...weather, video, ...end, ...audio].join(";\n");
 }
 

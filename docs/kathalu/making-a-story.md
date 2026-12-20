@@ -334,7 +334,12 @@ channel's name on a red tag); the narration, the weather and the captions
 none, since viewers swipe in the first second. **It
 ends with the channel's end screen** (`tools/assets/end-screen.jpg`, the
 owner's card, 2026-12-19): 7 seconds after the story, faded in from black,
-with a frame for "Next story" and a circle for "Subscribe". YouTube's end
+with a frame for "Next story" and a circle for "Subscribe". Since
+2026-12-20 (the owner's call) its six oil lamps flicker and a soft veena
+outro plays under it, quieter than the opening: `tools/assets/end-screen.mp4`,
+made once by `node tools/assets/end-screen.mjs` (the site's own flames from
+`src/life.js`, made livelier with `amp`, and the outro from `veena.py`) and
+used as it is by every video. The frame and the circle stay still. YouTube's end
 screen elements can't be set through the API, so the owner adds them in
 YouTube Studio (Editor, End screen) and places them over the frame and the
 circle; "Import from video" copies the layout from the last one. The Short has

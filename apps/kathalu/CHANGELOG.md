@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.32.1 (2026-12-20): a lamp-lit end screen with a soft veena
+
+- The 7-second end screen after every whole-story YouTube video is no longer silent and still: its six oil lamps flicker and glow, and a slow, soft veena phrase (Pa, Ga, Ri, Sa in Mohanam, then the high Sa) plays under it over a low drone, quieter than the opening veena, fading out by the end. The "Next story" frame and the "Subscribe" circle stay still, so YouTube's end screen elements still sit on them. Only videos rendered from now on change; the website is unchanged.
+
 ## 0.32.0 (2026-12-20): the nineteenth story, Tenali 4, and no more stray kite and bird
 
 - Kaapalavaadi Vaata (The Guard's Share), Tenali Ramakrishna part 4: Bheemanna, the greedy new guard at the palace gate, takes something from everyone who passes and turns away old Somayya Tata, who brings the first mangoes of his tree to the king every year. Ramakrishna carries the basket in himself, agreeing to give the guard half of whatever reward he gets, and when the king tells him to name it he asks for a hundred lashes, and for Bheemanna's fifty to be given first. Bheemanna falls at the king's feet before a single lash lands; he must give back all he took and sweep the stables for a month, and Ramakrishna gives the king's gold to the old farmer. Eight painted scenes and a 3¼-minute narration in Telugu: Achernar tells it, with voices for Tenali, the king, Tathacharya, the guard and the farmer. Staged with moving leaves in the mango and banyan trees and the camera on the key lines; in the last court scene the king's face is stern until he can't help laughing (a beat).
