@@ -27,6 +27,7 @@ style: stories/gowri-hotel/img/s6.jpg
 ## Spellings
 
 - విష్ణుశర్మ: Vishnusharma
+- కోతి: Kothi
 
 ## Voices
 
