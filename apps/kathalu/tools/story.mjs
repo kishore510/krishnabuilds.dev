@@ -562,7 +562,7 @@ async function makeCover(story, dir, out, n) {
 
 /**
  * A cover from any painting and its words (a story's, or a set's).
- * @param {{ title: string, titleEn: string, kind: string, enY?: number | "right" }} words @param {string} painting @param {string} dir @param {string} out
+ * @param {{ title: string, titleEn: string, kind: string, enY?: number | "right" | "left" }} words @param {string} painting @param {string} dir @param {string} out
  */
 async function drawCover(words, painting, dir, out) {
   const fonts = copyFonts(dir);
@@ -1171,6 +1171,11 @@ async function cmdSet() {
   if (rest.includes("--approve")) {
     writeFileSync(`${dir}approved.json`, `${JSON.stringify({ hash: bridgesHash(set), at: new Date().toISOString() }, null, 2)}\n`);
     return say(`Recorded: the owner has read the bridges of ${id}. A change to them will need a new read.`);
+  }
+  // --cover: only the cover again (free), after a change to cover or coverEn.
+  if (rest.includes("--cover")) {
+    await drawCover({ title: set.title, titleEn: set.titleEn, kind, enY: set.coverEn }, `${APP_DIR}stories/${picturePath(set.cover)}`, dir, `${dir}thumbnail.jpg`);
+    return say(`Cover: ${dir}thumbnail.jpg`);
   }
   // A proof set is never uploaded (uploadable() refuses it), so its bridges
   // may be recorded unread; a real set's wait for the owner's read.

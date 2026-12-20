@@ -65,7 +65,7 @@ direction: A line for the storyteller about this story's moods (repeat for more)
 style: stories/…/img/s1.jpg     optional: the picture whose look to paint in
 youtube: https://youtu.be/…     optional, once it is up
 cover: 8                        optional: the scene whose picture stands for the story
-coverEn: 400                    optional: move the YouTube cover's English line down (200-560 of 720) onto a dark band, into a quiet part of a busy picture, or `right` for the top right corner
+coverEn: 400                    optional: move the YouTube cover's English line down (200-560 of 720) onto a dark band, into a quiet part of a busy picture, `right` for the top right corner, or `left` for the middle of the left edge
 
 ## Characters
 - veerayya: Who they are and how they look, every time: age, build, face, hair, clothes, colours.
