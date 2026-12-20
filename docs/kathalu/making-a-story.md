@@ -426,6 +426,76 @@ removes it (50 units; the token's `youtube.force-ssl` scope allows it).
 Nothing in the tool deletes a story's video. Custom thumbnails need a phone-verified
 channel; if one is refused, the upload still stands.
 
+## Story sets: three stories, one YouTube video
+
+From backlog #21 on, stories are made three at a time and go to YouTube as
+one video (see "Story sets" in `docs/kathalu/plan.md`). Each story is made
+as above, with its own draft, page and `story.json`; the set only adds the
+video. A set is `apps/kathalu/sets/<set-id>.json`:
+
+```json
+{
+  "id": "tenali-dasara",
+  "title": "తెనాలి రామకృష్ణ: ఒక దసరా",
+  "titleEn": "Tenali Ramakrishna: One Dasara at Vijayanagara",
+  "about": { "te": "…one or two lines…", "en": "…the same in English…" },
+  "voice": "Achernar",
+  "stories": [{ "id": "first" }, { "id": "second" }, { "id": "third", "from": 2, "to": 7 }],
+  "bridges": [
+    { "te": "…", "en": "…", "img": "second/s1.jpg" },
+    { "te": "…", "en": "…", "img": "third/s2.jpg" }
+  ],
+  "cover": "second/s4.jpg"
+}
+```
+
+- `stories`: the three, in the order they are told. `from` and `to` (scene
+  numbers) cut a story for the video only, to leave out a page's own
+  opening and closing (the Panchatantra ashram frame, which the set's
+  video shows once); its page keeps every scene.
+- `bridges`: one before the second story and one before the third: one or
+  two lines of Telugu (and the English, for the read-through), spoken by
+  `voice` (Achernar unless named) over a picture from the next story
+  (`<story>/<picture>`), with a slow push in. The video only: the pages
+  don't have them, so each still stands alone.
+- `open` (optional): the opening card's picture, else the first story's
+  first. `cover`: the YouTube thumbnail's picture; `coverEn` as in a draft.
+  `kind` (optional) for the card and cover: by default "Three Tenali
+  Ramakrishna tales" (the series), else "Three Telugu village tales".
+- `proof: true` marks a set made only to check the tool from stories
+  already on the channel: it can't be uploaded.
+
+The steps, once the three stories are assembled:
+
+1. `pnpm story set <set-id> --check` prints the bridges in Telugu, English
+   letters and English. The owner reads them like a story's Telugu; on
+   their word, `pnpm story set <set-id> --approve`. A change to a bridge's
+   Telugu or the voice needs a new read.
+2. `pnpm story set <set-id>` (run it in the background; about 15 minutes
+   for three 3–4 minute stories): records each bridge (one Gemini speech
+   request, about 2p; recorded again only if its words or the voice
+   change, or with `--again`), renders each story's own video with no
+   opening and no end screen (`<id>-set.mp4` in its work folder, the
+   weather drawn as for a single story; rendered again only when its
+   `story.json` is newer), then joins them: a 4½-second opening card (the
+   set's title over a picture, with the veena), the first story, a bridge,
+   the second, a bridge, the third, and the channel's end screen once, at
+   the very end. Every part fades in from black and out to black. Into
+   `$KATHALU_WORK/sets/<set-id>/`: `<set-id>.mp4`, `<set-id>.srt` (each
+   story's captions moved to its place, and the bridges' lines),
+   `chapters.txt` (a chapter per story, from the bridge that leads into it;
+   the first at 0:00), `thumbnail.jpg` and `parts.json` (the timeline).
+3. `pnpm story youtube <set-id> --set`: the dry run, as for a story: the
+   title ("… · Three Telugu stories for the whole family"), a description
+   in Telugu and English with the chapters and each story's summary, moral
+   and page, tags from all three, the cover and a confirm code.
+   `--picture=<file>` for the owner's own thumbnail. On the owner's yes,
+   `--confirm=<code>`. The set's stories are not also uploaded one by one.
+
+The planning (the timeline, chapters, captions and ffmpeg graphs) is
+`tools/lib/set.mjs`, tested in `test/set.test.js`; the set's metadata is
+`setMetadata()` in `tools/lib/youtube.mjs`.
+
 ## The animated video (optional)
 
 For a story the owner wants on YouTube with moving pictures, in place of

@@ -1,6 +1,6 @@
 ---
 name: kathalu-story
-description: Make a new Kathalu story (apps/kathalu), or remake an existing one, with the story pipeline in apps/kathalu/tools. Use when asked to make, write or add a Kathalu story ("Make the next Kathalu story" takes the next row of docs/kathalu/backlog.md), or to repaint, re-record or retime one.
+description: Make a new Kathalu story (apps/kathalu), or a set of three linked stories as one YouTube video, or remake an existing one, with the story pipeline in apps/kathalu/tools. Use when asked to make, write or add a Kathalu story or set ("Make the next Kathalu set" takes the next set in docs/kathalu/backlog.md, "Finish the Kathalu set" carries one on from its branch, "Make the next Kathalu story" makes a single story), or to repaint, re-record or retime one.
 ---
 
 # Make a Kathalu story
@@ -10,9 +10,11 @@ Read `docs/kathalu/making-a-story.md` (the steps and the draft format) and
 do, it allows no new stories: say so and stop, unless the owner says
 otherwise in this session. Remaking an existing story is fine.
 
-**One story per session.** "Make the next Kathalu story" means the first row
-of `docs/kathalu/backlog.md` with no PR: its shelf, idea, length and scene
-count. Keep to its budget rules (about £1 a story at most) and keep the
+**From backlog #21 on, one set of three per session** ("Make the next
+Kathalu set": see "Sets" at the end of this skill, which changes some of
+the steps below). "Make the next Kathalu story" still makes one story, when
+the owner asks for one: the first backlog row with no PR: its shelf, idea,
+length and scene count. Keep to its budget rules (about £1 a story at most) and keep the
 session short: few turns, no long explorations. Start the next story in a
 new session.
 
@@ -199,4 +201,55 @@ What we learned making it (2026-12-17):
 - To prove the path again, `pnpm story youtube test-clip --go` uploads a
   5-second private card (about 2,052 units); `test-clip --delete` removes
   it (50 units). Nothing here deletes a story's video.
+
+## Sets: three linked stories, one YouTube video
+
+"Make the next Kathalu set" takes the first set in `docs/kathalu/backlog.md`
+with no PR; "Finish the Kathalu set" carries on a set whose branch already
+has some of its stories (fetch the branch, see which `stories/<id>/` are
+in, and carry on from the first that isn't). Read "Story sets" in
+`docs/kathalu/plan.md` and in `docs/kathalu/making-a-story.md`. The steps
+above hold for each story, with these changes:
+
+1. **Up front, before writing**: tell the owner the three stories, the
+   thread that links them, the shared places and characters, and the cost
+   by story (images at about 5p, speech requests at about 2p, plus 2p a
+   bridge): about £1.40 to £2 a set. Ask them to check their Gemini credit
+   covers about **£2.50** with a margin, and wait for their yes.
+2. **Write all three drafts before painting anything**, planned together:
+   one place and stretch of time, kept characters across the three, one
+   thread that pays off in the third. Each story still stands alone on
+   its page: no "as you heard last time". Write `sets/<set-id>.json` too
+   (the set's titles, `about`, the three ids, the two bridges and the
+   cover). For Panchatantra, each page keeps its own short ashram open and
+   close, and the set uses `from`/`to` to show the frame once.
+3. **The owner reads all three drafts and the bridges** (`pnpm story check
+   <id>` for each, `pnpm story set <set-id> --check`). Approve each only on
+   their word (`pnpm story approve <id>`, `pnpm story set <set-id>
+   --approve`).
+4. **Paint shared things once**: a new character's sheet is painted in the
+   first story that has them and kept (`pnpm story keep`) before the next
+   story is made, so the others name them with no look; a place in more
+   than one story is painted once and copied to the other story's work
+   folder as `paint/s<n>.jpg` before its `make`. Aim at about 7 new scenes
+   a story.
+5. **Save each story as soon as it is assembled**: commit its
+   `stories/<id>/` and push to the set's branch, before starting the next,
+   so nothing paid for is lost if the session or the credit ends.
+6. **One video**: once all three are assembled and built, `pnpm story set
+   <set-id>` (in the background, about 15 minutes) records the bridges and
+   joins everything. Look at frames around each join (the opening, each
+   bridge, the end screen) and send the owner the video's chapters and the
+   cover; offer the MP4 if they want to watch it.
+7. **YouTube, one upload for the set**: `pnpm story youtube <set-id> --set`
+   is the dry run; upload with `--confirm=<code>` only on the owner's yes,
+   as in step 6 above. The set's stories are not uploaded one by one.
+8. **One PR and one version for the set**: a minor version, one CHANGELOG
+   entry naming the three stories, the three backlog rows' stories and the
+   set's PR and YouTube link in the backlog's set table.
+
+A proof set (`"proof": true`, such as `sets/proof-tenali.json`) is for
+checking the tool with stories already on the channel: `pnpm story youtube`
+refuses it. With no Gemini credit, `pnpm story set <proof> --quiet-bridges`
+joins it with silent bridges.
 

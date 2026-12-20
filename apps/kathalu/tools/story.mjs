@@ -21,6 +21,11 @@
 //   pnpm story youtube <id> --confirm=<code>   upload it (private), on the owner's word
 //   pnpm story youtube <id> --update   new title, description and tags for an uploaded story (then --confirm=<code>)
 //   pnpm story youtube <id> --thumbnail   a new cover for an uploaded story, from its cover scene (then --confirm=<code>)
+//   pnpm story set <set-id>          a set of three stories as one YouTube video (sets/<set-id>.json):
+//                                    the bridges recorded, each story rendered, all joined, with chapters
+//                                    (--quiet-bridges, a proof set only: silent bridges, no Gemini credit)
+//   pnpm story set <set-id> --check  the bridges' Telugu for the owner's read (--approve on their word)
+//   pnpm story youtube <set-id> --set   what would go to YouTube for a set, and its confirm code
 //   pnpm story youtube check         the YouTube token works, and which channel it uploads to
 //   pnpm story youtube test-clip --go          a 5-second private test upload (--delete removes it)
 //
@@ -29,6 +34,7 @@
 // See docs/kathalu/making-a-story.md.
 
 import { execFileSync, spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, statSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { setTimeout as sleep } from "node:timers/promises";
@@ -45,7 +51,8 @@ import { capPieces, compareCues, piecesFromSilences, sentences, timeStory, unLat
 import { buildAss, buildCoverAss, buildSrt, coverGraph, coverLayout, coverOverlaySvg, END_SCREEN, filterGraph, INTRO, sceneFrames, shortCut, videoPictures } from "./lib/video.mjs";
 import { overlayKey, renderOverlay } from "./lib/overlay.mjs";
 import { beatPicture, depthLayers } from "./lib/layers.mjs";
-import { accessToken, confirmCode, deleteVideo, insertCaptions, metadata, myChannel, privacyFor, QUOTA, setThumbnail, updateSnippet, uploadVideo, videoStatus } from "./lib/youtube.mjs";
+import { accessToken, confirmCode, deleteVideo, insertCaptions, metadata, myChannel, privacyFor, QUOTA, setMetadata, setThumbnail, updateSnippet, uploadVideo, videoStatus } from "./lib/youtube.mjs";
+import { bridgeGraph, bridgesHash, chapters, joinGraph, openAss, openGraph, picturePath, SET_OPEN, SET_VOICE, setKind, setParts, setProblems, setSeconds, setSrt, uploadable } from "./lib/set.mjs";
 
 const require = createRequire(import.meta.url);
 const WORK = `${process.env.KATHALU_WORK ?? `${homedir()}/kathalu-work`}/`;
@@ -549,13 +556,21 @@ function coverKind(story) {
  * @param {Story} story @param {string} dir @param {string} out @param {number} n
  */
 async function makeCover(story, dir, out, n) {
+  const words = { title: story.title, titleEn: story.titleEn, kind: coverKind(story), enY: story.coverEn };
+  await drawCover(words, `${storyDir(story.id)}img/${story.scenes[n - 1].img}`, dir, out);
+}
+
+/**
+ * A cover from any painting and its words (a story's, or a set's).
+ * @param {{ title: string, titleEn: string, kind: string, enY?: number | "right" }} words @param {string} painting @param {string} dir @param {string} out
+ */
+async function drawCover(words, painting, dir, out) {
   const fonts = copyFonts(dir);
   const ass = `${dir}cover.ass`;
-  const words = { title: story.title, titleEn: story.titleEn, kind: coverKind(story), enY: story.coverEn };
   writeFileSync(ass, buildCoverAss(words));
   const shapes = `${dir}cover-shapes.png`;
   await sharp(Buffer.from(coverOverlaySvg(coverLayout(words).band))).png().toFile(shapes);
-  ffmpeg(["-i", `${storyDir(story.id)}img/${story.scenes[n - 1].img}`, "-i", shapes, "-filter_complex", coverGraph(ass, fonts), "-map", "[vout]", "-frames:v", "1", "-q:v", "3", out]);
+  ffmpeg(["-i", painting, "-i", shapes, "-filter_complex", coverGraph(ass, fonts), "-map", "[vout]", "-frames:v", "1", "-q:v", "3", out]);
 }
 
 async function cmdVideo() {
@@ -571,7 +586,9 @@ async function cmdVideo() {
   // The whole-story video opens with the channel's veena and title card
   // (--no-intro leaves it off); its captions come that much later too.
   const intro = !animated && !rest.includes("--no-intro") ? INTRO.seconds : 0;
-  writeFileSync(`${dir}${id}.srt`, buildSrt(story.cues, story.cues.map((c) => lat(c[2])), intro));
+  // --name=<n> writes <id>-<n>.mp4 and .srt beside the usual ones (a set's parts: --name=set).
+  const name = `${id}${flag("name") ? `-${flag("name")}` : ""}`;
+  writeFileSync(`${dir}${name}.srt`, buildSrt(story.cues, story.cues.map((c) => lat(c[2])), intro));
   if (animated) return videoAnimated(story, lat, dir, fonts, captions);
   const asked = rest.filter((a) => !a.startsWith("--"));
   const cuts = asked.length ? asked : ["wide", "short"];
@@ -606,7 +623,7 @@ async function cmdVideo() {
     const cardInput = scenes.length + 1 + (weather ? 1 : 0) + pics.layers.length;
     const veenaInput = cardInput + (card ? 1 : 0);
     writeFileSync(graph, filterGraph({ scenes, end, ass, fonts, overlay: !!weather, ...(short ? { fadeAt: stop } : {}), ...(card ? { endScreen: cardInput } : {}), ...(lead ? { intro: veenaInput } : {}) }, cut));
-    const out = `${dir}${id}${short ? "-short" : ""}.mp4`;
+    const out = `${dir}${name}${short ? "-short" : ""}.mp4`;
     const length = end + lead + (card ? END_SCREEN.seconds : 0);
     say(`Rendering ${out} (${length.toFixed(0)} s${lead ? `, with the ${lead} s opening` : ""}${card ? `, with the ${END_SCREEN.seconds} s end screen` : ""})…`);
     const inputs = pics.main.flatMap((f) => ["-i", `${storyDir(id)}img/${f}`]);
@@ -979,6 +996,7 @@ async function youtubeThumbnail(story, dir, record) {
 async function cmdYoutube() {
   if (id === "check") return youtubeCheck();
   if (id === "test-clip") return youtubeTestClip();
+  if (rest.includes("--set")) return youtubeSet();
   const story = /** @type {Story} */ (readJson(`${storyDir(id)}story.json`));
   const dir = `${work(id)}youtube/`;
   mkdirSync(dir, { recursive: true });
@@ -1023,8 +1041,218 @@ async function cmdYoutube() {
   say(`\nWhile it is private, leave youtube: out of the draft; add ${link} and assemble again once it is public.`);
 }
 
+// --- Sets: three stories, one YouTube video ----------------------------------
+
+/** @typedef {import("./lib/set.mjs").StorySet} StorySet */
+
+const setWork = (/** @type {string} */ sid) => `${WORK}sets/${sid}/`;
+
+/** A set, its stories and the library's series, checked. @param {string} sid */
+function loadSet(sid) {
+  const path = `${APP_DIR}sets/${sid}.json`;
+  if (!existsSync(path)) throw new Error(`No set at sets/${sid}.json (see "Story sets" in docs/kathalu/making-a-story.md)`);
+  /** @type {StorySet} */
+  const set = readJson(path);
+  const all = new Map(loadStories().map((s) => [s.story.id, s.story]));
+  const found = setProblems(set, all, (p) => existsSync(`${APP_DIR}stories/${p}`));
+  if (set.id !== sid) found.unshift(`id "${set.id}" should match the file name`);
+  if (found.length) throw new Error(`sets/${sid}.json:\n${found.join("\n")}`);
+  const stories = new Map(set.stories.map((s) => [s.id, /** @type {Story} */ (all.get(s.id))]));
+  const kind = setKind(set, [...stories.values()], loadSeries());
+  return { set, stories, kind };
+}
+
+/** The bridges for the owner's read: Telugu, English letters, English. @param {StorySet} set @param {Map<string, Story>} stories */
+function bridgesReadThrough(set, stories) {
+  const out = [`${set.title} · ${set.titleEn}`, "", `About: ${set.about.te}`, `       ${set.about.en}`, ""];
+  set.bridges.forEach((b, i) => {
+    const lat = latinFor(/** @type {Story} */ (stories.get(set.stories[i + 1].id)));
+    out.push(`Bridge ${i + 1}, into ${set.stories[i + 1].id} (over ${b.img}, read by ${set.voice ?? SET_VOICE})`, `  ${b.te}`, `  ${lat(b.te)}`, `  ${b.en}`, "");
+  });
+  return out.join("\n");
+}
+
+/** Whether the owner has read these bridges, word for word. @param {StorySet} set */
+function bridgesApproved(set) {
+  const path = `${setWork(set.id)}approved.json`;
+  return existsSync(path) && readJson(path).hash === bridgesHash(set);
+}
+
+/**
+ * Each bridge recorded once (a Gemini speech request, about 2p), and again
+ * only when its words or the voice change. Returns their lengths.
+ * @param {StorySet} set
+ */
+async function recordBridges(set) {
+  const dir = setWork(set.id);
+  const voice = set.voice ?? SET_VOICE;
+  /** @type {number[]} */
+  const lengths = [];
+  for (const [i, b] of set.bridges.entries()) {
+    const wav = `${dir}bridge-${i + 1}.wav`;
+    const note = `${dir}bridge-${i + 1}.json`;
+    const want = createHash("sha256").update(`${voice} ${b.te}`).digest("hex").slice(0, 16);
+    if (existsSync(wav) && existsSync(note) && readJson(note).hash === want && !rest.includes("--again")) {
+      say(`Bridge ${i + 1}: already recorded (${wav})`);
+    } else if (set.proof && rest.includes("--quiet-bridges")) {
+      // A proof set only, with no Gemini credit to spend: quiet of about the
+      // line's length, so the joining can be checked. No note is written, so
+      // the next run without the flag records the real line.
+      const secs = Math.max(3, Math.round(b.te.length * 0.075 * 10) / 10);
+      say(`Bridge ${i + 1}: ${secs} s of quiet in place of the line (--quiet-bridges; nothing paid for)`);
+      ffmpeg(["-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono", "-t", String(secs), `${dir}bridge-${i + 1}-trim.wav`]);
+      lengths.push(secs);
+      continue;
+    } else {
+      say(`Bridge ${i + 1} (${TTS_MODEL}, ${voice}, about 2p)…`);
+      keepOld(wav);
+      writeFileSync(wav, await speak([DIRECTION, "This is a short link between two stories. Say only these words.", "", b.te].join("\n"), voice));
+      writeFileSync(note, `${JSON.stringify({ hash: want, te: b.te, voice, at: new Date().toISOString() }, null, 2)}\n`);
+    }
+    // The take's own quiet at either end is trimmed, so the bridge's lead and tail are what they say.
+    const trimmed = `${dir}bridge-${i + 1}-trim.wav`;
+    ffmpeg(["-i", wav, "-af", "silenceremove=start_periods=1:start_threshold=-50dB,areverse,silenceremove=start_periods=1:start_threshold=-50dB,areverse", "-ar", "44100", trimmed]);
+    lengths.push(Math.round(seconds(trimmed) * 100) / 100);
+  }
+  return lengths;
+}
+
+/**
+ * Each story's own wide video, with no opening and no end screen, into its
+ * work folder as <id>-set.mp4. Rendered again only when its story.json is
+ * newer (or with --again). Each is a child run of `pnpm story video`.
+ * @param {StorySet} set
+ */
+function renderSetStories(set) {
+  for (const { id: sid } of set.stories) {
+    const out = `${work(sid)}video/${sid}-set.mp4`;
+    const fresh = videoSeconds(out) > 0 && statSync(out).mtimeMs > statSync(`${storyDir(sid)}story.json`).mtimeMs;
+    if (fresh && !rest.includes("--again")) {
+      say(`${sid}: already rendered (${out})`);
+      continue;
+    }
+    say(`${sid}: rendering its video (no opening, no end screen; weather in headless Chromium, a few minutes)…`);
+    const r = spawnSync(process.execPath, [...process.execArgv, new URL(import.meta.url).pathname, "video", sid, "wide", "--no-intro", "--no-end-screen", "--name=set"], { stdio: "inherit" });
+    if (r.status !== 0) throw new Error(`Rendering ${sid} failed`);
+  }
+}
+
+/**
+ * The set step: checks the set, records its bridges (only once the owner has
+ * read them, unless it is a proof set), renders each story, and joins the
+ * opening, the stories, the bridges and one end screen into one video, with
+ * its chapters, captions and cover, into $KATHALU_WORK/sets/<set-id>/.
+ */
+async function cmdSet() {
+  const { set, stories, kind } = loadSet(id);
+  const dir = setWork(id);
+  mkdirSync(dir, { recursive: true });
+  if (rest.includes("--check")) {
+    say(bridgesReadThrough(set, stories));
+    return say(`sets/${id}.json: no problems. ${bridgesApproved(set) ? "The owner has read these bridges." : "Waiting for the owner to read the bridges above."}`);
+  }
+  if (rest.includes("--approve")) {
+    writeFileSync(`${dir}approved.json`, `${JSON.stringify({ hash: bridgesHash(set), at: new Date().toISOString() }, null, 2)}\n`);
+    return say(`Recorded: the owner has read the bridges of ${id}. A change to them will need a new read.`);
+  }
+  // A proof set is never uploaded (uploadable() refuses it), so its bridges
+  // may be recorded unread; a real set's wait for the owner's read.
+  if (!set.proof && !bridgesApproved(set))
+    throw new Error(`The owner has not read these bridges yet.\nShow them: pnpm story set ${id} --check. Once they say it is right: pnpm story set ${id} --approve.`);
+
+  const lengths = await recordBridges(set);
+  renderSetStories(set);
+  const parts = setParts(set, stories, lengths);
+  const fonts = copyFonts(dir);
+
+  // The opening card.
+  const openPic = `${APP_DIR}stories/${picturePath(set.open ?? `${set.stories[0].id}/${stories.get(set.stories[0].id)?.scenes[0].img}`)}`;
+  writeFileSync(`${dir}open.ass`, openAss({ title: set.title, titleEn: set.titleEn, kind }));
+  say(`Opening card (${SET_OPEN.seconds} s)…`);
+  ffmpeg(["-loop", "1", "-i", openPic, "-i", `${APP_DIR}${INTRO.file}`, "-filter_complex", openGraph(`${dir}open.ass`, fonts), "-map", "[vout]", "-map", "[aout]", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-c:a", "aac", "-b:a", "160k", "-t", String(SET_OPEN.seconds), `${dir}open.mp4`]);
+  // The bridges.
+  for (const p of parts) {
+    if (p.kind !== "bridge") continue;
+    const b = set.bridges[p.n - 1];
+    say(`Bridge ${p.n} (${p.seconds.toFixed(1)} s, over ${b.img})…`);
+    ffmpeg(["-loop", "1", "-i", `${APP_DIR}stories/${picturePath(b.img)}`, "-i", `${dir}bridge-${p.n}-trim.wav`, "-filter_complex", bridgeGraph(p.seconds), "-map", "[vout]", "-map", "[aout]", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-c:a", "aac", "-b:a", "160k", "-t", String(p.seconds), `${dir}bridge-${p.n}.mp4`]);
+  }
+  // The join.
+  const inputs = parts.flatMap((p) => {
+    if (p.kind === "open") return ["-i", `${dir}open.mp4`];
+    if (p.kind === "bridge") return ["-i", `${dir}bridge-${p.n}.mp4`];
+    if (p.kind === "end") return ["-i", `${APP_DIR}${END_SCREEN.file}`];
+    return ["-ss", String(p.start), "-t", String(p.seconds), "-i", `${work(p.id)}video/${p.id}-set.mp4`];
+  });
+  writeFileSync(`${dir}join.filter`, joinGraph(parts));
+  const out = `${dir}${id}.mp4`;
+  const length = setSeconds(parts);
+  say(`Joining ${parts.length} parts into ${out} (${(length / 60).toFixed(1)} minutes)…`);
+  keepOld(out);
+  ffmpeg([...inputs, "-filter_complex_script", `${dir}join.filter`, "-map", "[vout]", "-map", "[aout]", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", "-t", String(length), out]);
+
+  // Captions, chapters and the cover.
+  writeFileSync(`${dir}${id}.srt`, setSrt(parts, set, stories, (s) => latinFor(s)));
+  const ch = chapters(parts, stories);
+  writeFileSync(`${dir}chapters.txt`, `${ch.map((c) => c.line).join("\n")}\n`);
+  await drawCover({ title: set.title, titleEn: set.titleEn, kind, enY: set.coverEn }, `${APP_DIR}stories/${picturePath(set.cover)}`, dir, `${dir}thumbnail.jpg`);
+  writeFileSync(`${dir}parts.json`, `${JSON.stringify(parts, null, 1)}\n`);
+
+  say(`\nDone: ${out} (${videoSeconds(out).toFixed(0)} s), ${id}.srt, chapters.txt, thumbnail.jpg in ${dir}`);
+  say(`Parts: ${parts.map((p) => `${p.kind === "story" ? p.id : p.kind === "bridge" ? `bridge ${p.n}` : p.kind} at ${p.at.toFixed(1)} s`).join(", ")}`);
+  say(`Chapters:\n${ch.map((c) => `  ${c.line}`).join("\n")}`);
+  const paid = Object.entries(calls).map(([m, n]) => `${n} × ${m}`).join(", ") || (rest.includes("--quiet-bridges") ? "none (quiet bridges)" : "none (every bridge was already recorded)");
+  say(`Gemini requests paid for: ${paid}.`);
+  say(set.proof ? "\nA proof set: never uploaded." : `\nNext: pnpm story youtube ${id} --set (the dry run).`);
+}
+
+/**
+ * A set to YouTube, as a story goes: the dry run shows everything and a
+ * confirm code, and the upload runs only with that code. A proof set is
+ * refused outright.
+ */
+async function youtubeSet() {
+  const { set, stories, kind } = loadSet(id);
+  uploadable(set);
+  const dir = setWork(id);
+  const file = `${dir}${id}.mp4`;
+  const parts = existsSync(`${dir}parts.json`) ? /** @type {import("./lib/set.mjs").Part[]} */ (readJson(`${dir}parts.json`)) : [];
+  if (!parts.length || !videoSeconds(file)) return say(`Nothing uploaded: make the set's video first: pnpm story set ${id}`);
+  const ch = chapters(parts, stories);
+  const meta = setMetadata(set, [...stories.values()], ch, { privacy: flag("privacy"), kind });
+  const thumbnail = `${dir}thumbnail.jpg`;
+  if (flag("picture")) {
+    const picture = /** @type {string} */ (flag("picture"));
+    if (!existsSync(picture)) throw new Error(`--picture: no file at ${picture}`);
+    await sharp(picture).resize(1280, 720, { fit: "cover" }).jpeg({ quality: 90 }).toFile(thumbnail);
+  }
+  const srt = `${dir}${id}.srt`;
+  const record = `${dir}uploaded.json`;
+  const secs = videoSeconds(file);
+  say(`Title:          ${meta.snippet.title}`);
+  say(`Description:\n${meta.snippet.description.replace(/^/gm, "  | ")}`);
+  say(`Tags:           ${meta.snippet.tags.join(", ")}`);
+  say(`Category:       ${meta.snippet.categoryId} (Entertainment) · audio Telugu · metadata English`);
+  say(`Privacy:        ${meta.status.privacyStatus} (locked until Google's API audit passes)`);
+  say(`Made for kids:  ${meta.status.selfDeclaredMadeForKids} · AI-made content declared: ${meta.status.containsSyntheticMedia}`);
+  say(`Video:          ${file} (${(secs / 60).toFixed(1)} minutes, ${(statSync(file).size / 1e6).toFixed(1)} MB; ${ch.length} chapters)`);
+  say(`Thumbnail:      ${thumbnail} (${flag("picture") ? `the owner's own picture, ${flag("picture")}` : `cover: ${set.cover} with the set's title`}, ${(statSync(thumbnail).size / 1e3).toFixed(0)} KB)`);
+  say(`Captions:       ${srt} (Telugu with English letters, uploaded as a track)`);
+  const units = QUOTA.read * 2 + QUOTA.upload + QUOTA.thumbnail + QUOTA.caption;
+  say(`Cost:           about ${units} of YouTube's ${QUOTA.daily} free daily units; no money, no Gemini credit.`);
+  if (existsSync(record)) say(`\nAlready uploaded: ${readJson(record).link}. Add --again to upload it a second time.`);
+  const code = confirmCode(meta, [file, thumbnail, srt]);
+  const given = flag("confirm");
+  const pic = flag("picture") ? ` --picture=${flag("picture")}` : "";
+  if (!given) return say(`\nNothing uploaded. Show the owner all of the above; on their yes: pnpm story youtube ${id} --set${pic} --confirm=${code}`);
+  if (given !== code) throw new Error(`The confirm code is ${code} now, not ${given}: something changed since the owner saw it. Show them again.`);
+  if (existsSync(record) && !rest.includes("--again")) throw new Error("Already uploaded; add --again to upload it a second time.");
+  const { link } = await youtubeUpload({ file, meta, thumbnail, srt, record });
+  say(`\nFill in the set's YouTube link in docs/kathalu/backlog.md: ${link}`);
+}
+
 /** @type {Record<string, () => unknown>} */
-const COMMANDS = { youtube: cmdYoutube, new: cmdNew, check: cmdCheck, approve: cmdApprove, paint: () => cmdPaint(rest), keep: cmdKeep, record: cmdRecord, time: cmdTime, assemble: cmdAssemble, stage: cmdStage, beat: cmdBeat, depth: cmdDepth, video: cmdVideo, animate: cmdAnimate, make: cmdMake };
+const COMMANDS = { youtube: cmdYoutube, new: cmdNew, check: cmdCheck, approve: cmdApprove, paint: () => cmdPaint(rest), keep: cmdKeep, record: cmdRecord, time: cmdTime, assemble: cmdAssemble, stage: cmdStage, beat: cmdBeat, depth: cmdDepth, video: cmdVideo, animate: cmdAnimate, make: cmdMake, set: cmdSet };
 if (!cmd || !(cmd in COMMANDS) || !id) {
   say(`pnpm story <${Object.keys(COMMANDS).join("|")}> <id>`);
   process.exit(1);

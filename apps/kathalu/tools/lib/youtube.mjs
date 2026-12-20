@@ -146,6 +146,62 @@ export function metadata(story, opts = {}) {
   };
 }
 
+/**
+ * A set's title, description and tags (docs/kathalu/plan.md, "Story sets"):
+ * one video of three linked stories, with chapters so viewers can skip to
+ * any of them. Telugu as well as English, as a single story's.
+ * @param {import("./set.mjs").StorySet} set
+ * @param {Story[]} stories in the set's order
+ * @param {{ t: number, id: string, line: string }[]} chapters
+ * @param {{ privacy?: string, audited?: boolean, kind?: string }} [opts]
+ */
+export function setMetadata(set, stories, chapters, opts = {}) {
+  const long = `${set.titleEn} (${set.title}) · Three Telugu stories for the whole family`;
+  const title = clean(long.length <= 100 ? long : `${set.titleEn} (${set.title}) · Telugu stories`).slice(0, 100);
+  const credits = [...new Set(stories.map((s) => s.narration.credit))].join(" ");
+  const description = clean(
+    [
+      `${set.title} · ${set.titleEn}`,
+      `${set.about.te}\n${set.about.en}`,
+      `కథలు · Chapters\n${chapters.map((c) => c.line).join("\n")}`,
+      ...stories.map((s) => {
+        const lat = latinFor(s);
+        return `${s.title} · ${s.titleEn}\n${s.summary}\nనీతి: ${s.moral}\nThe moral: ${lat(s.moral)}\n${ORIGIN}/${s.id}/`;
+      }),
+      "ప్రతి కథనూ తెలుగులో, ఇంగ్లీష్ అక్షరాల్లో, ఇంగ్లీష్‌లో చదువుతూ వినండి: పైన ఉన్న లింకులు.\nListen to each story with every word in Telugu, in English letters and in English at the links above.",
+      "తెలుగు ఉపశీర్షికల కోసం CC నొక్కండి; తెలుగు చదవలేని వారి కోసం కింద ఇంగ్లీష్ అక్షరాలు కూడా ఉంటాయి.\nTurn on captions (CC) for the Telugu, with English letters underneath, for those who speak Telugu but don't read it.",
+      `తెలుగు కథల మండపం: చెప్పి వినిపించే తెలుగు కథలు. ఎక్కడ ఉన్నా కుటుంబమంతా కలిసి వినడానికి, చిన్నప్పుడు విన్న కథలు మళ్లీ గుర్తు చేసుకోవడానికి.\nTelugu Kathala Mandapam: Telugu stories told aloud, for families wherever they live, for children who hear too little Telugu told well, and for grown-ups who miss the stories they grew up with. More at ${ORIGIN}`,
+      `గొంతులు కంప్యూటర్‌తో చేసినవి, బొమ్మలు AI తో గీసినవి. ప్రతి తెలుగు మాటనూ రికార్డు చేసే ముందు ఒకరు చదివి సరిచూశారు.\n${credits} The pictures are AI-generated. Every Telugu word is read by a person before it is recorded.`,
+      "#తెలుగుకథలు #TeluguKathalaMandapam #TeluguStories #TeluguKathalu",
+    ].join("\n\n"),
+  );
+  const series = [...new Set(stories.map((s) => s.series?.id ?? ""))];
+  const themes = [...new Set(stories.flatMap((s) => s.themes))].map((t) => THEMES.find((x) => x.id === t)?.titleEn).filter(Boolean);
+  const wanted = [
+    "Telugu stories",
+    "Telugu kathalu",
+    ...(series.every((x) => NOT_FOLK.has(x)) ? [] : ["Telugu folk tales"]),
+    "Telugu audio story",
+    "Telugu story for family",
+    "Telugu moral stories",
+    "Telugu bedtime stories",
+    ...series.map((x) => SERIES_TAG[x] ?? "village tales"),
+    "Telugu Kathala Mandapam",
+    "తెలుగు కథల మండపం",
+    set.titleEn,
+    set.title,
+    ...stories.flatMap((s) => [s.titleEn, s.title]),
+    ...themes.map((t) => `${t} stories`),
+  ];
+  /** @type {string[]} */
+  const tags = [];
+  for (const t of wanted.map(clean)) if (!tags.includes(t) && tagsLength([...tags, t]) <= 500) tags.push(t);
+  return {
+    snippet: { title, description, tags, categoryId: "24", defaultLanguage: "en", defaultAudioLanguage: "te" },
+    status: { privacyStatus: privacyFor(opts.privacy, opts.audited), selfDeclaredMadeForKids: false, containsSyntheticMedia: false, embeddable: true, license: "youtube" },
+  };
+}
+
 /** A file's SHA-256, in pieces, so a big video isn't read into memory at once. @param {string} path */
 function fileHash(path) {
   const h = createHash("sha256");

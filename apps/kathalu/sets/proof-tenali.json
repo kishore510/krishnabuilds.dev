@@ -1,0 +1,25 @@
+{
+  "id": "proof-tenali",
+  "proof": true,
+  "title": "తెనాలి రామకృష్ణుడి మూడు కథలు",
+  "titleEn": "Three Tenali Tales",
+  "about": {
+    "te": "తెనాలి నుంచి వచ్చిన ఒక పేద కవి రాయల సభలో చేరతాడు. ఆ వేసవిలో దొంగలు, ఆ ఏడాది ఎలుకలు: ప్రతిసారీ రామకృష్ణ తెలివే గెలుస్తుంది.",
+    "en": "A poor poet from Tenali talks his way into King Krishnadevaraya's court; that summer come the thieves, and that year the rats, and each time Tenali's wit wins the day."
+  },
+  "voice": "Achernar",
+  "stories": [{ "id": "rayala-sabha" }, { "id": "dongala-thota" }, { "id": "pilli-paalu" }],
+  "bridges": [
+    {
+      "te": "రామకృష్ణ రాయల సభలో చేరాడు. కొన్ని నెలలు గడిచాయి, ఎండాకాలం వచ్చింది. ఒక రాత్రి, అతని ఇంటి వెనక పొదల్లో ఎవరో గుసగుసలాడుతున్నారు.",
+      "en": "Tenali had joined the King's court. Months went by, and summer came. One night, someone was whispering in the bushes behind his house.",
+      "img": "dongala-thota/s1.jpg"
+    },
+    {
+      "te": "ఆ వేసవి గడిచిపోయింది. ఆ ఏడాది విజయనగరానికి ఇంకో కష్టం వచ్చింది. ఈసారి దొంగలు కాదు, ఎలుకలు!",
+      "en": "That summer passed. That year, another trouble came to Vijayanagara. Not thieves this time: rats!",
+      "img": "pilli-paalu/s1.jpg"
+    }
+  ],
+  "cover": "rayala-sabha/s1.jpg"
+}
