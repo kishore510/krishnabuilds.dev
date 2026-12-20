@@ -258,20 +258,21 @@ longer videos earn far more watch time per view (and are autoplayed more on
 TVs, where families watch). So, alongside the single stories, the pipeline
 can make a **collection**: one new video of three or four stories back to
 back, about 10 to 15 minutes, with chapters so viewers can skip to any
-story. Later, a series with five or six stories can get a longer collection
-of 20 to 30 minutes.
+story.
 
-- **Additions, not replacements.** The single-story videos stay as they
-  are and keep coming; each is how people searching for that tale find the
-  channel. Nothing already uploaded is changed or re-uploaded. Keep the
+- **New stories only.** The 20 stories made before this plan (#1 to #20)
+  stay exactly as they are and are not put into collections. From backlog
+  #21 on, each story still gets its own video as now (how people searching
+  for that tale find the channel), and is also joined into a collection.
+  Nothing already uploaded is changed or re-uploaded. Keep the
   channel mostly single stories, roughly one collection for every three or
   four new stories, so it never looks like reused or mass-produced content
   when YouTube reviews it for monetisation.
-- **Themed, never random.** A collection holds stories that belong
-  together: one series in order (Tenali 1 to 3, Panchatantra 1 to 3) or
-  village tales sharing a theme (spooky, kind, festivals). Each has its own
-  title in Telugu and English, e.g. "తెనాలి రామకృష్ణ కథలు | 3 Tenali
-  Ramakrishna Tales".
+- **Grouped, never random.** A collection holds stories that belong
+  together, by shelf: the remaining Tenali stories, the remaining village
+  tales, the remaining Panchatantra stories (the list is in
+  `docs/kathalu/backlog.md`). Each has its own title in Telugu and English,
+  e.g. "తెనాలి రామకృష్ణ కథలు | 3 Tenali Ramakrishna Tales".
 - **More than a plain stitch.** A short title card before each story (its
   Telugu and English titles over its cover picture), one end screen at the
   very end (each story's own end screen is left out), its own cover, and a
@@ -303,23 +304,17 @@ In a new session on the krishnabuilds.dev environment, say one of:
 > Make the next Kathalu collection.
 
 The session takes the first row of "YouTube collections" in
-`docs/kathalu/backlog.md` with no PR whose stories all exist (every one of
-the 30 stories already has its place there), tells the owner the stories
+`docs/kathalu/backlog.md` with no PR whose stories all exist (the stories from
+#21 to #30 have their places there), tells the owner the stories
 and the title, and waits for a yes or a change before rendering. It fills
 in the row's PR and YouTube link.
 
-> Make a Kathalu collection of Tenali 1 to 3.
->
-> Make a Kathalu collection of rayala-sabha, dongala-thota and pilli-paalu.
->
-> Make a Kathalu collection of three spooky village tales.
+> Make the Kathalu Tenali collection.
 
-Stories can be named by series and part, by id, or by English title; the
-order given is the order in the video. A story may be in one short
-collection and, later, in its series' longer one, but not in two
-collections of the same length.
+Or name the stories (by id or English title); the order given is the order
+in the video. Only stories from #21 on go into collections.
 
-### Phase C1: the collection step (not started)
+### Phase C1: the collection step (not started; build it when the first collection is due, after story #28)
 
 - `pnpm story collection <id>` in `tools/story.mjs`: reads
   `collections/<id>.json`, renders any story video not already in the work
@@ -332,8 +327,10 @@ collections of the same length.
   it) knows the phrases above. When a new story is the "Ready after" of a
   collection in the backlog, the story session says so in one line at the
   end, and builds nothing unasked.
-- Proof: Tenali 1 to 3 (rayala-sabha, dongala-thota, pilli-paalu),
-  rendered and shown to the owner as a dry run; uploaded only on their yes.
+- Proof: the first collection due, Tenali tales (#22, #25, #28), rendered
+  and shown to the owner as a dry run; uploaded only on their yes. Until
+  #28 exists, the step can be tested on any three stories locally, but
+  never uploaded: the stories before #21 are not collected.
 
 ## Later, not in this plan
 
