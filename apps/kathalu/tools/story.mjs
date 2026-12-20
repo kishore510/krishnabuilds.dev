@@ -1201,7 +1201,7 @@ async function cmdSet() {
   say(`\nDone: ${out} (${videoSeconds(out).toFixed(0)} s), ${id}.srt, chapters.txt, thumbnail.jpg in ${dir}`);
   say(`Parts: ${parts.map((p) => `${p.kind === "story" ? p.id : p.kind === "bridge" ? `bridge ${p.n}` : p.kind} at ${p.at.toFixed(1)} s`).join(", ")}`);
   say(`Chapters:\n${ch.map((c) => `  ${c.line}`).join("\n")}`);
-  const paid = Object.entries(calls).map(([m, n]) => `${n} × ${m}`).join(", ") || "none (every bridge was already recorded)";
+  const paid = Object.entries(calls).map(([m, n]) => `${n} × ${m}`).join(", ") || (rest.includes("--quiet-bridges") ? "none (quiet bridges)" : "none (every bridge was already recorded)");
   say(`Gemini requests paid for: ${paid}.`);
   say(set.proof ? "\nA proof set: never uploaded." : `\nNext: pnpm story youtube ${id} --set (the dry run).`);
 }
