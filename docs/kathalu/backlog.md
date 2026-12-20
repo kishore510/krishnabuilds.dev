@@ -6,10 +6,16 @@ a month of bedtimes without a repeat, enough for the "All stories" page
 backlog is spread over the village tales and two series. After 30, one new
 story a week.
 
-**One story per session.** A new session on the krishnabuilds.dev
-environment, told "Make the next Kathalu story", takes the first row below
-with no PR, makes it with the `kathalu-story` skill, and fills in the row's
-PR in the same PR. The owner may name another row instead.
+**One story per session** for #10 to #20. A new session on the
+krishnabuilds.dev environment, told "Make the next Kathalu story", took the
+first row with no PR, made it with the `kathalu-story` skill, and filled in
+the row's PR in the same PR.
+
+**From #21 on, one set of three linked stories per session** (see "Story
+sets" below and in `docs/kathalu/plan.md`): told "Make the next Kathalu
+set", a session makes the first set with no PR. Each story still gets its
+own page on the site; YouTube gets one video for the set. The owner may
+name another set, or ask for a single story instead.
 
 ## Budget
 
@@ -36,7 +42,7 @@ of it, so a story's cost is set by how many images it needs.
 - **Tell the owner what was paid for.** `pnpm story make` ends with the count
   of Gemini requests, by model, and the times.
 
-## The backlog
+## Made one at a time (#10 to #20)
 
 Costs are estimates: about 5p an image and 2p a voice request (from the
 calibration; the split is still a guess). Panchatantra and Tenali stories
@@ -56,20 +62,85 @@ original.
 | 18 | Panchatantra | **The dove king and the hunter's net** (Book 2): the doves fly off together, net and all | together, animals | 4 min · 10, 2 reused | 2 | £0.75 | #318 |
 | 19 | Tenali | **The guard's share**: Tenali asks for his reward in lashes, and gives the greedy guard half | clever | 3 min · 8 | 1: the guard | £0.55 | #322 |
 | 20 | Village | **The greedy landlord's well**: a landlord who sells a well but not the water in it | clever, fields | 3 min · 8 | 2 | £0.65 | #325 |
-| 21 | Panchatantra | **Four friends** (Book 2): a crow, a mouse, a tortoise and a deer save each other | friends, animals | 4 min · 10, 2 reused | 3 | £0.80 | |
-| 22 | Tenali | **The brinjals from the royal garden**: a forbidden taste, and Tenali's alibi | clever, fields | 3 min · 8 | 0 | £0.50 | |
-| 23 | Village | **Ugadi pachadi**: a grandmother teaches the six tastes of life through one festival dish | festivals, kind | 2½ min · 6 | 1 | £0.45 | |
-| 24 | Panchatantra | **The monkey and the crocodile** (Book 4): "I left my heart in the tree" | clever, friends, animals | 4 min · 10, 2 reused | 2 | £0.75 | |
-| 25 | Tenali | **The painter's half-portraits**: a painter who paints only one side of faces | clever | 3 min · 8 | 1: the painter | £0.55 | |
-| 26 | Village | **The village that built a bridge**: monsoon floods cut off the school, and everyone gives one thing | together, fields | 3 min · 8 | 1, or Veerayya Tata and the Erramattipalle children | £0.50 | |
-| 27 | Panchatantra | **The lion-makers** (Book 5), told gently: three learned men bring a lion to life, and the sensible one climbs a tree | clever, animals | 4 min · 10, 2 reused | 2 | £0.75 | |
-| 28 | Tenali | **The boasting pandit**: a visiting scholar challenges the court, and Tenali answers with a bundle of nothing | clever | 3 min · 8 | 1: the pandit | £0.55 | |
-| 29 | Village | **The barber's apprentice**: a boy starts his own shop under a tamarind tree | clever, kind | 3 min · 8 | 2 | £0.65 | |
-| 30 | Panchatantra | **The donkey who sang** (Book 5): a donkey who must sing in the cucumber field at midnight | animals, clever | 3 min · 8, 2 reused | 1: the donkey; reuse the jackal | £0.50 | |
 
-About £13–14 in all, or £15–17 with repaints. At 30: 15 village tales,
-8 Panchatantra (from four of its five books) and 7 Tenali stories. The
-festivals shelf goes from none to two.
+## Story sets (#21 to #30)
+
+Each set is three stories in one world and one stretch of time, sharing
+characters and places, with one thread that pays off in the third. The
+site gets three pages; YouTube gets one video of about 10 to 12 minutes,
+with short narrated bridges between the stories and chapters. Shared
+sheets and places are painted once, so a set costs less than three
+stories made alone. Make sure the Gemini credit covers the set's estimate
+with a margin (about £2.50) before starting.
+
+### Set A: Panchatantra, "One day at the ashram" (#21–23)
+
+From morning to evening, Vishnusharma tells the princes three tales. The
+thread: the princes argue about what matters most, good friends, quick
+wits or great learning; each tale answers one, and by evening they see that
+none is enough without plain sense.
+The ashram frame opens the video once and closes it once (the pictures
+already in the repo, reused); each story's site page keeps its own short
+ashram open and close, so it still stands alone.
+
+| # | Story | Themes | Length · new scenes | New sheets | Est. |
+|---|---|---|---|---|---|
+| 21 | **Four friends** (Book 2): a crow, a mouse, a tortoise and a deer save each other. Hiranyaka the mouse returns from The Net That Flew | friends, animals | 4 min · 7 | 3: crow, tortoise, deer; Hiranyaka kept | £0.65 |
+| 22 | **The monkey and the crocodile** (Book 4): "I left my heart in the tree" | clever, friends, animals | 4 min · 7 | 2: monkey, crocodile | £0.55 |
+| 23 | **The lion-makers** (Book 5), told gently: three learned men bring a lion to life, and the sensible one climbs a tree | clever, animals | 4 min · 7 | 2: the four men (one sheet), the lion | £0.55 |
+
+Set A: about **£1.80**, plus bridges (a few pence). Video: "పంచతంత్రం:
+ఆశ్రమంలో ఒక రోజు | Panchatantra: One Day at the Ashram", ~12 min.
+
+### Set B: Tenali, "One Dasara at Vijayanagara" (#24–26)
+
+The nine days of Dasara at Krishnadevaraya's court. The thread: Tathacharya
+(kept), stung by Tenali, is behind each day's trouble (he tells the King of
+the stolen brinjals, he brings the painter, he invites the pandit) and is
+caught out in the third, on Vijayadashami. Tenali, the King and Kamala are
+kept; the court picture is painted once and reused.
+
+| # | Story | Themes | Length · new scenes | New sheets | Est. |
+|---|---|---|---|---|---|
+| 24 | **The brinjals from the royal garden**: a forbidden taste, and Tenali's alibi | clever, fields, festivals | 3 min · 7 | 0 | £0.45 |
+| 25 | **The painter's half-portraits**: a painter who paints only one side of faces | clever, festivals | 3 min · 6 | 1: the painter | £0.45 |
+| 26 | **The boasting pandit**: a visiting scholar challenges the court, and Tenali answers with a bundle of nothing | clever, festivals | 3 min · 6 | 1: the pandit | £0.45 |
+
+Set B: about **£1.40**. Video: "తెనాలి రామకృష్ణ: ఒక దసరా | Tenali
+Ramakrishna: One Dasara at Vijayanagara", ~10 min.
+
+### Set C: Village, "A year in Erramattipalle" (#27–29)
+
+Spring to harvest in Erramattipalle, the village of The Greedy Landlord's
+Well. The thread: one family, an Ammamma and her grandson Seenu, through
+the year; at Ugadi she tells him life has six tastes, and he meets each of
+them before the year is out. Veerayya Tata and the Erramattipalle children
+are kept; the village square and the stream are painted once.
+
+| # | Story | Themes | Length · new scenes | New sheets | Est. |
+|---|---|---|---|---|---|
+| 27 | **Ugadi pachadi**: Ammamma teaches Seenu the six tastes of life through one festival dish | festivals, kind | 3 min · 6 | 2: Ammamma, Seenu; keep both | £0.55 |
+| 28 | **The village that built a bridge**: monsoon floods cut off the school, and everyone gives one thing | together, fields | 3 min · 7 | 0 | £0.45 |
+| 29 | **The barber's apprentice**: Seenu's cousin Ramu starts his own shop under a tamarind tree | clever, kind | 3 min · 6 | 1: Ramu | £0.45 |
+
+Set C: about **£1.45**. Video: "ఎర్రమట్టిపల్లెలో ఒక ఏడాది | A Year in
+Erramattipalle", ~9 min.
+
+### After the sets
+
+| # | Story | Themes | Notes |
+|---|---|---|---|
+| 30 | **The donkey who sang** (Book 5): a donkey who must sing in the cucumber field at midnight | animals, clever | Opens the next Panchatantra set, with two stories added then; the jackal is reused |
+
+| Set | Stories | Est. | PR | YouTube |
+|---|---|---|---|---|
+| A: One day at the ashram | 21, 22, 23 | £1.80 | | |
+| B: One Dasara at Vijayanagara | 24, 25, 26 | £1.40 | | |
+| C: A year in Erramattipalle | 27, 28, 29 | £1.45 | | |
+
+About £4.65 for the nine stories, or £5.50 to £6 with repaints. At 30:
+14 village tales, 9 Panchatantra (from four of its five books) and 7
+Tenali stories. The festivals shelf goes from none to five.
 
 ## Village tales: what to vary
 
