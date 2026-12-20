@@ -1,0 +1,242 @@
+{
+  "id": "simham-pandithulu",
+  "title": "సింహాన్ని బతికించిన పండితులు",
+  "titleEn": "The Lion-Makers",
+  "description": "The youngest prince says learning matters most, and Vishnusharma tells of three great scholars who used their learning to bring a lion back to life, and their friend Subuddhi, who had no learning but plenty of sense. A Panchatantra tale in Telugu, with pictures that move and voices that tell it.",
+  "place": "an old teacher's forest ashram under a great banyan, and the forest road of his story",
+  "moral": "చదువు ఎంత ఉన్నా, దాన్ని ఎప్పుడు ఎలా వాడాలో తెలిసినవాడే నిజమైన జ్ఞాని.",
+  "number": 23,
+  "published": "2026-12-20",
+  "themes": ["clever", "animals"],
+  "summary": "Three learned men bring a dead lion back to life. Their friend with no learning climbs a tree first.",
+  "series": {
+    "id": "panchatantra",
+    "part": 8
+  },
+  "cover": 5,
+  "translit": {
+    "విష్ణుశర్మ": "Vishnusharma",
+    "సుబుద్ధి": "Subuddhi"
+  },
+  "narration": {
+    "file": "narration.mp3",
+    "seconds": 201.17,
+    "credit": "Told in Telugu by computer-made voices (Google Gemini: “Achernar” tells the story; “Puck”, “Sadaltager”, “Charon”, “Rasalgethi”, “Enceladus” and “Achird” speak for the people in it)."
+  },
+  "scenes": [
+    {
+      "img": "s1.jpg",
+      "alt": "In warm lamplight under the banyan, the youngest prince frowns, thinking hard, beside his palm-leaf books.",
+      "t": 0,
+      "fx": "none",
+      "cam": [1.2, 5, 3, 1.04, 0, 0],
+      "areas": [
+        {
+          "kind": "flame",
+          "box": [50.9, 81.8, 2, 5.4]
+        }
+      ],
+      "light": [
+        {
+          "kind": "glow",
+          "at": [51.7, 86]
+        }
+      ],
+      "te": "దీపాలు వెలిగించే వేళ అయింది. పొద్దున పెద్ద రాకుమారుడు స్నేహితులే గొప్ప అన్నాడు. మధ్యాహ్నం రెండో రాకుమారుడు తెలివే గొప్ప అన్నాడు. చిన్న రాకుమారుడు తన తాటాకు పుస్తకాల పక్కన కూర్చుని ఆలోచిస్తున్నాడు. చివరికి గట్టిగా చెప్పాడు: \"అన్నయ్యలు ఇద్దరూ తప్పే. చదువే అన్నిటికన్నా గొప్పది. ఎక్కువ చదువుకున్నవాడే గొప్పవాడు!\" విష్ణుశర్మ దీపం వెలుగులో చిరునవ్వు నవ్వాడు. \"అయితే ఈ రోజు చివరి కథ విను. ఒక సింహాన్ని బతికించిన పండితుల కథ.\"",
+      "en": "It was time to light the lamps. That morning the eldest prince had said good friends were greatest. That afternoon the middle prince had said wits were greatest. The youngest prince sat beside his palm-leaf books, thinking. At last he said firmly, \"My brothers are both wrong. Learning is greatest of all. Whoever has learned the most is the greatest!\" Vishnusharma smiled in the lamplight. \"Then listen to the last story of the day. The story of the scholars who brought a lion back to life.\""
+    },
+    {
+      "img": "s2.jpg",
+      "alt": "Three scholars read palm-leaf books under a neem tree, laughing at their friend Subuddhi as he carries water.",
+      "t": 34.54,
+      "fx": "sun",
+      "cam": [1.04, 0, 0, 1.22, 4, -3],
+      "cut": "black",
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [0, 0, 100, 15]
+        },
+        {
+          "kind": "leaves",
+          "box": [85, 15, 15, 25]
+        }
+      ],
+      "te": "ఒక ఊరిలో నలుగురు స్నేహితులు ఉండేవారు. ముగ్గురు పెద్ద పండితులు. రాత్రింబవళ్ళు తాటాకు పుస్తకాలు చదువుతూ ఉండేవారు. నాలుగోవాడు సుబుద్ధి. వాడికి పెద్ద చదువు లేదు, కానీ లోకజ్ఞానం ఉంది. పండితులు వాడిని చూసి ఎగతాళి చేసేవారు. \"ఓరి సుబుద్ధీ, నీకు ఒక్క శ్లోకం కూడా రాదు!\" సుబుద్ధి ఏమీ పట్టించుకోకుండా నవ్వేవాడు.",
+      "en": "In a village there lived four friends. Three were great scholars. Day and night they read palm-leaf books. The fourth was Subuddhi. He didn't have much learning, but he had plenty of common sense. The scholars made fun of him. \"Hey Subuddhi, you don't know a single verse!\" Subuddhi just laughed and paid no attention."
+    },
+    {
+      "img": "s3.jpg",
+      "alt": "In a dry forest, three scholars bend excitedly over a heap of old white bones as Subuddhi watches, uneasy.",
+      "t": 57.96,
+      "fx": "dust",
+      "cam": [1.2, -5, 2, 1.04, 0, 0],
+      "cut": "black",
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [60, 0, 40, 28]
+        },
+        {
+          "kind": "leaves",
+          "box": [0, 0, 30, 15]
+        }
+      ],
+      "te": "ఒక రోజు నలుగురూ డబ్బు సంపాదించడానికి దూర దేశానికి బయలుదేరారు. దారిలో ఒక దట్టమైన అడవి వచ్చింది. ఒక చెట్టు కింద ఏదో జంతువు ఎముకలు చెల్లాచెదురుగా పడి ఉన్నాయి. మొదటి పండితుడు ఉత్సాహంగా అన్నాడు: \"మిత్రులారా, మన చదువును పరీక్షించడానికి ఇదే మంచి సమయం!\"",
+      "en": "One day the four set off for a faraway land to earn some money. On the way they came to a thick forest. Under a tree, an animal's bones lay scattered about. The first scholar said excitedly, \"Friends, this is the perfect time to test our learning!\""
+    },
+    {
+      "img": "s4.jpg",
+      "alt": "Two scholars chant over a whole lion lying still on the ground, and the third steps forward to give it life.",
+      "t": 77.66,
+      "fx": "sparkle",
+      "cam": [1.04, 0, 0, 1.25, 0, 4],
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [0, 0, 100, 15]
+        }
+      ],
+      "light": [
+        {
+          "kind": "glow",
+          "at": [38, 72]
+        }
+      ],
+      "te": "మొదటి పండితుడు మంత్రం చదివాడు. ఎముకలన్నీ కదిలి, ఒకదానికొకటి అతుక్కున్నాయి. రెండో పండితుడు మంత్రం చదివాడు. ఆ ఎముకల మీద మాంసం, చర్మం, బంగారు రంగు జూలు వచ్చాయి. అది ఒక పెద్ద సింహం! మూడో పండితుడు చేతులు జోడించాడు. \"ఇప్పుడు నేను దీనికి ప్రాణం పోస్తాను!\"",
+      "en": "The first scholar chanted a spell. All the bones moved and joined together. The second scholar chanted a spell. Flesh, skin and a golden mane grew on the bones. It was a great lion! The third scholar pressed his palms together. \"Now I shall give it life!\""
+    },
+    {
+      "img": "s5.jpg",
+      "alt": "The scholars laugh as Subuddhi waves his arms in alarm beside the still lion, backing towards a tree.",
+      "t": 101.64,
+      "fx": "dust",
+      "cam": [1.04, 0, 0, 1.04, 0, 0],
+      "move": [104.21, 1.25, -14, 0],
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [0, 0, 100, 15]
+        }
+      ],
+      "te": "సుబుద్ధి గాబరాగా ముందుకు వచ్చాడు. \"ఆగండి, ఆగండి! అది సింహం! దానికి ప్రాణం వస్తే మనల్నే తినేస్తుంది!\" పండితులు ముగ్గురూ పకపకా నవ్వారు. \"నీకు చదువు లేదు, అందుకే భయం!\" సుబుద్ధి భుజాలు ఎగరేశాడు. \"సరే, మీ ఇష్టం. కానీ ముందు నన్ను ఆ చెట్టు ఎక్కనివ్వండి.\" తర్వాత గబగబా దగ్గర్లో ఉన్న చెట్టు ఎక్కి కూర్చున్నాడు.",
+      "en": "Subuddhi rushed forward in alarm. \"Stop, stop! That's a lion! If it comes to life, it'll eat us!\" The three scholars roared with laughter. \"You've no learning, that's why you're scared!\" Subuddhi shrugged. \"All right, as you like. But first let me climb that tree.\" Then he quickly climbed the nearest tree and sat there."
+    },
+    {
+      "img": "s6.jpg",
+      "alt": "The lion roars to life and the three scholars run in panic, books flying, as Subuddhi watches from a tree.",
+      "t": 125.32,
+      "fx": "dust",
+      "cam": [1.04, 0, 0, 1.04, 0, 0],
+      "move": [133.19, 1.22, 2, 2],
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [0, 0, 40, 20]
+        }
+      ],
+      "light": [
+        {
+          "kind": "flash",
+          "t": 133.19
+        }
+      ],
+      "te": "మూడో పండితుడు మంత్రం చదివాడు. సింహం కళ్ళు తెరిచింది. ఒళ్ళు విరుచుకుని లేచి నిలబడింది. అడవి అంతా వణికేలా గర్జించింది! పండితుల చేతుల్లోంచి పుస్తకాలు జారి పడ్డాయి. \"అమ్మో! కాపాడండి!\" ముగ్గురూ పంచెలు పట్టుకుని తలో దిక్కుకు పరుగెత్తారు.",
+      "en": "The third scholar chanted his spell. The lion opened its eyes. It stretched and stood up. It roared so loud the whole forest shook! The books slipped from the scholars' hands. \"Help! Save us!\" The three hitched up their dhotis and ran off in every direction."
+    },
+    {
+      "img": "s7.jpg",
+      "alt": "Under the moon, four friends cling to a tree's branches as the lion paces round below.",
+      "t": 147.42,
+      "fx": "fireflies",
+      "cam": [1.2, 0, -4, 1.04, 0, 0],
+      "cut": "black",
+      "areas": [
+        {
+          "kind": "water",
+          "box": [72, 55, 28, 20]
+        }
+      ],
+      "te": "సుబుద్ధి కొమ్మ మీద నుంచి చెయ్యి చాచాడు. \"ఇటు రండి! త్వరగా ఎక్కండి!\" ఒక్కొక్కరినీ పైకి లాగాడు. నలుగురూ ఆ రాత్రంతా కొమ్మల మీదే వణుకుతూ కూర్చున్నారు. సింహం కింద గర్జిస్తూ తిరిగింది. తెల్లవారేసరికి విసుగొచ్చి అడవిలోకి వెళ్ళిపోయింది. పండితులు సిగ్గుతో తల దించుకున్నారు. \"సుబుద్ధీ, చదువు మాది. కానీ మా ప్రాణాలు కాపాడింది నీ లోకజ్ఞానం.\"",
+      "en": "Subuddhi reached down from his branch. \"This way! Climb up, quick!\" He pulled them up one by one. All night long the four sat trembling on the branches. The lion prowled round below, roaring. By dawn it grew bored and wandered off into the forest. The scholars hung their heads in shame. \"Subuddhi, the learning was ours. But it was your common sense that saved our lives.\""
+    },
+    {
+      "img": "s8.jpg",
+      "alt": "Under the banyan, the youngest prince jumps to his feet as old Vishnusharma smiles at him.",
+      "t": 172.81,
+      "fx": "none",
+      "cam": [1.2, 5, 3, 1.04, 0, 0],
+      "cut": "black",
+      "areas": [
+        {
+          "kind": "flame",
+          "box": [50.5, 76, 2.4, 6]
+        }
+      ],
+      "light": [
+        {
+          "kind": "glow",
+          "at": [51.5, 80]
+        }
+      ],
+      "te": "చిన్న రాకుమారుడు లేచి నిలబడి గుండె మీద చెయ్యి వేసుకున్నాడు. \"గురువుగారూ, ఇప్పుడు అర్థమైంది. స్నేహం, తెలివి, చదువు, మూడూ గొప్పవే. కానీ లోకజ్ఞానం లేకపోతే ఏదీ పనికి రాదు!\" అన్నయ్యలు ఇద్దరూ నవ్వుతూ తల ఊపారు. విష్ణుశర్మ ఆనందంగా నవ్వాడు. \"ఈ రోజు మీరు నేర్చుకున్న పాఠం అదే, నాయనా.\" చదువు ఎంత ఉన్నా, దాన్ని ఎప్పుడు ఎలా వాడాలో తెలిసినవాడే నిజమైన జ్ఞాని.",
+      "en": "The youngest prince stood up and put his hand on his heart. \"Teacher, now I understand. Friendship, wits and learning are all great. But without common sense, none of them is any use!\" Both his brothers smiled and nodded. Vishnusharma laughed with joy. \"That is today's lesson, my boys.\" However much you have learned, the truly wise one knows when and how to use it."
+    }
+  ],
+  "cues": [
+    [0, 1.74, "దీపాలు వెలిగించే వేళ అయింది."],
+    [2.54, 6, "పొద్దున పెద్ద రాకుమారుడు స్నేహితులే గొప్ప అన్నాడు."],
+    [6.74, 10.79, "మధ్యాహ్నం రెండో రాకుమారుడు తెలివే గొప్ప అన్నాడు."],
+    [11.58, 15.79, "చిన్న రాకుమారుడు తన తాటాకు పుస్తకాల పక్కన కూర్చుని ఆలోచిస్తున్నాడు."],
+    [16.44, 24.36, "చివరికి గట్టిగా చెప్పాడు: \"అన్నయ్యలు ఇద్దరూ తప్పే. చదువే అన్నిటికన్నా గొప్పది. ఎక్కువ చదువుకున్నవాడే గొప్పవాడు!\""],
+    [25.06, 27.98, "విష్ణుశర్మ దీపం వెలుగులో చిరునవ్వు నవ్వాడు."],
+    [28.47, 33.54, "\"అయితే ఈ రోజు చివరి కథ విను. ఒక సింహాన్ని బతికించిన పండితుల కథ.\""],
+    [34.54, 37, "ఒక ఊరిలో నలుగురు స్నేహితులు ఉండేవారు."],
+    [37.53, 39.12, "ముగ్గురు పెద్ద పండితులు."],
+    [39.48, 42.48, "రాత్రింబవళ్ళు తాటాకు పుస్తకాలు చదువుతూ ఉండేవారు."],
+    [43, 44.21, "నాలుగోవాడు సుబుద్ధి."],
+    [44.78, 48.02, "వాడికి పెద్ద చదువు లేదు, కానీ లోకజ్ఞానం ఉంది."],
+    [48.72, 50.78, "పండితులు వాడిని చూసి ఎగతాళి చేసేవారు."],
+    [51.49, 54.19, "\"ఓరి సుబుద్ధీ, నీకు ఒక్క శ్లోకం కూడా రాదు!\""],
+    [54.61, 56.96, "సుబుద్ధి ఏమీ పట్టించుకోకుండా నవ్వేవాడు."],
+    [57.96, 62.13, "ఒక రోజు నలుగురూ డబ్బు సంపాదించడానికి దూర దేశానికి బయలుదేరారు."],
+    [63.37, 65.67, "దారిలో ఒక దట్టమైన అడవి వచ్చింది."],
+    [66.16, 70.28, "ఒక చెట్టు కింద ఏదో జంతువు ఎముకలు చెల్లాచెదురుగా పడి ఉన్నాయి."],
+    [70.85, 76.66, "మొదటి పండితుడు ఉత్సాహంగా అన్నాడు: \"మిత్రులారా, మన చదువును పరీక్షించడానికి ఇదే మంచి సమయం!\""],
+    [77.66, 79.79, "మొదటి పండితుడు మంత్రం చదివాడు."],
+    [80.21, 83.72, "ఎముకలన్నీ కదిలి, ఒకదానికొకటి అతుక్కున్నాయి."],
+    [84.12, 86.39, "రెండో పండితుడు మంత్రం చదివాడు."],
+    [86.7, 92.46, "ఆ ఎముకల మీద మాంసం, చర్మం, బంగారు రంగు జూలు వచ్చాయి."],
+    [92.76, 95.02, "అది ఒక పెద్ద సింహం!"],
+    [95.67, 97.95, "మూడో పండితుడు చేతులు జోడించాడు."],
+    [98.78, 100.63, "\"ఇప్పుడు నేను దీనికి ప్రాణం పోస్తాను!\""],
+    [101.64, 103.4, "సుబుద్ధి గాబరాగా ముందుకు వచ్చాడు."],
+    [104.21, 109.21, "\"ఆగండి, ఆగండి! అది సింహం! దానికి ప్రాణం వస్తే మనల్నే తినేస్తుంది!\""],
+    [109.65, 111.32, "పండితులు ముగ్గురూ పకపకా నవ్వారు."],
+    [112.1, 114.21, "\"నీకు చదువు లేదు, అందుకే భయం!\""],
+    [114.96, 116.43, "సుబుద్ధి భుజాలు ఎగరేశాడు."],
+    [117.16, 121.23, "\"సరే, మీ ఇష్టం. కానీ ముందు నన్ను ఆ చెట్టు ఎక్కనివ్వండి.\""],
+    [121.68, 124.31, "తర్వాత గబగబా దగ్గర్లో ఉన్న చెట్టు ఎక్కి కూర్చున్నాడు."],
+    [125.32, 127.27, "మూడో పండితుడు మంత్రం చదివాడు."],
+    [127.91, 129.61, "సింహం కళ్ళు తెరిచింది."],
+    [130.39, 132.44, "ఒళ్ళు విరుచుకుని లేచి నిలబడింది."],
+    [133.19, 136.09, "అడవి అంతా వణికేలా గర్జించింది!"],
+    [137.48, 140.15, "పండితుల చేతుల్లోంచి పుస్తకాలు జారి పడ్డాయి."],
+    [140.77, 142.83, "\"అమ్మో! కాపాడండి!\""],
+    [143.34, 146.41, "ముగ్గురూ పంచెలు పట్టుకుని తలో దిక్కుకు పరుగెత్తారు."],
+    [147.42, 149.81, "సుబుద్ధి కొమ్మ మీద నుంచి చెయ్యి చాచాడు."],
+    [150.36, 151.8, "\"ఇటు రండి! త్వరగా ఎక్కండి!\""],
+    [152.36, 154.12, "ఒక్కొక్కరినీ పైకి లాగాడు."],
+    [154.12, 157.72, "నలుగురూ ఆ రాత్రంతా కొమ్మల మీదే వణుకుతూ కూర్చున్నారు."],
+    [157.72, 159.88, "సింహం కింద గర్జిస్తూ తిరిగింది."],
+    [159.88, 163.48, "తెల్లవారేసరికి విసుగొచ్చి అడవిలోకి వెళ్ళిపోయింది."],
+    [164.01, 166.11, "పండితులు సిగ్గుతో తల దించుకున్నారు."],
+    [166.67, 171.77, "\"సుబుద్ధీ, చదువు మాది. కానీ మా ప్రాణాలు కాపాడింది నీ లోకజ్ఞానం.\""],
+    [172.81, 176.17, "చిన్న రాకుమారుడు లేచి నిలబడి గుండె మీద చెయ్యి వేసుకున్నాడు."],
+    [176.58, 186.96, "\"గురువుగారూ, ఇప్పుడు అర్థమైంది. స్నేహం, తెలివి, చదువు, మూడూ గొప్పవే. కానీ లోకజ్ఞానం లేకపోతే ఏదీ పనికి రాదు!\""],
+    [187.5, 189.29, "అన్నయ్యలు ఇద్దరూ నవ్వుతూ తల ఊపారు."],
+    [189.6, 191.51, "విష్ణుశర్మ ఆనందంగా నవ్వాడు."],
+    [192.07, 194.71, "\"ఈ రోజు మీరు నేర్చుకున్న పాఠం అదే, నాయనా.\""],
+    [195.46, 201.17, "చదువు ఎంత ఉన్నా, దాన్ని ఎప్పుడు ఎలా వాడాలో తెలిసినవాడే నిజమైన జ్ఞాని."]
+  ]
+}

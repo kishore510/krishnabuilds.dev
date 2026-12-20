@@ -562,7 +562,7 @@ async function makeCover(story, dir, out, n) {
 
 /**
  * A cover from any painting and its words (a story's, or a set's).
- * @param {{ title: string, titleEn: string, kind: string, enY?: number | "right" }} words @param {string} painting @param {string} dir @param {string} out
+ * @param {{ title: string, titleEn: string, kind: string, enY?: number | "right" | "left" }} words @param {string} painting @param {string} dir @param {string} out
  */
 async function drawCover(words, painting, dir, out) {
   const fonts = copyFonts(dir);
@@ -1091,7 +1091,10 @@ async function recordBridges(set) {
   for (const [i, b] of set.bridges.entries()) {
     const wav = `${dir}bridge-${i + 1}.wav`;
     const note = `${dir}bridge-${i + 1}.json`;
-    const want = createHash("sha256").update(`${voice} ${b.te}`).digest("hex").slice(0, 16);
+    // "lines": recorded as a multi-speaker request with no direction, as the
+    // stories are; a one-voice take with a direction read the direction aloud
+    // or the line twice (Set A, 2026-12-20), so those takes are made again.
+    const want = createHash("sha256").update(`lines ${voice} ${b.te}`).digest("hex").slice(0, 16);
     if (existsSync(wav) && existsSync(note) && readJson(note).hash === want && !rest.includes("--again")) {
       say(`Bridge ${i + 1}: already recorded (${wav})`);
     } else if (set.proof && rest.includes("--quiet-bridges")) {
@@ -1104,9 +1107,23 @@ async function recordBridges(set) {
       lengths.push(secs);
       continue;
     } else {
-      say(`Bridge ${i + 1} (${TTS_MODEL}, ${voice}, about 2p)…`);
-      keepOld(wav);
-      writeFileSync(wav, await speak([DIRECTION, "This is a short link between two stories. Say only these words.", "", b.te].join("\n"), voice));
+      // The narrator alone, in one multi-speaker request with no direction
+      // (it takes two voices, so a second is named but given no line). A take
+      // much longer than its words is taken again, as a story's scene is.
+      const voices = { [NARRATOR]: voice, listener: voice === "Puck" ? "Charon" : "Puck" };
+      const limit = b.te.length * 0.15 + 2;
+      for (let take = 1; ; take++) {
+        say(`Bridge ${i + 1}${take > 1 ? `, take ${take}` : ""} (${TTS_MODEL}, ${voice}, about 2p)…`);
+        keepOld(wav);
+        writeFileSync(wav, await speakLines([{ who: NARRATOR, text: b.te }], voices));
+        const secs = seconds(wav);
+        if (secs <= limit) break;
+        if (take >= 3) {
+          say(`  ${secs.toFixed(1)} s is long for its words; listen to it closely.`);
+          break;
+        }
+        say(`  ${secs.toFixed(1)} s is long for its words (${limit.toFixed(1)} s at most); taking it again.`);
+      }
       writeFileSync(note, `${JSON.stringify({ hash: want, te: b.te, voice, at: new Date().toISOString() }, null, 2)}\n`);
     }
     // The take's own quiet at either end is trimmed, so the bridge's lead and tail are what they say.
@@ -1154,6 +1171,11 @@ async function cmdSet() {
   if (rest.includes("--approve")) {
     writeFileSync(`${dir}approved.json`, `${JSON.stringify({ hash: bridgesHash(set), at: new Date().toISOString() }, null, 2)}\n`);
     return say(`Recorded: the owner has read the bridges of ${id}. A change to them will need a new read.`);
+  }
+  // --cover: only the cover again (free), after a change to cover or coverEn.
+  if (rest.includes("--cover")) {
+    await drawCover({ title: set.title, titleEn: set.titleEn, kind, enY: set.coverEn }, `${APP_DIR}stories/${picturePath(set.cover)}`, dir, `${dir}thumbnail.jpg`);
+    return say(`Cover: ${dir}thumbnail.jpg`);
   }
   // A proof set is never uploaded (uploadable() refuses it), so its bridges
   // may be recorded unread; a real set's wait for the owner's read.

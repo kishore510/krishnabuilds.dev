@@ -85,9 +85,9 @@ ashram open and close, so it still stands alone.
 
 | # | Story | Themes | Length · new scenes | New sheets | Est. |
 |---|---|---|---|---|---|
-| 21 | **Four friends** (Book 2): a crow, a mouse, a tortoise and a deer save each other. Hiranyaka the mouse returns from The Net That Flew | friends, animals | 4 min · 7 | 3: crow, tortoise, deer; Hiranyaka kept | £0.65 |
-| 22 | **The monkey and the crocodile** (Book 4): "I left my heart in the tree" | clever, friends, animals | 4 min · 7 | 2: monkey, crocodile | £0.55 |
-| 23 | **The lion-makers** (Book 5), told gently: three learned men bring a lion to life, and the sensible one climbs a tree | clever, animals | 4 min · 7 | 2: the four men (one sheet), the lion | £0.55 |
+| 21 | **Four friends** (Book 2): a crow, a mouse, a tortoise and a deer save each other. Hiranyaka the mouse returns from The Net That Flew. Made: నలుగురు స్నేహితులు, `naluguru-snehitulu` | friends, animals | 4 min · 7 | 3: crow, tortoise, deer; Hiranyaka kept | £0.65 |
+| 22 | **The monkey and the crocodile** (Book 4): "I left my heart in the tree". Made: కోతి, మొసలి, `kothi-mosali` | clever, friends, animals | 4 min · 7 | 2: monkey, crocodile | £0.55 |
+| 23 | **The lion-makers** (Book 5), told gently: three learned men bring a lion to life, and the sensible one climbs a tree. Made: సింహాన్ని బతికించిన పండితులు, `simham-pandithulu` | clever, animals | 4 min · 7 | 2: the four men (one sheet), the lion | £0.55 |
 
 Set A: about **£1.80**, plus bridges (a few pence). Video: "పంచతంత్రం:
 ఆశ్రమంలో ఒక రోజు | Panchatantra: One Day at the Ashram", ~12 min.
@@ -134,7 +134,7 @@ Erramattipalle", ~9 min.
 
 | Set | Stories | Est. | PR | YouTube |
 |---|---|---|---|---|
-| A: One day at the ashram | 21, 22, 23 | £1.80 | | |
+| A: One day at the ashram (on YouTube: Friends, Wits or Learning?) | 21, 22, 23 | £1.80 (made for about £2.30) | #328 | https://youtu.be/42HXQNmwfWs (private) |
 | B: One Dasara at Vijayanagara | 24, 25, 26 | £1.40 | | |
 | C: A year in Erramattipalle | 27, 28, 29 | £1.45 | | |
 

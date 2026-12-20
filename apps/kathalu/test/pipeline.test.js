@@ -595,6 +595,11 @@ describe("the YouTube cover", () => {
     const crane = { title: "అబద్ధాల కొంగ", titleEn: "The Crane's Sweet Lies", kind: "A Panchatantra tale", enY: 400 };
     expect(buildCoverAss(crane)).toContain(",En,,0,0,0,,{\\pos(640,438)}The Crane's Sweet Lies · A Panchatantra tale");
     expect(coverLayout(crane).band).toMatchObject({ y: 400, h: 76 });
+    // coverEn: left puts the band at the left edge, halfway down.
+    const day = { title: "పంచతంత్రం: ఆశ్రమంలో ఒక రోజు", titleEn: "Panchatantra: One Day at the Ashram", kind: "Three Panchatantra tales", enY: /** @type {"left"} */ ("left") };
+    const lb = coverLayout(day).band;
+    expect(lb).toMatchObject({ x: 28, y: 360 - lb.h / 2 });
+    expect(buildCoverAss(day)).toContain(`{\\pos(${Math.round(28 + lb.w / 2)},`);
     // coverEn: right puts the band in the top right corner, beside the title.
     const well = { title: "బావి నీళ్ళు", titleEn: "The Greedy Landlord's Well", kind: "A Telugu village tale", enY: /** @type {"right"} */ ("right") };
     const wb = coverLayout(well).band;

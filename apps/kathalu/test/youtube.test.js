@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 import { APP_DIR } from "../scripts/story.mjs";
-import { AUDIT_PASSED, metadata, opening, privacyFor, QUOTA, tagsLength } from "../tools/lib/youtube.mjs";
+import { AUDIT_PASSED, metadata, opening, privacyFor, QUOTA, setCredits, tagsLength } from "../tools/lib/youtube.mjs";
 
 const story = JSON.parse(readFileSync(`${APP_DIR}stories/gowri-hotel/story.json`, "utf8"));
 
@@ -85,5 +85,16 @@ describe("metadata", () => {
 
   it("costs what the docs say", () => {
     expect(QUOTA.read * 2 + QUOTA.upload + QUOTA.thumbnail + QUOTA.caption).toBe(2052);
+  });
+});
+
+describe("setCredits", () => {
+  const credit = (/** @type {string} */ who) => `Told in Telugu by computer-made voices (Google Gemini: “Achernar” tells the story; ${who} speak for the people in it).`;
+  it("gives a set's voice credits as one sentence, each voice once", () => {
+    const one = setCredits([credit("“Iapetus”, “Puck” and “Sadaltager”"), credit("“Umbriel” and “Sadaltager”"), credit("“Puck” and “Charon”")]);
+    expect(one).toBe("Told in Telugu by computer-made voices (Google Gemini: “Achernar” tells the stories; “Iapetus”, “Puck”, “Sadaltager”, “Umbriel” and “Charon” speak for the people in them).");
+  });
+  it("leaves a credit it can't read as it is", () => {
+    expect(setCredits(["An ElevenLabs credit.", credit("“Puck” and “Charon”")])).toBe(`An ElevenLabs credit. ${credit("“Puck” and “Charon”")}`);
   });
 });
