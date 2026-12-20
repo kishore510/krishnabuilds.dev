@@ -611,7 +611,7 @@ async function cmdVideo() {
     say(`Rendering ${out} (${length.toFixed(0)} s${lead ? `, with the ${lead} s opening` : ""}${card ? `, with the ${END_SCREEN.seconds} s end screen` : ""})…`);
     const inputs = pics.main.flatMap((f) => ["-i", `${storyDir(id)}img/${f}`]);
     const layers = pics.layers.flatMap((l) => ["-i", `${storyDir(id)}img/${l.img}`]);
-    const cardIn = card ? ["-loop", "1", "-framerate", "30", "-t", String(END_SCREEN.seconds), "-i", `${APP_DIR}${END_SCREEN.file}`] : [];
+    const cardIn = card ? ["-i", `${APP_DIR}${END_SCREEN.file}`] : [];
     ffmpeg([...inputs, "-i", `${storyDir(id)}narration.mp3`, ...(weather ? ["-i", weather] : []), ...layers, ...cardIn, ...(lead ? ["-i", `${APP_DIR}${INTRO.file}`] : []), "-filter_complex_script", graph, "-map", "[vout]", "-map", "[aout]", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", "-t", String(length), out]);
   }
   say(`\nDone: ${dir}. Upload by hand, with ${id}.srt as the Telugu captions, then add the link to the draft as youtube: and assemble again.`);

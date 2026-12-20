@@ -29,7 +29,7 @@ export const END_LIFE = {
     [76.6, 84.0, 1.2, 5.1],
     [81.5, 82.4, 1.2, 5.8],
     [90.7, 77.8, 1.6, 8.8],
-  ].map((box) => ({ kind: "flame", box, amp: 2.6 })),
+  ].map((box) => ({ kind: "flame", box, amp: 1.8 })),
   // A small flickering glow round each flame, and a warm breath over each
   // group of lamps.
   light: [
@@ -40,7 +40,7 @@ export const END_LIFE = {
       [77.2, 88, 0.045],
       [82.1, 87, 0.05],
       [91.5, 84.5, 0.07],
-    ].map(([x, y, r]) => ({ kind: "glow", at: [x, y], r, flicker: 1.6 })),
+    ].map(([x, y, r]) => ({ kind: "glow", at: [x, y], r, flicker: 1.0 })),
     { kind: "glow", at: [14, 88] },
     { kind: "glow", at: [86, 88] },
   ],
