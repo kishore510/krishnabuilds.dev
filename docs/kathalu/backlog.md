@@ -134,7 +134,7 @@ Erramattipalle", ~9 min.
 
 | Set | Stories | Est. | PR | YouTube |
 |---|---|---|---|---|
-| A: One day at the ashram | 21, 22, 23 | £1.80 | | |
+| A: One day at the ashram | 21, 22, 23 | £1.80 (made for about £2.27) | #328 | |
 | B: One Dasara at Vijayanagara | 24, 25, 26 | £1.40 | | |
 | C: A year in Erramattipalle | 27, 28, 29 | £1.45 | | |
 
