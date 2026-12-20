@@ -11,8 +11,8 @@
 // Everything is worked out from the clock, with no state, so a paused story
 // stands still and a video comes out the same every time.
 //
-// A scene's `areas` are [{ kind, box: [x%, y%, w%, h%] }] and its `light`
-// [{ kind, at?: [x%, y%], t?: seconds, box?: [x%, y%, w%, h%] }], in
+// A scene's `areas` are [{ kind, box: [x%, y%, w%, h%], amp? }] and its `light`
+// [{ kind, at?: [x%, y%], t?: seconds, box?: [x%, y%, w%, h%], r?, flicker? }], in
 // percent of the picture from its top left.
 window.kathaluLife = () => {
   const AREAS = ["flame", "water", "smoke", "leaves", "cloth"];
@@ -75,7 +75,10 @@ window.kathaluLife = () => {
     const sh = (P.ih * h) / 100;
     // How far it moves: a little, in proportion to the picture; a flame no
     // further than a sixth of its own width.
-    const amp = a.kind === "flame" ? Math.min(W * 0.004 * P.sc, BW / 6) : W * (a.kind === "water" ? 0.004 : 0.0035) * P.sc;
+    // An area's optional `amp` (default 1) makes it move more: the end
+    // screen's lamps use it, where nothing else moves.
+    const k = a.amp || 1;
+    const amp = (a.kind === "flame" ? Math.min(W * 0.004 * P.sc, BW / 6) : W * (a.kind === "water" ? 0.004 : 0.0035) * P.sc) * k;
     if (a.kind === "smoke") {
       // Soft puffs rising from the foot of the box, spreading and fading.
       for (let j = 0; j < 7; j++) {
@@ -101,7 +104,7 @@ window.kathaluLife = () => {
       // The painting cut into rows two pixels high, each pushed a little sideways.
       const step = 2;
       // A flame also stretches and shrinks a little, from its foot.
-      const tall = a.kind === "flame" ? 1 + 0.05 * (S(t * 9.3) + 0.5 * S(t * 15.1)) : 1;
+      const tall = a.kind === "flame" ? 1 + 0.05 * k * (S(t * 9.3) + 0.5 * S(t * 15.1)) : 1;
       for (let vy = 0; vy < BH; vy += step) {
         const f = vy / BH;
         const dy = a.kind === "flame" ? BH - (BH - vy) * tall : vy;
@@ -138,9 +141,12 @@ window.kathaluLife = () => {
     if (l.kind === "glow") {
       const gx = P.ax + (P.bx * l.at[0]) / 100;
       const gy = P.ay + (P.by * l.at[1]) / 100;
-      const r = W * 0.3 * P.sc;
+      // Optional: `r`, its reach as a share of the width (default 0.3), and
+      // `flicker`, a quick unsteady flicker on top of the slow breath.
+      const r = W * (l.r || 0.3) * P.sc;
+      const fl = (l.flicker || 0) * (0.5 * S(t * 8.3 + l.at[0]) + 0.3 * S(t * 13.7 + l.at[1]) + 0.2 * S(t * 21.1 + l.at[0] * 2));
       const g = cx.createRadialGradient(gx, gy, 0, gx, gy, r);
-      g.addColorStop(0, `rgba(255,180,90,${0.26 * (1 + 0.14 * S(t * 1.9) + 0.07 * S(t * 4.7))})`);
+      g.addColorStop(0, `rgba(255,180,90,${Math.max(0, 0.26 * (1 + 0.14 * S(t * 1.9) + 0.07 * S(t * 4.7) + fl))})`);
       g.addColorStop(1, "rgba(255,180,90,0)");
       cx.fillStyle = g;
       cx.fillRect(0, 0, W, H);
