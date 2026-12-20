@@ -135,6 +135,9 @@ one scene.
     left out of the box).
   Never box a face, a hand or a body: only a flame, water, smoke, leaves or
   cloth.
+- **Nothing flies across the sky** (the owner's call, 2026-12-20): the
+  weather draws no kite or bird of its own. A kite or a bird goes in a scene
+  only where the story has one, painted into the picture.
 - **Light** (`light`, optional, one or two a scene): `glow x% y%`, a lamp's
   or fire's warm light that breathes (use `fx: none` with it, not `lamp`,
   whose glow sits in a fixed place); `dusk` (warmth, then dark, creeping in

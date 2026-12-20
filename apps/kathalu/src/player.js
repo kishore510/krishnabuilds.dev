@@ -509,7 +509,7 @@
       if (flash.style.opacity !== String(f)) flash.style.opacity = String(f);
       time.textContent = fmt(t) + " / " + fmt(DUR);
       if (reduce) return;
-      // The scene's own clock, so the kite and the egret pause with the story.
+      // The story's clock, so the weather pauses with the story.
       FX.draw(cx, S[i].fx, t, au.paused ? 0 : dt);
       const s = S[i];
       if (s.areas || s.light) {
