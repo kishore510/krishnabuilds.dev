@@ -600,7 +600,7 @@ describe("the YouTube cover", () => {
     const wb = coverLayout(well).band;
     expect(wb).toMatchObject({ y: 28, h: 110 });
     expect(wb.x + wb.w).toBe(1252);
-    expect(buildCoverAss(well)).toContain(`,En,,0,0,0,,{\\pos(${wb.x + wb.w / 2},68)}The Greedy Landlord's Well`);
+    expect(buildCoverAss(well)).toContain(`,En,,0,0,0,,{\\pos(${Math.round(wb.x + wb.w / 2)},68)}The Greedy Landlord's Well`);
   });
 
   it("lays the shapes over the painting, then the words", () => {

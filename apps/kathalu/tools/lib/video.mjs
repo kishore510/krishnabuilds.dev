@@ -364,7 +364,7 @@ export function coverLayout(s) {
  */
 export function buildCoverAss(s) {
   const { size, en, enSize, sub, subSize, band } = coverLayout(s);
-  const cx = band.x + band.w / 2;
+  const cx = s.enY === "right" ? Math.round(band.x + band.w / 2) : 640;
   const ev = (/** @type {string} */ style, /** @type {string} */ text) => `Dialogue: 0,0:00:00.00,0:00:05.00,${style},,0,0,0,,${text}`;
   return `${[
     "[Script Info]",
