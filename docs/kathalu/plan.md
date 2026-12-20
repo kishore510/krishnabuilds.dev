@@ -283,11 +283,13 @@ of 20 to 30 minutes.
   The cover is put together from the stories' covers, also free. An
   optional narrated opening line ("ఈ రోజు మూడు తెనాలి కథలు…") costs a few
   pence of speech: offered with its cost, made only on the owner's yes.
-- **A record in the repo.** Each collection is a file,
-  `apps/kathalu/collections/<id>.json`: its title, titleEn, the story ids in
-  order and, once uploaded, its YouTube link. That is how a later session
-  knows which stories are already in a collection, since each story is made
-  in its own session.
+- **A record in the repo.** The collections are planned as a table in
+  `docs/kathalu/backlog.md` ("YouTube collections"), and each one made is a
+  file, `apps/kathalu/collections/<id>.json`: its title, titleEn, the story
+  ids in order and, once uploaded, its YouTube link. That is how a later
+  session knows which stories are already in a collection, since each story
+  is made in its own session. The site's build ignores it: the website keeps
+  one page per story.
 - **Upload as now.** The existing YouTube step: a dry run (title,
   description with chapters, tags, cover) shown to the owner, then a private
   upload only on their yes, not made for kids, not labelled as altered
@@ -300,10 +302,11 @@ In a new session on the krishnabuilds.dev environment, say one of:
 
 > Make the next Kathalu collection.
 
-The session reads `apps/kathalu/collections/`, finds the first series (or
-theme of village tales) with three stories not yet in a collection, tells
-the owner which stories it picked and the title, and waits for a yes or a
-change before rendering.
+The session takes the first row of "YouTube collections" in
+`docs/kathalu/backlog.md` with no PR whose stories all exist (every one of
+the 30 stories already has its place there), tells the owner the stories
+and the title, and waits for a yes or a change before rendering. It fills
+in the row's PR and YouTube link.
 
 > Make a Kathalu collection of Tenali 1 to 3.
 >
@@ -326,9 +329,9 @@ collections of the same length.
 - `pnpm story youtube <id> --collection`: the existing dry run and
   confirm-code upload, for a collection.
 - The `kathalu-story` skill (or a small `kathalu-collection` section of
-  it) knows the phrases above. When a new story completes a set of three
-  in a series that are not yet collected, the story session says so in one
-  line at the end, and builds nothing unasked.
+  it) knows the phrases above. When a new story is the "Ready after" of a
+  collection in the backlog, the story session says so in one line at the
+  end, and builds nothing unasked.
 - Proof: Tenali 1 to 3 (rayala-sabha, dongala-thota, pilli-paalu),
   rendered and shown to the owner as a dry run; uploaded only on their yes.
 
