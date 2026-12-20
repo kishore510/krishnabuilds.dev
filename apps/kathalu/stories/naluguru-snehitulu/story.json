@@ -1,0 +1,241 @@
+{
+  "id": "naluguru-snehitulu",
+  "title": "నలుగురు స్నేహితులు",
+  "titleEn": "Four Friends",
+  "description": "The eldest prince says good friends matter most, and Vishnusharma tells of a crow, the mouse Hiranyaka, a tortoise and a deer who saved each other from a hunter. A Panchatantra tale in Telugu, with pictures that move and voices that tell it.",
+  "place": "an old teacher's forest ashram under a great banyan, and the forest lake of his story",
+  "moral": "మంచి స్నేహితులు ఒకరికొకరు తోడుంటే, ఏ వలా వాళ్ళను పట్టి ఉంచలేదు.",
+  "number": 21,
+  "published": "2026-12-20",
+  "themes": ["friends", "animals"],
+  "summary": "A crow, a mouse, a tortoise and a deer, and the morning they tricked a hunter together.",
+  "series": {
+    "id": "panchatantra",
+    "part": 6
+  },
+  "cover": 6,
+  "translit": {
+    "విష్ణుశర్మ": "Vishnusharma",
+    "హిరణ్యకుడు": "Hiranyakudu",
+    "లఘుపతనకుడు": "Laghupatanakudu",
+    "మంథరుడు": "Mantharudu",
+    "చిత్రాంగుడు": "Chitrangudu"
+  },
+  "narration": {
+    "file": "narration.mp3",
+    "seconds": 244.92,
+    "credit": "Told in Telugu by computer-made voices (Google Gemini: “Achernar” tells the story; “Iapetus”, “Sadachbia”, “Puck”, “Sadaltager”, “Fenrir”, “Laomedeia”, “Achird”, “Gacrux” and “Orus” speak for the people in it)."
+  },
+  "scenes": [
+    {
+      "img": "s1.jpg",
+      "alt": "In golden morning light, the three princes run to their old teacher under the banyan.",
+      "t": 0,
+      "fx": "sun",
+      "cam": [1.04, 0, 0, 1.2, -6, 3],
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [20, 0, 60, 20]
+        }
+      ],
+      "te": "ఆ రోజు పొద్దున్నే రాకుమారులు ముగ్గురూ వాదించుకుంటూ ఆశ్రమానికి పరుగెత్తుకుంటూ వచ్చారు. పెద్ద రాకుమారుడు గట్టిగా చెప్పాడు: \"గురువుగారూ, ఈ లోకంలో అన్నిటికన్నా గొప్పది మంచి స్నేహితులే!\" రెండో రాకుమారుడు అడ్డం వచ్చాడు: \"కాదు, తెలివే గొప్పది!\" చిన్న రాకుమారుడు కూడా ఊరుకోలేదు: \"కాదు, చదువే గొప్పది!\" విష్ణుశర్మ నవ్వాడు. \"అయితే ఈ రోజు మూడు కథలు చెప్తాను. ముందు స్నేహం గురించి. ఒక కాకి, ఒక ఎలుక, ఒక తాబేలు, ఒక జింక కథ విను.\"",
+      "en": "That morning the three princes came running to the ashram, arguing. The eldest said firmly, \"Teacher, the greatest thing in the world is good friends!\" The middle one cut in, \"No, wits are greatest!\" The youngest wouldn't keep quiet either: \"No, learning is greatest!\" Vishnusharma laughed. \"Then today I'll tell you three stories. First, about friendship. Listen to the story of a crow, a mouse, a tortoise and a deer.\""
+    },
+    {
+      "img": "s2.jpg",
+      "alt": "A crow leans down from a branch towards a little mouse peeping out of its hole.",
+      "t": 32.99,
+      "fx": "sun",
+      "cam": [1.04, 0, 0, 1.06, 0, 0],
+      "move": [49.21, 1.25, -8, 8],
+      "areas": [
+        {
+          "kind": "water",
+          "box": [48, 58, 52, 14]
+        },
+        {
+          "kind": "leaves",
+          "box": [78, 15, 22, 30]
+        }
+      ],
+      "te": "ఒక అడవిలో ఒక చింతచెట్టు కింద హిరణ్యకుడు అనే ఎలుక ఉండేది. ఒక రోజు అది పావురాల గుంపును వేటగాడి వల నుంచి విడిపించింది. చెట్టు మీద కూర్చున్న లఘుపతనకుడు అనే కాకి అదంతా చూసింది. కాకి కిందికి దిగి అడిగింది: \"ఎలుక మిత్రమా, నాతో స్నేహం చేస్తావా?\" హిరణ్యకుడు భయంగా కన్నంలోకి దూరాడు. \"నువ్వు కాకివి, నేను ఎలుకని. నువ్వు నన్ను తినేస్తావు!\" కాకి మూడు రోజులు అక్కడే కూర్చుని ఓపికగా ఎదురు చూసింది. చివరికి హిరణ్యకుడు నమ్మాడు. ఇద్దరూ మంచి స్నేహితులు అయ్యారు.",
+      "en": "In a forest, under a tamarind tree, lived a mouse called Hiranyaka. One day he freed a flock of doves from a hunter's net. A crow called Laghupatanaka, sitting in the tree, saw it all. The crow came down and asked, \"Mouse, my friend, will you be friends with me?\" Hiranyaka slipped into his hole in fright. \"You're a crow and I'm a mouse. You'll eat me!\" The crow sat there for three days, waiting patiently. At last Hiranyaka believed him. The two became good friends."
+    },
+    {
+      "img": "s3.jpg",
+      "alt": "By a forest lake, a tortoise, a mouse and a crow welcome a shy young deer stepping out of the reeds.",
+      "t": 70.63,
+      "fx": "sparkle",
+      "cam": [1.2, -5, 2, 1.04, 0, 0],
+      "cut": "black",
+      "areas": [
+        {
+          "kind": "water",
+          "box": [42, 26, 22, 14]
+        },
+        {
+          "kind": "leaves",
+          "box": [90, 40, 10, 55]
+        }
+      ],
+      "te": "కొన్నాళ్ళకు ఆ అడవిలో కరువు వచ్చింది. కాకి అంది: \"దూరంగా ఒక పెద్ద చెరువు ఉంది. అక్కడ నా స్నేహితుడు మంథరుడు అనే తాబేలు ఉన్నాడు. పద, అక్కడికి వెళ్దాం.\" కాకి ఎలుకను ముక్కుతో జాగ్రత్తగా పట్టుకుని ఎగిరి, చెరువు దగ్గర దించింది. తాబేలు ఇద్దర్నీ ఆనందంగా ఆహ్వానించింది. ఒక రోజు చిత్రాంగుడు అనే జింక భయంతో పరుగెత్తుకుంటూ వచ్చింది. \"వేటగాళ్ళు నా వెనకాల పడ్డారు! నన్ను కాపాడండి!\" ముగ్గురూ దాన్ని దాచి, తమతోనే ఉండమన్నారు. అలా నలుగురూ ప్రాణ స్నేహితులు అయ్యారు.",
+      "en": "After a while a drought came to that forest. The crow said, \"Far away there's a big lake. My friend Manthara the tortoise lives there. Come, let's go.\" The crow held the mouse carefully in his beak, flew off, and set him down by the lake. The tortoise welcomed them both happily. One day a deer called Chitranga came running in fear. \"Hunters are after me! Save me!\" The three hid him and asked him to stay with them. And so the four became the closest of friends."
+    },
+    {
+      "img": "s4.jpg",
+      "alt": "A deer is caught in a net; a mouse gnaws the cords while a crow keeps watch from a branch.",
+      "t": 104.41,
+      "fx": "clouds",
+      "cam": [1.04, 0, 0, 1.25, 4, 4],
+      "cut": "black",
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [0, 0, 45, 25]
+        },
+        {
+          "kind": "water",
+          "box": [0, 42, 22, 12]
+        }
+      ],
+      "te": "నలుగురూ రోజూ సాయంత్రం చెరువు దగ్గర కలుసుకుని కబుర్లు చెప్పుకునేవారు. ఒక సాయంత్రం జింక రాలేదు. తాబేలు కంగారు పడింది: \"చిత్రాంగుడు ఏమయ్యాడో!\" కాకి ఎగిరి వెళ్ళి వెతికింది. దూరంగా జింక ఒక వలలో చిక్కుకుని గింజుకుంటోంది. కాకి వెంటనే ఎలుకను తీసుకొచ్చింది. హిరణ్యకుడు తన పదునైన పళ్ళతో వల తాళ్ళను కొరకడం మొదలుపెట్టాడు.",
+      "en": "Every evening the four met by the lake and chatted. One evening the deer didn't come. The tortoise was worried. \"What's happened to Chitranga?\" The crow flew off to look. Far away, the deer was caught in a net, struggling. The crow fetched the mouse at once. Hiranyaka began to gnaw the net's cords with his sharp teeth."
+    },
+    {
+      "img": "s5.jpg",
+      "alt": "A hunter walks off with the tortoise tied to a stick, as the crow, the mouse and the deer watch from the bushes.",
+      "t": 128.77,
+      "fx": "dust",
+      "cam": [1.04, 0, 0, 1.2, -4, 3],
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [0, 0, 50, 22]
+        }
+      ],
+      "light": [
+        {
+          "kind": "dusk"
+        }
+      ],
+      "te": "అంతలో తాబేలు కూడా నెమ్మదిగా పాకుతూ అక్కడికి వచ్చింది. జింక బాధగా అంది: \"అయ్యో మిత్రమా, నువ్వెందుకు వచ్చావు? వేటగాడు వస్తే నువ్వు పరిగెత్తలేవు కదా!\" సరిగ్గా అప్పుడే వేటగాడు వచ్చాడు. హిరణ్యకుడు చివరి తాడు కొరికేశాడు. జింక దూకి పారిపోయింది. కాకి ఎగిరిపోయింది. ఎలుక కన్నంలోకి దూరింది. కానీ పాపం, తాబేలు నెమ్మదిగా పాకుతోంది. వేటగాడు దాన్ని పట్టుకుని, కర్రకు కట్టి, భుజాన వేసుకుని బయలుదేరాడు.",
+      "en": "Just then the tortoise came crawling slowly up as well. The deer said sadly, \"Oh, my friend, why did you come? If the hunter comes, you can't run!\" At that very moment the hunter came. Hiranyaka bit through the last cord. The deer leapt away. The crow flew off. The mouse slipped into a hole. But poor tortoise was crawling slowly. The hunter caught him, tied him to a stick, put it over his shoulder and set off."
+    },
+    {
+      "img": "s6.jpg",
+      "alt": "The deer lies still by the lake with the crow on his head, and the hunter drops the tortoise and runs towards him.",
+      "t": 162.38,
+      "fx": "sun",
+      "cam": [1.04, 0, 0, 1.04, 0, 0],
+      "move": [183.41, 1.25, -14, -2],
+      "areas": [
+        {
+          "kind": "water",
+          "box": [35, 37, 35, 12]
+        },
+        {
+          "kind": "leaves",
+          "box": [0, 0, 100, 18]
+        }
+      ],
+      "te": "ముగ్గురు స్నేహితులూ ఏడుస్తూ కూర్చోలేదు. కాకి ఒక ఉపాయం చెప్పింది: \"వేటగాడు చెరువు దారిలోనే వెళ్తాడు. జింకా, నువ్వు ఒడ్డున చచ్చిపోయినట్టు పడుకో. నేను నీ మీద కూర్చుని పొడుస్తున్నట్టు నటిస్తా.\" జింక గట్టు మీద కదలకుండా పడుకుంది. కాకి దాని తల మీద కూర్చుంది. వేటగాడు అది చూసి మురిసిపోయాడు: \"ఆహా, చచ్చిన జింక! తాబేలు కన్నా ఇదే మేలు!\" తాబేలును గడ్డిలో పడేసి, జింక వైపు పరుగెత్తాడు.",
+      "en": "The three friends didn't sit and cry. The crow came up with a plan. \"The hunter will go by the lake path. Deer, lie on the bank as if you're dead. I'll sit on you and pretend to peck.\" The deer lay on the bank without moving. The crow sat on his head. The hunter saw it and was delighted. \"Aha, a dead deer! Better than a tortoise!\" He dropped the tortoise in the grass and ran towards the deer."
+    },
+    {
+      "img": "s7.jpg",
+      "alt": "On a moonlit evening, the four friends are together again by the lake, laughing.",
+      "t": 191.52,
+      "fx": "fireflies",
+      "cam": [1.2, 4, 2, 1.04, 0, 0],
+      "areas": [
+        {
+          "kind": "water",
+          "box": [0, 42, 28, 14]
+        },
+        {
+          "kind": "water",
+          "box": [65, 37, 35, 9]
+        }
+      ],
+      "te": "ఆ క్షణంలోనే హిరణ్యకుడు గడ్డిలోంచి పరుగెత్తుకుంటూ వచ్చి, తాబేలు తాళ్ళు టకటకా కొరికేశాడు. తాబేలు జారి చెరువులోకి దూకింది. వేటగాడు జింక దగ్గరికి వచ్చేసరికి, కాకి కావ్ కావ్ అని అరిచి ఎగిరింది. జింక దూకి లేచి అడవిలోకి మాయమైంది. వేటగాడు వెనక్కి తిరిగి చూస్తే, తాబేలు కూడా లేదు! ఖాళీ చేతులతో తల గోక్కుంటూ వెళ్ళిపోయాడు. ఆ రాత్రి నలుగురు స్నేహితులూ చెరువు దగ్గర మళ్ళీ కలుసుకుని, హాయిగా నవ్వుకున్నారు.",
+      "en": "At that very moment Hiranyaka ran out of the grass and gnawed through the tortoise's ropes, snip, snip. The tortoise slid into the lake. As the hunter reached the deer, the crow cawed and flew up. The deer sprang up and vanished into the forest. The hunter turned round, and the tortoise was gone too! He went off empty-handed, scratching his head. That night the four friends met by the lake again and laughed happily."
+    },
+    {
+      "img": "s8.jpg",
+      "alt": "Under the banyan at midday, the eldest prince stands up proudly as his brothers frown and old Vishnusharma smiles.",
+      "t": 223.78,
+      "fx": "sun",
+      "cam": [1.2, 5, 3, 1.04, 0, 0],
+      "cut": "black",
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [0, 0, 100, 20]
+        }
+      ],
+      "te": "కథ అయిపోయేసరికి ఎండ నడినెత్తికి వచ్చింది. పెద్ద రాకుమారుడు గర్వంగా లేచి నిలబడ్డాడు. \"చూశారా? స్నేహితులే గొప్ప అని నేను ముందే చెప్పాను!\" విష్ణుశర్మ నవ్వాడు. \"తొందరపడకు, నాయనా. ఇంకా రోజు చాలా ఉంది.\" మంచి స్నేహితులు ఒకరికొకరు తోడుంటే, ఏ వలా వాళ్ళను పట్టి ఉంచలేదు.",
+      "en": "By the time the story was over, the sun was high overhead. The eldest prince stood up proudly. \"See? I told you good friends are greatest!\" Vishnusharma laughed. \"Don't be in a hurry, my boy. There's a long day still ahead.\" When good friends stand by each other, no net can hold them."
+    }
+  ],
+  "cues": [
+    [0, 5.74, "ఆ రోజు పొద్దున్నే రాకుమారులు ముగ్గురూ వాదించుకుంటూ ఆశ్రమానికి పరుగెత్తుకుంటూ వచ్చారు."],
+    [5.74, 11.85, "పెద్ద రాకుమారుడు గట్టిగా చెప్పాడు: \"గురువుగారూ, ఈ లోకంలో అన్నిటికన్నా గొప్పది మంచి స్నేహితులే!\""],
+    [12.53, 16.23, "రెండో రాకుమారుడు అడ్డం వచ్చాడు: \"కాదు, తెలివే గొప్పది!\""],
+    [16.23, 19.99, "చిన్న రాకుమారుడు కూడా ఊరుకోలేదు: \"కాదు, చదువే గొప్పది!\""],
+    [20.43, 21.63, "విష్ణుశర్మ నవ్వాడు."],
+    [22.12, 31.97, "\"అయితే ఈ రోజు మూడు కథలు చెప్తాను. ముందు స్నేహం గురించి. ఒక కాకి, ఒక ఎలుక, ఒక తాబేలు, ఒక జింక కథ విను.\""],
+    [32.99, 37.49, "ఒక అడవిలో ఒక చింతచెట్టు కింద హిరణ్యకుడు అనే ఎలుక ఉండేది."],
+    [37.49, 42.19, "ఒక రోజు అది పావురాల గుంపును వేటగాడి వల నుంచి విడిపించింది."],
+    [42.19, 46.69, "చెట్టు మీద కూర్చున్న లఘుపతనకుడు అనే కాకి అదంతా చూసింది."],
+    [46.69, 52.29, "కాకి కిందికి దిగి అడిగింది: \"ఎలుక మిత్రమా, నాతో స్నేహం చేస్తావా?\""],
+    [53.08, 55.56, "హిరణ్యకుడు భయంగా కన్నంలోకి దూరాడు."],
+    [56.42, 60.09, "\"నువ్వు కాకివి, నేను ఎలుకని. నువ్వు నన్ను తినేస్తావు!\""],
+    [60.86, 65.03, "కాకి మూడు రోజులు అక్కడే కూర్చుని ఓపికగా ఎదురు చూసింది."],
+    [65.03, 67.2, "చివరికి హిరణ్యకుడు నమ్మాడు."],
+    [67.68, 69.63, "ఇద్దరూ మంచి స్నేహితులు అయ్యారు."],
+    [70.63, 72.87, "కొన్నాళ్ళకు ఆ అడవిలో కరువు వచ్చింది."],
+    [73.23, 81.22, "కాకి అంది: \"దూరంగా ఒక పెద్ద చెరువు ఉంది. అక్కడ నా స్నేహితుడు మంథరుడు అనే తాబేలు ఉన్నాడు. పద, అక్కడికి వెళ్దాం.\""],
+    [82.04, 86.4, "కాకి ఎలుకను ముక్కుతో జాగ్రత్తగా పట్టుకుని ఎగిరి, చెరువు దగ్గర దించింది."],
+    [86.99, 89.43, "తాబేలు ఇద్దర్నీ ఆనందంగా ఆహ్వానించింది."],
+    [89.83, 93.66, "ఒక రోజు చిత్రాంగుడు అనే జింక భయంతో పరుగెత్తుకుంటూ వచ్చింది."],
+    [94.49, 97.49, "\"వేటగాళ్ళు నా వెనకాల పడ్డారు! నన్ను కాపాడండి!\""],
+    [98.3, 100.82, "ముగ్గురూ దాన్ని దాచి, తమతోనే ఉండమన్నారు."],
+    [101.32, 103.39, "అలా నలుగురూ ప్రాణ స్నేహితులు అయ్యారు."],
+    [104.41, 109.18, "నలుగురూ రోజూ సాయంత్రం చెరువు దగ్గర కలుసుకుని కబుర్లు చెప్పుకునేవారు."],
+    [109.18, 110.77, "ఒక సాయంత్రం జింక రాలేదు."],
+    [111.33, 114.45, "తాబేలు కంగారు పడింది: \"చిత్రాంగుడు ఏమయ్యాడో!\""],
+    [115.11, 116.73, "కాకి ఎగిరి వెళ్ళి వెతికింది."],
+    [117.19, 120.64, "దూరంగా జింక ఒక వలలో చిక్కుకుని గింజుకుంటోంది."],
+    [120.64, 123.2, "కాకి వెంటనే ఎలుకను తీసుకొచ్చింది."],
+    [123.67, 127.77, "హిరణ్యకుడు తన పదునైన పళ్ళతో వల తాళ్ళను కొరకడం మొదలుపెట్టాడు."],
+    [128.77, 132.38, "అంతలో తాబేలు కూడా నెమ్మదిగా పాకుతూ అక్కడికి వచ్చింది."],
+    [132.8, 140.4, "జింక బాధగా అంది: \"అయ్యో మిత్రమా, నువ్వెందుకు వచ్చావు? వేటగాడు వస్తే నువ్వు పరిగెత్తలేవు కదా!\""],
+    [141.1, 143.81, "సరిగ్గా అప్పుడే వేటగాడు వచ్చాడు."],
+    [144.13, 146.59, "హిరణ్యకుడు చివరి తాడు కొరికేశాడు."],
+    [146.59, 148.2, "జింక దూకి పారిపోయింది."],
+    [148.68, 149.74, "కాకి ఎగిరిపోయింది."],
+    [150.13, 151.88, "ఎలుక కన్నంలోకి దూరింది."],
+    [152.59, 155.99, "కానీ పాపం, తాబేలు నెమ్మదిగా పాకుతోంది."],
+    [156.66, 161.38, "వేటగాడు దాన్ని పట్టుకుని, కర్రకు కట్టి, భుజాన వేసుకుని బయలుదేరాడు."],
+    [162.38, 165.15, "ముగ్గురు స్నేహితులూ ఏడుస్తూ కూర్చోలేదు."],
+    [165.15, 174.92, "కాకి ఒక ఉపాయం చెప్పింది: \"వేటగాడు చెరువు దారిలోనే వెళ్తాడు. జింకా, నువ్వు ఒడ్డున చచ్చిపోయినట్టు పడుకో. నేను నీ మీద కూర్చుని పొడుస్తున్నట్టు నటిస్తా.\""],
+    [175.47, 177.85, "జింక గట్టు మీద కదలకుండా పడుకుంది."],
+    [178.3, 180.12, "కాకి దాని తల మీద కూర్చుంది."],
+    [180.65, 186.81, "వేటగాడు అది చూసి మురిసిపోయాడు: \"ఆహా, చచ్చిన జింక! తాబేలు కన్నా ఇదే మేలు!\""],
+    [187.46, 190.52, "తాబేలును గడ్డిలో పడేసి, జింక వైపు పరుగెత్తాడు."],
+    [191.52, 198.65, "ఆ క్షణంలోనే హిరణ్యకుడు గడ్డిలోంచి పరుగెత్తుకుంటూ వచ్చి, తాబేలు తాళ్ళు టకటకా కొరికేశాడు."],
+    [199.28, 201.77, "తాబేలు జారి చెరువులోకి దూకింది."],
+    [201.77, 207.45, "వేటగాడు జింక దగ్గరికి వచ్చేసరికి, కాకి కావ్ కావ్ అని అరిచి ఎగిరింది."],
+    [208.17, 210.82, "జింక దూకి లేచి అడవిలోకి మాయమైంది."],
+    [211.25, 213.81, "వేటగాడు వెనక్కి తిరిగి చూస్తే, తాబేలు కూడా లేదు!"],
+    [214.33, 217.12, "ఖాళీ చేతులతో తల గోక్కుంటూ వెళ్ళిపోయాడు."],
+    [218.02, 222.78, "ఆ రాత్రి నలుగురు స్నేహితులూ చెరువు దగ్గర మళ్ళీ కలుసుకుని, హాయిగా నవ్వుకున్నారు."],
+    [223.78, 226.42, "కథ అయిపోయేసరికి ఎండ నడినెత్తికి వచ్చింది."],
+    [227.09, 229.44, "పెద్ద రాకుమారుడు గర్వంగా లేచి నిలబడ్డాడు."],
+    [229.76, 233.2, "\"చూశారా? స్నేహితులే గొప్ప అని నేను ముందే చెప్పాను!\""],
+    [234.25, 235.37, "విష్ణుశర్మ నవ్వాడు."],
+    [236.04, 239.11, "\"తొందరపడకు, నాయనా. ఇంకా రోజు చాలా ఉంది.\""],
+    [240.19, 244.92, "మంచి స్నేహితులు ఒకరికొకరు తోడుంటే, ఏ వలా వాళ్ళను పట్టి ఉంచలేదు."]
+  ]
+}
