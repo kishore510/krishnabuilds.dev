@@ -121,10 +121,10 @@ en: The soldiers dragged Bheemanna into the court. The moment he saw the whip, h
 
 fx: petals
 cam: 1.06 0 0 1.08 0 2
-move: krishnadevaraya 1.22 5 8
-beat: before 2 22 6 20 30: King Krishnadevaraya's face is stern and cross, brows knitted, eyes narrowed, mouth closed in a firm frown under his moustache, head upright, not laughing; everything else exactly the same
+move: krishnadevaraya 1.22 -8 6
+beat: before 2 63 12 17 28: King Krishnadevaraya's face is stern and cross, brows knitted, eyes narrowed, mouth closed in a firm frown under his moustache, head upright, not laughing; everything else exactly the same
 who: krishnadevaraya, tenali, guard
-paint: Bright, vivid, cheerful colours and golden light, lively comic expressions, in the spirit of a funny tale. The golden pillared court hall. King Krishnadevaraya on his throne throws back his head laughing, holding out a small plain red silk drawstring bag (no symbols or marks on it) to Ramakrishna, who bows with a cheeky grin. In the foreground, the guard Bheemanna, without his spear, trudges sheepishly away carrying a big broom over his shoulder. Courtiers laugh and flower petals drift down.
+paint: Bright, vivid, cheerful colours and golden light, lively comic expressions, in the spirit of a funny tale. The golden pillared court hall. King Krishnadevaraya on his throne throws back his head laughing, holding out a small plain red silk drawstring bag (no symbols or marks on it) to Ramakrishna, who bows with a cheeky grin. In the foreground, the guard Bheemanna, without his spear, trudges sheepishly away carrying a big broom over his shoulder. Courtiers laugh and flower petals drift down. Nobody stands behind or leans on the throne: every person in the picture is whole, with a head, and the courtiers stand clear of the throne on the left.
 alt: The king laughs and gives Ramakrishna a bag of gold, as the guard trudges off with a broom on his shoulder
 te: రాయలు కోపంగా చూశారు. కానీ రామకృష్ణ తెలివికి నవ్వు ఆపుకోలేకపోయారు: [krishnadevaraya] "భీమన్నా, నువ్వు లాక్కున్నదంతా ఎవరిది వాళ్లకు తిరిగి ఇచ్చెయ్యి. నెల రోజులు గుర్రపుశాల ఊడ్చు! రామకృష్ణా, ఇదిగో నీ అసలు బహుమానం." రాయలు రామకృష్ణ చేతిలో బంగారు నాణేల సంచి పెట్టారు.
 en: Rayalu glared at him. But he couldn't help laughing at Ramakrishna's cleverness: "Bheemanna, give back everything you grabbed, to whoever it belongs. And for a month, you'll sweep the stables! Ramakrishna, here is your real reward." Rayalu put a bag of gold coins in Ramakrishna's hand.

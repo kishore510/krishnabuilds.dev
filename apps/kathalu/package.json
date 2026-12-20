@@ -1,7 +1,7 @@
 {
   "name": "@krishnabuilds/kathalu",
   "private": true,
-  "version": "0.32.1",
+  "version": "0.32.2",
   "description": "Kathalu: Telugu village tales, told aloud, with pictures that move.",
   "type": "module",
   "scripts": {
