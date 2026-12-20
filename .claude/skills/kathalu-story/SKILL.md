@@ -238,8 +238,12 @@ above hold for each story, with these changes:
    so nothing paid for is lost if the session or the credit ends.
 6. **One video**: once all three are assembled and built, `pnpm story set
    <set-id>` (in the background, about 15 minutes) records the bridges and
-   joins everything. Look at frames around each join (the opening, each
-   bridge, the end screen) and send the owner the video's chapters and the
+   joins everything. Look at a frame a second from 10 s before each join
+   to 10 s after (the opening, each bridge, the end screen) and transcribe
+   the audio there: each bridge over a picture that matches its words (a
+   frame picture for words about the frame, never the next tale's first
+   scene), read once with no English, and no site name between stories
+   (the owner's catch on Set A, 2026-12-20) and send the owner the video's chapters and the
    cover; offer the MP4 if they want to watch it.
 7. **YouTube, one upload for the set**: `pnpm story youtube <set-id> --set`
    is the dry run; upload with `--confirm=<code>` only on the owner's yes,
