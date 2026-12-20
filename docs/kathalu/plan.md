@@ -635,4 +635,4 @@ next Kathalu set" (or "Finish the Kathalu set" to carry one on); see
 | V3: a beat and depth (kept for special stories) | 2026-12-19 | #313 | 0.28.0 | https://kathalu.krishnabuilds.dev/dongala-thota/ |
 | Livelier staging: most scenes move | 2026-12-19 | #314 | 0.28.1 | (staging rule for new stories) |
 | Plan: story sets, one YouTube video per three stories | 2026-12-20 | #326 | (none) | (no build) |
-| C1: the set step | 2026-12-20 | PRNUM | 0.34.0 | (tools only) |
+| C1: the set step | 2026-12-20 | #327 | 0.34.0 | (tools only) |
