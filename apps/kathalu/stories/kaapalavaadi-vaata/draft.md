@@ -15,6 +15,7 @@ style: stories/gowri-hotel/img/s6.jpg
 voice: Achernar
 direction: Tell the greedy guard with comic swagger, the old farmer gently, the hundred lashes with a gasp, and the guard's collapse with mischief and laughter.
 cover: 4
+coverEn: 450
 
 ## Characters
 
