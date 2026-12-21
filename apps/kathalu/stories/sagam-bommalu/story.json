@@ -1,0 +1,181 @@
+{
+  "id": "sagam-bommalu",
+  "title": "సగం బొమ్మలు",
+  "titleEn": "The Painter's Half-Portraits",
+  "description": "At Dasara, Tathacharya brings King Krishnadevaraya a famous painter who paints only one side of every face, and says the rest must be imagined. Tenali Ramakrishna takes a week behind a curtain and paints a wall of his own. A Telugu Tenali tale, with painted pictures and a voice that tells it.",
+  "place": "Vijayanagara, in Krishnadevaraya's court and its new painted hall, on the fifth day of Dasara",
+  "moral": "సగం పని చేసి, పూర్తి గొప్పలు చెప్పుకోకూడదు.",
+  "number": 25,
+  "published": "2026-12-21",
+  "themes": ["clever", "festivals"],
+  "summary": "A proud painter paints only one side of every face, so Tenali paints a wall of tails, ears and legs.",
+  "series": {
+    "id": "tenali",
+    "part": 6
+  },
+  "cover": 5,
+  "translit": {
+    "రామకృష్ణ": "Ramakrishna",
+    "రాయల": "Rayala",
+    "రాయలు": "Rayalu",
+    "విజయనగర": "Vijayanagara",
+    "తాతాచార్య": "Tathacharya",
+    "విజయదశమి": "Vijayadashami",
+    "చిత్రసేన": "Chitrasena"
+  },
+  "narration": {
+    "file": "narration.mp3",
+    "seconds": 166.56,
+    "credit": "Told in Telugu by computer-made voices (Google Gemini: “Achernar” tells the story; “Rasalgethi”, “Alnilam”, “Sadachbia” and “Umbriel” speak for the people in it)."
+  },
+  "scenes": [
+    {
+      "img": "s1.jpg",
+      "alt": "The golden court decorated for Dasara with mango leaves and marigolds, the king on his throne, Tathacharya eyeing Ramakrishna",
+      "t": 0,
+      "fx": "sparkle",
+      "cam": [1.04, 0, 0, 1.06, 0, 1],
+      "areas": [
+        {
+          "kind": "flame",
+          "box": [26.8, 40.5, 2.6, 5.5]
+        },
+        {
+          "kind": "flame",
+          "box": [77.4, 41.5, 2.8, 5.5]
+        }
+      ],
+      "te": "దసరా ఐదో రోజు. రాజసభ బంతిపూల దండలతో, మామిడి తోరణాలతో కళకళలాడుతోంది. తాతాచార్యులు సభలో లేచి నిలబడ్డారు: \"మహారాజా, ఈ దసరాకు మన కొత్త మందిరం గోడల మీద బొమ్మలు వేయడానికి, దేశంలోనే గొప్ప చిత్రకారుణ్ణి తీసుకొచ్చాను. అతని పేరు చిత్రసేనుడు.\" తర్వాత రామకృష్ణ వైపు చూసి చిన్నగా నవ్వారు: \"బొమ్మలంటే ఏమిటో, కొందరికి ఇప్పుడు తెలుస్తుంది.\"",
+      "en": "The fifth day of Dasara. The royal court was bright with marigold strings and mango-leaf garlands. Tathacharya rose in court: \"Your Majesty, to paint the walls of our new hall for this Dasara, I have brought the greatest painter in the land. His name is Chitrasena.\" Then he glanced at Ramakrishna with a little smile: \"Now some people will learn what painting really is.\""
+    },
+    {
+      "img": "s2.jpg",
+      "alt": "The painter stands proudly before his wall of side-on faces, the king delighted, Ramakrishna peering closely",
+      "t": 30.82,
+      "fx": "sparkle",
+      "cam": [1.2, 4, -2, 1.04, 0, 0],
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [91, 12, 9, 30]
+        }
+      ],
+      "te": "చిత్రసేనుడు నాలుగు రోజులు కష్టపడి మందిరం గోడ నిండా బొమ్మలు వేశాడు. రాజులు, రాణులు, గుర్రాలు, ఏనుగులు. రంగులు మెరిసిపోతున్నాయి. రాయలు చూసి మురిసిపోయారు: \"అద్భుతం! ఎంత అందంగా ఉన్నాయి!\" కానీ రామకృష్ణ దగ్గరికి వెళ్లి చూశాడు. ప్రతి బొమ్మలోనూ ముఖం ఒక పక్క మాత్రమే ఉంది. ఒక కన్ను, ఒక చెవి, సగం మీసం!",
+      "en": "Chitrasena worked hard for four days and covered the hall wall with paintings. Kings, queens, horses and elephants. The colours gleamed. Rayalu looked and was delighted: \"Wonderful! How beautiful they are!\" But Ramakrishna went up close and looked. In every painting the face showed only one side. One eye, one ear, half a moustache!"
+    },
+    {
+      "img": "s3.jpg",
+      "alt": "The haughty painter lifts his nose as Ramakrishna questions him and Tathacharya wags a finger",
+      "t": 55.59,
+      "fx": "none",
+      "cam": [1.04, 0, 0, 1.04, 0, 0],
+      "move": [64.22, 1.22, -6, 4],
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [0, 80, 8, 20]
+        },
+        {
+          "kind": "leaves",
+          "box": [92, 84, 8, 16]
+        }
+      ],
+      "te": "రామకృష్ణ అడిగాడు: \"చిత్రసేనా, ఈ ముఖాల రెండో సగం ఎక్కడ?\" చిత్రసేనుడు గర్వంగా తల ఎత్తాడు: \"రెండో సగాన్ని చూసేవాళ్లే ఊహించుకోవాలి. అదే గొప్ప కళ రహస్యం!\" తాతాచార్యులు వెంటనే అందుకున్నారు: \"కళ అర్థం కానివాళ్లే ఇలాంటి ప్రశ్నలు వేస్తారు. చేతనైతే నువ్వే ఒక బొమ్మ వెయ్యి రామకృష్ణా!\" రామకృష్ణ నవ్వాడు: \"సరే. వారం రోజులు ఇవ్వండి. పక్క గోడ నాది.\"",
+      "en": "Ramakrishna asked: \"Chitrasena, where is the other half of these faces?\" Chitrasena lifted his head proudly: \"The other half, the viewer must imagine. That is the secret of great art!\" Tathacharya chimed in at once: \"Only those who don't understand art ask such questions. If you can, paint a picture yourself, Ramakrishna!\" Ramakrishna smiled: \"All right. Give me a week. The next wall is mine.\""
+    },
+    {
+      "img": "s4.jpg",
+      "alt": "Ramakrishna peeks out from behind a red curtain with paint on his cheek, as courtiers try to peep and Tathacharya chuckles",
+      "t": 84.25,
+      "fx": "none",
+      "cam": [1.04, 0, 0, 1.16, -4, 2],
+      "areas": [
+        {
+          "kind": "cloth",
+          "box": [27, 25, 15, 60]
+        }
+      ],
+      "light": [
+        {
+          "kind": "glow",
+          "at": [73, 15]
+        }
+      ],
+      "te": "రామకృష్ణ పక్క గోడ ముందు పెద్ద తెర కట్టాడు. వారం రోజులు తెర వెనక రంగుల కుండలతో, కుంచెలతో ఏదో చేస్తూనే ఉన్నాడు. సభికులు తొంగి చూడాలని ప్రయత్నించారు, కానీ రామకృష్ణ ఎవరినీ రానివ్వలేదు. తాతాచార్యులు నవ్వుకున్నారు: \"కవిగారు కుంచె పట్టారట! చూద్దాం, ఏం గీస్తారో.\"",
+      "en": "Ramakrishna hung a big curtain in front of the next wall. For a whole week he kept busy behind it with pots of paint and brushes. Courtiers tried to peep, but Ramakrishna let no one near. Tathacharya chuckled: \"The poet has picked up a brush, they say! Let's see what he draws.\""
+    },
+    {
+      "img": "s5.jpg",
+      "alt": "The curtain comes down on a wall of scattered pieces, a tail, an ear, a hand, a leg, and the king stares bewildered",
+      "t": 106.31,
+      "fx": "sparkle",
+      "cam": [1.04, 0, 0, 1.04, 0, 0],
+      "cut": "black",
+      "move": [122.79, 1.22, 6, 4],
+      "areas": [
+        {
+          "kind": "cloth",
+          "box": [63, 0, 7, 38]
+        },
+        {
+          "kind": "leaves",
+          "box": [95, 15, 5, 30]
+        }
+      ],
+      "te": "వారం తర్వాత, రాయలు సభికులతో వచ్చారు. రామకృష్ణ తెర లాగాడు. గోడ మీద ఇక్కడ ఒక గుర్రం తోక, అక్కడ ఒక ఏనుగు చెవి, ఒక మూల ఒక చెయ్యి, మరో మూల ఒక కాలు, మధ్యలో సగం బండి చక్రం! రాయలు తెల్లబోయారు: \"రామకృష్ణా, ఇదేమిటి? మిగతా బొమ్మ ఎక్కడ?\" రామకృష్ణ వినయంగా చెప్పాడు: \"మిగతాది చూసేవాళ్లే ఊహించుకోవాలి మహారాజా. అదే గొప్ప కళ రహస్యం!\"",
+      "en": "A week later, Rayalu came with his courtiers. Ramakrishna pulled the curtain aside. On the wall: a horse's tail here, an elephant's ear there, a hand in one corner, a leg in another, and half a cartwheel in the middle! Rayalu stared: \"Ramakrishna, what is this? Where is the rest of the picture?\" Ramakrishna said humbly: \"The rest, the viewer must imagine, Your Majesty. That is the secret of great art!\""
+    },
+    {
+      "img": "s6.jpg",
+      "alt": "The king laughs with a hand on the ashamed painter's shoulder, as Tathacharya tiptoes away behind a pillar",
+      "t": 134.89,
+      "fx": "petals",
+      "cam": [1.06, 0, 0, 1.08, 0, 2],
+      "move": [142.93, 1.22, -6, 4],
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [2, 2, 7, 33]
+        },
+        {
+          "kind": "leaves",
+          "box": [92, 0, 7, 40]
+        }
+      ],
+      "te": "సభ అంతా పగలబడి నవ్వింది. రాయలకు అసలు సంగతి అర్థమైంది. చిత్రసేనుడు సిగ్గుతో తల దించుకున్నాడు: \"మహారాజా, నిజం చెప్తాను. నాకు ముఖం పక్కనుంచే గీయడం వచ్చు. ఎదురుగా గీయడం ఇంకా నేర్చుకోలేదు.\" రాయలు నవ్వుతూ అన్నారు: \"నిజం చెప్పావు, అదే మంచిది. పూర్తిగా నేర్చుకుని మళ్లీ రా. అప్పుడు నిండు బొమ్మలు వేద్దువుగాని.\" తాతాచార్యులు మాత్రం ఎవరికీ కనబడకుండా వెనక్కి జారుకున్నారు. సగం పని చేసి, పూర్తి గొప్పలు చెప్పుకోకూడదు.",
+      "en": "The whole court roared with laughter. Rayalu understood what had really happened. Chitrasena hung his head in shame: \"Your Majesty, I'll tell the truth. I can only draw a face from the side. I haven't yet learned to draw one from the front.\" Rayalu said, laughing: \"You told the truth, and that is good. Learn it all and come back. Then you shall paint whole pictures.\" But Tathacharya slipped quietly away, where no one could see him. Don't do half the work and boast of the whole."
+    }
+  ],
+  "cues": [
+    [0, 1.39, "దసరా ఐదో రోజు."],
+    [1.85, 7.1, "రాజసభ బంతిపూల దండలతో, మామిడి తోరణాలతో కళకళలాడుతోంది."],
+    [8.06, 22.17, "తాతాచార్యులు సభలో లేచి నిలబడ్డారు: \"మహారాజా, ఈ దసరాకు మన కొత్త మందిరం గోడల మీద బొమ్మలు వేయడానికి, దేశంలోనే గొప్ప చిత్రకారుణ్ణి తీసుకొచ్చాను. అతని పేరు చిత్రసేనుడు.\""],
+    [22.88, 29.8, "తర్వాత రామకృష్ణ వైపు చూసి చిన్నగా నవ్వారు: \"బొమ్మలంటే ఏమిటో, కొందరికి ఇప్పుడు తెలుస్తుంది.\""],
+    [30.82, 35.46, "చిత్రసేనుడు నాలుగు రోజులు కష్టపడి మందిరం గోడ నిండా బొమ్మలు వేశాడు."],
+    [35.84, 39.14, "రాజులు, రాణులు, గుర్రాలు, ఏనుగులు."],
+    [39.64, 41, "రంగులు మెరిసిపోతున్నాయి."],
+    [41.42, 45.65, "రాయలు చూసి మురిసిపోయారు: \"అద్భుతం! ఎంత అందంగా ఉన్నాయి!\""],
+    [46.22, 48.22, "కానీ రామకృష్ణ దగ్గరికి వెళ్లి చూశాడు."],
+    [48.59, 52.4, "ప్రతి బొమ్మలోనూ ముఖం ఒక పక్క మాత్రమే ఉంది."],
+    [52.4, 54.57, "ఒక కన్ను, ఒక చెవి, సగం మీసం!"],
+    [55.59, 60.86, "రామకృష్ణ అడిగాడు: \"చిత్రసేనా, ఈ ముఖాల రెండో సగం ఎక్కడ?\""],
+    [61.71, 68.83, "చిత్రసేనుడు గర్వంగా తల ఎత్తాడు: \"రెండో సగాన్ని చూసేవాళ్లే ఊహించుకోవాలి. అదే గొప్ప కళ రహస్యం!\""],
+    [69.46, 77.36, "తాతాచార్యులు వెంటనే అందుకున్నారు: \"కళ అర్థం కానివాళ్లే ఇలాంటి ప్రశ్నలు వేస్తారు. చేతనైతే నువ్వే ఒక బొమ్మ వెయ్యి రామకృష్ణా!\""],
+    [77.9, 83.24, "రామకృష్ణ నవ్వాడు: \"సరే. వారం రోజులు ఇవ్వండి. పక్క గోడ నాది.\""],
+    [84.25, 87.27, "రామకృష్ణ పక్క గోడ ముందు పెద్ద తెర కట్టాడు."],
+    [87.88, 93.18, "వారం రోజులు తెర వెనక రంగుల కుండలతో, కుంచెలతో ఏదో చేస్తూనే ఉన్నాడు."],
+    [93.99, 98.72, "సభికులు తొంగి చూడాలని ప్రయత్నించారు, కానీ రామకృష్ణ ఎవరినీ రానివ్వలేదు."],
+    [99.39, 105.31, "తాతాచార్యులు నవ్వుకున్నారు: \"కవిగారు కుంచె పట్టారట! చూద్దాం, ఏం గీస్తారో.\""],
+    [106.31, 109.17, "వారం తర్వాత, రాయలు సభికులతో వచ్చారు."],
+    [109.52, 111.04, "రామకృష్ణ తెర లాగాడు."],
+    [111.48, 120.64, "గోడ మీద ఇక్కడ ఒక గుర్రం తోక, అక్కడ ఒక ఏనుగు చెవి, ఒక మూల ఒక చెయ్యి, మరో మూల ఒక కాలు, మధ్యలో సగం బండి చక్రం!"],
+    [121.03, 126.2, "రాయలు తెల్లబోయారు: \"రామకృష్ణా, ఇదేమిటి? మిగతా బొమ్మ ఎక్కడ?\""],
+    [126.83, 133.89, "రామకృష్ణ వినయంగా చెప్పాడు: \"మిగతాది చూసేవాళ్లే ఊహించుకోవాలి మహారాజా. అదే గొప్ప కళ రహస్యం!\""],
+    [134.89, 136.65, "సభ అంతా పగలబడి నవ్వింది."],
+    [137.37, 139.31, "రాయలకు అసలు సంగతి అర్థమైంది."],
+    [139.73, 150.1, "చిత్రసేనుడు సిగ్గుతో తల దించుకున్నాడు: \"మహారాజా, నిజం చెప్తాను. నాకు ముఖం పక్కనుంచే గీయడం వచ్చు. ఎదురుగా గీయడం ఇంకా నేర్చుకోలేదు.\""],
+    [150.64, 158.54, "రాయలు నవ్వుతూ అన్నారు: \"నిజం చెప్పావు, అదే మంచిది. పూర్తిగా నేర్చుకుని మళ్లీ రా. అప్పుడు నిండు బొమ్మలు వేద్దువుగాని.\""],
+    [159.33, 163.29, "తాతాచార్యులు మాత్రం ఎవరికీ కనబడకుండా వెనక్కి జారుకున్నారు."],
+    [163.74, 166.56, "సగం పని చేసి, పూర్తి గొప్పలు చెప్పుకోకూడదు."]
+  ]
+}

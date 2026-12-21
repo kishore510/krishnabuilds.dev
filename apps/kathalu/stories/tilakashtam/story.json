@@ -1,0 +1,179 @@
+{
+  "id": "tilakashtam",
+  "title": "తిలకాష్ఠ మహిష బంధనం",
+  "titleEn": "The Boasting Pandit",
+  "description": "On the eve of Vijayadashami, Tathacharya brings a boasting pandit from Kashi to King Krishnadevaraya's court, a man who claims to have read every book in the world. Tenali Ramakrishna arrives with a silk-wrapped bundle and a question about a book called Tilakashta Mahisha Bandhanam. A Telugu Tenali tale, with painted pictures and a voice that tells it.",
+  "place": "Vijayanagara, in Krishnadevaraya's court, on the ninth day of Dasara and on Vijayadashami",
+  "moral": "గొప్పలు చెప్పేవాడి గొప్ప, ఒక్క ప్రశ్నతో బయటపడుతుంది.",
+  "number": 26,
+  "published": "2026-12-21",
+  "themes": ["clever", "festivals"],
+  "summary": "A pandit claims he's read every book, so Tenali asks him about Tilakashta Mahisha Bandhanam.",
+  "series": {
+    "id": "tenali",
+    "part": 7
+  },
+  "cover": 3,
+  "translit": {
+    "రామకృష్ణ": "Ramakrishna",
+    "రాయల": "Rayala",
+    "రాయలు": "Rayalu",
+    "విజయనగర": "Vijayanagara",
+    "తాతాచార్య": "Tathacharya",
+    "విజయదశమి": "Vijayadashami",
+    "విద్యాధర": "Vidyadhara",
+    "తిలకాష్ఠ": "Tilakashta",
+    "కాష్ఠం": "kashtham"
+  },
+  "narration": {
+    "file": "narration.mp3",
+    "seconds": 157.78,
+    "credit": "Told in Telugu by computer-made voices (Google Gemini: “Achernar” tells the story; “Rasalgethi”, “Charon”, “Sadachbia” and “Alnilam” speak for the people in it)."
+  },
+  "scenes": [
+    {
+      "img": "s1.jpg",
+      "alt": "The golden court decorated for Dasara with mango leaves and marigolds, the king on his throne, Tathacharya eyeing Ramakrishna",
+      "t": 0,
+      "fx": "sparkle",
+      "cam": [1.04, 0, 0, 1.06, 0, 1],
+      "areas": [
+        {
+          "kind": "flame",
+          "box": [26.8, 40.5, 2.6, 5.5]
+        },
+        {
+          "kind": "flame",
+          "box": [77.4, 41.5, 2.8, 5.5]
+        }
+      ],
+      "te": "దసరా తొమ్మిదో రోజు. రేపే విజయదశమి. ఆ రోజు సభకు ఒక పెద్ద పండితుడు వచ్చాడు. అతని వెనక ఒక బండి నిండా పుస్తకాలు, తాళపత్రాలు. తాతాచార్యులు అతన్ని గొప్పగా పరిచయం చేశారు: \"మహారాజా, ఈయన కాశీ నుంచి వచ్చిన విద్యాధరులు. ఈయన చదవని గ్రంథం లోకంలోనే లేదు. నేనే ఆహ్వానించాను.\"",
+      "en": "The ninth day of Dasara. Tomorrow would be Vijayadashami. That day a great pandit came to court, with a whole cartload of books and palm-leaf manuscripts behind him. Tathacharya introduced him grandly: \"Your Majesty, this is Vidyadhara, from Kashi. There is no book in the world he hasn't read. I invited him myself.\""
+    },
+    {
+      "img": "s2.jpg",
+      "alt": "The stout pandit puffs out his chest and challenges the court, as Tathacharya whispers smugly to Ramakrishna",
+      "t": 23.03,
+      "fx": "sparkle",
+      "cam": [1.04, 0, 0, 1.04, 0, 0],
+      "move": [28.13, 1.22, 4, 4],
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [5, 3, 90, 12]
+        }
+      ],
+      "te": "విద్యాధరులు సభ మధ్యలో నిలబడి, గడ్డం నిమురుకుంటూ సవాలు చేశారు: \"ఈ సభలో ఎవరైనా నాతో వాదించగలరా? ఏ గ్రంథం గురించైనా అడగండి!\" సభలో ఉన్న పండితులు ఒకరి ముఖం ఒకరు చూసుకున్నారు. ఎవరూ నోరు విప్పలేదు. తాతాచార్యులు రామకృష్ణ వైపు తిరిగి గుసగుసలాడారు: \"ఇప్పుడు చూద్దాం, నీ తెలివి ఎంతో!\"",
+      "en": "Vidyadhara stood in the middle of the court and, stroking his beard, made his challenge: \"Can anyone in this court debate with me? Ask me about any book at all!\" The court's scholars looked at one another. Nobody opened their mouth. Tathacharya turned to Ramakrishna and whispered: \"Now let's see how clever you are!\""
+    },
+    {
+      "img": "s3.jpg",
+      "alt": "Ramakrishna strides up with a silk-wrapped bundle on his shoulder, and the boasting pandit gulps nervously",
+      "t": 45.86,
+      "fx": "none",
+      "cam": [1.04, 0, 0, 1.04, 0, 0],
+      "move": [52.44, 1.22, -4, 4],
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [20, 4, 60, 8]
+        },
+        {
+          "kind": "flame",
+          "box": [3.5, 26, 3, 5]
+        }
+      ],
+      "te": "అప్పుడు రామకృష్ణ, భుజం మీద పట్టు గుడ్డలో చుట్టిన ఒక పెద్ద మూటతో, గంభీరంగా ముందుకు వచ్చాడు: \"పండితులవారూ, మీరు తిలకాష్ఠ మహిష బంధనం అనే గ్రంథం చదివారా? రేపు సభలో దాని మీదే వాదిద్దాం.\" విద్యాధరుల గొంతు ఎండిపోయింది. ఆ పేరు ఆయన ఎప్పుడూ వినలేదు. అయినా బింకంగా తల ఊపారు: \"ఓ, చదివాను! రేపే వాదిద్దాం.\"",
+      "en": "Then Ramakrishna came forward solemnly, a big bundle wrapped in silk cloth on his shoulder: \"Learned sir, have you read the book called Tilakashta Mahisha Bandhanam? Tomorrow in court, let us debate it.\" Vidyadhara's throat went dry. He had never heard that name. Still, he nodded stiffly: \"Oh, I've read it! Let's debate it tomorrow.\""
+    },
+    {
+      "img": "s4.jpg",
+      "alt": "By a single lamp at night, the panicking pandit searches heaps of manuscripts, his cart waiting outside",
+      "t": 69.66,
+      "fx": "none",
+      "cam": [1.06, 0, 0, 1.18, 2, 2],
+      "cut": "black",
+      "areas": [
+        {
+          "kind": "flame",
+          "box": [41.5, 51, 2.5, 6]
+        },
+        {
+          "kind": "leaves",
+          "box": [20, 9, 12, 10]
+        }
+      ],
+      "light": [
+        {
+          "kind": "glow",
+          "at": [42.5, 56]
+        }
+      ],
+      "te": "ఆ రాత్రి విద్యాధరులు దీపం ముందు కూర్చుని, తన పుస్తకాలన్నీ తిరగేశారు. ఒక్క దాంట్లో కూడా ఆ పేరు లేదు. ఆయనకు చెమటలు పట్టాయి: \"రేపు సభలో నోరు విప్పితే నా పరువు పోతుంది!\" తెల్లవారకముందే, ఆయన తన బండి కట్టుకుని, ఎవరికీ చెప్పకుండా ఊరు దాటి పారిపోయారు.",
+      "en": "That night Vidyadhara sat before a lamp and turned over all his books. Not one of them had that name in it. He broke into a sweat: \"If I open my mouth in court tomorrow, my good name is gone!\" Before dawn, he loaded his cart and, telling no one, fled out of the city."
+    },
+    {
+      "img": "s5.jpg",
+      "alt": "Ramakrishna holds up dry sesame stalks tied with a buffalo rope, as the king and court laugh and Tathacharya sours",
+      "t": 89.27,
+      "fx": "sparkle",
+      "cam": [1.04, 0, 0, 1.04, 0, 0],
+      "cut": "black",
+      "move": [107.26, 1.22, -4, 4],
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [5, 0, 90, 10]
+        }
+      ],
+      "te": "విజయదశమి ఉదయం. పండితులు పారిపోయారని తెలిసి సభ అంతా ఆశ్చర్యపోయింది. రాయలు అడిగారు: \"రామకృష్ణా, ఆ గొప్ప గ్రంథం ఏమిటో మాకూ చూపించు.\" రామకృష్ణ మూట విప్పాడు. లోపల ఎండిన నువ్వుల కట్టెలు, ఒక గేదె తాడుతో కట్టి ఉన్నాయి! \"తిలలు అంటే నువ్వులు, కాష్ఠం అంటే కట్టె, మహిషం అంటే గేదె, బంధనం అంటే కట్టడం. గేదె తాడుతో కట్టిన నువ్వుల కట్టెలు, మహారాజా!\" సభ అంతా పగలబడి నవ్వింది.",
+      "en": "Vijayadashami morning. The whole court was amazed to hear the pandit had fled. Rayalu asked: \"Ramakrishna, show us this great book too.\" Ramakrishna untied the bundle. Inside were dry sesame stalks, tied with a buffalo's rope! \"Tila means sesame, kashtha means stick, mahisha means buffalo, bandhana means tying. Sesame sticks tied with a buffalo rope, Your Majesty!\" The whole court roared with laughter."
+    },
+    {
+      "img": "s6.jpg",
+      "alt": "On Vijayadashami, Ramakrishna gives Tathacharya green jammi leaves and the two make up as the king beams",
+      "t": 121.34,
+      "fx": "petals",
+      "cam": [1.2, -4, 3, 1.04, 0, 0],
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [5, 0, 60, 10]
+        }
+      ],
+      "te": "నవ్వులు ఆగాక, రాయలు తాతాచార్యుల వైపు చూశారు. తాతాచార్యులు తల దించుకున్నారు: \"మహారాజా, నన్ను క్షమించండి. రామకృష్ణను సభలో అవమానించాలని, ఈ దసరా అంతా ఏదో ఒక ఎత్తు వేస్తూనే ఉన్నాను. ప్రతిసారీ నేనే నవ్వులపాలయ్యాను.\" రామకృష్ణ దగ్గరికి వెళ్లి, తాతాచార్యుల చేతిలో జమ్మి ఆకులు పెట్టాడు: \"ఆచార్యా, విజయదశమి రోజు చెడు ఓడిపోతుంది. మన గొడవ కూడా ఈ రోజుతో పోనివ్వండి.\" తాతాచార్యులు నవ్వి రామకృష్ణను కౌగిలించుకున్నారు. గొప్పలు చెప్పేవాడి గొప్ప, ఒక్క ప్రశ్నతో బయటపడుతుంది.",
+      "en": "When the laughter stopped, Rayalu looked at Tathacharya. Tathacharya hung his head: \"Your Majesty, forgive me. All through this Dasara I kept playing one trick after another, to shame Ramakrishna in court. And every time, I was the one laughed at.\" Ramakrishna went over and put jammi leaves in Tathacharya's hands: \"Acharya, on Vijayadashami, evil is defeated. Let our quarrel end today too.\" Tathacharya smiled and hugged Ramakrishna. A boaster's greatness is exposed by a single question."
+    }
+  ],
+  "cues": [
+    [0, 1.55, "దసరా తొమ్మిదో రోజు."],
+    [1.55, 2.71, "రేపే విజయదశమి."],
+    [3.4, 5.84, "ఆ రోజు సభకు ఒక పెద్ద పండితుడు వచ్చాడు."],
+    [6.44, 10.03, "అతని వెనక ఒక బండి నిండా పుస్తకాలు, తాళపత్రాలు."],
+    [10.43, 22.02, "తాతాచార్యులు అతన్ని గొప్పగా పరిచయం చేశారు: \"మహారాజా, ఈయన కాశీ నుంచి వచ్చిన విద్యాధరులు. ఈయన చదవని గ్రంథం లోకంలోనే లేదు. నేనే ఆహ్వానించాను.\""],
+    [23.03, 32.8, "విద్యాధరులు సభ మధ్యలో నిలబడి, గడ్డం నిమురుకుంటూ సవాలు చేశారు: \"ఈ సభలో ఎవరైనా నాతో వాదించగలరా? ఏ గ్రంథం గురించైనా అడగండి!\""],
+    [33.64, 36.72, "సభలో ఉన్న పండితులు ఒకరి ముఖం ఒకరు చూసుకున్నారు."],
+    [37.29, 38.7, "ఎవరూ నోరు విప్పలేదు."],
+    [39.31, 44.82, "తాతాచార్యులు రామకృష్ణ వైపు తిరిగి గుసగుసలాడారు: \"ఇప్పుడు చూద్దాం, నీ తెలివి ఎంతో!\""],
+    [45.86, 58.79, "అప్పుడు రామకృష్ణ, భుజం మీద పట్టు గుడ్డలో చుట్టిన ఒక పెద్ద మూటతో, గంభీరంగా ముందుకు వచ్చాడు: \"పండితులవారూ, మీరు తిలకాష్ఠ మహిష బంధనం అనే గ్రంథం చదివారా? రేపు సభలో దాని మీదే వాదిద్దాం.\""],
+    [59.5, 61.74, "విద్యాధరుల గొంతు ఎండిపోయింది."],
+    [61.74, 63.63, "ఆ పేరు ఆయన ఎప్పుడూ వినలేదు."],
+    [64.08, 68.6, "అయినా బింకంగా తల ఊపారు: \"ఓ, చదివాను! రేపే వాదిద్దాం.\""],
+    [69.66, 74.96, "ఆ రాత్రి విద్యాధరులు దీపం ముందు కూర్చుని, తన పుస్తకాలన్నీ తిరగేశారు."],
+    [74.96, 77.15, "ఒక్క దాంట్లో కూడా ఆ పేరు లేదు."],
+    [77.15, 82.35, "ఆయనకు చెమటలు పట్టాయి: \"రేపు సభలో నోరు విప్పితే నా పరువు పోతుంది!\""],
+    [82.97, 88.27, "తెల్లవారకముందే, ఆయన తన బండి కట్టుకుని, ఎవరికీ చెప్పకుండా ఊరు దాటి పారిపోయారు."],
+    [89.27, 90.34, "విజయదశమి ఉదయం."],
+    [91, 94.22, "పండితులు పారిపోయారని తెలిసి సభ అంతా ఆశ్చర్యపోయింది."],
+    [94.85, 99.48, "రాయలు అడిగారు: \"రామకృష్ణా, ఆ గొప్ప గ్రంథం ఏమిటో మాకూ చూపించు.\""],
+    [100.34, 101.7, "రామకృష్ణ మూట విప్పాడు."],
+    [102.38, 106.35, "లోపల ఎండిన నువ్వుల కట్టెలు, ఒక గేదె తాడుతో కట్టి ఉన్నాయి!"],
+    [107.26, 117.57, "\"తిలలు అంటే నువ్వులు, కాష్ఠం అంటే కట్టె, మహిషం అంటే గేదె, బంధనం అంటే కట్టడం. గేదె తాడుతో కట్టిన నువ్వుల కట్టెలు, మహారాజా!\""],
+    [118.43, 120.28, "సభ అంతా పగలబడి నవ్వింది."],
+    [121.34, 124.8, "నవ్వులు ఆగాక, రాయలు తాతాచార్యుల వైపు చూశారు."],
+    [125.44, 138.07, "తాతాచార్యులు తల దించుకున్నారు: \"మహారాజా, నన్ను క్షమించండి. రామకృష్ణను సభలో అవమానించాలని, ఈ దసరా అంతా ఏదో ఒక ఎత్తు వేస్తూనే ఉన్నాను. ప్రతిసారీ నేనే నవ్వులపాలయ్యాను.\""],
+    [138.75, 149.46, "రామకృష్ణ దగ్గరికి వెళ్లి, తాతాచార్యుల చేతిలో జమ్మి ఆకులు పెట్టాడు: \"ఆచార్యా, విజయదశమి రోజు చెడు ఓడిపోతుంది. మన గొడవ కూడా ఈ రోజుతో పోనివ్వండి.\""],
+    [150.1, 153.34, "తాతాచార్యులు నవ్వి రామకృష్ణను కౌగిలించుకున్నారు."],
+    [154.11, 157.78, "గొప్పలు చెప్పేవాడి గొప్ప, ఒక్క ప్రశ్నతో బయటపడుతుంది."]
+  ]
+}
