@@ -51,7 +51,16 @@ import { buildSrt, camExpr, END_SCREEN, FPS, INTRO } from "./video.mjs";
 export const SET_VOICE = "Achernar";
 
 /** The opening card: the set's title over a picture, with the channel's veena. */
-export const SET_OPEN = { seconds: 3 };
+export const SET_OPEN = { seconds: 3, list: 6.5 };
+
+/**
+ * How long a set's opening card stays up: long enough to read the list of
+ * its stories (the owner's call, 2026-12-21: a hook with nothing after it to
+ * say what the video holds looked like a bad join). A collection keeps the
+ * short card, since each of its stories has its own title card.
+ * @param {StorySet} set
+ */
+export const openSeconds = (set) => (set.collection ? SET_OPEN.seconds : SET_OPEN.list);
 
 /** A hook: a few seconds from one of the set's stories, before the opening card. */
 export const HOOK = { min: 4, max: 15 };
@@ -187,7 +196,7 @@ export function setParts(set, stories, speech) {
     const h = set.hook;
     add({ kind: "hook", at, id: h.id, start: h.from + lead, end: h.to + lead, lead, seconds: frames(h.to - h.from) });
   }
-  add({ kind: "open", at, seconds: SET_OPEN.seconds });
+  add({ kind: "open", at, seconds: openSeconds(set) });
   set.stories.forEach((s, i) => {
     if (i > 0 && (!set.collection || set.bridges?.length)) {
       const sp = speech[i - 1];
@@ -280,11 +289,17 @@ const assText = (text) => text.replace(/\\/g, "＼").replace(/[{}]/g, "").replac
  * The opening card's words, as subtitles: the set's Telugu title large, the
  * English title and what kind of tales under it, and the channel, as the
  * single story's opening card has them.
- * @param {{ title: string, titleEn: string, kind: string }} s
+ * With `list`, the stories the video holds, numbered under the titles, and
+ * the card stays up `seconds` (openSeconds) so they can be read.
+ * @param {{ title: string, titleEn: string, kind: string, list?: { te: string, en: string }[], seconds?: number }} s
  */
 export function openAss(s) {
   const fad = "\\fad(600,700)";
-  const [a, b] = ["0:00:00.30", `0:00:0${(SET_OPEN.seconds - 0.1).toFixed(2)}`];
+  const secs = s.seconds ?? SET_OPEN.seconds;
+  const [a, b] = ["0:00:00.30", `0:00:0${(secs - 0.1).toFixed(2)}`];
+  const list = s.list ?? [];
+  // With a list, the titles move up and the list goes under them.
+  const y = list.length ? { box: 450, boxH: 360, te: 175, en: 300, kind: 365, first: 470, gap: 92 } : { box: 330, boxH: 230, te: 250, en: 390, kind: 470, first: 0, gap: 0 };
   const ev = (/** @type {number} */ layer, /** @type {string} */ style, /** @type {string} */ text, start = a) => `Dialogue: ${layer},${start},${b},${style},,0,0,0,,${text}`;
   return `${[
     "[Script Info]",
@@ -299,15 +314,49 @@ export function openAss(s) {
     `Style: Card,Noto Sans Telugu,${[...s.title].length > 18 ? 112 : 140},&H00E0F6FF,&H00FFFFFF,&H001A1F5B,&H64000000,-1,0,0,0,100,100,0,0,1,9,4,5,0,0,0,1`,
     "Style: CardEn,Alegreya Sans,62,&H00E0F6FF,&H00FFFFFF,&H001A1F5B,&H64000000,-1,0,0,0,100,100,0,0,1,5,3,5,0,0,0,1",
     "Style: Kind,Alegreya Sans,50,&H0080D8F3,&H00FFFFFF,&H001A1F5B,&H64000000,-1,0,0,0,100,100,0,0,1,4,2,5,0,0,0,1",
+    "Style: List,Noto Sans Telugu,54,&H00E0F6FF,&H00FFFFFF,&H001A1F5B,&H64000000,-1,0,0,0,100,100,0,0,1,4,2,5,0,0,0,1",
     "Style: Channel,Noto Sans Telugu,60,&H00E0F6FF,&H00FFFFFF,&H001F2A8A,&H00000000,-1,0,0,0,100,100,0,0,3,14,0,2,0,0,48,1",
     "",
     "[Events]",
     "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
-    ev(0, "Card", `{\\pos(960,330)\\p1\\bord0\\shad0\\1c&H000000&\\1a&HA0&\\blur40${fad}}m -820 -230 l 820 -230 l 820 230 l -820 230{\\p0}`),
-    ev(1, "Card", `{\\pos(960,250)${fad}}${assText(s.title)}`),
-    ev(1, "CardEn", `{\\pos(960,390)${fad}}${assText(s.titleEn)}`, "0:00:00.60"),
-    ev(1, "Kind", `{\\pos(960,470)${fad}}${assText(s.kind)}`, "0:00:00.90"),
+    ev(0, "Card", `{\\pos(960,${y.box})\\p1\\bord0\\shad0\\1c&H000000&\\1a&HA0&\\blur40${fad}}m -820 -${y.boxH} l 820 -${y.boxH} l 820 ${y.boxH} l -820 ${y.boxH}{\\p0}`),
+    ev(1, "Card", `{\\pos(960,${y.te})${fad}}${assText(s.title)}`),
+    ev(1, "CardEn", `{\\pos(960,${y.en})${fad}}${assText(s.titleEn)}`, "0:00:00.60"),
+    ev(1, "Kind", `{\\pos(960,${y.kind})${fad}}${assText(s.kind)}`, "0:00:00.90"),
+    ...list.map((l, i) =>
+      ev(1, "List", `{\\pos(960,${y.first + i * y.gap})${fad}}${i + 1}. ${assText(l.te)}  {\\fnAlegreya Sans\\fs48}·  ${assText(l.en)}`, `0:00:0${(1.4 + i * 0.6).toFixed(2)}`),
+    ),
     ev(1, "Channel", `{${fad}}తెలుగు కథల మండపం  {\\fnAlegreya Sans\\fs54}·  Telugu Kathala Mandapam`),
+  ].join("\n")}\n`;
+}
+
+/**
+ * The hook's tag, so it reads as a preview and not a bad join (the owner's
+ * catch, Set C, 2026-12-21): "త్వరలో · Coming up" and the story it is from,
+ * in the top left corner for the whole hook.
+ * @param {{ te: string, en: string }} story the hook's story's titles
+ * @param {number} seconds the hook's length
+ */
+export function hookAss(story, seconds) {
+  const fad = "\\fad(400,400)";
+  const end = `0:00:${(seconds - 0.05).toFixed(2).padStart(5, "0")}`;
+  return `${[
+    "[Script Info]",
+    "ScriptType: v4.00+",
+    "PlayResX: 1920",
+    "PlayResY: 1080",
+    "WrapStyle: 0",
+    "ScaledBorderAndShadow: yes",
+    "",
+    "[V4+ Styles]",
+    "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
+    "Style: Tag,Noto Sans Telugu,58,&H00E0F6FF,&H00FFFFFF,&H001F2A8A,&H00000000,-1,0,0,0,100,100,0,0,3,16,0,7,56,0,48,1",
+    "Style: From,Noto Sans Telugu,44,&H00E0F6FF,&H00FFFFFF,&H001A1F5B,&H64000000,-1,0,0,0,100,100,0,0,1,4,2,7,64,0,150,1",
+    "",
+    "[Events]",
+    "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
+    `Dialogue: 1,0:00:00.20,${end},Tag,,0,0,0,,{${fad}}త్వరలో  {\\fnAlegreya Sans\\fs52}·  Coming up`,
+    `Dialogue: 1,0:00:00.50,${end},From,,0,0,0,,{${fad}}${assText(story.te)}  {\\fnAlegreya Sans\\fs40}·  ${assText(story.en)}`,
   ].join("\n")}\n`;
 }
 
@@ -319,12 +368,12 @@ const esc = (p) => p.replace(/[\\':]/g, (c) => `\\${c}`);
  * the words, and the veena (input 1), all fading in from black.
  * @param {string} ass @param {string} fonts
  */
-export function openGraph(ass, fonts) {
-  const frames = Math.round(SET_OPEN.seconds * FPS);
+export function openGraph(ass, fonts, seconds = SET_OPEN.seconds) {
+  const frames = Math.round(seconds * FPS);
   const e = camExpr([1, 0, 0, 1.06, 0, -2], frames);
   return [
-    `[0:v]scale=5504:3072,setsar=1,zoompan=z='${e.z}':x='${e.x}':y='${e.y}':d=${frames}:s=${SIZE}:fps=${FPS},ass='${esc(ass)}':fontsdir='${esc(fonts)}':shaping=complex,format=yuv420p,trim=duration=${SET_OPEN.seconds}[vout]`,
-    `[1:a]aresample=44100,volume=${INTRO.volume},apad,atrim=0:${SET_OPEN.seconds}[aout]`,
+    `[0:v]scale=5504:3072,setsar=1,zoompan=z='${e.z}':x='${e.x}':y='${e.y}':d=${frames}:s=${SIZE}:fps=${FPS},ass='${esc(ass)}':fontsdir='${esc(fonts)}':shaping=complex,format=yuv420p,trim=duration=${seconds}[vout]`,
+    `[1:a]aresample=44100,volume=${INTRO.volume},apad,atrim=0:${seconds}[aout]`,
   ].join(";\n");
 }
 

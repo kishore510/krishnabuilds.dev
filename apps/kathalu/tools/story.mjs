@@ -52,7 +52,7 @@ import { badgeBox, buildAss, buildCoverAss, buildSrt, coverGraph, coverLayout, c
 import { overlayKey, renderOverlay } from "./lib/overlay.mjs";
 import { beatPicture, depthLayers } from "./lib/layers.mjs";
 import { accessToken, confirmCode, deleteVideo, insertCaptions, metadata, myChannel, privacyFor, QUOTA, setMetadata, setThumbnail, updateSnippet, uploadVideo, videoStatus } from "./lib/youtube.mjs";
-import { bridgeGraph, bridgesHash, chapters, joinGraph, openAss, openGraph, picturePath, SET_OPEN, SET_VOICE, setKind, setParts, setProblems, setSeconds, setSrt, uploadable } from "./lib/set.mjs";
+import { bridgeGraph, bridgesHash, chapters, hookAss, joinGraph, openAss, openGraph, openSeconds, picturePath, SET_VOICE, setKind, setParts, setProblems, setSeconds, setSrt, uploadable } from "./lib/set.mjs";
 
 const require = createRequire(import.meta.url);
 const WORK = `${process.env.KATHALU_WORK ?? `${homedir()}/kathalu-work`}/`;
@@ -1196,9 +1196,20 @@ async function cmdSet() {
 
   // The opening card.
   const openPic = `${APP_DIR}stories/${picturePath(set.open ?? `${set.stories[0].id}/${stories.get(set.stories[0].id)?.scenes[0].img}`)}`;
-  writeFileSync(`${dir}open.ass`, openAss({ title: set.title, titleEn: set.titleEn, kind }));
-  say(`Opening card (${SET_OPEN.seconds} s)…`);
-  ffmpeg(["-loop", "1", "-i", openPic, "-i", `${APP_DIR}${INTRO.file}`, "-filter_complex", openGraph(`${dir}open.ass`, fonts), "-map", "[vout]", "-map", "[aout]", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-c:a", "aac", "-b:a", "160k", "-t", String(SET_OPEN.seconds), `${dir}open.mp4`]);
+  const openSecs = openSeconds(set);
+  // A set's card lists its stories, so the video says what it holds after the hook.
+  const list = set.collection ? [] : set.stories.map((s) => ({ te: stories.get(s.id)?.title ?? "", en: stories.get(s.id)?.titleEn ?? "" }));
+  writeFileSync(`${dir}open.ass`, openAss({ title: set.title, titleEn: set.titleEn, kind, list, seconds: openSecs }));
+  say(`Opening card (${openSecs} s)…`);
+  ffmpeg(["-loop", "1", "-i", openPic, "-i", `${APP_DIR}${INTRO.file}`, "-filter_complex", openGraph(`${dir}open.ass`, fonts, openSecs), "-map", "[vout]", "-map", "[aout]", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-c:a", "aac", "-b:a", "160k", "-t", String(openSecs), `${dir}open.mp4`]);
+  // The hook, tagged "Coming up" so it reads as a preview.
+  const hookPart = parts.find((p) => p.kind === "hook");
+  if (hookPart && hookPart.kind === "hook") {
+    const hs = /** @type {Story} */ (stories.get(hookPart.id));
+    writeFileSync(`${dir}hook.ass`, hookAss({ te: hs.title, en: hs.titleEn }, hookPart.seconds));
+    say(`Hook (${hookPart.seconds.toFixed(1)} s, from ${hookPart.id}, tagged "Coming up")…`);
+    ffmpeg(["-ss", String(hookPart.start), "-t", String(hookPart.seconds), "-i", setRender(set, hookPart.id), "-vf", `ass='${`${dir}hook.ass`.replace(/[\\':]/g, (c) => `\\${c}`)}':fontsdir='${fonts.replace(/[\\':]/g, (c) => `\\${c}`)}':shaping=complex`, "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-c:a", "aac", "-b:a", "160k", `${dir}hook.mp4`]);
+  }
   // The bridges.
   for (const p of parts) {
     if (p.kind !== "bridge") continue;
@@ -1209,6 +1220,7 @@ async function cmdSet() {
   // The join.
   const inputs = parts.flatMap((p) => {
     if (p.kind === "open") return ["-i", `${dir}open.mp4`];
+    if (p.kind === "hook") return ["-i", `${dir}hook.mp4`];
     if (p.kind === "bridge") return ["-i", `${dir}bridge-${p.n}.mp4`];
     if (p.kind === "end") return ["-i", `${APP_DIR}${END_SCREEN.file}`];
     return ["-ss", String(p.start), "-t", String(p.seconds), "-i", setRender(set, p.id)];

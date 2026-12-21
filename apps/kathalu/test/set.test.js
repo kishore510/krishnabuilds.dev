@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 
 import { APP_DIR, loadSeries, loadStories } from "../scripts/story.mjs";
 import { latinFor } from "../scripts/translit.mjs";
-import { BRIDGE, bridgeGraph, bridgesHash, chapters, chapterTime, joinGraph, openAss, SET_OPEN, setKind, setParts, setProblems, setSeconds, setSrt, storyRange, uploadable } from "../tools/lib/set.mjs";
+import { BRIDGE, bridgeGraph, bridgesHash, chapters, chapterTime, hookAss, joinGraph, openAss, openSeconds, SET_OPEN, setKind, setParts, setProblems, setSeconds, setSrt, storyRange, uploadable } from "../tools/lib/set.mjs";
 import { END_SCREEN } from "../tools/lib/video.mjs";
 import { setMetadata, tagsLength } from "../tools/lib/youtube.mjs";
 
@@ -55,7 +55,7 @@ describe("the set's video", () => {
   it("opens, tells the three with a bridge before the second and third, and ends once", () => {
     expect(parts.map((p) => (p.kind === "story" ? p.id : p.kind))).toEqual(["open", "rayala-sabha", "bridge", "dongala-thota", "bridge", "pilli-paalu", "end"]);
     for (let i = 1; i < parts.length; i++) expect(parts[i].at).toBeCloseTo(parts[i - 1].at + parts[i - 1].seconds, 1);
-    expect(parts[0].seconds).toBe(SET_OPEN.seconds);
+    expect(parts[0].seconds).toBe(SET_OPEN.list);
     expect(parts.at(-1)?.seconds).toBe(END_SCREEN.seconds);
     const b = parts[2];
     expect(b.kind === "bridge" && b.seconds).toBeCloseTo(BRIDGE.lead + speech[0] + BRIDGE.tail, 1);
@@ -121,6 +121,22 @@ describe("the set's video", () => {
     expect(ass).toContain(proof.title);
     expect(ass).toContain("Three Tenali Ramakrishna tales");
     expect(ass).toContain("Telugu Kathala Mandapam");
+  });
+
+  it("lists a set's stories on its card, which stays up long enough to read them", () => {
+    const list = [...stories.values()].map((s) => ({ te: s.title, en: s.titleEn }));
+    const ass = openAss({ title: proof.title, titleEn: proof.titleEn, kind: "Three Tenali Ramakrishna tales", list, seconds: openSeconds(proof) });
+    list.forEach((l, i) => expect(ass).toContain(`${i + 1}. ${l.te}`));
+    expect(openSeconds(proof)).toBe(SET_OPEN.list);
+    expect(openSeconds({ ...proof, collection: true })).toBe(SET_OPEN.seconds);
+  });
+
+  it("tags the hook as a preview, with the story it is from", () => {
+    const ass = hookAss({ te: "చింతచెట్టు కింద దుకాణం", en: "The Barber under the Tamarind Tree" }, 11.83);
+    expect(ass).toContain("Coming up");
+    expect(ass).toContain("త్వరలో");
+    expect(ass).toContain("The Barber under the Tamarind Tree");
+    expect(ass).toContain(",0:00:11.78,");
   });
 });
 
