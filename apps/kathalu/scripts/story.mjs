@@ -36,7 +36,7 @@ export const SUMMARY_MAX = 100;
  * @typedef {{
  *   id: string, title: string, titleEn: string, description: string, place: string, moral: string,
  *   number: number, published: string, themes: string[], summary: string,
- *   series?: { id: string, part: number }, youtube?: string, cover?: number, coverEn?: number | "right" | "left" | "bottom-left", translit?: Record<string, string>,
+ *   series?: { id: string, part: number }, youtube?: string, cover?: number, coverEn?: number | "right" | "left" | "bottom-left" | "none", translit?: Record<string, string>,
  *   narration: { file: string, seconds: number, credit: string },
  *   lightning?: number[], scenes: Scene[], cues: [number, number, string][]
  * }} Story
@@ -69,7 +69,7 @@ export function problems(story, dir) {
   if (story.series && (typeof story.series.id !== "string" || !Number.isInteger(story.series.part) || story.series.part < 1)) out.push("series is { id, part } with part 1, 2, 3…");
   if (story.youtube !== undefined && !/^https:\/\/(www\.)?(youtube\.com|youtu\.be)\//.test(story.youtube)) out.push("youtube is a https://youtube.com/ or https://youtu.be/ link");
   if (story.cover !== undefined && (!Number.isInteger(story.cover) || story.cover < 1 || story.cover > (story.scenes?.length ?? 0))) out.push("cover is the number of the scene whose picture stands for the story: 1 to the last scene");
-  if (story.coverEn !== undefined && story.coverEn !== "right" && story.coverEn !== "left" && story.coverEn !== "bottom-left" && !(Number.isInteger(story.coverEn) && story.coverEn >= 200 && story.coverEn <= 560)) out.push("coverEn is how far down the YouTube cover (720 high) its English line goes: 200 to 560, right for the top right corner, left for the middle of the left edge, or bottom-left for the bottom left corner");
+  if (story.coverEn !== undefined && story.coverEn !== "right" && story.coverEn !== "left" && story.coverEn !== "bottom-left" && story.coverEn !== "none" && !(Number.isInteger(story.coverEn) && story.coverEn >= 200 && story.coverEn <= 560)) out.push("coverEn is how far down the YouTube cover (720 high) its English line goes: 200 to 560, right for the top right corner, left for the middle of the left edge, or bottom-left for the bottom left corner, or none for no English band");
   if (story.translit !== undefined) {
     if (typeof story.translit !== "object" || Array.isArray(story.translit)) out.push("translit is { Telugu word: its spelling in English letters }");
     else

@@ -55,7 +55,7 @@ import { AREAS, EFFECTS, isBox, LIGHTS, SUMMARY_MAX, THEMES } from "../../script
  * @typedef {{
  *   id: string, title: string, titleEn: string, number: number, published: string, themes: string[],
  *   summary: string, description: string, place: string, moral: string,
- *   series?: { id: string, part: number }, youtube?: string, cover?: number, coverEn?: number | "right" | "left" | "bottom-left", style?: string, voice: string, direction: string[],
+ *   series?: { id: string, part: number }, youtube?: string, cover?: number, coverEn?: number | "right" | "left" | "bottom-left" | "none", style?: string, voice: string, direction: string[],
  *   characters: DraftCharacter[], translit: Record<string, string>, voices: Record<string, string>, scenes: DraftScene[]
  * }} Draft
  */
@@ -186,7 +186,7 @@ export function parseDraft(text) {
     ...(series ? { series: sm ? { id: sm[1], part: Number(sm[2]) } : { id: series, part: NaN } } : {}),
     ...(one("youtube") ? { youtube: one("youtube") } : {}),
     ...(one("cover") ? { cover: Number(one("cover")) } : {}),
-    ...(one("coverEn") ? { coverEn: one("coverEn") === "right" ? "right" : one("coverEn") === "left" ? "left" : one("coverEn") === "bottom-left" ? "bottom-left" : Number(one("coverEn")) } : {}),
+    ...(one("coverEn") ? { coverEn: one("coverEn") === "right" ? "right" : one("coverEn") === "left" ? "left" : one("coverEn") === "bottom-left" ? "bottom-left" : one("coverEn") === "none" ? "none" : Number(one("coverEn")) } : {}),
     ...(one("style") ? { style: one("style") } : {}),
     voice: one("voice") || "Kore",
     direction: (head.direction ?? []).map((d) => d.trim()).filter(Boolean),
@@ -230,7 +230,7 @@ export function draftProblems(d) {
   for (const t of d.themes) if (!themeIds.includes(t)) out.push(`unknown theme "${t}" (one of: ${themeIds.join(", ")})`);
   if (d.series && !Number.isInteger(d.series.part)) out.push('series is "<id> <part>", such as "tenali 3"');
   if (d.cover !== undefined && (!Number.isInteger(d.cover) || d.cover < 1 || d.cover > d.scenes.length)) out.push("cover is the number of the scene whose picture stands for the story");
-  if (d.coverEn !== undefined && d.coverEn !== "right" && d.coverEn !== "left" && d.coverEn !== "bottom-left" && !(Number.isInteger(d.coverEn) && d.coverEn >= 200 && d.coverEn <= 560)) out.push("coverEn is how far down the YouTube cover (720 high) its English line goes: 200 to 560, right for the top right corner, left for the middle of the left edge, or bottom-left for the bottom left corner");
+  if (d.coverEn !== undefined && d.coverEn !== "right" && d.coverEn !== "left" && d.coverEn !== "bottom-left" && d.coverEn !== "none" && !(Number.isInteger(d.coverEn) && d.coverEn >= 200 && d.coverEn <= 560)) out.push("coverEn is how far down the YouTube cover (720 high) its English line goes: 200 to 560, right for the top right corner, left for the middle of the left edge, or bottom-left for the bottom left corner, or none for no English band");
   for (const [te, lat] of Object.entries(d.translit)) {
     if (!/^[ఀ-౿]+$/.test(te)) out.push(`spellings: "${te}" should be one Telugu word`);
     if (!/^[A-Za-z'-]+$/.test(lat)) out.push(`spellings: "${te}" should be spelled in plain English letters`);

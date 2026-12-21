@@ -562,7 +562,7 @@ async function makeCover(story, dir, out, n) {
 
 /**
  * A cover from any painting and its words (a story's, or a set's).
- * @param {{ title: string, titleEn: string, kind: string, enY?: number | "right" | "left" | "bottom-left" }} words @param {string} painting @param {string} dir @param {string} out
+ * @param {{ title: string, titleEn: string, kind: string, enY?: number | "right" | "left" | "bottom-left" | "none" }} words @param {string} painting @param {string} dir @param {string} out
  */
 async function drawCover(words, painting, dir, out) {
   const fonts = copyFonts(dir);
