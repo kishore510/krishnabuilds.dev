@@ -62,7 +62,7 @@ import { buildSrt, camExpr, END_SCREEN, FPS, INTRO } from "./video.mjs";
  *   panels: { img: string, x: number }[],
  * }} Trailer
  */
-export const TRAILER = { clip: { min: 1, max: 6 }, fade: 0.15, lead: 1.1, tail: 1.2, gap: 18, stagger: 0.35, veena: 0.45 };
+export const TRAILER = { clip: { min: 1, max: 6 }, fade: 0.15, lead: 0.6, tail: 0.8, gap: 18, stagger: 0.25, veena: 0.45 };
 
 /** The trailer's length: its clips, then the panels for the narrator's line. @param {Trailer} tr @param {number} speech the line's recording, in seconds */
 export const trailerSeconds = (tr, speech) => {
@@ -427,7 +427,7 @@ export function panelsAss(titles) {
     "",
     "[V4+ Styles]",
     "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
-    "Style: Panel,Noto Sans Telugu,50,&H00E0F6FF,&H00FFFFFF,&H001A1F5B,&H64000000,-1,0,0,0,100,100,0,0,1,6,3,2,0,0,0,1",
+    "Style: Panel,Noto Sans Telugu,66,&H00E0F6FF,&H00FFFFFF,&H001A1F5B,&H64000000,-1,0,0,0,100,100,0,0,1,6,3,2,0,0,0,1",
     "Style: Channel,Noto Sans Telugu,60,&H00E0F6FF,&H00FFFFFF,&H001F2A8A,&H00000000,-1,0,0,0,100,100,0,0,3,14,0,8,0,0,56,1",
     "",
     "[Events]",
