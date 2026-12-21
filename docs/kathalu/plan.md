@@ -586,7 +586,8 @@ next Kathalu set" (or "Finish the Kathalu set" to carry one on); see
 - **Videos are back, for YouTube** (2026-12-17): each new story's wide
   video goes to the channel, Telugu Kathala Mandapam, private, once the
   owner says yes to its cover and text (step 6 of the `kathalu-story`
-  skill). Shorts stay parked. Chillu Kunda's Phase 4 videos have the old
+  skill). Shorts are dropped (the owner's call, 2026-12-21: the channel
+  grows through search; the established Telugu story channels make none). Chillu Kunda's Phase 4 videos have the old
   narration, so make them again before uploading it.
 - **YouTube uploads** (2026-12-17): `pnpm story youtube <id>` shows the
   metadata and a confirm code, and uploads private only with that code

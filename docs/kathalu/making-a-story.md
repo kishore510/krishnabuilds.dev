@@ -470,6 +470,22 @@ video. A set is `apps/kathalu/sets/<set-id>.json`:
   Ramakrishna tales" (the series), else "Three Telugu village tales".
 - `proof: true` marks a set made only to check the tool from stories
   already on the channel: it can't be uploaded.
+- `hook` (optional, `{ "id": "<story>", "from": 144.6, "to": 156.6 }`): a
+  4 to 15 second moment from one of the set's stories, played before the
+  opening card, in seconds of that story's own narration (`story.json`'s
+  cues). Viewers decide in the first seconds (the channel's retention fell
+  most in its first 20, 2026-12-21), so pick a funny or tense line that
+  stops before its payoff, from whole cues, never the ending.
+
+**Collections** (`"collection": true`, 2026-12-21): 2 to 12 stories already
+on the site, joined as one long video for search and for families watching
+on a TV (long compilations lead YouTube's results for "panchatantra telugu
+stories"). No bridges and nothing recorded, so no Gemini credit and no
+read; each story keeps its own 1.2-second veena and title card between
+them, and plays whole (no `from` or `to`). Its kind is counted ("Eight
+Panchatantra tales"), and it takes a `hook` too. The first is
+`sets/panchatantra-neethi-kathalu.json`, the eight Panchatantra stories,
+about 31 minutes. `pnpm story set <id>` renders each as `<id>-collect.mp4`.
 
 The steps, once the three stories are assembled:
 
@@ -483,7 +499,7 @@ The steps, once the three stories are assembled:
    change, or with `--again`), renders each story's own video with no
    opening and no end screen (`<id>-set.mp4` in its work folder, the
    weather drawn as for a single story; rendered again only when its
-   `story.json` is newer), then joins them: a 4½-second opening card (the
+   `story.json` is newer), then joins them: the hook if there is one, a 3-second opening card (the
    set's title over a picture, with the veena), the first story, a bridge,
    the second, a bridge, the third, and the channel's end screen once, at
    the very end. Every part fades in from black and out to black. Into
@@ -492,7 +508,7 @@ The steps, once the three stories are assembled:
    `chapters.txt` (a chapter per story, from the bridge that leads into it;
    the first at 0:00), `thumbnail.jpg` and `parts.json` (the timeline).
 3. `pnpm story youtube <set-id> --set`: the dry run, as for a story: the
-   title ("… · Three Telugu stories for the whole family"), a description
+   title (search first, see below), a description
    in Telugu and English with the chapters and each story's summary, moral
    and page, tags from all three, the cover and a confirm code.
    `--picture=<file>` for the owner's own thumbnail. On the owner's yes,
@@ -501,6 +517,19 @@ The steps, once the three stories are assembled:
 The planning (the timeline, chapters, captions and ffmpeg graphs) is
 `tools/lib/set.mjs`, tested in `test/set.test.js`; the set's metadata is
 `setMetadata()` in `tools/lib/youtube.mjs`.
+
+### Titles for search (2026-12-21)
+
+A new channel is found through search, so every title leads with the
+Telugu title and then what people type into YouTube for that kind of tale
+(`SEARCH` in `tools/lib/youtube.mjs`, from YouTube's own suggestions):
+`కాకులకూ గుడ్లగూబలకూ పగ ఎందుకు? | పంచతంత్ర కథలు | Panchatantra Stories in
+Telugu`, with the English title where it fits in 100 characters; a set
+puts its count first (`3 పంచతంత్ర కథలు`). The description's second line
+and the tags and hashtags carry the same search words. A long Telugu title
+goes on two big lines on the cover rather than shrinking. To bring an
+uploaded video's text up to date: `pnpm story youtube <id> --update`
+(and `--thumbnail` for its cover), each on the owner's yes.
 
 ## The animated video (optional)
 

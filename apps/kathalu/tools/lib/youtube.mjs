@@ -65,6 +65,46 @@ export const tagsLength = (tags) => tags.reduce((n, t) => n + t.length + (t.incl
 /** The tag that says what kind of tale a series' stories are. */
 const SERIES_TAG = /** @type {Record<string, string>} */ ({ tenali: "Tenali Ramakrishna tales", panchatantra: "Panchatantra tales" });
 
+/**
+ * What people type into YouTube to find each kind of tale (the owner checked
+ * YouTube's own suggestions, 2026-12-21): the Telugu and the English, for the
+ * title, the description's first line, the tags and the hashtags. Search is
+ * how a new channel is found, so these lead the title after the story's own
+ * name.
+ */
+export const SEARCH = /** @type {Record<string, { te: string, en: string, tags: string[], hash: string }>} */ ({
+  panchatantra: {
+    te: "పంచతంత్ర కథలు",
+    en: "Panchatantra Stories in Telugu",
+    tags: ["Panchatantra stories in Telugu", "Panchatantra telugu stories", "Panchatantra kathalu", "Panchatantra neethi kathalu", "పంచతంత్ర కథలు", "నీతి కథలు"],
+    hash: "#పంచతంత్రకథలు #PanchatantraStories",
+  },
+  tenali: {
+    te: "తెనాలి రామకృష్ణ కథలు",
+    en: "Tenali Ramakrishna Stories in Telugu",
+    tags: ["Tenali Ramakrishna stories in Telugu", "Tenali Raman stories", "Tenali Ramakrishna kathalu", "తెనాలి రామకృష్ణ కథలు", "Tenali Rama comedy stories"],
+    hash: "#తెనాలిరామకృష్ణ #TenaliRamakrishna",
+  },
+  "": {
+    te: "తెలుగు కథలు",
+    en: "Telugu Stories",
+    tags: ["Telugu stories", "Telugu kathalu", "Telugu village stories", "palle kathalu", "తెలుగు కథలు", "నీతి కథలు"],
+    hash: "#పల్లెకథలు #TeluguVillageStories",
+  },
+});
+
+/**
+ * A search-first title (the owner's call, 2026-12-21): the Telugu title, the
+ * kind of tale as people search for it, then the English title where it
+ * fits, all within YouTube's 100 characters.
+ * @param {string} te @param {string} en @param {{ te: string, en: string }} kind @param {string} [count] how many stories, for a set: "3" makes "3 పంచతంత్ర కథలు"
+ */
+export function searchTitle(te, en, kind, count = "") {
+  const k = count ? `${count} ${kind.te}` : kind.te;
+  const tries = [`${te} | ${k} | ${en} | ${kind.en}`, `${te} | ${k} | ${kind.en}`, `${te} | ${k} | ${en}`, `${te} | ${kind.en}`, `${te} | ${en}`];
+  return clean(tries.find((t) => t.length <= 100) ?? te).slice(0, 100);
+}
+
 /** Series whose tag stands in place of "Telugu folk tales" (the owner's call for Panchatantra, 2026-12-18). */
 const NOT_FOLK = new Set(["panchatantra"]);
 
@@ -92,12 +132,12 @@ export function opening(story, max = 220) {
 export function metadata(story, opts = {}) {
   const lat = latinFor(story);
   const url = `${ORIGIN}/${story.id}/`;
-  const long = `${story.titleEn} (${story.title}) · A Telugu story for the whole family`;
-  const title = clean(long.length <= 100 ? long : `${story.titleEn} (${story.title}) · Telugu story`).slice(0, 100);
+  const kind = SEARCH[story.series?.id ?? ""] ?? SEARCH[""];
+  const title = searchTitle(story.title, story.titleEn, kind);
   const themes = story.themes.map((t) => THEMES.find((x) => x.id === t)?.titleEn).filter(Boolean);
   const description = clean(
     [
-      `${story.title} · ${story.titleEn}`,
+      `${story.title} · ${story.titleEn}\n${kind.te} | ${kind.en} | నీతి కథలు | Telugu Moral Stories`,
       `కథ ఇలా మొదలవుతుంది: ${opening(story)}`,
       story.summary,
       story.description,
@@ -107,10 +147,11 @@ export function metadata(story, opts = {}) {
       "తెలుగు ఉపశీర్షికల కోసం CC నొక్కండి; తెలుగు చదవలేని వారి కోసం కింద ఇంగ్లీష్ అక్షరాలు కూడా ఉంటాయి.\nTurn on captions (CC) for the Telugu, with English letters underneath, for those who speak Telugu but don't read it.",
       `తెలుగు కథల మండపం: చెప్పి వినిపించే తెలుగు కథలు. ఎక్కడ ఉన్నా కుటుంబమంతా కలిసి వినడానికి, చిన్నప్పుడు విన్న కథలు మళ్లీ గుర్తు చేసుకోవడానికి. ప్రతి వారం ఒక కొత్త కథ.\nTelugu Kathala Mandapam: Telugu stories told aloud, for families wherever they live, for children who hear too little Telugu told well, and for grown-ups who miss the stories they grew up with. A new story every week, here and at ${ORIGIN}`,
       `గొంతులు కంప్యూటర్‌తో చేసినవి, బొమ్మలు AI తో గీసినవి. ప్రతి తెలుగు మాటనూ రికార్డు చేసే ముందు ఒకరు చదివి సరిచూశారు.\n${story.narration.credit} The pictures are AI-generated. Every Telugu word is read by a person before it is recorded.`,
-      "#తెలుగుకథలు #TeluguKathalaMandapam #TeluguStories #TeluguKathalu",
+      `#తెలుగుకథలు ${kind.hash} #TeluguStories #TeluguKathalu`,
     ].join("\n\n"),
   );
   const wanted = [
+    ...kind.tags,
     "Telugu stories",
     "Telugu kathalu",
     ...(NOT_FOLK.has(story.series?.id ?? "") ? [] : ["Telugu folk tales"]),
@@ -176,12 +217,14 @@ export function setCredits(list) {
  * @param {{ privacy?: string, audited?: boolean, kind?: string }} [opts]
  */
 export function setMetadata(set, stories, chapters, opts = {}) {
-  const long = `${set.titleEn} (${set.title}) · Three Telugu stories for the whole family`;
-  const title = clean(long.length <= 100 ? long : `${set.titleEn} (${set.title}) · Telugu stories`).slice(0, 100);
+  const series = [...new Set(stories.map((s) => s.series?.id ?? ""))];
+  const kind = series.length === 1 ? (SEARCH[series[0]] ?? SEARCH[""]) : SEARCH[""];
+  const count = `${stories.length}`;
+  const title = searchTitle(set.title, set.titleEn, kind, count);
   const credits = setCredits(stories.map((s) => s.narration.credit));
   const description = clean(
     [
-      `${set.title} · ${set.titleEn}`,
+      `${set.title} · ${set.titleEn}\n${count} ${kind.te} | ${count} ${kind.en} | నీతి కథలు | Telugu Moral Stories`,
       `${set.about.te}\n${set.about.en}`,
       `కథలు · Chapters\n${chapters.map((c) => c.line).join("\n")}`,
       ...stories.map((s) => {
@@ -192,12 +235,12 @@ export function setMetadata(set, stories, chapters, opts = {}) {
       "తెలుగు ఉపశీర్షికల కోసం CC నొక్కండి; తెలుగు చదవలేని వారి కోసం కింద ఇంగ్లీష్ అక్షరాలు కూడా ఉంటాయి.\nTurn on captions (CC) for the Telugu, with English letters underneath, for those who speak Telugu but don't read it.",
       `తెలుగు కథల మండపం: చెప్పి వినిపించే తెలుగు కథలు. ఎక్కడ ఉన్నా కుటుంబమంతా కలిసి వినడానికి, చిన్నప్పుడు విన్న కథలు మళ్లీ గుర్తు చేసుకోవడానికి.\nTelugu Kathala Mandapam: Telugu stories told aloud, for families wherever they live, for children who hear too little Telugu told well, and for grown-ups who miss the stories they grew up with. More at ${ORIGIN}`,
       `గొంతులు కంప్యూటర్‌తో చేసినవి, బొమ్మలు AI తో గీసినవి. ప్రతి తెలుగు మాటనూ రికార్డు చేసే ముందు ఒకరు చదివి సరిచూశారు.\n${credits} The pictures are AI-generated. Every Telugu word is read by a person before it is recorded.`,
-      "#తెలుగుకథలు #TeluguKathalaMandapam #TeluguStories #TeluguKathalu",
+      `#తెలుగుకథలు ${kind.hash} #TeluguStories #TeluguKathalu`,
     ].join("\n\n"),
   );
-  const series = [...new Set(stories.map((s) => s.series?.id ?? ""))];
   const themes = [...new Set(stories.flatMap((s) => s.themes))].map((t) => THEMES.find((x) => x.id === t)?.titleEn).filter(Boolean);
   const wanted = [
+    ...kind.tags,
     "Telugu stories",
     "Telugu kathalu",
     ...(series.every((x) => NOT_FOLK.has(x)) ? [] : ["Telugu folk tales"]),

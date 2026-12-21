@@ -45,7 +45,7 @@ export const SITE = "kathalu.krishnabuilds.dev";
  * episode) plays under it; the narration starts `seconds` in. Not on the
  * Short, where viewers swipe away in the first second.
  */
-export const INTRO = { file: "tools/assets/veena.mp3", seconds: 2, volume: 0.55, fadeIn: 0.5 };
+export const INTRO = { file: "tools/assets/veena.mp3", seconds: 1.2, volume: 0.55, fadeIn: 0.5 };
 
 export const END_SCREEN = { file: "tools/assets/end-screen.mp4", seconds: 7, fadeIn: 0.6 };
 
@@ -345,7 +345,10 @@ export const CHANNEL = { te: "తెలుగు కథల మండపం", en:
  */
 export function coverLayout(s) {
   const n = [...s.title].length;
-  const size = n <= 12 ? 150 : n <= 18 ? 120 : 86;
+  // A long title goes on two lines rather than shrinking: the Telugu has to
+  // read at the size of a search result (the owner's call, 2026-12-21).
+  const lines = coverLines(s.title);
+  const size = lines.length === 2 ? 124 : n <= 12 ? 156 : 132;
   // A long English title puts the kind of tale on a second line, so it is never left off.
   const two = s.titleEn.length + s.kind.length > 46;
   const en = two ? s.titleEn : `${s.titleEn} · ${s.kind}`;
@@ -354,10 +357,25 @@ export function coverLayout(s) {
   const subSize = 40;
   const w = Math.min(1200, Math.round(Math.max(en.length * enSize, sub.length * subSize) * 0.3) + 90);
   const h = two ? 110 : 76;
-  if (s.enY === "right") return { size, en, enSize, sub, subSize, band: { x: 1280 - 28 - w, y: 28, w, h } };
-  if (s.enY === "left") return { size, en, enSize, sub, subSize, band: { x: 28, y: Math.round(360 - h / 2), w, h } };
-  const y = s.enY ?? Math.round(28 + size * 1.5 + 14);
-  return { size, en, enSize, sub, subSize, band: { x: Math.round(640 - w / 2), y, w, h } };
+  if (s.enY === "right") return { size, lines, en, enSize, sub, subSize, band: { x: 1280 - 28 - w, y: 28, w, h } };
+  if (s.enY === "left") return { size, lines, en, enSize, sub, subSize, band: { x: 28, y: Math.round(360 - h / 2), w, h } };
+  const y = s.enY ?? Math.round(28 + size * 1.5 * lines.length - (lines.length - 1) * size * 0.25 + 14);
+  return { size, lines, en, enSize, sub, subSize, band: { x: Math.round(640 - w / 2), y, w, h } };
+}
+
+/**
+ * The cover's Telugu title as one line, or two when it is long (past 18
+ * letters with their marks): split at the space nearest the middle.
+ * @param {string} title
+ */
+export function coverLines(title) {
+  const n = [...title].length;
+  if (n <= 18) return [title];
+  const spaces = [...title.matchAll(/ /g)].map((m) => m.index ?? 0);
+  if (!spaces.length) return [title];
+  const mid = title.length / 2;
+  const at = spaces.reduce((a, b) => (Math.abs(b - mid) < Math.abs(a - mid) ? b : a));
+  return [title.slice(0, at), title.slice(at + 1)];
 }
 
 /**
@@ -365,7 +383,7 @@ export function coverLayout(s) {
  * @param {{ title: string, titleEn: string, kind: string, enY?: number | "right" | "left" }} s
  */
 export function buildCoverAss(s) {
-  const { size, en, enSize, sub, subSize, band } = coverLayout(s);
+  const { size, lines, en, enSize, sub, subSize, band } = coverLayout(s);
   const cx = s.enY === "right" || s.enY === "left" ? Math.round(band.x + band.w / 2) : 640;
   const ev = (/** @type {string} */ style, /** @type {string} */ text) => `Dialogue: 0,0:00:00.00,0:00:05.00,${style},,0,0,0,,${text}`;
   return `${[
@@ -386,7 +404,7 @@ export function buildCoverAss(s) {
     "",
     "[Events]",
     "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
-    ev("Title", assText(s.title)),
+    ev("Title", lines.map(assText).join("\\N")),
     ev("En", `{\\pos(${cx},${sub ? band.y + 40 : band.y + band.h / 2})}${assText(en)}`),
     ...(sub ? [ev("Sub", `{\\pos(${cx},${band.y + 84})}${assText(sub)}`)] : []),
     ev("Badge", `{\\pos(${BADGE.x + BADGE.w / 2},${BADGE.y + 46})}${CHANNEL.te}`),
@@ -409,7 +427,7 @@ export function coverOverlaySvg(band) {
 <rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="16" fill="${fill}" stroke="#f3b52f" stroke-width="3"/>`;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720">
 <defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0.45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient></defs>
-<rect width="1280" height="300" fill="url(#fade)"/>
+<rect width="1280" height="420" fill="url(#fade)"/>
 ${box(band, "#5c1a12")}
 ${box(BADGE, "#8a1810")}
 </svg>`;

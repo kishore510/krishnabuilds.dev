@@ -8,6 +8,13 @@
 // story it leads into), and the captions are the stories' own, moved to
 // their place, with the bridges' lines added.
 //
+// Since 2026-12-21 a set may open with a hook: a few seconds of its best
+// moment, before the title, because viewers decide in the first seconds
+// (the channel's retention fell most in the first 20). And a set may be a
+// collection: 2 to 12 stories already on the site, joined with no bridges
+// and nothing new recorded, each opening with its own title card and veena,
+// for the long compilations that rank in search and play on family TVs.
+//
 // A set is apps/kathalu/sets/<set-id>.json. This module only plans and
 // writes text (the timeline, chapters, captions and ffmpeg graphs);
 // tools/story.mjs records the bridges and runs ffmpeg.
@@ -27,6 +34,8 @@ import { buildSrt, camExpr, END_SCREEN, FPS, INTRO } from "./video.mjs";
  *   kind?: string,
  *   voice?: string,
  *   proof?: boolean,
+ *   collection?: boolean,
+ *   hook?: { id: string, from: number, to: number },
  *   stories: { id: string, from?: number, to?: number }[],
  *   bridges: { te: string, en: string, img: string }[],
  *   open?: string,
@@ -39,7 +48,13 @@ import { buildSrt, camExpr, END_SCREEN, FPS, INTRO } from "./video.mjs";
 export const SET_VOICE = "Achernar";
 
 /** The opening card: the set's title over a picture, with the channel's veena. */
-export const SET_OPEN = { seconds: 4.5 };
+export const SET_OPEN = { seconds: 3 };
+
+/** A hook: a few seconds from one of the set's stories, before the opening card. */
+export const HOOK = { min: 4, max: 15 };
+
+/** How many stories a set or a collection holds. @param {StorySet} set */
+export const storyCount = (set) => (set.collection ? { min: 2, max: 12 } : { min: 3, max: 3 });
 
 /** A bridge: quiet before and after the line, over a picture from the next story. */
 export const BRIDGE = { lead: 0.8, tail: 1.2 };
@@ -60,7 +75,9 @@ export function setProblems(set, stories, exists) {
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(set.id ?? "")) out.push("id: lowercase words joined by hyphens");
   for (const k of /** @type {const} */ (["title", "titleEn"])) if (!set[k]?.trim()) out.push(`${k}: missing`);
   if (!set.about?.te?.trim() || !set.about?.en?.trim()) out.push("about: a line in Telugu (te) and in English (en), for the description");
-  if (!Array.isArray(set.stories) || set.stories.length !== 3) out.push("stories: three, in the order they are told");
+  const count = storyCount(set);
+  if (!Array.isArray(set.stories) || set.stories.length < count.min || set.stories.length > count.max)
+    out.push(set.collection ? "stories: 2 to 12 for a collection, in the order they play" : "stories: three, in the order they are told");
   const ids = (set.stories ?? []).map((s) => s.id);
   if (new Set(ids).size !== ids.length) out.push("stories: the same story twice");
   for (const [i, s] of (set.stories ?? []).entries()) {
@@ -74,7 +91,17 @@ export function setProblems(set, stories, exists) {
     const to = s.to ?? n;
     if (!Number.isInteger(from) || !Number.isInteger(to) || from < 1 || to > n || from > to) out.push(`stories[${i}] (${s.id}): from and to are scene numbers, 1 to ${n}, from no later than to`);
   }
-  if (!Array.isArray(set.bridges) || set.bridges.length !== Math.max(0, ids.length - 1)) out.push("bridges: one before each story but the first");
+  if (set.collection) {
+    if (set.bridges?.length) out.push("bridges: none in a collection (each story opens with its own title card)");
+    if ((set.stories ?? []).some((s) => s.from !== undefined || s.to !== undefined)) out.push("stories: a collection plays whole stories (no from or to)");
+  } else if (!Array.isArray(set.bridges) || set.bridges.length !== Math.max(0, ids.length - 1)) out.push("bridges: one before each story but the first");
+  if (set.hook !== undefined) {
+    const h = set.hook;
+    const story = stories.get(h?.id);
+    if (!ids.includes(h?.id) || !story) out.push("hook: id is one of the set's stories");
+    else if (!(typeof h.from === "number" && typeof h.to === "number" && h.from >= 0 && h.to <= story.narration.seconds && h.to - h.from >= HOOK.min && h.to - h.from <= HOOK.max))
+      out.push(`hook: from and to are seconds in ${h.id}'s own narration, ${HOOK.min} to ${HOOK.max} s apart`);
+  }
   for (const [i, b] of (set.bridges ?? []).entries()) {
     if (!b.te?.trim()) out.push(`bridges[${i}]: te, the Telugu line, is missing`);
     if (!b.en?.trim()) out.push(`bridges[${i}]: en, the English, is missing`);
@@ -104,7 +131,8 @@ export function setKind(set, stories, series) {
   if (set.kind) return set.kind;
   const ids = new Set(stories.map((s) => s.series?.id ?? ""));
   const one = ids.size === 1 ? series.get([...ids][0]) : undefined;
-  return one ? `Three ${one.titleEn} tales` : "Three Telugu village tales";
+  const n = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve"][stories.length] ?? String(stories.length);
+  return one ? `${n} ${one.titleEn} tales` : `${n} Telugu village tales`;
 }
 
 /** Where a story is cut for the set: from its scene `from` to the end of scene `to` (seconds in its own video). @param {Story} story @param {{ from?: number, to?: number }} s */
@@ -122,8 +150,12 @@ export function storyRange(story, s) {
 }
 
 /**
+ * A story's (or the hook's) `start` and `end` are times in its rendered
+ * video; `lead` is how far into that video the story's own clock starts
+ * (a collection's stories keep their opening card, INTRO.seconds; a set's
+ * have none, 0).
  * @typedef {{ kind: "open", at: number, seconds: number }
- *   | { kind: "story", at: number, seconds: number, id: string, start: number, end: number }
+ *   | { kind: "story" | "hook", at: number, seconds: number, id: string, start: number, end: number, lead: number }
  *   | { kind: "bridge", at: number, seconds: number, n: number, speech: number }
  *   | { kind: "end", at: number, seconds: number }} Part
  */
@@ -144,16 +176,24 @@ export function setParts(set, stories, speech) {
     parts.push(p);
     at = frames(at + p.seconds);
   };
+  const lead = set.collection ? INTRO.seconds : 0;
+  if (set.hook) {
+    const h = set.hook;
+    add({ kind: "hook", at, id: h.id, start: h.from + lead, end: h.to + lead, lead, seconds: frames(h.to - h.from) });
+  }
   add({ kind: "open", at, seconds: SET_OPEN.seconds });
   set.stories.forEach((s, i) => {
-    if (i > 0) {
+    if (i > 0 && !set.collection) {
       const sp = speech[i - 1];
       if (!(sp > 0)) throw new Error(`Bridge ${i} has no recording yet`);
       add({ kind: "bridge", at, n: i, speech: sp, seconds: frames(BRIDGE.lead + sp + BRIDGE.tail) });
     }
     const story = /** @type {Story} */ (stories.get(s.id));
-    const { start, end } = storyRange(story, s);
-    add({ kind: "story", at, id: s.id, start, end, seconds: frames(end - start) });
+    const r = storyRange(story, s);
+    // A collection's story plays from its own opening card.
+    const start = set.collection ? 0 : r.start;
+    const end = r.end + lead;
+    add({ kind: "story", at, id: s.id, start, end, lead, seconds: frames(end - start) });
   });
   add({ kind: "end", at, seconds: END_SCREEN.seconds });
   return parts;
@@ -206,12 +246,13 @@ export function setSrt(parts, set, stories, latin) {
   const lat = [];
   const r2 = (/** @type {number} */ x) => Math.round(x * 100) / 100;
   for (const [i, p] of parts.entries()) {
-    if (p.kind === "story") {
+    if (p.kind === "story" || p.kind === "hook") {
       const s = /** @type {Story} */ (stories.get(p.id));
       const l = latin(s);
       for (const c of s.cues) {
-        if (c[0] < p.start - 0.05 || c[0] >= p.end) continue;
-        cues.push([r2(p.at + c[0] - p.start), r2(p.at + Math.min(c[1], p.end) - p.start), c[2]]);
+        const [a, b] = [c[0] + p.lead, c[1] + p.lead];
+        if (a < p.start - 0.05 || a >= p.end) continue;
+        cues.push([r2(p.at + a - p.start), r2(p.at + Math.min(b, p.end) - p.start), c[2]]);
         lat.push(l(c[2]));
       }
     }

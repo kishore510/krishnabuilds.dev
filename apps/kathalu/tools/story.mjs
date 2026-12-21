@@ -21,7 +21,7 @@
 //   pnpm story youtube <id> --confirm=<code>   upload it (private), on the owner's word
 //   pnpm story youtube <id> --update   new title, description and tags for an uploaded story (then --confirm=<code>)
 //   pnpm story youtube <id> --thumbnail   a new cover for an uploaded story, from its cover scene (then --confirm=<code>)
-//   pnpm story set <set-id>          a set of three stories as one YouTube video (sets/<set-id>.json):
+//   pnpm story set <set-id>          a set of three stories, or a collection of 2 to 12 (collection: true), as one YouTube video (sets/<set-id>.json):
 //                                    the bridges recorded, each story rendered, all joined, with chapters
 //                                    (--quiet-bridges, a proof set only: silent bridges, no Gemini credit)
 //   pnpm story set <set-id> --check  the bridges' Telugu for the owner's read (--approve on their word)
@@ -1053,6 +1053,7 @@ function loadSet(sid) {
   if (!existsSync(path)) throw new Error(`No set at sets/${sid}.json (see "Story sets" in docs/kathalu/making-a-story.md)`);
   /** @type {StorySet} */
   const set = readJson(path);
+  set.bridges ??= [];
   const all = new Map(loadStories().map((s) => [s.story.id, s.story]));
   const found = setProblems(set, all, (p) => existsSync(`${APP_DIR}stories/${p}`));
   if (set.id !== sid) found.unshift(`id "${set.id}" should match the file name`);
@@ -1134,6 +1135,9 @@ async function recordBridges(set) {
   return lengths;
 }
 
+/** Where a story of a set is rendered: <id>-set.mp4, or <id>-collect.mp4 for a collection. @param {StorySet} set @param {string} sid */
+const setRender = (set, sid) => `${work(sid)}video/${sid}-${set.collection ? "collect" : "set"}.mp4`;
+
 /**
  * Each story's own wide video, with no opening and no end screen, into its
  * work folder as <id>-set.mp4. Rendered again only when its story.json is
@@ -1142,14 +1146,16 @@ async function recordBridges(set) {
  */
 function renderSetStories(set) {
   for (const { id: sid } of set.stories) {
-    const out = `${work(sid)}video/${sid}-set.mp4`;
+    const out = setRender(set, sid);
     const fresh = videoSeconds(out) > 0 && statSync(out).mtimeMs > statSync(`${storyDir(sid)}story.json`).mtimeMs;
     if (fresh && !rest.includes("--again")) {
       say(`${sid}: already rendered (${out})`);
       continue;
     }
-    say(`${sid}: rendering its video (no opening, no end screen; weather in headless Chromium, a few minutes)…`);
-    const r = spawnSync(process.execPath, [...process.execArgv, new URL(import.meta.url).pathname, "video", sid, "wide", "--no-intro", "--no-end-screen", "--name=set"], { stdio: "inherit" });
+    // A collection's stories keep their own opening card and veena, between them.
+    const how = set.collection ? ["--no-end-screen", "--name=collect"] : ["--no-intro", "--no-end-screen", "--name=set"];
+    say(`${sid}: rendering its video (${set.collection ? "with its opening card" : "no opening"}, no end screen; weather in headless Chromium, a few minutes)…`);
+    const r = spawnSync(process.execPath, [...process.execArgv, new URL(import.meta.url).pathname, "video", sid, "wide", ...how], { stdio: "inherit" });
     if (r.status !== 0) throw new Error(`Rendering ${sid} failed`);
   }
 }
@@ -1179,7 +1185,8 @@ async function cmdSet() {
   }
   // A proof set is never uploaded (uploadable() refuses it), so its bridges
   // may be recorded unread; a real set's wait for the owner's read.
-  if (!set.proof && !bridgesApproved(set))
+  // A collection records nothing new: its stories were read and recorded already.
+  if (!set.proof && !set.collection && !bridgesApproved(set))
     throw new Error(`The owner has not read these bridges yet.\nShow them: pnpm story set ${id} --check. Once they say it is right: pnpm story set ${id} --approve.`);
 
   const lengths = await recordBridges(set);
@@ -1204,7 +1211,7 @@ async function cmdSet() {
     if (p.kind === "open") return ["-i", `${dir}open.mp4`];
     if (p.kind === "bridge") return ["-i", `${dir}bridge-${p.n}.mp4`];
     if (p.kind === "end") return ["-i", `${APP_DIR}${END_SCREEN.file}`];
-    return ["-ss", String(p.start), "-t", String(p.seconds), "-i", `${work(p.id)}video/${p.id}-set.mp4`];
+    return ["-ss", String(p.start), "-t", String(p.seconds), "-i", setRender(set, p.id)];
   });
   writeFileSync(`${dir}join.filter`, joinGraph(parts));
   const out = `${dir}${id}.mp4`;

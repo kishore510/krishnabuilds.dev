@@ -1,0 +1,23 @@
+{
+  "id": "panchatantra-neethi-kathalu",
+  "collection": true,
+  "title": "పంచతంత్ర నీతి కథలు",
+  "titleEn": "Panchatantra Moral Stories",
+  "about": {
+    "te": "విష్ణుశర్మ ముగ్గురు రాకుమారులకు చెప్పిన ఎనిమిది పంచతంత్ర కథలు, ఒకదాని తర్వాత ఒకటి: కప్పలు, కాకులు, సింహం, కొంగ, పావురాలు, స్నేహితులు, కోతి, పండితులు.",
+    "en": "Eight Panchatantra tales that Vishnusharma told the three princes, one after another: the frogs, the crows, the lion, the crane, the doves, the four friends, the monkey and the lion-makers."
+  },
+  "hook": { "id": "simham-kundelu", "from": 144.6, "to": 156.6 },
+  "stories": [
+    { "id": "paamu-veepu" },
+    { "id": "kaaki-gudlagooba" },
+    { "id": "simham-kundelu" },
+    { "id": "abaddhala-konga" },
+    { "id": "egirina-vala" },
+    { "id": "naluguru-snehitulu" },
+    { "id": "kothi-mosali" },
+    { "id": "simham-pandithulu" }
+  ],
+  "cover": "simham-kundelu/s9.jpg",
+  "coverEn": "left"
+}
