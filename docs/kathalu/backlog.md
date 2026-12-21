@@ -293,8 +293,9 @@ lesson each, the way the old story books did: దురాశ (greed for more),
 అసూయ (jealousy), గర్వం (pride), and kindness, honesty and gratitude.
 "Telugu moral stories" and నీతి కథలు are among the most searched story
 words, so these sets carry `search` words for them. Each story turns on
-one trait and ends with a line that says the lesson simply (ask the owner
-whether it should be the old "ఈ కథలోని నీతి: …" closing line). As with
+one trait and ends with the old story-book closing line, "ఈ కథలోని
+నీతి: …", one short sentence read as the last line of the last scene (the
+owner's choice; see "Longer sets and moral tales" in the plan). As with
 every village tale, the stories are our own.
 
 ### Set J: Village, "The three brothers of Pedapalli" (#48–50)

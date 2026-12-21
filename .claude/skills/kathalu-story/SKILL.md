@@ -235,6 +235,9 @@ above hold for each story, with these changes:
    story to the backlog row's length (3½ to 3¾ minutes, about 340 to 370
    Telugu words over 9 scenes) so the video comes to 11 to 12 minutes;
    see "Length" in `docs/kathalu/backlog.md`.
+   A moral tale (Sets J and K, or a backlog row with a "Lesson") ends its
+   last scene with "ఈ కథలోని నీతి: …", one short sentence of the lesson,
+   in the draft the owner reads.
 5. **Save each story as soon as it is assembled**: commit its
    `stories/<id>/` and push to the set's branch, before starting the next,
    so nothing paid for is lost if the session or the credit ends.
