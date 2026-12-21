@@ -7,16 +7,74 @@
     "te": "విష్ణుశర్మ ముగ్గురు రాకుమారులకు చెప్పిన ఎనిమిది పంచతంత్ర కథలు, ఒకదాని తర్వాత ఒకటి: కప్పలు, కాకులు, సింహం, కొంగ, పావురాలు, స్నేహితులు, కోతి, పండితులు.",
     "en": "Eight Panchatantra tales that Vishnusharma told the three princes, one after another: the frogs, the crows, the lion, the crane, the doves, the four friends, the monkey and the lion-makers."
   },
-  "hook": { "id": "simham-kundelu", "from": 144.6, "to": 156.6 },
+  "voice": "Achernar",
+  "hook": {
+    "id": "simham-kundelu",
+    "from": 144.6,
+    "to": 156.6
+  },
   "stories": [
-    { "id": "paamu-veepu" },
-    { "id": "kaaki-gudlagooba" },
-    { "id": "simham-kundelu" },
-    { "id": "abaddhala-konga" },
-    { "id": "egirina-vala" },
-    { "id": "naluguru-snehitulu" },
-    { "id": "kothi-mosali" },
-    { "id": "simham-pandithulu" }
+    {
+      "id": "paamu-veepu"
+    },
+    {
+      "id": "kaaki-gudlagooba"
+    },
+    {
+      "id": "simham-kundelu"
+    },
+    {
+      "id": "abaddhala-konga"
+    },
+    {
+      "id": "egirina-vala"
+    },
+    {
+      "id": "naluguru-snehitulu"
+    },
+    {
+      "id": "kothi-mosali"
+    },
+    {
+      "id": "simham-pandithulu"
+    }
+  ],
+  "bridges": [
+    {
+      "te": "కప్పల కథ ఇక్కడితో అయిపోయింది. ఇప్పుడు ఇంకో కథ: కాకులకూ గుడ్లగూబలకూ ఎందుకు పగ వచ్చిందో విందాం.",
+      "en": "That is the end of the frogs story. Now another: let us hear why the crows and the owls became enemies.",
+      "img": "kaaki-gudlagooba/s5.jpg"
+    },
+    {
+      "te": "ఇప్పుడు ఒక చిన్న కుందేలు కథ. ఒక పెద్ద సింహాన్ని అది ఎలా ఓడించిందో విందాం.",
+      "en": "Now the story of a little hare. Let us hear how it beat a big lion.",
+      "img": "simham-kundelu/s8.jpg"
+    },
+    {
+      "te": "తర్వాతి కథలో ఒక కొంగ ఉంది. దాని మాటలు తియ్యగా ఉంటాయి, కానీ దాని మనసు మాత్రం కాదు.",
+      "en": "The next story has a crane in it. Its words are sweet, but its heart is not.",
+      "img": "abaddhala-konga/s3.jpg"
+    },
+    {
+      "te": "ఇప్పుడు పావురాల కథ. వేటగాడి వలలో చిక్కిన పావురాలు ఎలా తప్పించుకున్నాయో విందాం.",
+      "en": "Now the story of the doves. Let us hear how the doves caught in the hunter's net got away.",
+      "img": "egirina-vala/s7.jpg"
+    },
+    {
+      "te": "ఆ కథలోని ఎలుక గుర్తుందా? తర్వాతి కథలో దానికి ఇంకా కొత్త స్నేహితులు దొరుకుతారు.",
+      "en": "Remember the mouse in that story? In the next one, it finds new friends.",
+      "img": "naluguru-snehitulu/s3.jpg"
+    },
+    {
+      "te": "ఇప్పుడు నది ఒడ్డున ఉండే ఒక కోతి, ఒక మొసలి కథ విందాం.",
+      "en": "Now let us hear the story of a monkey and a crocodile who lived by a river.",
+      "img": "kothi-mosali/s5.jpg"
+    },
+    {
+      "te": "ఇక చివరి కథ. బాగా చదువుకున్న ముగ్గురు పండితులు, చదువు లేకపోయినా తెలివి ఉన్న ఒక స్నేహితుడు.",
+      "en": "And now the last story: three very learned scholars, and a friend with no learning but plenty of sense.",
+      "img": "simham-pandithulu/s3.jpg"
+    }
   ],
   "cover": "simham-kundelu/s9.jpg",
   "coverEn": "left"

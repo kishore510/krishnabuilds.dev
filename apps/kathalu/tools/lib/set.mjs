@@ -12,7 +12,8 @@
 // moment, before the title, because viewers decide in the first seconds
 // (the channel's retention fell most in the first 20). And a set may be a
 // collection: 2 to 12 stories already on the site, joined with no bridges
-// and nothing new recorded, each opening with its own title card and veena,
+// (or a spoken line before each, read and recorded as a set's bridges)
+// and nothing else recorded, each opening with its own title card and veena,
 // for the long compilations that rank in search and play on family TVs.
 //
 // A set is apps/kathalu/sets/<set-id>.json. This module only plans and
@@ -92,7 +93,7 @@ export function setProblems(set, stories, exists) {
     if (!Number.isInteger(from) || !Number.isInteger(to) || from < 1 || to > n || from > to) out.push(`stories[${i}] (${s.id}): from and to are scene numbers, 1 to ${n}, from no later than to`);
   }
   if (set.collection) {
-    if (set.bridges?.length) out.push("bridges: none in a collection (each story opens with its own title card)");
+    if (set.bridges?.length && set.bridges.length !== ids.length - 1) out.push("bridges: in a collection, none or one before each story but the first");
     if ((set.stories ?? []).some((s) => s.from !== undefined || s.to !== undefined)) out.push("stories: a collection plays whole stories (no from or to)");
   } else if (!Array.isArray(set.bridges) || set.bridges.length !== Math.max(0, ids.length - 1)) out.push("bridges: one before each story but the first");
   if (set.hook !== undefined) {
@@ -183,7 +184,7 @@ export function setParts(set, stories, speech) {
   }
   add({ kind: "open", at, seconds: SET_OPEN.seconds });
   set.stories.forEach((s, i) => {
-    if (i > 0 && !set.collection) {
+    if (i > 0 && (!set.collection || set.bridges?.length)) {
       const sp = speech[i - 1];
       if (!(sp > 0)) throw new Error(`Bridge ${i} has no recording yet`);
       add({ kind: "bridge", at, n: i, speech: sp, seconds: frames(BRIDGE.lead + sp + BRIDGE.tail) });

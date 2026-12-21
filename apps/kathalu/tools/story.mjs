@@ -1185,8 +1185,8 @@ async function cmdSet() {
   }
   // A proof set is never uploaded (uploadable() refuses it), so its bridges
   // may be recorded unread; a real set's wait for the owner's read.
-  // A collection records nothing new: its stories were read and recorded already.
-  if (!set.proof && !set.collection && !bridgesApproved(set))
+  // A collection with no bridges records nothing new: its stories were read and recorded already.
+  if (!set.proof && set.bridges.length && !bridgesApproved(set))
     throw new Error(`The owner has not read these bridges yet.\nShow them: pnpm story set ${id} --check. Once they say it is right: pnpm story set ${id} --approve.`);
 
   const lengths = await recordBridges(set);

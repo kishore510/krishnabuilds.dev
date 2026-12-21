@@ -168,7 +168,7 @@ describe("a hook and a collection (2026-12-21)", () => {
     const ids = ["paamu-veepu", "kaaki-gudlagooba", "simham-kundelu", "abaddhala-konga", "egirina-vala"];
     const col = { id: "col", title: "పంచతంత్ర కథలు", titleEn: "Panchatantra Stories", about: { te: "క", en: "x" }, collection: true, stories: ids.map((id) => ({ id })), cover: "egirina-vala/s1.jpg" };
     expect(setProblems(col, all, exists)).toEqual([]);
-    expect(setProblems({ ...col, bridges: proof.bridges }, all, exists).join()).toMatch(/none in a collection/);
+    expect(setProblems({ ...col, bridges: proof.bridges }, all, exists).join()).toMatch(/none or one before each/);
     const st = new Map(ids.map((id) => [id, all.get(id)]));
     const p = setParts(col, st, []);
     expect(p.filter((x) => x.kind === "bridge")).toEqual([]);
