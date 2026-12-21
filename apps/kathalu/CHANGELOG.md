@@ -7,6 +7,7 @@
 - Vaagu Meeda Vantena (The Village That Built a Bridge), the monsoon: the stream between the village and its school floods, and Veerayya Tata asks every house for one thing; Seenu, with nothing to give, gives his two hands, and the children cross a bamboo bridge to school. Six scenes, about 2¼ minutes.
 - Chintachettu Kinda Dukaanam (The Barber under the Tamarind Tree), harvest: Seenu's cousin Ramu comes home from town and sets up a stool and a mirror under a tamarind tree, and nobody trusts him, until he offers buttermilk and reads the news aloud and Veerayya Tata sits down for a beard trim. On the eve of Sankranti Seenu counts all six tastes on his fingers. Six scenes, about 2½ minutes.
 - Achernar narrates all three, with new voices for Ammamma (Gacrux), Seenu (Leda) and Ramu (Puck), and the kept Veerayya Tata (Algenib). Ammamma and Seenu are kept as characters. Staged with moving leaves, the flooded stream, lamp flames and glow, and the camera on the key lines, plus three beats (Seenu calm, then frightened, at the flood; Ramu glum until his idea; Veerayya Tata frowning until he sees his trimmed beard) and two scenes with depth (Ammamma drying Seenu's hair; the busy tamarind tree). Three more depth layers came out with rough edges and were left out.
+- A set can carry its own search words (`search` in the set file), added to the description's second line and first in the tags; Set C uses Sankranti and Ugadi, for its Sankranti release.
 
 ## 0.37.0 (2026-12-21): Set B, Tathacharya's Tricks (Tenali 5, 6 and 7)
 
