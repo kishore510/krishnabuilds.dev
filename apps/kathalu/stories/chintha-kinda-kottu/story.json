@@ -1,0 +1,183 @@
+{
+  "id": "chintha-kinda-kottu",
+  "title": "చింతచెట్టు కింద దుకాణం",
+  "titleEn": "The Barber under the Tamarind Tree",
+  "description": "At harvest time Ramu comes home to Erramattipalle having learned to cut hair in town, and sets up under the big tamarind tree with a mirror and a stool. Nobody trusts a young lad with a razor, until his little cousin Seenu brings a pot of buttermilk. A Telugu village tale, with painted pictures and a voice that tells it.",
+  "place": "Erramattipalle, a red-soil village, at harvest time",
+  "moral": "ఓర్పుతో ప్రయత్నిస్తే, పులుపు కూడా తీపి అవుతుంది.",
+  "number": 29,
+  "published": "2026-12-21",
+  "themes": ["clever", "kind"],
+  "summary": "Ramu sets up a barber's stool under a tamarind tree, and nobody comes, until he has an idea.",
+  "cover": 4,
+  "coverEn": "right",
+  "translit": {
+    "ఎర్రమట్టిపల్లె": "Erramattipalle",
+    "సీను": "Seenu",
+    "సీనూ": "Seenu",
+    "అమ్మమ్మ": "Ammamma",
+    "వీరయ్య": "Veerayya",
+    "రాము": "Ramu"
+  },
+  "narration": {
+    "file": "narration.mp3",
+    "seconds": 153.26,
+    "credit": "Told in Telugu by computer-made voices (Google Gemini: “Achernar” tells the story; “Puck”, “Orus”, “Leda” and “Algenib” speak for the people in it)."
+  },
+  "scenes": [
+    {
+      "img": "s1.jpg",
+      "alt": "Home from town at harvest time, Ramu opens his tin box of scissors and combs for Seenu and Ammamma",
+      "t": 0,
+      "fx": "sun",
+      "cam": [1.04, 0, 0, 1.18, -4, 3],
+      "move": [25.92, 1.28, 6, 4],
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [0, 20, 26, 30]
+        },
+        {
+          "kind": "leaves",
+          "box": [0, 0, 15, 15]
+        }
+      ],
+      "te": "కోతల కాలం వచ్చింది. ఎర్రమట్టిపల్లె పొలాలు బంగారంలా మెరుస్తున్నాయి. ఉగాదికి అమ్మమ్మ చెప్పింది, ఏడాదిలో ఆరు రుచులూ వస్తాయని. సీను అప్పట్నుంచీ లెక్కపెడుతున్నాడు. అప్పుడే పట్నం నుంచి సీను బావ రాము ఊరికి తిరిగొచ్చాడు. పట్నంలో ఒక సెలూన్‌లో రెండేళ్లు జుట్టు కత్తిరించడం నేర్చుకున్నాడు. అతని చేతిలో ఒక చిన్న రేకు పెట్టె. అందులో కత్తెర, దువ్వెన, కత్తి, ఒక అద్దం. \"అమ్మమ్మా, నేను మన ఊళ్లోనే దుకాణం పెడతాను!\"",
+      "en": "Harvest time came. The fields of Erramattipalle shone like gold. At Ugadi, Ammamma had told Seenu that a year brings all six tastes, and he had been counting ever since. Just then, Seenu's cousin Ramu came home from town. For two years he had learned to cut hair in a salon in town. In his hand was a little tin box. In it, scissors, a comb, a razor and a mirror. \"Ammamma, I'm going to open a shop right here in our village!\""
+    },
+    {
+      "img": "s2.jpg",
+      "alt": "Under the tamarind tree, Ramu waits by his mirror and stool while passing men laugh at him",
+      "t": 29.57,
+      "fx": "sun",
+      "cam": [1.04, 0, 0, 1.08, 0, 0],
+      "move": [45.72, 1.22, -18, 6],
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [30, 0, 70, 25]
+        }
+      ],
+      "te": "దుకాణానికి డబ్బు లేదు. అందుకే రాము ఊరి చివర పెద్ద చింతచెట్టు కింద ఒక చెక్క బల్ల వేశాడు. చెట్టు మొదలుకి అద్దం తగిలించాడు. సీను నేల ఊడ్చి సాయం చేశాడు. కానీ ఎవరూ రాలేదు. దారిన వెళ్లేవాళ్లు నవ్వుకున్నారు: \"ఈ కుర్రాడా? చెవి కోసేస్తాడేమో!\" సీను మూతి ముడుచుకున్నాడు: \"చింతచెట్టు కింద అంతా పులుపే!\"",
+      "en": "There was no money for a shop. So Ramu set a wooden stool under the big tamarind tree at the edge of the village. He hung the mirror on the tree's trunk. Seenu helped by sweeping the ground. But nobody came. People going by laughed: \"This lad? He'll cut our ears off!\" Seenu pouted: \"Under a tamarind tree, everything's sour!\""
+    },
+    {
+      "img": "s3.jpg",
+      "alt": "Ramu sits glumly on his stool until Seenu arrives with a pot of buttermilk, and Ramu gets an idea",
+      "t": 54.5,
+      "fx": "heat",
+      "cam": [1.04, 0, 0, 1.06, 0, 0],
+      "cut": "black",
+      "move": [65.5, 1.3, 14, 4],
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [0, 0, 75, 15]
+        },
+        {
+          "kind": "leaves",
+          "box": [85, 10, 15, 25]
+        }
+      ],
+      "te": "మూడు రోజులు గడిచాయి. ఒక్కరూ రాలేదు. రాము దిగులుగా కూర్చున్నాడు. అప్పుడు సీను, అమ్మమ్మ ఇచ్చిన మజ్జిగ కుండ మోసుకొచ్చాడు. రాము కళ్లు మెరిశాయి: \"సీనూ, ఒక ఉపాయం! ఎండలో పొలం నుంచి వచ్చేవాళ్లకి చల్లని మజ్జిగ ఇద్దాం. పట్నం నుంచి తెచ్చిన పేపరు పెద్దగా చదివి వినిపిద్దాం. జుట్టు కత్తిరించుకోకపోయినా సరే, కాసేపు నీడలో కూర్చోమందాం.\"",
+      "en": "Three days went by. Not one person came. Ramu sat there, downcast. Then Seenu came carrying a pot of buttermilk that Ammamma had sent. Ramu's eyes lit up: \"Seenu, I've got an idea! Let's give cool buttermilk to the people coming in from the fields in this heat. Let's read the newspaper I brought from town out loud for them. Even if they don't want a haircut, let's ask them to sit in the shade for a while.\""
+    },
+    {
+      "img": "s4.jpg",
+      "alt": "Veerayya Tata looks in Ramu's mirror at his neatly trimmed beard, surprised and delighted, while Seenu laughs",
+      "t": 79.68,
+      "fx": "sun",
+      "cam": [1.04, 0, 0, 1.06, 0, 0],
+      "move": [90.98, 1.3, 6, 8],
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [0, 0, 100, 18]
+        }
+      ],
+      "te": "మధ్యాహ్నం పొలం నుంచి వీరయ్య తాత అలసిపోయి వచ్చాడు. మజ్జిగ తాగాడు. రాము చదివిన వార్తలు విన్నాడు. తర్వాత గడ్డం తడుముకుని, బల్ల మీద కూర్చున్నాడు: \"సరే అబ్బాయ్, నా గడ్డం చూడు. చెవి మాత్రం జాగ్రత్త!\" రాము నెమ్మదిగా, శ్రద్ధగా గడ్డం సరిచేశాడు. వీరయ్య తాత అద్దంలో చూసుకుని ఆశ్చర్యపోయాడు: \"అరే! పట్నం వాళ్లకంటే బాగుంది!\"",
+      "en": "In the afternoon, Veerayya Tata came in from the fields, worn out. He drank the buttermilk. He listened to the news Ramu read. Then he stroked his beard and sat down on the stool: \"All right, lad, see to my beard. Mind my ears, though!\" Slowly and carefully, Ramu trimmed his beard. Veerayya Tata looked in the mirror and was amazed: \"Well! That's better than the town fellows!\""
+    },
+    {
+      "img": "s5.jpg",
+      "alt": "Under the tamarind tree, men wait their turn, someone reads the news, Seenu pours buttermilk and children pick tamarind",
+      "t": 106.17,
+      "fx": "sun",
+      "cam": [1.04, 0, 0, 1.2, -4, 2],
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [0, 0, 30, 20]
+        },
+        {
+          "kind": "leaves",
+          "box": [75, 8, 25, 20]
+        }
+      ],
+      "te": "ఆ మాట ఊరంతా పాకిపోయింది. మర్నాటి నుంచి చింతచెట్టు కింద జనమే జనం. కొందరు జుట్టు కోసం, కొందరు మజ్జిగ కోసం, కొందరు వార్తల కోసం. పిల్లలు చెట్టు ఎక్కి చింతకాయలు కోసుకున్నారు. రాము కత్తెర ఆగలేదు. సీను మజ్జిగ పోస్తూ మురిసిపోయాడు.",
+      "en": "Word of it spread all over the village. From the next day on, there were crowds under the tamarind tree. Some came for a haircut, some for buttermilk, some for the news. Children climbed the tree and picked tamarind. Ramu's scissors never stopped. Seenu poured buttermilk, beaming."
+    },
+    {
+      "img": "s6.jpg",
+      "alt": "By lamplight, Ramu gives Ammamma his first earnings while Seenu counts six tastes on his fingers",
+      "t": 124.41,
+      "fx": "none",
+      "cam": [1.18, 0, -2, 1.04, 0, 0],
+      "cut": "black",
+      "areas": [
+        {
+          "kind": "flame",
+          "box": [38.3, 56, 2, 5]
+        }
+      ],
+      "light": [
+        {
+          "kind": "glow",
+          "at": [39, 61]
+        }
+      ],
+      "te": "సంక్రాంతి ముందు రోజు రాత్రి, రాము తన మొదటి సంపాదన అమ్మమ్మ చేతిలో పెట్టాడు. అమ్మమ్మ కళ్లు చెమర్చాయి. సీను వేళ్ల మీద లెక్కపెట్టాడు: \"అమ్మమ్మా, ఉగాదికి తీపి. వరదలో ఉప్పు, చేదు, కారం. చింతచెట్టు కింద పులుపు. తాత గడ్డం చూసి వగరు, అంటే ఆశ్చర్యం! ఈ ఏడాది ఆరు రుచులూ చూసేశాను!\" అమ్మమ్మ నవ్వి సీనుని దగ్గరకి తీసుకుంది. ఓర్పుతో ప్రయత్నిస్తే, పులుపు కూడా తీపి అవుతుంది.",
+      "en": "The night before Sankranti, Ramu put his first earnings in Ammamma's hands. Ammamma's eyes filled with tears. Seenu counted on his fingers: \"Ammamma, at Ugadi, sweet. In the flood, salt, bitter and hot. Under the tamarind tree, sour. And Tata's beard, tangy, which means surprise! This year I've seen all six tastes!\" Ammamma laughed and hugged Seenu close. Keep trying with patience, and even sour turns sweet."
+    }
+  ],
+  "cues": [
+    [0, 1.24, "కోతల కాలం వచ్చింది."],
+    [1.69, 4.83, "ఎర్రమట్టిపల్లె పొలాలు బంగారంలా మెరుస్తున్నాయి."],
+    [4.83, 8.42, "ఉగాదికి అమ్మమ్మ చెప్పింది, ఏడాదిలో ఆరు రుచులూ వస్తాయని."],
+    [8.42, 10.87, "సీను అప్పట్నుంచీ లెక్కపెడుతున్నాడు."],
+    [11.29, 15.21, "అప్పుడే పట్నం నుంచి సీను బావ రాము ఊరికి తిరిగొచ్చాడు."],
+    [15.21, 19.99, "పట్నంలో ఒక సెలూన్‌లో రెండేళ్లు జుట్టు కత్తిరించడం నేర్చుకున్నాడు."],
+    [19.99, 22.29, "అతని చేతిలో ఒక చిన్న రేకు పెట్టె."],
+    [22.29, 24.93, "అందులో కత్తెర, దువ్వెన, కత్తి, ఒక అద్దం."],
+    [25.92, 28.56, "\"అమ్మమ్మా, నేను మన ఊళ్లోనే దుకాణం పెడతాను!\""],
+    [29.57, 30.95, "దుకాణానికి డబ్బు లేదు."],
+    [31.26, 35.63, "అందుకే రాము ఊరి చివర పెద్ద చింతచెట్టు కింద ఒక చెక్క బల్ల వేశాడు."],
+    [36.18, 38.34, "చెట్టు మొదలుకి అద్దం తగిలించాడు."],
+    [38.76, 41.15, "సీను నేల ఊడ్చి సాయం చేశాడు."],
+    [41.46, 42.57, "కానీ ఎవరూ రాలేదు."],
+    [42.57, 48.39, "దారిన వెళ్లేవాళ్లు నవ్వుకున్నారు: \"ఈ కుర్రాడా? చెవి కోసేస్తాడేమో!\""],
+    [49.02, 53.5, "సీను మూతి ముడుచుకున్నాడు: \"చింతచెట్టు కింద అంతా పులుపే!\""],
+    [54.5, 55.57, "మూడు రోజులు గడిచాయి."],
+    [56.39, 57.19, "ఒక్కరూ రాలేదు."],
+    [57.88, 59.34, "రాము దిగులుగా కూర్చున్నాడు."],
+    [60.07, 63.26, "అప్పుడు సీను, అమ్మమ్మ ఇచ్చిన మజ్జిగ కుండ మోసుకొచ్చాడు."],
+    [63.97, 78.67, "రాము కళ్లు మెరిశాయి: \"సీనూ, ఒక ఉపాయం! ఎండలో పొలం నుంచి వచ్చేవాళ్లకి చల్లని మజ్జిగ ఇద్దాం. పట్నం నుంచి తెచ్చిన పేపరు పెద్దగా చదివి వినిపిద్దాం. జుట్టు కత్తిరించుకోకపోయినా సరే, కాసేపు నీడలో కూర్చోమందాం.\""],
+    [79.68, 83.17, "మధ్యాహ్నం పొలం నుంచి వీరయ్య తాత అలసిపోయి వచ్చాడు."],
+    [83.54, 84.5, "మజ్జిగ తాగాడు."],
+    [84.93, 87.09, "రాము చదివిన వార్తలు విన్నాడు."],
+    [87.09, 94.96, "తర్వాత గడ్డం తడుముకుని, బల్ల మీద కూర్చున్నాడు: \"సరే అబ్బాయ్, నా గడ్డం చూడు. చెవి మాత్రం జాగ్రత్త!\""],
+    [95.8, 98.93, "రాము నెమ్మదిగా, శ్రద్ధగా గడ్డం సరిచేశాడు."],
+    [98.93, 105.17, "వీరయ్య తాత అద్దంలో చూసుకుని ఆశ్చర్యపోయాడు: \"అరే! పట్నం వాళ్లకంటే బాగుంది!\""],
+    [106.17, 107.99, "ఆ మాట ఊరంతా పాకిపోయింది."],
+    [108.65, 111.64, "మర్నాటి నుంచి చింతచెట్టు కింద జనమే జనం."],
+    [112.22, 116.16, "కొందరు జుట్టు కోసం, కొందరు మజ్జిగ కోసం, కొందరు వార్తల కోసం."],
+    [116.88, 119.14, "పిల్లలు చెట్టు ఎక్కి చింతకాయలు కోసుకున్నారు."],
+    [119.78, 121.2, "రాము కత్తెర ఆగలేదు."],
+    [121.62, 123.4, "సీను మజ్జిగ పోస్తూ మురిసిపోయాడు."],
+    [124.41, 129.07, "సంక్రాంతి ముందు రోజు రాత్రి, రాము తన మొదటి సంపాదన అమ్మమ్మ చేతిలో పెట్టాడు."],
+    [129.07, 130.65, "అమ్మమ్మ కళ్లు చెమర్చాయి."],
+    [131.1, 146.25, "సీను వేళ్ల మీద లెక్కపెట్టాడు: \"అమ్మమ్మా, ఉగాదికి తీపి. వరదలో ఉప్పు, చేదు, కారం. చింతచెట్టు కింద పులుపు. తాత గడ్డం చూసి వగరు, అంటే ఆశ్చర్యం! ఈ ఏడాది ఆరు రుచులూ చూసేశాను!\""],
+    [147, 149.87, "అమ్మమ్మ నవ్వి సీనుని దగ్గరకి తీసుకుంది."],
+    [150.28, 153.26, "ఓర్పుతో ప్రయత్నిస్తే, పులుపు కూడా తీపి అవుతుంది."]
+  ]
+}

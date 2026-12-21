@@ -64,7 +64,7 @@ en: Ammamma put six things on a plate. Seenu pointed at each one and counted: "N
 
 fx: sun
 cam: 1.06 0 0 1.08 0 0
-move: seenu 1.3 8 4
+move: seenu 1.3 12 12
 area: leaves 10 10 16 28
 who: ammamma, seenu
 paint: The same kitchen veranda. The boy sits on the floor with a small steel bowl of pachadi, making a huge funny face, eyes squeezed shut and tongue out, at the bitter taste. With his other hand he is secretly picking tiny white neem flowers out of the bowl onto a leaf beside him. In the background, the grandmother, at the doorway with a brass pot, has turned and is watching him with a knowing little smile. Warm morning light, playful.
@@ -76,7 +76,7 @@ en: Seenu put a spoonful in his mouth. First it was sweet. Then sour, and hot. A
 
 fx: sun
 cam: 1.04 0 0 1.06 0 0
-move: ammamma 1.28 0 4
+move: ammamma 1.28 0 12
 area: leaves 0 0 20 35
 area: leaves 82 2 18 10
 who: ammamma, seenu
@@ -90,7 +90,7 @@ en: Ammamma drew Seenu close: "Listen, Seenu. These six tastes are the six kinds
 fx: sun
 cut: black
 cam: 1.04 0 0 1.08 0 0
-move: veerayya 1.26 -3 4
+move: veerayya 1.26 -3 10
 area: leaves 0 0 100 18
 who: veerayya, erramatti-children, seenu
 paint: Late afternoon under a huge banyan tree with hanging roots in the village square, decorated with mango-leaf strings for the festival. The old potter sits on a raised stone platform reading aloud from a long palm-leaf almanac, one hand raised. Villagers sit around on the red earth listening. In front, the three village children sit with small leaf cups of pachadi; the round-faced little boy makes a bitter face, and the boy in the yellow shirt is explaining something to him like a grown-up, one finger raised. Golden, festive light.
@@ -103,9 +103,9 @@ en: In the evening, under the banyan tree, Veerayya Tata read the almanac: "This
 fx: none
 cut: black
 cam: 1.18 0 -2 1.04 0 0
-area: flame 75.8 85 2 5
+area: flame 53 79 2 6
 area: cloth 0 0 7 17
-light: glow 76.7 90
+light: glow 54.2 85
 who: ammamma, seenu
 paint: Night inside the small house, lit by a clay oil lamp on the floor between them. The boy sits cross-legged and bravely eats a spoonful of pachadi with the neem flowers mixed back in, a funny half-wince, half-grin on his face. The grandmother sits beside him, laughing happily, one hand on his head. Mango leaves over the door, deep blue night through a small window. Warm golden lamplight.
 alt: By the oil lamp, Seenu bravely eats the pachadi with the neem mixed back in, and Ammamma laughs
