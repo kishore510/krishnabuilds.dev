@@ -30,16 +30,10 @@
       "t": 0,
       "fx": "sun",
       "cam": [1.04, 0, 0, 1.18, -4, 3],
-      "areas": [
-        {
-          "kind": "leaves",
-          "box": [68, 0, 32, 30]
-        },
-        {
-          "kind": "leaves",
-          "box": [32, 17, 32, 8]
-        }
-      ],
+      "depth": {
+        "back": "s1-back.jpg",
+        "front": "s1-front.png"
+      },
       "te": "అనగనగా ఎర్రమట్టిపల్లె అనే ఊరిలో సీను అనే పిల్లాడు తన అమ్మమ్మతో ఉండేవాడు. ఆ రోజు ఉగాది. ఇంటి గుమ్మానికి మామిడాకుల తోరణాలు, వాకిట్లో రంగురంగుల ముగ్గులు. అమ్మమ్మ సీనుకి తలంటు పోసి, కొత్త చొక్కా తొడిగింది. \"అమ్మమ్మా, ఈ రోజు స్వీట్లు ఉంటాయా?\" అమ్మమ్మ నవ్వింది: \"స్వీట్లు కాదురా. ఈ రోజు ఉగాది పచ్చడి!\"",
       "en": "Long ago, in a village called Erramattipalle, a little boy called Seenu lived with his grandmother, his Ammamma. That day was Ugadi. Garlands of mango leaves hung over the door, and bright rangoli lay in the yard. Ammamma gave Seenu an oil bath and put a new shirt on him. \"Ammamma, will there be sweets today?\" Ammamma laughed: \"Not sweets, my boy. Today it's Ugadi pachadi!\""
     },
@@ -64,13 +58,7 @@
       "t": 53.42,
       "fx": "sun",
       "cam": [1.06, 0, 0, 1.08, 0, 0],
-      "move": [61.85, 1.3, 8, 4],
-      "areas": [
-        {
-          "kind": "leaves",
-          "box": [10, 10, 16, 28]
-        }
-      ],
+      "move": [61.85, 1.3, 12, 12],
       "te": "సీను ఒక చెంచా నోట్లో పెట్టుకున్నాడు. ముందు తియ్యగా ఉంది. తర్వాత పుల్లగా, కారంగా. అంతలో చేదు! \"అబ్బా! చేదు!\" సీను ముఖం చిట్లించాడు. అమ్మమ్మ చూడట్లేదనుకుని, తన గిన్నెలోంచి వేపపువ్వులు ఒక్కొక్కటీ ఏరి, పక్కన పెట్టేశాడు. కానీ అమ్మమ్మ చూసింది.",
       "en": "Seenu put a spoonful in his mouth. First it was sweet. Then sour, and hot. And then, bitter! \"Ugh! Bitter!\" Seenu screwed up his face. Thinking Ammamma wasn't looking, he picked the neem flowers out of his bowl one by one and put them aside. But Ammamma saw."
     },
@@ -80,7 +68,7 @@
       "t": 75.17,
       "fx": "sun",
       "cam": [1.04, 0, 0, 1.06, 0, 0],
-      "move": [78.52, 1.28, 0, 4],
+      "move": [78.52, 1.28, 0, 12],
       "areas": [
         {
           "kind": "leaves",
@@ -101,7 +89,7 @@
       "fx": "sun",
       "cam": [1.04, 0, 0, 1.08, 0, 0],
       "cut": "black",
-      "move": [108.84, 1.26, -3, 4],
+      "move": [108.84, 1.26, -3, 10],
       "areas": [
         {
           "kind": "leaves",
@@ -121,7 +109,7 @@
       "areas": [
         {
           "kind": "flame",
-          "box": [75.8, 85, 2, 5]
+          "box": [53, 79, 2, 6]
         },
         {
           "kind": "cloth",
@@ -131,7 +119,7 @@
       "light": [
         {
           "kind": "glow",
-          "at": [76.7, 90]
+          "at": [54.2, 85]
         }
       ],
       "te": "రాత్రి, సీను పక్కన పెట్టిన వేపపువ్వుల్ని మళ్ళీ తన గిన్నెలో కలుపుకుని, ఒక్క చెంచాలో తినేశాడు. చేదుగా ఉంది, కానీ బెల్లంతో కలిసి బాగానే ఉంది. \"అమ్మమ్మా, ఈ ఏడాది ఆరు రుచులూ నేను లెక్కపెడతాను!\" అమ్మమ్మ మురిసిపోయింది. సంతోషమూ బాధా కలిస్తేనే జీవితం.",

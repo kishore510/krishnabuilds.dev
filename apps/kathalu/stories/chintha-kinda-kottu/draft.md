@@ -59,7 +59,6 @@ en: Harvest time came. The fields of Erramattipalle shone like gold. At Ugadi, A
 fx: sun
 cam: 1.04 0 0 1.08 0 0
 move: villagers 1.22 -18 6
-area: leaves 30 0 70 25
 who: seenu, ramu, villagers
 paint: At the edge of the village, a huge old tamarind tree with a thick gnarled trunk, its branches heavy with brown tamarind pods. A small round mirror hangs on a nail on the trunk, and a wooden stool stands in front of it. The young man waits hopefully beside it with his comb; the boy in the yellow shirt sweeps the ground with a broom. On the dusty path, two men walk past with bundles of paddy on their heads, laughing and pointing at them. Bright midday light, long shadows under the tree.
 alt: Under the tamarind tree, Ramu waits by his mirror and stool while passing men laugh at him
@@ -72,8 +71,7 @@ fx: heat
 cut: black
 cam: 1.04 0 0 1.06 0 0
 move: ramu 1.3 0 8
-area: leaves 0 0 75 15
-area: leaves 85 10 15 25
+beat: before ramu 38 20 24 30: the young man's head hangs low, glum, eyes on the ground, both hands holding his chin, no raised finger
 who: seenu, ramu
 paint: The same tamarind tree, a hot, empty afternoon. The young man sits slumped on his own stool, chin in his hands, bored and sad, the mirror on the trunk behind him. The boy in the yellow shirt comes up the path carrying a big round clay pot of buttermilk on his hip, with a steel tumbler. The young man has looked up, and his face is lighting up with an idea, one finger raised. A folded newspaper lies on the ground. Hot, bright light.
 alt: Ramu sits glumly on his stool until Seenu arrives with a pot of buttermilk, and Ramu gets an idea
@@ -85,7 +83,7 @@ en: Three days went by. Not one person came. Ramu sat there, downcast. Then Seen
 fx: sun
 cam: 1.04 0 0 1.06 0 0
 move: veerayya 1.3 4 12
-area: leaves 0 0 100 18
+beat: before 6 37 10 17 28: the old man's face is serious and a little worried, eyebrows drawn down, lips pressed, eyes not on the mirror
 who: seenu, ramu, veerayya
 paint: Under the tamarind tree. The old potter sits on the wooden stool with a white cloth tied round his neck, looking into the small round mirror the young man holds up for him, eyebrows raised in delighted surprise, touching his neatly trimmed white beard. The young man stands behind him with a comb and scissors, grinning proudly. The boy in the yellow shirt, beside them with a tumbler of buttermilk, laughs. Bright, warm afternoon, funny and happy.
 alt: Veerayya Tata looks in Ramu's mirror at his neatly trimmed beard, surprised and delighted, while Seenu laughs
@@ -96,8 +94,7 @@ en: In the afternoon, Veerayya Tata came in from the fields, worn out. He drank 
 
 fx: sun
 cam: 1.04 0 0 1.2 -4 2
-area: leaves 0 0 30 20
-area: leaves 75 8 25 20
+depth: all the people, painted out, with the tamarind trunk, the mat, the path, the paddy fields and the sky behind them
 who: seenu, ramu, villagers
 paint: The tamarind tree has become the busiest spot in the village. The young man cuts a farmer's hair on the stool, scissors flashing. Men sit waiting on a mat in the shade, one reading a newspaper aloud to the others, laughing. The boy in the yellow shirt pours buttermilk from the clay pot into tumblers for them. Village children climb the low branches, picking tamarind pods. Bullock cart with paddy sheaves passing in the background. Lively, warm, golden.
 alt: Under the tamarind tree, men wait their turn, someone reads the news, Seenu pours buttermilk and children pick tamarind

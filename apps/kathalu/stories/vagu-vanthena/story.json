@@ -51,16 +51,11 @@
       "cam": [1.04, 0, 0, 1.12, 0, 2],
       "cut": "black",
       "move": [39.37, 1.3, -14, 4],
-      "areas": [
-        {
-          "kind": "water",
-          "box": [20, 20, 80, 30]
-        },
-        {
-          "kind": "leaves",
-          "box": [0, 0, 15, 25]
-        }
-      ],
+      "beat": {
+        "img": "s2b.jpg",
+        "t": 39.37,
+        "before": true
+      },
       "te": "ఒక రాత్రి, రాత్రంతా కుండపోతగా వాన కురిసింది. తెల్లారి చూస్తే, వాగు ఉప్పొంగి ఎర్రటి నీళ్లతో గర్జిస్తోంది. రాళ్లు ఒక్కటీ కనిపించట్లేదు. పిల్లలు ఒడ్డున నిలబడిపోయారు. సీను భయంతో అమ్మమ్మ చెయ్యి గట్టిగా పట్టుకున్నాడు: \"అమ్మమ్మా, ఇక బడికి ఎలా వెళ్లాలి?\"",
       "en": "One night it poured all night long. In the morning, the stream had risen and was roaring with red water. Not one stone could be seen. The children stood stopped on the bank. Frightened, Seenu held tight to Ammamma's hand: \"Ammamma, how will we get to school now?\""
     },

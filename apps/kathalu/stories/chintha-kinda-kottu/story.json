@@ -31,7 +31,7 @@
       "t": 0,
       "fx": "sun",
       "cam": [1.04, 0, 0, 1.18, -4, 3],
-      "move": [25.92, 1.28, 6, 4],
+      "move": [25.92, 1.28, -12, 6],
       "areas": [
         {
           "kind": "leaves",
@@ -52,12 +52,6 @@
       "fx": "sun",
       "cam": [1.04, 0, 0, 1.08, 0, 0],
       "move": [45.72, 1.22, -18, 6],
-      "areas": [
-        {
-          "kind": "leaves",
-          "box": [30, 0, 70, 25]
-        }
-      ],
       "te": "దుకాణానికి డబ్బు లేదు. అందుకే రాము ఊరి చివర పెద్ద చింతచెట్టు కింద ఒక చెక్క బల్ల వేశాడు. చెట్టు మొదలుకి అద్దం తగిలించాడు. సీను నేల ఊడ్చి సాయం చేశాడు. కానీ ఎవరూ రాలేదు. దారిన వెళ్లేవాళ్లు నవ్వుకున్నారు: \"ఈ కుర్రాడా? చెవి కోసేస్తాడేమో!\" సీను మూతి ముడుచుకున్నాడు: \"చింతచెట్టు కింద అంతా పులుపే!\"",
       "en": "There was no money for a shop. So Ramu set a wooden stool under the big tamarind tree at the edge of the village. He hung the mirror on the tree's trunk. Seenu helped by sweeping the ground. But nobody came. People going by laughed: \"This lad? He'll cut our ears off!\" Seenu pouted: \"Under a tamarind tree, everything's sour!\""
     },
@@ -68,17 +62,12 @@
       "fx": "heat",
       "cam": [1.04, 0, 0, 1.06, 0, 0],
       "cut": "black",
-      "move": [65.5, 1.3, 14, 4],
-      "areas": [
-        {
-          "kind": "leaves",
-          "box": [0, 0, 75, 15]
-        },
-        {
-          "kind": "leaves",
-          "box": [85, 10, 15, 25]
-        }
-      ],
+      "move": [65.5, 1.3, 0, 8],
+      "beat": {
+        "img": "s3b.jpg",
+        "t": 65.5,
+        "before": true
+      },
       "te": "మూడు రోజులు గడిచాయి. ఒక్కరూ రాలేదు. రాము దిగులుగా కూర్చున్నాడు. అప్పుడు సీను, అమ్మమ్మ ఇచ్చిన మజ్జిగ కుండ మోసుకొచ్చాడు. రాము కళ్లు మెరిశాయి: \"సీనూ, ఒక ఉపాయం! ఎండలో పొలం నుంచి వచ్చేవాళ్లకి చల్లని మజ్జిగ ఇద్దాం. పట్నం నుంచి తెచ్చిన పేపరు పెద్దగా చదివి వినిపిద్దాం. జుట్టు కత్తిరించుకోకపోయినా సరే, కాసేపు నీడలో కూర్చోమందాం.\"",
       "en": "Three days went by. Not one person came. Ramu sat there, downcast. Then Seenu came carrying a pot of buttermilk that Ammamma had sent. Ramu's eyes lit up: \"Seenu, I've got an idea! Let's give cool buttermilk to the people coming in from the fields in this heat. Let's read the newspaper I brought from town out loud for them. Even if they don't want a haircut, let's ask them to sit in the shade for a while.\""
     },
@@ -88,13 +77,12 @@
       "t": 79.68,
       "fx": "sun",
       "cam": [1.04, 0, 0, 1.06, 0, 0],
-      "move": [90.98, 1.3, 6, 8],
-      "areas": [
-        {
-          "kind": "leaves",
-          "box": [0, 0, 100, 18]
-        }
-      ],
+      "move": [90.98, 1.3, 4, 12],
+      "beat": {
+        "img": "s4b.jpg",
+        "t": 98.93,
+        "before": true
+      },
       "te": "మధ్యాహ్నం పొలం నుంచి వీరయ్య తాత అలసిపోయి వచ్చాడు. మజ్జిగ తాగాడు. రాము చదివిన వార్తలు విన్నాడు. తర్వాత గడ్డం తడుముకుని, బల్ల మీద కూర్చున్నాడు: \"సరే అబ్బాయ్, నా గడ్డం చూడు. చెవి మాత్రం జాగ్రత్త!\" రాము నెమ్మదిగా, శ్రద్ధగా గడ్డం సరిచేశాడు. వీరయ్య తాత అద్దంలో చూసుకుని ఆశ్చర్యపోయాడు: \"అరే! పట్నం వాళ్లకంటే బాగుంది!\"",
       "en": "In the afternoon, Veerayya Tata came in from the fields, worn out. He drank the buttermilk. He listened to the news Ramu read. Then he stroked his beard and sat down on the stool: \"All right, lad, see to my beard. Mind my ears, though!\" Slowly and carefully, Ramu trimmed his beard. Veerayya Tata looked in the mirror and was amazed: \"Well! That's better than the town fellows!\""
     },
@@ -104,16 +92,10 @@
       "t": 106.17,
       "fx": "sun",
       "cam": [1.04, 0, 0, 1.2, -4, 2],
-      "areas": [
-        {
-          "kind": "leaves",
-          "box": [0, 0, 30, 20]
-        },
-        {
-          "kind": "leaves",
-          "box": [75, 8, 25, 20]
-        }
-      ],
+      "depth": {
+        "back": "s5-back.jpg",
+        "front": "s5-front.png"
+      },
       "te": "ఆ మాట ఊరంతా పాకిపోయింది. మర్నాటి నుంచి చింతచెట్టు కింద జనమే జనం. కొందరు జుట్టు కోసం, కొందరు మజ్జిగ కోసం, కొందరు వార్తల కోసం. పిల్లలు చెట్టు ఎక్కి చింతకాయలు కోసుకున్నారు. రాము కత్తెర ఆగలేదు. సీను మజ్జిగ పోస్తూ మురిసిపోయాడు.",
       "en": "Word of it spread all over the village. From the next day on, there were crowds under the tamarind tree. Some came for a haircut, some for buttermilk, some for the news. Children climbed the tree and picked tamarind. Ramu's scissors never stopped. Seenu poured buttermilk, beaming."
     },

@@ -56,8 +56,7 @@ fx: rain
 cut: black
 cam: 1.04 0 0 1.12 0 2
 move: seenu 1.3 -14 4
-area: water 20 20 80 30
-area: leaves 0 0 15 25
+beat: before seenu 63 30 17 28: the boy's face is calm and curious, looking at the water, not frightened
 who: ammamma, seenu, erramatti-children
 paint: The same stream, now a wide roaring flood of muddy red-brown water, foaming and swirling, the stepping stones gone under it, a broken branch swept along. Grey stormy sky, rain falling. On the near bank, the children stand stopped with their school bags, staring. The boy in the yellow shirt clings tightly to his grandmother's hand, frightened; she holds an umbrella of black cloth over them both. The little school is just visible across the water.
 alt: In the rain, Seenu clings to Ammamma's hand as the children stare at the stream in flood

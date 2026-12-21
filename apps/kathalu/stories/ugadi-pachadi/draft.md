@@ -41,8 +41,7 @@ direction: Tell it warmly and gently, like a grandmother at a festival, with a s
 
 fx: sun
 cam: 1.04 0 0 1.18 -4 3
-area: leaves 68 0 32 30
-area: leaves 32 17 32 8
+depth: the grandmother and the boy, painted out, with the house's veranda steps, wall and red earth behind them
 who: ammamma, seenu
 paint: Ugadi morning outside a small village house with a red-tiled roof in a red-soil village. A string of fresh green mango leaves hangs across the doorway, and a big bright colourful rangoli is drawn on the swept earth of the yard. The grandmother, smiling, rubs a towel over the boy's wet hair; the boy grins, in his shirt, freshly bathed. A neem tree in white flower beside the house. Bright, fresh spring morning light.
 alt: On Ugadi morning, Ammamma dries Seenu's hair outside their house, under a string of mango leaves
@@ -65,7 +64,6 @@ en: Ammamma put six things on a plate. Seenu pointed at each one and counted: "N
 fx: sun
 cam: 1.06 0 0 1.08 0 0
 move: seenu 1.3 12 12
-area: leaves 10 10 16 28
 who: ammamma, seenu
 paint: The same kitchen veranda. The boy sits on the floor with a small steel bowl of pachadi, making a huge funny face, eyes squeezed shut and tongue out, at the bitter taste. With his other hand he is secretly picking tiny white neem flowers out of the bowl onto a leaf beside him. In the background, the grandmother, at the doorway with a brass pot, has turned and is watching him with a knowing little smile. Warm morning light, playful.
 alt: Seenu screws up his face at the bitter taste and picks out the neem flowers, while Ammamma watches from the door
