@@ -4,8 +4,8 @@
   "title": "పంచతంత్ర నీతి కథలు",
   "titleEn": "Panchatantra Moral Stories",
   "about": {
-    "te": "విష్ణుశర్మ ముగ్గురు రాకుమారులకు చెప్పిన ఎనిమిది పంచతంత్ర కథలు, ఒకదాని తర్వాత ఒకటి: కప్పలు, కాకులు, సింహం, కొంగ, పావురాలు, స్నేహితులు, కోతి, పండితులు.",
-    "en": "Eight Panchatantra tales that Vishnusharma told the three princes, one after another: the frogs, the crows, the lion, the crane, the doves, the four friends, the monkey and the lion-makers."
+    "te": "విష్ణుశర్మ ముగ్గురు రాకుమారులకు చెప్పిన ఐదు పంచతంత్ర కథలు, ఒకదాని తర్వాత ఒకటి: పాము వీపుపై కప్పలు, కాకులు గుడ్లగూబలు, సింహం కుందేలు, అబద్ధాల కొంగ, ఎగిరిన వల.",
+    "en": "Five Panchatantra tales that Vishnusharma told the three princes, one after another: the frogs who rode a snake, the crows and the owls, the lion and the hare, the crane's sweet lies, and the net that flew."
   },
   "voice": "Achernar",
   "hook": {
@@ -28,15 +28,6 @@
     },
     {
       "id": "egirina-vala"
-    },
-    {
-      "id": "naluguru-snehitulu"
-    },
-    {
-      "id": "kothi-mosali"
-    },
-    {
-      "id": "simham-pandithulu"
     }
   ],
   "bridges": [
@@ -59,21 +50,6 @@
       "te": "ఇప్పుడు పావురాల కథ. వేటగాడి వలలో చిక్కిన పావురాలు ఎలా తప్పించుకున్నాయో విందాం.",
       "en": "Now the story of the doves. Let us hear how the doves caught in the hunter's net got away.",
       "img": "egirina-vala/s7.jpg"
-    },
-    {
-      "te": "ఆ కథలోని ఎలుక గుర్తుందా? తర్వాతి కథలో దానికి ఇంకా కొత్త స్నేహితులు దొరుకుతారు.",
-      "en": "Remember the mouse in that story? In the next one, it finds new friends.",
-      "img": "naluguru-snehitulu/s3.jpg"
-    },
-    {
-      "te": "ఇప్పుడు నది ఒడ్డున ఉండే ఒక కోతి, ఒక మొసలి కథ విందాం.",
-      "en": "Now let us hear the story of a monkey and a crocodile who lived by a river.",
-      "img": "kothi-mosali/s5.jpg"
-    },
-    {
-      "te": "ఇక చివరి కథ. బాగా చదువుకున్న ముగ్గురు పండితులు, చదువు లేకపోయినా తెలివి ఉన్న ఒక స్నేహితుడు.",
-      "en": "And now the last story: three very learned scholars, and a friend with no learning but plenty of sense.",
-      "img": "simham-pandithulu/s3.jpg"
     }
   ],
   "cover": "simham-kundelu/s9.jpg",
