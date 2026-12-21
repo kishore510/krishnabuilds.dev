@@ -62,7 +62,7 @@ import { buildSrt, camExpr, END_SCREEN, FPS, INTRO } from "./video.mjs";
  *   panels: { img: string, x: number }[],
  * }} Trailer
  */
-export const TRAILER = { clip: { min: 1, max: 6 }, fade: 0.15, lead: 0.5, tail: 1.2, gap: 18, stagger: 0.35 };
+export const TRAILER = { clip: { min: 1, max: 6 }, fade: 0.15, lead: 1.1, tail: 1.2, gap: 18, stagger: 0.35, veena: 0.45 };
 
 /** The trailer's length: its clips, then the panels for the narrator's line. @param {Trailer} tr @param {number} speech the line's recording, in seconds */
 export const trailerSeconds = (tr, speech) => {
@@ -428,6 +428,7 @@ export function panelsAss(titles) {
     "[V4+ Styles]",
     "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
     "Style: Panel,Noto Sans Telugu,50,&H00E0F6FF,&H00FFFFFF,&H001A1F5B,&H64000000,-1,0,0,0,100,100,0,0,1,6,3,2,0,0,0,1",
+    "Style: Channel,Noto Sans Telugu,60,&H00E0F6FF,&H00FFFFFF,&H001F2A8A,&H00000000,-1,0,0,0,100,100,0,0,3,14,0,8,0,0,56,1",
     "",
     "[Events]",
     "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
@@ -436,6 +437,8 @@ export function panelsAss(titles) {
       const start = (0.3 + i * TRAILER.stagger).toFixed(2);
       return `Dialogue: 1,0:00:0${start},0:00:59.00,Panel,,0,0,0,,{\\pos(${x},1020)\\fad(400,0)}${assText(te)}`;
     }),
+    // The channel's badge over the panels, as on the opening card.
+    "Dialogue: 2,0:00:00.20,0:00:59.00,Channel,,0,0,0,,{\\fad(500,0)}తెలుగు కథల మండపం  {\\fnAlegreya Sans\\fs54}·  Telugu Kathala Mandapam",
   ].join("\n")}\n`;
 }
 
@@ -443,7 +446,7 @@ export function panelsAss(titles) {
  * The trailer's panels: three pictures (inputs 0 to 2) side by side on the
  * vermilion page, each a tall slice centred at its x%, fading in one after
  * another with a slow push, the titles (ass), and the narrator's line
- * (input 3) after a short lead.
+ * (input 3) after the channel's veena (input 4) has begun under it.
  * @param {{ x: number }[]} panels @param {number} seconds @param {string} ass @param {string} fonts
  */
 export function panelsGraph(panels, seconds, ass, fonts) {
@@ -464,16 +467,21 @@ export function panelsGraph(panels, seconds, ass, fonts) {
     `[bg][p0]overlay=${x(0)}:${TRAILER.gap}[b0]`,
     `[b0][p1]overlay=${x(1)}:${TRAILER.gap}[b1]`,
     `[b1][p2]overlay=${x(2)}:${TRAILER.gap},ass='${esc(ass)}':fontsdir='${esc(fonts)}':shaping=complex,format=yuv420p,trim=duration=${seconds}[vout]`,
-    `[3:a]aresample=44100,adelay=${Math.round(TRAILER.lead * 1000)}:all=1,apad,atrim=0:${seconds}[aout]`,
+    `[3:a]aresample=44100,aformat=channel_layouts=stereo,adelay=${Math.round(TRAILER.lead * 1000)}:all=1,apad,atrim=0:${seconds}[line]`,
+    `[4:a]aresample=44100,aformat=channel_layouts=stereo,volume=${TRAILER.veena},apad,atrim=0:${seconds}[veena]`,
+    `[line][veena]amix=inputs=2:normalize=0:duration=first[aout]`,
   ].join(";\n");
 }
 
 /**
  * The trailer joined: its clips (inputs 0 to n-1) and its panels (input n),
  * each with a quick fade, one after another.
+ * The clips carry a corner tag, "నేటి కథల్లో · In today's episode" (ass),
+ * so they read as a preview of the episode, not a bad join.
  * @param {number[]} seconds each piece's length, the panels last
+ * @param {string} [ass] the tag's subtitles @param {string} [fonts]
  */
-export function trailerGraph(seconds) {
+export function trailerGraph(seconds, ass, fonts) {
   const FMT = "aformat=sample_rates=44100:channel_layouts=stereo";
   const f = TRAILER.fade;
   const lines = seconds.map((d, i) =>
@@ -482,7 +490,34 @@ export function trailerGraph(seconds) {
       `[${i}:a]aresample=44100,${FMT},apad,atrim=0:${d},asetpts=PTS-STARTPTS,afade=t=in:st=0:d=${f},afade=t=out:st=${(d - f).toFixed(3)}:d=${f}[a${i}]`,
     ].join(";\n"),
   );
-  return [...lines, `${seconds.map((_, i) => `[v${i}][a${i}]`).join("")}concat=n=${seconds.length}:v=1:a=1[vout][aout]`].join(";\n");
+  const join = `${seconds.map((_, i) => `[v${i}][a${i}]`).join("")}concat=n=${seconds.length}:v=1:a=1`;
+  if (!ass || !fonts) return [...lines, `${join}[vout][aout]`].join(";\n");
+  return [...lines, `${join}[vj][aout]`, `[vj]ass='${esc(ass)}':fontsdir='${esc(fonts)}':shaping=complex[vout]`].join(";\n");
+}
+
+/**
+ * The trailer's corner tag, in the top left over its clips (the owner's
+ * call, Set C, 2026-12-21), gone before the panels.
+ * @param {number} clips the clips' length together, in seconds
+ */
+export function trailerAss(clips) {
+  const end = `0:00:${(clips - 0.1).toFixed(2).padStart(5, "0")}`;
+  return `${[
+    "[Script Info]",
+    "ScriptType: v4.00+",
+    "PlayResX: 1920",
+    "PlayResY: 1080",
+    "WrapStyle: 0",
+    "ScaledBorderAndShadow: yes",
+    "",
+    "[V4+ Styles]",
+    "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
+    "Style: Tag,Noto Sans Telugu,58,&H00E0F6FF,&H00FFFFFF,&H001F2A8A,&H00000000,-1,0,0,0,100,100,0,0,3,16,0,7,56,0,48,1",
+    "",
+    "[Events]",
+    "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
+    `Dialogue: 1,0:00:00.10,${end},Tag,,0,0,0,,{\\fad(300,300)}నేటి కథల్లో  {\\fnAlegreya Sans\\fs52}·  In today's episode`,
+  ].join("\n")}\n`;
 }
 
 /** A path safe inside an ffmpeg filter option. @param {string} p */

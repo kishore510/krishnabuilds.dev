@@ -52,7 +52,7 @@ import { badgeBox, buildAss, buildCoverAss, buildSrt, coverGraph, coverLayout, c
 import { overlayKey, renderOverlay } from "./lib/overlay.mjs";
 import { beatPicture, depthLayers } from "./lib/layers.mjs";
 import { accessToken, confirmCode, deleteVideo, insertCaptions, metadata, myChannel, privacyFor, QUOTA, setMetadata, setThumbnail, updateSnippet, uploadVideo, videoStatus } from "./lib/youtube.mjs";
-import { bridgeGraph, bridgesHash, chapters, hookAss, joinGraph, openAss, openGraph, openSeconds, panelsAss, panelsGraph, picturePath, SET_VOICE, trailerGraph, setKind, setParts, setProblems, setSeconds, setSrt, uploadable } from "./lib/set.mjs";
+import { bridgeGraph, bridgesHash, chapters, hookAss, joinGraph, openAss, openGraph, openSeconds, panelsAss, panelsGraph, picturePath, SET_VOICE, trailerAss, trailerGraph, setKind, setParts, setProblems, setSeconds, setSrt, uploadable } from "./lib/set.mjs";
 
 const require = createRequire(import.meta.url);
 const WORK = `${process.env.KATHALU_WORK ?? `${homedir()}/kathalu-work`}/`;
@@ -1239,10 +1239,11 @@ async function cmdSet() {
     const panelSecs = Math.round((trailerPart.seconds - pieces.reduce((a, p) => a + p.secs, 0)) * FPS) / FPS;
     writeFileSync(`${dir}panels.ass`, panelsAss(set.stories.map((s) => stories.get(s.id)?.title ?? "")));
     const pics = tr.panels.flatMap((pn) => ["-loop", "1", "-i", `${APP_DIR}stories/${picturePath(pn.img)}`]);
-    ffmpeg([...pics, "-i", `${dir}trailer-trim.wav`, "-filter_complex", panelsGraph(tr.panels, panelSecs, `${dir}panels.ass`, fonts), "-map", "[vout]", "-map", "[aout]", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-c:a", "aac", "-b:a", "160k", "-t", String(panelSecs), `${dir}trailer-panels.mp4`]);
+    ffmpeg([...pics, "-i", `${dir}trailer-trim.wav`, "-i", `${APP_DIR}${INTRO.file}`, "-filter_complex", panelsGraph(tr.panels, panelSecs, `${dir}panels.ass`, fonts), "-map", "[vout]", "-map", "[aout]", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-c:a", "aac", "-b:a", "160k", "-t", String(panelSecs), `${dir}trailer-panels.mp4`]);
     const all = [...pieces, { out: `${dir}trailer-panels.mp4`, secs: panelSecs }];
     say(`Trailer (${trailerPart.seconds.toFixed(1)} s: ${pieces.length} lines from the stories, then the panels)…`);
-    ffmpeg([...all.flatMap((p) => ["-i", p.out]), "-filter_complex", trailerGraph(all.map((p) => p.secs)), "-map", "[vout]", "-map", "[aout]", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-c:a", "aac", "-b:a", "160k", `${dir}trailer.mp4`]);
+    writeFileSync(`${dir}trailer-tag.ass`, trailerAss(pieces.reduce((a, p) => a + p.secs, 0)));
+    ffmpeg([...all.flatMap((p) => ["-i", p.out]), "-filter_complex", trailerGraph(all.map((p) => p.secs), `${dir}trailer-tag.ass`, fonts), "-map", "[vout]", "-map", "[aout]", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-c:a", "aac", "-b:a", "160k", `${dir}trailer.mp4`]);
   }
   // The bridges.
   for (const p of parts) {
