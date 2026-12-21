@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.39.0 (2026-12-21): a trailer to open a set
+
+- A set's video can open with a trailer instead of a single cut-out moment, which read as a bad join (the owner's catch on Set C): three quick lines from its stories, each in its own voice over its own moving picture, under a corner tag "నేటి కథల్లో · In today's episode"; then the three stories side by side as panels with their titles, the channel's badge and the veena, and a short narrated line. Set C's: Seenu's "అబ్బా! చేదు!", his "అమ్మమ్మా, ఇక బడికి ఎలా వెళ్లాలి?" at the flood, Veerayya Tata's "చెవి మాత్రం జాగ్రత్త!", then "సీను ఆరు రుచులు ఎలా చూశాడో, వినండి!" (about 2p).
+- A set's opening card now lists its stories, numbered, in Telugu and English, and stays up 6½ seconds; a collection keeps the short card.
+- A hook, where a set still has one, is tagged "త్వరలో · Coming up" with the story it is from.
+- Set C was uploaded again with the trailer (private) in place of the first upload.
+- Every new set now opens with a trailer (the owner's call): `set --check` refuses a three-story set without one (Sets A and B, made before, say `madeBeforeTrailers`), and a clip's `line` is checked against the story's captions. The stories are written for it: each has one short spoken trailer line, planned with the drafts and read by the owner with them. Sets D to K in the backlog each have their three trailer lines planned.
+
 ## 0.38.0 (2026-12-21): Set C, Ammamma's Six Tastes of Life (village tales 27, 28 and 29)
 
 - The third story set: three linked village tales over one year in Erramattipalle, from Ugadi to the eve of Sankranti. At Ugadi, Ammamma tells her grandson Seenu that the six tastes of Ugadi pachadi are the six kinds of days a year brings, and by the end of the year he has met all six. Each is its own page on the site and stands alone; YouTube gets one video of the three, అమ్మమ్మ చెప్పిన ఆరు రుచులు · Ammamma's Six Tastes of Life, with narrated bridges, chapters and a hook (Veerayya Tata sitting down for his first shave from a young barber).

@@ -48,11 +48,11 @@ import { castFor, draftProblems, staging, hasVoices, speechTagWarnings, loadDraf
 import { animate, ANIMATE_MODEL, calls, IMAGE_MODEL, paint, speak, speakLines, transcribe, TTS_MODEL } from "./lib/services.mjs";
 import { budgetPence, clipPlan, COST_NOTE, finishGraph, hasSpeech, motionPrompt, pence, pounds, sceneGraph, TOKENS_PER_CLIP } from "./lib/animation.mjs";
 import { capPieces, compareCues, piecesFromSilences, sentences, timeStory, unLatin } from "./lib/timing.mjs";
-import { badgeBox, buildAss, buildCoverAss, buildSrt, coverGraph, coverLayout, coverOverlaySvg, END_SCREEN, filterGraph, INTRO, sceneFrames, shortCut, videoPictures } from "./lib/video.mjs";
+import { badgeBox, buildAss, buildCoverAss, buildSrt, coverGraph, coverLayout, coverOverlaySvg, END_SCREEN, filterGraph, FPS, INTRO, sceneFrames, shortCut, videoPictures } from "./lib/video.mjs";
 import { overlayKey, renderOverlay } from "./lib/overlay.mjs";
 import { beatPicture, depthLayers } from "./lib/layers.mjs";
 import { accessToken, confirmCode, deleteVideo, insertCaptions, metadata, myChannel, privacyFor, QUOTA, setMetadata, setThumbnail, updateSnippet, uploadVideo, videoStatus } from "./lib/youtube.mjs";
-import { bridgeGraph, bridgesHash, chapters, joinGraph, openAss, openGraph, picturePath, SET_OPEN, SET_VOICE, setKind, setParts, setProblems, setSeconds, setSrt, uploadable } from "./lib/set.mjs";
+import { bridgeGraph, bridgesHash, chapters, hookAss, joinGraph, openAss, openGraph, openSeconds, panelsAss, panelsGraph, picturePath, SET_VOICE, trailerAss, trailerGraph, setKind, setParts, setProblems, setSeconds, setSrt, uploadable } from "./lib/set.mjs";
 
 const require = createRequire(import.meta.url);
 const WORK = `${process.env.KATHALU_WORK ?? `${homedir()}/kathalu-work`}/`;
@@ -1070,6 +1070,10 @@ function bridgesReadThrough(set, stories) {
     const lat = latinFor(/** @type {Story} */ (stories.get(set.stories[i + 1].id)));
     out.push(`Bridge ${i + 1}, into ${set.stories[i + 1].id} (over ${b.img}, read by ${set.voice ?? SET_VOICE})`, `  ${b.te}`, `  ${lat(b.te)}`, `  ${b.en}`, "");
   });
+  if (set.trailer) {
+    const lat = latinFor(/** @type {Story} */ (stories.get(set.stories[0].id)));
+    out.push(`Trailer line, over the three stories side by side (read by ${set.voice ?? SET_VOICE})`, `  ${set.trailer.te}`, `  ${lat(set.trailer.te)}`, `  ${set.trailer.en}`, "");
+  }
   return out.join("\n");
 }
 
@@ -1085,28 +1089,40 @@ function bridgesApproved(set) {
  * @param {StorySet} set
  */
 async function recordBridges(set) {
-  const dir = setWork(set.id);
-  const voice = set.voice ?? SET_VOICE;
   /** @type {number[]} */
   const lengths = [];
-  for (const [i, b] of set.bridges.entries()) {
-    const wav = `${dir}bridge-${i + 1}.wav`;
-    const note = `${dir}bridge-${i + 1}.json`;
+  for (const [i, b] of set.bridges.entries()) lengths.push(await recordLine(set, `bridge-${i + 1}`, `Bridge ${i + 1}`, b.te));
+  return lengths;
+}
+
+/**
+ * One narrated line of a set (a bridge, or the trailer's line) into
+ * <name>.wav and <name>-trim.wav in the set's work folder, recorded again
+ * only when its words or the voice change (or with --again). Its length
+ * trimmed, in seconds.
+ * @param {StorySet} set @param {string} name @param {string} label @param {string} te
+ */
+async function recordLine(set, name, label, te) {
+  const dir = setWork(set.id);
+  const voice = set.voice ?? SET_VOICE;
+  const b = { te };
+  {
+    const wav = `${dir}${name}.wav`;
+    const note = `${dir}${name}.json`;
     // "lines": recorded as a multi-speaker request with no direction, as the
     // stories are; a one-voice take with a direction read the direction aloud
     // or the line twice (Set A, 2026-12-20), so those takes are made again.
     const want = createHash("sha256").update(`lines ${voice} ${b.te}`).digest("hex").slice(0, 16);
     if (existsSync(wav) && existsSync(note) && readJson(note).hash === want && !rest.includes("--again")) {
-      say(`Bridge ${i + 1}: already recorded (${wav})`);
+      say(`${label}: already recorded (${wav})`);
     } else if (set.proof && rest.includes("--quiet-bridges")) {
       // A proof set only, with no Gemini credit to spend: quiet of about the
       // line's length, so the joining can be checked. No note is written, so
       // the next run without the flag records the real line.
       const secs = Math.max(3, Math.round(b.te.length * 0.075 * 10) / 10);
-      say(`Bridge ${i + 1}: ${secs} s of quiet in place of the line (--quiet-bridges; nothing paid for)`);
-      ffmpeg(["-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono", "-t", String(secs), `${dir}bridge-${i + 1}-trim.wav`]);
-      lengths.push(secs);
-      continue;
+      say(`${label}: ${secs} s of quiet in place of the line (--quiet-bridges; nothing paid for)`);
+      ffmpeg(["-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono", "-t", String(secs), `${dir}${name}-trim.wav`]);
+      return secs;
     } else {
       // The narrator alone, in one multi-speaker request with no direction
       // (it takes two voices, so a second is named but given no line). A take
@@ -1114,7 +1130,7 @@ async function recordBridges(set) {
       const voices = { [NARRATOR]: voice, listener: voice === "Puck" ? "Charon" : "Puck" };
       const limit = b.te.length * 0.15 + 2;
       for (let take = 1; ; take++) {
-        say(`Bridge ${i + 1}${take > 1 ? `, take ${take}` : ""} (${TTS_MODEL}, ${voice}, about 2p)…`);
+        say(`${label}${take > 1 ? `, take ${take}` : ""} (${TTS_MODEL}, ${voice}, about 2p)…`);
         keepOld(wav);
         writeFileSync(wav, await speakLines([{ who: NARRATOR, text: b.te }], voices));
         const secs = seconds(wav);
@@ -1128,11 +1144,10 @@ async function recordBridges(set) {
       writeFileSync(note, `${JSON.stringify({ hash: want, te: b.te, voice, at: new Date().toISOString() }, null, 2)}\n`);
     }
     // The take's own quiet at either end is trimmed, so the bridge's lead and tail are what they say.
-    const trimmed = `${dir}bridge-${i + 1}-trim.wav`;
+    const trimmed = `${dir}${name}-trim.wav`;
     ffmpeg(["-i", wav, "-af", "silenceremove=start_periods=1:start_threshold=-50dB,areverse,silenceremove=start_periods=1:start_threshold=-50dB,areverse", "-ar", "44100", trimmed]);
-    lengths.push(Math.round(seconds(trimmed) * 100) / 100);
+    return Math.round(seconds(trimmed) * 100) / 100;
   }
-  return lengths;
 }
 
 /** Where a story of a set is rendered: <id>-set.mp4, or <id>-collect.mp4 for a collection. @param {StorySet} set @param {string} sid */
@@ -1190,15 +1205,46 @@ async function cmdSet() {
     throw new Error(`The owner has not read these bridges yet.\nShow them: pnpm story set ${id} --check. Once they say it is right: pnpm story set ${id} --approve.`);
 
   const lengths = await recordBridges(set);
+  const trailerSpeech = set.trailer ? await recordLine(set, "trailer", "Trailer line", set.trailer.te) : 0;
   renderSetStories(set);
-  const parts = setParts(set, stories, lengths);
+  const parts = setParts(set, stories, lengths, trailerSpeech);
   const fonts = copyFonts(dir);
 
   // The opening card.
   const openPic = `${APP_DIR}stories/${picturePath(set.open ?? `${set.stories[0].id}/${stories.get(set.stories[0].id)?.scenes[0].img}`)}`;
-  writeFileSync(`${dir}open.ass`, openAss({ title: set.title, titleEn: set.titleEn, kind }));
-  say(`Opening card (${SET_OPEN.seconds} s)…`);
-  ffmpeg(["-loop", "1", "-i", openPic, "-i", `${APP_DIR}${INTRO.file}`, "-filter_complex", openGraph(`${dir}open.ass`, fonts), "-map", "[vout]", "-map", "[aout]", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-c:a", "aac", "-b:a", "160k", "-t", String(SET_OPEN.seconds), `${dir}open.mp4`]);
+  const openSecs = openSeconds(set);
+  // A set's card lists its stories, so the video says what it holds after the hook.
+  const list = set.collection ? [] : set.stories.map((s) => ({ te: stories.get(s.id)?.title ?? "", en: stories.get(s.id)?.titleEn ?? "" }));
+  writeFileSync(`${dir}open.ass`, openAss({ title: set.title, titleEn: set.titleEn, kind, list, seconds: openSecs }));
+  say(`Opening card (${openSecs} s)…`);
+  ffmpeg(["-loop", "1", "-i", openPic, "-i", `${APP_DIR}${INTRO.file}`, "-filter_complex", openGraph(`${dir}open.ass`, fonts, openSecs), "-map", "[vout]", "-map", "[aout]", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-c:a", "aac", "-b:a", "160k", "-t", String(openSecs), `${dir}open.mp4`]);
+  // The hook, tagged "Coming up" so it reads as a preview.
+  const hookPart = parts.find((p) => p.kind === "hook");
+  if (hookPart && hookPart.kind === "hook") {
+    const hs = /** @type {Story} */ (stories.get(hookPart.id));
+    writeFileSync(`${dir}hook.ass`, hookAss({ te: hs.title, en: hs.titleEn }, hookPart.seconds));
+    say(`Hook (${hookPart.seconds.toFixed(1)} s, from ${hookPart.id}, tagged "Coming up")…`);
+    ffmpeg(["-ss", String(hookPart.start), "-t", String(hookPart.seconds), "-i", setRender(set, hookPart.id), "-vf", `ass='${`${dir}hook.ass`.replace(/[\\':]/g, (c) => `\\${c}`)}':fontsdir='${fonts.replace(/[\\':]/g, (c) => `\\${c}`)}':shaping=complex`, "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-c:a", "aac", "-b:a", "160k", `${dir}hook.mp4`]);
+  }
+  // The trailer: quick lines from the stories, then the panels with the narrator's line.
+  const trailerPart = parts.find((p) => p.kind === "trailer");
+  if (set.trailer && trailerPart?.kind === "trailer") {
+    const tr = set.trailer;
+    const pieces = tr.clips.map((c, i) => {
+      const out = `${dir}trailer-clip-${i + 1}.mp4`;
+      const secs = Math.round((c.to - c.from) * FPS) / FPS;
+      ffmpeg(["-ss", String(c.from), "-t", String(secs), "-i", setRender(set, c.id), "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-c:a", "aac", "-b:a", "160k", out]);
+      return { out, secs };
+    });
+    const panelSecs = Math.round((trailerPart.seconds - pieces.reduce((a, p) => a + p.secs, 0)) * FPS) / FPS;
+    writeFileSync(`${dir}panels.ass`, panelsAss(set.stories.map((s) => stories.get(s.id)?.title ?? "")));
+    const pics = tr.panels.flatMap((pn) => ["-loop", "1", "-i", `${APP_DIR}stories/${picturePath(pn.img)}`]);
+    ffmpeg([...pics, "-i", `${dir}trailer-trim.wav`, "-i", `${APP_DIR}${INTRO.file}`, "-filter_complex", panelsGraph(tr.panels, panelSecs, `${dir}panels.ass`, fonts), "-map", "[vout]", "-map", "[aout]", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-c:a", "aac", "-b:a", "160k", "-t", String(panelSecs), `${dir}trailer-panels.mp4`]);
+    const all = [...pieces, { out: `${dir}trailer-panels.mp4`, secs: panelSecs }];
+    say(`Trailer (${trailerPart.seconds.toFixed(1)} s: ${pieces.length} lines from the stories, then the panels)…`);
+    writeFileSync(`${dir}trailer-tag.ass`, trailerAss(pieces.reduce((a, p) => a + p.secs, 0)));
+    ffmpeg([...all.flatMap((p) => ["-i", p.out]), "-filter_complex", trailerGraph(all.map((p) => p.secs), `${dir}trailer-tag.ass`, fonts), "-map", "[vout]", "-map", "[aout]", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-c:a", "aac", "-b:a", "160k", `${dir}trailer.mp4`]);
+  }
   // The bridges.
   for (const p of parts) {
     if (p.kind !== "bridge") continue;
@@ -1209,6 +1255,8 @@ async function cmdSet() {
   // The join.
   const inputs = parts.flatMap((p) => {
     if (p.kind === "open") return ["-i", `${dir}open.mp4`];
+    if (p.kind === "hook") return ["-i", `${dir}hook.mp4`];
+    if (p.kind === "trailer") return ["-i", `${dir}trailer.mp4`];
     if (p.kind === "bridge") return ["-i", `${dir}bridge-${p.n}.mp4`];
     if (p.kind === "end") return ["-i", `${APP_DIR}${END_SCREEN.file}`];
     return ["-ss", String(p.start), "-t", String(p.seconds), "-i", setRender(set, p.id)];

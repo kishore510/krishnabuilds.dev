@@ -214,16 +214,28 @@ above hold for each story, with these changes:
 1. **Up front, before writing**: tell the owner the three stories, the
    thread that links them, the shared places and characters, and the cost
    by story (images at about 5p, speech requests at about 2p, plus 2p a
-   bridge): about £1.40 to £2 a set. Ask them to check their Gemini credit
-   covers about **£2.50** with a margin, and wait for their yes.
+   bridge, plus 2p for the trailer's line): about £1.40 to £2 a set. Ask
+   them to check their Gemini credit covers about **£2.50** with a margin,
+   and wait for their yes. Name each story's planned **trailer line** too
+   (see below).
 2. **Write all three drafts before painting anything**, planned together:
    one place and stretch of time, kept characters across the three, one
    thread that pays off in the third. Each story still stands alone on
    its page: no "as you heard last time". Write `sets/<set-id>.json` too
-   (the set's titles, `about`, the three ids, the two bridges and the
-   cover). For Panchatantra, each page keeps its own short ashram open and
+   (the set's titles, `about`, the three ids, the two bridges, the
+   cover and the `trailer`).
+   **Every set opens with a trailer** (the owner's call, 2026-12-21, after
+   Set C: it makes the hook for every upload), so write the stories for it:
+   each story has one trailer line, a character's own short spoken line
+   (1 to 6 s) that sets up its trouble without giving away the ending, in
+   its own quotes, with the narrator's lead-in before it, in a scene whose
+   picture shows that character. Put the three lines in the set file's
+   `trailer.clips` as `line` (seconds come later), with the narrated `te`
+   line (one short sentence naming the thread) and the three panels. See
+   `trailer` in `docs/kathalu/making-a-story.md`. For Panchatantra, each page keeps its own short ashram open and
    close, and the set uses `from`/`to` to show the frame once.
-3. **The owner reads all three drafts and the bridges** (`pnpm story check
+3. **The owner reads all three drafts, the bridges and the trailer** (its
+   three lines and the narrated line) (`pnpm story check
    <id>` for each, `pnpm story set <set-id> --check`). Approve each only on
    their word (`pnpm story approve <id>`, `pnpm story set <set-id>
    --approve`).
@@ -243,7 +255,11 @@ above hold for each story, with these changes:
    so nothing paid for is lost if the session or the credit ends.
 6. **One video**: once all three are assembled and built, `pnpm story set
    <set-id>` (in the background, about 15 minutes) records the bridges and
-   joins everything. Look at a frame a second from 10 s before each join
+   the trailer's line and joins everything. Before it, set each trailer
+   clip's `from` and `to` from the story's `cues`, trimmed to the spoken
+   line alone, and listen to each cut; `--check` refuses a set with no
+   trailer or a clip that misses its line. Send the owner the first 20
+   seconds (trailer and opening card) to see before the upload. Look at a frame a second from 10 s before each join
    to 10 s after (the opening, each bridge, the end screen) and transcribe
    the audio there: each bridge over a picture that matches its words (a
    frame picture for words about the frame, never the next tale's first

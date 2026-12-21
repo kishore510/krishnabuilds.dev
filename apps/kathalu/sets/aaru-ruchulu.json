@@ -33,11 +33,6 @@
   "cover": "ugadi-pachadi/s3.jpg",
   "coverEn": "none",
   "coverBadge": "left",
-  "hook": {
-    "id": "chintha-kinda-kottu",
-    "from": 87.09,
-    "to": 98.93
-  },
   "search": {
     "te": "సంక్రాంతి కథలు",
     "en": "Sankranti Stories",
@@ -47,6 +42,44 @@
       "సంక్రాంతి కథలు",
       "Ugadi stories",
       "ఉగాది కథలు"
+    ]
+  },
+  "trailer": {
+    "clips": [
+      {
+        "id": "ugadi-pachadi",
+        "from": 60.2,
+        "to": 64.2,
+        "line": "అబ్బా! చేదు!"
+      },
+      {
+        "id": "vagu-vanthena",
+        "from": 38.85,
+        "to": 41.95,
+        "line": "అమ్మమ్మా, ఇక బడికి ఎలా వెళ్లాలి?"
+      },
+      {
+        "id": "chintha-kinda-kottu",
+        "from": 90.95,
+        "to": 95.2,
+        "line": "సరే అబ్బాయ్, నా గడ్డం చూడు. చెవి మాత్రం జాగ్రత్త!"
+      }
+    ],
+    "te": "సీను ఆరు రుచులు ఎలా చూశాడో, వినండి!",
+    "en": "Hear how Seenu tasted all six!",
+    "panels": [
+      {
+        "img": "ugadi-pachadi/s3.jpg",
+        "x": 35
+      },
+      {
+        "img": "vagu-vanthena/s2.jpg",
+        "x": 75
+      },
+      {
+        "img": "chintha-kinda-kottu/s4.jpg",
+        "x": 45
+      }
     ]
   }
 }
