@@ -384,10 +384,11 @@ export function coverLines(title) {
 
 /**
  * The YouTube cover's words, as subtitles drawn on one frame (see coverLayout).
- * @param {{ title: string, titleEn: string, kind: string, enY?: number | "right" | "left" | "bottom-left" | "none" }} s
+ * @param {{ title: string, titleEn: string, kind: string, enY?: number | "right" | "left" | "bottom-left" | "none", badge?: "left" }} s
  */
 export function buildCoverAss(s) {
   const { size, lines, en, enSize, sub, subSize, band } = coverLayout(s);
+  const badge = badgeBox(s);
   const cx = s.enY === "right" || s.enY === "left" || s.enY === "bottom-left" ? Math.round(band.x + band.w / 2) : 640;
   const ev = (/** @type {string} */ style, /** @type {string} */ text) => `Dialogue: 0,0:00:00.00,0:00:05.00,${style},,0,0,0,,${text}`;
   return `${[
@@ -411,21 +412,24 @@ export function buildCoverAss(s) {
     ev("Title", lines.map(assText).join("\\N")),
     ...(band.w ? [ev("En", `{\\pos(${cx},${sub ? band.y + 40 : band.y + band.h / 2})}${assText(en)}`)] : []),
     ...(sub && band.w ? [ev("Sub", `{\\pos(${cx},${band.y + 84})}${assText(sub)}`)] : []),
-    ev("Badge", `{\\pos(${BADGE.x + BADGE.w / 2},${BADGE.y + 46})}${CHANNEL.te}`),
-    ev("BadgeEn", `{\\pos(${BADGE.x + BADGE.w / 2},${BADGE.y + 100})}${CHANNEL.en}`),
+    ev("Badge", `{\\pos(${badge.x + badge.w / 2},${badge.y + 46})}${CHANNEL.te}`),
+    ev("BadgeEn", `{\\pos(${badge.x + badge.w / 2},${badge.y + 100})}${CHANNEL.en}`),
   ].join("\n")}\n`;
 }
 
 /** Where the badge sits on the cover. */
 export const BADGE = { x: 1280 - 28 - 400, y: 720 - 28 - 132, w: 400, h: 132 };
 
+/** The badge's place: bottom right, or bottom left with `badge: "left"` (a set's coverBadge). @param {{ badge?: "left" }} s */
+export const badgeBox = (s) => (s.badge === "left" ? { ...BADGE, x: 28 } : BADGE);
+
 /**
  * The cover's shapes, as an SVG laid over the painting: a soft dark fade down
  * from the top, behind the title; the English title's band, deep red with a
  * gold edge; and the badge, a rounded vermilion box.
- * @param {{ x: number, y: number, w: number, h: number }} band
+ * @param {{ x: number, y: number, w: number, h: number }} band @param {{ x: number, y: number, w: number, h: number }} [badge]
  */
-export function coverOverlaySvg(band) {
+export function coverOverlaySvg(band, badge = BADGE) {
   const box = (/** @type {{ x: number, y: number, w: number, h: number }} */ b, /** @type {string} */ fill) =>
     `<rect x="${b.x + 3}" y="${b.y + 5}" width="${b.w}" height="${b.h}" rx="16" fill="#000" fill-opacity="0.35"/>
 <rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="16" fill="${fill}" stroke="#f3b52f" stroke-width="3"/>`;
@@ -433,7 +437,7 @@ export function coverOverlaySvg(band) {
 <defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0.45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient></defs>
 <rect width="1280" height="420" fill="url(#fade)"/>
 ${band.w ? box(band, "#5c1a12") : ""}
-${box(BADGE, "#8a1810")}
+${box(badge, "#8a1810")}
 </svg>`;
 }
 

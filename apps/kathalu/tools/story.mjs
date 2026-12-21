@@ -48,7 +48,7 @@ import { castFor, draftProblems, staging, hasVoices, speechTagWarnings, loadDraf
 import { animate, ANIMATE_MODEL, calls, IMAGE_MODEL, paint, speak, speakLines, transcribe, TTS_MODEL } from "./lib/services.mjs";
 import { budgetPence, clipPlan, COST_NOTE, finishGraph, hasSpeech, motionPrompt, pence, pounds, sceneGraph, TOKENS_PER_CLIP } from "./lib/animation.mjs";
 import { capPieces, compareCues, piecesFromSilences, sentences, timeStory, unLatin } from "./lib/timing.mjs";
-import { buildAss, buildCoverAss, buildSrt, coverGraph, coverLayout, coverOverlaySvg, END_SCREEN, filterGraph, INTRO, sceneFrames, shortCut, videoPictures } from "./lib/video.mjs";
+import { badgeBox, buildAss, buildCoverAss, buildSrt, coverGraph, coverLayout, coverOverlaySvg, END_SCREEN, filterGraph, INTRO, sceneFrames, shortCut, videoPictures } from "./lib/video.mjs";
 import { overlayKey, renderOverlay } from "./lib/overlay.mjs";
 import { beatPicture, depthLayers } from "./lib/layers.mjs";
 import { accessToken, confirmCode, deleteVideo, insertCaptions, metadata, myChannel, privacyFor, QUOTA, setMetadata, setThumbnail, updateSnippet, uploadVideo, videoStatus } from "./lib/youtube.mjs";
@@ -562,14 +562,14 @@ async function makeCover(story, dir, out, n) {
 
 /**
  * A cover from any painting and its words (a story's, or a set's).
- * @param {{ title: string, titleEn: string, kind: string, enY?: number | "right" | "left" | "bottom-left" | "none" }} words @param {string} painting @param {string} dir @param {string} out
+ * @param {{ title: string, titleEn: string, kind: string, enY?: number | "right" | "left" | "bottom-left" | "none", badge?: "left" }} words @param {string} painting @param {string} dir @param {string} out
  */
 async function drawCover(words, painting, dir, out) {
   const fonts = copyFonts(dir);
   const ass = `${dir}cover.ass`;
   writeFileSync(ass, buildCoverAss(words));
   const shapes = `${dir}cover-shapes.png`;
-  await sharp(Buffer.from(coverOverlaySvg(coverLayout(words).band))).png().toFile(shapes);
+  await sharp(Buffer.from(coverOverlaySvg(coverLayout(words).band, badgeBox(words)))).png().toFile(shapes);
   ffmpeg(["-i", painting, "-i", shapes, "-filter_complex", coverGraph(ass, fonts), "-map", "[vout]", "-frames:v", "1", "-q:v", "3", out]);
 }
 
@@ -1180,7 +1180,7 @@ async function cmdSet() {
   }
   // --cover: only the cover again (free), after a change to cover or coverEn.
   if (rest.includes("--cover")) {
-    await drawCover({ title: set.title, titleEn: set.titleEn, kind, enY: set.coverEn }, `${APP_DIR}stories/${picturePath(set.cover)}`, dir, `${dir}thumbnail.jpg`);
+    await drawCover({ title: set.title, titleEn: set.titleEn, kind, enY: set.coverEn, badge: set.coverBadge }, `${APP_DIR}stories/${picturePath(set.cover)}`, dir, `${dir}thumbnail.jpg`);
     return say(`Cover: ${dir}thumbnail.jpg`);
   }
   // A proof set is never uploaded (uploadable() refuses it), so its bridges
@@ -1224,7 +1224,7 @@ async function cmdSet() {
   writeFileSync(`${dir}${id}.srt`, setSrt(parts, set, stories, (s) => latinFor(s)));
   const ch = chapters(parts, stories);
   writeFileSync(`${dir}chapters.txt`, `${ch.map((c) => c.line).join("\n")}\n`);
-  await drawCover({ title: set.title, titleEn: set.titleEn, kind, enY: set.coverEn }, `${APP_DIR}stories/${picturePath(set.cover)}`, dir, `${dir}thumbnail.jpg`);
+  await drawCover({ title: set.title, titleEn: set.titleEn, kind, enY: set.coverEn, badge: set.coverBadge }, `${APP_DIR}stories/${picturePath(set.cover)}`, dir, `${dir}thumbnail.jpg`);
   writeFileSync(`${dir}parts.json`, `${JSON.stringify(parts, null, 1)}\n`);
 
   say(`\nDone: ${out} (${videoSeconds(out).toFixed(0)} s), ${id}.srt, chapters.txt, thumbnail.jpg in ${dir}`);

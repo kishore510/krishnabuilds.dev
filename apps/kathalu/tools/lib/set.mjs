@@ -41,6 +41,7 @@ import { buildSrt, camExpr, END_SCREEN, FPS, INTRO } from "./video.mjs";
  *   bridges: { te: string, en: string, img: string }[],
  *   open?: string,
  *   cover: string,
+ *   coverBadge?: "left",
  *   coverEn?: number | "right" | "left" | "bottom-left" | "none",
  * }} StorySet
  */
@@ -111,6 +112,7 @@ export function setProblems(set, stories, exists) {
   }
   if (set.open !== undefined && !picture(set.open, exists)) out.push(`open: no picture at stories/${set.open}`);
   if (!picture(set.cover, exists)) out.push(`cover: no picture at stories/${set.cover}`);
+  if (set.coverBadge !== undefined && set.coverBadge !== "left") out.push("coverBadge: left, or leave it out for the bottom right");
   if (set.coverEn !== undefined && set.coverEn !== "right" && set.coverEn !== "left" && set.coverEn !== "bottom-left" && set.coverEn !== "none" && !(Number.isInteger(set.coverEn) && set.coverEn >= 0 && set.coverEn <= 600)) out.push("coverEn: right, left, bottom-left, none, or the English band's top in cover pixels (0 to 600)");
   return out;
 }
