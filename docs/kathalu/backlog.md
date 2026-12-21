@@ -137,12 +137,14 @@ Erramattipalle", ~9 min.
 | G: Whom to believe? | 39, 40, 41 | £2.30 | | |
 | H: Guests at Vijayanagara | 42, 43, 44 | £2.15 | | |
 | I: A wedding in Erramattipalle | 45, 46, 47 | £2.10 | | |
+| J: The three brothers of Pedapalli (moral tales) | 48, 49, 50 | £2.15 | | |
+| K: Market day at Kothapeta (moral tales) | 51, 52, 53 | £2.30 | | |
 
 Sets A to C were estimated at about £4.65 and came to about £6. Sets D
-to I, at 11 to 12 minutes each, are about £13 in all. At #47 there would
-be 20 village tales, 14 Panchatantra and 13 Tenali stories.
+to K, at 11 to 12 minutes each, are about £17.50 in all. At #53 there
+would be 26 village tales, 14 Panchatantra and 13 Tenali stories.
 
-## Sets D to I (#30 to #47): 11 to 12 minute videos
+## Sets D to K (#30 to #53): 11 to 12 minute videos
 
 The owner's plan (2026-12-21): carry on in sets of three, each one
 YouTube video of **11 to 12 minutes**, long enough for mid-roll ads once
@@ -173,7 +175,8 @@ A 9-scene story is about 9 new pictures (fewer where a place is reused)
 and 9 voice requests. With 2 to 4 character sheets a set and a few
 repaints, a set is about **£2.30 to £2.60**. Check the Gemini credit
 covers about **£3** before starting. Sets that reuse kept characters (E,
-F, I) are at the low end.
+F, I) are at the low end. The order can change: the moral sets (J, K)
+can go earlier if the owner wants them sooner.
 
 Every set's title is offered to the owner up front as a choice of two or
 three, drawn from its thread and its cover, not from its frame (the
@@ -282,6 +285,59 @@ Telugu topics; add `search` words (pelli, wedding).
 | 47 | **The bride's goodbye** (Appagintalu): the bride leaves for her new home, and Seenu gives her the only thing he has | kind, festivals | 3¾ min · 9 | 0 | £0.65 |
 
 Set I: about **£2.10**.
+
+### Village moral tales (నీతి కథలు): Sets J and K
+
+The owner asked (2026-12-21) for village tales that teach one plain
+lesson each, the way the old story books did: దురాశ (greed for more),
+అసూయ (jealousy), గర్వం (pride), and kindness, honesty and gratitude.
+"Telugu moral stories" and నీతి కథలు are among the most searched story
+words, so these sets carry `search` words for them. Each story turns on
+one trait and ends with a line that says the lesson simply (ask the owner
+whether it should be the old "ఈ కథలోని నీతి: …" closing line). As with
+every village tale, the stories are our own.
+
+### Set J: Village, "The three brothers of Pedapalli" (#48–50)
+
+Old Narasimhulu divides his land between his three sons before he dies,
+and asks each to keep one promise. The thread: the eldest's greed and the
+middle one's jealousy each nearly ruin a brother, and in the third tale,
+in a drought year, the youngest's kindness brings all three back to one
+well. One sheet for the three brothers and their father, painted once and
+kept; the fields and the shared well painted once and reused.
+
+| # | Story | Lesson | Themes | Length · new scenes | New sheets | Est. |
+|---|---|---|---|---|---|---|
+| 48 | **One more furrow**: the eldest moves the boundary stone a little every night to plough one more furrow, until he ploughs into the canal bank and floods his own field | దురాశ దుఃఖానికి చేటు: greed brings grief | fields, clever | 3½ min · 8 | 2: the brothers and father (one sheet), the neighbour; keep the brothers | £0.80 |
+| 49 | **The loose wheel**: the middle brother, jealous of a neighbour's boy who always wins the bullock race, loosens his cart wheel the night before, then sees his own son set off in that cart | అసూయ తనకే చేటు: jealousy harms the jealous | kind, together | 3½ min · 8 | 1: the middle brother's son | £0.70 |
+| 50 | **The youngest's seed**: in a drought the youngest shares his last seed and water with everyone, the brothers too, and the village repays him at harvest | చేసిన మేలు ఊరికే పోదు: kindness comes back | kind, fields | 3¾ min · 9 | 0 | £0.65 |
+
+Set J: about **£2.15**. Title ideas: "ముగ్గురు అన్నదమ్ములు · The Three
+Brothers"; "దురాశ, అసూయ, దయ · Greed, Jealousy and Kindness".
+
+### Set K: Village, "Market day at Kothapeta" (#51–53)
+
+Three Saturdays at a weekly village market (సంత). The thread: Pullamma,
+who sells sweets at the market's edge, sees each tale happen and has a word
+in each; in the third, the people she was kind to in the first two stand
+by her. Pullamma is painted once and kept; the market is painted once and
+reused.
+
+| # | Story | Lesson | Themes | Length · new scenes | New sheets | Est. |
+|---|---|---|---|---|---|---|
+| 51 | **The purse in the dust**: a porter boy returns a rich trader's purse, and the trader, to dodge the reward, says money is missing; the village elder judges | నిజాయితీ: honesty wins in the end | clever, kind | 3½ min · 8 | 3: Pullamma, the porter boy, the trader; keep Pullamma | £0.85 |
+| 52 | **The proud cart**: a man with a painted cart and fine bullocks mocks an old potter's slow donkey, until his cart sinks at the river crossing | గర్వం పనికిరాదు: pride is no use | animals, together | 3½ min · 8 | 2: the cart man, the potter and his donkey | £0.75 |
+| 53 | **The market dog**: Pullamma feeds a stray dog every Saturday that everyone else chases off, and one night thieves come for the stalls | కృతజ్ఞత: the grateful never forget | kind, animals | 3¾ min · 9 | 1: the dog | £0.70 |
+
+Set K: about **£2.30**. Title ideas: "సంతలో నీతి కథలు · Moral Tales
+from the Village Market"; "పుల్లమ్మ చూసిన కథలు · What Pullamma Saw".
+
+More lessons for later village sets: laziness (సోమరితనం), lying (అబద్ధం),
+patience (ఓర్పు), respect for elders, sharing, hard work, and
+contentment (తృప్తి). A **village moral tales collection** from Sets J
+and K plus earlier stories with a clear lesson (The Leaky Pot, The Greedy
+Landlord's Well, The Lazy Son-in-Law, The Coconut Count) makes a long
+video later for a few pence.
 
 ### Spare ideas
 
