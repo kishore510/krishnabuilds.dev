@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 import { APP_DIR } from "../scripts/story.mjs";
-import { AUDIT_PASSED, metadata, opening, privacyFor, QUOTA, setCredits, tagsLength } from "../tools/lib/youtube.mjs";
+import { AUDIT_PASSED, metadata, opening, privacyFor, QUOTA, SEARCH, searchTitle, setCredits, tagsLength } from "../tools/lib/youtube.mjs";
 
 const story = JSON.parse(readFileSync(`${APP_DIR}stories/gowri-hotel/story.json`, "utf8"));
 
@@ -96,5 +96,25 @@ describe("setCredits", () => {
   });
   it("leaves a credit it can't read as it is", () => {
     expect(setCredits(["An ElevenLabs credit.", credit("“Puck” and “Charon”")])).toBe(`An ElevenLabs credit. ${credit("“Puck” and “Charon”")}`);
+  });
+});
+
+describe("search titles (the owner's call, 2026-12-21)", () => {
+  it("leads with the Telugu title and what people search for, in 100 characters", () => {
+    expect(metadata(story).snippet.title).toBe("గౌరి హోటల్ | తెలుగు కథలు | Gowri's Hotel | Telugu Stories");
+    const crows = JSON.parse(readFileSync(`${APP_DIR}stories/kaaki-gudlagooba/story.json`, "utf8"));
+    const t = metadata(crows).snippet.title;
+    expect(t.startsWith(`${crows.title} | పంచతంత్ర కథలు`)).toBe(true);
+    expect(t).toContain("Panchatantra Stories in Telugu");
+    expect(metadata(crows).snippet.tags).toContain("Panchatantra stories in Telugu");
+    expect(metadata(crows).snippet.description).toContain("#PanchatantraStories");
+  });
+
+  it("drops the English title before the search words, and never passes 100", () => {
+    const long = "ఒక చాలా పొడవైన తెలుగు కథ పేరు ఇది నిజంగా చాలా పొడవు";
+    const t = searchTitle(long, "A Very Long English Title For This Story Indeed", SEARCH.tenali);
+    expect(t.length).toBeLessThanOrEqual(100);
+    expect(t).toContain("Tenali Ramakrishna Stories in Telugu");
+    expect(searchTitle("x", "y", SEARCH.panchatantra, "8")).toBe("x | 8 పంచతంత్ర కథలు | y | Panchatantra Stories in Telugu");
   });
 });

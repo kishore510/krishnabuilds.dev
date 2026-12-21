@@ -45,7 +45,7 @@ export const SITE = "kathalu.krishnabuilds.dev";
  * episode) plays under it; the narration starts `seconds` in. Not on the
  * Short, where viewers swipe away in the first second.
  */
-export const INTRO = { file: "tools/assets/veena.mp3", seconds: 2, volume: 0.55, fadeIn: 0.5 };
+export const INTRO = { file: "tools/assets/veena.mp3", seconds: 1.2, volume: 0.55, fadeIn: 0.5 };
 
 export const END_SCREEN = { file: "tools/assets/end-screen.mp4", seconds: 7, fadeIn: 0.6 };
 
@@ -341,11 +341,14 @@ export const CHANNEL = { te: "తెలుగు కథల మండపం", en:
  * channel's name on a deep vermilion badge in the bottom right, near-white
  * so it reads small. Sized to read on a phone, where a thumbnail is about
  * 170 px wide. The band's width is estimated from the text.
- * @param {{ title: string, titleEn: string, kind: string, enY?: number | "right" | "left" }} s
+ * @param {{ title: string, titleEn: string, kind: string, enY?: number | "right" | "left" | "bottom-left" | "none" }} s
  */
 export function coverLayout(s) {
   const n = [...s.title].length;
-  const size = n <= 12 ? 150 : n <= 18 ? 120 : 86;
+  // A long title goes on two lines rather than shrinking: the Telugu has to
+  // read at the size of a search result (the owner's call, 2026-12-21).
+  const lines = coverLines(s.title);
+  const size = lines.length === 2 ? 124 : n <= 12 ? 156 : 132;
   // A long English title puts the kind of tale on a second line, so it is never left off.
   const two = s.titleEn.length + s.kind.length > 46;
   const en = two ? s.titleEn : `${s.titleEn} · ${s.kind}`;
@@ -354,19 +357,39 @@ export function coverLayout(s) {
   const subSize = 40;
   const w = Math.min(1200, Math.round(Math.max(en.length * enSize, sub.length * subSize) * 0.3) + 90);
   const h = two ? 110 : 76;
-  if (s.enY === "right") return { size, en, enSize, sub, subSize, band: { x: 1280 - 28 - w, y: 28, w, h } };
-  if (s.enY === "left") return { size, en, enSize, sub, subSize, band: { x: 28, y: Math.round(360 - h / 2), w, h } };
-  const y = s.enY ?? Math.round(28 + size * 1.5 + 14);
-  return { size, en, enSize, sub, subSize, band: { x: Math.round(640 - w / 2), y, w, h } };
+  if (s.enY === "right") return { size, lines, en, enSize, sub, subSize, band: { x: 1280 - 28 - w, y: 28, w, h } };
+  // "none": no English band, only the Telugu title and the badge (the owner's
+  // call on a busy cover, 2026-12-21: the English is in the title under it).
+  if (s.enY === "none") return { size, lines, en, enSize, sub, subSize, band: { x: 0, y: 0, w: 0, h: 0 } };
+  if (s.enY === "bottom-left") return { size, lines, en, enSize, sub, subSize, band: { x: 28, y: 720 - 28 - h, w, h } };
+  if (s.enY === "left") return { size, lines, en, enSize, sub, subSize, band: { x: 28, y: Math.round(360 - h / 2), w, h } };
+  const y = s.enY ?? Math.round(28 + size * 1.5 * lines.length - (lines.length - 1) * size * 0.25 + 14);
+  return { size, lines, en, enSize, sub, subSize, band: { x: Math.round(640 - w / 2), y, w, h } };
+}
+
+/**
+ * The cover's Telugu title as one line, or two when it is long (past 18
+ * letters with their marks): split at the space nearest the middle.
+ * @param {string} title
+ */
+export function coverLines(title) {
+  const n = [...title].length;
+  if (n <= 18) return [title];
+  const spaces = [...title.matchAll(/ /g)].map((m) => m.index ?? 0);
+  if (!spaces.length) return [title];
+  const mid = title.length / 2;
+  const at = spaces.reduce((a, b) => (Math.abs(b - mid) < Math.abs(a - mid) ? b : a));
+  return [title.slice(0, at), title.slice(at + 1)];
 }
 
 /**
  * The YouTube cover's words, as subtitles drawn on one frame (see coverLayout).
- * @param {{ title: string, titleEn: string, kind: string, enY?: number | "right" | "left" }} s
+ * @param {{ title: string, titleEn: string, kind: string, enY?: number | "right" | "left" | "bottom-left" | "none", badge?: "left" }} s
  */
 export function buildCoverAss(s) {
-  const { size, en, enSize, sub, subSize, band } = coverLayout(s);
-  const cx = s.enY === "right" || s.enY === "left" ? Math.round(band.x + band.w / 2) : 640;
+  const { size, lines, en, enSize, sub, subSize, band } = coverLayout(s);
+  const badge = badgeBox(s);
+  const cx = s.enY === "right" || s.enY === "left" || s.enY === "bottom-left" ? Math.round(band.x + band.w / 2) : 640;
   const ev = (/** @type {string} */ style, /** @type {string} */ text) => `Dialogue: 0,0:00:00.00,0:00:05.00,${style},,0,0,0,,${text}`;
   return `${[
     "[Script Info]",
@@ -386,32 +409,35 @@ export function buildCoverAss(s) {
     "",
     "[Events]",
     "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
-    ev("Title", assText(s.title)),
-    ev("En", `{\\pos(${cx},${sub ? band.y + 40 : band.y + band.h / 2})}${assText(en)}`),
-    ...(sub ? [ev("Sub", `{\\pos(${cx},${band.y + 84})}${assText(sub)}`)] : []),
-    ev("Badge", `{\\pos(${BADGE.x + BADGE.w / 2},${BADGE.y + 46})}${CHANNEL.te}`),
-    ev("BadgeEn", `{\\pos(${BADGE.x + BADGE.w / 2},${BADGE.y + 100})}${CHANNEL.en}`),
+    ev("Title", lines.map(assText).join("\\N")),
+    ...(band.w ? [ev("En", `{\\pos(${cx},${sub ? band.y + 40 : band.y + band.h / 2})}${assText(en)}`)] : []),
+    ...(sub && band.w ? [ev("Sub", `{\\pos(${cx},${band.y + 84})}${assText(sub)}`)] : []),
+    ev("Badge", `{\\pos(${badge.x + badge.w / 2},${badge.y + 46})}${CHANNEL.te}`),
+    ev("BadgeEn", `{\\pos(${badge.x + badge.w / 2},${badge.y + 100})}${CHANNEL.en}`),
   ].join("\n")}\n`;
 }
 
 /** Where the badge sits on the cover. */
 export const BADGE = { x: 1280 - 28 - 400, y: 720 - 28 - 132, w: 400, h: 132 };
 
+/** The badge's place: bottom right, or bottom left with `badge: "left"` (a set's coverBadge). @param {{ badge?: "left" }} s */
+export const badgeBox = (s) => (s.badge === "left" ? { ...BADGE, x: 28 } : BADGE);
+
 /**
  * The cover's shapes, as an SVG laid over the painting: a soft dark fade down
  * from the top, behind the title; the English title's band, deep red with a
  * gold edge; and the badge, a rounded vermilion box.
- * @param {{ x: number, y: number, w: number, h: number }} band
+ * @param {{ x: number, y: number, w: number, h: number }} band @param {{ x: number, y: number, w: number, h: number }} [badge]
  */
-export function coverOverlaySvg(band) {
+export function coverOverlaySvg(band, badge = BADGE) {
   const box = (/** @type {{ x: number, y: number, w: number, h: number }} */ b, /** @type {string} */ fill) =>
     `<rect x="${b.x + 3}" y="${b.y + 5}" width="${b.w}" height="${b.h}" rx="16" fill="#000" fill-opacity="0.35"/>
 <rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="16" fill="${fill}" stroke="#f3b52f" stroke-width="3"/>`;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720">
 <defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0.45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient></defs>
-<rect width="1280" height="300" fill="url(#fade)"/>
-${box(band, "#5c1a12")}
-${box(BADGE, "#8a1810")}
+<rect width="1280" height="420" fill="url(#fade)"/>
+${band.w ? box(band, "#5c1a12") : ""}
+${box(badge, "#8a1810")}
 </svg>`;
 }
 

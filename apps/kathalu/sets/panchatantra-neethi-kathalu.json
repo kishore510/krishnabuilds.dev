@@ -1,0 +1,59 @@
+{
+  "id": "panchatantra-neethi-kathalu",
+  "collection": true,
+  "title": "పంచతంత్ర నీతి కథలు",
+  "titleEn": "Panchatantra Moral Stories",
+  "about": {
+    "te": "విష్ణుశర్మ ముగ్గురు రాకుమారులకు చెప్పిన ఐదు పంచతంత్ర కథలు, ఒకదాని తర్వాత ఒకటి: పాము వీపుపై కప్పలు, కాకులు గుడ్లగూబలు, సింహం కుందేలు, అబద్ధాల కొంగ, ఎగిరిన వల.",
+    "en": "Five Panchatantra tales that Vishnusharma told the three princes, one after another: the frogs who rode a snake, the crows and the owls, the lion and the hare, the crane's sweet lies, and the net that flew."
+  },
+  "voice": "Achernar",
+  "hook": {
+    "id": "simham-kundelu",
+    "from": 144.6,
+    "to": 156.6
+  },
+  "open": "simham-kundelu/s9.jpg",
+  "stories": [
+    {
+      "id": "paamu-veepu"
+    },
+    {
+      "id": "kaaki-gudlagooba"
+    },
+    {
+      "id": "simham-kundelu"
+    },
+    {
+      "id": "abaddhala-konga"
+    },
+    {
+      "id": "egirina-vala"
+    }
+  ],
+  "bridges": [
+    {
+      "te": "కప్పల కథ ఇక్కడితో అయిపోయింది. ఇప్పుడు ఇంకో కథ: కాకులకూ గుడ్లగూబలకూ ఎందుకు పగ వచ్చిందో విందాం.",
+      "en": "That is the end of the frogs story. Now another: let us hear why the crows and the owls became enemies.",
+      "img": "kaaki-gudlagooba/s5.jpg"
+    },
+    {
+      "te": "ఇప్పుడు ఒక చిన్న కుందేలు కథ. ఒక పెద్ద సింహాన్ని అది ఎలా ఓడించిందో విందాం.",
+      "en": "Now the story of a little hare. Let us hear how it beat a big lion.",
+      "img": "simham-kundelu/s8.jpg"
+    },
+    {
+      "te": "తర్వాతి కథలో ఒక కొంగ ఉంది. దాని మాటలు తియ్యగా ఉంటాయి, కానీ దాని మనసు మాత్రం కాదు.",
+      "en": "The next story has a crane in it. Its words are sweet, but its heart is not.",
+      "img": "abaddhala-konga/s3.jpg"
+    },
+    {
+      "te": "ఇప్పుడు పావురాల కథ. వేటగాడి వలలో చిక్కిన పావురాలు ఎలా తప్పించుకున్నాయో విందాం.",
+      "en": "Now the story of the doves. Let us hear how the doves caught in the hunter's net got away.",
+      "img": "egirina-vala/s7.jpg"
+    }
+  ],
+  "cover": "simham-kundelu/s9.jpg",
+  "coverEn": "none",
+  "coverBadge": "left"
+}

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.36.0 (2026-12-21): made for search
+
+- YouTube titles now lead with the Telugu title and what people search for: `అబద్ధాల కొంగ | పంచతంత్ర కథలు | The Crane's Sweet Lies | Panchatantra Stories in Telugu`, with matching search words in the description, tags and hashtags, for Panchatantra, Tenali and village tales.
+- A long Telugu title goes on two big lines on the YouTube cover instead of shrinking to a small single line, so it reads at the size of a search result.
+- The videos get to the story sooner: a story's opening veena is 1.2 seconds, not 2, and a set's title card 3 seconds, not 4½. A set may open with a hook, a few seconds of its best moment before the title.
+- Collections: up to twelve stories already on the site joined as one long video, each with its own title card and, if wanted, a spoken line before it, for search and for families watching on a TV. The first is Panchatantra Neethi Kathalu (పంచతంత్ర నీతి కథలు), Panchatantra 1 to 5 in 20 minutes, opening on the lion looking into the well, with four bridges (about 8p of Gemini credit); uploaded private for the owner to schedule.
+- New cover options: the English band at the bottom left (`coverEn: bottom-left`) or left off (`coverEn: none`), and, on a set, the channel badge at the bottom left (`coverBadge: left`).
+- Shorts are dropped.
+
 ## 0.35.1 (2026-12-20): smoother joins between a set's stories
 
 - A set's bridges now go over a picture that matches their words. In Set A they had been spoken over the next tale's first painting while telling of the princes, so the tale seemed to start, jump back to the ashram, then start again; they now go over the ashram pictures (the princes after lunch, and at lamp-lighting). Each story is also cut just before its video shows the site's name, which had flashed up between stories.

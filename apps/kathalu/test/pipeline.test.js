@@ -9,7 +9,7 @@ import { castFor, draftProblems, hasVoices, moveStart, staging, speechTagWarning
 import { bridge, fillHoles, peopleMask } from "../tools/lib/layers.mjs";
 import { capPieces, compareCues, piecesFromSilences, sentences, timeStory, unLatin } from "../tools/lib/timing.mjs";
 import { budgetPence, clipPlan, finishGraph, hasSpeech, motionPrompt, pence, pounds, sceneGraph, TOKENS_PER_CLIP } from "../tools/lib/animation.mjs";
-import { assTime, buildAss, buildCoverAss, buildSrt, camExpr, CHANNEL, coverGraph, coverLayout, coverOverlaySvg, END_SCREEN, filterGraph, INTRO, MOTION, sceneFrames, shortCut, videoPictures } from "../tools/lib/video.mjs";
+import { assTime, buildAss, buildCoverAss, buildSrt, camExpr, CHANNEL, coverGraph, coverLayout, coverLines, coverOverlaySvg, END_SCREEN, filterGraph, INTRO, MOTION, sceneFrames, shortCut, videoPictures } from "../tools/lib/video.mjs";
 
 const read = (path) => readFileSync(`${APP_DIR}${path}`, "utf8");
 const story = JSON.parse(read("stories/chillu-kunda/story.json"));
@@ -588,10 +588,13 @@ describe("the YouTube cover", () => {
     const cat = { title: "పాలు తాగని పిల్లి", titleEn: "The Cat That Wouldn't Drink Milk", kind: "A Tenali Ramakrishna tale" };
     expect(coverLayout(cat)).toMatchObject({ en: cat.titleEn, sub: cat.kind, band: { h: 110 } });
     expect(buildCoverAss(gowriShort())).not.toContain(",Sub,");
-    expect(long).toContain("Style: Title,Noto Sans Telugu,86,");
+    // A long title goes on two big lines rather than shrinking (2026-12-21).
+    expect(long).toContain("Style: Title,Noto Sans Telugu,124,");
+    expect(long).toContain(",Title,,0,0,0,,కాకులకూ గుడ్లగూబలకూ\\Nపగ ఎందుకు?");
+    expect(coverLines("పాలు తాగని పిల్లి")).toEqual(["పాలు తాగని పిల్లి"]);
     // The owner's look: a bold title, top left, and the English on a band under it.
-    expect(gowri).toContain("Style: Title,Noto Sans Telugu,150,");
-    expect(coverLayout({ title: "గౌరి హోటల్", titleEn: "Gowri's Hotel", kind: "A Telugu village tale" }).band.y).toBe(267);
+    expect(gowri).toContain("Style: Title,Noto Sans Telugu,156,");
+    expect(coverLayout({ title: "గౌరి హోటల్", titleEn: "Gowri's Hotel", kind: "A Telugu village tale" }).band.y).toBe(276);
     const crane = { title: "అబద్ధాల కొంగ", titleEn: "The Crane's Sweet Lies", kind: "A Panchatantra tale", enY: 400 };
     expect(buildCoverAss(crane)).toContain(",En,,0,0,0,,{\\pos(640,438)}The Crane's Sweet Lies · A Panchatantra tale");
     expect(coverLayout(crane).band).toMatchObject({ y: 400, h: 76 });

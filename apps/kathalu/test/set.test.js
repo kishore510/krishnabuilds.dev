@@ -151,3 +151,31 @@ describe("the set on YouTube", () => {
     expect(telugu / latin).toBeGreaterThan(0.3);
   });
 });
+
+describe("a hook and a collection (2026-12-21)", () => {
+  it("plays the hook before the opening card, with its captions", () => {
+    const hooked = { ...proof, hook: { id: "dongala-thota", from: 20, to: 28 } };
+    expect(setProblems(hooked, all, exists)).toEqual([]);
+    const p = setParts(hooked, stories, speech);
+    expect(p.map((x) => x.kind).slice(0, 3)).toEqual(["hook", "open", "story"]);
+    expect(p[0]).toMatchObject({ id: "dongala-thota", start: 20, end: 28, seconds: 8 });
+    expect(chapters(p, stories)[0].t).toBe(0);
+    expect(setProblems({ ...proof, hook: { id: "dongala-thota", from: 20, to: 60 } }, all, exists).join()).toMatch(/hook/);
+    expect(setProblems({ ...proof, hook: { id: "gowri-hotel", from: 1, to: 8 } }, all, exists).join()).toMatch(/hook/);
+  });
+
+  it("joins whole stories with no bridges, each from its own opening card", () => {
+    const ids = ["paamu-veepu", "kaaki-gudlagooba", "simham-kundelu", "abaddhala-konga", "egirina-vala"];
+    const col = { id: "col", title: "పంచతంత్ర కథలు", titleEn: "Panchatantra Stories", about: { te: "క", en: "x" }, collection: true, stories: ids.map((id) => ({ id })), cover: "egirina-vala/s1.jpg" };
+    expect(setProblems(col, all, exists)).toEqual([]);
+    expect(setProblems({ ...col, bridges: proof.bridges }, all, exists).join()).toMatch(/none or one before each/);
+    const st = new Map(ids.map((id) => [id, all.get(id)]));
+    const p = setParts(col, st, []);
+    expect(p.filter((x) => x.kind === "bridge")).toEqual([]);
+    expect(p.filter((x) => x.kind === "story").every((x) => x.kind === "story" && x.start === 0 && x.lead > 0)).toBe(true);
+    expect(chapters(p, st)).toHaveLength(5);
+    expect(setKind(col, [...st.values()], loadSeries())).toBe("Five Panchatantra tales");
+    const srt = setSrt(p, col, st, (s) => latinFor(s));
+    expect(srt).toContain(all.get("egirina-vala")?.cues[0][2]);
+  });
+});
