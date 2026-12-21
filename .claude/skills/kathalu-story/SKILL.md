@@ -231,8 +231,10 @@ above hold for each story, with these changes:
    first story that has them and kept (`pnpm story keep`) before the next
    story is made, so the others name them with no look; a place in more
    than one story is painted once and copied to the other story's work
-   folder as `paint/s<n>.jpg` before its `make`. Aim at about 7 new scenes
-   a story.
+   folder as `paint/s<n>.jpg` before its `make`. From Set D on, write each
+   story to the backlog row's length (3½ to 3¾ minutes, about 340 to 370
+   Telugu words over 9 scenes) so the video comes to 11 to 12 minutes;
+   see "Length" in `docs/kathalu/backlog.md`.
 5. **Save each story as soon as it is assembled**: commit its
    `stories/<id>/` and push to the set's branch, before starting the next,
    so nothing paid for is lost if the session or the credit ends.
