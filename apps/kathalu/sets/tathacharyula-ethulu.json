@@ -30,10 +30,11 @@
       "img": "sagam-bommalu/s6.jpg"
     }
   ],
-  "cover": "tilakashtam/s3.jpg",
+  "cover": "sagam-bommalu/s4.jpg",
   "hook": {
     "id": "tilakashtam",
     "from": 45.86,
     "to": 58.79
-  }
+  },
+  "coverEn": "bottom-left"
 }
