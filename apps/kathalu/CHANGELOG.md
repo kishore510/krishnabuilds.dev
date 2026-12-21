@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.38.0 (2026-12-21): Set C, Ammamma's Six Tastes of Life (village tales 27, 28 and 29)
+
+- The third story set: three linked village tales over one year in Erramattipalle, from Ugadi to the eve of Sankranti. At Ugadi, Ammamma tells her grandson Seenu that the six tastes of Ugadi pachadi are the six kinds of days a year brings, and by the end of the year he has met all six. Each is its own page on the site and stands alone; YouTube gets one video of the three, అమ్మమ్మ చెప్పిన ఆరు రుచులు · Ammamma's Six Tastes of Life, with narrated bridges, chapters and a hook (Veerayya Tata sitting down for his first shave from a young barber).
+- Ugadi Pachadi (Ammamma's Ugadi Pachadi), spring: Seenu counts out jaggery, tamarind, neem flowers, raw mango, chilli and salt, then quietly picks the bitter neem out of his bowl; Ammamma tells him what each taste means, and by night he eats it all together. Six scenes, about 2½ minutes.
+- Vaagu Meeda Vantena (The Village That Built a Bridge), the monsoon: the stream between the village and its school floods, and Veerayya Tata asks every house for one thing; Seenu, with nothing to give, gives his two hands, and the children cross a bamboo bridge to school. Six scenes, about 2¼ minutes.
+- Chintachettu Kinda Dukaanam (The Barber under the Tamarind Tree), harvest: Seenu's cousin Ramu comes home from town and sets up a stool and a mirror under a tamarind tree, and nobody trusts him, until he offers buttermilk and reads the news aloud and Veerayya Tata sits down for a beard trim. On the eve of Sankranti Seenu counts all six tastes on his fingers. Six scenes, about 2½ minutes.
+- Achernar narrates all three, with new voices for Ammamma (Gacrux), Seenu (Leda) and Ramu (Puck), and the kept Veerayya Tata (Algenib). Ammamma and Seenu are kept as characters. Staged with moving leaves, the flooded stream, lamp flames and glow, and the camera on the key lines.
+
 ## 0.37.0 (2026-12-21): Set B, Tathacharya's Tricks (Tenali 5, 6 and 7)
 
 - The second story set: three linked Tenali Ramakrishna tales over the nine days of Dasara at Krishnadevaraya's court, while the royal priest Tathacharya plays one trick after another to shame Ramakrishna and is caught out on Vijayadashami. Each is its own page on the site and stands alone; YouTube gets one video of the three, తాతాచార్యుల ఎత్తులు · Tathacharya's Tricks, with narrated bridges, chapters and a hook (Ramakrishna asking the pandit about the book).
