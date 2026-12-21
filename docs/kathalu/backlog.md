@@ -136,7 +136,7 @@ Erramattipalle", ~9 min.
 |---|---|---|---|---|
 | A: One day at the ashram (on YouTube: Friends, Wits or Learning?) | 21, 22, 23 | £1.80 (made for about £2.30) | #328 | https://youtu.be/uyXiX0y6dNU (private) |
 | B: One Dasara at Vijayanagara (on YouTube: Tathacharya's Tricks) | 24, 25, 26 | £1.40 (made for about £1.70) | #332 | https://youtu.be/t7xPCDcZEDM (private) |
-| C: A year in Erramattipalle (on YouTube: Ammamma's Six Tastes of Life) | 27, 28, 29 | £1.45 (made for about £1.55) | PR | YouTube |
+| C: A year in Erramattipalle (on YouTube: Ammamma's Six Tastes of Life) | 27, 28, 29 | £1.45 (made for about £1.98, incl. 57p of beats and depth) | PRNUM | https://youtu.be/dNkAxnKO9kU (private) |
 
 About £4.65 for the nine stories, or £5.50 to £6 with repaints. At 30:
 14 village tales, 9 Panchatantra (from four of its five books) and 7

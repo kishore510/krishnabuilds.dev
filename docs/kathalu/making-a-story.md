@@ -477,6 +477,8 @@ video. A set is `apps/kathalu/sets/<set-id>.json`:
   most in its first 20, 2026-12-21), so pick a funny or tense line that
   stops before its payoff, from whole cues, never the ending.
 
+- `search` (optional, `{ "te": "సంక్రాంతి కథలు", "en": "Sankranti Stories", "tags": ["Sankranti stories", …] }`): a set's own search words, such as a festival's, added to the description's second line and put first in the tags (Set C, 2026-12-21).
+
 **Collections** (`"collection": true`, 2026-12-21): 2 to 12 stories already
 on the site, joined as one long video for search and for families watching
 on a TV (long compilations lead YouTube's results for "panchatantra telugu
