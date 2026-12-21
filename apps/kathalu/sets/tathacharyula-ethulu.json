@@ -36,5 +36,6 @@
     "from": 45.86,
     "to": 58.79
   },
-  "coverEn": "bottom-left"
+  "coverEn": "none",
+  "coverBadge": "left"
 }
