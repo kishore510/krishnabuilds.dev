@@ -24,6 +24,16 @@ describe("sets/", () => {
     }
   });
 
+  it("a new three-story set needs a trailer, and a clip's line must be the words it cuts", () => {
+    const setC = JSON.parse(readFileSync(`${APP_DIR}sets/aaru-ruchulu.json`, "utf8"));
+    const { trailer, ...bare } = setC;
+    expect(setProblems(bare, all, exists).join()).toMatch(/trailer: missing/);
+    expect(setProblems({ ...bare, madeBeforeTrailers: true }, all, exists)).toEqual([]);
+    expect(setProblems({ ...setC, madeBeforeTrailers: true }, all, exists).join()).toMatch(/madeBeforeTrailers/);
+    const wrong = { ...trailer, clips: [{ ...trailer.clips[0], line: "ఉగాది పచ్చడి" }, ...trailer.clips.slice(1)] };
+    expect(setProblems({ ...setC, trailer: wrong }, all, exists).join()).toMatch(/doesn't cut its line/);
+  });
+
   it("the proof set is never uploaded", () => {
     expect(() => uploadable(proof)).toThrow(/proof set/);
     expect(uploadable({ ...proof, proof: undefined })).toBe(true);

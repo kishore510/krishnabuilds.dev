@@ -44,6 +44,7 @@ import { buildSrt, camExpr, END_SCREEN, FPS, INTRO } from "./video.mjs";
  *   coverBadge?: "left",
  *   search?: { te: string, en: string, tags: string[] },
  *   trailer?: Trailer,
+ *   madeBeforeTrailers?: true,
  *   coverEn?: number | "right" | "left" | "bottom-left" | "none",
  * }} StorySet
  */
@@ -54,9 +55,14 @@ import { buildSrt, camExpr, END_SCREEN, FPS, INTRO } from "./video.mjs";
  * its own voice over its own moving picture, then the stories side by side as
  * panels while the narrator says what the video holds. In place of a hook.
  * `from` and `to` are seconds in a story's own narration; a panel is a
- * picture, `x` the percent across it to centre the panel on.
+ * picture, `x` the percent across it to centre the panel on. A clip's `line`
+ * is the words it cuts, as the story's text has them: chosen with the drafts,
+ * so each story is written with a line worth cutting (the owner's call,
+ * 2026-12-21), and checked against the story's captions once it is made.
+ * Every new three-story set has one; Sets A and B, made before trailers,
+ * say `madeBeforeTrailers`.
  * @typedef {{
- *   clips: { id: string, from: number, to: number }[],
+ *   clips: { id: string, from: number, to: number, line?: string }[],
  *   te: string,
  *   en: string,
  *   panels: { img: string, x: number }[],
@@ -145,6 +151,9 @@ export function setProblems(set, stories, exists) {
   }
   if (set.open !== undefined && !picture(set.open, exists)) out.push(`open: no picture at stories/${set.open}`);
   if (!picture(set.cover, exists)) out.push(`cover: no picture at stories/${set.cover}`);
+  if (!set.trailer && !set.proof && !set.collection && !set.madeBeforeTrailers)
+    out.push("trailer: missing; every new set opens with one (see \"trailer\" in docs/kathalu/making-a-story.md)");
+  if (set.madeBeforeTrailers !== undefined && (set.madeBeforeTrailers !== true || set.trailer)) out.push("madeBeforeTrailers: true, only for Sets A and B, which have no trailer");
   if (set.trailer !== undefined) {
     const tr = set.trailer;
     if (set.hook) out.push("trailer: in place of a hook, not as well");
@@ -155,6 +164,8 @@ export function setProblems(set, stories, exists) {
       if (!ids.includes(c?.id) || !story) out.push(`trailer.clips[${i}]: id is one of the set's stories`);
       else if (!(c.from >= 0 && c.to <= story.narration.seconds && c.to - c.from >= TRAILER.clip.min && c.to - c.from <= TRAILER.clip.max))
         out.push(`trailer.clips[${i}]: from and to are seconds in ${c.id}'s own narration, ${TRAILER.clip.min} to ${TRAILER.clip.max} s apart`);
+      else if (c.line !== undefined && !clipCues(story, c).some((q) => plain(q[2]).includes(plain(c.line ?? ""))))
+        out.push(`trailer.clips[${i}]: ${c.from} to ${c.to} s in ${c.id} doesn't cut its line "${c.line}"`);
     }
     if (!Array.isArray(tr.panels) || tr.panels.length !== 3) out.push("trailer: panels, three");
     for (const [i, pn] of (tr.panels ?? []).entries())
@@ -166,6 +177,11 @@ export function setProblems(set, stories, exists) {
   if (set.coverEn !== undefined && set.coverEn !== "right" && set.coverEn !== "left" && set.coverEn !== "bottom-left" && set.coverEn !== "none" && !(Number.isInteger(set.coverEn) && set.coverEn >= 0 && set.coverEn <= 600)) out.push("coverEn: right, left, bottom-left, none, or the English band's top in cover pixels (0 to 600)");
   return out;
 }
+
+/** The captions a trailer clip overlaps. @param {Story} story @param {{ from: number, to: number }} c */
+const clipCues = (story, c) => (story.cues ?? []).filter((q) => q[1] > c.from && q[0] < c.to);
+/** Words only, for matching a line to a caption. @param {string} t */
+const plain = (t) => t.replace(/[\s"“”'‘’!?,.:;—-]+/g, " ").trim();
 
 /** @param {string | undefined} img @param {(path: string) => boolean} exists */
 function picture(img, exists) {

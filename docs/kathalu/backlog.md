@@ -161,11 +161,16 @@ to about 12. The narrator reads about **95 Telugu words a minute**, so:
 - **Each story: 3½ to 3¾ minutes**, about **340 to 370 words** of Telugu
   over **9 scenes** (about 40 words a scene). Three stories come to about
   10½ to 11¼ minutes.
-- **The rest of the video**: the hook (about 15 s), two bridges (about
+- **The rest of the video**: the trailer (about 15 s), two bridges (about
   20 s each) and the end screen (7 s) add about a minute, so the video is
   11½ to 12¼ minutes.
 - Count each draft's words and bring it into that range before the owner
   reads it, not after: Telugu changed after recording is paid for twice.
+- **A trailer line in every story**: each set opens with a trailer cut
+  from one short spoken line per story (see `trailer` in
+  `docs/kathalu/making-a-story.md`), so plan each story with a character
+  line that sets up its trouble, a cry, a worried question or a cheeky
+  boast, without giving away the ending.
 - Don't pad. Make a story longer with one more turn in the plot or one
   more exchange between the characters, not with description.
 
@@ -197,6 +202,8 @@ the fool making it was. The jackal is painted once in #30 and kept for
 | 31 | **The jackal and the drum** (Book 1): a hungry jackal is terrified by a booming noise in a battlefield, and finds an empty drum | animals, clever | 3½ min · 8 | 0: the jackal kept | £0.60 |
 | 32 | **The blue jackal** (Book 1): the jackal falls in a dyer's indigo vat, rules the forest as a strange blue beast, and howls | animals, clever | 3¾ min · 9 | 1: the forest animals (one sheet) | £0.75 |
 
+Trailer lines (one spoken line per story, to cut for the set's trailer; finalise the Telugu in the drafts): the donkey, sure of himself: "ఒక్క పాట పాడతా, అంతే!" (just one song); the jackal, shaking: "ఎవరది? ఎంత పెద్ద గొంతు!" (who is it, what a voice!); the blue jackal on his rock: "నేనే ఈ అడవికి రాజును!" (I am king of this forest!). Narrated line: which noise gave whom away.
+
 Set D: about **£2.30**. Title ideas: "నక్క నీలం, గాడిద రాగం · The Blue
 Jackal and the Singing Donkey"; "శబ్దం చెప్పిన కథలు · Stories a Noise
 Told".
@@ -214,6 +221,8 @@ Kamala are kept; the court picture is reused.
 | 33 | **The red peacock**: Tathacharya brings the King a "rare red peacock" for a bag of gold, and Tenali brings a painter | clever, animals | 3½ min · 8 | 1: the peacock | £0.70 |
 | 34 | **The precious vases**: a servant breaks one of the King's four vases and is to be punished, until Tenali breaks the other three | clever, kind | 3½ min · 8 | 1: the servant | £0.70 |
 | 35 | **Don't show me your face**: banished from the King's sight, Tenali comes to court with a pot over his head | clever | 3¾ min · 8 | 0 | £0.60 |
+
+Trailer lines (one spoken line per story, to cut for the set's trailer; finalise the Telugu in the drafts): Tathacharya, smug: "ఇది ఎర్ర నెమలి, ప్రభూ!" (a red peacock, my lord!); the servant, trembling over the broken vase; the King, furious: "ఇంకెప్పుడూ నీ మొహం నాకు చూపించకు!" (never show me your face again!). Narrated line: how Tenali kept his head.
 
 Set E: about **£2.00**. Title ideas: "రాయలవారి కోపం · The King's
 Temper"; "కుండ కింద తెనాలి · Tenali under the Pot".
@@ -234,6 +243,8 @@ painted once and reused.
 | 37 | **The mango-seller's scales**: on market day across the river, a widow selling mangoes catches a trader's crooked weights | clever, kind | 3½ min · 8 | 2: the mango-seller, the trader | £0.75 |
 | 38 | **Lamps on the river**: on Karthika Pournami, with the river full of floating lamps, Kanakam takes the boat across alone | kind, festivals | 3¾ min · 9 | 1: the doctor | £0.75 |
 
+Trailer lines (one spoken line per story, to cut for the set's trailer; finalise the Telugu in the drafts): the fussy uncle: "నా పెట్టె! నా పెట్టె నీళ్ళలో పడింది!" (my trunk is in the river!); the widow, quietly: "ఈ తూకం సరిగా లేదు, అయ్యా" (these weights aren't right, sir); Kanakam alone at the oars: "నేనే తీసుకెళ్తా" (I'll take the boat myself). Narrated line: what the ferry carried that season.
+
 Set F: about **£2.20**. Good for November (Karthika masam): add
 `search` words for it. Title ideas: "కనకం పడవ · Kanakam's Boat";
 "గోదావరి రేవు కథలు · Tales of the Godavari Ferry".
@@ -252,6 +263,8 @@ Lion and the Clever Hare is kept and comes back in #40.
 | 40 | **The cat who judged** (Book 3): a partridge and the hare take their quarrel to a cat who seems very holy | animals, clever | 3½ min · 8 | 2: the partridge, the cat; hare kept | £0.75 |
 | 41 | **The talkative tortoise** (Book 1): two geese fly a tortoise to a new lake on a stick, if only he keeps his mouth shut | animals, friends | 3¾ min · 9 | 2: the tortoise, the geese | £0.80 |
 
+Trailer lines (one spoken line per story, to cut for the set's trailer; finalise the Telugu in the drafts): the first crook, all innocence: "బ్రాహ్మణా, కుక్కను భుజాన ఎందుకు మోస్తున్నావు?" (why carry a dog on your shoulder?); the cat, eyes shut: "దగ్గరకు రండి, నాకు సరిగా వినపడదు" (come closer, I can't hear well); the geese: "నోరు మాత్రం తెరవకు!" (just don't open your mouth!). Narrated line: whom should you believe.
+
 Set G: about **£2.30**.
 
 ### Set H: Tenali, "Guests at Vijayanagara" (#42–44)
@@ -266,6 +279,8 @@ reused.
 | 42 | **The list of fools**: the King pays a horse-trader in advance, and Tenali puts the King at the top of his list of fools | clever | 3½ min · 8 | 1: the horse-trader | £0.70 |
 | 43 | **How many crows?**: a scholar from the north asks the court how many crows there are in the city | clever, animals | 3½ min · 8 | 1: the scholar | £0.70 |
 | 44 | **The root of the sweet**: a guest asks to see the plant sweets grow on, and Tenali shows him a sugarcane field | clever, fields | 3¾ min · 9 | 1: the guest | £0.75 |
+
+Trailer lines (one spoken line per story, to cut for the set's trailer; finalise the Telugu in the drafts): the King, puzzled: "నా పేరు మూర్ఖుల జాబితాలోనా?" (my name on the list of fools?); the scholar, grand: "ఈ నగరంలో కాకులు ఎన్ని?" (how many crows in this city?); the guest: "తీపి చెట్టు ఎక్కడ పెరుగుతుందో చూపించండి" (show me where sweets grow). Narrated line: how the guests met Tenali.
 
 Set H: about **£2.15**.
 
@@ -283,6 +298,8 @@ Telugu topics; add `search` words (pelli, wedding).
 | 45 | **The matchmaker's mix-up**: two families, two horoscopes swapped, and a match that works anyway | kind, together | 3½ min · 8 | 2: the matchmaker, the bride's family (one sheet) | £0.75 |
 | 46 | **The cook who ran away**: the wedding cook vanishes the night before, and the whole village cooks for three hundred | together, festivals | 3½ min · 8 | 1: the cook | £0.70 |
 | 47 | **The bride's goodbye** (Appagintalu): the bride leaves for her new home, and Seenu gives her the only thing he has | kind, festivals | 3¾ min · 9 | 0 | £0.65 |
+
+Trailer lines (one spoken line per story, to cut for the set's trailer; finalise the Telugu in the drafts): the matchmaker, aghast: "అయ్యో! జాతకాలు మారిపోయాయి!" (the horoscopes got swapped!); someone at the door at dawn: "వంటవాడు పారిపోయాడు!" (the cook has run away!); Seenu, holding something behind his back: "అక్కా, ఇది నీకోసం" (sister, this is for you). Narrated line: Erramattipalle's wedding.
 
 Set I: about **£2.10**.
 
@@ -313,6 +330,8 @@ kept; the fields and the shared well painted once and reused.
 | 49 | **The loose wheel**: the middle brother, jealous of a neighbour's boy who always wins the bullock race, loosens his cart wheel the night before, then sees his own son set off in that cart | అసూయ తనకే చేటు: jealousy harms the jealous | kind, together | 3½ min · 8 | 1: the middle brother's son | £0.70 |
 | 50 | **The youngest's seed**: in a drought the youngest shares his last seed and water with everyone, the brothers too, and the village repays him at harvest | చేసిన మేలు ఊరికే పోదు: kindness comes back | kind, fields | 3¾ min · 9 | 0 | £0.65 |
 
+Trailer lines (one spoken line per story, to cut for the set's trailer; finalise the Telugu in the drafts): the eldest at night by the stone: "ఇంకొక్క సాలు, అంతే" (one more furrow, that's all); the middle brother with the wrench: "రేపు వాడు గెలవడు" (tomorrow he won't win); the youngest, holding out his seed: "ఉన్నది పంచుకుందాం" (let's share what there is). Narrated line: three brothers, three hearts.
+
 Set J: about **£2.15**. Title ideas: "ముగ్గురు అన్నదమ్ములు · The Three
 Brothers"; "దురాశ, అసూయ, దయ · Greed, Jealousy and Kindness".
 
@@ -329,6 +348,8 @@ reused.
 | 51 | **The purse in the dust**: a porter boy returns a rich trader's purse, and the trader, to dodge the reward, says money is missing; the village elder judges | నిజాయితీ: honesty wins in the end | clever, kind | 3½ min · 8 | 3: Pullamma, the porter boy, the trader; keep Pullamma | £0.85 |
 | 52 | **The proud cart**: a man with a painted cart and fine bullocks mocks an old potter's slow donkey, until his cart sinks at the river crossing | గర్వం పనికిరాదు: pride is no use | animals, together | 3½ min · 8 | 2: the cart man, the potter and his donkey | £0.75 |
 | 53 | **The market dog**: Pullamma feeds a stray dog every Saturday that everyone else chases off, and one night thieves come for the stalls | కృతజ్ఞత: the grateful never forget | kind, animals | 3¾ min · 9 | 1: the dog | £0.70 |
+
+Trailer lines (one spoken line per story, to cut for the set's trailer; finalise the Telugu in the drafts): the trader, cunning: "ఇందులో వంద రూపాయలు తక్కువ!" (a hundred rupees are missing!); the proud man: "ఆ గాడిద బండి ఎప్పటికి చేరుతుంది?" (when will that donkey cart ever get there?); Pullamma, to the stray: "రా, తిను" (come, eat). Narrated line: what market day taught Kothapeta.
 
 Set K: about **£2.30**. Title ideas: "సంతలో నీతి కథలు · Moral Tales
 from the Village Market"; "పుల్లమ్మ చూసిన కథలు · What Pullamma Saw".

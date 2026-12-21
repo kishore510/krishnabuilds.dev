@@ -6,6 +6,7 @@
 - A set's opening card now lists its stories, numbered, in Telugu and English, and stays up 6½ seconds; a collection keeps the short card.
 - A hook, where a set still has one, is tagged "త్వరలో · Coming up" with the story it is from.
 - Set C was uploaded again with the trailer (private) in place of the first upload.
+- Every new set now opens with a trailer (the owner's call): `set --check` refuses a three-story set without one (Sets A and B, made before, say `madeBeforeTrailers`), and a clip's `line` is checked against the story's captions. The stories are written for it: each has one short spoken trailer line, planned with the drafts and read by the owner with them. Sets D to K in the backlog each have their three trailer lines planned.
 
 ## 0.38.0 (2026-12-21): Set C, Ammamma's Six Tastes of Life (village tales 27, 28 and 29)
 
