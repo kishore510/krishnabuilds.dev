@@ -248,6 +248,9 @@ above hold for each story, with these changes:
 7. **YouTube, one upload for the set**: `pnpm story youtube <set-id> --set`
    is the dry run; upload with `--confirm=<code>` only on the owner's yes,
    as in step 6 above. The set's stories are not uploaded one by one.
+   A set's or collection's cover carries two blocks of text, not three
+   (the owner's call, 2026-12-21): the Telugu title and the channel badge,
+   with `"coverEn": "none"` and `"coverBadge": "left"` in the set file.
 8. **One PR and one version for the set**: a minor version, one CHANGELOG
    entry naming the three stories, the three backlog rows' stories and the
    set's PR and YouTube link in the backlog's set table.

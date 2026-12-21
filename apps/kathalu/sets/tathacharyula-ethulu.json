@@ -1,0 +1,41 @@
+{
+  "id": "tathacharyula-ethulu",
+  "title": "తాతాచార్యుల ఎత్తులు",
+  "titleEn": "Tathacharya's Tricks",
+  "about": {
+    "te": "విజయనగరంలో దసరా తొమ్మిది రోజులు. రామకృష్ణను సభలో అవమానించాలని, రాజపురోహితుడు తాతాచార్యులు రోజుకో ఎత్తు వేస్తారు: రాజతోట వంకాయలు, సగం బొమ్మల చిత్రకారుడు, గొప్పలు చెప్పే పండితుడు. విజయదశమి నాటికి ఎవరి ఎత్తు ఎవరికి తగిలిందో చూడండి.",
+    "en": "Nine days of Dasara in Vijayanagara. To shame Ramakrishna in court, the royal priest Tathacharya plays one trick after another: the royal garden's brinjals, a painter of half-faces and a boasting pandit. See whose trick lands on whom by Vijayadashami."
+  },
+  "voice": "Achernar",
+  "stories": [
+    {
+      "id": "thota-vankaayalu"
+    },
+    {
+      "id": "sagam-bommalu"
+    },
+    {
+      "id": "tilakashtam"
+    }
+  ],
+  "bridges": [
+    {
+      "te": "వంకాయల సంగతిలో నవ్వులపాలైన తాతాచార్యులు, ఆ అవమానం మర్చిపోలేదు. దసరా ఐదో రోజు, రామకృష్ణను ఓడించడానికి ఆయన ఒక కొత్త ఎత్తు వేశారు.",
+      "en": "Laughed at over the brinjals, Tathacharya didn't forget it. On the fifth day of Dasara, he played a new trick to get the better of Ramakrishna.",
+      "img": "thota-vankaayalu/s6.jpg"
+    },
+    {
+      "te": "రెండుసార్లు ఓడిపోయినా, తాతాచార్యులు పట్టు వదల్లేదు. ఈసారి రామకృష్ణను ఓడించడానికి, ఆయన కాశీ నుంచి ఒక మహా పండితుణ్ణి పిలిపించారు.",
+      "en": "Beaten twice, Tathacharya still wouldn't give up. This time, to defeat Ramakrishna, he sent for a great pandit all the way from Kashi.",
+      "img": "sagam-bommalu/s6.jpg"
+    }
+  ],
+  "cover": "sagam-bommalu/s4.jpg",
+  "hook": {
+    "id": "tilakashtam",
+    "from": 45.86,
+    "to": 58.79
+  },
+  "coverEn": "none",
+  "coverBadge": "left"
+}

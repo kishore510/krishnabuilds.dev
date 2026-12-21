@@ -102,9 +102,9 @@ kept; the court picture is painted once and reused.
 
 | # | Story | Themes | Length · new scenes | New sheets | Est. |
 |---|---|---|---|---|---|
-| 24 | **The brinjals from the royal garden**: a forbidden taste, and Tenali's alibi | clever, fields, festivals | 3 min · 7 | 0 | £0.45 |
-| 25 | **The painter's half-portraits**: a painter who paints only one side of faces | clever, festivals | 3 min · 6 | 1: the painter | £0.45 |
-| 26 | **The boasting pandit**: a visiting scholar challenges the court, and Tenali answers with a bundle of nothing | clever, festivals | 3 min · 6 | 1: the pandit | £0.45 |
+| 24 | **The brinjals from the royal garden** (Raajatota Vankaayalu): a forbidden taste, and Tenali's alibi | clever, fields, festivals | 3 min · 7 | 0 | £0.45 |
+| 25 | **The painter's half-portraits** (Sagam Bommalu): a painter who paints only one side of faces | clever, festivals | 3 min · 6 | 1: the painter | £0.45 |
+| 26 | **The boasting pandit** (Tilakashta Mahisha Bandhanam): a visiting scholar challenges the court, and Tenali answers with a bundle of nothing | clever, festivals | 3 min · 6 | 1: the pandit | £0.45 |
 
 Set B: about **£1.40**. Video: "తెనాలి రామకృష్ణ: ఒక దసరా | Tenali
 Ramakrishna: One Dasara at Vijayanagara", ~10 min.
@@ -135,7 +135,7 @@ Erramattipalle", ~9 min.
 | Set | Stories | Est. | PR | YouTube |
 |---|---|---|---|---|
 | A: One day at the ashram (on YouTube: Friends, Wits or Learning?) | 21, 22, 23 | £1.80 (made for about £2.30) | #328 | https://youtu.be/uyXiX0y6dNU (private) |
-| B: One Dasara at Vijayanagara | 24, 25, 26 | £1.40 | | |
+| B: One Dasara at Vijayanagara (on YouTube: Tathacharya's Tricks) | 24, 25, 26 | £1.40 (made for about £1.70) | #332 | https://youtu.be/t7xPCDcZEDM (private) |
 | C: A year in Erramattipalle | 27, 28, 29 | £1.45 | | |
 
 About £4.65 for the nine stories, or £5.50 to £6 with repaints. At 30:

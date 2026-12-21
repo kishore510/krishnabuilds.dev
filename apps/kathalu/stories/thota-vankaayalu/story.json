@@ -1,0 +1,217 @@
+{
+  "id": "thota-vankaayalu",
+  "title": "రాజతోట వంకాయలు",
+  "titleEn": "The Brinjals from the Royal Garden",
+  "description": "At Dasara, King Krishnadevaraya forbids anyone to pick the purple brinjals of his royal garden, and Tathacharya sniffs brinjal curry at Tenali Ramakrishna's house. Tenali's little son is called as a witness, and remembers a night of rain that never fell. A Telugu Tenali tale, with painted pictures and a voice that tells it.",
+  "place": "Vijayanagara, in Krishnadevaraya's court, the royal garden and Ramakrishna's house, in the first days of Dasara",
+  "moral": "అడిగితే దొరికేదాన్ని, దొంగతనంగా తీసుకోకూడదు.",
+  "number": 24,
+  "published": "2026-12-21",
+  "themes": ["clever", "fields", "festivals"],
+  "summary": "Kamala longs for the king's forbidden brinjals, so Tenali picks some at night, and makes it rain.",
+  "series": {
+    "id": "tenali",
+    "part": 5
+  },
+  "cover": 3,
+  "translit": {
+    "రామకృష్ణ": "Ramakrishna",
+    "రాయల": "Rayala",
+    "రాయలు": "Rayalu",
+    "విజయనగర": "Vijayanagara",
+    "తాతాచార్య": "Tathacharya",
+    "విజయదశమి": "Vijayadashami",
+    "భాస్కర": "Bhaskara",
+    "కమల": "Kamala"
+  },
+  "narration": {
+    "file": "narration.mp3",
+    "seconds": 199.16,
+    "credit": "Told in Telugu by computer-made voices (Google Gemini: “Achernar” tells the story; “Alnilam”, “Rasalgethi”, “Aoede”, “Leda” and “Sadachbia” speak for the people in it)."
+  },
+  "scenes": [
+    {
+      "img": "s1.jpg",
+      "alt": "The golden court decorated for Dasara with mango leaves and marigolds, the king on his throne, Tathacharya eyeing Ramakrishna",
+      "t": 0,
+      "fx": "sparkle",
+      "cam": [1.04, 0, 0, 1.06, 0, 1],
+      "areas": [
+        {
+          "kind": "flame",
+          "box": [26.8, 40.5, 2.6, 5.5]
+        },
+        {
+          "kind": "flame",
+          "box": [77.4, 41.5, 2.8, 5.5]
+        }
+      ],
+      "te": "విజయనగరంలో దసరా పండుగ మొదలైంది. రాజభవనం అంతా మామిడి తోరణాలతో, బంతిపూల దండలతో మెరిసిపోతోంది. సభలో రాయలు గర్వంగా ప్రకటించారు: \"మా రాజతోటలో ఈ ఏడు ఊదారంగు వంకాయలు కాశాయి. వాటి రుచి ఇంకెక్కడా ఉండదు. దసరా విందుకు తప్ప, ఒక్క కాయ కూడా ఎవరూ కొయ్యకూడదు!\" తాతాచార్యులు రామకృష్ణ వైపు ఓరగా చూశారు: \"మహారాజా, కొందరి చేతులు దురదపెడతాయి. తోటకి గట్టి కాపలా పెట్టించండి.\"",
+      "en": "Dasara had begun in Vijayanagara. The whole palace shone with mango-leaf garlands and strings of marigolds. In court, Rayalu announced proudly: \"This year, purple brinjals have grown in our royal garden. Their taste is found nowhere else. Except for the Dasara feast, no one may pick a single one!\" Tathacharya glanced sideways at Ramakrishna: \"Your Majesty, some people's hands get itchy. Have the garden well guarded.\""
+    },
+    {
+      "img": "s2.jpg",
+      "alt": "At home by lamplight, Kamala dreams of the brinjals as Ramakrishna scratches his head and their son plays marbles",
+      "t": 31.54,
+      "fx": "none",
+      "cam": [1.04, 0, 0, 1.04, 0, 0],
+      "move": [37.25, 1.22, -6, 4],
+      "areas": [
+        {
+          "kind": "flame",
+          "box": [13, 31, 3.2, 8]
+        },
+        {
+          "kind": "leaves",
+          "box": [22, 2, 21, 28]
+        }
+      ],
+      "light": [
+        {
+          "kind": "glow",
+          "at": [14.5, 38]
+        }
+      ],
+      "te": "ఆ సాయంత్రం రామకృష్ణ ఇంట్లో ఈ సంగతి చెప్పాడు. భార్య కమల కళ్లు మెరిశాయి: \"ఊదారంగు వంకాయలా! ఒక్కసారి వాటితో కూర వండి రుచి చూడాలని ఉందండీ.\" రామకృష్ణ తల గోక్కున్నాడు. పక్కనే వాళ్ల ఆరేళ్ల కొడుకు భాస్కరుడు గోళీలు ఆడుకుంటున్నాడు. రాత్రి అయ్యేసరికి, కమల కోరిక తీర్చాలని రామకృష్ణ నిర్ణయించుకున్నాడు.",
+      "en": "That evening Ramakrishna told the news at home. His wife Kamala's eyes shone: \"Purple brinjals! I'd love to cook a curry with them and taste it, just once.\" Ramakrishna scratched his head. Beside them, their six-year-old son Bhaskara was playing marbles. By nightfall, Ramakrishna had made up his mind to grant Kamala's wish."
+    },
+    {
+      "img": "s3.jpg",
+      "alt": "In the moonlit royal garden, Ramakrishna tiptoes picking brinjals as his son holds the bag and the guards snore",
+      "t": 54.46,
+      "fx": "fireflies",
+      "cam": [1.04, 0, 0, 1.04, 0, 0],
+      "cut": "black",
+      "move": [73.08, 1.22, 4, 4],
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [0, 62, 32, 38]
+        },
+        {
+          "kind": "leaves",
+          "box": [88, 0, 12, 14]
+        }
+      ],
+      "te": "అర్ధరాత్రి, వెన్నెల్లో, రామకృష్ణ కొడుకుని వెంటబెట్టుకుని రాజతోట గోడ దూకాడు. కాపలావాళ్లు గురక పెడుతున్నారు. రామకృష్ణ గబగబా నాలుగు నిగనిగలాడే వంకాయలు కోసి, భాస్కరుడి చేతిలో ఉన్న సంచిలో వేశాడు. భాస్కరుడు గుసగుసగా అడిగాడు: \"నాన్నా, ఇవి రాజుగారివి కదా?\" \"ష్! ఇంటికెళ్లి చెప్తాను.\"",
+      "en": "At midnight, in the moonlight, Ramakrishna took his son along and climbed over the royal garden wall. The guards were snoring. Quickly, Ramakrishna picked four shiny brinjals and dropped them into the bag Bhaskara was holding. Bhaskara whispered: \"Father, these are the king's, aren't they?\" \"Shh! I'll tell you at home.\""
+    },
+    {
+      "img": "s4.jpg",
+      "alt": "Under a clear moon, Ramakrishna pours a pot of water over his sleeping son as Kamala cooks the curry inside",
+      "t": 79.22,
+      "fx": "none",
+      "cam": [1.06, 0, 0, 1.16, 4, 2],
+      "areas": [
+        {
+          "kind": "flame",
+          "box": [26.5, 59, 7, 8]
+        },
+        {
+          "kind": "water",
+          "box": [59.5, 58, 4, 22]
+        }
+      ],
+      "light": [
+        {
+          "kind": "glow",
+          "at": [30, 63]
+        }
+      ],
+      "te": "ఇంట్లో కమల ఘుమఘుమలాడే గుత్తివంకాయ కూర వండింది. భాస్కరుడు అరుగు మీద నిద్రలోకి జారుకున్నాడు. రామకృష్ణకు ఒక భయం పట్టుకుంది: పిల్లవాడు రేపు ఎవరికైనా చెప్పేస్తే? వెంటనే ఒక ఉపాయం తట్టింది. ఒక బిందెడు నీళ్లు తెచ్చి, నిద్రపోతున్న కొడుకు మీద చల్లాడు: \"లే నాయనా, పెద్ద వాన! లోపలికి పద!\" తడిసిన భాస్కరుడు కళ్లు నులుముకుంటూ లోపలికి పరిగెత్తాడు.",
+      "en": "At home, Kamala cooked a fragrant stuffed-brinjal curry. Bhaskara drifted off to sleep on the front porch. A worry seized Ramakrishna: what if the boy told someone tomorrow? At once an idea came to him. He fetched a pot of water and splashed it over his sleeping son: \"Wake up, my boy, it's pouring! Come inside!\" Wet through, Bhaskara rubbed his eyes and ran inside."
+    },
+    {
+      "img": "s5.jpg",
+      "alt": "The gardener shows an empty basket to the angry king, as Tathacharya taps his nose and points at Ramakrishna",
+      "t": 106.39,
+      "fx": "sun",
+      "cam": [1.04, 0, 0, 1.04, 0, 0],
+      "cut": "black",
+      "move": [117.67, 1.24, -8, 5],
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [20, 0, 60, 12]
+        }
+      ],
+      "te": "మరునాడు ఉదయం తోటమాలి సభకు పరిగెత్తుకొచ్చాడు. నాలుగు వంకాయలు మాయమయ్యాయి! రాయలకు కోపం వచ్చింది. తాతాచార్యులు ముందుకు వచ్చారు: \"మహారాజా, నిన్న రాత్రి రామకృష్ణ ఇంటి నుంచి వంకాయ కూర వాసన ఘుమఘుమలాడింది. నేనే ముక్కుతో పసిగట్టాను! వాళ్ల పిల్లవాణ్ణి పిలిపించండి. పిల్లలు అబద్ధం చెప్పరు.\"",
+      "en": "Next morning the gardener came running into court. Four brinjals had vanished! Rayalu grew angry. Tathacharya stepped forward: \"Your Majesty, last night the smell of brinjal curry came wafting from Ramakrishna's house. I sniffed it out with my own nose! Send for his little boy. Children don't lie.\""
+    },
+    {
+      "img": "s6.jpg",
+      "alt": "Little Bhaskara tells of the rain with arms spread wide, the king and court laughing and Tathacharya red-faced",
+      "t": 130.47,
+      "fx": "sparkle",
+      "cam": [1.04, 0, 0, 1.06, 0, 1],
+      "move": [138.25, 1.22, 2, -4],
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [28, 0, 45, 11]
+        }
+      ],
+      "te": "భాస్కరుణ్ణి సభకు తీసుకొచ్చారు. రాయలు మెత్తగా అడిగారు: \"బాబూ, రాత్రి ఏం జరిగిందో చెప్పు.\" \"నాన్నా నేనూ తోటలో వంకాయలు కోశాం మహారాజా. ఆ రాత్రి పెద్ద వాన కూడా పడింది. నేను తడిసి ముద్దయిపోయాను!\" సభ అంతా ఘొల్లున నవ్వింది. దసరా రోజుల్లో ఆకాశంలో ఒక్క మబ్బు కూడా లేదు. నిన్న రాత్రి పిండారబోసినట్టు వెన్నెల! రాయలు నవ్వుతూ అన్నారు: \"పాపం, పిల్లవాడు కల కన్నాడు. తాతాచార్యా, మీ ముక్కు కూడా కల కన్నట్టుంది!\" తాతాచార్యుల ముఖం ఎర్రబడింది.",
+      "en": "Bhaskara was brought to court. Rayalu asked gently: \"Little one, tell me what happened last night.\" \"Father and I picked brinjals in the garden, Your Majesty. And that night there was a big rain too. I got soaked through!\" The whole court burst out laughing. In those Dasara days there wasn't a single cloud in the sky. Last night the moonlight had been bright as spilled flour! Rayalu laughed: \"Poor child, he was dreaming. Tathacharya, it seems your nose was dreaming too!\" Tathacharya's face turned red."
+    },
+    {
+      "img": "s7.jpg",
+      "alt": "At sunset Ramakrishna owns up and the king laughs, sending a servant off with a basket of brinjals",
+      "t": 166.8,
+      "fx": "dust",
+      "cam": [1.04, 0, 0, 1.06, 0, 1],
+      "move": [182.19, 1.2, -6, 6],
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [4, 27, 10, 13]
+        }
+      ],
+      "light": [
+        {
+          "kind": "dusk"
+        }
+      ],
+      "te": "ఆ సాయంత్రం రామకృష్ణ ఒంటరిగా రాయల దగ్గరికి వెళ్లి చేతులు జోడించాడు: \"మహారాజా, వంకాయలు కోసింది నేనే. వాన కూడా నేనే కురిపించాను, ఒక బిందెడు నీళ్లతో! నన్ను క్షమించండి.\" రాయలు కడుపుబ్బా నవ్వారు: \"నీ తెలివికి సాటి లేదు రామకృష్ణా! కానీ ఇంకెప్పుడూ దొంగతనంగా తీసుకోకు. అడిగితే నేనే ఇస్తాను.\" ఆ రాత్రి రాజభవనం నుంచి కమలకు ఒక బుట్టెడు ఊదారంగు వంకాయలు వచ్చాయి. అడిగితే దొరికేదాన్ని, దొంగతనంగా తీసుకోకూడదు.",
+      "en": "That evening Ramakrishna went alone to Rayalu and folded his hands: \"Your Majesty, it was I who picked the brinjals. And I made the rain too, with a pot of water! Please forgive me.\" Rayalu laughed till his sides ached: \"There's no one as clever as you, Ramakrishna! But never take anything in secret again. Ask, and I'll give it to you myself.\" That night a whole basket of purple brinjals came from the palace for Kamala. What you could have by asking, you should never take in secret."
+    }
+  ],
+  "cues": [
+    [0, 2.45, "విజయనగరంలో దసరా పండుగ మొదలైంది."],
+    [2.94, 8.48, "రాజభవనం అంతా మామిడి తోరణాలతో, బంతిపూల దండలతో మెరిసిపోతోంది."],
+    [8.48, 21.56, "సభలో రాయలు గర్వంగా ప్రకటించారు: \"మా రాజతోటలో ఈ ఏడు ఊదారంగు వంకాయలు కాశాయి. వాటి రుచి ఇంకెక్కడా ఉండదు. దసరా విందుకు తప్ప, ఒక్క కాయ కూడా ఎవరూ కొయ్యకూడదు!\""],
+    [22.23, 30.54, "తాతాచార్యులు రామకృష్ణ వైపు ఓరగా చూశారు: \"మహారాజా, కొందరి చేతులు దురదపెడతాయి. తోటకి గట్టి కాపలా పెట్టించండి.\""],
+    [31.54, 34.54, "ఆ సాయంత్రం రామకృష్ణ ఇంట్లో ఈ సంగతి చెప్పాడు."],
+    [35.07, 42.48, "భార్య కమల కళ్లు మెరిశాయి: \"ఊదారంగు వంకాయలా! ఒక్కసారి వాటితో కూర వండి రుచి చూడాలని ఉందండీ.\""],
+    [43.14, 44.66, "రామకృష్ణ తల గోక్కున్నాడు."],
+    [45.18, 48.67, "పక్కనే వాళ్ల ఆరేళ్ల కొడుకు భాస్కరుడు గోళీలు ఆడుకుంటున్నాడు."],
+    [49.36, 53.46, "రాత్రి అయ్యేసరికి, కమల కోరిక తీర్చాలని రామకృష్ణ నిర్ణయించుకున్నాడు."],
+    [54.46, 60.23, "అర్ధరాత్రి, వెన్నెల్లో, రామకృష్ణ కొడుకుని వెంటబెట్టుకుని రాజతోట గోడ దూకాడు."],
+    [60.8, 62.38, "కాపలావాళ్లు గురక పెడుతున్నారు."],
+    [62.95, 69.55, "రామకృష్ణ గబగబా నాలుగు నిగనిగలాడే వంకాయలు కోసి, భాస్కరుడి చేతిలో ఉన్న సంచిలో వేశాడు."],
+    [70.41, 75.56, "భాస్కరుడు గుసగుసగా అడిగాడు: \"నాన్నా, ఇవి రాజుగారివి కదా?\""],
+    [77.38, 78.21, "\"ష్! ఇంటికెళ్లి చెప్తాను.\""],
+    [79.22, 82.96, "ఇంట్లో కమల ఘుమఘుమలాడే గుత్తివంకాయ కూర వండింది."],
+    [82.96, 86.51, "భాస్కరుడు అరుగు మీద నిద్రలోకి జారుకున్నాడు."],
+    [86.9, 91.67, "రామకృష్ణకు ఒక భయం పట్టుకుంది: పిల్లవాడు రేపు ఎవరికైనా చెప్పేస్తే?"],
+    [92.23, 93.98, "వెంటనే ఒక ఉపాయం తట్టింది."],
+    [93.98, 101.07, "ఒక బిందెడు నీళ్లు తెచ్చి, నిద్రపోతున్న కొడుకు మీద చల్లాడు: \"లే నాయనా, పెద్ద వాన! లోపలికి పద!\""],
+    [101.71, 105.39, "తడిసిన భాస్కరుడు కళ్లు నులుముకుంటూ లోపలికి పరిగెత్తాడు."],
+    [106.39, 109.66, "మరునాడు ఉదయం తోటమాలి సభకు పరిగెత్తుకొచ్చాడు."],
+    [110.16, 112.18, "నాలుగు వంకాయలు మాయమయ్యాయి!"],
+    [112.82, 114.5, "రాయలకు కోపం వచ్చింది."],
+    [115.35, 129.46, "తాతాచార్యులు ముందుకు వచ్చారు: \"మహారాజా, నిన్న రాత్రి రామకృష్ణ ఇంటి నుంచి వంకాయ కూర వాసన ఘుమఘుమలాడింది. నేనే ముక్కుతో పసిగట్టాను! వాళ్ల పిల్లవాణ్ణి పిలిపించండి. పిల్లలు అబద్ధం చెప్పరు.\""],
+    [130.47, 132.28, "భాస్కరుణ్ణి సభకు తీసుకొచ్చారు."],
+    [132.66, 137.51, "రాయలు మెత్తగా అడిగారు: \"బాబూ, రాత్రి ఏం జరిగిందో చెప్పు.\""],
+    [138.25, 145.98, "\"నాన్నా నేనూ తోటలో వంకాయలు కోశాం మహారాజా. ఆ రాత్రి పెద్ద వాన కూడా పడింది. నేను తడిసి ముద్దయిపోయాను!\""],
+    [146.65, 148.56, "సభ అంతా ఘొల్లున నవ్వింది."],
+    [148.92, 152.41, "దసరా రోజుల్లో ఆకాశంలో ఒక్క మబ్బు కూడా లేదు."],
+    [152.76, 155.48, "నిన్న రాత్రి పిండారబోసినట్టు వెన్నెల!"],
+    [155.9, 163.18, "రాయలు నవ్వుతూ అన్నారు: \"పాపం, పిల్లవాడు కల కన్నాడు. తాతాచార్యా, మీ ముక్కు కూడా కల కన్నట్టుంది!\""],
+    [163.88, 165.8, "తాతాచార్యుల ముఖం ఎర్రబడింది."],
+    [166.8, 179.48, "ఆ సాయంత్రం రామకృష్ణ ఒంటరిగా రాయల దగ్గరికి వెళ్లి చేతులు జోడించాడు: \"మహారాజా, వంకాయలు కోసింది నేనే. వాన కూడా నేనే కురిపించాను, ఒక బిందెడు నీళ్లతో! నన్ను క్షమించండి.\""],
+    [179.93, 190.4, "రాయలు కడుపుబ్బా నవ్వారు: \"నీ తెలివికి సాటి లేదు రామకృష్ణా! కానీ ఇంకెప్పుడూ దొంగతనంగా తీసుకోకు. అడిగితే నేనే ఇస్తాను.\""],
+    [190.88, 195.74, "ఆ రాత్రి రాజభవనం నుంచి కమలకు ఒక బుట్టెడు ఊదారంగు వంకాయలు వచ్చాయి."],
+    [196.27, 199.16, "అడిగితే దొరికేదాన్ని, దొంగతనంగా తీసుకోకూడదు."]
+  ]
+}

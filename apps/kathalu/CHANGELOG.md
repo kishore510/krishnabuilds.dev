@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.37.0 (2026-12-21): Set B, Tathacharya's Tricks (Tenali 5, 6 and 7)
+
+- The second story set: three linked Tenali Ramakrishna tales over the nine days of Dasara at Krishnadevaraya's court, while the royal priest Tathacharya plays one trick after another to shame Ramakrishna and is caught out on Vijayadashami. Each is its own page on the site and stands alone; YouTube gets one video of the three, తాతాచార్యుల ఎత్తులు · Tathacharya's Tricks, with narrated bridges, chapters and a hook (Ramakrishna asking the pandit about the book).
+- Raajatota Vankaayalu (The Brinjals from the Royal Garden), the first days of Dasara: Kamala longs for the King's forbidden purple brinjals, Ramakrishna picks four by moonlight with their son Bhaskara, then "makes it rain" on the sleeping boy with a pot of water; called as a witness, the boy remembers a downpour on a cloudless night. Ramakrishna owns up, and the moral is to ask rather than take in secret. Seven scenes, about 3¼ minutes.
+- Sagam Bommalu (The Painter's Half-Portraits), the fifth day: Tathacharya brings the painter Chitrasena, who paints every face side-on and says the other half must be imagined; Ramakrishna paints a wall of tails, ears, a hand, a leg and half a cartwheel. Six scenes, about 2¾ minutes.
+- Tilakashta Mahisha Bandhanam (The Boasting Pandit), the ninth day and Vijayadashami: Tathacharya invites the pandit Vidyadhara from Kashi, who claims to have read every book; Ramakrishna asks him about one by that name, the pandit flees by night, and the silk-wrapped bundle turns out to be sesame sticks tied with a buffalo rope. Tathacharya owns up and Ramakrishna gives him jammi leaves. Six scenes, about 2½ minutes.
+- Achernar narrates all three, with the kept voices for Ramakrishna, the King, Tathacharya and Kamala, and new ones for Bhaskara, Chitrasena and Vidyadhara. The Dasara court picture is painted once and opens all three. Staged with lamp flames and glow, moving leaves and garlands, cloth curtains, water poured in the moonlight, dusk light, and the camera on the key lines.
+
 ## 0.36.0 (2026-12-21): made for search
 
 - YouTube titles now lead with the Telugu title and what people search for: `అబద్ధాల కొంగ | పంచతంత్ర కథలు | The Crane's Sweet Lies | Panchatantra Stories in Telugu`, with matching search words in the description, tags and hashtags, for Panchatantra, Tenali and village tales.
