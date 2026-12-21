@@ -8,9 +8,15 @@
   },
   "voice": "Achernar",
   "stories": [
-    { "id": "thota-vankaayalu" },
-    { "id": "sagam-bommalu" },
-    { "id": "tilakashtam" }
+    {
+      "id": "thota-vankaayalu"
+    },
+    {
+      "id": "sagam-bommalu"
+    },
+    {
+      "id": "tilakashtam"
+    }
   ],
   "bridges": [
     {
@@ -24,5 +30,10 @@
       "img": "sagam-bommalu/s6.jpg"
     }
   ],
-  "cover": "tilakashtam/s3.jpg"
+  "cover": "tilakashtam/s3.jpg",
+  "hook": {
+    "id": "tilakashtam",
+    "from": 45.86,
+    "to": 58.79
+  }
 }
