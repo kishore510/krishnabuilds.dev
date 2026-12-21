@@ -479,6 +479,8 @@ video. A set is `apps/kathalu/sets/<set-id>.json`:
 
 - `search` (optional, `{ "te": "సంక్రాంతి కథలు", "en": "Sankranti Stories", "tags": ["Sankranti stories", …] }`): a set's own search words, such as a festival's, added to the description's second line and put first in the tags (Set C, 2026-12-21).
 
+- `trailer` (optional, in place of a `hook`; Set C, 2026-12-21, the owner's call: a single cut-out moment read as a bad join): `{ "clips": [{ "id", "from", "to" }, …], "te", "en", "panels": [{ "img", "x" }, ×3] }`. Two to four quick lines from the stories (1 to 6 s each, seconds of each story's own narration), each in its own voice over its own moving picture, under a corner tag "నేటి కథల్లో · In today's episode"; then the three stories side by side as tall panels (`x`: the percent across the picture to centre each on), their Telugu titles under them and the channel's badge over them, with the veena and a short narrated line (`te`, read by the owner like a bridge; about 2p; keep it to one short sentence, so the panels last about 4½ s). After it, a set's opening card lists its stories (6½ s).
+
 **Collections** (`"collection": true`, 2026-12-21): 2 to 12 stories already
 on the site, joined as one long video for search and for families watching
 on a TV (long compilations lead YouTube's results for "panchatantra telugu
