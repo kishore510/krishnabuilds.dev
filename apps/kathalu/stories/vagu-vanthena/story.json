@@ -1,0 +1,180 @@
+{
+  "id": "vagu-vanthena",
+  "title": "వాగు మీద వంతెన",
+  "titleEn": "The Village That Built a Bridge",
+  "description": "In the monsoon the stream between Erramattipalle and its school floods, and Seenu and his friends can't cross. Veerayya Tata asks every house for just one thing, and Seenu wonders what a small boy can give. A Telugu village tale, with painted pictures and a voice that tells it.",
+  "place": "Erramattipalle, a red-soil village, in the monsoon",
+  "moral": "కలిసి ఉంటే కలదు సుఖం.",
+  "number": 28,
+  "published": "2026-12-21",
+  "themes": ["together", "fields"],
+  "summary": "A monsoon flood cuts the children off from school, so the whole village builds a bridge together.",
+  "cover": 5,
+  "coverEn": "right",
+  "translit": {
+    "ఎర్రమట్టిపల్లె": "Erramattipalle",
+    "సీను": "Seenu",
+    "సీనూ": "Seenu",
+    "అమ్మమ్మ": "Ammamma",
+    "వీరయ్య": "Veerayya"
+  },
+  "narration": {
+    "file": "narration.mp3",
+    "seconds": 137.56,
+    "credit": "Told in Telugu by computer-made voices (Google Gemini: “Achernar” tells the story; “Leda”, “Algenib” and “Gacrux” speak for the people in it)."
+  },
+  "scenes": [
+    {
+      "img": "s1.jpg",
+      "alt": "Seenu leads the children across the stream on stepping stones towards the little school on the far bank",
+      "t": 0,
+      "fx": "sun",
+      "cam": [1.04, 0, 0, 1.2, -6, 2],
+      "areas": [
+        {
+          "kind": "water",
+          "box": [15, 60, 70, 25]
+        },
+        {
+          "kind": "leaves",
+          "box": [0, 0, 22, 20]
+        }
+      ],
+      "te": "ఎర్రమట్టిపల్లెకి, బడికి మధ్య ఒక వాగు ఉంది. ఎండాకాలంలో అది ఒక చిన్న పాయ. పిల్లలు రాళ్ల మీద గెంతుతూ వాగు దాటి బడికి వెళ్లేవారు. సీను అందరికంటే ముందు గెంతేవాడు. అంతలో వానాకాలం వచ్చింది. ఆ ఏడాది వానలు దండిగా పడ్డాయి.",
+      "en": "Between Erramattipalle and its school there was a stream. In summer it was just a little trickle. The children would hop across it on the stones, on their way to school. Seenu always hopped first. Then the monsoon came. That year, the rains were plenty."
+    },
+    {
+      "img": "s2.jpg",
+      "alt": "In the rain, Seenu clings to Ammamma's hand as the children stare at the stream in flood",
+      "t": 21.84,
+      "fx": "rain",
+      "cam": [1.04, 0, 0, 1.12, 0, 2],
+      "cut": "black",
+      "move": [39.37, 1.3, -14, 4],
+      "areas": [
+        {
+          "kind": "water",
+          "box": [20, 20, 80, 30]
+        },
+        {
+          "kind": "leaves",
+          "box": [0, 0, 15, 25]
+        }
+      ],
+      "te": "ఒక రాత్రి, రాత్రంతా కుండపోతగా వాన కురిసింది. తెల్లారి చూస్తే, వాగు ఉప్పొంగి ఎర్రటి నీళ్లతో గర్జిస్తోంది. రాళ్లు ఒక్కటీ కనిపించట్లేదు. పిల్లలు ఒడ్డున నిలబడిపోయారు. సీను భయంతో అమ్మమ్మ చెయ్యి గట్టిగా పట్టుకున్నాడు: \"అమ్మమ్మా, ఇక బడికి ఎలా వెళ్లాలి?\"",
+      "en": "One night it poured all night long. In the morning, the stream had risen and was roaring with red water. Not one stone could be seen. The children stood stopped on the bank. Frightened, Seenu held tight to Ammamma's hand: \"Ammamma, how will we get to school now?\""
+    },
+    {
+      "img": "s3.jpg",
+      "alt": "Under the banyan tree, Veerayya Tata speaks to the worried village while Seenu sulks at the front",
+      "t": 42.75,
+      "fx": "clouds",
+      "cam": [1.04, 0, 0, 1.06, 0, 0],
+      "cut": "black",
+      "move": [60.23, 1.26, -5, 10],
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [15, 0, 70, 15]
+        }
+      ],
+      "te": "ఒక రోజు గడిచింది, రెండు రోజులు, వారం. వాగు తగ్గలేదు. సీనుకి కోపం వచ్చింది. ఒడ్డున ఒక రాయిని తన్ని అరిచాడు: \"ఈ వాగు చెడ్డది!\" ఆ సాయంత్రం వీరయ్య తాత మర్రిచెట్టు కింద ఊరందర్నీ పిలిచాడు: \"వాగుని తిట్టి లాభం లేదు. వంతెన కడదాం. సిమెంటుకి డబ్బు లేదు. కానీ ప్రతి ఇంటివాళ్లూ ఒక్కొక్కటి ఇవ్వండి. అదే చాలు.\"",
+      "en": "A day went by, then two, then a week. The stream didn't go down. Seenu got angry. He kicked a stone on the bank and shouted: \"This stream is bad!\" That evening, Veerayya Tata called the whole village under the banyan tree: \"There's no use cursing the stream. Let's build a bridge. We have no money for cement. But let every house give one thing each. That will do.\""
+    },
+    {
+      "img": "s4.jpg",
+      "alt": "On the bank, villagers bring bamboo, planks, rope and food, while Ammamma holds Seenu's empty hands",
+      "t": 71.3,
+      "fx": "clouds",
+      "cam": [1.04, 0, 0, 1.06, 0, 0],
+      "move": [91.97, 1.25, -4, -6],
+      "areas": [
+        {
+          "kind": "water",
+          "box": [30, 28, 70, 12]
+        }
+      ],
+      "te": "మర్నాడు ఊరంతా వాగు ఒడ్డుకి వచ్చింది. ఒకరు వెదురు బొంగులు తెచ్చారు. ఒకరు పాత బండి చెక్కలు. ఒకరు తాళ్లు. ఆడవాళ్లు అందరికీ వేడి వేడి అన్నం వండుకొచ్చారు. సీను దగ్గర ఏమీ లేదు. దిగులుగా అమ్మమ్మని అడిగాడు: \"నేనేం ఇవ్వాలి?\" అమ్మమ్మ అతని చేతులు పట్టుకుంది: \"ఈ రెండు చేతులు ఇవ్వు, చాలు!\"",
+      "en": "The next day the whole village came to the bank. One brought bamboo poles. One brought old cart planks. One brought rope. The women cooked hot rice for everyone and brought it. Seenu had nothing. Sadly, he asked Ammamma: \"What should I give?\" Ammamma took his hands: \"Give these two hands. That's enough!\""
+    },
+    {
+      "img": "s5.jpg",
+      "alt": "The whole village builds a bamboo bridge over the stream as Veerayya Tata teaches Seenu to tie a knot",
+      "t": 94.96,
+      "fx": "sun",
+      "cam": [1.04, 0, 0, 1.2, -4, 2],
+      "areas": [
+        {
+          "kind": "water",
+          "box": [55, 40, 45, 30]
+        },
+        {
+          "kind": "leaves",
+          "box": [10, 0, 40, 15]
+        }
+      ],
+      "te": "మూడు రోజులు ఊరంతా కలిసి పని చేసింది. పెద్దవాళ్లు వెదుర్లు పాతారు. చెక్కలు పరిచారు. పిల్లలు తాళ్లు అందించారు. సీను వీరయ్య తాత దగ్గర గట్టి ముడి వేయడం నేర్చుకున్నాడు. పని చేస్తూ అందరూ పాటలు పాడారు. ఎవరికీ అలుపు తెలియలేదు.",
+      "en": "For three days the whole village worked together. The grown-ups planted the bamboo poles. They laid the planks. The children passed the ropes along. Seenu learned from Veerayya Tata how to tie a strong knot. Everyone sang as they worked. No one felt tired."
+    },
+    {
+      "img": "s6.jpg",
+      "alt": "Seenu stops in the middle of the new bamboo bridge and smiles as the children cross to school and the village cheers",
+      "t": 113.97,
+      "fx": "sun",
+      "cam": [1.04, 0, 0, 1.16, 0, -4],
+      "cut": "black",
+      "areas": [
+        {
+          "kind": "water",
+          "box": [55, 80, 45, 20]
+        },
+        {
+          "kind": "leaves",
+          "box": [85, 10, 15, 20]
+        }
+      ],
+      "te": "నాలుగో రోజు ఉదయం, వాగు మీద ఒక వెదురు వంతెన నిలబడింది. పిల్లలు పలకలు పట్టుకుని, వరుసగా వంతెన దాటి బడికి వెళ్లారు. ఊరంతా చప్పట్లు కొట్టింది. సీను వంతెన మధ్యలో ఆగి కిందకి చూశాడు. వాగు ఇంకా గర్జిస్తోంది, కానీ ఇప్పుడు భయం లేదు. \"ఒక్కళ్లం ఏమీ చేయలేం. అందరం కలిస్తే వంతెనే కట్టేస్తాం!\" కలిసి ఉంటే కలదు సుఖం.",
+      "en": "On the fourth morning, a bamboo bridge stood across the stream. Holding their slates, the children crossed it in a line to school. The whole village clapped. Seenu stopped in the middle of the bridge and looked down. The stream still roared, but now there was no fear. \"Alone, we can't do a thing. All together, we can build a bridge!\" Together there is happiness."
+    }
+  ],
+  "cues": [
+    [0, 3.59, "ఎర్రమట్టిపల్లెకి, బడికి మధ్య ఒక వాగు ఉంది."],
+    [4.53, 7.32, "ఎండాకాలంలో అది ఒక చిన్న పాయ."],
+    [8.3, 11.99, "పిల్లలు రాళ్ల మీద గెంతుతూ వాగు దాటి బడికి వెళ్లేవారు."],
+    [12.83, 14.87, "సీను అందరికంటే ముందు గెంతేవాడు."],
+    [15.69, 17.85, "అంతలో వానాకాలం వచ్చింది."],
+    [18.68, 20.84, "ఆ ఏడాది వానలు దండిగా పడ్డాయి."],
+    [21.84, 25.21, "ఒక రాత్రి, రాత్రంతా కుండపోతగా వాన కురిసింది."],
+    [25.64, 30.17, "తెల్లారి చూస్తే, వాగు ఉప్పొంగి ఎర్రటి నీళ్లతో గర్జిస్తోంది."],
+    [30.61, 32.5, "రాళ్లు ఒక్కటీ కనిపించట్లేదు."],
+    [33.38, 34.93, "పిల్లలు ఒడ్డున నిలబడిపోయారు."],
+    [35.57, 41.75, "సీను భయంతో అమ్మమ్మ చెయ్యి గట్టిగా పట్టుకున్నాడు: \"అమ్మమ్మా, ఇక బడికి ఎలా వెళ్లాలి?\""],
+    [42.75, 45.96, "ఒక రోజు గడిచింది, రెండు రోజులు, వారం."],
+    [46.39, 47.47, "వాగు తగ్గలేదు."],
+    [47.94, 49.52, "సీనుకి కోపం వచ్చింది."],
+    [50.05, 54.2, "ఒడ్డున ఒక రాయిని తన్ని అరిచాడు: \"ఈ వాగు చెడ్డది!\""],
+    [54.91, 70.12, "ఆ సాయంత్రం వీరయ్య తాత మర్రిచెట్టు కింద ఊరందర్నీ పిలిచాడు: \"వాగుని తిట్టి లాభం లేదు. వంతెన కడదాం. సిమెంటుకి డబ్బు లేదు. కానీ ప్రతి ఇంటివాళ్లూ ఒక్కొక్కటి ఇవ్వండి. అదే చాలు.\""],
+    [71.3, 73.75, "మర్నాడు ఊరంతా వాగు ఒడ్డుకి వచ్చింది."],
+    [74.39, 75.85, "ఒకరు వెదురు బొంగులు తెచ్చారు."],
+    [76.22, 77.75, "ఒకరు పాత బండి చెక్కలు."],
+    [78.1, 78.92, "ఒకరు తాళ్లు."],
+    [79.58, 82.51, "ఆడవాళ్లు అందరికీ వేడి వేడి అన్నం వండుకొచ్చారు."],
+    [83.06, 84.6, "సీను దగ్గర ఏమీ లేదు."],
+    [84.99, 88.94, "దిగులుగా అమ్మమ్మని అడిగాడు: \"నేనేం ఇవ్వాలి?\""],
+    [89.51, 93.95, "అమ్మమ్మ అతని చేతులు పట్టుకుంది: \"ఈ రెండు చేతులు ఇవ్వు, చాలు!\""],
+    [94.96, 97.81, "మూడు రోజులు ఊరంతా కలిసి పని చేసింది."],
+    [98.26, 99.94, "పెద్దవాళ్లు వెదుర్లు పాతారు."],
+    [100.32, 101.58, "చెక్కలు పరిచారు."],
+    [101.58, 103.57, "పిల్లలు తాళ్లు అందించారు."],
+    [104, 107.87, "సీను వీరయ్య తాత దగ్గర గట్టి ముడి వేయడం నేర్చుకున్నాడు."],
+    [108.55, 110.75, "పని చేస్తూ అందరూ పాటలు పాడారు."],
+    [111.21, 112.97, "ఎవరికీ అలుపు తెలియలేదు."],
+    [113.97, 117.61, "నాలుగో రోజు ఉదయం, వాగు మీద ఒక వెదురు వంతెన నిలబడింది."],
+    [117.96, 121.72, "పిల్లలు పలకలు పట్టుకుని, వరుసగా వంతెన దాటి బడికి వెళ్లారు."],
+    [122.2, 123.54, "ఊరంతా చప్పట్లు కొట్టింది."],
+    [124.14, 126.42, "సీను వంతెన మధ్యలో ఆగి కిందకి చూశాడు."],
+    [126.96, 130, "వాగు ఇంకా గర్జిస్తోంది, కానీ ఇప్పుడు భయం లేదు."],
+    [130.65, 135.31, "\"ఒక్కళ్లం ఏమీ చేయలేం. అందరం కలిస్తే వంతెనే కట్టేస్తాం!\""],
+    [135.9, 137.56, "కలిసి ఉంటే కలదు సుఖం."]
+  ]
+}
