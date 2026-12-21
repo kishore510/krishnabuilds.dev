@@ -142,6 +142,16 @@ About £4.65 for the nine stories, or £5.50 to £6 with repaints. At 30:
 14 village tales, 9 Panchatantra (from four of its five books) and 7
 Tenali stories. The festivals shelf goes from none to five.
 
+## Collections (no new stories)
+
+Long videos of stories already made, for search and for families watching
+on a TV (`collection: true` in `apps/kathalu/sets/`; see "Story sets" in
+`docs/kathalu/making-a-story.md`). Spoken bridges only, about 2p each.
+
+| Collection | Stories | Cost | YouTube |
+|---|---|---|---|
+| పంచతంత్ర నీతి కథలు · Panchatantra Moral Stories (20 min) | Panchatantra 1–5 (not Set A's three) | about 8p, 4 bridges | https://youtu.be/TBBvIBiWrWw (private) |
+
 ## Village tales: what to vary
 
 The owner wants the variety of the old story magazines, not only village
