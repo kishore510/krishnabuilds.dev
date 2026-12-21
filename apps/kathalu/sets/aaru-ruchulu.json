@@ -1,0 +1,52 @@
+{
+  "id": "aaru-ruchulu",
+  "title": "అమ్మమ్మ చెప్పిన ఆరు రుచులు",
+  "titleEn": "Ammamma's Six Tastes of Life",
+  "about": {
+    "te": "ఉగాది నాడు అమ్మమ్మ సీనుకి చెప్పింది: ఉగాది పచ్చడిలోని ఆరు రుచులు, ఏడాదిలో వచ్చే ఆరు రకాల రోజులు అని. వానాకాలం వరద, ఊరంతా కలిసి కట్టిన వంతెన, కోతల కాలంలో చింతచెట్టు కింద బావ దుకాణం. ఎర్రమట్టిపల్లెలో ఒక ఏడాదిలో సీను ఆరు రుచులూ ఎలా చూశాడో వినండి.",
+    "en": "At Ugadi, Ammamma tells Seenu that the six tastes of Ugadi pachadi are the six kinds of days a year brings. A monsoon flood, a bridge the whole village builds, and his cousin's shop under the tamarind tree at harvest. Hear how Seenu meets all six tastes in one year in Erramattipalle."
+  },
+  "voice": "Achernar",
+  "stories": [
+    {
+      "id": "ugadi-pachadi"
+    },
+    {
+      "id": "vagu-vanthena"
+    },
+    {
+      "id": "chintha-kinda-kottu"
+    }
+  ],
+  "bridges": [
+    {
+      "te": "ఉగాది నాడు సీను తీపి రుచి చూశాడు. కానీ వానాకాలం వచ్చేసరికి, ఏడాది అతనికి ఇంకో మూడు రుచులు ఒకేసారి తినిపించింది.",
+      "en": "At Ugadi, Seenu tasted the sweet. But when the monsoon came, the year fed him three more tastes all at once.",
+      "img": "ugadi-pachadi/s6.jpg"
+    },
+    {
+      "te": "వరద తగ్గింది, వంతెన నిలబడింది. ఇక సీను లెక్కలో మిగిలినవి రెండే రుచులు. అవి కోతల కాలంలో, ఊరి చివర ఒక చింతచెట్టు కింద ఎదురుచూస్తున్నాయి.",
+      "en": "The flood went down, and the bridge stood. Only two tastes were left in Seenu's count. They were waiting at harvest time, under a tamarind tree at the edge of the village.",
+      "img": "vagu-vanthena/s6.jpg"
+    }
+  ],
+  "cover": "ugadi-pachadi/s3.jpg",
+  "coverEn": "none",
+  "coverBadge": "left",
+  "hook": {
+    "id": "chintha-kinda-kottu",
+    "from": 87.09,
+    "to": 98.93
+  },
+  "search": {
+    "te": "సంక్రాంతి కథలు",
+    "en": "Sankranti Stories",
+    "tags": [
+      "Sankranti stories",
+      "Sankranti stories in Telugu",
+      "సంక్రాంతి కథలు",
+      "Ugadi stories",
+      "ఉగాది కథలు"
+    ]
+  }
+}

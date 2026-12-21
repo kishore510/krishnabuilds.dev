@@ -119,9 +119,9 @@ are kept; the village square and the stream are painted once.
 
 | # | Story | Themes | Length · new scenes | New sheets | Est. |
 |---|---|---|---|---|---|
-| 27 | **Ugadi pachadi**: Ammamma teaches Seenu the six tastes of life through one festival dish | festivals, kind | 3 min · 6 | 2: Ammamma, Seenu; keep both | £0.55 |
-| 28 | **The village that built a bridge**: monsoon floods cut off the school, and everyone gives one thing | together, fields | 3 min · 7 | 0 | £0.45 |
-| 29 | **The barber's apprentice**: Seenu's cousin Ramu starts his own shop under a tamarind tree | clever, kind | 3 min · 6 | 1: Ramu | £0.45 |
+| 27 | **Ugadi pachadi**: Ammamma teaches Seenu the six tastes of life through one festival dish. Made: ఉగాది పచ్చడి, `ugadi-pachadi` | festivals, kind | 3 min · 6 | 2: Ammamma, Seenu; keep both | £0.55 |
+| 28 | **The village that built a bridge**: monsoon floods cut off the school, and everyone gives one thing. Made: వాగు మీద వంతెన, `vagu-vanthena` | together, fields | 3 min · 7 | 0 | £0.45 |
+| 29 | **The barber's apprentice**: Seenu's cousin Ramu starts his own shop under a tamarind tree. Made: చింతచెట్టు కింద దుకాణం, `chintha-kinda-kottu` | clever, kind | 3 min · 6 | 1: Ramu | £0.45 |
 
 Set C: about **£1.45**. Video: "ఎర్రమట్టిపల్లెలో ఒక ఏడాది | A Year in
 Erramattipalle", ~9 min.
@@ -136,7 +136,7 @@ Erramattipalle", ~9 min.
 |---|---|---|---|---|
 | A: One day at the ashram (on YouTube: Friends, Wits or Learning?) | 21, 22, 23 | £1.80 (made for about £2.30) | #328 | https://youtu.be/uyXiX0y6dNU (private) |
 | B: One Dasara at Vijayanagara (on YouTube: Tathacharya's Tricks) | 24, 25, 26 | £1.40 (made for about £1.70) | #332 | https://youtu.be/t7xPCDcZEDM (private) |
-| C: A year in Erramattipalle | 27, 28, 29 | £1.45 | | |
+| C: A year in Erramattipalle (on YouTube: Ammamma's Six Tastes of Life) | 27, 28, 29 | £1.45 (made for about £1.98, incl. 57p of beats and depth) | #333 | https://youtu.be/dNkAxnKO9kU (private) |
 
 About £4.65 for the nine stories, or £5.50 to £6 with repaints. At 30:
 14 village tales, 9 Panchatantra (from four of its five books) and 7

@@ -224,7 +224,7 @@ export function setMetadata(set, stories, chapters, opts = {}) {
   const credits = setCredits(stories.map((s) => s.narration.credit));
   const description = clean(
     [
-      `${set.title} · ${set.titleEn}\n${count} ${kind.te} | ${count} ${kind.en} | నీతి కథలు | Telugu Moral Stories`,
+      `${set.title} · ${set.titleEn}\n${count} ${kind.te} | ${count} ${kind.en} | ${set.search ? `${set.search.te} | ${set.search.en} | ` : ""}నీతి కథలు | Telugu Moral Stories`,
       `${set.about.te}\n${set.about.en}`,
       `కథలు · Chapters\n${chapters.map((c) => c.line).join("\n")}`,
       ...stories.map((s) => {
@@ -240,6 +240,7 @@ export function setMetadata(set, stories, chapters, opts = {}) {
   );
   const themes = [...new Set(stories.flatMap((s) => s.themes))].map((t) => THEMES.find((x) => x.id === t)?.titleEn).filter(Boolean);
   const wanted = [
+    ...(set.search?.tags ?? []),
     ...kind.tags,
     "Telugu stories",
     "Telugu kathalu",

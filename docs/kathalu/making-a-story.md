@@ -189,7 +189,7 @@ and run `pnpm story stage <id>`: the recording and the timing stay.
   its look into `apps/kathalu/characters/`. A later draft names them under
   Characters with no look, and gets the same sheet. Kept so far: Veerayya Tata and the three children of
   Erramattipalle (Chillu Kunda), and for the Panchatantra Vishnusharma, the
-  three princes, and the crows Sthirajivi and Meghavarna (Paamu Veepu), and the owl Arimardana (Kaaki Gudlagooba); for the Tenali stories Tenali, King Krishnadevaraya and the royal priest Tathacharya (Rayala Sabhalo Ramakrishna); and the village children Chinni and Bujji (Sankranti Gaalipataalu); and for the Panchatantra the lion Bhasuraka and the silver-grey hare (Simham, Kundelu); and for the Tenali stories his wife Kamala and the pair of thieves (Totaku Neellu Posina Dongalu), and his ginger tabby cat (Paalu Taagani Pilli); and the boatman Rangayya and his daughter Kanakam (Revu Deyyam); and for the Panchatantra the dove king Chitragriva and Hiranyaka the mouse (Egirina Vala).
+  three princes, and the crows Sthirajivi and Meghavarna (Paamu Veepu), and the owl Arimardana (Kaaki Gudlagooba); for the Tenali stories Tenali, King Krishnadevaraya and the royal priest Tathacharya (Rayala Sabhalo Ramakrishna); and the village children Chinni and Bujji (Sankranti Gaalipataalu); and for the Panchatantra the lion Bhasuraka and the silver-grey hare (Simham, Kundelu); and for the Tenali stories his wife Kamala and the pair of thieves (Totaku Neellu Posina Dongalu), and his ginger tabby cat (Paalu Taagani Pilli); and the boatman Rangayya and his daughter Kanakam (Revu Deyyam); and for the Panchatantra the dove king Chitragriva and Hiranyaka the mouse (Egirina Vala); and Ammamma and her grandson Seenu of Erramattipalle (Ugadi Pachadi).
 
 ### The Panchatantra series
 
@@ -476,6 +476,8 @@ video. A set is `apps/kathalu/sets/<set-id>.json`:
   cues). Viewers decide in the first seconds (the channel's retention fell
   most in its first 20, 2026-12-21), so pick a funny or tense line that
   stops before its payoff, from whole cues, never the ending.
+
+- `search` (optional, `{ "te": "సంక్రాంతి కథలు", "en": "Sankranti Stories", "tags": ["Sankranti stories", …] }`): a set's own search words, such as a festival's, added to the description's second line and put first in the tags (Set C, 2026-12-21).
 
 **Collections** (`"collection": true`, 2026-12-21): 2 to 12 stories already
 on the site, joined as one long video for search and for families watching

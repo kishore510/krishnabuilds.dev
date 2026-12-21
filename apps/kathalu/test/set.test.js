@@ -143,6 +143,14 @@ describe("the set on YouTube", () => {
     expect(meta.snippet.tags).toContain("Tenali Ramakrishna tales");
   });
 
+  it("puts a set's own search words in the description and first in the tags", () => {
+    const search = { te: "సంక్రాంతి కథలు", en: "Sankranti Stories", tags: ["Sankranti stories", "సంక్రాంతి కథలు"] };
+    const m = setMetadata({ ...proof, search }, [...stories.values()], chapters(parts, stories));
+    expect(m.snippet.description.split("\n")[1]).toContain("సంక్రాంతి కథలు | Sankranti Stories");
+    expect(m.snippet.tags.slice(0, 2)).toEqual(search.tags);
+    expect(tagsLength(m.snippet.tags)).toBeLessThanOrEqual(500);
+  });
+
   it("is in Telugu as well as English", () => {
     const d = meta.snippet.description;
     expect(d.startsWith(proof.title)).toBe(true);
