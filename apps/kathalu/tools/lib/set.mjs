@@ -43,9 +43,32 @@ import { buildSrt, camExpr, END_SCREEN, FPS, INTRO } from "./video.mjs";
  *   cover: string,
  *   coverBadge?: "left",
  *   search?: { te: string, en: string, tags: string[] },
+ *   trailer?: Trailer,
  *   coverEn?: number | "right" | "left" | "bottom-left" | "none",
  * }} StorySet
  */
+
+/**
+ * A trailer (the owner's call, Set C, 2026-12-21: a single cut-out moment
+ * didn't read as a hook): two to four quick lines from the stories, each in
+ * its own voice over its own moving picture, then the stories side by side as
+ * panels while the narrator says what the video holds. In place of a hook.
+ * `from` and `to` are seconds in a story's own narration; a panel is a
+ * picture, `x` the percent across it to centre the panel on.
+ * @typedef {{
+ *   clips: { id: string, from: number, to: number }[],
+ *   te: string,
+ *   en: string,
+ *   panels: { img: string, x: number }[],
+ * }} Trailer
+ */
+export const TRAILER = { clip: { min: 1, max: 6 }, fade: 0.15, lead: 0.5, tail: 1.2, gap: 18, stagger: 0.35 };
+
+/** The trailer's length: its clips, then the panels for the narrator's line. @param {Trailer} tr @param {number} speech the line's recording, in seconds */
+export const trailerSeconds = (tr, speech) => {
+  const frames = (/** @type {number} */ s) => Math.round(s * FPS) / FPS;
+  return frames(tr.clips.reduce((a, c) => a + frames(c.to - c.from), 0) + frames(TRAILER.lead + speech + TRAILER.tail));
+};
 
 /** The narrator of the bridges, unless the set names another: the one the recent stories use. */
 export const SET_VOICE = "Achernar";
@@ -122,6 +145,21 @@ export function setProblems(set, stories, exists) {
   }
   if (set.open !== undefined && !picture(set.open, exists)) out.push(`open: no picture at stories/${set.open}`);
   if (!picture(set.cover, exists)) out.push(`cover: no picture at stories/${set.cover}`);
+  if (set.trailer !== undefined) {
+    const tr = set.trailer;
+    if (set.hook) out.push("trailer: in place of a hook, not as well");
+    if (!tr.te?.trim() || !tr.en?.trim() || tr.te.length > 300) out.push("trailer: te and en, the narrator's line, one or two sentences");
+    if (!Array.isArray(tr.clips) || tr.clips.length < 2 || tr.clips.length > 4) out.push("trailer: clips, two to four");
+    for (const [i, c] of (tr.clips ?? []).entries()) {
+      const story = stories.get(c?.id);
+      if (!ids.includes(c?.id) || !story) out.push(`trailer.clips[${i}]: id is one of the set's stories`);
+      else if (!(c.from >= 0 && c.to <= story.narration.seconds && c.to - c.from >= TRAILER.clip.min && c.to - c.from <= TRAILER.clip.max))
+        out.push(`trailer.clips[${i}]: from and to are seconds in ${c.id}'s own narration, ${TRAILER.clip.min} to ${TRAILER.clip.max} s apart`);
+    }
+    if (!Array.isArray(tr.panels) || tr.panels.length !== 3) out.push("trailer: panels, three");
+    for (const [i, pn] of (tr.panels ?? []).entries())
+      if (!picture(pn?.img, exists) || !(pn.x >= 0 && pn.x <= 100)) out.push(`trailer.panels[${i}]: img is <story>/<picture> and x a percent across it`);
+  }
   if (set.coverBadge !== undefined && set.coverBadge !== "left") out.push("coverBadge: left, or leave it out for the bottom right");
   if (set.search !== undefined && (!set.search.te?.trim() || !set.search.en?.trim() || !Array.isArray(set.search.tags) || !set.search.tags.length))
     out.push("search: { te, en, tags }: extra search words for the description's second line and the tags, such as a festival's");
@@ -172,6 +210,7 @@ export function storyRange(story, s) {
  * @typedef {{ kind: "open", at: number, seconds: number }
  *   | { kind: "story" | "hook", at: number, seconds: number, id: string, start: number, end: number, lead: number }
  *   | { kind: "bridge", at: number, seconds: number, n: number, speech: number }
+ *   | { kind: "trailer", at: number, seconds: number, speech: number }
  *   | { kind: "end", at: number, seconds: number }} Part
  */
 
@@ -179,9 +218,10 @@ export function storyRange(story, s) {
  * The set's timeline: every part in order, with where it starts in the
  * joined video. Times are rounded to frames so the joins don't drift.
  * @param {StorySet} set @param {Map<string, Story>} stories @param {number[]} speech each bridge's recording, in seconds
+ * @param {number} [trailerSpeech] the trailer's line, in seconds, when the set has a trailer
  * @returns {Part[]}
  */
-export function setParts(set, stories, speech) {
+export function setParts(set, stories, speech, trailerSpeech = 0) {
   const frames = (/** @type {number} */ s) => Math.round(s * FPS) / FPS;
   /** @type {Part[]} */
   const parts = [];
@@ -195,6 +235,10 @@ export function setParts(set, stories, speech) {
   if (set.hook) {
     const h = set.hook;
     add({ kind: "hook", at, id: h.id, start: h.from + lead, end: h.to + lead, lead, seconds: frames(h.to - h.from) });
+  }
+  if (set.trailer) {
+    if (!(trailerSpeech > 0)) throw new Error("The trailer's line has no recording yet");
+    add({ kind: "trailer", at, speech: trailerSpeech, seconds: trailerSeconds(set.trailer, trailerSpeech) });
   }
   add({ kind: "open", at, seconds: openSeconds(set) });
   set.stories.forEach((s, i) => {
@@ -270,6 +314,12 @@ export function setSrt(parts, set, stories, latin) {
         cues.push([r2(p.at + a - p.start), r2(p.at + Math.min(b, p.end) - p.start), c[2]]);
         lat.push(l(c[2]));
       }
+    }
+    if (p.kind === "trailer" && set.trailer) {
+      const tr = set.trailer;
+      const at = p.at + p.seconds - TRAILER.tail - p.speech;
+      cues.push([r2(at), r2(at + p.speech), tr.te]);
+      lat.push(latin(/** @type {Story} */ (stories.get(set.stories[0].id)))(tr.te));
     }
     if (p.kind === "bridge") {
       const b = set.bridges[p.n - 1];
@@ -360,6 +410,81 @@ export function hookAss(story, seconds) {
   ].join("\n")}\n`;
 }
 
+/**
+ * The trailer's words over its panels: each story's Telugu title at the foot
+ * of its panel, as the panel fades in.
+ * @param {string[]} titles the three stories' Telugu titles
+ */
+export function panelsAss(titles) {
+  const w = (1920 - TRAILER.gap * 4) / 3;
+  return `${[
+    "[Script Info]",
+    "ScriptType: v4.00+",
+    "PlayResX: 1920",
+    "PlayResY: 1080",
+    "WrapStyle: 0",
+    "ScaledBorderAndShadow: yes",
+    "",
+    "[V4+ Styles]",
+    "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
+    "Style: Panel,Noto Sans Telugu,50,&H00E0F6FF,&H00FFFFFF,&H001A1F5B,&H64000000,-1,0,0,0,100,100,0,0,1,6,3,2,0,0,0,1",
+    "",
+    "[Events]",
+    "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
+    ...titles.map((te, i) => {
+      const x = Math.round(TRAILER.gap + i * (w + TRAILER.gap) + w / 2);
+      const start = (0.3 + i * TRAILER.stagger).toFixed(2);
+      return `Dialogue: 1,0:00:0${start},0:00:59.00,Panel,,0,0,0,,{\\pos(${x},1020)\\fad(400,0)}${assText(te)}`;
+    }),
+  ].join("\n")}\n`;
+}
+
+/**
+ * The trailer's panels: three pictures (inputs 0 to 2) side by side on the
+ * vermilion page, each a tall slice centred at its x%, fading in one after
+ * another with a slow push, the titles (ass), and the narrator's line
+ * (input 3) after a short lead.
+ * @param {{ x: number }[]} panels @param {number} seconds @param {string} ass @param {string} fonts
+ */
+export function panelsGraph(panels, seconds, ass, fonts) {
+  const w = Math.round((1920 - TRAILER.gap * 4) / 3);
+  const h = 1080 - TRAILER.gap * 2;
+  const frames = Math.round(seconds * FPS);
+  const lines = panels.map((pn, i) => {
+    // The picture at panel height, cut to the panel's width round its x%.
+    const sw = Math.round((h * 16) / 9);
+    const cx = Math.min(Math.max(Math.round((pn.x / 100) * sw - w / 2), 0), sw - w);
+    const z = `min(1+0.06*on/${frames},1.06)`;
+    return `[${i}:v]scale=${sw * 2}:${h * 2},crop=${w * 2}:${h * 2}:${cx * 2}:0,setsar=1,zoompan=z='${z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=${frames}:s=${w}x${h}:fps=${FPS},format=yuva420p,fade=t=in:st=${(i * TRAILER.stagger).toFixed(2)}:d=0.5:alpha=1[p${i}]`;
+  });
+  const x = (/** @type {number} */ i) => TRAILER.gap + i * (w + TRAILER.gap);
+  return [
+    ...lines,
+    `color=c=0xB8231A:s=${SIZE}:r=${FPS}:d=${seconds}[bg]`,
+    `[bg][p0]overlay=${x(0)}:${TRAILER.gap}[b0]`,
+    `[b0][p1]overlay=${x(1)}:${TRAILER.gap}[b1]`,
+    `[b1][p2]overlay=${x(2)}:${TRAILER.gap},ass='${esc(ass)}':fontsdir='${esc(fonts)}':shaping=complex,format=yuv420p,trim=duration=${seconds}[vout]`,
+    `[3:a]aresample=44100,adelay=${Math.round(TRAILER.lead * 1000)}:all=1,apad,atrim=0:${seconds}[aout]`,
+  ].join(";\n");
+}
+
+/**
+ * The trailer joined: its clips (inputs 0 to n-1) and its panels (input n),
+ * each with a quick fade, one after another.
+ * @param {number[]} seconds each piece's length, the panels last
+ */
+export function trailerGraph(seconds) {
+  const FMT = "aformat=sample_rates=44100:channel_layouts=stereo";
+  const f = TRAILER.fade;
+  const lines = seconds.map((d, i) =>
+    [
+      `[${i}:v]scale=${SIZE.replace("x", ":")},setsar=1,fps=${FPS},format=yuv420p,trim=duration=${d},setpts=PTS-STARTPTS,fade=t=in:st=0:d=${f},fade=t=out:st=${(d - f).toFixed(3)}:d=${f}[v${i}]`,
+      `[${i}:a]aresample=44100,${FMT},apad,atrim=0:${d},asetpts=PTS-STARTPTS,afade=t=in:st=0:d=${f},afade=t=out:st=${(d - f).toFixed(3)}:d=${f}[a${i}]`,
+    ].join(";\n"),
+  );
+  return [...lines, `${seconds.map((_, i) => `[v${i}][a${i}]`).join("")}concat=n=${seconds.length}:v=1:a=1[vout][aout]`].join(";\n");
+}
+
 /** A path safe inside an ffmpeg filter option. @param {string} p */
 const esc = (p) => p.replace(/[\\':]/g, (c) => `\\${c}`);
 
@@ -417,7 +542,7 @@ export function joinGraph(parts) {
 /** What the owner read of a set: the bridges' Telugu and who reads them. @param {StorySet} set */
 export const bridgesHash = (set) =>
   createHash("sha256")
-    .update(JSON.stringify([set.voice ?? SET_VOICE, set.bridges.map((b) => b.te)]))
+    .update(JSON.stringify([set.voice ?? SET_VOICE, set.bridges.map((b) => b.te), ...(set.trailer ? [set.trailer.te] : [])]))
     .digest("hex")
     .slice(0, 16);
 
