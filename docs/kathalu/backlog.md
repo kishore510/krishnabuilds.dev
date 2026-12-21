@@ -1,4 +1,4 @@
-# Kathalu: the story backlog, to 30 stories
+# Kathalu: the story backlog
 
 The owner's plan (2026-12-17): grow Kathalu from 9 stories to **30**. That's
 a month of bedtimes without a repeat, enough for the "All stories" page
@@ -126,21 +126,242 @@ are kept; the village square and the stream are painted once.
 Set C: about **£1.45**. Video: "ఎర్రమట్టిపల్లెలో ఒక ఏడాది | A Year in
 Erramattipalle", ~9 min.
 
-### After the sets
-
-| # | Story | Themes | Notes |
-|---|---|---|---|
-| 30 | **The donkey who sang** (Book 5): a donkey who must sing in the cucumber field at midnight | animals, clever | Opens the next Panchatantra set, with two stories added then; the jackal is reused |
-
 | Set | Stories | Est. | PR | YouTube |
 |---|---|---|---|---|
 | A: One day at the ashram (on YouTube: Friends, Wits or Learning?) | 21, 22, 23 | £1.80 (made for about £2.30) | #328 | https://youtu.be/uyXiX0y6dNU (private) |
 | B: One Dasara at Vijayanagara (on YouTube: Tathacharya's Tricks) | 24, 25, 26 | £1.40 (made for about £1.70) | #332 | https://youtu.be/t7xPCDcZEDM (private) |
 | C: A year in Erramattipalle (on YouTube: Ammamma's Six Tastes of Life) | 27, 28, 29 | £1.45 (made for about £1.98, incl. 57p of beats and depth) | #333 | https://youtu.be/dNkAxnKO9kU (private) |
+| D: Three noises | 30, 31, 32 | £2.30 | | |
+| E: The King's temper | 33, 34, 35 | £2.00 | | |
+| F: One season on the ferry | 36, 37, 38 | £2.20 | | |
+| G: Whom to believe? | 39, 40, 41 | £2.30 | | |
+| H: Guests at Vijayanagara | 42, 43, 44 | £2.15 | | |
+| I: A wedding in Erramattipalle | 45, 46, 47 | £2.10 | | |
+| J: The three brothers of Pedapalli (moral tales) | 48, 49, 50 | £2.15 | | |
+| K: Market day at Kothapeta (moral tales) | 51, 52, 53 | £2.30 | | |
 
-About £4.65 for the nine stories, or £5.50 to £6 with repaints. At 30:
-14 village tales, 9 Panchatantra (from four of its five books) and 7
-Tenali stories. The festivals shelf goes from none to five.
+Sets A to C were estimated at about £4.65 and came to about £6. Sets D
+to K, at 11 to 12 minutes each, are about £17.50 in all. At #53 there
+would be 26 village tales, 14 Panchatantra and 13 Tenali stories.
+
+## Sets D to K (#30 to #53): 11 to 12 minute videos
+
+The owner's plan (2026-12-21): carry on in sets of three, each one
+YouTube video of **11 to 12 minutes**, long enough for mid-roll ads once
+the channel is monetised (YouTube allows them from 8 minutes) and for
+watch time. Nothing is made until the owner says so: they will look at
+January's viewing data first.
+
+### Length: how to reach 11 to 12 minutes
+
+Sets B and C came out at about 10 and 9 minutes, because their stories
+were 2½ to 3¼ minutes. Set A's stories were 3¼ to 4 minutes, and it came
+to about 12. The narrator reads about **95 Telugu words a minute**, so:
+
+- **Each story: 3½ to 3¾ minutes**, about **340 to 370 words** of Telugu
+  over **9 scenes** (about 40 words a scene). Three stories come to about
+  10½ to 11¼ minutes.
+- **The rest of the video**: the hook (about 15 s), two bridges (about
+  20 s each) and the end screen (7 s) add about a minute, so the video is
+  11½ to 12¼ minutes.
+- Count each draft's words and bring it into that range before the owner
+  reads it, not after: Telugu changed after recording is paid for twice.
+- Don't pad. Make a story longer with one more turn in the plot or one
+  more exchange between the characters, not with description.
+
+### Budget
+
+A 9-scene story is about 9 new pictures (fewer where a place is reused)
+and 9 voice requests. With 2 to 4 character sheets a set and a few
+repaints, a set is about **£2.30 to £2.60**. Check the Gemini credit
+covers about **£3** before starting. Sets that reuse kept characters (E,
+F, I) are at the low end. The order can change: the moral sets (J, K)
+can go earlier if the owner wants them sooner.
+
+Every set's title is offered to the owner up front as a choice of two or
+three, drawn from its thread and its cover, not from its frame (the
+owner's catch on Sets A and B). The titles below are working titles.
+
+### Set D: Panchatantra, "Three noises" (#30–32)
+
+The princes laugh at a noisy crow in the ashram, and Vishnusharma tells
+three tales about noises. The thread: a noise can be harmless, can give you
+away, or can be what you really are; in the third tale the blue jackal's
+own howl unmasks him, and the princes see the noise was never the danger,
+the fool making it was. The jackal is painted once in #30 and kept for
+#31 and #32; the ashram frame is reused.
+
+| # | Story | Themes | Length · new scenes | New sheets | Est. |
+|---|---|---|---|---|---|
+| 30 | **The donkey who sang** (Book 5): a donkey and his jackal friend raid a cucumber field at night, and the donkey insists on singing | animals, clever | 3½ min · 8 | 2: donkey, jackal; keep the jackal | £0.80 |
+| 31 | **The jackal and the drum** (Book 1): a hungry jackal is terrified by a booming noise in a battlefield, and finds an empty drum | animals, clever | 3½ min · 8 | 0: the jackal kept | £0.60 |
+| 32 | **The blue jackal** (Book 1): the jackal falls in a dyer's indigo vat, rules the forest as a strange blue beast, and howls | animals, clever | 3¾ min · 9 | 1: the forest animals (one sheet) | £0.75 |
+
+Set D: about **£2.30**. Title ideas: "నక్క నీలం, గాడిద రాగం · The Blue
+Jackal and the Singing Donkey"; "శబ్దం చెప్పిన కథలు · Stories a Noise
+Told".
+
+### Set E: Tenali, "The King's temper" (#33–35)
+
+One summer at the court. The thread: Krishnadevaraya's temper. In the
+first tale Tenali saves him from being fooled; in the second he crosses
+him to save a servant; in the third he is banished for it ("never show me
+your face again") and wins his way back. Tenali, the King, Tathacharya and
+Kamala are kept; the court picture is reused.
+
+| # | Story | Themes | Length · new scenes | New sheets | Est. |
+|---|---|---|---|---|---|
+| 33 | **The red peacock**: Tathacharya brings the King a "rare red peacock" for a bag of gold, and Tenali brings a painter | clever, animals | 3½ min · 8 | 1: the peacock | £0.70 |
+| 34 | **The precious vases**: a servant breaks one of the King's four vases and is to be punished, until Tenali breaks the other three | clever, kind | 3½ min · 8 | 1: the servant | £0.70 |
+| 35 | **Don't show me your face**: banished from the King's sight, Tenali comes to court with a pot over his head | clever | 3¾ min · 8 | 0 | £0.60 |
+
+Set E: about **£2.00**. Title ideas: "రాయలవారి కోపం · The King's
+Temper"; "కుండ కింద తెనాలి · Tenali under the Pot".
+
+### Set F: Village, "One season on the ferry" (#36–38)
+
+From the wedding season to Karthika Pournami on Rangayya's Godavari
+ferry. The thread: Kanakam wants to take the big boat across alone, and
+her father keeps saying "not yet"; each crossing teaches her one thing
+(a calm head, a fair word, the river's ways), and in the third she
+ferries the doctor across at night when Rangayya is ill. Kanakam and
+Rangayya are kept from The Ghost at the Ferry; the ferry and the ghat are
+painted once and reused.
+
+| # | Story | Themes | Length · new scenes | New sheets | Est. |
+|---|---|---|---|---|---|
+| 36 | **The bridegroom's trunk**: a wedding party crosses, and a fussy uncle's trunk goes over the side | together, kind | 3½ min · 8 | 1: the wedding party | £0.70 |
+| 37 | **The mango-seller's scales**: on market day across the river, a widow selling mangoes catches a trader's crooked weights | clever, kind | 3½ min · 8 | 2: the mango-seller, the trader | £0.75 |
+| 38 | **Lamps on the river**: on Karthika Pournami, with the river full of floating lamps, Kanakam takes the boat across alone | kind, festivals | 3¾ min · 9 | 1: the doctor | £0.75 |
+
+Set F: about **£2.20**. Good for November (Karthika masam): add
+`search` words for it. Title ideas: "కనకం పడవ · Kanakam's Boat";
+"గోదావరి రేవు కథలు · Tales of the Godavari Ferry".
+
+### Set G: Panchatantra, "Whom to believe?" (#39–41)
+
+A trader visits the ashram and fools the princes with a smooth story;
+Vishnusharma tells three tales about believing. The thread: believe your
+own eyes over a crowd (the crooks), not a holy look (the cat), and your
+friends' warning over your own pride (the tortoise). The hare from The
+Lion and the Clever Hare is kept and comes back in #40.
+
+| # | Story | Themes | Length · new scenes | New sheets | Est. |
+|---|---|---|---|---|---|
+| 39 | **The Brahmin and the three crooks** (Book 3): three crooks convince a Brahmin his goat is a dog | clever | 3½ min · 8 | 2: the Brahmin, the crooks (one sheet) | £0.75 |
+| 40 | **The cat who judged** (Book 3): a partridge and the hare take their quarrel to a cat who seems very holy | animals, clever | 3½ min · 8 | 2: the partridge, the cat; hare kept | £0.75 |
+| 41 | **The talkative tortoise** (Book 1): two geese fly a tortoise to a new lake on a stick, if only he keeps his mouth shut | animals, friends | 3¾ min · 9 | 2: the tortoise, the geese | £0.80 |
+
+Set G: about **£2.30**.
+
+### Set H: Tenali, "Guests at Vijayanagara" (#42–44)
+
+Three visitors come to court in one winter, and each tests it.
+Tathacharya fails each test and Tenali saves the King's face; in the
+third, the King makes Tathacharya and Tenali answer together. The court is
+reused.
+
+| # | Story | Themes | Length · new scenes | New sheets | Est. |
+|---|---|---|---|---|---|
+| 42 | **The list of fools**: the King pays a horse-trader in advance, and Tenali puts the King at the top of his list of fools | clever | 3½ min · 8 | 1: the horse-trader | £0.70 |
+| 43 | **How many crows?**: a scholar from the north asks the court how many crows there are in the city | clever, animals | 3½ min · 8 | 1: the scholar | £0.70 |
+| 44 | **The root of the sweet**: a guest asks to see the plant sweets grow on, and Tenali shows him a sugarcane field | clever, fields | 3¾ min · 9 | 1: the guest | £0.75 |
+
+Set H: about **£2.15**.
+
+### Set I: Village, "A wedding in Erramattipalle" (#45–47)
+
+One wedding, from the match to the bride's leaving, in Ammamma and
+Seenu's village. The thread: Seenu is told he is too small to help, and in
+the third tale it is his small gift that the bride takes with her.
+Ammamma, Seenu, Veerayya Tata and the Erramattipalle children are kept;
+the village square is reused. Weddings are some of the most-searched
+Telugu topics; add `search` words (pelli, wedding).
+
+| # | Story | Themes | Length · new scenes | New sheets | Est. |
+|---|---|---|---|---|---|
+| 45 | **The matchmaker's mix-up**: two families, two horoscopes swapped, and a match that works anyway | kind, together | 3½ min · 8 | 2: the matchmaker, the bride's family (one sheet) | £0.75 |
+| 46 | **The cook who ran away**: the wedding cook vanishes the night before, and the whole village cooks for three hundred | together, festivals | 3½ min · 8 | 1: the cook | £0.70 |
+| 47 | **The bride's goodbye** (Appagintalu): the bride leaves for her new home, and Seenu gives her the only thing he has | kind, festivals | 3¾ min · 9 | 0 | £0.65 |
+
+Set I: about **£2.10**.
+
+### Village moral tales (నీతి కథలు): Sets J and K
+
+The owner asked (2026-12-21) for village tales that teach one plain
+lesson each, the way the old story books did: దురాశ (greed for more),
+అసూయ (jealousy), గర్వం (pride), and kindness, honesty and gratitude.
+"Telugu moral stories" and నీతి కథలు are among the most searched story
+words, so these sets carry `search` words for them. Each story turns on
+one trait and ends with the old story-book closing line, "ఈ కథలోని
+నీతి: …", one short sentence read as the last line of the last scene (the
+owner's choice; see "Longer sets and moral tales" in the plan). As with
+every village tale, the stories are our own.
+
+### Set J: Village, "The three brothers of Pedapalli" (#48–50)
+
+Old Narasimhulu divides his land between his three sons before he dies,
+and asks each to keep one promise. The thread: the eldest's greed and the
+middle one's jealousy each nearly ruin a brother, and in the third tale,
+in a drought year, the youngest's kindness brings all three back to one
+well. One sheet for the three brothers and their father, painted once and
+kept; the fields and the shared well painted once and reused.
+
+| # | Story | Lesson | Themes | Length · new scenes | New sheets | Est. |
+|---|---|---|---|---|---|---|
+| 48 | **One more furrow**: the eldest moves the boundary stone a little every night to plough one more furrow, until he ploughs into the canal bank and floods his own field | దురాశ దుఃఖానికి చేటు: greed brings grief | fields, clever | 3½ min · 8 | 2: the brothers and father (one sheet), the neighbour; keep the brothers | £0.80 |
+| 49 | **The loose wheel**: the middle brother, jealous of a neighbour's boy who always wins the bullock race, loosens his cart wheel the night before, then sees his own son set off in that cart | అసూయ తనకే చేటు: jealousy harms the jealous | kind, together | 3½ min · 8 | 1: the middle brother's son | £0.70 |
+| 50 | **The youngest's seed**: in a drought the youngest shares his last seed and water with everyone, the brothers too, and the village repays him at harvest | చేసిన మేలు ఊరికే పోదు: kindness comes back | kind, fields | 3¾ min · 9 | 0 | £0.65 |
+
+Set J: about **£2.15**. Title ideas: "ముగ్గురు అన్నదమ్ములు · The Three
+Brothers"; "దురాశ, అసూయ, దయ · Greed, Jealousy and Kindness".
+
+### Set K: Village, "Market day at Kothapeta" (#51–53)
+
+Three Saturdays at a weekly village market (సంత). The thread: Pullamma,
+who sells sweets at the market's edge, sees each tale happen and has a word
+in each; in the third, the people she was kind to in the first two stand
+by her. Pullamma is painted once and kept; the market is painted once and
+reused.
+
+| # | Story | Lesson | Themes | Length · new scenes | New sheets | Est. |
+|---|---|---|---|---|---|---|
+| 51 | **The purse in the dust**: a porter boy returns a rich trader's purse, and the trader, to dodge the reward, says money is missing; the village elder judges | నిజాయితీ: honesty wins in the end | clever, kind | 3½ min · 8 | 3: Pullamma, the porter boy, the trader; keep Pullamma | £0.85 |
+| 52 | **The proud cart**: a man with a painted cart and fine bullocks mocks an old potter's slow donkey, until his cart sinks at the river crossing | గర్వం పనికిరాదు: pride is no use | animals, together | 3½ min · 8 | 2: the cart man, the potter and his donkey | £0.75 |
+| 53 | **The market dog**: Pullamma feeds a stray dog every Saturday that everyone else chases off, and one night thieves come for the stalls | కృతజ్ఞత: the grateful never forget | kind, animals | 3¾ min · 9 | 1: the dog | £0.70 |
+
+Set K: about **£2.30**. Title ideas: "సంతలో నీతి కథలు · Moral Tales
+from the Village Market"; "పుల్లమ్మ చూసిన కథలు · What Pullamma Saw".
+
+More lessons for later village sets: laziness (సోమరితనం), lying (అబద్ధం),
+patience (ఓర్పు), respect for elders, sharing, hard work, and
+contentment (తృప్తి). A **village moral tales collection** from Sets J
+and K plus earlier stories with a clear lesson (The Leaky Pot, The Greedy
+Landlord's Well, The Lazy Son-in-Law, The Coconut Count) makes a long
+video later for a few pence.
+
+### Spare ideas
+
+To swap in where the owner wants, or for later sets:
+
+- **Village**: Gangireddu, the dancing bull who would not bow; Ammamma's
+  lost glasses; a newly married couple's first tiffin cart; a clever
+  servant and a miserly master; a ghost on the night bus.
+- **Tenali**: Kali's boon, how young Tenali got his wit (a prequel); the
+  black dog washed white; Tenali's starved horse.
+- **Panchatantra**: the moon in the lake (the hare and the elephants);
+  the mice who ate iron scales; the Brahmin's pot of flour.
+- **A new series** (the owner's call; the series needs one small
+  `series/<id>.json`): **Paramanandayya's disciples**, the
+  guru and his twelve foolish pupils, a Telugu folk classic that's good for
+  search; or **Maryada Ramanna**, the wise village judge. Both are
+  traditional. Retell them in our own words, and don't copy their films.
+
+### Collections between sets
+
+Long videos from stories already made, at a few pence each (bridges only):
+a **Tenali collection** of all seven (about 25 min, ~10p) is next, and
+later a **bedtime village tales** collection.
 
 ## Collections (no new stories)
 

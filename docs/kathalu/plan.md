@@ -328,6 +328,22 @@ in Telugu and English with chapters, tags, cover) and uploads it private
 only on the owner's yes. One PR and one version for the set; merge and
 deploy as now. It fills in the set's PR and YouTube link in the backlog.
 
+### Longer sets and moral tales (added 2026-12-21)
+
+- **11 to 12 minutes a video** from Set D on, for mid-roll ads once the
+  channel is monetised (YouTube allows them from 8 minutes) and for watch
+  time. Each story is 3½ to 3¾ minutes, about 340 to 370 Telugu words over
+  9 scenes; the backlog's "Length" section has the sums. About £2 to £2.30
+  a set; check the Gemini credit covers about £3.
+- **Village moral tales** (నీతి కథలు, Sets J and K): each story turns on
+  one trait (greed, jealousy, pride, honesty, kindness, gratitude) and
+  ends with the old story-book closing line, read by the narrator as the
+  last line of the last scene: "ఈ కథలోని నీతి: …", one short sentence
+  saying the lesson plainly (the owner's choice, 2026-12-21). It is part
+  of the story's Telugu, so the owner reads it with the rest, and it shows
+  in the captions and on the page. Only stories made as moral tales carry
+  it; other stories are not given one.
+
 ### Phase C1: the set step (done)
 
 - `pnpm story set <set-id>`: reads `apps/kathalu/sets/<set-id>.json` (the
@@ -477,10 +493,11 @@ next Kathalu set" (or "Finish the Kathalu set" to carry one on); see
 
 ## Notes for the next phase
 
-- **Next: the first set.** Phase C1 is done: say "Make the next Kathalu
-  set" for Set A (#21–23) in `docs/kathalu/backlog.md`. Check the Gemini
-  credit first: C1's session found it used up (a 402, "prepayment credits
-  are depleted"), so the proof's bridges were left silent.
+- **Next: Set D, in the new year.** Sets A to C are made. The owner is
+  looking at January's viewing data first; then "Make the next Kathalu
+  set" takes Set D (#30–32) in `docs/kathalu/backlog.md`, written to the
+  longer length (see "Longer sets and moral tales"). Check the Gemini
+  credit covers about £3 first.
 - **From Phase C1** (0.34.0): `pnpm story set <set-id>` reads
   `sets/<set-id>.json` (titles, `about`, three stories with optional
   `from`/`to` scene cuts, two bridges, the cover), records each bridge
