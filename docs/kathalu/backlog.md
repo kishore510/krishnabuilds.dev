@@ -131,8 +131,8 @@ Erramattipalle", ~9 min.
 | A: One day at the ashram (on YouTube: Friends, Wits or Learning?) | 21, 22, 23 | £1.80 (made for about £2.30) | #328 | https://youtu.be/uyXiX0y6dNU (private) |
 | B: One Dasara at Vijayanagara (on YouTube: Tathacharya's Tricks) | 24, 25, 26 | £1.40 (made for about £1.70) | #332 | https://youtu.be/t7xPCDcZEDM (private) |
 | C: A year in Erramattipalle (on YouTube: Ammamma's Six Tastes of Life) | 27, 28, 29 | £1.45 (made for about £1.98, incl. 57p of beats and depth) | #333 | https://youtu.be/gBwZJModY2o (private; replaced dNkAxnKO9kU with a trailer) |
-| D: Three noises | 30, 31, 32 | £2.30 | | |
-| E: The King's temper | 33, 34, 35 | £2.00 | | |
+| E: The King's temper (on YouTube: Tenali under the Pot) | 30, 31, 32 | £2.00 (made for about £2.55) | | |
+| D: Three noises | 33, 34, 35 | £2.30 | | |
 | F: One season on the ferry | 36, 37, 38 | £2.20 | | |
 | G: Whom to believe? | 39, 40, 41 | £2.30 | | |
 | H: Guests at Vijayanagara | 42, 43, 44 | £2.15 | | |
@@ -187,20 +187,20 @@ Every set's title is offered to the owner up front as a choice of two or
 three, drawn from its thread and its cover, not from its frame (the
 owner's catch on Sets A and B). The titles below are working titles.
 
-### Set D: Panchatantra, "Three noises" (#30–32)
+### Set D: Panchatantra, "Three noises" (#33–35)
 
 The princes laugh at a noisy crow in the ashram, and Vishnusharma tells
 three tales about noises. The thread: a noise can be harmless, can give you
 away, or can be what you really are; in the third tale the blue jackal's
 own howl unmasks him, and the princes see the noise was never the danger,
-the fool making it was. The jackal is painted once in #30 and kept for
-#31 and #32; the ashram frame is reused.
+the fool making it was. The jackal is painted once in #33 and kept for
+#34 and #35; the ashram frame is reused.
 
 | # | Story | Themes | Length · new scenes | New sheets | Est. |
 |---|---|---|---|---|---|
-| 30 | **The donkey who sang** (Book 5): a donkey and his jackal friend raid a cucumber field at night, and the donkey insists on singing | animals, clever | 3½ min · 8 | 2: donkey, jackal; keep the jackal | £0.80 |
-| 31 | **The jackal and the drum** (Book 1): a hungry jackal is terrified by a booming noise in a battlefield, and finds an empty drum | animals, clever | 3½ min · 8 | 0: the jackal kept | £0.60 |
-| 32 | **The blue jackal** (Book 1): the jackal falls in a dyer's indigo vat, rules the forest as a strange blue beast, and howls | animals, clever | 3¾ min · 9 | 1: the forest animals (one sheet) | £0.75 |
+| 33 | **The donkey who sang** (Book 5): a donkey and his jackal friend raid a cucumber field at night, and the donkey insists on singing | animals, clever | 3½ min · 8 | 2: donkey, jackal; keep the jackal | £0.80 |
+| 34 | **The jackal and the drum** (Book 1): a hungry jackal is terrified by a booming noise in a battlefield, and finds an empty drum | animals, clever | 3½ min · 8 | 0: the jackal kept | £0.60 |
+| 35 | **The blue jackal** (Book 1): the jackal falls in a dyer's indigo vat, rules the forest as a strange blue beast, and howls | animals, clever | 3¾ min · 9 | 1: the forest animals (one sheet) | £0.75 |
 
 Trailer lines (one spoken line per story, to cut for the set's trailer; finalise the Telugu in the drafts): the donkey, sure of himself: "ఒక్క పాట పాడతా, అంతే!" (just one song); the jackal, shaking: "ఎవరది? ఎంత పెద్ద గొంతు!" (who is it, what a voice!); the blue jackal on his rock: "నేనే ఈ అడవికి రాజును!" (I am king of this forest!). Narrated line: which noise gave whom away.
 
@@ -208,7 +208,10 @@ Set D: about **£2.30**. Title ideas: "నక్క నీలం, గాడి�
 Jackal and the Singing Donkey"; "శబ్దం చెప్పిన కథలు · Stories a Noise
 Told".
 
-### Set E: Tenali, "The King's temper" (#33–35)
+### Set E: Tenali, "The King's temper" (#30–32)
+
+Made before Set D (the owner's call, 2026-12-22), so the two sets swapped
+numbers.
 
 One summer at the court. The thread: Krishnadevaraya's temper. In the
 first tale Tenali saves him from being fooled; in the second he crosses
@@ -218,9 +221,9 @@ Kamala are kept; the court picture is reused.
 
 | # | Story | Themes | Length · new scenes | New sheets | Est. |
 |---|---|---|---|---|---|
-| 33 | **The red peacock**: Tathacharya brings the King a "rare red peacock" for a bag of gold, and Tenali brings a painter | clever, animals | 3½ min · 8 | 1: the peacock | £0.70 |
-| 34 | **The precious vases**: a servant breaks one of the King's four vases and is to be punished, until Tenali breaks the other three | clever, kind | 3½ min · 8 | 1: the servant | £0.70 |
-| 35 | **Don't show me your face**: banished from the King's sight, Tenali comes to court with a pot over his head | clever | 3¾ min · 8 | 0 | £0.60 |
+| 30 | **The red peacock**: Tathacharya brings the King a "rare red peacock" for a bag of gold, and Tenali brings a painter. Made: ఎర్ర నెమలి, `erra-nemali` | clever, animals | 3½ min · 8 | 1: the peacock | £0.70 |
+| 31 | **The precious vases**: a servant breaks one of the King's four vases and is to be punished, until Tenali breaks the other three. Made: నాలుగు కూజాలు, `naalugu-koojaalu` | clever, kind | 3½ min · 8 | 1: the servant | £0.70 |
+| 32 | **Don't show me your face**: banished from the King's sight, Tenali comes to court with a pot over his head. Made: నీ మొహం చూపించకు, `moham-choopinchaku` | clever | 3¾ min · 8 | 0 | £0.60 |
 
 Trailer lines (one spoken line per story, to cut for the set's trailer; finalise the Telugu in the drafts): Tathacharya, smug: "ఇది ఎర్ర నెమలి, ప్రభూ!" (a red peacock, my lord!); the servant, trembling over the broken vase; the King, furious: "ఇంకెప్పుడూ నీ మొహం నాకు చూపించకు!" (never show me your face again!). Narrated line: how Tenali kept his head.
 
