@@ -1,0 +1,230 @@
+{
+  "id": "erra-nemali",
+  "title": "ఎర్ర నెమలి",
+  "titleEn": "The Red Peacock",
+  "description": "Tathacharya brings King Krishnadevaraya a red peacock, born once in a hundred years, and goes home with a bag of gold. Tenali Ramakrishna notices the priest's red fingertips, and goes looking for a painter. A Telugu Tenali tale, with painted pictures and a voice that tells it.",
+  "place": "Vijayanagara, in Krishnadevaraya's court, at the end of a hot summer",
+  "moral": "పూసిన రంగు ఒక్క వానకే కరిగిపోతుంది, అబద్ధం కూడా అంతే.",
+  "number": 30,
+  "published": "2026-12-22",
+  "themes": ["clever", "animals"],
+  "summary": "Tathacharya sells the king a rare red peacock, and by morning Tenali has found four more.",
+  "series": {
+    "id": "tenali",
+    "part": 8
+  },
+  "cover": 2,
+  "translit": {
+    "రామకృష్ణ": "Ramakrishna",
+    "రాయల": "Rayala",
+    "రాయలు": "Rayalu",
+    "విజయనగర": "Vijayanagara",
+    "తాతాచార్య": "Tathacharya",
+    "వింధ్య": "Vindhya",
+    "పుల్లయ్య": "Pullayya"
+  },
+  "narration": {
+    "file": "narration.mp3",
+    "seconds": 222.33,
+    "credit": "Told in Telugu by computer-made voices (Google Gemini: “Achernar” tells the story; “Rasalgethi”, “Sadachbia”, “Enceladus” and “Alnilam” speak for the people in it)."
+  },
+  "scenes": [
+    {
+      "img": "s1.jpg",
+      "alt": "Tathacharya stands proudly by a big cage hidden under green silk as the king leans forward on his throne",
+      "t": 0,
+      "fx": "sun",
+      "cam": [1.04, 0, 0, 1.04, 0, 0],
+      "move": [19.24, 1.25, 6, 2],
+      "areas": [
+        {
+          "kind": "cloth",
+          "box": [42, 60, 24, 36]
+        }
+      ],
+      "te": "ఎండాకాలం. విజయనగరంలో ఎండలు మండిపోతున్నాయి. రాయలవారికి వింతలంటే ఎంతో ఇష్టం. ఎవరైనా వింతైన పక్షిని తెస్తే, సంచి నిండా బంగారం ఇచ్చేవారు. ఆ సంగతి తాతాచార్యులకు బాగా తెలుసు. ఒకరోజు ఆయన, గుడ్డ కప్పిన ఒక పెద్ద పంజరంతో సభకు వచ్చారు: \"మహారాజా, ఇలాంటి వింతను మీరు ఎప్పుడూ చూసి ఉండరు!\"",
+      "en": "Summer. The sun was blazing in Vijayanagara. Rayalu loved strange and wonderful things. If anyone brought him an unusual bird, he would give a whole bag of gold. Tathacharya knew that very well. One day he came to court with a big cage covered in a cloth: \"Your Majesty, you will never have seen a wonder like this!\""
+    },
+    {
+      "img": "s2.jpg",
+      "alt": "A bright red peacock fans its tail in the golden court as Tathacharya shows it off and the king stares, amazed",
+      "t": 23.94,
+      "fx": "sparkle",
+      "cam": [1.04, 0, 0, 1.08, 0, -2],
+      "move": [36.8, 1.22, -8, 2],
+      "te": "తాతాచార్యులు గుడ్డ లాగారు. లోపల ఒక నెమలి. నీలం కాదు, ఆకుపచ్చ కాదు, మందార పువ్వులా ఎర్రగా ఉంది! సభ అంతా నోరు తెరిచింది. తాతాచార్యులు గర్వంగా చెప్పారు: \"ఇది ఎర్ర నెమలి, ప్రభూ! వింధ్య అడవుల్లో, వందేళ్లకు ఒక్కటే పుడుతుంది. దీన్ని పట్టి తేవడానికి నాకు ఎంత ఖర్చయిందో!\"",
+      "en": "Tathacharya pulled off the cloth. Inside was a peacock. Not blue, not green, but red as a hibiscus flower! The whole court gaped. Tathacharya said proudly: \"This is a red peacock, my lord! In the Vindhya forests, only one is born in a hundred years. What it cost me to have it caught and brought here!\""
+    },
+    {
+      "img": "s3.jpg",
+      "alt": "Tathacharya hugs a bag of gold, and Ramakrishna looks closely at his red-stained fingertips",
+      "t": 46.92,
+      "fx": "none",
+      "cam": [1.04, 0, 0, 1.04, 0, 0],
+      "move": [57.42, 1.35, 6, -4],
+      "te": "రాయలు మురిసిపోయి, తాతాచార్యులకు సంచి నిండా బంగారం ఇచ్చారు. నెమలిని తోటలో ఉంచమన్నారు. అందరూ నెమలినే చూస్తున్నారు. రామకృష్ణ మాత్రం తాతాచార్యుల చేతులు చూశాడు. ఆయన వేళ్ల చివర్లు కూడా ఎర్రగా ఉన్నాయి! \"ఆచార్యా, ఈ ఎర్ర రంగు వింధ్య అడవుల్లో అంటిందా?\" తాతాచార్యులు గబుక్కున చేతులు వెనక్కి దాచుకున్నారు: \"అది... అది కుంకుమ!\"",
+      "en": "Rayalu was overjoyed, and gave Tathacharya a whole bag of gold. He had the peacock kept in the garden. Everyone was looking at the peacock. Only Ramakrishna looked at Tathacharya's hands. The tips of his fingers were red too! \"Acharya, did this red rub off on you in the Vindhya forests?\" Tathacharya quickly hid his hands behind him: \"That... that's kumkum!\""
+    },
+    {
+      "img": "s4.jpg",
+      "alt": "In the painters' lane, Ramakrishna finds Pullayya washing red paint from his hands, a red feather on the step",
+      "t": 75.99,
+      "fx": "sun",
+      "cam": [1.04, 0, 0, 1.04, 0, 0],
+      "cut": "black",
+      "move": [93.21, 1.25, -6, 6],
+      "areas": [
+        {
+          "kind": "cloth",
+          "box": [56, 4, 26, 14]
+        },
+        {
+          "kind": "water",
+          "box": [38, 81, 9, 7]
+        }
+      ],
+      "te": "ఆ సాయంత్రం రామకృష్ణ చిత్రకారుల వీధికి వెళ్లాడు. ప్రతి గుమ్మం ముందూ రంగుల కుండలే. ఒక ఇంటి మెట్ల మీద ఒక ముసలి చిత్రకారుడు చేతులు కడుక్కుంటున్నాడు. గిన్నెలో నీళ్లు ఎర్రగా ఉన్నాయి. పక్కనే ఒక ఎర్ర ఈక! రామకృష్ణ నవ్వుతూ అడిగాడు: \"పెద్దాయనా, మీరు గోడల మీదే బొమ్మలు వేస్తారా, లేక నెమళ్ల మీద కూడానా?\"",
+      "en": "That evening Ramakrishna went to the painters' street. Pots of paint stood before every door. On the steps of one house, an old painter was washing his hands. The water in the bowl was red. And beside it, a red feather! Ramakrishna asked with a smile: \"Good sir, do you paint only on walls, or on peacocks too?\""
+    },
+    {
+      "img": "s5.jpg",
+      "alt": "By lamplight in his workshop, Pullayya tells his worry to Ramakrishna, who raises a finger with an idea",
+      "t": 99.33,
+      "fx": "none",
+      "cam": [1.04, 0, 0, 1.04, 0, 0],
+      "move": [113.07, 1.25, -4, 3],
+      "areas": [
+        {
+          "kind": "flame",
+          "box": [22.2, 60, 2.8, 9]
+        }
+      ],
+      "light": [
+        {
+          "kind": "glow",
+          "at": [23.5, 65]
+        }
+      ],
+      "te": "చిత్రకారుడి పేరు పుల్లయ్య. ఆయన భయపడుతూ నిజం చెప్పేశాడు: \"అయ్యా, పండుగ వేషానికని తాతాచార్యులవారే రంగు వేయించారు. పది వరహాలు ఇస్తానన్నారు. ఒక్కటీ ఇవ్వలేదు!\" రామకృష్ణ కళ్లు మెరిశాయి: \"పుల్లయ్యా, భయపడకు. నీ డబ్బు నేను ఇప్పిస్తాను. కానీ ఈ రాత్రికి నువ్వు ఇంకో నాలుగు నెమళ్లకు రంగు వేయాలి!\"",
+      "en": "The painter's name was Pullayya. Frightened, he told the truth: \"Sir, it was Tathacharya himself who had me paint it, for a festival costume, he said. He promised me ten gold coins. He hasn't given me even one!\" Ramakrishna's eyes gleamed: \"Pullayya, don't be afraid. I'll see that you get your money. But tonight you must paint four more peacocks!\""
+    },
+    {
+      "img": "s6.jpg",
+      "alt": "Ramakrishna leads four red peacocks in a line across the courtyard, astonishing the king and horrifying Tathacharya",
+      "t": 121.15,
+      "fx": "sun",
+      "cam": [1.18, 6, -5, 1.06, 0, 0],
+      "cut": "black",
+      "move": [142.8, 1.25, -11, 10],
+      "te": "మర్నాడు పొద్దున్నే రామకృష్ణ రాజభవనం ముందుకు వచ్చాడు. అతని వెనక ఒకటి కాదు, రెండు కాదు, నాలుగు ఎర్ర నెమళ్లు! \"మహారాజా, వందేళ్లకు ఒక్కటే పుడుతుందన్నారు కదా? నాకు ఒక్క రాత్రిలో నాలుగు దొరికాయి! నాలుగు సంచుల బంగారం ఇప్పించండి.\" రాయలు ఆశ్చర్యపోయారు. తాతాచార్యులకు చెమటలు పట్టాయి: \"ప్రభూ, అవి... అవి దొంగ నెమళ్లు!\"",
+      "en": "Early next morning Ramakrishna came to the front of the palace. Behind him were not one, not two, but four red peacocks! \"Your Majesty, didn't he say only one is born in a hundred years? I found four in a single night! Please have four bags of gold given to me.\" Rayalu was astonished. Tathacharya broke into a sweat: \"My lord, those... those are fake peacocks!\""
+    },
+    {
+      "img": "s7.jpg",
+      "alt": "Five peacocks dance in the rain, the red paint running off to show blue and green, as Ramakrishna dances too",
+      "t": 146.22,
+      "fx": "rain",
+      "cam": [1.04, 0, 0, 1.12, 0, -3],
+      "move": [165.93, 1.22, 4, 9],
+      "areas": [
+        {
+          "kind": "water",
+          "box": [5, 88, 88, 11]
+        },
+        {
+          "kind": "leaves",
+          "box": [55, 0, 30, 16]
+        }
+      ],
+      "te": "అప్పుడే ఆకాశం ఉరిమింది. ఆ ఏడాది మొదటి వాన దబదబా కురిసింది. వాన చూడగానే, తోటలోని నెమలి కూడా పరుగెత్తుకొచ్చింది. ఐదు నెమళ్లూ పురి విప్పి ఆడటం మొదలుపెట్టాయి. ఆడుతూ ఉంటే, ఒంటి మీది ఎర్ర రంగు నీళ్లలా కారిపోయింది! లోపలి నుంచి నీలం, ఆకుపచ్చ బయటపడ్డాయి. \"మహారాజా, వింధ్య అడవుల వింత కాలువలో కొట్టుకుపోతోంది!\"",
+      "en": "Just then the sky thundered. The first rain of the year came pouring down. The moment it saw the rain, the peacock in the garden came running too. All five peacocks opened their tails and began to dance. And as they danced, the red ran off their bodies like water! From underneath came blue and green. \"Your Majesty, the wonder of the Vindhya forests is washing away down the drain!\""
+    },
+    {
+      "img": "s8.jpg",
+      "alt": "The furious king points at trembling Tathacharya, and a dripping Ramakrishna steps between them with a smile",
+      "t": 170.45,
+      "fx": "rain",
+      "cam": [1.04, 0, 0, 1.04, 0, 0],
+      "move": [174.87, 1.25, 6, 9],
+      "areas": [
+        {
+          "kind": "water",
+          "box": [62, 62, 22, 10]
+        }
+      ],
+      "te": "రాయల కళ్లు ఎర్రబడ్డాయి. ఆయన గొంతు ఉరుములా మోగింది: \"తాతాచార్యా! నన్నే మోసం చేస్తారా? భటులారా, ఈయన్ని చెరసాలలో వేయండి!\" తాతాచార్యులు గజగజ వణికిపోయారు. రామకృష్ణ మధ్యలోకి వచ్చాడు: \"మహారాజా, నెమళ్ల ఎరుపు వానకు పోయింది. ఇక మిగిలింది మీ కళ్లలో ఎరుపే. మీరు కూడా ఒక్క నిమిషం వానలోకి రండి!\"",
+      "en": "Rayalu's eyes went red. His voice rang like thunder: \"Tathacharya! You would cheat me, of all people? Guards, throw him in prison!\" Tathacharya shook from head to foot. Ramakrishna stepped between them: \"Your Majesty, the red on the peacocks has gone with the rain. The only red left is in your eyes. Come out into the rain for a minute, you too!\""
+    },
+    {
+      "img": "s9.jpg",
+      "alt": "In the last of the rain the king laughs, soaked, as a sheepish Tathacharya hands the gold to Pullayya",
+      "t": 194.37,
+      "fx": "rain",
+      "cam": [1.2, 5, 5, 1.04, 0, 0],
+      "areas": [
+        {
+          "kind": "water",
+          "box": [2, 60, 32, 34]
+        },
+        {
+          "kind": "leaves",
+          "box": [0, 23, 32, 14]
+        }
+      ],
+      "te": "రాయలు ఒక్క క్షణం ఆగారు. తర్వాత వానలోకి నడిచారు. చల్లని చినుకులు ముఖం మీద పడగానే, ఆయన కోపం కూడా కారిపోయింది. పకపకా నవ్వేశారు: \"ఆచార్యా, ఆ బంగారం అంతా ఈ చిత్రకారుడికి ఇచ్చేయండి. మీరు ఈ వేసవి అంతా నెమళ్లకు నీళ్లు పట్టండి!\" పుల్లయ్య సంతోషంతో దణ్ణం పెట్టాడు. తాతాచార్యులు తల దించుకున్నారు. పూసిన రంగు ఒక్క వానకే కరిగిపోతుంది, అబద్ధం కూడా అంతే.",
+      "en": "Rayalu paused for a moment. Then he walked out into the rain. As the cool drops fell on his face, his anger ran off too. He burst out laughing: \"Acharya, give all that gold to this painter. And you shall carry water for the peacocks all summer!\" Pullayya joined his palms in joy. Tathacharya hung his head. Painted colour washes off in a single rain, and so does a lie."
+    }
+  ],
+  "cues": [
+    [0, 0.64, "ఎండాకాలం."],
+    [1.37, 3.6, "విజయనగరంలో ఎండలు మండిపోతున్నాయి."],
+    [4.26, 6.53, "రాయలవారికి వింతలంటే ఎంతో ఇష్టం."],
+    [7.25, 11.21, "ఎవరైనా వింతైన పక్షిని తెస్తే, సంచి నిండా బంగారం ఇచ్చేవారు."],
+    [12.03, 14.16, "ఆ సంగతి తాతాచార్యులకు బాగా తెలుసు."],
+    [14.82, 22.93, "ఒకరోజు ఆయన, గుడ్డ కప్పిన ఒక పెద్ద పంజరంతో సభకు వచ్చారు: \"మహారాజా, ఇలాంటి వింతను మీరు ఎప్పుడూ చూసి ఉండరు!\""],
+    [23.94, 25.43, "తాతాచార్యులు గుడ్డ లాగారు."],
+    [25.97, 26.9, "లోపల ఒక నెమలి."],
+    [27.41, 31.6, "నీలం కాదు, ఆకుపచ్చ కాదు, మందార పువ్వులా ఎర్రగా ఉంది!"],
+    [32.1, 33.87, "సభ అంతా నోరు తెరిచింది."],
+    [34.19, 45.92, "తాతాచార్యులు గర్వంగా చెప్పారు: \"ఇది ఎర్ర నెమలి, ప్రభూ! వింధ్య అడవుల్లో, వందేళ్లకు ఒక్కటే పుడుతుంది. దీన్ని పట్టి తేవడానికి నాకు ఎంత ఖర్చయిందో!\""],
+    [46.92, 51.96, "రాయలు మురిసిపోయి, తాతాచార్యులకు సంచి నిండా బంగారం ఇచ్చారు."],
+    [52.42, 54.54, "నెమలిని తోటలో ఉంచమన్నారు."],
+    [54.54, 56.86, "అందరూ నెమలినే చూస్తున్నారు."],
+    [57.42, 61.2, "రామకృష్ణ మాత్రం తాతాచార్యుల చేతులు చూశాడు."],
+    [61.79, 64.74, "ఆయన వేళ్ల చివర్లు కూడా ఎర్రగా ఉన్నాయి!"],
+    [65.32, 69.52, "\"ఆచార్యా, ఈ ఎర్ర రంగు వింధ్య అడవుల్లో అంటిందా?\""],
+    [69.98, 74.86, "తాతాచార్యులు గబుక్కున చేతులు వెనక్కి దాచుకున్నారు: \"అది... అది కుంకుమ!\""],
+    [75.99, 78.98, "ఆ సాయంత్రం రామకృష్ణ చిత్రకారుల వీధికి వెళ్లాడు."],
+    [79.53, 81.6, "ప్రతి గుమ్మం ముందూ రంగుల కుండలే."],
+    [82.16, 85.79, "ఒక ఇంటి మెట్ల మీద ఒక ముసలి చిత్రకారుడు చేతులు కడుక్కుంటున్నాడు."],
+    [86.41, 88.29, "గిన్నెలో నీళ్లు ఎర్రగా ఉన్నాయి."],
+    [88.96, 90.62, "పక్కనే ఒక ఎర్ర ఈక!"],
+    [91.18, 98.33, "రామకృష్ణ నవ్వుతూ అడిగాడు: \"పెద్దాయనా, మీరు గోడల మీదే బొమ్మలు వేస్తారా, లేక నెమళ్ల మీద కూడానా?\""],
+    [99.33, 100.91, "చిత్రకారుడి పేరు పుల్లయ్య."],
+    [101.35, 110.73, "ఆయన భయపడుతూ నిజం చెప్పేశాడు: \"అయ్యా, పండుగ వేషానికని తాతాచార్యులవారే రంగు వేయించారు. పది వరహాలు ఇస్తానన్నారు. ఒక్కటీ ఇవ్వలేదు!\""],
+    [111.34, 120.14, "రామకృష్ణ కళ్లు మెరిశాయి: \"పుల్లయ్యా, భయపడకు. నీ డబ్బు నేను ఇప్పిస్తాను. కానీ ఈ రాత్రికి నువ్వు ఇంకో నాలుగు నెమళ్లకు రంగు వేయాలి!\""],
+    [121.15, 125.56, "మర్నాడు పొద్దున్నే రామకృష్ణ రాజభవనం ముందుకు వచ్చాడు."],
+    [125.56, 129.59, "అతని వెనక ఒకటి కాదు, రెండు కాదు, నాలుగు ఎర్ర నెమళ్లు!"],
+    [130.17, 137.59, "\"మహారాజా, వందేళ్లకు ఒక్కటే పుడుతుందన్నారు కదా? నాకు ఒక్క రాత్రిలో నాలుగు దొరికాయి! నాలుగు సంచుల బంగారం ఇప్పించండి.\""],
+    [138.21, 139.66, "రాయలు ఆశ్చర్యపోయారు."],
+    [140.16, 145.17, "తాతాచార్యులకు చెమటలు పట్టాయి: \"ప్రభూ, అవి... అవి దొంగ నెమళ్లు!\""],
+    [146.22, 148, "అప్పుడే ఆకాశం ఉరిమింది."],
+    [148, 150.49, "ఆ ఏడాది మొదటి వాన దబదబా కురిసింది."],
+    [150.82, 154.38, "వాన చూడగానే, తోటలోని నెమలి కూడా పరుగెత్తుకొచ్చింది."],
+    [154.84, 157.72, "ఐదు నెమళ్లూ పురి విప్పి ఆడటం మొదలుపెట్టాయి."],
+    [158.26, 162.06, "ఆడుతూ ఉంటే, ఒంటి మీది ఎర్ర రంగు నీళ్లలా కారిపోయింది!"],
+    [162.52, 165.34, "లోపలి నుంచి నీలం, ఆకుపచ్చ బయటపడ్డాయి."],
+    [165.93, 169.45, "\"మహారాజా, వింధ్య అడవుల వింత కాలువలో కొట్టుకుపోతోంది!\""],
+    [170.45, 172.17, "రాయల కళ్లు ఎర్రబడ్డాయి."],
+    [172.65, 180.09, "ఆయన గొంతు ఉరుములా మోగింది: \"తాతాచార్యా! నన్నే మోసం చేస్తారా? భటులారా, ఈయన్ని చెరసాలలో వేయండి!\""],
+    [180.82, 183.11, "తాతాచార్యులు గజగజ వణికిపోయారు."],
+    [183.11, 193.36, "రామకృష్ణ మధ్యలోకి వచ్చాడు: \"మహారాజా, నెమళ్ల ఎరుపు వానకు పోయింది. ఇక మిగిలింది మీ కళ్లలో ఎరుపే. మీరు కూడా ఒక్క నిమిషం వానలోకి రండి!\""],
+    [194.37, 196.07, "రాయలు ఒక్క క్షణం ఆగారు."],
+    [196.66, 198.38, "తర్వాత వానలోకి నడిచారు."],
+    [198.97, 203.74, "చల్లని చినుకులు ముఖం మీద పడగానే, ఆయన కోపం కూడా కారిపోయింది."],
+    [204.32, 212.67, "పకపకా నవ్వేశారు: \"ఆచార్యా, ఆ బంగారం అంతా ఈ చిత్రకారుడికి ఇచ్చేయండి. మీరు ఈ వేసవి అంతా నెమళ్లకు నీళ్లు పట్టండి!\""],
+    [213.24, 215.27, "పుల్లయ్య సంతోషంతో దణ్ణం పెట్టాడు."],
+    [215.91, 217.8, "తాతాచార్యులు తల దించుకున్నారు."],
+    [218.13, 222.33, "పూసిన రంగు ఒక్క వానకే కరిగిపోతుంది, అబద్ధం కూడా అంతే."]
+  ]
+}

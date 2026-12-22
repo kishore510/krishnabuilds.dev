@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 
 import { APP_DIR, loadSeries, loadStories } from "../scripts/story.mjs";
 import { latinFor } from "../scripts/translit.mjs";
-import { BRIDGE, bridgeGraph, bridgesHash, chapters, chapterTime, hookAss, joinGraph, openAss, openSeconds, SET_OPEN, setKind, setParts, setProblems, setSeconds, setSrt, storyRange, uploadable } from "../tools/lib/set.mjs";
+import { BRIDGE, bridgeGraph, bridgesHash, chapters, chapterTime, hookAss, joinGraph, openAss, openGraph, openSeconds, SET_OPEN, setKind, setParts, setProblems, setSeconds, setSrt, storyRange, uploadable } from "../tools/lib/set.mjs";
 import { END_SCREEN } from "../tools/lib/video.mjs";
 import { setMetadata, tagsLength } from "../tools/lib/youtube.mjs";
 
@@ -211,5 +211,12 @@ describe("a hook and a collection (2026-12-21)", () => {
     expect(setKind(col, [...st.values()], loadSeries())).toBe("Five Panchatantra tales");
     const srt = setSrt(p, col, st, (s) => latinFor(s));
     expect(srt).toContain(all.get("egirina-vala")?.cues[0][2]);
+  });
+});
+
+describe("the opening card's picture", () => {
+  it("goes dark under a list of stories, and stays bright without one", () => {
+    expect(openGraph("open.ass", "fonts", 6.5, true)).toContain("colorchannelmixer");
+    expect(openGraph("open.ass", "fonts", 3)).not.toContain("colorchannelmixer");
   });
 });

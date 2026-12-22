@@ -149,6 +149,11 @@ export function align(a, b) {
   return { to, same, used };
 }
 
+const NUMBERS = ["సున్నా", "ఒకటి", "రెండు", "మూడు", "నాలుగు", "ఐదు", "ఆరు", "ఏడు", "ఎనిమిది", "తొమ్మిది", "పది"];
+
+/** The transcriber writes a spoken "మూడు" as "3": back to the word, for 0 to 10. @param {string} text */
+export const numbersInWords = (text) => text.replace(/\d+/g, (d) => NUMBERS[Number(d)] ?? d);
+
 /**
  * Captions for the story's sentences, from transcribed pieces.
  * @param {string[]} paragraphs each scene's Telugu
@@ -162,7 +167,7 @@ export function timeStory(paragraphs, pieces) {
   const ref = letters(refWords.map((x) => x.w));
 
   const heard = pieces.filter((p) => p.text && p.text.trim());
-  const hypWords = heard.flatMap((p, pi) => (p.text ?? "").trim().split(/\s+/).map((w) => ({ w, pi })));
+  const hypWords = heard.flatMap((p, pi) => numbersInWords(p.text ?? "").trim().split(/\s+/).map((w) => ({ w, pi })));
   const hyp = letters(hypWords.map((x) => x.w));
   // Each heard letter's piece, and its place in that piece.
   const pieceOf = hyp.word.map((wi) => hypWords[wi].pi);

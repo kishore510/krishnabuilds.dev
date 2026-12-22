@@ -1,0 +1,223 @@
+{
+  "id": "moham-choopinchaku",
+  "title": "నీ మొహం చూపించకు",
+  "titleEn": "Don't Show Me Your Face",
+  "description": "One hot afternoon a joke goes too far, and King Krishnadevaraya tells Tenali Ramakrishna never to show him his face again. Tenali obeys every word of it, with a big clay pot from his wife Kamala's kitchen. A Telugu Tenali tale, with painted pictures and a voice that tells it.",
+  "place": "Vijayanagara, in Krishnadevaraya's court and the streets around it, on hot, sultry days",
+  "moral": "కోపం కూడా కుండ లాంటిదే, అది పగిలితేనే మనవాళ్ల మొహం కనిపిస్తుంది.",
+  "number": 32,
+  "published": "2026-12-22",
+  "themes": ["clever", "kind"],
+  "summary": "The king never wants to see Tenali's face again, so Tenali comes to court with a pot on his head.",
+  "series": {
+    "id": "tenali",
+    "part": 10
+  },
+  "cover": 6,
+  "translit": {
+    "రామకృష్ణ": "Ramakrishna",
+    "రాయల": "Rayala",
+    "రాయలు": "Rayalu",
+    "విజయనగర": "Vijayanagara",
+    "తాతాచార్య": "Tathacharya",
+    "కమల": "Kamala",
+    "కమలా": "Kamala"
+  },
+  "narration": {
+    "file": "narration.mp3",
+    "seconds": 239.57,
+    "credit": "Told in Telugu by computer-made voices (Google Gemini: “Achernar” tells the story; “Rasalgethi”, “Alnilam”, “Sadachbia”, “Aoede” and “Orus” speak for the people in it)."
+  },
+  "scenes": [
+    {
+      "img": "s1.jpg",
+      "alt": "The king recites his long poem in bliss while the hot, sleepy court nods off around him",
+      "t": 0,
+      "fx": "heat",
+      "cam": [1.04, 0, 0, 1.08, 0, 2],
+      "move": [20.49, 1.26, -12, 2],
+      "te": "ఉక్కపోతగా ఉన్న ఒక మధ్యాహ్నం. రాయలు తాను రాసిన కొత్త కావ్యాన్ని సభలో చదువుతున్నారు. ఒక గంట గడిచింది. రెండు గంటలు గడిచాయి. సభలో అందరికీ కళ్లు మూతలు పడుతున్నాయి. అయినా ఆ మాట చెప్పే ధైర్యం ఎవరికుంది? తాతాచార్యులు ఆవలింత ఆపుకుంటూ చప్పట్లు కొట్టారు: \"ఆహా! ఓహో! ఇంకో వంద పద్యాలు చదవండి, ప్రభూ!\"",
+      "en": "A hot, sticky afternoon. Rayalu was reading out in court the new poem he had written. One hour went by. Two hours went by. Everyone's eyes were closing. But who had the courage to say so? Holding back a yawn, Tathacharya clapped: \"Ah! Oh! Read another hundred verses, my lord!\""
+    },
+    {
+      "img": "s2.jpg",
+      "alt": "The red-faced king points at the door while Ramakrishna claps a hand over his mouth",
+      "t": 24.51,
+      "fx": "heat",
+      "cam": [1.04, 0, 0, 1.04, 0, 0],
+      "move": [43.19, 1.28, 6, 8],
+      "areas": [
+        {
+          "kind": "cloth",
+          "box": [22, 6, 12, 34]
+        },
+        {
+          "kind": "leaves",
+          "box": [90, 10, 9, 14]
+        }
+      ],
+      "te": "రాయలు సంతోషంగా రామకృష్ణ వైపు తిరిగారు: \"నీకెలా ఉంది, రామకృష్ణా?\" \"అద్భుతం, మహారాజా! వారం రోజులుగా నిద్ర పట్టని మా ముసలి మంత్రిగారు కూడా, హాయిగా గురక పెడుతున్నారు!\" సభ అంతా కిసుక్కున నవ్వింది. రాయల మొహం ఎర్రబడింది. ఆయన తలుపు వైపు వేలు చూపించారు: \"ఇంకెప్పుడూ నీ మొహం నాకు చూపించకు!\"",
+      "en": "Rayalu turned happily to Ramakrishna: \"How do you like it, Ramakrishna?\" \"Wonderful, Your Majesty! Even our old minister, who hasn't slept for a week, is snoring sweetly!\" The whole court giggled. Rayalu's face went red. He pointed at the door: \"Never show me your face again!\""
+    },
+    {
+      "img": "s3.jpg",
+      "alt": "Kamala scolds glum Ramakrishna on their verandah, ladle in hand, big clay pots behind them",
+      "t": 49.19,
+      "fx": "none",
+      "cam": [1.04, 0, 0, 1.04, 0, 0],
+      "cut": "black",
+      "move": [56.03, 1.24, -5, 3],
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [26, 47, 13, 16]
+        },
+        {
+          "kind": "leaves",
+          "box": [34, 3, 11, 14]
+        }
+      ],
+      "te": "రామకృష్ణ దిగులుగా ఇంటికి వచ్చి అరుగు మీద కూర్చున్నాడు. కమల నడుం మీద చెయ్యి పెట్టుకుని అడిగింది: \"ఈ రోజు ఎవరిని ఆటపట్టించారు?\" \"రాయలవారినే! ఇంకెప్పుడూ మొహం చూపించకు అన్నారు.\" కమల తల కొట్టుకుంది: \"బాగుంది! రాజుగారి కావ్యం మీద హాస్యమా? నాలుగు రోజులు ఇంట్లో కూర్చోండి. ఆయన కోపం అదే చల్లారుతుంది.\"",
+      "en": "Ramakrishna came home downcast and sat on the verandah. Hand on her hip, Kamala asked: \"And who did you tease today?\" \"Rayalu himself! He said never to show him my face again.\" Kamala smacked her forehead: \"Well done! A joke about the king's own poem? Sit at home for a few days. His anger will cool by itself.\""
+    },
+    {
+      "img": "s4.jpg",
+      "alt": "The bored king gazes at an empty cushion while Tathacharya tells a joke that nobody laughs at",
+      "t": 71.99,
+      "fx": "heat",
+      "cam": [1.04, 0, 0, 1.04, 0, 0],
+      "cut": "black",
+      "move": [89.01, 1.28, -12, 4],
+      "te": "నాలుగు రోజులు గడిచాయి. రామకృష్ణ లేని సభ, ఉప్పు లేని పప్పులా ఉంది. ఎవరూ నవ్వడం లేదు. తాతాచార్యులు ఒక హాస్యం చెప్పారు: \"ఒక ఏనుగు... ఒక చీమ... అంటే... చివర మర్చిపోయాను, ప్రభూ!\" ఎవరూ నవ్వలేదు. రాయలు రామకృష్ణ ఖాళీ చోటు వైపు చూసి నిట్టూర్చారు. కానీ రమ్మని ఎలా పిలుస్తారు? రాజు మాట అంటే మాటే కదా!",
+      "en": "Four days passed. The court without Ramakrishna was like dal without salt. Nobody laughed. Tathacharya told a joke: \"An elephant... an ant... that is... I've forgotten the end, my lord!\" Nobody laughed. Rayalu looked at Ramakrishna's empty place and sighed. But how could he call him back? A king's word is a king's word!"
+    },
+    {
+      "img": "s5.jpg",
+      "alt": "In the kitchen Ramakrishna stands with a big clay pot over his head, eyes twinkling through two holes, as Kamala laughs",
+      "t": 98.13,
+      "fx": "none",
+      "cam": [1.04, 0, 0, 1.04, 0, 0],
+      "move": [113.21, 1.24, -3, 7],
+      "te": "ఇంట్లో రామకృష్ణకు కూడా ఏమీ తోచడం లేదు. ఐదో రోజు పొద్దున, వంటింట్లో బోర్లించిన ఒక పెద్ద కుండ అతని కంట పడింది. దానికి రెండు చిన్న కన్నాలు చేసి, తల మీద బోర్లించుకున్నాడు! \"కమలా, నా మొహం కనిపిస్తోందా?\" కమల పగలబడి నవ్వింది: \"లేదు! కుండకు కాళ్లు వచ్చినట్టుంది! అయ్యో, అది నా చింతపండు కుండండీ!\"",
+      "en": "At home, Ramakrishna was bored too. On the morning of the fifth day, a big pot standing upside down in the kitchen caught his eye. He made two little holes in it, and put it over his head! \"Kamala, can you see my face?\" Kamala burst out laughing: \"No! It looks as if a pot has grown legs! Oh dear, that's my tamarind pot!\""
+    },
+    {
+      "img": "s6.jpg",
+      "alt": "Ramakrishna strides to the palace with a pot over his head, children laughing behind him and a guard peering, baffled",
+      "t": 126.74,
+      "fx": "sun",
+      "cam": [1.04, 0, 0, 1.12, 3, 2],
+      "move": [142.56, 1.26, -12, 3],
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [20, 6, 11, 20]
+        }
+      ],
+      "te": "రామకృష్ణ కుండ తలతో వీధిలో నడిచాడు. పిల్లలు కేరింతలు కొడుతూ వెంట పడ్డారు. కుక్కలు మొరిగాయి. పూలమ్మే అవ్వ నోరు తెరిచి చూసింది. కోట గుమ్మం దగ్గర కాపలావాడు ఈటె అడ్డం పెట్టాడు: \"ఆగు! ఎవరు నువ్వు? మనిషివా, కుండవా?\" కుండ లోపలి నుంచి గొంతు గుమగుమా మోగింది: \"రాయలవారి ఆజ్ఞను అక్షరాలా పాటిస్తున్నవాణ్ణి!\"",
+      "en": "Ramakrishna walked down the street with his pot head. Children ran after him, whooping. Dogs barked. The old flower-seller stared with her mouth open. At the fort gate, the guard barred the way with his spear: \"Stop! Who are you? A man or a pot?\" From inside the pot a voice boomed: \"One who is obeying Rayalu's order to the letter!\""
+    },
+    {
+      "img": "s7.jpg",
+      "alt": "Ramakrishna bows to the king with a pot over his head as Tathacharya points, outraged, and the court laughs",
+      "t": 153.75,
+      "fx": "sparkle",
+      "cam": [1.04, 0, 0, 1.12, 2, 3],
+      "move": [165.18, 1.22, -9, 4],
+      "areas": [
+        {
+          "kind": "cloth",
+          "box": [89, 0, 11, 30]
+        }
+      ],
+      "te": "సభలోకి ఒక కుండ నడిచి వచ్చి, రాయలకు వంగి దణ్ణం పెట్టింది. తాతాచార్యులు మండిపడ్డారు: \"ప్రభూ, ఇది సభకే అవమానం!\" రాయలు గంభీరంగా అడిగారు: \"రామకృష్ణా! నిన్ను రావద్దన్నానా, లేదా?\" \"లేదు మహారాజా! మొహం చూపించకు అన్నారు. రావద్దు అనలేదు. చూడండి, నా మొహం ఎక్కడైనా కనిపిస్తోందా?\"",
+      "en": "A pot walked into court, and bowed low to Rayalu. Tathacharya was furious: \"My lord, this is an insult to the whole court!\" Rayalu asked sternly: \"Ramakrishna! Did I or didn't I tell you not to come?\" \"You didn't, Your Majesty! You said not to show my face. You never said not to come. Look, can you see my face anywhere?\""
+    },
+    {
+      "img": "s8.jpg",
+      "alt": "Tathacharya and a guard tug at the pot stuck on Ramakrishna's head while the king holds his sides laughing",
+      "t": 176.92,
+      "fx": "sparkle",
+      "cam": [1.36, -17, 8, 1.32, -15, 7],
+      "move": [185.24, 1.12, 2, 0],
+      "beat": {
+        "img": "s8b.jpg",
+        "t": 181.17,
+        "before": true
+      },
+      "te": "రాయల మీసాలు వణికాయి. పెదవులు బిగపట్టారు. ఇక ఆపుకోలేక, కడుపు పట్టుకుని నవ్వేశారు! \"సరే సరే, ఆ ఆజ్ఞ రద్దు! ఆ కుండ తియ్యి!\" రామకృష్ణ కుండ లాగాడు. అది కదల్లేదు. మళ్లీ లాగాడు. ఊహూఁ! \"మహారాజా, ఇరుక్కుపోయింది!\" తాతాచార్యులు కుండ పట్టుకుని లాగారు. కాపలావాడు తాతాచార్యులను పట్టుకుని లాగాడు. ఇద్దరూ దబ్బున వెనక్కి పడ్డారు!",
+      "en": "Rayalu's moustache quivered. He pressed his lips together. Then, unable to hold it in any longer, he clutched his belly and laughed! \"All right, all right, the order is cancelled! Take off that pot!\" Ramakrishna pulled at the pot. It didn't move. He pulled again. No! \"Your Majesty, it's stuck!\" Tathacharya took hold of the pot and pulled. The guard took hold of Tathacharya and pulled. The two of them fell over backwards with a thump!"
+    },
+    {
+      "img": "s9.jpg",
+      "alt": "The king holds a grinning Ramakrishna by the shoulders, pieces of the broken clay pot round their feet",
+      "t": 208.03,
+      "fx": "petals",
+      "cam": [1.26, 0, 6, 1.04, 0, 0],
+      "te": "చివరికి రాయలే సింహాసనం దిగి వచ్చారు. తన బంగారు కర్రతో కుండను మెల్లగా తట్టారు. టక్! కుండ రెండుగా పగిలింది. లోపల రామకృష్ణ మొహం, చింతపండు వాసనతో, నవ్వుతూ కనిపించింది! \"నీ మొహం చూసి ఎన్నాళ్లయిందయ్యా!\" \"మహారాజా, నేను ఒక కుండలో ఇరుక్కున్నాను. మీరు కోపంలో ఇరుక్కున్నారు. రెండూ మీరే పగలగొట్టారు!\" రాయలు అతన్ని గట్టిగా కౌగిలించుకున్నారు. కోపం కూడా కుండ లాంటిదే, అది పగిలితేనే మనవాళ్ల మొహం కనిపిస్తుంది.",
+      "en": "At last Rayalu himself came down from the throne. He tapped the pot gently with his gold staff. Tock! The pot broke in two. Inside was Ramakrishna's face, smelling of tamarind, and smiling! \"How long it's been since I saw your face!\" \"Your Majesty, I was stuck in a pot. You were stuck in your anger. And you're the one who broke them both!\" Rayalu hugged him tight. Anger is like a pot too: only when it breaks can we see the faces of our own people."
+    }
+  ],
+  "cues": [
+    [0, 1.72, "ఉక్కపోతగా ఉన్న ఒక మధ్యాహ్నం."],
+    [2.95, 6.01, "రాయలు తాను రాసిన కొత్త కావ్యాన్ని సభలో చదువుతున్నారు."],
+    [6.68, 7.79, "ఒక గంట గడిచింది."],
+    [8.52, 9.71, "రెండు గంటలు గడిచాయి."],
+    [10.42, 12.54, "సభలో అందరికీ కళ్లు మూతలు పడుతున్నాయి."],
+    [13.25, 16.07, "అయినా ఆ మాట చెప్పే ధైర్యం ఎవరికుంది?"],
+    [16.66, 23.5, "తాతాచార్యులు ఆవలింత ఆపుకుంటూ చప్పట్లు కొట్టారు: \"ఆహా! ఓహో! ఇంకో వంద పద్యాలు చదవండి, ప్రభూ!\""],
+    [24.51, 30.38, "రాయలు సంతోషంగా రామకృష్ణ వైపు తిరిగారు: \"నీకెలా ఉంది, రామకృష్ణా?\""],
+    [30.98, 37.69, "\"అద్భుతం, మహారాజా! వారం రోజులుగా నిద్ర పట్టని మా ముసలి మంత్రిగారు కూడా, హాయిగా గురక పెడుతున్నారు!\""],
+    [38.22, 40.7, "సభ అంతా కిసుక్కున నవ్వింది."],
+    [40.7, 42.72, "రాయల మొహం ఎర్రబడింది."],
+    [43.19, 48.19, "ఆయన తలుపు వైపు వేలు చూపించారు: \"ఇంకెప్పుడూ నీ మొహం నాకు చూపించకు!\""],
+    [49.19, 52.61, "రామకృష్ణ దిగులుగా ఇంటికి వచ్చి అరుగు మీద కూర్చున్నాడు."],
+    [53.07, 57.95, "కమల నడుం మీద చెయ్యి పెట్టుకుని అడిగింది: \"ఈ రోజు ఎవరిని ఆటపట్టించారు?\""],
+    [58.58, 62, "\"రాయలవారినే! ఇంకెప్పుడూ మొహం చూపించకు అన్నారు.\""],
+    [62.43, 70.9, "కమల తల కొట్టుకుంది: \"బాగుంది! రాజుగారి కావ్యం మీద హాస్యమా? నాలుగు రోజులు ఇంట్లో కూర్చోండి. ఆయన కోపం అదే చల్లారుతుంది.\""],
+    [71.99, 73.28, "నాలుగు రోజులు గడిచాయి."],
+    [73.76, 77.02, "రామకృష్ణ లేని సభ, ఉప్పు లేని పప్పులా ఉంది."],
+    [77.02, 78.56, "ఎవరూ నవ్వడం లేదు."],
+    [78.95, 86.75, "తాతాచార్యులు ఒక హాస్యం చెప్పారు: \"ఒక ఏనుగు... ఒక చీమ... అంటే... చివర మర్చిపోయాను, ప్రభూ!\""],
+    [87.38, 88.41, "ఎవరూ నవ్వలేదు."],
+    [89.01, 92.48, "రాయలు రామకృష్ణ ఖాళీ చోటు వైపు చూసి నిట్టూర్చారు."],
+    [92.87, 95.12, "కానీ రమ్మని ఎలా పిలుస్తారు?"],
+    [95.48, 97.13, "రాజు మాట అంటే మాటే కదా!"],
+    [98.13, 101.56, "ఇంట్లో రామకృష్ణకు కూడా ఏమీ తోచడం లేదు."],
+    [102.09, 107.69, "ఐదో రోజు పొద్దున, వంటింట్లో బోర్లించిన ఒక పెద్ద కుండ అతని కంట పడింది."],
+    [108.43, 112.27, "దానికి రెండు చిన్న కన్నాలు చేసి, తల మీద బోర్లించుకున్నాడు!"],
+    [113.21, 115.71, "\"కమలా, నా మొహం కనిపిస్తోందా?\""],
+    [116.49, 125.73, "కమల పగలబడి నవ్వింది: \"లేదు! కుండకు కాళ్లు వచ్చినట్టుంది! అయ్యో, అది నా చింతపండు కుండండీ!\""],
+    [126.74, 129.78, "రామకృష్ణ కుండ తలతో వీధిలో నడిచాడు."],
+    [130.52, 132.79, "పిల్లలు కేరింతలు కొడుతూ వెంట పడ్డారు."],
+    [133.48, 134.48, "కుక్కలు మొరిగాయి."],
+    [135.06, 137.37, "పూలమ్మే అవ్వ నోరు తెరిచి చూసింది."],
+    [138.06, 145.49, "కోట గుమ్మం దగ్గర కాపలావాడు ఈటె అడ్డం పెట్టాడు: \"ఆగు! ఎవరు నువ్వు? మనిషివా, కుండవా?\""],
+    [146.11, 152.75, "కుండ లోపలి నుంచి గొంతు గుమగుమా మోగింది: \"రాయలవారి ఆజ్ఞను అక్షరాలా పాటిస్తున్నవాణ్ణి!\""],
+    [153.75, 158.2, "సభలోకి ఒక కుండ నడిచి వచ్చి, రాయలకు వంగి దణ్ణం పెట్టింది."],
+    [158.7, 162.67, "తాతాచార్యులు మండిపడ్డారు: \"ప్రభూ, ఇది సభకే అవమానం!\""],
+    [163.19, 168.13, "రాయలు గంభీరంగా అడిగారు: \"రామకృష్ణా! నిన్ను రావద్దన్నానా, లేదా?\""],
+    [168.76, 175.91, "\"లేదు మహారాజా! మొహం చూపించకు అన్నారు. రావద్దు అనలేదు. చూడండి, నా మొహం ఎక్కడైనా కనిపిస్తోందా?\""],
+    [176.92, 178.62, "రాయల మీసాలు వణికాయి."],
+    [179.18, 180.61, "పెదవులు బిగపట్టారు."],
+    [181.17, 184.47, "ఇక ఆపుకోలేక, కడుపు పట్టుకుని నవ్వేశారు!"],
+    [185.24, 188.58, "\"సరే సరే, ఆ ఆజ్ఞ రద్దు! ఆ కుండ తియ్యి!\""],
+    [189.3, 191.4, "రామకృష్ణ కుండ లాగాడు."],
+    [191.89, 192.99, "అది కదల్లేదు."],
+    [193.41, 194.34, "మళ్లీ లాగాడు."],
+    [194.83, 195.28, "ఊహూఁ!"],
+    [196.06, 197.99, "\"మహారాజా, ఇరుక్కుపోయింది!\""],
+    [198.72, 200.95, "తాతాచార్యులు కుండ పట్టుకుని లాగారు."],
+    [201.54, 204.16, "కాపలావాడు తాతాచార్యులను పట్టుకుని లాగాడు."],
+    [204.73, 207.03, "ఇద్దరూ దబ్బున వెనక్కి పడ్డారు!"],
+    [208.03, 210.3, "చివరికి రాయలే సింహాసనం దిగి వచ్చారు."],
+    [210.87, 213.47, "తన బంగారు కర్రతో కుండను మెల్లగా తట్టారు."],
+    [213.96, 214.29, "టక్!"],
+    [214.93, 216.14, "కుండ రెండుగా పగిలింది."],
+    [216.78, 221.17, "లోపల రామకృష్ణ మొహం, చింతపండు వాసనతో, నవ్వుతూ కనిపించింది!"],
+    [221.86, 224.46, "\"నీ మొహం చూసి ఎన్నాళ్లయిందయ్యా!\""],
+    [225.06, 231.06, "\"మహారాజా, నేను ఒక కుండలో ఇరుక్కున్నాను. మీరు కోపంలో ఇరుక్కున్నారు. రెండూ మీరే పగలగొట్టారు!\""],
+    [231.82, 234.29, "రాయలు అతన్ని గట్టిగా కౌగిలించుకున్నారు."],
+    [234.95, 239.57, "కోపం కూడా కుండ లాంటిదే, అది పగిలితేనే మనవాళ్ల మొహం కనిపిస్తుంది."]
+  ]
+}

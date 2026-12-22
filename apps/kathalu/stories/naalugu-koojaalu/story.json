@@ -1,0 +1,251 @@
+{
+  "id": "naalugu-koojaalu",
+  "title": "నాలుగు కూజాలు",
+  "titleEn": "The Four Vases",
+  "description": "King Krishnadevaraya loves his four porcelain vases so much that whoever breaks one must go to prison for life. When a young servant's hand slips, Tenali Ramakrishna walks into court with a stick and asks to see the other three. A Telugu Tenali tale, with painted pictures and a voice that tells it.",
+  "place": "Vijayanagara, in Krishnadevaraya's palace, in the rainy season",
+  "moral": "కూజా పగిలితే ఇంకోటి కొనవచ్చు, మనిషి బతుకు పగిలితే అతకలేం.",
+  "number": 31,
+  "published": "2026-12-22",
+  "themes": ["clever", "kind"],
+  "summary": "A servant breaks one of the king's four precious vases, so Tenali goes and breaks the other three.",
+  "series": {
+    "id": "tenali",
+    "part": 9
+  },
+  "cover": 6,
+  "translit": {
+    "రామకృష్ణ": "Ramakrishna",
+    "రాయల": "Rayala",
+    "రాయలు": "Rayalu",
+    "విజయనగర": "Vijayanagara",
+    "చిన్నయ్య": "Chinnayya",
+    "తాతాచార్య": "Tathacharya"
+  },
+  "narration": {
+    "file": "narration.mp3",
+    "seconds": 230.66,
+    "credit": "Told in Telugu by computer-made voices (Google Gemini: “Achernar” tells the story; “Alnilam”, “Puck”, “Sadachbia” and “Rasalgethi” speak for the people in it)."
+  },
+  "scenes": [
+    {
+      "img": "s1.jpg",
+      "alt": "The king lovingly polishes one of four tall white porcelain vases painted with blue flowers",
+      "t": 0,
+      "fx": "sparkle",
+      "cam": [1.2, 10, 0, 1.04, 0, 0],
+      "move": [19.34, 1.25, -7, 6],
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [11, 8, 11, 30]
+        },
+        {
+          "kind": "water",
+          "box": [13, 60, 12, 10]
+        }
+      ],
+      "te": "ఒకసారి దూరదేశపు వ్యాపారి ఒకడు రాయలవారికి నాలుగు కూజాలు కానుకగా ఇచ్చాడు. పాల నురుగులా తెల్లగా, వాటి మీద నీలం పువ్వులతో, ఎంతో అందంగా ఉన్నాయి. రాయలు రోజూ వాటిని చూసుకుని మురిసిపోయేవారు. చివరికి ఒక ఆజ్ఞ కూడా వేశారు: \"వీటిలో ఒక్కదాన్ని పగలగొట్టినా సరే, వాళ్లను జీవితాంతం చెరసాలలో వేయిస్తాను!\"",
+      "en": "Once, a merchant from a faraway land gave Rayalu four vases as a gift. White as the froth on milk, with blue flowers on them, they were very beautiful. Every day Rayalu looked at them and glowed with joy. In the end he even gave an order: \"Whoever breaks even one of these, I'll have them thrown in prison for life!\""
+    },
+    {
+      "img": "s2.jpg",
+      "alt": "Young Chinnayya holds his breath, knees knocking, as he dusts the king's four white vases",
+      "t": 26.57,
+      "fx": "sun",
+      "cam": [1.04, 0, 0, 1.04, 0, 0],
+      "move": [42.98, 1.28, -10, 5],
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [14, 46, 22, 14]
+        }
+      ],
+      "te": "ఆ కూజాలు తుడిచే పని చిన్నయ్యది. పద్దెనిమిదేళ్ల కుర్రాడు, ఎంతో మంచివాడు. ఆ ఆజ్ఞ విన్న రోజు నుంచి అతనికి నిద్ర లేదు. రోజూ పొద్దున్నే ఊపిరి బిగబట్టి, పువ్వును ముట్టుకున్నట్టు నెమ్మదిగా తుడిచేవాడు. పని అయ్యాక దణ్ణం పెట్టుకునేవాడు: \"అమ్మయ్య! ఈ రోజు కూడా నాలుగూ బాగానే ఉన్నాయి!\"",
+      "en": "Dusting those vases was Chinnayya's job. He was a lad of eighteen, and very good-hearted. From the day he heard that order, he couldn't sleep. Every morning he held his breath and dusted them slowly, as if he were touching a flower. When it was done he would join his palms: \"Phew! All four are safe today too!\""
+    },
+    {
+      "img": "s3.jpg",
+      "alt": "A pigeon flaps in at the window and Chinnayya kneels in dismay beside a broken vase, three left on the table",
+      "t": 47.39,
+      "fx": "none",
+      "cam": [1.04, 0, 0, 1.1, -3, 0],
+      "cut": "black",
+      "move": [69.11, 1.3, -12, -3],
+      "areas": [
+        {
+          "kind": "cloth",
+          "box": [14, 0, 28, 8]
+        }
+      ],
+      "te": "ఒకరోజు పొద్దున, పెద్ద ఉరుము ఉరిమింది. కిటికీలోంచి ఒక పావురం భయంతో రెక్కలు కొట్టుకుంటూ లోపలికి దూసుకొచ్చింది. చిన్నయ్య ఉలిక్కిపడ్డాడు. అతని మోచెయ్యి కూజాకు తగిలింది. ఠంగ్! తెల్లని ముక్కలు గది నిండా చెల్లాచెదురయ్యాయి. చిన్నయ్య తల పట్టుకుని కూలబడిపోయాడు: \"అయ్యో! కూజా పగిలిపోయింది! ఇప్పుడు నా గతేమిటి?\"",
+      "en": "One morning, there was a great clap of thunder. In through the window burst a pigeon, beating its wings in fright. Chinnayya jumped. His elbow touched a vase. Crash! White pieces scattered all over the room. Chinnayya held his head and sank to the floor: \"Oh no! The vase is broken! What will become of me now?\""
+    },
+    {
+      "img": "s4.jpg",
+      "alt": "The furious king points to the door as Chinnayya weeps, and Ramakrishna watches thoughtfully",
+      "t": 74.03,
+      "fx": "none",
+      "cam": [1.04, 0, 0, 1.04, 0, 0],
+      "move": [76.92, 1.24, -8, 6],
+      "areas": [
+        {
+          "kind": "water",
+          "box": [38, 55, 20, 12]
+        }
+      ],
+      "te": "సంగతి తెలియగానే రాయలు మండిపడ్డారు: \"నా ఆజ్ఞ తెలిసీ పగలగొట్టావా? రేపటి నుంచి నీ బతుకంతా చెరసాలలోనే!\" \"మహారాజా, పావురం వచ్చింది... చెయ్యి జారింది...\" కానీ రాయలు వినలేదు. సభలో అందరూ తల దించుకున్నారు. చిన్నయ్యను చూసి అందరికీ జాలేసింది. కానీ రాయల కోపం ముందు నోరు విప్పే ధైర్యం ఎవరికీ లేదు.",
+      "en": "When he heard of it, Rayalu blazed with anger: \"You knew my order, and you broke it? From tomorrow, you'll spend your whole life in prison!\" \"Your Majesty, a pigeon came in... my hand slipped...\" But Rayalu would not listen. Everyone in court hung their heads. They all felt sorry for Chinnayya. But no one had the courage to open their mouth before Rayalu's anger."
+    },
+    {
+      "img": "s5.jpg",
+      "alt": "By lamplight in a stone cell, Ramakrishna comforts Chinnayya and holds up three fingers with a sudden idea",
+      "t": 97.87,
+      "fx": "none",
+      "cam": [1.04, 0, 0, 1.04, 0, 0],
+      "cut": "black",
+      "move": [116.66, 1.22, 4, 2],
+      "areas": [
+        {
+          "kind": "flame",
+          "box": [52.2, 79, 2.8, 11]
+        }
+      ],
+      "light": [
+        {
+          "kind": "glow",
+          "at": [53.5, 85]
+        }
+      ],
+      "te": "ఆ రాత్రి రామకృష్ణ చిన్నయ్య దగ్గరికి వెళ్లాడు. చిన్నయ్య కళ్లు తుడుచుకుంటూ అన్నాడు: \"అయ్యా, నా బాధ నా గురించి కాదు. ఇంట్లో అమ్మ ఒక్కతే ఉంది. రేపు ఇంకెవరో ఆ కూజాలు తుడవాలి. వాళ్ల చెయ్యి కూడా జారితే?\" రామకృష్ణ ఒక్క క్షణం ఆలోచించాడు: \"ఇంకా ఎన్ని మిగిలాయి?\" \"మూడు.\" రామకృష్ణ కళ్లు మెరిశాయి: \"మూడేనా? అయితే పని సులువే!\"",
+      "en": "That night Ramakrishna went to see Chinnayya. Wiping his eyes, Chinnayya said: \"Sir, it isn't myself I'm sad for. My mother is all alone at home. And tomorrow somebody else must dust those vases. What if their hand slips too?\" Ramakrishna thought for a moment: \"How many are left?\" \"Three.\" Ramakrishna's eyes gleamed: \"Only three? Then it's an easy job!\""
+    },
+    {
+      "img": "s6.jpg",
+      "alt": "Ramakrishna tiptoes round the king's three white vases with a stout stick hidden behind his back",
+      "t": 126.01,
+      "fx": "sparkle",
+      "cam": [1.04, 0, 0, 1.04, 0, 0],
+      "cut": "black",
+      "move": [145.64, 1.28, 12, 2],
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [40, 44, 24, 5]
+        }
+      ],
+      "te": "మర్నాడు రామకృష్ణ ఒక చేతికర్రతో సభకు వచ్చాడు: \"మహారాజా, మిగిలిన మూడు కూజాలను ఒక్కసారి దగ్గరగా చూడనిస్తారా? అంత గొప్ప వస్తువులను నేనెప్పుడూ సరిగ్గా చూడలేదు.\" రాయలు మురిసిపోయి వాటిని తెప్పించారు. రామకృష్ణ వాటి చుట్టూ ఒకసారి తిరిగాడు. తాతాచార్యులకు ఎందుకో అనుమానం వచ్చింది: \"రామకృష్ణా, చూడటానికి కర్ర ఎందుకు?\"",
+      "en": "Next day Ramakrishna came to court with a walking stick: \"Your Majesty, may I look closely, just once, at the three vases that are left? I've never had a proper look at such precious things.\" Rayalu was delighted, and had them brought. Ramakrishna walked once round them. Somehow Tathacharya grew suspicious: \"Ramakrishna, what do you need a stick for, to look?\""
+    },
+    {
+      "img": "s7.jpg",
+      "alt": "Ramakrishna leans calmly on his stick among broken porcelain as the king leaps up in fury",
+      "t": 148.98,
+      "fx": "none",
+      "cam": [1.04, 0, 0, 1.04, 0, 0],
+      "move": [165.97, 1.24, -10, 6],
+      "areas": [
+        {
+          "kind": "water",
+          "box": [44, 48, 13, 12]
+        }
+      ],
+      "te": "రామకృష్ణ కర్ర ఎత్తాడు. ఠంగ్! ఒకటి. ఠంగ్! రెండు. ఠంగ్! మూడు. మూడు కూజాలూ ముక్కలైపోయాయి! సభ అంతా కొయ్యబారిపోయింది. తాతాచార్యులు దబ్బున కింద పడ్డారు. రాయలు సింహాసనం మీద నుంచి ఎగిరి లేచారు: \"రామకృష్ణా! నీకు పిచ్చి పట్టిందా? ఏం చేశావో తెలుస్తోందా?\" \"తెలుసు మహారాజా. ముగ్గురి ప్రాణాలు కాపాడాను.\"",
+      "en": "Ramakrishna raised the stick. Crash! One. Crash! Two. Crash! Three. All three vases were in pieces! The whole court froze. Tathacharya fell down with a thump. Rayalu leapt up from his throne: \"Ramakrishna! Have you gone mad? Do you know what you've done?\" \"I do, Your Majesty. I've saved three people's lives.\""
+    },
+    {
+      "img": "s8.jpg",
+      "alt": "Ramakrishna holds out his wrists to be tied, and the king sits lost in thought, his anger gone",
+      "t": 174.67,
+      "fx": "none",
+      "cam": [1.04, 0, 0, 1.04, 0, 0],
+      "move": [197.72, 1.24, -10, 0],
+      "areas": [
+        {
+          "kind": "flame",
+          "box": [62.5, 61, 4, 8]
+        },
+        {
+          "kind": "water",
+          "box": [41, 48, 14, 16]
+        }
+      ],
+      "te": "రామకృష్ణ నెమ్మదిగా చెప్పాడు: \"మహారాజా, మట్టితో చేసింది ఏదో ఒక రోజు పగలక తప్పదు. ఈ మూడూ పగిలిన రోజున, ఇంకో ముగ్గురు చిన్నయ్యలు చెరసాలకు వెళ్లేవారు. ముగ్గురు అమ్మలు ఏడ్చేవారు. అందుకే మూడూ నేనే పగలగొట్టాను. ఆ ముగ్గురి బదులు నన్ను ఒక్కణ్ణే చెరసాలలో వేయండి.\" రామకృష్ణ రెండు చేతులూ చాచాడు. సభ అంతా నిశ్శబ్దం. రాయల తల నెమ్మదిగా వాలిపోయింది.",
+      "en": "Ramakrishna said softly: \"Your Majesty, what is made of clay must break one day or another. On the days these three broke, three more Chinnayyas would have gone to prison. Three mothers would have wept. So I broke all three myself. Put me alone in prison, in place of those three.\" Ramakrishna held out both his hands. The whole court was silent. Slowly, Rayalu's head sank."
+    },
+    {
+      "img": "s9.jpg",
+      "alt": "The king rests a kind hand on happy Chinnayya's shoulder beside a simple clay pot full of flowers",
+      "t": 203.32,
+      "fx": "petals",
+      "cam": [1.22, -7, 6, 1.04, 0, 0],
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [74, 8, 14, 32]
+        },
+        {
+          "kind": "leaves",
+          "box": [79, 60, 11, 20]
+        }
+      ],
+      "te": "రాయలు చిన్నయ్యను పిలిపించి, భుజం మీద చెయ్యి వేశారు: \"నన్ను క్షమించు, నాయనా. నాలుగు కూజాల కోసం నాలుగు బతుకులు పగలగొట్టబోయాను.\" మర్నాడు చిన్నయ్య, వాళ్ల అమ్మ చేసిన ఒక మట్టి కుండలో పూలు పెట్టి తెచ్చాడు. రాయలు దాన్ని కూజాల చోటే పెట్టించారు. \"మహారాజా, ఇది పగిలితే?\" \"ఇంకో కుండ చేయమని మీ అమ్మను అడుగుదాం!\" కూజా పగిలితే ఇంకోటి కొనవచ్చు, మనిషి బతుకు పగిలితే అతకలేం.",
+      "en": "Rayalu sent for Chinnayya and laid a hand on his shoulder: \"Forgive me, my boy. For the sake of four vases, I nearly broke four lives.\" The next day Chinnayya brought flowers in a clay pot his mother had made. Rayalu had it placed just where the vases had been. \"Your Majesty, what if this one breaks?\" \"Then we'll ask your mother to make another!\" If a vase breaks, you can buy another; if a person's life breaks, it can't be stuck together."
+    }
+  ],
+  "cues": [
+    [0, 5.59, "ఒకసారి దూరదేశపు వ్యాపారి ఒకడు రాయలవారికి నాలుగు కూజాలు కానుకగా ఇచ్చాడు."],
+    [6.45, 12.56, "పాల నురుగులా తెల్లగా, వాటి మీద నీలం పువ్వులతో, ఎంతో అందంగా ఉన్నాయి."],
+    [13.32, 16.49, "రాయలు రోజూ వాటిని చూసుకుని మురిసిపోయేవారు."],
+    [16.88, 25.57, "చివరికి ఒక ఆజ్ఞ కూడా వేశారు: \"వీటిలో ఒక్కదాన్ని పగలగొట్టినా సరే, వాళ్లను జీవితాంతం చెరసాలలో వేయిస్తాను!\""],
+    [26.57, 28.32, "ఆ కూజాలు తుడిచే పని చిన్నయ్యది."],
+    [28.87, 31.5, "పద్దెనిమిదేళ్ల కుర్రాడు, ఎంతో మంచివాడు."],
+    [32.15, 34.63, "ఆ ఆజ్ఞ విన్న రోజు నుంచి అతనికి నిద్ర లేదు."],
+    [35.24, 39.65, "రోజూ పొద్దున్నే ఊపిరి బిగబట్టి, పువ్వును ముట్టుకున్నట్టు నెమ్మదిగా తుడిచేవాడు."],
+    [40.32, 46.39, "పని అయ్యాక దణ్ణం పెట్టుకునేవాడు: \"అమ్మయ్య! ఈ రోజు కూడా నాలుగూ బాగానే ఉన్నాయి!\""],
+    [47.39, 49.86, "ఒకరోజు పొద్దున, పెద్ద ఉరుము ఉరిమింది."],
+    [50.48, 55.47, "కిటికీలోంచి ఒక పావురం భయంతో రెక్కలు కొట్టుకుంటూ లోపలికి దూసుకొచ్చింది."],
+    [56.49, 57.82, "చిన్నయ్య ఉలిక్కిపడ్డాడు."],
+    [58.56, 60.34, "అతని మోచెయ్యి కూజాకు తగిలింది."],
+    [61.17, 61.47, "ఠంగ్!"],
+    [62.36, 65.37, "తెల్లని ముక్కలు గది నిండా చెల్లాచెదురయ్యాయి."],
+    [65.85, 73.03, "చిన్నయ్య తల పట్టుకుని కూలబడిపోయాడు: \"అయ్యో! కూజా పగిలిపోయింది! ఇప్పుడు నా గతేమిటి?\""],
+    [74.03, 82.02, "సంగతి తెలియగానే రాయలు మండిపడ్డారు: \"నా ఆజ్ఞ తెలిసీ పగలగొట్టావా? రేపటి నుంచి నీ బతుకంతా చెరసాలలోనే!\""],
+    [82.64, 85.9, "\"మహారాజా, పావురం వచ్చింది... చెయ్యి జారింది...\""],
+    [86.5, 87.77, "కానీ రాయలు వినలేదు."],
+    [88.18, 90.02, "సభలో అందరూ తల దించుకున్నారు."],
+    [90.56, 92.64, "చిన్నయ్యను చూసి అందరికీ జాలేసింది."],
+    [93.22, 96.87, "కానీ రాయల కోపం ముందు నోరు విప్పే ధైర్యం ఎవరికీ లేదు."],
+    [97.87, 100.47, "ఆ రాత్రి రామకృష్ణ చిన్నయ్య దగ్గరికి వెళ్లాడు."],
+    [101.03, 113.4, "చిన్నయ్య కళ్లు తుడుచుకుంటూ అన్నాడు: \"అయ్యా, నా బాధ నా గురించి కాదు. ఇంట్లో అమ్మ ఒక్కతే ఉంది. రేపు ఇంకెవరో ఆ కూజాలు తుడవాలి. వాళ్ల చెయ్యి కూడా జారితే?\""],
+    [114.19, 118.17, "రామకృష్ణ ఒక్క క్షణం ఆలోచించాడు: \"ఇంకా ఎన్ని మిగిలాయి?\""],
+    [119.21, 119.65, "\"మూడు.\""],
+    [120.41, 124.96, "రామకృష్ణ కళ్లు మెరిశాయి: \"మూడేనా? అయితే పని సులువే!\""],
+    [126.01, 136.79, "మర్నాడు రామకృష్ణ ఒక చేతికర్రతో సభకు వచ్చాడు: \"మహారాజా, మిగిలిన మూడు కూజాలను ఒక్కసారి దగ్గరగా చూడనిస్తారా? అంత గొప్ప వస్తువులను నేనెప్పుడూ సరిగ్గా చూడలేదు.\""],
+    [137.46, 139.72, "రాయలు మురిసిపోయి వాటిని తెప్పించారు."],
+    [140.14, 142.28, "రామకృష్ణ వాటి చుట్టూ ఒకసారి తిరిగాడు."],
+    [142.78, 147.98, "తాతాచార్యులకు ఎందుకో అనుమానం వచ్చింది: \"రామకృష్ణా, చూడటానికి కర్ర ఎందుకు?\""],
+    [148.98, 150.17, "రామకృష్ణ కర్ర ఎత్తాడు."],
+    [150.91, 151.21, "ఠంగ్!"],
+    [151.51, 151.86, "ఒకటి."],
+    [152.32, 152.62, "ఠంగ్!"],
+    [152.94, 153.29, "రెండు."],
+    [153.83, 154.13000000000002, "ఠంగ్!"],
+    [154.42, 154.73, "మూడు."],
+    [155.76, 157.31, "మూడు కూజాలూ ముక్కలైపోయాయి!"],
+    [158.1, 159.78, "సభ అంతా కొయ్యబారిపోయింది."],
+    [160.61, 162.26, "తాతాచార్యులు దబ్బున కింద పడ్డారు."],
+    [163.06, 169.95, "రాయలు సింహాసనం మీద నుంచి ఎగిరి లేచారు: \"రామకృష్ణా! నీకు పిచ్చి పట్టిందా? ఏం చేశావో తెలుస్తోందా?\""],
+    [170.71, 173.67, "\"తెలుసు మహారాజా. ముగ్గురి ప్రాణాలు కాపాడాను.\""],
+    [174.67, 194.65, "రామకృష్ణ నెమ్మదిగా చెప్పాడు: \"మహారాజా, మట్టితో చేసింది ఏదో ఒక రోజు పగలక తప్పదు. ఈ మూడూ పగిలిన రోజున, ఇంకో ముగ్గురు చిన్నయ్యలు చెరసాలకు వెళ్లేవారు. ముగ్గురు అమ్మలు ఏడ్చేవారు. అందుకే మూడూ నేనే పగలగొట్టాను. ఆ ముగ్గురి బదులు నన్ను ఒక్కణ్ణే చెరసాలలో వేయండి.\""],
+    [195.22, 197.34, "రామకృష్ణ రెండు చేతులూ చాచాడు."],
+    [197.72, 199.23, "సభ అంతా నిశ్శబ్దం."],
+    [200.01, 202.26, "రాయల తల నెమ్మదిగా వాలిపోయింది."],
+    [203.32, 211.98, "రాయలు చిన్నయ్యను పిలిపించి, భుజం మీద చెయ్యి వేశారు: \"నన్ను క్షమించు, నాయనా. నాలుగు కూజాల కోసం నాలుగు బతుకులు పగలగొట్టబోయాను.\""],
+    [212.93, 217.01, "మర్నాడు చిన్నయ్య, వాళ్ల అమ్మ చేసిన ఒక మట్టి కుండలో పూలు పెట్టి తెచ్చాడు."],
+    [217.5, 219.89, "రాయలు దాన్ని కూజాల చోటే పెట్టించారు."],
+    [220.93, 222.5, "\"మహారాజా, ఇది పగిలితే?\""],
+    [223.75, 225.22, "\"ఇంకో కుండ చేయమని మీ అమ్మను అడుగుదాం!\""],
+    [226.29, 230.66, "కూజా పగిలితే ఇంకోటి కొనవచ్చు, మనిషి బతుకు పగిలితే అతకలేం."]
+  ]
+}

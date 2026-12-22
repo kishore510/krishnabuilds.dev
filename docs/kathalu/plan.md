@@ -495,7 +495,7 @@ next Kathalu set" (or "Finish the Kathalu set" to carry one on); see
 
 - **Next: Set D, in the new year.** Sets A to C are made. The owner is
   looking at January's viewing data first; then "Make the next Kathalu
-  set" takes Set D (#30–32) in `docs/kathalu/backlog.md`, written to the
+  set" takes Set D (#33–35) in `docs/kathalu/backlog.md`, written to the
   longer length (see "Longer sets and moral tales"). Check the Gemini
   credit covers about £3 first.
 - **From Phase C1** (0.34.0): `pnpm story set <set-id>` reads

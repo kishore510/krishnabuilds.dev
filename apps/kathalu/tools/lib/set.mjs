@@ -544,11 +544,13 @@ const esc = (p) => p.replace(/[\\':]/g, (c) => `\\${c}`);
  * the words, and the veena (input 1), all fading in from black.
  * @param {string} ass @param {string} fonts
  */
-export function openGraph(ass, fonts, seconds = SET_OPEN.seconds) {
+export function openGraph(ass, fonts, seconds = SET_OPEN.seconds, dim = false) {
+  // Under a list of stories the painting goes dark, so the words read at phone size.
+  const dark = dim ? ",colorchannelmixer=rr=0.38:gg=0.34:bb=0.34" : "";
   const frames = Math.round(seconds * FPS);
   const e = camExpr([1, 0, 0, 1.06, 0, -2], frames);
   return [
-    `[0:v]scale=5504:3072,setsar=1,zoompan=z='${e.z}':x='${e.x}':y='${e.y}':d=${frames}:s=${SIZE}:fps=${FPS},ass='${esc(ass)}':fontsdir='${esc(fonts)}':shaping=complex,format=yuv420p,trim=duration=${seconds}[vout]`,
+    `[0:v]scale=5504:3072,setsar=1,zoompan=z='${e.z}':x='${e.x}':y='${e.y}':d=${frames}:s=${SIZE}:fps=${FPS}${dark},ass='${esc(ass)}':fontsdir='${esc(fonts)}':shaping=complex,format=yuv420p,trim=duration=${seconds}[vout]`,
     `[1:a]aresample=44100,volume=${INTRO.volume},apad,atrim=0:${seconds}[aout]`,
   ].join(";\n");
 }

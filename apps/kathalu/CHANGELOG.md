@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.40.0 (2026-12-22): Set E, Tenali under the Pot (Tenali 8, 9 and 10)
+
+- The fourth story set, made before Set D at the owner's call: three linked Tenali Ramakrishna tales about King Krishnadevaraya's temper, which Ramakrishna cools once with rain, once by standing up to it, and once with a pot. Each is its own page on the site and stands alone; YouTube gets one video of the three, కుండ కింద తెనాలి · Tenali under the Pot, with a trailer, narrated bridges and chapters. The first set written to the longer length: nine scenes and about 3¾ minutes a story.
+- Erra Nemali (The Red Peacock), the end of summer: Tathacharya sells the King a red peacock "born once in a hundred years"; Ramakrishna notices his red fingertips, finds the unpaid painter Pullayya, and brings four more, and the first rain washes all five blue.
+- Naalugu Koojaalu (The Four Vases), the rains: the King will jail for life whoever breaks one of his four porcelain vases, and a pigeon startles the young servant Chinnayya into it; Ramakrishna breaks the other three with a stick, to save the three people who would have broken them.
+- Nee Moham Choopinchaku (Don't Show Me Your Face): banished for a joke about the King's long poem, Ramakrishna comes to court with Kamala's tamarind pot over his head; it sticks, and the King himself has to break it.
+- Achernar narrates all three, with the kept voices for Ramakrishna, the King, Tathacharya and Kamala, and new ones for Pullayya (Enceladus), Chinnayya (Puck) and the gate guard (Orus). Staged with a beat (the King scowling until he bursts out laughing at the pot), rain and water, lamp flames and glow, moving cloth and leaves, and the camera on the key lines.
+- A set's opening card darkens its picture behind the list of stories, so the words read at phone size.
+- The pipeline reads a digit in a transcript as the word that was said ("3" as "మూడు"), so a one-word line that is a number can be timed.
+
 ## 0.39.0 (2026-12-21): a trailer to open a set
 
 - A set's video can open with a trailer instead of a single cut-out moment, which read as a bad join (the owner's catch on Set C): three quick lines from its stories, each in its own voice over its own moving picture, under a corner tag "నేటి కథల్లో · In today's episode"; then the three stories side by side as panels with their titles, the channel's badge and the veena, and a short narrated line. Set C's: Seenu's "అబ్బా! చేదు!", his "అమ్మమ్మా, ఇక బడికి ఎలా వెళ్లాలి?" at the flood, Veerayya Tata's "చెవి మాత్రం జాగ్రత్త!", then "సీను ఆరు రుచులు ఎలా చూశాడో, వినండి!" (about 2p).
