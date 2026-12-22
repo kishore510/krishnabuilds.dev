@@ -42,7 +42,10 @@ cover: 6
 ## Scene 1
 
 fx: sparkle
-cam: 1.04 0 0 1.2 0 2
+cam: 1.2 10 0 1.04 0 0
+move: krishnadevaraya 1.25 -7 6
+area: leaves 11 8 11 30
+area: water 13 60 12 10
 who: krishnadevaraya
 paint: Bright, vivid, cheerful colours and golden light, lively comic expressions, in the spirit of a funny tale. A sunlit palace room with carved pillars. On a long low carved wooden table stand exactly four tall, slender white porcelain vases with delicate blue flowers painted on them, in a neat row. King Krishnadevaraya bends over them lovingly, polishing one with the end of his silk sash, his face glowing like a child with a new toy. Nobody else in the picture.
 alt: The king lovingly polishes one of four tall white porcelain vases painted with blue flowers
@@ -53,7 +56,8 @@ en: Once, a merchant from a faraway land gave Rayalu four vases as a gift. White
 
 fx: sun
 cam: 1.04 0 0 1.04 0 0
-move: servant 1.25 0 5
+move: servant 1.28 -10 5
+area: leaves 14 46 22 14
 who: servant
 paint: Bright, vivid, cheerful colours, soft morning light, lively comic expressions, in the spirit of a funny tale. The same palace room with carved pillars and an open window with a grey rainy-season sky. On a long low carved wooden table stand exactly four tall, slender white porcelain vases with blue flowers. The thin young servant Chinnayya dusts one of them with a soft cloth, holding his breath, eyes wide, sweat on his forehead, his knees knocking. Nobody else in the picture.
 alt: Young Chinnayya holds his breath, knees knocking, as he dusts the king's four white vases
@@ -64,10 +68,11 @@ en: Dusting those vases was Chinnayya's job. He was a lad of eighteen, and very 
 
 fx: none
 cut: black
-cam: 1.04 0 0 1.04 0 0
-move: servant 1.25 0 2
+cam: 1.04 0 0 1.1 -3 0
+move: servant 1.3 -12 -3
+area: cloth 14 0 28 8
 who: servant
-paint: Vivid colours, stormy grey light through the window, lively expressions, in the spirit of a funny but touching tale. The same palace room with carved pillars. A grey pigeon flaps wildly in through the open window. The thin young servant Chinnayya kneels on the floor with both hands on his head and his mouth open in dismay, beside the scattered white and blue pieces of one broken porcelain vase. Behind him on the long low table stand exactly three tall white vases with blue flowers. Nobody else in the picture.
+paint: Vivid colours, stormy grey light, lively expressions, in the spirit of a funny but touching tale. A palace room with carved pillars and an open window with rain outside; a grey pigeon flaps wildly in through it. On the left half of the picture, a long low carved table holds a tight group of three tall slender white porcelain vases with blue flowers, standing side by side, almost touching: three whole vases. On the right half, the thin young servant Chinnayya kneels on the floor with both hands on his head and his mouth open in dismay, looking down at a small heap of flat broken white and blue porcelain pieces, all in shards. No vase stands or lies anywhere on the floor. Nobody else in the picture.
 alt: A pigeon flaps in at the window and Chinnayya kneels in dismay beside a broken vase, three left on the table
 te: ఒకరోజు పొద్దున, పెద్ద ఉరుము ఉరిమింది. కిటికీలోంచి ఒక పావురం భయంతో రెక్కలు కొట్టుకుంటూ లోపలికి దూసుకొచ్చింది. చిన్నయ్య ఉలిక్కిపడ్డాడు. అతని మోచెయ్యి కూజాకు తగిలింది. ఠంగ్! తెల్లని ముక్కలు గది నిండా చెల్లాచెదురయ్యాయి. చిన్నయ్య తల పట్టుకుని కూలబడిపోయాడు: [servant] "అయ్యో! కూజా పగిలిపోయింది! ఇప్పుడు నా గతేమిటి?"
 en: One morning, there was a great clap of thunder. In through the window burst a pigeon, beating its wings in fright. Chinnayya jumped. His elbow touched a vase. Crash! White pieces scattered all over the room. Chinnayya held his head and sank to the floor: "Oh no! The vase is broken! What will become of me now?"
@@ -76,7 +81,8 @@ en: One morning, there was a great clap of thunder. In through the window burst 
 
 fx: none
 cam: 1.04 0 0 1.04 0 0
-move: krishnadevaraya 1.24 0 6
+move: krishnadevaraya 1.24 -8 6
+area: water 38 55 20 12
 who: krishnadevaraya, servant, tenali
 paint: Vivid colours and golden light, dramatic but not frightening, in the spirit of a folk tale. The golden pillared court hall. King Krishnadevaraya has risen from his throne, furious, pointing towards the door. The thin young servant Chinnayya stands before him, head bowed, tears on his cheeks, a guard holding his arm. Ramakrishna watches from the side with a serious, thoughtful face. Courtiers look at the floor. Every person in the picture is whole, and nobody stands behind the throne.
 alt: The furious king points to the door as Chinnayya weeps, and Ramakrishna watches thoughtfully
@@ -87,9 +93,10 @@ en: When he heard of it, Rayalu blazed with anger: "You knew my order, and you b
 
 fx: none
 cut: black
-cam: 1.04 0 0 1.06 0 0
-move: tenali 1.25 -4 3
-light: glow 50 50
+cam: 1.04 0 0 1.04 0 0
+move: tenali 1.22 4 2
+area: flame 52.2 79 2.8 11
+light: glow 53.5 85
 who: tenali, servant
 paint: Bright, vivid colours, night lit by one warm clay oil lamp, tender, hopeful mood, in the spirit of a folk tale. A simple stone room in the palace with a barred window and rain falling in the blue night outside. The thin young servant Chinnayya sits on the floor hugging his knees. Ramakrishna sits beside him, a kind hand on his shoulder, holding up three fingers of his other hand with a sudden sparkle in his eyes. A clay oil lamp burns on the floor between them.
 alt: By lamplight in a stone cell, Ramakrishna comforts Chinnayya and holds up three fingers with a sudden idea
@@ -101,7 +108,8 @@ en: That night Ramakrishna went to see Chinnayya. Wiping his eyes, Chinnayya sai
 fx: sparkle
 cut: black
 cam: 1.04 0 0 1.04 0 0
-move: tenali 1.22 -4 3
+move: tathacharya 1.28 12 2
+area: leaves 40 44 24 5
 who: tenali, krishnadevaraya, tathacharya
 paint: Bright, vivid, cheerful colours and golden light, lively comic expressions, in the spirit of a funny tale. The golden pillared court hall. On a long low carved table in the middle stand exactly three tall white porcelain vases with blue flowers, whole and shining. Ramakrishna circles them on tiptoe with an innocent face, holding a stout bamboo walking stick behind his back. King Krishnadevaraya watches proudly from his throne, and the plump royal priest Tathacharya eyes the stick with sudden alarm. Every person in the picture is whole, and nobody stands behind the throne.
 alt: Ramakrishna tiptoes round the king's three white vases with a stout stick hidden behind his back
@@ -112,7 +120,8 @@ en: Next day Ramakrishna came to court with a walking stick: "Your Majesty, may 
 
 fx: none
 cam: 1.04 0 0 1.04 0 0
-move: krishnadevaraya 1.2 0 3
+move: krishnadevaraya 1.24 -10 6
+area: water 44 48 13 12
 who: tenali, krishnadevaraya, tathacharya
 paint: Bright, vivid colours and golden light, big lively comic expressions, in the spirit of a funny tale. The golden pillared court hall. Ramakrishna stands calmly, leaning on his bamboo stick, beside a long low carved table that is now empty, with white and blue porcelain pieces scattered over the table and floor. King Krishnadevaraya has leapt up from his throne in shock and fury, both hands on his turban. The plump royal priest Tathacharya has fallen back onto his bottom, mouth wide open. No whole vases anywhere. Every person in the picture is whole, and nobody stands behind the throne.
 alt: Ramakrishna leans calmly on his stick among broken porcelain as the king leaps up in fury
@@ -123,7 +132,9 @@ en: Ramakrishna raised the stick. Crash! One. Crash! Two. Crash! Three. All thre
 
 fx: none
 cam: 1.04 0 0 1.04 0 0
-move: 3 1.24 2 5
+move: 3 1.24 -10 0
+area: flame 62.5 61 4 8
+area: water 41 48 14 16
 who: tenali, krishnadevaraya
 paint: Warm golden light, a quiet, touching moment, in the spirit of a folk tale. The golden pillared court hall. Ramakrishna, sincere and gentle, stands before the king with both wrists held out together as if to be tied, his stick laid on the floor among white and blue porcelain pieces. King Krishnadevaraya sits back on his throne, his anger gone, a hand to his chin, eyes lowered in thought and shame. Courtiers watch, hushed. Every person in the picture is whole, and nobody stands behind the throne.
 alt: Ramakrishna holds out his wrists to be tied, and the king sits lost in thought, his anger gone
@@ -133,7 +144,9 @@ en: Ramakrishna said softly: "Your Majesty, what is made of clay must break one 
 ## Scene 9
 
 fx: petals
-cam: 1.2 0 3 1.04 0 0
+cam: 1.22 -7 6 1.04 0 0
+area: leaves 74 8 14 32
+area: leaves 79 60 11 20
 who: krishnadevaraya, servant, tenali
 paint: Bright, vivid, cheerful colours and warm golden light, a joyful, tender mood, in the spirit of a folk tale. A sunlit palace room with carved pillars. On a long low carved table stands one simple round red-clay pot filled with fresh jasmine and marigolds. King Krishnadevaraya rests a fatherly hand on the shoulder of the thin young servant Chinnayya, who smiles through happy tears with palms joined. Ramakrishna leans on a pillar, smiling. No porcelain vases. Every person in the picture is whole.
 alt: The king rests a kind hand on happy Chinnayya's shoulder beside a simple clay pot full of flowers

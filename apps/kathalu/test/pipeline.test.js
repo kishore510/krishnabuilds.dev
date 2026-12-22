@@ -7,7 +7,7 @@ import { APP_DIR } from "../scripts/story.mjs";
 import { latinFor } from "../scripts/translit.mjs";
 import { castFor, draftProblems, hasVoices, moveStart, staging, speechTagWarnings, NARRATOR, parseDraft, splitSpeakers, teluguHash, template } from "../tools/lib/draft.mjs";
 import { bridge, fillHoles, peopleMask } from "../tools/lib/layers.mjs";
-import { capPieces, compareCues, piecesFromSilences, sentences, timeStory, unLatin } from "../tools/lib/timing.mjs";
+import { capPieces, compareCues, numbersInWords, piecesFromSilences, sentences, timeStory, unLatin } from "../tools/lib/timing.mjs";
 import { budgetPence, clipPlan, finishGraph, hasSpeech, motionPrompt, pence, pounds, sceneGraph, TOKENS_PER_CLIP } from "../tools/lib/animation.mjs";
 import { assTime, buildAss, buildCoverAss, buildSrt, camExpr, CHANNEL, coverGraph, coverLayout, coverLines, coverOverlaySvg, END_SCREEN, filterGraph, INTRO, MOTION, sceneFrames, shortCut, videoPictures } from "../tools/lib/video.mjs";
 
@@ -617,5 +617,13 @@ describe("the YouTube cover", () => {
     const g = coverGraph("/w/cover.ass", "/w/fonts/");
     expect(g).toMatch(/^\[0:v\]scale=1280:720/);
     expect(g).toContain("[pic][1:v]overlay=0:0,ass='/w/cover.ass':fontsdir='/w/fonts/':shaping=complex[vout]");
+  });
+});
+
+describe("numbers in a transcript", () => {
+  it("turns the transcriber's digits back into the words that were said", () => {
+    expect(numbersInWords("3")).toBe("మూడు");
+    expect(numbersInWords("మిగిలిన 3 కూజాలను, 10")).toBe("మిగిలిన మూడు కూజాలను, పది");
+    expect(numbersInWords("1509")).toBe("1509");
   });
 });

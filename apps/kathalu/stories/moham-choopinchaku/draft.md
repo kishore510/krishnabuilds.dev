@@ -44,8 +44,8 @@ cover: 6
 ## Scene 1
 
 fx: heat
-cam: 1.04 0 0 1.08 0 0
-move: tathacharya 1.24 -6 3
+cam: 1.04 0 0 1.08 0 2
+move: tathacharya 1.26 -12 2
 who: krishnadevaraya, tathacharya, tenali
 paint: Bright, vivid colours, hazy hot afternoon light, lively comic expressions, in the spirit of a funny tale. The golden pillared court hall. King Krishnadevaraya stands before his throne reciting grandly from a long palm-leaf manuscript, one arm raised, eyes closed in bliss. Around him the courtiers droop, nodding off against the pillars, one fanning himself. The plump royal priest Tathacharya claps politely with half-shut eyes. Ramakrishna stifles a yawn. The manuscript is blank, no writing anywhere. Every person in the picture is whole, and nobody stands behind the throne.
 alt: The king recites his long poem in bliss while the hot, sleepy court nods off around him
@@ -56,7 +56,9 @@ en: A hot, sticky afternoon. Rayalu was reading out in court the new poem he had
 
 fx: heat
 cam: 1.04 0 0 1.04 0 0
-move: 5 1.25 0 6
+move: 5 1.28 6 8
+area: cloth 22 6 12 34
+area: leaves 90 10 9 14
 who: krishnadevaraya, tenali
 paint: Bright, vivid colours, hot afternoon light, big lively comic expressions, in the spirit of a funny tale. The golden pillared court hall. King Krishnadevaraya, face red with anger, eyebrows bristling, points straight at the door with one hand, a long blank palm-leaf manuscript crushed in the other. Ramakrishna stands before him with his hand over his own mouth, eyes wide, realising his joke has gone too far. Behind them courtiers hide their laughter behind their hands. No writing anywhere. Every person in the picture is whole, and nobody stands behind the throne.
 alt: The red-faced king points at the door while Ramakrishna claps a hand over his mouth
@@ -67,8 +69,10 @@ en: Rayalu turned happily to Ramakrishna: "How do you like it, Ramakrishna?" "Wo
 
 fx: none
 cut: black
-cam: 1.04 0 0 1.06 0 0
-move: kamala 1.24 0 4
+cam: 1.04 0 0 1.04 0 0
+move: kamala 1.24 -5 3
+area: leaves 26 47 13 16
+area: leaves 34 3 11 14
 who: tenali, kamala
 paint: Bright, vivid colours, warm evening light, lively comic expressions, in the spirit of a funny tale. The small courtyard of a simple house with a tulasi plant. Ramakrishna sits glumly on the raised verandah, chin in both hands. His wife Kamala stands before him with one hand on her hip and a wooden ladle in the other, scolding him, half cross and half smiling. Behind them, through the open kitchen door, a row of big round red-clay pots.
 alt: Kamala scolds glum Ramakrishna on their verandah, ladle in hand, big clay pots behind them
@@ -79,8 +83,8 @@ en: Ramakrishna came home downcast and sat on the verandah. Hand on her hip, Kam
 
 fx: heat
 cut: black
-cam: 1.04 0 0 1.06 0 0
-move: 6 1.25 0 6
+cam: 1.04 0 0 1.04 0 0
+move: 6 1.28 -12 4
 who: krishnadevaraya, tathacharya
 paint: Bright, vivid colours, dull, heavy afternoon light, lively comic expressions, in the spirit of a funny tale. The golden pillared court hall, very quiet. King Krishnadevaraya slumps on his throne, bored and gloomy, cheek on his fist, gazing sideways at an empty cushion on the floor among the seated courtiers. The plump royal priest Tathacharya stands before him telling a joke with a big forced grin and raised hands; nobody laughs. Every person in the picture is whole, and nobody stands behind the throne.
 alt: The bored king gazes at an empty cushion while Tathacharya tells a joke that nobody laughs at
@@ -91,7 +95,7 @@ en: Four days passed. The court without Ramakrishna was like dal without salt. N
 
 fx: none
 cam: 1.04 0 0 1.04 0 0
-move: tenali 1.24 -4 4
+move: tenali 1.24 -3 7
 who: kamala, tenali
 paint: Bright, vivid, cheerful colours, morning light from a small window, big comic expressions, in the spirit of a funny tale. A simple village-style kitchen with a clay stove and a row of round red-clay pots. A lean young man in a worn off-white dhoti with a faded saffron cloth on one shoulder stands with a big round red-clay pot upside down over his whole head, down to his shoulders; the pot has two small round eye-holes, through which two eyes twinkle, and no other part of his face or hair can be seen. His arms are spread as if to say how do I look. His wife Kamala bends double laughing, a hand over her mouth, some spilled tamarind on the floor.
 alt: In the kitchen Ramakrishna stands with a big clay pot over his head, eyes twinkling through two holes, as Kamala laughs
@@ -101,10 +105,11 @@ en: At home, Ramakrishna was bored too. On the morning of the fifth day, a big p
 ## Scene 6
 
 fx: sun
-cam: 1.04 0 0 1.14 -3 2
-move: guard 1.24 -8 4
+cam: 1.04 0 0 1.12 3 2
+move: guard 1.26 -12 3
+area: leaves 20 6 11 20
 who: tenali
-paint: Bright, vivid, cheerful colours, sunny morning, big comic expressions, in the spirit of a funny tale. A busy street of old Vijayanagara leading to a tall palace gate. A lean young man in a worn off-white dhoti with a faded saffron cloth on one shoulder strides along proudly with a big round red-clay pot upside down over his whole head, down to his shoulders; the pot has two small round eye-holes with two twinkling eyes, and no other part of his face or hair can be seen. Laughing children skip along behind him, a dog barks, a flower-seller stares. At the gate a big moustached guard with a spear leans down to peer at the pot, baffled. Only one person wears a pot. No writing anywhere.
+paint: Bright, vivid, cheerful colours, sunny morning, big comic expressions, in the spirit of a funny tale. A busy street of old Vijayanagara leading to a tall palace gate. A lean young man in a worn off-white dhoti with a faded saffron cloth on one shoulder strides along proudly with a big round red-clay pot upside down over his whole head, down to his shoulders; the pot has two small round eye-holes with two twinkling eyes, and no other part of his face or hair can be seen. Laughing children skip along behind him, a dog barks, a flower-seller stares. On the right stands one moustached guard with a spear, on the ground, the same size as the other grown-ups, bending forward to peer at the pot, baffled. There is only one guard, and nobody floats or looms in the background. The pot is plain, with no painted face or mouth on it. Only one person wears a pot. No writing anywhere.
 alt: Ramakrishna strides to the palace with a pot over his head, children laughing behind him and a guard peering, baffled
 te: రామకృష్ణ కుండ తలతో వీధిలో నడిచాడు. పిల్లలు కేరింతలు కొడుతూ వెంట పడ్డారు. కుక్కలు మొరిగాయి. పూలమ్మే అవ్వ నోరు తెరిచి చూసింది. కోట గుమ్మం దగ్గర కాపలావాడు ఈటె అడ్డం పెట్టాడు: [guard] "ఆగు! ఎవరు నువ్వు? మనిషివా, కుండవా?" కుండ లోపలి నుంచి గొంతు గుమగుమా మోగింది: [tenali] "రాయలవారి ఆజ్ఞను అక్షరాలా పాటిస్తున్నవాణ్ణి!"
 en: Ramakrishna walked down the street with his pot head. Children ran after him, whooping. Dogs barked. The old flower-seller stared with her mouth open. At the fort gate, the guard barred the way with his spear: "Stop! Who are you? A man or a pot?" From inside the pot a voice boomed: "One who is obeying Rayalu's order to the letter!"
@@ -112,8 +117,9 @@ en: Ramakrishna walked down the street with his pot head. Children ran after him
 ## Scene 7
 
 fx: sparkle
-cam: 1.04 0 0 1.04 0 0
-move: 4 1.2 0 3
+cam: 1.04 0 0 1.12 2 3
+move: krishnadevaraya 1.22 -9 4
+area: cloth 89 0 11 30
 who: tenali, krishnadevaraya, tathacharya
 paint: Bright, vivid, cheerful colours and golden light, big comic expressions, in the spirit of a funny tale. The golden pillared court hall. In the middle, a lean young man in a worn off-white dhoti with a faded saffron cloth on one shoulder bows politely with a big round red-clay pot upside down over his whole head, down to his shoulders, two small round eye-holes in it; no part of his face or hair can be seen. King Krishnadevaraya on his throne scowls, trying very hard to look stern, his lips pressed tight. The plump royal priest Tathacharya points at the pot, outraged. Courtiers shake with laughter. Only one person wears a pot, and Ramakrishna's bare face appears nowhere. Every person in the picture is whole, and nobody stands behind the throne.
 alt: Ramakrishna bows to the king with a pot over his head as Tathacharya points, outraged, and the court laughs
@@ -123,9 +129,10 @@ en: A pot walked into court, and bowed low to Rayalu. Tathacharya was furious: "
 ## Scene 8
 
 fx: sparkle
-cam: 1.04 0 0 1.12 0 0
-who: krishnadevaraya, tathacharya, tenali
-paint: Bright, vivid, cheerful colours and golden light, big slapstick comic expressions, in the spirit of a funny tale. The golden pillared court hall. A lean young man in a worn off-white dhoti with a faded saffron cloth on one shoulder sits on the floor with a big round red-clay pot stuck upside down over his whole head, two small round eye-holes in it, waving his arms; no part of his face or hair can be seen. The plump royal priest Tathacharya hugs the pot with both arms and pulls with all his might, cheeks puffed, one foot braced on the floor, a guard pulling him from behind by the waist. King Krishnadevaraya laughs helplessly on his throne, holding his sides. Only one person wears a pot. Every person in the picture is whole, and nobody stands behind the throne.
+cam: 1.04 0 0 1.06 0 0
+move: tenali 1.25 0 -2
+who: krishnadevaraya, tathacharya
+paint: Bright, vivid, cheerful colours and golden light, big slapstick comic expressions, in the spirit of a funny tale. The golden pillared court hall. A lean young man in a worn off-white dhoti with a faded saffron cloth on one shoulder sits on the floor with a big round red-clay pot stuck upside down over his whole head so that its rim rests on his shoulders and covers his neck; the pot has two small round eye-holes. He waves his arms. His head is completely inside the pot: no face, chin, moustache or hair can be seen, only the pot. The plump royal priest Tathacharya hugs the pot with both arms and pulls with all his might, cheeks puffed, one foot braced on the floor, a guard pulling him from behind by the waist. King Krishnadevaraya laughs helplessly on his throne, holding his sides. Only one person wears a pot. Every person in the picture is whole, and nobody stands behind the throne.
 alt: Tathacharya and a guard tug at the pot stuck on Ramakrishna's head while the king holds his sides laughing
 te: రాయల మీసాలు వణికాయి. పెదవులు బిగపట్టారు. ఇక ఆపుకోలేక, కడుపు పట్టుకుని నవ్వేశారు! [krishnadevaraya] "సరే సరే, ఆ ఆజ్ఞ రద్దు! ఆ కుండ తియ్యి!" రామకృష్ణ కుండ లాగాడు. అది కదల్లేదు. మళ్లీ లాగాడు. ఊహూఁ! [tenali] "మహారాజా, ఇరుక్కుపోయింది!" తాతాచార్యులు కుండ పట్టుకుని లాగారు. కాపలావాడు తాతాచార్యులను పట్టుకుని లాగాడు. ఇద్దరూ దబ్బున వెనక్కి పడ్డారు!
 en: Rayalu's moustache quivered. He pressed his lips together. Then, unable to hold it in any longer, he clutched his belly and laughed! "All right, all right, the order is cancelled! Take off that pot!" Ramakrishna pulled at the pot. It didn't move. He pulled again. No! "Your Majesty, it's stuck!" Tathacharya took hold of the pot and pulled. The guard took hold of Tathacharya and pulled. The two of them fell over backwards with a thump!
@@ -133,7 +140,7 @@ en: Rayalu's moustache quivered. He pressed his lips together. Then, unable to h
 ## Scene 9
 
 fx: petals
-cam: 1.2 0 3 1.04 0 0
+cam: 1.26 0 6 1.04 0 0
 who: krishnadevaraya, tenali
 paint: Bright, vivid, cheerful colours and warm golden light, a joyful, tender mood, in the spirit of a funny tale. The golden pillared court hall. King Krishnadevaraya has come down from his throne and stands face to face with Ramakrishna, both hands on his shoulders, laughing with happy tears in his eyes. Ramakrishna, bareheaded, his face free, a little dust on his cheeks, grins up at him. Broken pieces of a red-clay pot lie round their feet, and a short gold staff lies beside them. Courtiers clap. Every person in the picture is whole, and nobody stands behind the throne.
 alt: The king holds a grinning Ramakrishna by the shoulders, pieces of the broken clay pot round their feet
