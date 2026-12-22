@@ -7,6 +7,7 @@
 - Naalugu Koojaalu (The Four Vases), the rains: the King will jail for life whoever breaks one of his four porcelain vases, and a pigeon startles the young servant Chinnayya into it; Ramakrishna breaks the other three with a stick, to save the three people who would have broken them.
 - Nee Moham Choopinchaku (Don't Show Me Your Face): banished for a joke about the King's long poem, Ramakrishna comes to court with Kamala's tamarind pot over his head; it sticks, and the King himself has to break it.
 - Achernar narrates all three, with the kept voices for Ramakrishna, the King, Tathacharya and Kamala, and new ones for Pullayya (Enceladus), Chinnayya (Puck) and the gate guard (Orus). Staged with a beat (the King scowling until he bursts out laughing at the pot), rain and water, lamp flames and glow, moving cloth and leaves, and the camera on the key lines.
+- A set's opening card darkens its picture behind the list of stories, so the words read at phone size.
 - The pipeline reads a digit in a transcript as the word that was said ("3" as "మూడు"), so a one-word line that is a number can be timed.
 
 ## 0.39.0 (2026-12-21): a trailer to open a set

@@ -1217,7 +1217,7 @@ async function cmdSet() {
   const list = set.collection ? [] : set.stories.map((s) => ({ te: stories.get(s.id)?.title ?? "", en: stories.get(s.id)?.titleEn ?? "" }));
   writeFileSync(`${dir}open.ass`, openAss({ title: set.title, titleEn: set.titleEn, kind, list, seconds: openSecs }));
   say(`Opening card (${openSecs} s)…`);
-  ffmpeg(["-loop", "1", "-i", openPic, "-i", `${APP_DIR}${INTRO.file}`, "-filter_complex", openGraph(`${dir}open.ass`, fonts, openSecs), "-map", "[vout]", "-map", "[aout]", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-c:a", "aac", "-b:a", "160k", "-t", String(openSecs), `${dir}open.mp4`]);
+  ffmpeg(["-loop", "1", "-i", openPic, "-i", `${APP_DIR}${INTRO.file}`, "-filter_complex", openGraph(`${dir}open.ass`, fonts, openSecs, list.length > 0), "-map", "[vout]", "-map", "[aout]", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-c:a", "aac", "-b:a", "160k", "-t", String(openSecs), `${dir}open.mp4`]);
   // The hook, tagged "Coming up" so it reads as a preview.
   const hookPart = parts.find((p) => p.kind === "hook");
   if (hookPart && hookPart.kind === "hook") {
