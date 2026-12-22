@@ -1,0 +1,40 @@
+{
+  "id": "rayalavari-kopam",
+  "title": "కుండ కింద తెనాలి",
+  "titleEn": "Tenali under the Pot",
+  "about": {
+    "te": "రాయలవారికి కోపం వస్తే, ఎదురు నిలబడే ధైర్యం ఎవరికీ లేదు, ఒక్క రామకృష్ణకు తప్ప. వానలో రంగు కారిన ఎర్ర నెమలి, పగిలిన నాలుగు కూజాలు, తల మీద బోర్లించిన ఒక కుండ. రామకృష్ణ రాయలవారి కోపాన్ని మూడుసార్లు ఎలా చల్లార్చాడో చూడండి.",
+    "en": "When the king loses his temper, nobody dares stand up to him, except Ramakrishna. A red peacock in the rain, four precious vases, and a clay pot worn upside down on the head. See how Ramakrishna cools the king's anger three times over."
+  },
+  "voice": "Achernar",
+  "stories": [{ "id": "erra-nemali" }, { "id": "naalugu-koojaalu" }, { "id": "moham-choopinchaku" }],
+  "bridges": [
+    {
+      "te": "ఆ రోజు రాయలవారి కోపం ఒక్క వానకే చల్లారింది. కానీ కొన్ని కోపాలు అంత సులువుగా చల్లారవు. ముఖ్యంగా, ఆయనకు ప్రాణమైన వస్తువు పగిలినప్పుడు.",
+      "en": "That day, a single shower was enough to cool Rayalu's anger. But some angers don't cool so easily. Above all, when something dear to him gets broken.",
+      "img": "erra-nemali/s9.jpg"
+    },
+    {
+      "te": "ఇక కోపం తెచ్చుకోకూడదని రాయలు గట్టిగా అనుకున్నారు. ఆ మాట ఎన్నాళ్లు నిలబడింది? సరిగ్గా, రామకృష్ణ ఆయన కావ్యం మీద హాస్యమాడే వరకు!",
+      "en": "Rayalu firmly made up his mind never to get angry again. And how long did that last? Exactly until Ramakrishna made a joke about his poem!",
+      "img": "naalugu-koojaalu/s9.jpg"
+    }
+  ],
+  "cover": "moham-choopinchaku/s6.jpg",
+  "coverEn": "none",
+  "coverBadge": "left",
+  "trailer": {
+    "clips": [
+      { "id": "erra-nemali", "from": 0, "to": 3, "line": "ఇది ఎర్ర నెమలి, ప్రభూ!" },
+      { "id": "naalugu-koojaalu", "from": 0, "to": 3, "line": "అయ్యో! కూజా పగిలిపోయింది!" },
+      { "id": "moham-choopinchaku", "from": 0, "to": 3, "line": "ఇంకెప్పుడూ నీ మొహం నాకు చూపించకు!" }
+    ],
+    "te": "రాయలవారి కోపాన్ని రామకృష్ణ ఎలా చల్లార్చాడో, వినండి!",
+    "en": "Hear how Ramakrishna cooled the king's temper!",
+    "panels": [
+      { "img": "erra-nemali/s2.jpg", "x": 50 },
+      { "img": "naalugu-koojaalu/s3.jpg", "x": 50 },
+      { "img": "moham-choopinchaku/s6.jpg", "x": 45 }
+    ]
+  }
+}
