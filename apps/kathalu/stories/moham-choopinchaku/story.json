@@ -138,8 +138,13 @@
       "alt": "Tathacharya and a guard tug at the pot stuck on Ramakrishna's head while the king holds his sides laughing",
       "t": 176.92,
       "fx": "sparkle",
-      "cam": [1.04, 0, 0, 1.06, 0, 0],
-      "move": [196.06, 1.25, 0, -2],
+      "cam": [1.36, -17, 8, 1.32, -15, 7],
+      "move": [185.24, 1.12, 2, 0],
+      "beat": {
+        "img": "s8b.jpg",
+        "t": 181.17,
+        "before": true
+      },
       "te": "రాయల మీసాలు వణికాయి. పెదవులు బిగపట్టారు. ఇక ఆపుకోలేక, కడుపు పట్టుకుని నవ్వేశారు! \"సరే సరే, ఆ ఆజ్ఞ రద్దు! ఆ కుండ తియ్యి!\" రామకృష్ణ కుండ లాగాడు. అది కదల్లేదు. మళ్లీ లాగాడు. ఊహూఁ! \"మహారాజా, ఇరుక్కుపోయింది!\" తాతాచార్యులు కుండ పట్టుకుని లాగారు. కాపలావాడు తాతాచార్యులను పట్టుకుని లాగాడు. ఇద్దరూ దబ్బున వెనక్కి పడ్డారు!",
       "en": "Rayalu's moustache quivered. He pressed his lips together. Then, unable to hold it in any longer, he clutched his belly and laughed! \"All right, all right, the order is cancelled! Take off that pot!\" Ramakrishna pulled at the pot. It didn't move. He pulled again. No! \"Your Majesty, it's stuck!\" Tathacharya took hold of the pot and pulled. The guard took hold of Tathacharya and pulled. The two of them fell over backwards with a thump!"
     },

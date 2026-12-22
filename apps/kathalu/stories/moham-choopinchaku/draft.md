@@ -129,8 +129,9 @@ en: A pot walked into court, and bowed low to Rayalu. Tathacharya was furious: "
 ## Scene 8
 
 fx: sparkle
-cam: 1.04 0 0 1.06 0 0
-move: tenali 1.25 0 -2
+cam: 1.36 -17 8 1.32 -15 7
+move: 4 1.12 2 0
+beat: before 3 78 16 16 26: the king on the throne has a stern, scowling face instead of a laugh: eyebrows drawn down hard, mouth shut tight with lips pressed together under his moustache, cheeks puffed, trying hard not to laugh; his turban, pose and everything else stay exactly the same
 who: krishnadevaraya, tathacharya
 paint: Bright, vivid, cheerful colours and golden light, big slapstick comic expressions, in the spirit of a funny tale. The golden pillared court hall. A lean young man in a worn off-white dhoti with a faded saffron cloth on one shoulder sits on the floor with a big round red-clay pot stuck upside down over his whole head so that its rim rests on his shoulders and covers his neck; the pot has two small round eye-holes. He waves his arms. His head is completely inside the pot: no face, chin, moustache or hair can be seen, only the pot. The plump royal priest Tathacharya hugs the pot with both arms and pulls with all his might, cheeks puffed, one foot braced on the floor, a guard pulling him from behind by the waist. King Krishnadevaraya laughs helplessly on his throne, holding his sides. Only one person wears a pot. Every person in the picture is whole, and nobody stands behind the throne.
 alt: Tathacharya and a guard tug at the pot stuck on Ramakrishna's head while the king holds his sides laughing
