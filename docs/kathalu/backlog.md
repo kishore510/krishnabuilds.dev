@@ -131,7 +131,7 @@ Erramattipalle", ~9 min.
 | A: One day at the ashram (on YouTube: Friends, Wits or Learning?) | 21, 22, 23 | £1.80 (made for about £2.30) | #328 | https://youtu.be/uyXiX0y6dNU (private) |
 | B: One Dasara at Vijayanagara (on YouTube: Tathacharya's Tricks) | 24, 25, 26 | £1.40 (made for about £1.70) | #332 | https://youtu.be/t7xPCDcZEDM (private) |
 | C: A year in Erramattipalle (on YouTube: Ammamma's Six Tastes of Life) | 27, 28, 29 | £1.45 (made for about £1.98, incl. 57p of beats and depth) | #333 | https://youtu.be/gBwZJModY2o (private; replaced dNkAxnKO9kU with a trailer) |
-| E: The King's temper (on YouTube: Tenali under the Pot) | 30, 31, 32 | £2.00 (made for about £2.60) | | |
+| E: The King's temper (on YouTube: Tenali under the Pot) | 30, 31, 32 | £2.00 (made for about £2.60) | #336 | https://youtu.be/PRRr9Y4H-b4 (private) |
 | D: Three noises | 33, 34, 35 | £2.30 | | |
 | F: One season on the ferry | 36, 37, 38 | £2.20 | | |
 | G: Whom to believe? | 39, 40, 41 | £2.30 | | |
