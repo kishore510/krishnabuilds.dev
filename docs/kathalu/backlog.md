@@ -454,7 +454,7 @@ on a TV (`collection: true` in `apps/kathalu/sets/`; see "Story sets" in
 | Collection | Stories | Cost | YouTube |
 |---|---|---|---|
 | పంచతంత్ర నీతి కథలు · Panchatantra Moral Stories (20 min) | Panchatantra 1–5 (not Set A's three) | about 8p, 4 bridges | https://youtu.be/TBBvIBiWrWw (private) |
-| బావి నీది, నీళ్ళు నావి! · The Well Is Yours, the Water Is Mine! (about 26 min) | Village: #20, 14, 2, 8, 4, 3, 17, 1, none public on YouTube before it | about 14p, 7 bridges | being made |
+| బావి నీది, నీళ్ళు నావి! · The Well Is Yours, the Water Is Mine! (26 min) | Village: #20, 14, 2, 8, 4, 3, 17, 1, none public on YouTube before it | about 14p, 7 bridges | https://youtu.be/_ybRYDvEJyA (private; to go out 29 December) |
 
 ## Village tales: what to vary
 
