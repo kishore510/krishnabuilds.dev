@@ -43,11 +43,20 @@ bet to test, not a rule.
 - Still our own plots and people: take the length and the kind of subject
   from those channels, never a story, title or picture.
 
-**When.** Videos are scheduled to 19 January 2027. Look at the figures
-around **12 January** (the village collection will have been up two weeks),
-decide with the owner, then make L1 between 12 and 22 January for
-**26 January**. If the figures say short tales or another shelf do better,
-change this list before spending.
+**When (the owner's call, 2026-12-23): one video a week, Tuesdays at 12:00,
+no gaps, and two finished videos in hand.** One long story is one plot from
+start to finish, not several short tales. Videos are scheduled to 19
+January 2027; making starts about 5 January, in evening sessions. Look at
+the figures around 12 January and again at the end of February, and change
+this list if another length or shelf does better.
+
+| Goes live | Video |
+|---|---|
+| 26 January | L1, The clever daughter-in-law |
+| 2 February | Set D, The blue jackal (three Panchatantra tales) |
+| 9 February | L2, The three brothers of Pedapalli |
+| 16 February | L3, The miser and his servant |
+| 23 February | L4, A wedding in Erramattipalle |
 
 | # | Story | From | Est. | PR |
 |---|---|---|---|---|
