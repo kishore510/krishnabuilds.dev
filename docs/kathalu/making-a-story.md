@@ -336,10 +336,11 @@ ends with the channel's end screen** (`tools/assets/end-screen.jpg`, the
 owner's card, brightened on 2026-12-23 to match the channel's new logo and
 banner, kept in `tools/assets/channel/`): 7 seconds after the story, faded in from black,
 with a frame for "Next story" and a circle for "Subscribe". Since
-2026-12-20 (the owner's call) it moves a little (now its palms and marigolds
-sway) and a soft veena outro plays under it, quieter than the opening: `tools/assets/end-screen.mp4`,
-made once by `node tools/assets/end-screen.mjs` (the site's own leaves from
-`src/life.js`, made livelier with `amp`, and the outro from `veena.py`) and
+2026-12-20 (the owner's call) it moves and a soft veena outro (from
+`veena.py`) plays under it, quieter than the opening. Since 2026-12-23 the
+palms and marigolds sway, petals fall, Seenu waves and the two labels
+breathe: `tools/assets/end-screen.mp4`, made once by
+`node tools/assets/end-screen.mjs` (which also writes the still) and
 used as it is by every video. The frame and the circle stay still. YouTube's end
 screen elements can't be set through the API, so the owner adds them in
 YouTube Studio (Editor, End screen) and places them over the frame and the

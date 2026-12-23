@@ -3,7 +3,7 @@
 ## 0.41.1 (2026-12-23): the channel's new look
 
 - YouTube only: a bright logo (Ammamma and Seenu), banner and description for the channel, kept in `tools/assets/channel/`, in place of the dark, small-lettered ones.
-- A bright end screen to match, for videos made from now on: a village morning with Ammamma pointing at the next story and Seenu waving, its palms and marigolds swaying. The "Next story" frame and Subscribe circle sit higher than on the old card.
+- A bright end screen to match, for videos made from now on: a village morning with Ammamma pointing at the next story and Seenu waving, palms swaying and marigold petals falling. The "Next story" frame and Subscribe circle sit higher than on the old card.
 
 ## 0.41.0 (2026-12-23): the village collection, and movement in six older stories
 
