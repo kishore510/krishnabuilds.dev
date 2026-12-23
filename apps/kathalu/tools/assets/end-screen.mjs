@@ -1,7 +1,9 @@
 // How tools/assets/end-screen.mp4, the channel's 7-second end screen, is made
-// (the owner's call, 2026-12-20): the still card (end-screen.jpg) with its six
-// oil lamps flickering and glowing, drawn by the site's own src/life.js (the
-// same flames as in a story's scenes), and the soft veena outro
+// (the owner's call, 2026-12-20; the bright card, to match the channel's new
+// logo and banner, 2026-12-23): the still card (end-screen.jpg: the painting in
+// channel/end-screen-background.jpg with the frames and words on it) with its
+// palms, trees and marigolds swaying, drawn by the site's own src/life.js (the
+// same leaves as in a story's scenes), and the soft veena outro
 // (end-veena.mp3, from veena.py) under it. The "Next story" frame and the
 // Subscribe circle stay still, so YouTube's end screen elements sit on them.
 // Not run by the build or by `pnpm story video`, which only uses the MP4;
@@ -18,32 +20,16 @@ const SECONDS = 7;
 // The outro sits well under the story's voice (the owner's call, 2026-12-20: softer).
 const VOLUME = 0.45;
 
-// The six lamp flames (x% y% w% h% of the card), moving more than a story's
-// flames (amp), and the light round them.
+// The palms, the trees and the marigolds (x% y% w% h% of the card), clear of
+// the frames, the words and everyone's faces.
 export const END_LIFE = {
-  // Each box reaches well above its flame, so the flame has room to leap.
   areas: [
-    [7.55, 79.5, 1.4, 7.0],
-    [17.1, 82.0, 1.3, 6.4],
-    [22.2, 83.8, 1.2, 5.3],
-    [76.6, 84.0, 1.2, 5.1],
-    [81.5, 82.4, 1.2, 5.8],
-    [90.7, 77.8, 1.6, 8.8],
-  ].map((box) => ({ kind: "flame", box, amp: 1.8 })),
-  // A small flickering glow round each flame, and a warm breath over each
-  // group of lamps.
-  light: [
-    ...[
-      [8.4, 84.5, 0.07],
-      [17.8, 87, 0.05],
-      [22.8, 88, 0.045],
-      [77.2, 88, 0.045],
-      [82.1, 87, 0.05],
-      [91.5, 84.5, 0.07],
-    ].map(([x, y, r]) => ({ kind: "glow", at: [x, y], r, flicker: 1.0 })),
-    { kind: "glow", at: [14, 88] },
-    { kind: "glow", at: [86, 88] },
-  ],
+    [2.2, 14.5, 9.2, 17],
+    [12.2, 29, 8, 16],
+    [91.8, 21, 8.2, 20],
+    [0, 82, 6, 13],
+    [95, 83, 5, 12],
+  ].map((box) => ({ kind: "leaves", box, amp: 1.8 })),
 };
 
 const work = mkdtempSync(join(tmpdir(), "end-screen-"));

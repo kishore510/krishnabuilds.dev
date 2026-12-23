@@ -32,7 +32,8 @@ export const SITE = "kathalu.krishnabuilds.dev";
 /**
  * The channel's end screen (the owner's, 2026-12-19): a card after the
  * story on the wide cut (made by tools/assets/end-screen.mjs: since
- * 2026-12-20 its oil lamps flicker and a soft veena outro plays under it), with a frame for "Next story" and a circle for
+ * 2026-12-23 the bright village card, its palms swaying, with a soft veena
+ * outro under it), with a frame for "Next story" and a circle for
  * "Subscribe" that the owner fills in YouTube Studio's end screen editor.
  * YouTube shows end screen elements over the last 5 to 20 seconds of a
  * video, so it lasts long enough for them. Not on the Short: Shorts have
