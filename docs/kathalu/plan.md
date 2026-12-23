@@ -495,7 +495,7 @@ next Kathalu set" (or "Finish the Kathalu set" to carry one on); see
 
 - **Next: long village stories, not Set D (2026-12-23).** One 15-minute
   village story a video, one video a week from 26 January 2027, made from
-  about 5 January: see "Next: long village stories" at the top of
+  the Christmas holidays: see "Next: long village stories" at the top of
   `docs/kathalu/backlog.md`, which comes before the note on Set D below.
 - **Set D, later.** Sets A to C are made. The owner is
   looking at January's viewing data first; then "Make the next Kathalu

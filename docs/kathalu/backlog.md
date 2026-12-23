@@ -46,8 +46,11 @@ bet to test, not a rule.
 **When (the owner's call, 2026-12-23): one video a week, Tuesdays at 12:00,
 no gaps, and two finished videos in hand.** One long story is one plot from
 start to finish, not several short tales. Videos are scheduled to 19
-January 2027; making starts about 5 January, in evening sessions. Look at
-the figures around 12 January and again at the end of February, and change
+January 2027. L1 is made over the Christmas holidays, unhurried (the story
+and its Telugu first, then the pictures and voices), and the rest in evening
+sessions from January. **Open with the trouble**: How Tenali Came to the
+Court lost most of its (few) viewers about 25 to 30 seconds in, where the
+introductions end and nothing has gone wrong yet. Look at the figures around 12 January and again at the end of February, and change
 this list if another length or shelf does better.
 
 | Goes live | Video |
