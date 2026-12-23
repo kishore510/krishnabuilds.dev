@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.41.0 (2026-12-23): the village collection, and movement in six older stories
+
+- A YouTube collection of eight finished village stories, బావి నీది, నీళ్ళు నావి! · The Well Is Yours, the Water Is Mine! (`sets/palle-kathalu.json`, 26 minutes): it opens on the quarrel at the well, with seven new narrated bridges.
+- Six older stories now move, on the site as well as in the video (flames, water, leaves, smoke and light): The Lazy Son-in-Law, The Ghost in the Tamarind Tree, The Coconut Count, The Golden Lake, The Sand Houses and The Sparrows' Corner. No picture or recording changed.
+- A set's `coverOneLine: true` keeps a long cover title on one smaller line, where two lines would cover a face.
+- A set's description names every voice in one credit, the older ElevenLabs narrator too, instead of repeating the credit for each story.
+- Next in the backlog: long village stories, one video a week from 26 January 2027.
+
 ## 0.40.0 (2026-12-22): Set E, Tenali under the Pot (Tenali 8, 9 and 10)
 
 - The fourth story set, made before Set D at the owner's call: three linked Tenali Ramakrishna tales about King Krishnadevaraya's temper, which Ramakrishna cools once with rain, once by standing up to it, and once with a pot. Each is its own page on the site and stands alone; YouTube gets one video of the three, కుండ కింద తెనాలి · Tenali under the Pot, with a trailer, narrated bridges and chapters. The first set written to the longer length: nine scenes and about 3¾ minutes a story.

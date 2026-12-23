@@ -17,6 +17,62 @@ set", a session makes the first set with no PR. Each story still gets its
 own page on the site; YouTube gets one video for the set. The owner may
 name another set, or ask for a single story instead.
 
+## Next: long village stories (2026-12-23)
+
+**This comes before Sets D to K.** The owner looked at five Telugu story
+channels started in the last 13 to 16 months. The ones whose figures they
+sent average about 100,000 to 200,000 views a video with 9,000 to 26,000
+subscribers. Every video seen runs **14 to 46 minutes**, and they tell
+everyday village and family tales for grown-ups (a clever wife, a small
+business, three friends), with no Panchatantra or Tenali in what was seen.
+Ours run 8 to 12 minutes. We only see channels that worked, so this is a
+bet to test, not a rule.
+
+- **One long story a video, about 15 minutes**, in place of three short
+  ones: about 1,400 Telugu words over 24 to 28 scenes, with people and
+  places reused. Estimate **about £3** (not yet proved: the first one sets
+  the real figure).
+- **Village and family tales first.** Panchatantra and Tenali carry on more
+  slowly, for search: about one video in four.
+- **A strong opening and a turn every two or three minutes**: a debt, a
+  dare, a secret or a quarrel, then a clever way out. Longer means more
+  story, never more description.
+- **At most one collection for every five new videos**, and no story put
+  out on its own just before a collection that has it.
+- **Never two of the same kind in a row** on YouTube.
+- Still our own plots and people: take the length and the kind of subject
+  from those channels, never a story, title or picture.
+
+**When (the owner's call, 2026-12-23): one video a week, Tuesdays at 12:00,
+no gaps, and two finished videos in hand.** One long story is one plot from
+start to finish, not several short tales. Videos are scheduled to 19
+January 2027; making starts about 5 January, in evening sessions. Look at
+the figures around 12 January and again at the end of February, and change
+this list if another length or shelf does better.
+
+| Goes live | Video |
+|---|---|
+| 26 January | L1, The clever daughter-in-law |
+| 2 February | Set D, The blue jackal (three Panchatantra tales) |
+| 9 February | L2, The three brothers of Pedapalli |
+| 16 February | L3, The miser and his servant |
+| 23 February | L4, A wedding in Erramattipalle |
+
+| # | Story | From | Est. | PR |
+|---|---|---|---|---|
+| L1 | **The clever daughter-in-law** (తెలివైన కోడలు): a bride finds her new family deep in debt to a moneylender, and turns her stern mother-in-law's pickles into a business | new | £3 | |
+| L2 | **The three brothers of Pedapalli**: greed, jealousy and kindness, and one shared well in a drought | Set J as one story | £3 | |
+| L3 | **The miser and his servant**: a master who counts every grain hires a servant who does exactly as he is told | spare idea | £3 | |
+| L4 | **A wedding in Erramattipalle**: swapped horoscopes, a runaway cook and Seenu's small gift | Set I as one story | £3 | |
+| L5 | **Pullamma's market stall**: a lost purse, a proud cart and a stray dog | Set K as one story | £3 | |
+| L6 | **Kanakam's boat**: a season on the ferry until she crosses alone (best in November) | Set F as one story | £3 | |
+
+Sets D (the blue jackal), G and H stay as they are below, for the one video
+in four. Sets F, I, J and K are kept below for their plots.
+
+**Before L1:** a single story's video has no `hook` or trailer (only sets
+have them), so check that and a 25-scene draft in the tools first.
+
 ## Budget
 
 Gemini costs the owner about **20p a minute of story**. Gowri's Hotel: 8
@@ -385,7 +441,9 @@ To swap in where the owner wants, or for later sets:
 
 Long videos from stories already made, at a few pence each (bridges only):
 a **Tenali collection** of all seven (about 25 min, ~10p) is next, and
-later a **bedtime village tales** collection.
+later a **bedtime village tales** collection. (The village one was made
+first, 2026-12-23; the Tenali one waits, at most one collection for every
+five new videos.)
 
 ## Collections (no new stories)
 
@@ -396,6 +454,7 @@ on a TV (`collection: true` in `apps/kathalu/sets/`; see "Story sets" in
 | Collection | Stories | Cost | YouTube |
 |---|---|---|---|
 | పంచతంత్ర నీతి కథలు · Panchatantra Moral Stories (20 min) | Panchatantra 1–5 (not Set A's three) | about 8p, 4 bridges | https://youtu.be/TBBvIBiWrWw (private) |
+| బావి నీది, నీళ్ళు నావి! · The Well Is Yours, the Water Is Mine! (26 min) | Village: #20, 14, 2, 8, 4, 3, 17, 1, none public on YouTube before it | about 14p, 7 bridges | https://youtu.be/_ybRYDvEJyA (private; to go out 29 December) |
 
 ## Village tales: what to vary
 

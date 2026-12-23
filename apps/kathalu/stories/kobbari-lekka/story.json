@@ -34,6 +34,16 @@
       "t": 0,
       "fx": "sun",
       "cam": [1.04, 0, 0, 1.22, -6, 3],
+      "areas": [
+        {
+          "kind": "water",
+          "box": [42, 50, 16, 18]
+        },
+        {
+          "kind": "leaves",
+          "box": [74, 0, 26, 30]
+        }
+      ],
       "te": "అనగనగా, గోదావరి సముద్రంలో కలిసే చోట, కోనసీమ అనే పచ్చని సీమ ఉంది. ఆ సీమలో, గోదావరి మధ్యలో, పచ్చలంక అనే చిన్న ఊరు ఉండేది. ఊరంతా కొబ్బరి తోటలు, కాలువలు, కాలువల్లో బాతులు. ఆ ఊరి జనం చాలా అమాయకులు. ఇళ్లకు తాళాలు వేసేవారు కాదు. అసలు ఆ ఊళ్లో లెక్కపెట్టడం ఎవరికీ వచ్చేది కాదు.",
       "en": "Once upon a time, where the Godavari meets the sea, there was a green land called Konaseema. And in the middle of the river there was a little village called Pachalanka: coconut groves, canals, and ducks in the canals. The people there were very innocent. They never locked their doors. In fact, nobody in that village knew how to count at all."
     },
@@ -43,6 +53,16 @@
       "t": 25.03,
       "fx": "petals",
       "cam": [1.22, -6, 4, 1.04, 0, 0],
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [10, 0, 75, 20]
+        },
+        {
+          "kind": "water",
+          "box": [68, 40, 28, 14]
+        }
+      ],
       "te": "ఆ ఊళ్లో సీతాలు అనే తొమ్మిదేళ్ల పిల్ల ఉండేది. ఆ ఏడే కాలువ గట్టున, వేపచెట్టు కింద, రావు మాస్టారు ఒక బడి పెట్టారు. చింతగింజలతో లెక్కలు నేర్పేవారు: ఒక కాయకు ఒక గింజ, పది గింజలకు ఒక కుప్ప. సీతాలుకి లెక్కల పిచ్చి పట్టుకుంది. బాతుల్ని లెక్కపెట్టేది, పడవల్ని లెక్కపెట్టేది. చివరికి అన్నం మెతుకుల్ని కూడా లెక్కపెట్టబోయింది!",
       "en": "In that village lived a nine-year-old girl called Seethalu. That very year, Rao Mastaru started a school under the neem tree on the canal bank. He taught counting with tamarind seeds: one seed for one thing, and ten seeds make a heap. And Seethalu went mad for counting. She counted the ducks, she counted the boats. She even tried to count the grains of rice on her plate!"
     },
@@ -52,6 +72,16 @@
       "t": 51.1,
       "fx": "sun",
       "cam": [1.05, 0, 0, 1.25, 4, -6],
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [0, 0, 38, 25]
+        },
+        {
+          "kind": "water",
+          "box": [82, 62, 12, 14]
+        }
+      ],
       "te": "సీతాలు తాత అప్పన్న, కొబ్బరి చెట్లను ఉడుతలా సర్రున ఎక్కేవాడు. కోతల కాలం వచ్చింది. అప్పన్న తాత పైనుంచి గెలలు కోసి వేస్తుంటే, తోటంతా కాయల కుప్పలే. సీతాలు చప్పట్లు కొట్టింది: \"తాతా, ఈ ఏడు ఎన్ని కాయలో!\" అప్పన్న తాత పైనుంచే నవ్వాడు: \"దేవుడిచ్చినన్ని తల్లీ. మనకి లెక్కలెందుకు?\"",
       "en": "Seethalu's grandfather, Appanna, could shoot up a coconut tree like a squirrel. Harvest time came. As Appanna Tata cut the bunches from the top, the whole grove filled with heaps of coconuts. Seethalu clapped: \"Tata, look how many coconuts this year!\" Appanna laughed from the top of the tree: \"As many as God gave, my dear. What do we need counting for?\""
     },
@@ -61,6 +91,16 @@
       "t": 74.37,
       "fx": "sparkle",
       "cam": [1.2, 6, 4, 1.04, 0, 0],
+      "areas": [
+        {
+          "kind": "water",
+          "box": [2, 78, 30, 18]
+        },
+        {
+          "kind": "leaves",
+          "box": [75, 0, 25, 14]
+        }
+      ],
       "te": "కోతలయ్యాక, పట్నం నుంచి కోటయ్య శెట్టి పెద్ద పడవలో వచ్చాడు. పట్టు చొక్కా, బంగారు గొలుసు, నోట్లో తీయటి మాటలు. పిల్లలకు పిప్పరమెంట్లు పంచుతూ అన్నాడు: \"మీ పచ్చలంక అంటే నాకు ప్రాణం! మీ కాయలన్నీ నేనే కొంటాను. వందకు ఒక వెండి రూపాయి!\" ఊరి జనం సంబరపడిపోయారు: \"మన శెట్టిగారు ఎంత మంచివారు!\"",
       "en": "After the harvest, Kotayya Shetti came from the town in his big boat: a silk shirt, a gold chain and sweet words in his mouth. Handing out peppermints to the children, he said: \"I love your Pachalanka like my own life! I'll buy all your coconuts, a silver rupee for every hundred!\" The villagers were delighted: \"What a good man our Shetti is!\""
     },
@@ -70,6 +110,16 @@
       "t": 97.84,
       "fx": "sun",
       "cam": [1.04, 0, 0, 1.22, -4, 2],
+      "areas": [
+        {
+          "kind": "water",
+          "box": [62, 28, 16, 16]
+        },
+        {
+          "kind": "leaves",
+          "box": [82, 0, 18, 22]
+        }
+      ],
       "te": "లెక్క మొదలైంది. కోటయ్య రెండు చేతుల్లో రెండు కాయలు పట్టుకుని పడవలోకి విసురుతూ, రాగం తీశాడు: \"ఒక్కటీ… రెండూ… మూడూ…\" జనం తలలూపుతూ తాళం వేశారు. కానీ సీతాలు కనుబొమలు ముడిచి, మనసులో అనుకుంది: \"అదేంటి? రెండు కాయలకు ఒక్క లెక్కేనా?\"",
       "en": "The counting began. Kotayya took a coconut in each hand, tossed both into the boat and sang as he tossed: \"One… two… three…\" The people nodded and clapped along. But Seethalu frowned and thought to herself: \"What's this? Two coconuts, and only one number?\""
     },
@@ -79,6 +129,16 @@
       "t": 121.65,
       "fx": "clouds",
       "cam": [1.22, -6, -4, 1.04, 0, 0],
+      "areas": [
+        {
+          "kind": "water",
+          "box": [14, 46, 24, 10]
+        },
+        {
+          "kind": "leaves",
+          "box": [84, 0, 16, 20]
+        }
+      ],
       "te": "సీతాలుకి మాస్టారు మాట గుర్తొచ్చింది: ఒక కాయకు ఒక గింజ. ఇంటికి పరుగెత్తి చింతగింజల సంచి తెచ్చుకుంది. పడవ పక్కనే కూర్చుని, శెట్టి విసిరే ప్రతి కాయకూ ఒక్కొక్క గింజ ఒళ్లో వేసుకుంది. చిన్న పిల్లను ఎవరు పట్టించుకుంటారని, శెట్టి ఇంకా గట్టిగా రాగం తీశాడు.",
       "en": "Then Seethalu remembered what Mastaru said: one seed for one thing. She ran home for her bag of tamarind seeds, sat right beside the boat, and for every coconut the Shetti threw, she dropped one seed into her lap. Who would mind a little girl? The Shetti just sang louder."
     },
@@ -88,6 +148,16 @@
       "t": 141.28,
       "fx": "sun",
       "cam": [1.04, 0, 0, 1.2, 6, 4],
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [10, 0, 38, 24]
+        },
+        {
+          "kind": "water",
+          "box": [78, 86, 20, 12]
+        }
+      ],
       "te": "చివరికి కోటయ్య చేతులు దులుపుకున్నాడు: \"వంద! సరిగ్గా వంద కాయలు! ఇదిగో అప్పన్నా, నీ వెండి రూపాయి.\" జనం చప్పట్లు కొట్టారు. సీతాలు మాత్రం తన గింజల్ని పదేసి పదేసిగా కుప్పలు పోసింది. పది కుప్పలు… పదిహేను… మొత్తం ఇరవై కుప్పలు! అంటే రెండు వందలు!",
       "en": "At last Kotayya dusted off his hands: \"A hundred! Exactly a hundred coconuts! Here, Appanna, your silver rupee.\" The people clapped. But Seethalu put her seeds in heaps of ten. Ten heaps… fifteen… twenty heaps in all! That meant two hundred!"
     },
@@ -97,6 +167,16 @@
       "t": 160.7,
       "fx": "heat",
       "cam": [1.2, 0, -4, 1.04, 0, 0],
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [0, 0, 28, 20]
+        },
+        {
+          "kind": "water",
+          "box": [2, 62, 22, 9]
+        }
+      ],
       "te": "సీతాలు శెట్టి దగ్గరికి వెళ్లి వినయంగా అంది: \"శెట్టిగారూ, మీరు వంద అన్నారు. నా గింజలు రెండు వందలు అంటున్నాయి.\" కోటయ్య మొహం పాలిపోయింది. వెంటనే పెద్దగా నవ్వేశాడు: \"హహ్హహ్హ! చింతగింజలకు లెక్కలు వస్తాయా?\" జనం కూడా ఇబ్బందిగా అన్నారు: \"సీతాలూ, పెద్దవాళ్లతో అలా మాట్లాడకూడదమ్మా.\"",
       "en": "Seethalu went to the Shetti and said politely: \"Shetti garu, you said a hundred. My seeds say two hundred.\" Kotayya's face went pale. Then he burst out laughing: \"Ha ha ha! Since when can tamarind seeds count?\" The people were uncomfortable too: \"Seethalu, dear, you mustn't talk to your elders like that.\""
     },
@@ -106,6 +186,12 @@
       "t": 180.56,
       "fx": "clouds",
       "cam": [1.04, 0, 0, 1.22, -6, 4],
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [0, 0, 60, 18]
+        }
+      ],
       "te": "అప్పుడు అప్పన్న తాత ముందుకు వచ్చాడు: \"పిల్ల చెప్పింది తప్పైతే మనకేం పోయింది? అందరం కలిసి ఇంకోసారి లెక్కపెడదాం.\" ఇంతలో రావు మాస్టారు కూడా వచ్చారు. కాయల్ని ఒక్కొక్కటిగా దించుతూ, ఊరంతా ఒకే గొంతుతో లెక్కపెట్టింది: \"ఒకటి… రెండు… మూడు…\" చివరి కాయ దిగగానే, మాస్టారు గట్టిగా చెప్పారు: \"రెండు వందలు!\"",
       "en": "Then Appanna Tata stepped forward: \"If the child is wrong, what do we lose? Let's all count once more, together.\" Just then Rao Mastaru came too. Taking the coconuts down one at a time, the whole village counted in one voice: \"One… two… three…\" As the last coconut came down, Mastaru said it loud: \"Two hundred!\""
     },
@@ -115,6 +201,16 @@
       "t": 206.47,
       "fx": "sun",
       "cam": [1.22, 4, -4, 1.04, 0, 0],
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [66, 0, 34, 22]
+        },
+        {
+          "kind": "leaves",
+          "box": [0, 0, 34, 20]
+        }
+      ],
       "te": "తోటంతా నిశ్శబ్దం. కోటయ్య తల దించుకున్నాడు. ఊరి జనం అరవలేదు, తిట్టలేదు. అప్పన్న తాత ఒక లేత బోండం కొట్టి శెట్టి చేతికి ఇస్తూ, మెల్లగా అన్నాడు: \"తాగు శెట్టీ. నువ్వు అడిగితే కాయలు ఊరికే ఇచ్చేవాళ్లం. మాకు పోయింది కొబ్బరికాయలు కాదయ్యా, నీ మీద నమ్మకం. తెగిన తాడుకు ముడి వేయొచ్చు. తెగిన నమ్మకానికి ముడి వేయడం కష్టం.\"",
       "en": "The grove went quiet. Kotayya hung his head. The villagers didn't shout, and they didn't curse him. Appanna Tata cut open a tender coconut, put it in the Shetti's hands and said gently: \"Drink, Shetti. If you'd asked, we'd have given you the coconuts for nothing. What we lost wasn't coconuts, it was our trust in you. A broken rope can be knotted again. A broken trust is hard to knot.\""
     },
@@ -124,6 +220,16 @@
       "t": 230.44,
       "fx": "sparkle",
       "cam": [1.04, 0, 0, 1.2, 4, -4],
+      "areas": [
+        {
+          "kind": "water",
+          "box": [33, 38, 18, 9]
+        },
+        {
+          "kind": "leaves",
+          "box": [88, 28, 12, 26]
+        }
+      ],
       "te": "ఆ మాటలు కోటయ్య గుండెకు తగిలాయి. కళ్లలో నీళ్లు తిరిగాయి. రెండు కాదు, మూడు వెండి రూపాయలు అప్పన్న చేతిలో పెట్టాడు. సీతాలు ముందు చేతులు జోడించాడు: \"అమ్మా, నీ చింతగింజలు నాకు పెద్ద పాఠం నేర్పాయి. ఇంకెప్పుడూ ఎవర్నీ మోసం చేయను.\"",
       "en": "Those words went to Kotayya's heart, and his eyes filled with tears. Not two silver rupees but three he put in Appanna's hand. Then he folded his hands before Seethalu: \"Child, your tamarind seeds have taught me a big lesson. I will never cheat anyone again.\""
     },
@@ -133,6 +239,16 @@
       "t": 247.45,
       "fx": "petals",
       "cam": [1.2, -4, 4, 1.04, 0, 0],
+      "areas": [
+        {
+          "kind": "water",
+          "box": [0, 78, 14, 20]
+        },
+        {
+          "kind": "leaves",
+          "box": [5, 0, 55, 18]
+        }
+      ],
       "te": "మరుసటి ఏడు శెట్టి పడవ మళ్లీ వచ్చింది. ఈసారి పడవ నిండా పిప్పరమెంట్లు కాదు, పలకలు, బలపాలు! వేపచెట్టు బడిలో ప్రతి పిల్లకూ ఒక పలక ఇచ్చాడు. ఆ రోజు నుంచి పచ్చలంకలో కొబ్బరికాయల లెక్క సీతాలే చెబుతుంది. చదువు కళ్లు తెరుస్తుంది, నిజాయితీ మనసుల్ని కలుపుతుంది.",
       "en": "The next year the Shetti's boat came again. This time it wasn't full of peppermints, but slates and slate pencils! At the school under the neem tree he gave every child a slate. And from that day on, in Pachalanka it is Seethalu who counts the coconuts. Learning opens our eyes, and honesty brings hearts together."
     }

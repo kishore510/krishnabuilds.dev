@@ -189,22 +189,23 @@ export function metadata(story, opts = {}) {
 
 /**
  * The stories' voice credits as one sentence: where each is the usual
- * Gemini line, one narrator line and every other voice once; otherwise each
- * different credit in turn.
+ * Gemini line, one narrator line and every other voice once, with any older
+ * ElevenLabs narrator after it; otherwise each different credit in turn.
  * @param {string[]} list
  */
 export function setCredits(list) {
   const lines = [...new Set(list)];
   const re = /^Told in Telugu by computer-made voices \(Google Gemini: “([^”]+)” tells the story(?:; (.+) speaks? for the people in it)?\)\.$/;
-  const parsed = lines.map((c) => re.exec(c));
-  if (lines.length < 2 || parsed.some((m) => !m)) return lines.join(" ");
+  const eleven = lines.flatMap((c) => /^Told in Telugu by a computer-made voice \(ElevenLabs, voice “([^”]+)”\)\.$/.exec(c)?.[1] ?? []);
+  const parsed = lines.filter((c) => !c.includes("(ElevenLabs, voice “")).map((c) => re.exec(c));
+  if (lines.length < 2 || !parsed.length || parsed.some((m) => !m)) return lines.join(" ");
   const narrators = [...new Set(parsed.map((m) => m?.[1] ?? ""))];
   const others = [...new Set(parsed.flatMap((m) => [...(m?.[2] ?? "").matchAll(/“([^”]+)”/g)].map((x) => x[1])))].filter((v) => !narrators.includes(v));
   const q = (/** @type {string[]} */ vs) => vs.map((v) => `“${v}”`);
   const join = (/** @type {string[]} */ vs) => (vs.length < 2 ? vs.join("") : `${vs.slice(0, -1).join(", ")} and ${vs.at(-1)}`);
   const tell = `${join(q(narrators))} ${narrators.length > 1 ? "tell" : "tells"} the stories`;
   const speak = others.length ? `; ${join(q(others))} ${others.length > 1 ? "speak" : "speaks"} for the people in them` : "";
-  return `Told in Telugu by computer-made voices (Google Gemini: ${tell}${speak}).`;
+  return `Told in Telugu by computer-made voices (Google Gemini: ${tell}${speak}${eleven.length ? `. ElevenLabs: ${join(q(eleven))} ${eleven.length > 1 ? "tell" : "tells"} some of them` : ""}).`;
 }
 
 /**

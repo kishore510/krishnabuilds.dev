@@ -46,6 +46,8 @@ direction: Tell the green village gently and fondly, the trader's song with a tw
 
 fx: sun
 cam: 1.04 0 0 1.22 -6 3
+area: water 42 50 16 18
+area: leaves 74 0 26 30
 who: seethalu, appanna
 paint: Wide view of Pachalanka, a small island village in the Godavari in Konaseema, in soft morning light: tall coconut groves as far as the eye can see, a canal with white ducks in front of thatched and tiled houses with open doors, banana plants on the canal banks, a wooden country boat on the wide river. Far off, small, a girl and her grandfather walk along the bank.
 alt: Pachalanka in the morning: coconut groves, a canal with ducks, houses with open doors and a boat on the Godavari
@@ -56,6 +58,8 @@ en: Once upon a time, where the Godavari meets the sea, there was a green land c
 
 fx: petals
 cam: 1.22 -6 4 1.04 0 0
+area: leaves 10 0 75 20
+area: water 68 40 28 14
 who: seethalu, mastaru
 paint: A little open-air school under a big neem tree on a canal bank: young Rao Mastaru sits on a mat with village children around him, teaching them to count with tamarind seeds set out in small heaps of ten. Seethalu sits in front, eager, counting seeds on her fingers. Ducks swim in the canal behind.
 alt: Rao Mastaru teaches the village children to count with tamarind seeds under a neem tree, Seethalu in front
@@ -66,6 +70,8 @@ en: In that village lived a nine-year-old girl called Seethalu. That very year, 
 
 fx: sun
 cam: 1.05 0 0 1.25 4 -6
+area: leaves 0 0 38 25
+area: water 82 62 12 14
 who: seethalu, appanna
 paint: Coconut harvest in the grove: Appanna Tata, a coir rope looped round his feet, high up a tall coconut palm cutting down a bunch of green coconuts with his sickle, while below Seethalu claps and jumps beside big heaps of fallen coconuts in dappled sunlight.
 alt: Appanna Tata cuts coconuts high up a palm while Seethalu claps beside the heaps below
@@ -76,6 +82,8 @@ en: Seethalu's grandfather, Appanna, could shoot up a coconut tree like a squirr
 
 fx: sparkle
 cam: 1.2 6 4 1.04 0 0
+area: water 2 78 30 18
+area: leaves 75 0 25 14
 who: kotayya, seethalu
 paint: A big wooden cargo boat with a woven palm-leaf awning moored at the village landing on the glittering Godavari. Kotayya Shetti, plump and smiling broadly, steps ashore handing out sweets to a cluster of excited village children, Seethalu among them, while villagers greet him with folded hands.
 alt: Kotayya Shetti steps off his big boat at the landing and hands sweets to the village children
@@ -86,6 +94,8 @@ en: After the harvest, Kotayya Shetti came from the town in his big boat: a silk
 
 fx: sun
 cam: 1.04 0 0 1.22 -4 2
+area: water 62 28 16 16
+area: leaves 82 0 18 22
 who: kotayya, appanna, seethalu
 paint: At the landing beside a heap of coconuts, Kotayya Shetti picks up two coconuts at once, one in each hand, and tosses them into his boat, mouth open in a sing-song. Villagers stand round nodding and clapping along. Seethalu sits close by, frowning, looking hard at his two hands. Appanna Tata stands beside her, smiling and trusting.
 alt: Kotayya tosses two coconuts at a time into his boat, singing, as Seethalu frowns at his hands
@@ -96,6 +106,8 @@ en: The counting began. Kotayya took a coconut in each hand, tossed both into th
 
 fx: clouds
 cam: 1.22 -6 -4 1.04 0 0
+area: water 14 46 24 10
+area: leaves 84 0 16 20
 who: seethalu, kotayya
 paint: Seethalu sits cross-legged on a palm-leaf mat right beside the boat with a little cloth bag of tamarind seeds, dropping one seed into the lap of her yellow skirt for every coconut, her lips moving. Behind her, Kotayya keeps tossing coconuts two at a time, not noticing her.
 alt: Seethalu sits by the boat dropping a tamarind seed into her lap for every coconut Kotayya throws
@@ -106,6 +118,8 @@ en: Then Seethalu remembered what Mastaru said: one seed for one thing. She ran 
 
 fx: sun
 cam: 1.04 0 0 1.2 6 4
+area: leaves 10 0 38 24
+area: water 78 86 20 12
 who: kotayya, appanna, seethalu
 paint: Kotayya Shetti, dusting off his hands, presses a single silver rupee into Appanna Tata's palm as villagers clap. In the foreground under a coconut palm, Seethalu kneels over many small neat heaps of tamarind seeds laid out in rows on the ground, counting them with her finger.
 alt: Kotayya pays Appanna one silver rupee while Seethalu counts rows of seed heaps under a palm
@@ -116,6 +130,8 @@ en: At last Kotayya dusted off his hands: "A hundred! Exactly a hundred coconuts
 
 fx: heat
 cam: 1.2 0 -4 1.04 0 0
+area: leaves 0 0 28 20
+area: water 2 62 22 9
 who: seethalu, kotayya
 paint: Seethalu stands politely before Kotayya Shetti with her hands full of tamarind seeds held out to him. Kotayya, a little pale, throws back his head in a big forced laugh. Villagers behind them look awkward and uneasy, one woman gesturing to Seethalu to hush.
 alt: Seethalu holds out her tamarind seeds to Kotayya, who laughs loudly while the villagers look uneasy
@@ -126,6 +142,7 @@ en: Seethalu went to the Shetti and said politely: "Shetti garu, you said a hund
 
 fx: clouds
 cam: 1.04 0 0 1.22 -6 4
+area: leaves 0 0 60 18
 who: appanna, mastaru, seethalu, kotayya
 paint: The whole village counts together at the landing: villagers lift coconuts out of the boat one by one and set them down in a long line on the ground, everyone's mouths open in the count. Appanna Tata directs them, Rao Mastaru stands watching with folded arms, Seethalu walks along the line with her seeds, and Kotayya stands aside, uneasy, wiping his brow.
 alt: The whole village takes the coconuts out of the boat one by one and counts them aloud together
@@ -136,6 +153,8 @@ en: Then Appanna Tata stepped forward: "If the child is wrong, what do we lose? 
 
 fx: sun
 cam: 1.22 4 -4 1.04 0 0
+area: leaves 66 0 34 22
+area: leaves 0 0 34 20
 who: kotayya, appanna, seethalu
 paint: Quiet late-afternoon light in the grove. Kotayya Shetti stands with his head bowed, sweat on his brow. Appanna Tata, gentle and calm, holds out a freshly cut green tender coconut to him. Seethalu stands beside her grandfather, holding his hand. The villagers stand silently behind, not angry.
 alt: Kotayya bows his head as Appanna Tata gently offers him a tender coconut to drink
@@ -146,6 +165,8 @@ en: The grove went quiet. Kotayya hung his head. The villagers didn't shout, and
 
 fx: sparkle
 cam: 1.04 0 0 1.2 4 -4
+area: water 33 38 18 9
+area: leaves 88 28 12 26
 who: kotayya, seethalu, appanna
 paint: Kotayya Shetti, tears in his eyes, places three silver rupees into Appanna Tata's hand, and bows low with folded hands before little Seethalu, who stands surprised holding her bag of tamarind seeds. Golden evening light over the river behind them.
 alt: Kotayya, in tears, pays Appanna three silver rupees and bows with folded hands to Seethalu
@@ -156,6 +177,8 @@ en: Those words went to Kotayya's heart, and his eyes filled with tears. Not two
 
 fx: petals
 cam: 1.2 -4 4 1.04 0 0
+area: water 0 78 14 20
+area: leaves 5 0 55 18
 who: kotayya, seethalu, mastaru
 paint: A year later, at the school under the neem tree on the canal bank, Kotayya Shetti, beaming, hands out new black slates and slate pencils to a crowd of happy village children while Rao Mastaru looks on smiling. Seethalu holds up her new slate. His big boat is moored in the canal behind.
 alt: A year later Kotayya hands out new slates to the children at the neem tree school as Mastaru smiles

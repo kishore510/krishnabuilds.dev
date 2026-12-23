@@ -341,14 +341,15 @@ export const CHANNEL = { te: "తెలుగు కథల మండపం", en:
  * channel's name on a deep vermilion badge in the bottom right, near-white
  * so it reads small. Sized to read on a phone, where a thumbnail is about
  * 170 px wide. The band's width is estimated from the text.
- * @param {{ title: string, titleEn: string, kind: string, enY?: number | "right" | "left" | "bottom-left" | "none" }} s
+ * @param {{ title: string, titleEn: string, kind: string, enY?: number | "right" | "left" | "bottom-left" | "none", oneLine?: boolean }} s
  */
 export function coverLayout(s) {
   const n = [...s.title].length;
   // A long title goes on two lines rather than shrinking: the Telugu has to
   // read at the size of a search result (the owner's call, 2026-12-21).
-  const lines = coverLines(s.title);
-  const size = lines.length === 2 ? 124 : n <= 12 ? 156 : 132;
+  // `oneLine` keeps it on one, smaller, where a second line would cover a face.
+  const lines = s.oneLine ? [s.title] : coverLines(s.title);
+  const size = lines.length === 2 ? 124 : n <= 12 ? 156 : s.oneLine ? 112 : 132;
   // A long English title puts the kind of tale on a second line, so it is never left off.
   const two = s.titleEn.length + s.kind.length > 46;
   const en = two ? s.titleEn : `${s.titleEn} · ${s.kind}`;
@@ -384,7 +385,7 @@ export function coverLines(title) {
 
 /**
  * The YouTube cover's words, as subtitles drawn on one frame (see coverLayout).
- * @param {{ title: string, titleEn: string, kind: string, enY?: number | "right" | "left" | "bottom-left" | "none", badge?: "left" }} s
+ * @param {{ title: string, titleEn: string, kind: string, enY?: number | "right" | "left" | "bottom-left" | "none", badge?: "left", oneLine?: boolean }} s
  */
 export function buildCoverAss(s) {
   const { size, lines, en, enSize, sub, subSize, band } = coverLayout(s);

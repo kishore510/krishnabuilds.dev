@@ -204,6 +204,9 @@ What we learned making it (2026-12-17):
 
 ## Sets: three linked stories, one YouTube video
 
+**First read "Next: long village stories" at the top of the backlog**: since
+2026-12-23 those come before Sets D to K, so ask the owner which they want.
+
 "Make the next Kathalu set" takes the first set in `docs/kathalu/backlog.md`
 with no PR; "Finish the Kathalu set" carries on a set whose branch already
 has some of its stories (fetch the branch, see which `stories/<id>/` are
@@ -272,6 +275,8 @@ above hold for each story, with these changes:
    A set's or collection's cover carries two blocks of text, not three
    (the owner's call, 2026-12-21): the Telugu title and the channel badge,
    with `"coverEn": "none"` and `"coverBadge": "left"` in the set file.
+   Look at the cover: if a two-line title covers a face, add
+   `"coverOneLine": true` and redraw it with `--cover`.
 8. **One PR and one version for the set**: a minor version, one CHANGELOG
    entry naming the three stories, the three backlog rows' stories and the
    set's PR and YouTube link in the backlog's set table.

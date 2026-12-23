@@ -118,3 +118,9 @@ describe("search titles (the owner's call, 2026-12-21)", () => {
     expect(searchTitle("x", "y", SEARCH.panchatantra, "8")).toBe("x | 8 పంచతంత్ర కథలు | y | Panchatantra Stories in Telugu");
   });
 });
+
+it("setCredits puts older ElevenLabs narrators after the Gemini voices", () => {
+  const gemini = (n, v) => `Told in Telugu by computer-made voices (Google Gemini: “${n}” tells the story; “${v}” speaks for the people in it).`;
+  const c = setCredits([gemini("Achernar", "Orus"), "Told in Telugu by a computer-made voice (ElevenLabs, voice “Nalini”).", gemini("Kore", "Leda")]);
+  expect(c).toBe("Told in Telugu by computer-made voices (Google Gemini: “Achernar” and “Kore” tell the stories; “Orus” and “Leda” speak for the people in them. ElevenLabs: “Nalini” tells some of them).");
+});

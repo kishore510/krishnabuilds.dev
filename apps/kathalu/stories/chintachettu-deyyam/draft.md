@@ -21,6 +21,8 @@ moral: చీకట్లో భయం పెరుగుతుంది. దీ
 
 fx: sun
 cam: 1.2 4 6 1.04 -3 0
+area: leaves 15 0 78 26
+area: water 80 57 14 8
 paint: The whole village shakes the giant tamarind tree on the hill and shares the pods, the Krishna river behind
 alt: The whole village shakes the giant tamarind tree on the hill and shares the pods, the Krishna river behind
 te: అనగనగా, కృష్ణా నది ఒడ్డున చింతలపల్లి అనే ఒక ఊరు ఉండేది. ఊరి చివర, గుట్ట మీద, ఒక పెద్ద చింతచెట్టు ఉండేది. ఎన్నో తరాలుగా ఆ చెట్టు ఊరందరిదీ. ప్రతి వేసవిలో ఊరంతా కలిసి చింతకాయలు దులిపి, సమంగా పంచుకునేవాళ్లు. ఆ చింతపండుతోనే ప్రతి ఇంట్లో పులిహోర, పప్పుచారు ఘుమఘుమలాడేవి.
@@ -41,6 +43,7 @@ en: One moonless night a wail comes from the tree and a white shape sways in its
 
 fx: dust
 cam: 1.3 0 8 1.06 0 0
+area: leaves 68 0 22 16
 paint: Bhairavayya the sorcerer sells amulets to a frightened crowd in the dusty village square
 alt: Bhairavayya the sorcerer sells amulets to a frightened crowd in the dusty village square
 te: మరుసటి రోజే ఊళ్లోకి భైరవయ్య అనే మాంత్రికుడు వచ్చాడు. మెడలో రుద్రాక్షలు, నుదుటి మీద పెద్ద బొట్టు. "ఆ చెట్టులో బ్రహ్మరాక్షసి ఉంది! దాని దగ్గరికి ఎవరూ వెళ్లకండి. నా తాయెత్తు కట్టుకుంటే మీకు ఏ భయమూ ఉండదు. ఒక్కటి ఒక్క రూపాయే!" భయపడిన జనం గుంపులు గుంపులుగా తాయెత్తులు కొనుక్కున్నారు.
@@ -81,8 +84,12 @@ en: She runs down and knocks on every door: "Bring your lamps! I'll show you the
 
 ## Scene 7
 
-fx: dust
+fx: none
 cam: 1.3 0 10 1.06 0 0
+area: flame 6.5 22 3.6 13
+area: flame 88.8 22 3.8 13
+light: glow 8.3 29
+light: glow 90.6 29
 paint: An owl swoops at the sorcerer, who falls flat on his sack of tamarind while the village laughs
 alt: An owl swoops at the sorcerer, who falls flat on his sack of tamarind while the village laughs
 te: అప్పుడే చెట్టు తొర్రలోంచి ఒక పెద్ద గుడ్లగూబ "హూ... హూ..." అంటూ భైరవయ్య మొహం మీదికి ఎగిరింది. "అమ్మో! నిజం దెయ్యం!" అని అరుస్తూ మాంత్రికుడు బస్తా మీద బోర్లా పడ్డాడు. చింతకాయలు చుట్టూ చెల్లాచెదురయ్యాయి. ఊరంతా పగలబడి నవ్వింది. "తాయెత్తులు అమ్మినవాడికే దెయ్యమంటే భయమా?" అని పిల్లలు గేలి చేశారు. తెల్లారేసరికి భైరవయ్య అందరి రూపాయలూ తిరిగిచ్చి, ఊరు విడిచి పారిపోయాడు.
@@ -92,6 +99,8 @@ en: An owl swoops out of the hollow at Bhairavayya. "Help! A real ghost!" He fal
 
 fx: petals
 cam: 1.04 0 0 1.3 2 -4
+area: leaves 0 2 42 28
+area: leaves 66 2 34 28
 paint: The village harvests the tamarind together; Tata strokes Ammulu's head while the owl dozes above
 alt: The village harvests the tamarind together; Tata strokes Ammulu's head while the owl dozes above
 te: ఆ వేసవిలో ఊరంతా మళ్లీ కలిసి చింతచెట్టును దులిపింది. పిల్లలు కేరింతలు కొట్టారు, ఇళ్లలో పులిహోర ఘుమఘుమలాడింది. తాత అమ్ములు తల నిమిరి అన్నాడు: "చూశావా అమ్ములూ? చీకట్లో భయం పెరుగుతుంది. దీపం వెలిగిస్తే, దెయ్యం కూడా గుడ్లగూబే!" ఆ రోజు నుండి చింతలపల్లి వాళ్లు ఆ చెట్టును "అమ్ములు చెట్టు" అని పిలుచుకున్నారు.

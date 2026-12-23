@@ -1,0 +1,64 @@
+{
+  "id": "palle-kathalu",
+  "collection": true,
+  "title": "బావి నీది, నీళ్ళు నావి!",
+  "titleEn": "The Well Is Yours, the Water Is Mine!",
+  "about": {
+    "te": "ఎనిమిది పల్లెటూరి కథలు, ఒకదాని తర్వాత ఒకటి: బావి అమ్మి నీళ్ళు అమ్మని భూస్వామి, మంచం దిగని అల్లుడు, చింతచెట్టు దెయ్యం, ఇంకా మరెన్నో.",
+    "en": "Eight Telugu village stories, one after another: a landlord who sells a well but not its water, a son-in-law who won't leave his cot, a ghost in a tamarind tree, and more."
+  },
+  "voice": "Achernar",
+  "hook": { "id": "baavi-neellu", "from": 63.4, "to": 76.5 },
+  "open": "baavi-neellu/s3.jpg",
+  "stories": [
+    { "id": "baavi-neellu" },
+    { "id": "illarikam" },
+    { "id": "chintachettu-deyyam" },
+    { "id": "kobbari-lekka" },
+    { "id": "pichhuka-moola" },
+    { "id": "isuka-goollu" },
+    { "id": "revu-deyyam" },
+    { "id": "bangaru-cheruvu" }
+  ],
+  "bridges": [
+    {
+      "te": "ఇప్పుడు ఒక కొత్త అల్లుడి కథ. మంచం దిగని భర్తని పొలానికి పంపడానికి, సీత ఏం చేసిందో విందాం.",
+      "en": "Now the story of a new son-in-law. Let us hear what Sita did to get a husband who won't leave his cot out to the field.",
+      "img": "illarikam/s2.jpg"
+    },
+    {
+      "te": "అర్ధరాత్రి చింతచెట్టు మీద నుంచి ఏడుపు వినిపిస్తే? ఊరంతా భయపడింది, ఒక్క అమ్ములు తప్ప.",
+      "en": "What if you heard wailing from the tamarind tree at midnight? The whole village was afraid, all but Ammulu.",
+      "img": "chintachettu-deyyam/s2.jpg"
+    },
+    {
+      "te": "ఇప్పుడు కోనసీమకి వెళ్దాం. ఆ ఊళ్ళో లెక్కపెట్టడం ఎవరికీ రాదు, ఒక్క సీతాలుకి తప్ప.",
+      "en": "Now let us go to Konaseema. Nobody in that village knows how to count, except Seethalu.",
+      "img": "kobbari-lekka/s4.jpg"
+    },
+    {
+      "te": "ఇది ఒక చిన్న కథ. కోతల రోజుల్లో, పొలం మూలలో లక్ష్మికి ఒక పిచ్చుక గూడు కనిపించింది.",
+      "en": "This is a little story. At harvest time, in a corner of the field, Lakshmi found a sparrow's nest.",
+      "img": "pichhuka-moola/s1.jpg"
+    },
+    {
+      "te": "ఇప్పుడు సముద్రం ఒడ్డున పెరిగిన ఇద్దరి కథ. ఒకడికి డబ్బు ఉంది, ఇంకొకడికి మంచి మనసు ఉంది.",
+      "en": "Now the story of two who grew up by the sea. One has money, the other has a good heart.",
+      "img": "isuka-goollu/s1.jpg"
+    },
+    {
+      "te": "గోదావరి మధ్యలో, రోజూ రాత్రి ఒక దీపం ఊగుతోంది. అది నిజంగా దెయ్యమేనా?",
+      "en": "In the middle of the Godavari, a lamp swings every night. Is it really a ghost?",
+      "img": "revu-deyyam/s3.jpg"
+    },
+    {
+      "te": "ఇక చివరి కథ. ఎండిపోయిన చెరువులో బంగారం ఉందని సీతమ్మ చెప్పింది. మరి అది దొరికిందా?",
+      "en": "And now the last story. Seethamma said there was gold in the dried-up lake. So was it found?",
+      "img": "bangaru-cheruvu/s2.jpg"
+    }
+  ],
+  "cover": "baavi-neellu/s3.jpg",
+  "coverEn": "none",
+  "coverBadge": "left",
+  "coverOneLine": true
+}
