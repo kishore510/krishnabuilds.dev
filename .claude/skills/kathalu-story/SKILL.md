@@ -204,6 +204,9 @@ What we learned making it (2026-12-17):
 
 ## Sets: three linked stories, one YouTube video
 
+**First read "Next: long village stories" at the top of the backlog**: since
+2026-12-23 those come before Sets D to K, so ask the owner which they want.
+
 "Make the next Kathalu set" takes the first set in `docs/kathalu/backlog.md`
 with no PR; "Finish the Kathalu set" carries on a set whose branch already
 has some of its stories (fetch the branch, see which `stories/<id>/` are

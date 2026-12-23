@@ -493,7 +493,11 @@ next Kathalu set" (or "Finish the Kathalu set" to carry one on); see
 
 ## Notes for the next phase
 
-- **Next: Set D, in the new year.** Sets A to C are made. The owner is
+- **Next: long village stories, not Set D (2026-12-23).** One 15-minute
+  village story a video, after a look at the figures around 12 January
+  2027: see "Next: long village stories" at the top of
+  `docs/kathalu/backlog.md`, which comes before the note on Set D below.
+- **Set D, later.** Sets A to C are made. The owner is
   looking at January's viewing data first; then "Make the next Kathalu
   set" takes Set D (#33–35) in `docs/kathalu/backlog.md`, written to the
   longer length (see "Longer sets and moral tales"). Check the Gemini
