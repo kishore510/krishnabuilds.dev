@@ -104,6 +104,12 @@ Telugu people ate 500 years ago, showed 481,000 views in a day.
 
 - **First: how did people keep food fresh without a fridge?** It follows
   L1's pickles. About 15 minutes, about £3 like the other long ones.
+- **The frame (the owner's idea):** the power goes while dinner is cooking.
+  Seenu worries about the food in the fridge and asks how people managed
+  before there were any; Ammamma tells the story by lamplight; at the end
+  the power comes back. Suggested on top, not yet approved: the story is
+  from Ammamma's own childhood, nobody notices the lights are back because
+  they are all listening, and Seenu switches them off for one more story.
 - **Shape:** Seenu's question; a story, not a lesson, in which someone's
   problem is solved by the answer; one surprise worth telling at dinner;
   then Seenu's next question, to lead on to another episode.
