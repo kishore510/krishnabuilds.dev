@@ -42,6 +42,7 @@ import { buildSrt, camExpr, END_SCREEN, FPS, INTRO } from "./video.mjs";
  *   open?: string,
  *   cover: string,
  *   coverBadge?: "left",
+ *   coverOneLine?: boolean,
  *   search?: { te: string, en: string, tags: string[] },
  *   trailer?: Trailer,
  *   madeBeforeTrailers?: true,
@@ -172,6 +173,7 @@ export function setProblems(set, stories, exists) {
       if (!picture(pn?.img, exists) || !(pn.x >= 0 && pn.x <= 100)) out.push(`trailer.panels[${i}]: img is <story>/<picture> and x a percent across it`);
   }
   if (set.coverBadge !== undefined && set.coverBadge !== "left") out.push("coverBadge: left, or leave it out for the bottom right");
+  if (set.coverOneLine !== undefined && typeof set.coverOneLine !== "boolean") out.push("coverOneLine: true keeps a long title on one smaller line, where two would cover a face");
   if (set.search !== undefined && (!set.search.te?.trim() || !set.search.en?.trim() || !Array.isArray(set.search.tags) || !set.search.tags.length))
     out.push("search: { te, en, tags }: extra search words for the description's second line and the tags, such as a festival's");
   if (set.coverEn !== undefined && set.coverEn !== "right" && set.coverEn !== "left" && set.coverEn !== "bottom-left" && set.coverEn !== "none" && !(Number.isInteger(set.coverEn) && set.coverEn >= 0 && set.coverEn <= 600)) out.push("coverEn: right, left, bottom-left, none, or the English band's top in cover pixels (0 to 600)");

@@ -562,7 +562,7 @@ async function makeCover(story, dir, out, n) {
 
 /**
  * A cover from any painting and its words (a story's, or a set's).
- * @param {{ title: string, titleEn: string, kind: string, enY?: number | "right" | "left" | "bottom-left" | "none", badge?: "left" }} words @param {string} painting @param {string} dir @param {string} out
+ * @param {{ title: string, titleEn: string, kind: string, enY?: number | "right" | "left" | "bottom-left" | "none", badge?: "left", oneLine?: boolean }} words @param {string} painting @param {string} dir @param {string} out
  */
 async function drawCover(words, painting, dir, out) {
   const fonts = copyFonts(dir);
@@ -1195,7 +1195,7 @@ async function cmdSet() {
   }
   // --cover: only the cover again (free), after a change to cover or coverEn.
   if (rest.includes("--cover")) {
-    await drawCover({ title: set.title, titleEn: set.titleEn, kind, enY: set.coverEn, badge: set.coverBadge }, `${APP_DIR}stories/${picturePath(set.cover)}`, dir, `${dir}thumbnail.jpg`);
+    await drawCover({ title: set.title, titleEn: set.titleEn, kind, enY: set.coverEn, badge: set.coverBadge, oneLine: set.coverOneLine }, `${APP_DIR}stories/${picturePath(set.cover)}`, dir, `${dir}thumbnail.jpg`);
     return say(`Cover: ${dir}thumbnail.jpg`);
   }
   // A proof set is never uploaded (uploadable() refuses it), so its bridges
@@ -1272,7 +1272,7 @@ async function cmdSet() {
   writeFileSync(`${dir}${id}.srt`, setSrt(parts, set, stories, (s) => latinFor(s)));
   const ch = chapters(parts, stories);
   writeFileSync(`${dir}chapters.txt`, `${ch.map((c) => c.line).join("\n")}\n`);
-  await drawCover({ title: set.title, titleEn: set.titleEn, kind, enY: set.coverEn, badge: set.coverBadge }, `${APP_DIR}stories/${picturePath(set.cover)}`, dir, `${dir}thumbnail.jpg`);
+  await drawCover({ title: set.title, titleEn: set.titleEn, kind, enY: set.coverEn, badge: set.coverBadge, oneLine: set.coverOneLine }, `${APP_DIR}stories/${picturePath(set.cover)}`, dir, `${dir}thumbnail.jpg`);
   writeFileSync(`${dir}parts.json`, `${JSON.stringify(parts, null, 1)}\n`);
 
   say(`\nDone: ${out} (${videoSeconds(out).toFixed(0)} s), ${id}.srt, chapters.txt, thumbnail.jpg in ${dir}`);

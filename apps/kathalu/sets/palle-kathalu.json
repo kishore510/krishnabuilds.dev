@@ -59,5 +59,6 @@
   ],
   "cover": "baavi-neellu/s3.jpg",
   "coverEn": "none",
-  "coverBadge": "left"
+  "coverBadge": "left",
+  "coverOneLine": true
 }
