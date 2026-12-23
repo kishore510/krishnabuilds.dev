@@ -56,10 +56,11 @@ this list if another length or shelf does better.
 | Goes live | Video |
 |---|---|
 | 26 January | L1, The clever daughter-in-law |
-| 2 February | Set D, The blue jackal (three Panchatantra tales) |
-| 9 February | L2, The three brothers of Pedapalli |
-| 16 February | L3, The miser and his servant |
-| 23 February | L4, A wedding in Erramattipalle |
+| 2 February | W1, Ammamma, why? How did food keep without a fridge? (a test, below) |
+| 9 February | Set D, The blue jackal (three Panchatantra tales) |
+| 16 February | L2, The three brothers of Pedapalli |
+| 23 February | L3, The miser and his servant |
+| 2 March | L4, A wedding in Erramattipalle |
 
 | # | Story | From | Est. | PR |
 |---|---|---|---|---|
@@ -72,6 +73,53 @@ this list if another length or shelf does better.
 
 Sets D (the blue jackal), G and H stay as they are below, for the one video
 in four. Sets F, I, J and K are kept below for their plots.
+
+### L1, first draft of the plot (the owner has seen it, not yet approved it)
+
+1. The moneylender Rangayya at the door: pay by Sankranti or lose the house.
+   Malli, a bride of one day, hears it; nobody had told her.
+2. Her mother-in-law Subbamma finds fault with everything, but makes the best
+   mango pickle Malli has tasted. Sell it? "Our family does not sell food!"
+3. Malli and her husband secretly sell a jar in the next village, as
+   "Ammamma's Pickle".
+4. Orders pour in, and Malli's excuses for more pickle get sillier.
+5. Subbamma, jealous of this famous pickle, marches to the market to beat it,
+   tastes it, and knows it for her own.
+6. She feels cheated and stops cooking, days before Sankranti. Rangayya
+   offers a pittance for the recipe.
+7. Malli says sorry and shows the account book: every rupee is under
+   Subbamma's name.
+8. They cook through the night and pay Rangayya before the village. He asks
+   to buy a jar: "For you, double price!"
+
+The viewer is in on the secret from step 3, which is what keeps them.
+
+### W1, "Ammamma, why?" (అమ్మమ్మా, ఎందుకు?): one episode as a test (the owner's call, 2026-12-23)
+
+Seenu asks a question about everyday life or the old days, and Ammamma
+answers it. The spirit is the old children's comics that taught through
+characters you wanted to meet again; the name, people and stories are ours.
+It came from a Telugu channel eleven days old whose third video, on what
+Telugu people ate 500 years ago, showed 481,000 views in a day.
+
+- **First: how did people keep food fresh without a fridge?** It follows
+  L1's pickles. About 15 minutes, about £3 like the other long ones.
+- **Shape:** Seenu's question; a story, not a lesson, in which someone's
+  problem is solved by the answer; one surprise worth telling at dinner;
+  then Seenu's next question, to lead on to another episode.
+- **The cover asks the question**, and its picture makes the point alone.
+- **Every fact is checked against sources**, noted with the story, and the
+  owner reads them with the Telugu.
+- **For the whole family, not only children:** a video YouTube takes as made
+  for kids loses its comments, end screen and personalised ads.
+- **Carry on only if people bite.** After two weeks, set it beside the other
+  new videos at the same age. More views, and watched at least as long: make
+  two more. About the same: one more, with a stronger question. Clearly
+  fewer: stop.
+- **Later questions, if it works:** why turmeric goes in everything; where
+  the sparrows go at night; why there is a bommala koluvu at Sankranti; why
+  a clay pot keeps water cool; a wedding before phones and cars; what
+  children played before television.
 
 **Before L1:** a single story's video has no `hook` or trailer (only sets
 have them), so check that and a 25-scene draft in the tools first.
