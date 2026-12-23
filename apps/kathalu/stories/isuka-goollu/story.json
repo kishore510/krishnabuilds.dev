@@ -28,6 +28,7 @@
       "t": 0,
       "fx": "sparkle",
       "cam": [1.25, 8, 4, 1.04, 0, 0],
+      "areas": [{"kind": "water", "box": [84, 53, 16, 40]}, {"kind": "leaves", "box": [2, 2, 44, 24]}],
       "te": "అనగనగా, సముద్రం ఒడ్డున గవ్వలపాలెం అనే ఒక ఊరు ఉండేది. ఆ ఊళ్లో రంగరాజు, సోములు అనే ఇద్దరు చిన్నప్పటి స్నేహితులు ఉండేవాళ్లు. రంగరాజు ఊరి షావుకారు కొడుకు. సోములు ఒక పేద జాలరి కొడుకు. ఇద్దరూ రోజూ ఇసుకలో గూళ్లు కట్టుకుని ఆడుకునేవాళ్లు. ఒక రోజు రంగరాజు, సోములు కట్టిన గూటిని కాలితో తన్ని పడగొట్టాడు. \"పేదవాళ్ల ఇళ్లు ఇంతే, ఇట్టే కూలిపోతాయి!\" అని నవ్వాడు. సోములు కోపం తెచ్చుకోలేదు. చిరునవ్వుతో మళ్లీ కట్టుకున్నాడు.",
       "en": "Gavvalapalem by the sea. Rangaraju is the merchant's son, Somulu a poor fisherman's. Rangaraju kicks over Somulu's sand house: \"Poor people's houses fall down just like that!\" Somulu only smiles and builds it again."
     },
@@ -37,6 +38,7 @@
       "t": 29.63,
       "fx": "dust",
       "cam": [1.05, 0, 0, 1.25, -6, 2],
+      "areas": [{"kind": "leaves", "box": [77, 30, 14, 20]}],
       "te": "ఏళ్లు గడిచాయి. రంగరాజు పెద్ద షావుకారు అయ్యాడు. ఊరి నడుమ రెండంతస్తుల మేడ, పెద్ద బియ్యం కొట్టు, మెడలో బంగారు గొలుసు. కానీ అతని మనసు మాత్రం ఇంకా చిన్నదే. బియ్యం ధర రెట్టింపు చేసేవాడు. అప్పు అడిగితే, \"డబ్బు లేనివాడికి బియ్యం ఎందుకు?\" అని తరిమేసేవాడు. దారిలో సోములు ఎదురైతే, \"ఏరా సోములూ, ఇంకా ఆ గుడిసెలోనేనా?\" అని ఎగతాళి చేసేవాడు.",
       "en": "Rangaraju grows up rich: a two-storey house, a big rice shop, a gold chain, and a small heart. He doubles his prices, turns away anyone who asks for credit, and jeers at Somulu: \"Still in that hut?\""
     },
@@ -44,8 +46,10 @@
       "img": "s3.jpg",
       "alt": "At dawn Somulu pours tea for fishermen at his little stall while an old woman sips and children learn to knot a net",
       "t": 53.9,
-      "fx": "heat",
+      "fx": "none",
       "cam": [1.28, -8, 2, 1.06, 0, 0],
+      "areas": [{"kind": "flame", "box": [58.7, 27.5, 2.4, 6.5]}, {"kind": "water", "box": [2, 43, 12, 10]}],
+      "light": [{"kind": "glow", "at": [60, 31]}],
       "te": "సోములు సముద్రం ఒడ్డున ఒక తాటాకు గుడిసెలో ఉండేవాడు. పక్కనే ఒక చిన్న టీ కొట్టు. తెల్లవారుజామునే వేటకు వెళ్లే జాలర్లకు వేడి వేడి టీ పోసేవాడు. డబ్బులు లేనివాళ్లను ఒక్క పైసా కూడా అడిగేవాడు కాదు. ముసలి సుబ్బమ్మ గుడిసె కారుతుంటే, తానే ఎక్కి తాటాకులు కప్పాడు. పిల్లలకు వలలు అల్లడం నేర్పించాడు. అందుకే ఊళ్లో అందరికీ సోములు అంటే ప్రాణం.",
       "en": "Somulu lives in a palm-leaf hut with a tiny tea stall. He pours tea for the fishermen at dawn and never asks a paisa from those who have none. He mends old Subbamma's roof and teaches the children to knot nets. The whole village loves him."
     },
@@ -55,6 +59,7 @@
       "t": 76.32,
       "fx": "clouds",
       "cam": [1.04, 0, 0, 1.25, 4, 2],
+      "areas": [{"kind": "leaves", "box": [2, 4, 32, 20]}, {"kind": "water", "box": [52, 52, 12, 12]}],
       "te": "ఒక రోజు ఆకాశం నల్లబడింది. సముద్రం ఉప్పొంగింది. రేడియోలో హెచ్చరిక వినిపించింది: \"పెద్ద తుపాను వస్తోంది!\" సోములు ఊరంతా పరుగెత్తి, \"అందరూ కొండ మీది బడికి వెళ్లండి!\" అని అరిచాడు. ముసలివాళ్లను భుజాల మీద మోసుకెళ్లాడు. రంగరాజు మాత్రం నవ్వాడు. \"నా మేడ రాతి మేడ. ఏ తుపానూ దాన్ని ఏమీ చేయలేదు!\" అని తన ఇంట్లోనే ఉండిపోయాడు.",
       "en": "Black clouds, a rising sea, a warning on the radio: a cyclone is coming! Somulu runs through the village sending everyone to the school on the hill, carrying the old on his back. Rangaraju laughs: \"My house is stone. No storm can touch it!\""
     },
@@ -64,6 +69,7 @@
       "t": 100.15,
       "fx": "rain",
       "cam": [1.06, 0, 0, 1.3, -10, 4],
+      "areas": [{"kind": "water", "box": [2, 80, 40, 18]}, {"kind": "leaves", "box": [58, 0, 42, 26]}],
       "te": "ఆ రాత్రి తుపాను విరుచుకుపడింది. గాలి హోరున వీచింది. కొబ్బరి చెట్లు విరిగిపడ్డాయి. సముద్రపు అలలు ఊళ్లోకి దూసుకొచ్చాయి. సోములు గుడిసె, టీ కొట్టు కొట్టుకుపోయాయి. రంగరాజు మేడ గోడలు కూలిపోయాయి. బియ్యం బస్తాలు నీళ్లలో తేలిపోయాయి. రంగరాజు ఒక కొబ్బరి చెట్టును కౌగిలించుకుని, తెల్లారేదాకా వణుకుతూ నిలబడ్డాడు.",
       "en": "That night the cyclone strikes. Waves sweep through the village. Somulu's hut and stall are carried off; Rangaraju's walls fall and his rice floats away. He clings to a coconut palm, shaking, until dawn."
     },
@@ -73,6 +79,7 @@
       "t": 120.43,
       "fx": "dust",
       "cam": [1.3, 12, 4, 1.3, -12, 4],
+      "areas": [{"kind": "leaves", "box": [74, 6, 22, 22]}],
       "te": "తెల్లారాక ఊరంతా బురదే. కానీ అప్పుడు ఒక వింత జరిగింది. ఊరి జనమంతా సోములు దగ్గరికి వచ్చారు. ఒకరు వెదురు బొంగులు తెచ్చారు, ఒకరు తాటాకులు, ఇంకొకరు బియ్యం. \"నువ్వు మాకు ఎన్నో చేశావు సోములూ, ఇప్పుడు మా వంతు!\" అంటూ మూడు రోజుల్లో అతని గుడిసె, కొట్టు మళ్లీ కట్టేశారు. రంగరాజు మాత్రం కూలిన మేడ ఇటుకల మీద ఒంటరిగా కూర్చున్నాడు. ఎవరూ అతని వైపు చూడలేదు. \"బంగారు గొలుసుని అడుగు, ఇల్లు కట్టిస్తుందేమో!\" అని ఎవరో వెటకారం చేశారు. \"షావుకారు మేడ కూడా ఇట్టే కూలిపోతుందే!\" అని ఇంకొకరు నవ్వారు.",
       "en": "In the morning the whole village comes to Somulu with bamboo, palm leaves and rice: \"You did so much for us, now it's our turn!\" Rangaraju sits alone on his broken bricks. Nobody looks at him. \"Ask your gold chain to build you a house!\""
     },
@@ -80,8 +87,10 @@
       "img": "s7.jpg",
       "alt": "At night Somulu kneels by the weeping Rangaraju among the ruins with a clay lamp and a leaf plate of rice",
       "t": 152.87,
-      "fx": "fireflies",
+      "fx": "none",
       "cam": [1.04, 0, 0, 1.28, 0, 2],
+      "areas": [{"kind": "flame", "box": [51.7, 52.5, 2.3, 7]}, {"kind": "smoke", "box": [57, 45, 6, 14]}],
+      "light": [{"kind": "glow", "at": [52.8, 57]}],
       "te": "ఆ రాత్రి రంగరాజు ఆకలితో, చలితో వణుకుతున్నాడు. అప్పుడు చీకట్లో ఒక దీపం కనిపించింది. సోములు ఒక విస్తరి నిండా అన్నం తెచ్చాడు. రంగరాజు కళ్ల నుంచి నీళ్లు కారాయి. \"సోములూ, నేను నిన్ను ఎంతో ఎగతాళి చేశాను. అయినా నువ్వే వచ్చావా?\" సోములు నవ్వాడు. \"రంగా, డబ్బుతో కట్టిన మేడ అలకి కొట్టుకుపోతుంది. మంచితనంతో కట్టినది మాత్రం ఎప్పటికీ నిలుస్తుంది.\" ఆ మాట రంగరాజు గుండెలో నాటుకుంది.",
       "en": "That night, cold and hungry, Rangaraju sees a lamp in the dark: Somulu, with a leaf full of rice. \"I mocked you so much, and you came?\" Somulu smiles: \"A house built with money goes with the wave. What is built with kindness stands for ever.\""
     },
@@ -91,6 +100,7 @@
       "t": 179.29,
       "fx": "sun",
       "cam": [1.25, 0, 6, 1.04, 0, 0],
+      "areas": [{"kind": "water", "box": [2, 34, 32, 16]}, {"kind": "smoke", "box": [88, 27, 5, 9]}],
       "te": "మరుసటి రోజు నుంచి రంగరాజు మారిపోయాడు. పట్నంలోని తన గోదాము తెరిచి, బియ్యం బస్తాలు ఊరంతా ఉచితంగా పంచాడు. సోములుతో కలిసి స్వయంగా వెదురు మోశాడు, ప్రతి ఇంటికీ పైకప్పు కట్టాడు. ఊరి జనం మెల్లగా అతన్ని మళ్లీ దగ్గరికి తీసుకున్నారు. ఆ వేసవిలో ఇద్దరు స్నేహితులూ కలిసి ఒకే కొట్టు పెట్టారు. దాని పేరు, \"స్నేహం కొట్టు\". సాయంత్రాలు సముద్రం ఒడ్డున ఊరి పిల్లలతో కలిసి ఇసుక గూళ్లు కట్టేవాళ్లు. ఈసారి ఒక్కటే గూడు. ఇద్దరూ కలిసి కట్టినది.",
       "en": "Rangaraju changes. He gives away the rice in his town godown and carries bamboo beside Somulu to roof every house. The two friends open one shop together, \"The Friendship Shop\", and in the evenings build sand houses with the children: one house, built by both."
     }

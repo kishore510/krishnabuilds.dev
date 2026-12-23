@@ -24,6 +24,16 @@
       "t": 0,
       "fx": "sun",
       "cam": [1.2, 4, 6, 1.04, -3, 0],
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [15, 0, 78, 26]
+        },
+        {
+          "kind": "water",
+          "box": [80, 57, 14, 8]
+        }
+      ],
       "te": "అనగనగా, కృష్ణా నది ఒడ్డున చింతలపల్లి అనే ఒక ఊరు ఉండేది. ఊరి చివర, గుట్ట మీద, ఒక పెద్ద చింతచెట్టు ఉండేది. ఎన్నో తరాలుగా ఆ చెట్టు ఊరందరిదీ. ప్రతి వేసవిలో ఊరంతా కలిసి చింతకాయలు దులిపి, సమంగా పంచుకునేవాళ్లు. ఆ చింతపండుతోనే ప్రతి ఇంట్లో పులిహోర, పప్పుచారు ఘుమఘుమలాడేవి.",
       "en": "Chintalapalli shares one giant tamarind tree. Every summer the whole village shakes it down and shares the fruit, and every kitchen smells of tamarind rice."
     },
@@ -54,6 +64,12 @@
       "t": 39.98,
       "fx": "dust",
       "cam": [1.3, 0, 8, 1.06, 0, 0],
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [68, 0, 22, 16]
+        }
+      ],
       "te": "మరుసటి రోజే ఊళ్లోకి భైరవయ్య అనే మాంత్రికుడు వచ్చాడు. మెడలో రుద్రాక్షలు, నుదుటి మీద పెద్ద బొట్టు. \"ఆ చెట్టులో బ్రహ్మరాక్షసి ఉంది! దాని దగ్గరికి ఎవరూ వెళ్లకండి. నా తాయెత్తు కట్టుకుంటే మీకు ఏ భయమూ ఉండదు. ఒక్కటి ఒక్క రూపాయే!\" భయపడిన జనం గుంపులు గుంపులుగా తాయెత్తులు కొనుక్కున్నారు.",
       "en": "Next day Bhairavayya the sorcerer arrives: \"A demon lives in that tree! Keep away, and wear my amulet. Only one rupee!\" The frightened village buys them by the handful."
     },
@@ -120,8 +136,28 @@
       "img": "s7.jpg",
       "alt": "An owl swoops at the sorcerer, who falls flat on his sack of tamarind while the village laughs",
       "t": 133.16,
-      "fx": "dust",
+      "fx": "none",
       "cam": [1.3, 0, 10, 1.06, 0, 0],
+      "areas": [
+        {
+          "kind": "flame",
+          "box": [6.5, 22, 3.6, 13]
+        },
+        {
+          "kind": "flame",
+          "box": [88.8, 22, 3.8, 13]
+        }
+      ],
+      "light": [
+        {
+          "kind": "glow",
+          "at": [8.3, 29]
+        },
+        {
+          "kind": "glow",
+          "at": [90.6, 29]
+        }
+      ],
       "te": "అప్పుడే చెట్టు తొర్రలోంచి ఒక పెద్ద గుడ్లగూబ \"హూ... హూ...\" అంటూ భైరవయ్య మొహం మీదికి ఎగిరింది. \"అమ్మో! నిజం దెయ్యం!\" అని అరుస్తూ మాంత్రికుడు బస్తా మీద బోర్లా పడ్డాడు. చింతకాయలు చుట్టూ చెల్లాచెదురయ్యాయి. ఊరంతా పగలబడి నవ్వింది. \"తాయెత్తులు అమ్మినవాడికే దెయ్యమంటే భయమా?\" అని పిల్లలు గేలి చేశారు. తెల్లారేసరికి భైరవయ్య అందరి రూపాయలూ తిరిగిచ్చి, ఊరు విడిచి పారిపోయాడు.",
       "en": "An owl swoops out of the hollow at Bhairavayya. \"Help! A real ghost!\" He falls flat on his sack, and the village roars with laughter. By morning he has paid everyone back and fled."
     },
@@ -131,6 +167,16 @@
       "t": 159.9,
       "fx": "petals",
       "cam": [1.04, 0, 0, 1.3, 2, -4],
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [0, 2, 42, 28]
+        },
+        {
+          "kind": "leaves",
+          "box": [66, 2, 34, 28]
+        }
+      ],
       "te": "ఆ వేసవిలో ఊరంతా మళ్లీ కలిసి చింతచెట్టును దులిపింది. పిల్లలు కేరింతలు కొట్టారు, ఇళ్లలో పులిహోర ఘుమఘుమలాడింది. తాత అమ్ములు తల నిమిరి అన్నాడు: \"చూశావా అమ్ములూ? చీకట్లో భయం పెరుగుతుంది. దీపం వెలిగిస్తే, దెయ్యం కూడా గుడ్లగూబే!\" ఆ రోజు నుండి చింతలపల్లి వాళ్లు ఆ చెట్టును \"అమ్ములు చెట్టు\" అని పిలుచుకున్నారు.",
       "en": "That summer the village shakes the tree together again. Grandpa strokes Ammulu's head: \"Fear grows in the dark. Light a lamp, and even a ghost is only an owl!\" They call it Ammulu's tree."
     }

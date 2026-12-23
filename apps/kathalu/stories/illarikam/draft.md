@@ -39,6 +39,8 @@ direction: Tell the son-in-law's laziness with gentle humour, Sita's plan with a
 
 fx: sun
 cam: 1.04 0 0 1.2 -6 3
+area: water 66 46 9 12
+area: leaves 76 0 24 24
 who: gopalam, sita
 paint: Late morning at a tiled-roof village house with a raised front veranda (arugu), green paddy fields and coconut palms beyond. The young man lies stretched out on a rope cot on the veranda, yawning hugely, one arm behind his head, a plate of half-eaten pesarattu beside him. His young wife stands at the doorway with a broom, one eyebrow raised. In the yard a wiry old farmer of about fifty-five, with a grey moustache, a white towel tied on his head, a white vest and a brown dhoti tucked up at the knees, carries a plough on his shoulder and glares at the cot. Bright warm sunlight.
 alt: Gopalam yawns on a rope cot on the veranda while Sita watches and her father carries a plough past
@@ -49,6 +51,8 @@ en: In Kothapalli, Narasayya's daughter Sita was married. Her husband, Gopalam, 
 
 fx: heat
 cam: 1.2 -4 -4 1.04 0 0
+area: leaves 32 0 24 16
+area: leaves 0 0 20 14
 who: gopalam, sita
 paint: Evening by a stone well in the backyard of the village house, a brass pot on the well's edge, a banana plant and a cow shed behind. The wiry old farmer in the white head-towel, white vest and tucked-up brown dhoti, muddy to the knees and tired, complains to his daughter with open hands. The young wife, a brass pot on her hip, smiles a sly little smile, one finger raised as if she has an idea. Far off through the open back door, the young man can be seen asleep on the rope cot. Warm orange evening light.
 alt: By the well, tired Narasayya complains to Sita, who smiles as if she has a plan, while Gopalam sleeps inside
@@ -59,6 +63,7 @@ en: A month went by. Rice planting began in the fields. While Narasayya worked i
 
 fx: sun
 cam: 1.04 0 0 1.22 4 -4
+area: water 9 42 10 12
 who: gopalam, sita
 paint: Noon inside the village house, everyone sitting cross-legged on the floor in a row before banana leaves. The wiry old farmer in the white head-towel and three muddy farm workers in vests and lungis have huge hills of steaming white rice on their leaves, with dal, ghee, green gongura chutney, red mango pickle and bowls of thick curd. At the end of the row the young man stares in dismay at his own leaf: one tiny spoonful of rice and a little cup of thin rasam. The young wife bends over him with a ladle, smiling sweetly and politely. Funny, warm, bright.
 alt: The farm workers have hills of rice on their banana leaves, while Gopalam stares at one small spoonful on his
@@ -69,6 +74,8 @@ en: The next afternoon, Narasayya and the farm workers came home from the field.
 
 fx: dust
 cam: 1.22 -4 4 1.04 0 0
+area: smoke 47 62 7 14
+area: smoke 75 68 8 16
 who: gopalam, sita
 paint: Another noon meal on the floor of the village house. The three farm workers eat big mouthfuls of rice and ghee from heaped banana leaves, happily. The young man sits apart holding his rumbling stomach, gazing longingly at their food, his own leaf empty. He turns to ask his young wife, who stands with a brass pot of ghee, answering with a calm, wise smile; behind her on the wall hangs a plough and a sickle. Bright light through a window.
 alt: Hungry Gopalam watches the workers eat and asks Sita why, while she answers with a calm smile
@@ -79,6 +86,8 @@ en: One day, two days, a week. Every day the same. Gopalam's stomach rumbled. Wh
 
 fx: sun
 cam: 1.04 0 0 1.2 2 -4
+area: water 60 66 38 20
+area: leaves 78 0 22 30
 who: gopalam
 paint: Dawn over flooded green paddy fields by a village canal, coconut palms, the sky pink and gold, a rooster on a fence. In the foreground the young man, his dhoti tucked up and sleeves rolled, digs the muddy earth with a spade, mud up to his knees, sweating but determined. In the background along the field bund, the wiry old farmer in the white head-towel, white vest and brown dhoti stops with his plough and rubs his eyes in disbelief.
 alt: At dawn Gopalam digs in the muddy paddy field, while Narasayya rubs his eyes in disbelief
@@ -89,6 +98,8 @@ en: That night Gopalam was too hungry to sleep. Before the rooster crowed, he go
 
 fx: sparkle
 cam: 1.2 4 -2 1.04 0 0
+area: water 16 66 18 22
+area: leaves 30 0 45 18
 who: gopalam, sita
 paint: Midday under a big neem tree at the edge of bright green paddy fields. The young man, muddy and smiling, sits cross-legged before a banana leaf heaped with a hill of rice, eating with relish, while his young wife pours golden ghee over it from a small brass pot, laughing. Behind them, a newly dug water channel runs shining into the green field, and farm workers in the field wave and sing. Warm, happy light.
 alt: Muddy and happy, Gopalam eats a full leaf of rice under a neem tree as Sita pours ghee on it, beside a new channel
@@ -99,6 +110,7 @@ en: At lunch Sita heaped rice like a hill on Gopalam's leaf and poured ghee on t
 
 fx: petals
 cam: 1.04 0 0 1.2 -2 -6
+area: leaves 0 0 55 22
 who: gopalam, sita
 paint: Harvest time in the village yard, golden paddy sheaves stacked high and a huge heap of golden grain on a woven mat, bullocks resting nearby, blue sky. The wiry old farmer in the white head-towel stands by the heap, asking his daughter something with a puzzled, delighted face. The young wife laughs with her hand over her mouth. The young man, sun-browned now, his sleeves rolled up, a sheaf of paddy on his shoulder, throws back his head laughing. Joyful, golden light.
 alt: By a great heap of harvested paddy, Narasayya asks Sita her secret while she and Gopalam laugh

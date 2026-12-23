@@ -31,6 +31,7 @@
         0,
         0
       ],
+      "areas": [{"kind": "leaves", "box": [0, 0, 20, 55]}],
       "te": "అనగనగా, పచ్చని పొలాల మధ్య రామాపురం అనే ఊరు ఉండేది. కోతల కాలం వచ్చింది. రైతు వీరయ్య, అతని కూతురు లక్ష్మి వరి కోస్తున్నారు. పొలం చివరి మూలలో, కంకుల మధ్య, లక్ష్మికి ఒక పిచ్చుక గూడు కనిపించింది. అందులో మూడు బుల్లి పిల్లలు. \"నాన్నా, ఈ మూల కోయొద్దు!\" అంది లక్ష్మి. వీరయ్య గొణుక్కున్నాడు, కానీ ఒప్పుకున్నాడు. ఊళ్లో అందరూ నవ్వారు: \"పిచ్చుకలకు పంట వదిలేస్తావా వీరయ్యా?\"",
       "en": "Harvest time in Ramapuram. In the last corner of the field Lakshmi finds a sparrow's nest with three chicks: \"Father, don't cut this corner!\" Veerayya grumbles but agrees, and the village laughs: \"Leaving your crop to the sparrows?\""
     },
@@ -47,6 +48,7 @@
         10,
         6
       ],
+      "areas": [{"kind": "leaves", "box": [20, 60, 55, 38]}],
       "te": "మరుసటి ఏడు, పంట పాలు పోసుకునే వేళ, ఊరి మీద పురుగుల దండు వాలింది. పచ్చని కంకులన్నీ రాత్రికి రాత్రే తినేశాయి. రైతులు గట్ల మీద తలలు పట్టుకుని కూర్చున్నారు.",
       "en": "The next year, just as the grain fills, a swarm of pests lands on the village and eats the green rice overnight. The farmers sit on the bunds, heads in their hands."
     },
@@ -63,6 +65,7 @@
         0,
         0
       ],
+      "areas": [{"kind": "leaves", "box": [20, 80, 34, 20]}],
       "te": "కానీ వీరయ్య పొలంలో మాత్రం వందల పిచ్చుకలు వాలాయి. పురుగులన్నింటినీ ఏరి ఏరి తినేశాయి. ఆ ఏడు బంగారు పంట పండింది ఒక్క వీరయ్య పొలంలోనే. అప్పటి నుంచి రామాపురంలో ప్రతి రైతూ, పొలంలో ఒక మూల పిచ్చుకల కోసం వదిలేస్తాడు. చిన్న ప్రాణికి చేసిన మేలు, పెద్ద ఆపదలో అండగా నిలుస్తుంది.",
       "en": "But hundreds of sparrows settle on Veerayya's field and pick off every pest. His is the only golden harvest that year, and ever since, every farmer in Ramapuram leaves one corner for the sparrows."
     }

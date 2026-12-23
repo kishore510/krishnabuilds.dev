@@ -30,6 +30,16 @@
       "t": 0,
       "fx": "sun",
       "cam": [1.04, 0, 0, 1.2, -6, 3],
+      "areas": [
+        {
+          "kind": "water",
+          "box": [66, 46, 9, 12]
+        },
+        {
+          "kind": "leaves",
+          "box": [76, 0, 24, 24]
+        }
+      ],
       "te": "కొత్తపల్లిలో నరసయ్య కూతురు సీతకు పెళ్లయింది. అల్లుడు గోపాలం ఇల్లరికం వచ్చాడు. వచ్చిన రోజు నుంచీ అతనికి ఒకటే పని: అరుగు మీద నులక మంచం మీద పడుకోవడం. పొద్దున పది దాకా నిద్ర, మధ్యాహ్నం భోజనం, మళ్ళీ నిద్ర. ఎవరైనా పని చెబితే గోపాలం ఆవలిస్తూ అనేవాడు: \"అల్లుడంటే అతిథి. అతిథి పని చేయడం ఎక్కడైనా చూశారా?\"",
       "en": "In Kothapalli, Narasayya's daughter Sita was married. Her husband, Gopalam, came to live in her father's house. From the day he arrived, he had just one job: lying on the rope cot on the veranda. Sleep till ten, lunch at noon, then sleep again. If anyone asked him to do some work, Gopalam would yawn and say: \"A son-in-law is a guest. Have you ever seen a guest work?\""
     },
@@ -39,6 +49,16 @@
       "t": 25.13,
       "fx": "heat",
       "cam": [1.2, -4, -4, 1.04, 0, 0],
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [32, 0, 24, 16]
+        },
+        {
+          "kind": "leaves",
+          "box": [0, 0, 20, 14]
+        }
+      ],
       "te": "ఒక నెల గడిచింది. పొలంలో వరి నాట్లు మొదలయ్యాయి. నరసయ్య ఎండలో చెమటలు కక్కుతూ పని చేస్తుంటే, అల్లుడు మంచం మీద గురక పెడుతున్నాడు. ఒక సాయంత్రం బావి దగ్గర నరసయ్య కూతురితో బాధగా అన్నాడు: \"అమ్మా సీతా, మనింటికి అల్లుడు రాలేదు, మీసాలున్న మంచం వచ్చింది!\" సీత నవ్వింది: \"కంగారు పడకు నాన్నా. నా దగ్గర ఒక ఉపాయం ఉంది. రేపటి నుంచి భోజనాలు నేనే వడ్డిస్తాను.\"",
       "en": "A month went by. Rice planting began in the fields. While Narasayya worked in the hot sun, dripping with sweat, his son-in-law lay snoring on the cot. One evening by the well, Narasayya said sadly to his daughter: \"Sita, my dear, no son-in-law came to our house. A cot with a moustache came!\" Sita laughed: \"Don't worry, Nanna. I have a plan. From tomorrow, I'll serve the meals myself.\""
     },
@@ -48,6 +68,12 @@
       "t": 51.64,
       "fx": "sun",
       "cam": [1.04, 0, 0, 1.22, 4, -4],
+      "areas": [
+        {
+          "kind": "water",
+          "box": [9, 42, 10, 12]
+        }
+      ],
       "te": "మర్నాడు మధ్యాహ్నం పొలం నుంచి నరసయ్యా, పనివాళ్లూ వచ్చారు. సీత వాళ్ల అరిటాకుల్లో వేడి వేడి అన్నం కొండలా పెట్టింది. ముద్దపప్పు, నెయ్యి, గోంగూర పచ్చడి, ఆవకాయ, గడ్డ పెరుగు. గోపాలం ఆకులో మాత్రం ఒక గరిటెడు అన్నం, కాస్త పలుచని చారు. గోపాలం కళ్లు పెద్దవి చేశాడు. సీత మర్యాదగా అంది: \"అతిథులు తేలికగా తినాలండీ. బరువు భోజనం అతిథికి కష్టం కదా.\"",
       "en": "The next afternoon, Narasayya and the farm workers came home from the field. On their banana leaves Sita heaped hot rice like a hill, with mashed dal, ghee, gongura chutney, mango pickle and thick curd. But on Gopalam's leaf, just one ladle of rice and a little thin rasam. Gopalam's eyes went wide. Sita said politely: \"Guests should eat lightly. A heavy meal is hard on a guest, isn't it?\""
     },
@@ -57,6 +83,16 @@
       "t": 78.9,
       "fx": "dust",
       "cam": [1.22, -4, 4, 1.04, 0, 0],
+      "areas": [
+        {
+          "kind": "smoke",
+          "box": [47, 62, 7, 14]
+        },
+        {
+          "kind": "smoke",
+          "box": [75, 68, 8, 16]
+        }
+      ],
       "te": "ఒక రోజు, రెండు రోజులు, వారం రోజులు. రోజూ అదే జరిగింది. గోపాలం కడుపు గుడగుడలాడింది. పనివాళ్లు నెయ్యి అన్నం తింటుంటే, అతను చూస్తూ కూర్చున్నాడు. ఆఖరికి ఉండలేక అడిగాడు: \"సీతా, వాళ్లకు అంత, నాకు ఇంతేనా?\" సీత చిరునవ్వుతో అంది: \"మా ఇంటి ఆచారం అదేనండీ. నాగలి పట్టిన వాళ్లకు నిండు విస్తరి, అతిథికి అతిథి భోజనం.\"",
       "en": "One day, two days, a week. Every day the same. Gopalam's stomach rumbled. While the workers ate rice with ghee, he sat and watched. At last he couldn't bear it and asked: \"Sita, so much for them, and only this for me?\" Sita smiled and said: \"That's the custom of our house. A full leaf for those who hold the plough, and a guest's meal for a guest.\""
     },
@@ -66,6 +102,16 @@
       "t": 108.41,
       "fx": "sun",
       "cam": [1.04, 0, 0, 1.2, 2, -4],
+      "areas": [
+        {
+          "kind": "water",
+          "box": [60, 66, 38, 20]
+        },
+        {
+          "kind": "leaves",
+          "box": [78, 0, 22, 30]
+        }
+      ],
       "te": "ఆ రాత్రి గోపాలానికి ఆకలితో నిద్ర పట్టలేదు. తెల్లవారుజామున కోడి కూయక ముందే లేచి, పార భుజాన వేసుకుని పొలానికి బయల్దేరాడు. దారిలో తనలో తాను అనుకున్నాడు: \"ఒక్క రోజే. ఆ నిండు విస్తరి కోసమే.\" పొలంలో అల్లుణ్ని చూసి నరసయ్య కళ్లు నులుముకున్నాడు. గోపాలం మధ్యాహ్నం దాకా మట్టి తవ్వాడు. చేతులకు బొబ్బలెక్కాయి, ఒళ్లంతా బురద అయింది.",
       "en": "That night Gopalam was too hungry to sleep. Before the rooster crowed, he got up, put a spade on his shoulder and set off for the field. On the way he thought to himself: \"Just one day. Only for that full leaf.\" Seeing his son-in-law in the field, Narasayya rubbed his eyes. Gopalam dug the earth till noon. His hands blistered, and he was covered in mud."
     },
@@ -75,6 +121,16 @@
       "t": 133.94,
       "fx": "sparkle",
       "cam": [1.2, 4, -2, 1.04, 0, 0],
+      "areas": [
+        {
+          "kind": "water",
+          "box": [16, 66, 18, 22]
+        },
+        {
+          "kind": "leaves",
+          "box": [30, 0, 45, 18]
+        }
+      ],
       "te": "మధ్యాహ్నం సీత గోపాలం ఆకులో అన్నం కొండలా పెట్టి, పైన నెయ్యి పోసింది. అంత రుచి భోజనం గోపాలం జీవితంలో ఎప్పుడూ తినలేదు. ఆ రాత్రి దుంగలా నిద్రపోయాడు. మర్నాడూ పొలానికి వెళ్ళాడు, ఆ మర్నాడూ వెళ్ళాడు. నెమ్మదిగా అతనికి పచ్చని పొలం, చల్లని గాలి, పనివాళ్ల పాటలూ నచ్చాయి. పొలానికి కొత్త కాలువ కూడా తానే తవ్వాడు.",
       "en": "At lunch Sita heaped rice like a hill on Gopalam's leaf and poured ghee on top. Never in his life had Gopalam eaten such a tasty meal. That night he slept like a log. The next day he went to the field again, and the day after that. Slowly he came to love the green field, the cool breeze and the workers' songs. He even dug a new channel for the field himself."
     },
@@ -84,6 +140,12 @@
       "t": 162.01,
       "fx": "petals",
       "cam": [1.04, 0, 0, 1.2, -2, -6],
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [0, 0, 55, 22]
+        }
+      ],
       "te": "కోతల కాలం వచ్చింది. ఆ ఏడు నరసయ్య పొలంలో ఊరంతటికంటే ఎక్కువ ధాన్యం పండింది. ధాన్యం రాశి పక్కన నిలబడి నరసయ్య కూతుర్ని అడిగాడు: \"సీతా, అల్లుడికి ఏ మంత్రం వేశావమ్మా?\" సీత నవ్వింది: \"మంత్రం ఏమీ లేదు నాన్నా, చిన్న విస్తరి, అంతే.\" అది విని గోపాలం పకపకా నవ్వాడు: \"ఇక నుంచి విస్తరీ పెద్దదే, పనీ పెద్దదే!\" కష్టపడి తిన్న ముద్దే తియ్యగా ఉంటుంది.",
       "en": "Harvest time came. That year Narasayya's field gave more grain than any other in the village. Standing by the heap of paddy, Narasayya asked his daughter: \"Sita, what spell did you cast on your husband?\" Sita laughed: \"No spell, Nanna. Just a small leaf, that's all.\" Hearing that, Gopalam burst out laughing: \"From now on, a big leaf, and big work too!\" The mouthful you work for tastes the sweetest."
     }
