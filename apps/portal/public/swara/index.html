@@ -28,7 +28,7 @@ button[aria-pressed=true]{background:var(--brass);color:#241508}
 </style>
 <header>
 <h1>Swara Slide</h1>
-<select id="inst" aria-label="Instrument"><option value="sitar">Sitar</option><option value="veena">Veena</option><option value="bansuri">Bansuri</option><option value="sarangi">Sarangi</option></select>
+<select id="inst" aria-label="Instrument"><option value="sitar">Sitar</option><option value="sarod">Sarod</option><option value="santoor">Santoor</option><option value="violin">Violin</option><option value="harmonium">Harmonium</option><option value="shehnai">Shehnai</option><option value="veena">Veena</option><option value="bansuri">Bansuri</option><option value="sarangi">Sarangi</option></select>
 <select id="raag" aria-label="Raag"></select>
 <select id="sa" aria-label="Sa (tonic)"></select>
 <span class="oct"><button id="down" aria-label="Octave down">&#9664;</button><output id="octv">Oct 0</output><button id="up" aria-label="Octave up">&#9654;</button></span>
@@ -36,6 +36,7 @@ button[aria-pressed=true]{background:var(--brass);color:#241508}
 <button id="tonebtn" aria-pressed="false">Setup</button>
 <button id="rec" aria-pressed="false">&#9679; Rec</button>
 <button id="drone" aria-pressed="false">Tanpura</button>
+<button id="tabla" aria-pressed="false">Tabla</button>
 <button id="full">Full screen</button>
 </header>
 <style>
@@ -47,6 +48,9 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 <style>.pop{position:absolute;right:6px;top:6px;z-index:2;background:var(--panel);border:1px solid var(--brass);border-radius:10px;padding:8px 10px;max-width:calc(100% - 12px);max-height:calc(100% - 12px);overflow:auto}.pop[hidden]{display:none}
 .sw{display:flex;gap:6px;align-items:center;margin:4px 0}.sw b{width:2.6em;font:600 14px Georgia,serif}.sw button{min-width:6.6em;padding:5px 6px}.pop audio{display:block;width:260px;max-width:100%;margin:4px 0 8px}.pop p{color:var(--dim);margin-top:6px;max-width:260px}</style>
 <style>#turn{display:none}@media (orientation:portrait) and (max-width:600px){#turn{display:block;position:absolute;bottom:8px;left:8px;right:8px;text-align:center;color:var(--brass);pointer-events:none;z-index:1}}</style>
+<style>#taalbar{display:flex;gap:6px;align-items:center;padding:0 6px 4px;font-size:12px;overflow:hidden}#taalbar[hidden]{display:none}#taalbar select,#taalbar button{padding:3px 8px}#bpm{min-width:4.6em;text-align:center}
+#bols{display:flex;flex:1;gap:2px;min-width:0}#bols span{flex:1;text-align:center;padding:3px 0;border-radius:4px;background:var(--panel);color:var(--dim);white-space:nowrap;overflow:hidden;font-size:11px}#bols span.clap{border-left:2px solid var(--brass)}#bols span.on{background:var(--brass);color:#241508}</style>
+<div id="taalbar" hidden><select id="taal" aria-label="Taal"></select><button id="slower" aria-label="Slower">&minus;</button><output id="bpm"></output><button id="faster" aria-label="Faster">+</button><div id="bols"></div></div>
 <main id="stage"><div id="turn">Turn your phone sideways to play</div><div id="take" class="pop" hidden><audio id="player" controls></audio><button id="save" hidden>Save file</button> <button id="close">Close</button><p id="msg"></p></div><div id="tone" hidden>
 <label>Layout <select id="layout"><option value="octave">One octave per line (all 12)</option><option value="keys">Big swar, small komal/tivra between</option><option value="grid">Raag grid</option></select></label>
 <label>Strings <select id="rows" aria-label="Strings"></select></label>
@@ -56,15 +60,17 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 <label>Glide (longer = smoother slide)<input type="range" id="glide" min="0" max="1" step="0.05" value="0.6"></label>
 <label>Sustain (far right = rings while held)<input type="range" id="sus" min="0" max="1" step="0.05" value="1"></label>
 <label>Vibrato on held notes<input type="range" id="vib" min="0" max="1" step="0.05" value="0.3"></label>
+<label>Tanpura volume<input type="range" id="dvol" min="0" max="1" step="0.05" value="0.4"></label>
+<label>Tabla volume<input type="range" id="tvol" min="0" max="1" step="0.05" value="0.45"></label>
 <label>Room echo<input type="range" id="room" min="0" max="1" step="0.05" value="0.55"></label>
 </div><canvas id="c"></canvas><button id="start">Tap to start playing<br><small>Turn up media volume and turn your phone sideways</small><br><small>Early test: tell Krish what you think</small></button></main>
 <script id="engine">
 function makeEngine(sr){
   const N=4096, voices=new Map(), drones=[], symp=[];
-  let glide=0, lp1=0, lp2=0, tone=0, room=0.25, sustain=1, vib=0.3;
+  let glide=0, lp1=0, lp2=0, tone=0, room=0.25, sustain=1, vib=0.3, droneVol=0.4, tablaVol=0.45;
   function setTone(m){
     glide=1-Math.exp(-1/(sr*(0.008+0.11*m.glide)));
-    tone=1-Math.exp(-6.2832*(7000*Math.pow(0.22,m.warm))/sr); room=m.room; sustain=m.sus; vib=m.vib;
+    tone=1-Math.exp(-6.2832*(7000*Math.pow(0.22,m.warm))/sr); room=m.room; sustain=m.sus; vib=m.vib; droneVol=m.drone??droneVol; tablaVol=m.tabla??tablaVol;
   }
   setTone({glide:0.6,warm:0.5,room:0.55,sus:1,vib:0.3});
   const combs=[0.0297,0.0371,0.0411,0.0437].map(t=>({b:new Float32Array(Math.round(sr*t)),i:0,lp:0,fb:Math.pow(0.001,t/1.6)}));
@@ -87,6 +93,7 @@ function makeEngine(sr){
   }
   let droneOn=false, droneSa=138.6, fifth=1.5, dClock=0, dStep=0;
   function ks(f,inst,bright){
+    if(inst==='sarod')bright=Math.min(1,bright+0.35); if(inst==='santoor')bright=1;
     const v={type:'ks',buf:new Float32Array(N),w:0,f:f,m:f,target:f,last:0,inst:inst,rel:false,env:1,dc:0,px:0,age:0,floor:0,hist:new Float32Array(N),h:0,cnt:0,sum:0};
     const len=Math.ceil(sr/f); let lp=0; const a=0.22+0.45*bright, pick=Math.floor(len*0.13)+1, n=new Float32Array(len);
     for(let i=0;i<len;i++){lp+=a*((Math.random()*2-1)-lp);n[i]=lp;}
@@ -97,24 +104,24 @@ function makeEngine(sr){
   }
   function tickKs(v){
     v.m+=(v.target-v.m)*glide*1.8; v.f+=(v.m-v.f)*glide*1.8;
-    const s=v.inst==='veena'?0.5:v.inst==='tanpura'?0.25:0.3;
+    const s=v.inst==='veena'?0.5:v.inst==='tanpura'?0.25:v.inst==='sarod'?0.4:v.inst==='santoor'?0.12:0.3;
     let f=v.f;
     if(v.inst!=='tanpura'&&v.age>sr*0.7){
       const t=v.age/sr-0.7;
       f*=1+vib*0.006*Math.min(1,t/1.2)*Math.sin(6.2832*4.6*t);
     }
     let d=sr/f-s;
-    const jaw=(v.inst==='sitar'?1.3:v.inst==='tanpura'?2.6:0.2)*Math.min(1,300/v.f);
+    const jaw=(v.inst==='sitar'?1.3:v.inst==='tanpura'?2.6:v.inst==='sarod'?0.45:v.inst==='santoor'?0:0.2)*Math.min(1,300/v.f);
     d-=jaw*Math.min(1,Math.max(0,v.last));
     let r=v.w-d; if(r<0)r+=N;
     const i=r|0, u=r-i, b=v.buf;
     const p0=b[(i-1)&(N-1)], p1=b[i&(N-1)], p2=b[(i+1)&(N-1)], p3=b[(i+2)&(N-1)];
     const x=p1+0.5*u*(p2-p0+u*(2*p0-5*p1+4*p2-p3+u*(3*(p1-p2)+p3-p0)));
     const y=(1-s)*x+s*v.px; v.px=x;
-    const t60=v.rel?0.5:(v.inst==='veena'?3.5:v.inst==='tanpura'?7:3+12*sustain);
+    const t60=v.rel?0.5:(v.inst==='veena'?3.5:v.inst==='tanpura'?7:v.inst==='santoor'?2.2:v.inst==='sarod'?2+9*sustain:3+12*sustain);
     let k=Math.pow(0.001,1/(t60*v.f));
     // at full sustain a held string never drops below a share of its opening level
-    const held=sustain>0.97&&!v.rel&&v.inst!=='tanpura';
+    const held=sustain>0.97&&!v.rel&&v.inst!=='tanpura'&&v.inst!=='santoor';
     if(held&&v.floor){
       if(v.env<v.floor) k=1+0.02*(1-v.env/v.floor);
       else if(v.env>v.floor*1.15) k=Math.max(0.97,1-0.03*(v.env/v.floor-1.15));
@@ -136,7 +143,7 @@ function makeEngine(sr){
   function tickSus(v){
     v.m+=(v.target-v.m)*glide*1.8; v.f+=(v.m-v.f)*glide*1.8; v.age++;
     v.vib+=5.3/sr;
-    const depth=Math.min(1,v.age/(sr*0.7))*0.006;
+    const depth=Math.min(1,v.age/(sr*0.7))*vib*(v.inst==='violin'?0.03:v.inst==='harmonium'?0:0.02);
     const f=v.f*(1+depth*Math.sin(6.2832*v.vib));
     v.ph+=f/sr; v.ph-=Math.floor(v.ph);
     v.env+=((v.rel?0:1)-v.env)*(v.rel?0.0006:0.0012);
@@ -145,24 +152,80 @@ function makeEngine(sr){
       v.lp+=0.12*((Math.random()*2-1)-v.lp);
       y=Math.sin(p)+0.22*Math.sin(2*p)+0.07*Math.sin(3*p)+v.lp*(0.12+0.2*v.bright);
       y*=0.32;
+    }else if(v.inst==='harmonium'||v.inst==='shehnai'){
+      const top=Math.min(20,Math.floor(sr*0.45/f)), reed=v.inst==='harmonium';
+      const wave=(ph,odd)=>{const c=2*Math.cos(ph);let s0=0,s1=Math.sin(ph),out=0;for(let h=1;h<=top;h++){out+=s1*(reed?1/h:(h%2?1:0.6)/Math.sqrt(h));const s2=c*s1-s0;s0=s1;s1=s2;}return out;};
+      if(reed){
+        v.ph2=(v.ph2||0)+f*1.004/sr; v.ph2-=Math.floor(v.ph2);
+        const raw=wave(p)+wave(6.2832*v.ph2)*0.8;
+        v.lp+=0.3*(raw-v.lp); y=v.lp*0.13;
+      }else{
+        // nasal double reed: a strong resonance around 1.2 kHz
+        const raw=wave(p), k=6.2832*1200/sr;
+        v.b1+=k*v.b2; const hp=raw-v.b1-0.35*v.b2; v.b2+=k*hp;
+        y=v.b2*0.11+raw*0.025;
+      }
     }else{
       const top=Math.min(24,Math.floor(sr*0.45/f));
       let saw=0; const c=2*Math.cos(p); let s0=0,s1=Math.sin(p);
       for(let h=1;h<=top;h++){saw+=s1/h;const s2=c*s1-s0;s0=s1;s1=s2;}
       v.b1+=v.b2*0.16; const hp=saw-v.b1-0.45*v.b2; v.b2+=hp*0.16;
       y=saw*0.12+v.b2*0.16;
+      if(v.inst==='violin'){
+        // brighter body than the sarangi, with a little bow noise
+        const k=6.2832*2500/sr; v.c1=(v.c1||0)+k*(v.c2||0); const h2=saw-v.c1-0.6*(v.c2||0); v.c2=(v.c2||0)+k*h2;
+        v.lp+=0.35*((Math.random()*2-1)-v.lp);
+        y=saw*0.14+v.c2*0.12+v.lp*0.025;
+      }
     }
     return y*v.env;
   }
+  // tabla, built from a few decaying partials per stroke
+  let tabla=null, beat=0, clock=0, hits=[];
+  const ring=(f,amp,dec,bend)=>hits.push({f,amp,k:Math.pow(0.001,1/(sr*dec)),ph:0,age:0,bend:bend||0});
+  const slap=(amp,dec,lp)=>hits.push({noise:lp,amp,k:Math.pow(0.001,1/(sr*dec)),z:0,age:0});
+  function stroke(s,amp){
+    const f=tabla.f;                               // right drum is tuned to Sa
+    const na=()=>{ring(f,0.10*amp,0.25);ring(f*2,0.30*amp,0.30);ring(f*3,0.22*amp,0.22);slap(0.20*amp,0.025,0.6);};
+    const tin=()=>{ring(f,0.34*amp,0.55);ring(f*2,0.14*amp,0.35);ring(f*3,0.05*amp,0.2);slap(0.08*amp,0.015,0.5);};
+    const ge=()=>{ring(82,0.60*amp,0.65,0.35);ring(164,0.16*amp,0.3,0.35);slap(0.10*amp,0.02,0.15);};
+    const ti=()=>{slap(0.28*amp,0.035,0.35);ring(f*2.9,0.07*amp,0.05);};
+    const ke=()=>slap(0.40*amp,0.06,0.18);
+    if(s==='Dha'){na();ge();}else if(s==='Dhin'){tin();ge();}else if(s==='Na'||s==='Ta')na();
+    else if(s==='Tin'||s==='Tu')tin();else if(s==='Ge')ge();else if(s==='Ti'||s==='Ra')ti();else ke();
+  }
+  let queue=[];
+  function tick(){
+    if(tabla){
+      if(--clock<=0){
+        const len=sr*60/tabla.bpm, parts=tabla.bols[beat%tabla.bols.length].split(' ');
+        const sam=beat%tabla.bols.length===0?1.15:1;
+        parts.forEach((s,i)=>queue.push({at:Math.round(len*i/parts.length),s,amp:sam}));
+        beat++; clock+=len;
+      }
+      for(const q of queue)if(q.at--===0)stroke(q.s,q.amp);
+      if(queue.length&&queue[0].at<0)queue=queue.filter(q=>q.at>=0);
+    }
+    let y=0;
+    for(const v of hits){
+      const rise=Math.min(1,++v.age/(sr*0.0015));
+      if(v.noise){v.z+=v.noise*((Math.random()*2-1)-v.z);y+=v.z*v.amp*rise;}
+      else{const f=v.f*(1+v.bend*Math.min(1,v.age/(sr*0.14)));v.ph+=f/sr;y+=Math.sin(6.2832*v.ph)*v.amp*rise;}
+      v.amp*=v.k;
+    }
+    if(hits.length&&hits[0].amp<0.0005||hits.length>40)hits=hits.filter(v=>v.amp>=0.0005).slice(-40);
+    return y;
+  }
   return {
     msg(m){
+      if(m.t==='tabla'){tabla=m.on?m:null;beat=0;clock=0;queue=[];return;}
       if(m.t==='on'){
-        const plucked=m.inst==='sitar'||m.inst==='veena';
+        const plucked=['sitar','veena','sarod','santoor'].includes(m.inst);
         const nv=plucked?ks(m.f,m.inst,m.b):sus(m.f,m.inst,m.b);
-        if(plucked)nv.twin=ks(m.f*1.0009,m.inst,m.b*0.7);
+        if(plucked)nv.twin=ks(m.f*(m.inst==='santoor'?1.0025:1.0009),m.inst,m.b*0.7);
         voices.set(m.id,nv);
         while(voices.size>8)voices.delete(voices.keys().next().value);
-      }else if(m.t==='move'){const v=voices.get(m.id);if(v){v.target=m.f;if(v.twin)v.twin.target=m.f*1.0009;}}
+      }else if(m.t==='move'){const v=voices.get(m.id);if(v){v.target=m.f;if(v.twin)v.twin.target=m.f*(v.inst==='santoor'?1.0025:1.0009);}}
       else if(m.t==='off'){const v=voices.get(m.id);if(v){v.rel=true;if(v.twin)v.twin.rel=true;voices.delete(m.id);voices.set('r'+Math.random(),v);}}
       else if(m.t==='tone')setTone(m);
       else if(m.t==='drone'){droneOn=m.on;droneSa=m.sa;fifth=m.fifth;if(m.on){dClock=0;dStep=0;}}
@@ -177,7 +240,7 @@ function makeEngine(sr){
         let mix=0, feed=0;
         for(const [id,v] of voices){
           const y=v.twin?0.7*tickKs(v)+0.35*tickKs(v.twin):v.type==='ks'?tickKs(v):tickSus(v);
-          mix+=y*0.7; if(v.inst==='sitar'||v.inst==='sarangi')feed+=y;
+          mix+=y*0.7; if(['sitar','sarangi','sarod','santoor'].includes(v.inst))feed+=y;
           if(v.env<0.001&&(v.rel||v.type==='ks'))voices.delete(id);
         }
         let sh=0;
@@ -187,7 +250,9 @@ function makeEngine(sr){
           s.i=(s.i+1)%s.buf.length; sh+=o;
         }
         let dr=0; for(const v of drones) if(v) dr+=tickKs(v);
-        let dry=mix+sh*0.14+dr*0.2; dry+=0.45*resonate(dry);
+        let dry=mix+sh*0.14; dry+=0.45*resonate(dry);
+        const tb=tick()*tablaVol;
+        dry+=dr*droneVol*0.2+tb*0.55;
         lp1+=tone*(dry-lp1); lp2+=tone*(lp1-lp2);
         out[n]=Math.tanh(lp2*1.9+reverb(lp2)*room);
       }
@@ -256,8 +321,8 @@ const gap=()=>line()?12:keys()?3:RAAGS[$('raag').value].filter(s=>s<5).length;
 const semiOf=d=>{const s=line()?ALL:keys()?SHUDDHA:RAAGS[$('raag').value], L=s.length, m=((d%L)+L)%L; return 12*Math.floor(d/L)+s[m];};
 const degOf=(row,col)=>row*gap()+col+(line()?-1:keys()?3:0);   // row 0 is the lowest string
 const hz=semi=>saFreq()*Math.pow(2,oct-1+semi/12);
-const sendTone=()=>send({t:'tone',warm:+$('warm').value,glide:+$('glide').value,room:+$('room').value,sus:+$('sus').value,vib:+$('vib').value});
-$('warm').oninput=$('glide').oninput=$('room').oninput=$('sus').oninput=$('vib').oninput=sendTone;
+const sendTone=()=>send({t:'tone',warm:+$('warm').value,glide:+$('glide').value,room:+$('room').value,sus:+$('sus').value,vib:+$('vib').value,drone:+$('dvol').value,tabla:+$('tvol').value});
+$('warm').oninput=$('glide').oninput=$('room').oninput=$('sus').oninput=$('vib').oninput=$('dvol').oninput=$('tvol').oninput=sendTone;
 function tune(){sendTone();send({t:'symp',freqs:scale().map(s=>saFreq()*2*Math.pow(2,s/12))});setup();draw();}
 
 let ready=null, mode='', tap=null;
@@ -420,6 +485,39 @@ cv.addEventListener('pointermove',e=>{
 for(const ev of ['pointerup','pointercancel','lostpointercapture'])cv.addEventListener(ev,e=>{
   if(touches.delete(e.pointerId)){send({t:'off',id:e.pointerId});draw();}
 });
+// bols per beat (spaces split a beat); | marks where each section starts
+const TAALS={
+ 'Teental (16)':'Dha Dhin Dhin Dha|Dha Dhin Dhin Dha|Dha Tin Tin Ta|Ta Dhin Dhin Dha',
+ 'Keherwa (8)':'Dha Ge Na Ti|Na Ke Dhin Na',
+ 'Dadra (6)':'Dha Dhin Na|Dha Tin Na',
+ 'Rupak (7)':'Tin Tin Na|Dhin Na|Dhin Na',
+ 'Jhaptal (10)':'Dhin Na|Dhin Dhin Na|Tin Na|Dhin Dhin Na',
+ 'Ektal (12)':'Dhin Dhin|Dha_Ge Ti_Ra_Ki_Ta|Tu Na|Kat Ta|Dha_Ge Ti_Ra_Ki_Ta|Dhin Na'};
+for(const t in TAALS)$('taal').add(new Option(t));
+let bpm=80, tablaOn=false, t0=0, shown=-1;
+const beats=()=>TAALS[$('taal').value].split('|').flatMap(sec=>sec.split(' ').map((b,i)=>({bol:b.replaceAll('_',' '),first:i===0})));
+function playTabla(){
+  $('bpm').value=bpm+' bpm';
+  send({t:'tabla',on:tablaOn,bols:beats().map(b=>b.bol),bpm,f:saFreq()*2});
+  if(ctx)t0=ctx.currentTime; shown=-1;
+}
+function showBols(){
+  $('bols').replaceChildren(...beats().map(b=>{const s=document.createElement('span');s.textContent=b.bol.replaceAll(' ','');if(b.first)s.className='clap';return s;}));
+}
+function follow(){
+  if(!tablaOn)return;
+  const cells=$('bols').children, i=Math.floor(Math.max(0,ctx.currentTime-t0)*bpm/60)%cells.length;
+  if(i!==shown){cells[shown]?.classList.remove('on');cells[i]?.classList.add('on');shown=i;}
+  requestAnimationFrame(follow);
+}
+$('tabla').onclick=async()=>{
+  await start(); tablaOn=!tablaOn; $('tabla').setAttribute('aria-pressed',tablaOn); $('taalbar').hidden=!tablaOn;
+  showBols(); playTabla(); follow();
+};
+$('taal').onchange=()=>{showBols();playTabla();};
+const tempo=d=>{bpm=Math.min(240,Math.max(40,bpm+d));playTabla();};
+$('slower').onclick=()=>tempo(-5); $('faster').onclick=()=>tempo(5);
+$('sa').addEventListener('change',()=>{if(tablaOn)playTabla();});
 $('start').onclick=()=>{if(matchMedia('(pointer: coarse)').matches&&!installed)goFull();start();};
 $('tonebtn').onclick=()=>{const p=$('tone');p.hidden=!p.hidden;$('tonebtn').setAttribute('aria-pressed',!p.hidden);};
 
