@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Swara Slide</title>
+<meta name="robots" content="noindex">
+<link rel="manifest" href="/swara/manifest.webmanifest">
+<meta name="theme-color" content="#1d1310">
+<link rel="icon" href="/swara/icon-192.png">
+<meta name="description" content="A touch-playable Indian instrument synth. An early test version.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<style>
+:root{--bg:#1d1310;--panel:#2c1d17;--brass:#d9a441;--ink:#f6e9d2;--dim:#a8917a}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:14px system-ui,sans-serif;display:flex;flex-direction:column;height:100dvh;overflow:hidden;-webkit-user-select:none;user-select:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{display:flex;flex-wrap:wrap;gap:4px;padding:4px 6px;align-items:center;font-size:12px}
+header select,header button{padding:4px 6px}
+.oct{display:flex;align-items:center;gap:4px}.oct output{min-width:3.6em;text-align:center}
+h1{font:600 15px Georgia,serif;color:var(--brass);margin-right:6px}@media (max-width:980px){h1{display:none}}
+select,button{background:var(--panel);color:var(--ink);border:1px solid #6b4a2b;border-radius:8px;padding:7px 9px;font:inherit}
+button[aria-pressed=true]{background:var(--brass);color:#241508}
+</style>
+<header>
+<h1>Swara Slide</h1>
+<select id="inst" aria-label="Instrument"><option value="sitar">Sitar</option><option value="veena">Veena</option><option value="bansuri">Bansuri</option><option value="sarangi">Sarangi</option></select>
+<select id="raag" aria-label="Raag"></select>
+<select id="sa" aria-label="Sa (tonic)"></select>
+<span class="oct"><button id="down" aria-label="Octave down">&#9664;</button><output id="octv">Oct 0</output><button id="up" aria-label="Octave up">&#9654;</button></span>
+<button id="names" aria-pressed="false">C D E</button>
+<button id="tonebtn" aria-pressed="false">Setup</button>
+<button id="rec" aria-pressed="false">&#9679; Rec</button>
+<button id="drone" aria-pressed="false">Tanpura</button>
+<button id="full">Full screen</button>
+</header>
+<style>
+#stage{flex:1;position:relative;min-height:0;touch-action:none}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#start{position:absolute;inset:0;width:100%;height:100%;font-size:20px;background:rgba(29,19,16,.82);color:#f0bd55}
+</style>
+<style>#tone select{display:block;width:100%;margin-top:2px}#tone{max-height:calc(100% - 12px);overflow:auto;touch-action:pan-y;position:absolute;right:6px;top:6px;z-index:2;background:var(--panel);border:1px solid var(--brass);border-radius:10px;padding:10px 12px;width:min(280px,90%)}#tone label{display:block;margin:6px 0}#tone input{width:100%;accent-color:var(--brass)}#tone[hidden]{display:none}</style>
+<style>.pop{position:absolute;right:6px;top:6px;z-index:2;background:var(--panel);border:1px solid var(--brass);border-radius:10px;padding:8px 10px;max-width:calc(100% - 12px);max-height:calc(100% - 12px);overflow:auto}.pop[hidden]{display:none}
+.sw{display:flex;gap:6px;align-items:center;margin:4px 0}.sw b{width:2.6em;font:600 14px Georgia,serif}.sw button{min-width:6.6em;padding:5px 6px}.pop audio{display:block;width:260px;max-width:100%;margin:4px 0 8px}.pop p{color:var(--dim);margin-top:6px;max-width:260px}</style>
+<style>#turn{display:none}@media (orientation:portrait) and (max-width:600px){#turn{display:block;position:absolute;bottom:8px;left:8px;right:8px;text-align:center;color:var(--brass);pointer-events:none;z-index:1}}</style>
+<main id="stage"><div id="turn">Turn your phone sideways to play</div><div id="take" class="pop" hidden><audio id="player" controls></audio><button id="save" hidden>Save file</button> <button id="close">Close</button><p id="msg"></p></div><div id="tone" hidden>
+<label>Layout <select id="layout"><option value="octave">One octave per line (all 12)</option><option value="keys">Big swar, small komal/tivra between</option><option value="grid">Raag grid</option></select></label>
+<label>Strings <select id="rows" aria-label="Strings"></select></label>
+<label>Notes across <select id="cols" aria-label="Notes per string"></select></label>
+<label>Slide <select id="snap" aria-label="Slide feel"><option value="0">Free slide</option><option value="0.5" selected>Gentle snap</option><option value="1">Firm snap</option></select></label>
+<label>Warmth<input type="range" id="warm" min="0" max="1" step="0.05" value="0.5"></label>
+<label>Glide (longer = smoother slide)<input type="range" id="glide" min="0" max="1" step="0.05" value="0.6"></label>
+<label>Sustain (far right = rings while held)<input type="range" id="sus" min="0" max="1" step="0.05" value="1"></label>
+<label>Vibrato on held notes<input type="range" id="vib" min="0" max="1" step="0.05" value="0.3"></label>
+<label>Room echo<input type="range" id="room" min="0" max="1" step="0.05" value="0.55"></label>
+</div><canvas id="c"></canvas><button id="start">Tap to start playing<br><small>Turn up media volume and turn your phone sideways</small><br><small>Early test: tell Krish what you think</small></button></main>
+<script id="engine">
+function makeEngine(sr){
+  const N=4096, voices=new Map(), drones=[], symp=[];
+  let glide=0, lp1=0, lp2=0, tone=0, room=0.25, sustain=1, vib=0.3;
+  function setTone(m){
+    glide=1-Math.exp(-1/(sr*(0.008+0.11*m.glide)));
+    tone=1-Math.exp(-6.2832*(7000*Math.pow(0.22,m.warm))/sr); room=m.room; sustain=m.sus; vib=m.vib;
+  }
+  setTone({glide:0.6,warm:0.5,room:0.55,sus:1,vib:0.3});
+  const combs=[0.0297,0.0371,0.0411,0.0437].map(t=>({b:new Float32Array(Math.round(sr*t)),i:0,lp:0,fb:Math.pow(0.001,t/1.6)}));
+  const aps=[0.005,0.0017].map(t=>({b:new Float32Array(Math.round(sr*t)),i:0}));
+  function reverb(x){
+    let y=0;
+    for(const c of combs){const o=c.b[c.i];c.lp+=0.45*(o-c.lp);c.b[c.i]=x+c.lp*c.fb;c.i=(c.i+1)%c.b.length;y+=o;}
+    y*=0.25;
+    for(const a of aps){const o=a.b[a.i];const v=y+o*0.6;a.b[a.i]=v;a.i=(a.i+1)%a.b.length;y=o-v*0.6;}
+    return y;
+  }
+  const body=[[230,3],[520,4],[1150,5]].map(([f,q])=>{
+    const w=6.2832*f/sr, al=Math.sin(w)/(2*q), a0=1+al;
+    return {b:al/a0,a1:-2*Math.cos(w)/a0,a2:(1-al)/a0,x1:0,x2:0,y1:0,y2:0};
+  });
+  function resonate(x){
+    let s=0;
+    for(const r of body){const y=r.b*(x-r.x2)-r.a1*r.y1-r.a2*r.y2;r.x2=r.x1;r.x1=x;r.y2=r.y1;r.y1=y;s+=y;}
+    return s;
+  }
+  let droneOn=false, droneSa=138.6, fifth=1.5, dClock=0, dStep=0;
+  function ks(f,inst,bright){
+    const v={type:'ks',buf:new Float32Array(N),w:0,f:f,m:f,target:f,last:0,inst:inst,rel:false,env:1,dc:0,px:0,age:0,floor:0,hist:new Float32Array(N),h:0,cnt:0,sum:0};
+    const len=Math.ceil(sr/f); let lp=0; const a=0.22+0.45*bright, pick=Math.floor(len*0.13)+1, n=new Float32Array(len);
+    for(let i=0;i<len;i++){lp+=a*((Math.random()*2-1)-lp);n[i]=lp;}
+    let peak=1e-6; const x=new Float32Array(len);
+    for(let i=0;i<len;i++){x[i]=n[i]-n[(i+len-pick)%len];peak=Math.max(peak,Math.abs(x[i]));}
+    for(let i=0;i<len;i++) v.buf[(N-len+i)%N]=x[i]*0.55/peak;
+    return v;
+  }
+  function tickKs(v){
+    v.m+=(v.target-v.m)*glide*1.8; v.f+=(v.m-v.f)*glide*1.8;
+    const s=v.inst==='veena'?0.5:v.inst==='tanpura'?0.25:0.3;
+    let f=v.f;
+    if(v.inst!=='tanpura'&&v.age>sr*0.7){
+      const t=v.age/sr-0.7;
+      f*=1+vib*0.006*Math.min(1,t/1.2)*Math.sin(6.2832*4.6*t);
+    }
+    let d=sr/f-s;
+    const jaw=(v.inst==='sitar'?1.3:v.inst==='tanpura'?2.6:0.2)*Math.min(1,300/v.f);
+    d-=jaw*Math.min(1,Math.max(0,v.last));
+    let r=v.w-d; if(r<0)r+=N;
+    const i=r|0, u=r-i, b=v.buf;
+    const p0=b[(i-1)&(N-1)], p1=b[i&(N-1)], p2=b[(i+1)&(N-1)], p3=b[(i+2)&(N-1)];
+    const x=p1+0.5*u*(p2-p0+u*(2*p0-5*p1+4*p2-p3+u*(3*(p1-p2)+p3-p0)));
+    const y=(1-s)*x+s*v.px; v.px=x;
+    const t60=v.rel?0.5:(v.inst==='veena'?3.5:v.inst==='tanpura'?7:3+12*sustain);
+    let k=Math.pow(0.001,1/(t60*v.f));
+    // at full sustain a held string never drops below a share of its opening level
+    const held=sustain>0.97&&!v.rel&&v.inst!=='tanpura';
+    if(held&&v.floor){
+      if(v.env<v.floor) k=1+0.02*(1-v.env/v.floor);
+      else if(v.env>v.floor*1.15) k=Math.max(0.97,1-0.03*(v.env/v.floor-1.15));
+    }
+    // remove build-up below the note: subtract the average of the last period,
+    // which leaves the note and its harmonics untouched
+    const fed=y*k, L=Math.round(sr/v.f);
+    v.hist[v.h]=fed; v.sum+=fed; v.cnt++;
+    let full=v.cnt>=L;
+    while(v.cnt>L){v.sum-=v.hist[(v.h-v.cnt+1+N)&(N-1)];v.cnt--;}
+    v.h=(v.h+1)&(N-1);
+    v.buf[v.w]=full?fed-v.sum/v.cnt:fed;
+    if(v.age===Math.round(sr*0.25)) v.floor=Math.max(0.07,v.env*0.6);
+    v.w=(v.w+1)&(N-1); v.last=y;
+    v.env=Math.max(Math.abs(y),v.env*0.9995);
+    return y*Math.min(1,++v.age/(sr*0.006));
+  }
+  function sus(f,inst,bright){return {type:'sus',f:f,m:f,target:f,inst:inst,bright:bright,ph:0,vib:0,age:0,env:0,rel:false,lp:0,b1:0,b2:0};}
+  function tickSus(v){
+    v.m+=(v.target-v.m)*glide*1.8; v.f+=(v.m-v.f)*glide*1.8; v.age++;
+    v.vib+=5.3/sr;
+    const depth=Math.min(1,v.age/(sr*0.7))*0.006;
+    const f=v.f*(1+depth*Math.sin(6.2832*v.vib));
+    v.ph+=f/sr; v.ph-=Math.floor(v.ph);
+    v.env+=((v.rel?0:1)-v.env)*(v.rel?0.0006:0.0012);
+    const p=6.2832*v.ph; let y=0;
+    if(v.inst==='bansuri'){
+      v.lp+=0.12*((Math.random()*2-1)-v.lp);
+      y=Math.sin(p)+0.22*Math.sin(2*p)+0.07*Math.sin(3*p)+v.lp*(0.12+0.2*v.bright);
+      y*=0.32;
+    }else{
+      const top=Math.min(24,Math.floor(sr*0.45/f));
+      let saw=0; const c=2*Math.cos(p); let s0=0,s1=Math.sin(p);
+      for(let h=1;h<=top;h++){saw+=s1/h;const s2=c*s1-s0;s0=s1;s1=s2;}
+      v.b1+=v.b2*0.16; const hp=saw-v.b1-0.45*v.b2; v.b2+=hp*0.16;
+      y=saw*0.12+v.b2*0.16;
+    }
+    return y*v.env;
+  }
+  return {
+    msg(m){
+      if(m.t==='on'){
+        const plucked=m.inst==='sitar'||m.inst==='veena';
+        const nv=plucked?ks(m.f,m.inst,m.b):sus(m.f,m.inst,m.b);
+        if(plucked)nv.twin=ks(m.f*1.0009,m.inst,m.b*0.7);
+        voices.set(m.id,nv);
+        while(voices.size>8)voices.delete(voices.keys().next().value);
+      }else if(m.t==='move'){const v=voices.get(m.id);if(v){v.target=m.f;if(v.twin)v.twin.target=m.f*1.0009;}}
+      else if(m.t==='off'){const v=voices.get(m.id);if(v){v.rel=true;if(v.twin)v.twin.rel=true;voices.delete(m.id);voices.set('r'+Math.random(),v);}}
+      else if(m.t==='tone')setTone(m);
+      else if(m.t==='drone'){droneOn=m.on;droneSa=m.sa;fifth=m.fifth;if(m.on){dClock=0;dStep=0;}}
+      else if(m.t==='symp'){symp.length=0;for(const f of m.freqs)symp.push({buf:new Float32Array(Math.round(sr/f)),i:0,lp:0});}
+    },
+    render(out){
+      for(let n=0;n<out.length;n++){
+        if(droneOn&&--dClock<=0){
+          const f=[droneSa*fifth/2,droneSa,droneSa,droneSa/2][dStep%4];
+          drones[dStep%4]=ks(f,'tanpura',0.55); dStep++; dClock=sr*(dStep%4===0?1.3:0.75);
+        }
+        let mix=0, feed=0;
+        for(const [id,v] of voices){
+          const y=v.twin?0.7*tickKs(v)+0.35*tickKs(v.twin):v.type==='ks'?tickKs(v):tickSus(v);
+          mix+=y*0.7; if(v.inst==='sitar'||v.inst==='sarangi')feed+=y;
+          if(v.env<0.001&&(v.rel||v.type==='ks'))voices.delete(id);
+        }
+        let sh=0;
+        for(const s of symp){
+          const o=s.buf[s.i]; s.lp=0.5*(o+s.lp);
+          s.buf[s.i]=s.lp*0.995+feed*0.008;
+          s.i=(s.i+1)%s.buf.length; sh+=o;
+        }
+        let dr=0; for(const v of drones) if(v) dr+=tickKs(v);
+        let dry=mix+sh*0.14+dr*0.2; dry+=0.45*resonate(dry);
+        lp1+=tone*(dry-lp1); lp2+=tone*(lp1-lp2);
+        out[n]=Math.tanh(lp2*1.9+reverb(lp2)*room);
+      }
+    }
+  };
+}
+</script>
+<script>
+const RAAGS={
+ 'Ahir Bhairav':[0,1,4,5,7,9,10],
+ 'Asavari':[0,2,3,5,7,8,10],
+ 'Bageshri':[0,2,3,5,7,9,10],
+ 'Bhairav':[0,1,4,5,7,8,11],
+ 'Bhairavi':[0,1,3,5,7,8,10],
+ 'Bhimpalasi':[0,2,3,5,7,9,10],
+ 'Bhupali':[0,2,4,7,9],
+ 'Bihag':[0,2,4,5,6,7,9,11],
+ 'Bilawal':[0,2,4,5,7,9,11],
+ 'Charukeshi':[0,2,4,5,7,8,10],
+ 'Darbari Kanada':[0,2,3,5,7,8,10],
+ 'Des':[0,2,4,5,7,9,10,11],
+ 'Durga':[0,2,5,7,9],
+ 'Hamsadhwani':[0,2,4,7,11],
+ 'Jog':[0,3,4,5,7,10],
+ 'Kafi':[0,2,3,5,7,9,10],
+ 'Kalavati':[0,4,7,9,10],
+ 'Kedar':[0,2,4,5,6,7,9,11],
+ 'Khamaj':[0,2,4,5,7,9,10,11],
+ 'Kirwani':[0,2,3,5,7,8,11],
+ 'Madhuvanti':[0,2,3,6,7,9,11],
+ 'Malkauns':[0,3,5,8,10],
+ 'Marwa':[0,1,4,6,9,11],
+ 'Puriya Dhanashri':[0,1,4,6,7,8,11],
+ 'Shivaranjani':[0,2,3,7,9],
+ 'Todi':[0,1,3,6,7,8,11],
+ 'Yaman':[0,2,4,6,7,9,11],
+ 'All 12 notes':[0,1,2,3,4,5,6,7,8,9,10,11]};
+const SWAR=['Sa','Re','Re','Ga','Ga','Ma','Ma','Pa','Dha','Dha','Ni','Ni'];
+const KOMAL=[1,3,8,10];
+const KEYS=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+const $=id=>document.getElementById(id), cv=$('c'), g=cv.getContext('2d'), stage=$('stage');
+for(const r in RAAGS)$('raag').add(new Option(r));
+$('raag').value='Yaman';
+KEYS.forEach((k,i)=>$('sa').add(new Option('Sa = '+k,i)));
+$('sa').value=1;
+let ctx=null, send=()=>{}, W=0, H=0;
+const touches=new Map();
+const saFreq=()=>130.81*Math.pow(2,+$('sa').value/12);
+const scale=()=>[...RAAGS[$('raag').value],12];
+
+function setup(){
+  const n=RAAGS[$('raag').value], fifth=n.includes(7)?1.5:n.includes(5)?4/3:5/3;
+  send({t:'drone',on:$('drone').getAttribute('aria-pressed')==='true',sa:saFreq(),fifth});
+}
+let oct=0;
+for(let i=3;i<=8;i++)$('rows').add(new Option(i+' strings',i));
+for(let i=5;i<=18;i++)$('cols').add(new Option(i+' across',i));
+const small=Math.min(innerWidth,innerHeight)<500;
+const keys=()=>$('layout').value==='keys', SHUDDHA=[0,2,4,5,7,9,11];
+const line=()=>$('layout').value==='octave', ALL=[0,1,2,3,4,5,6,7,8,9,10,11];
+// one octave per line runs from the Ni below to the Re above
+const fit=()=>{$('rows').value=line()?3:keys()?4:small?3:5; $('cols').value=line()?16:keys()?(small?6:8):(small?9:12);};
+fit();
+// each string starts about a fourth above the one below, counted in notes of the raag
+const gap=()=>line()?12:keys()?3:RAAGS[$('raag').value].filter(s=>s<5).length;
+const semiOf=d=>{const s=line()?ALL:keys()?SHUDDHA:RAAGS[$('raag').value], L=s.length, m=((d%L)+L)%L; return 12*Math.floor(d/L)+s[m];};
+const degOf=(row,col)=>row*gap()+col+(line()?-1:keys()?3:0);   // row 0 is the lowest string
+const hz=semi=>saFreq()*Math.pow(2,oct-1+semi/12);
+const sendTone=()=>send({t:'tone',warm:+$('warm').value,glide:+$('glide').value,room:+$('room').value,sus:+$('sus').value,vib:+$('vib').value});
+$('warm').oninput=$('glide').oninput=$('room').oninput=$('sus').oninput=$('vib').oninput=sendTone;
+function tune(){sendTone();send({t:'symp',freqs:scale().map(s=>saFreq()*2*Math.pow(2,s/12))});setup();draw();}
+
+let ready=null, mode='', tap=null;
+function fallback(){
+  const eng=makeEngine(ctx.sampleRate), node=ctx.createScriptProcessor(1024,0,1);
+  node.onaudioprocess=a=>eng.render(a.outputBuffer.getChannelData(0));
+  node.connect(ctx.destination); if(tap)node.connect(tap); send=m=>eng.msg(m); window._keep=node; mode='basic';
+}
+async function build(){
+  try{
+    const code=makeEngine.toString()+`
+    registerProcessor('swara',class extends AudioWorkletProcessor{
+      constructor(){super();this.e=makeEngine(sampleRate);this.port.onmessage=m=>this.e.msg(m.data);}
+      process(i,o){if(!this.up){this.up=true;this.port.postMessage('up');}this.e.render(o[0][0]);for(let c=1;c<o[0].length;c++)o[0][c].set(o[0][0]);return true;}
+    });`;
+    const late=new Promise((_,no)=>setTimeout(()=>no(new Error('slow')),1500));
+    await Promise.race([ctx.audioWorklet.addModule(URL.createObjectURL(new Blob([code],{type:'text/javascript'}))),late]);
+    const node=new AudioWorkletNode(ctx,'swara',{outputChannelCount:[2]});
+    const up=new Promise(ok=>node.port.onmessage=ok);
+    node.connect(ctx.destination); if(tap)node.connect(tap);
+    // only trust the fast path once it is really producing audio
+    await Promise.race([up,late]);
+    send=m=>node.port.postMessage(m); mode='fast';
+  }catch(e){fallback();}
+}
+// Phones only unlock audio on a completed tap, so retry on every one
+const unlock=()=>{if(ctx&&ctx.state!=='running')ctx.resume().catch(()=>{});};
+for(const ev of ['pointerup','touchend','click'])addEventListener(ev,unlock,true);
+async function start(){
+  if(!ctx){
+    ctx=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});
+    ctx.resume().catch(()=>{});
+    if(ctx.createMediaStreamDestination)tap=ctx.createMediaStreamDestination();
+    ready=build();
+  }
+  unlock(); await ready;
+  if($('start')){$('start').remove(); tune();}
+}
+
+function resize(){
+  const d=devicePixelRatio||1; W=stage.clientWidth; H=stage.clientHeight;
+  cv.width=W*d; cv.height=H*d; g.setTransform(d,0,0,d,0,0); draw();
+}
+// komal and tivra notes sit between two main swar that are a whole tone apart
+function dots(row){
+  const cols=+$('cols').value, rows=+$('rows').value, rh=H/rows, cw=W/cols, out=[];
+  for(let c=0;c<cols-1;c++){
+    const a=semiOf(degOf(row,c));
+    if(semiOf(degOf(row,c+1))-a===2)out.push({semi:a+1,x:(c+1)*cw,y:(rows-1-row)*rh+rh*0.23,r:Math.min(cw*0.2,rh*0.21,24)});
+  }
+  return out;
+}
+function noteName(semi){
+  const p=((semi%12)+12)%12;
+  if($('names').getAttribute('aria-pressed')==='true')return KEYS[(((+$('sa').value+semi)%12)+12)%12];
+  return SWAR[p];
+}
+function key(x,y,r,semi){
+  const p=((semi%12)+12)%12, inRaag=RAAGS[$('raag').value].includes(p), abc=$('names').getAttribute('aria-pressed')==='true';
+  let lit=0; for(const t of touches.values()){if(t.note===semi)lit=2;else if(!lit&&(((t.note%12)+12)%12)===p)lit=1;}
+  g.globalAlpha=inRaag||lit?1:0.38;
+  g.beginPath(); g.arc(x,y,r,0,7);
+  g.fillStyle=lit===2?'#f0bd55':lit===1?'#8a6426':p===0?'#5a3a16':'#2c1d17'; g.fill();
+  g.strokeStyle=inRaag?'#d9a441':'#6b4a2b'; g.lineWidth=p===0?3:1.6; g.stroke();
+  const size=Math.max(10,Math.min(30,r*0.72));
+  g.fillStyle=lit===2?'#241508':'#f6e9d2'; g.font=`600 ${size}px Georgia,serif`;
+  const label=noteName(semi); g.fillText(label,x,y);
+  if(!abc){
+    const w=g.measureText(label).width;
+    if(KOMAL.includes(p))g.fillRect(x-w/2,y+size*0.55,w,1.5);
+    if(p===6)g.fillRect(x-0.75,y-size*0.95,1.5,size*0.35);
+    const o=oct+Math.floor(semi/12)-1, n=Math.min(3,Math.abs(o));
+    for(let k=0;k<n;k++){g.beginPath();g.arc(x+(k-(n-1)/2)*6,o>0?y-size*0.82:y+size*0.9,1.8,0,7);g.fill();}
+  }
+  g.globalAlpha=1;
+}
+function drawKeys(){
+  const rows=+$('rows').value, cols=+$('cols').value, rh=H/rows, cw=W/cols;
+  g.clearRect(0,0,W,H); g.textAlign='center'; g.textBaseline='middle';
+  for(let v=0;v<rows;v++){
+    const row=rows-1-v, mid=v*rh+rh*0.6;
+    g.fillStyle=v%2?'#22160f':'#261912'; g.fillRect(0,v*rh,W,rh);
+    g.strokeStyle='rgba(217,164,65,.45)'; g.lineWidth=1+v*0.4; g.beginPath(); g.moveTo(0,mid); g.lineTo(W,mid); g.stroke();
+    for(let c=0;c<cols;c++)key((c+0.5)*cw,mid,Math.min(cw*(line()?0.45:0.3),rh*0.36,72),semiOf(degOf(row,c)));
+    for(const d of dots(row))key(d.x,d.y,d.r,d.semi);
+  }
+}
+function draw(){
+  if(keys()||line()){drawKeys();glow();return;}
+  const rows=+$('rows').value, cols=+$('cols').value, rh=H/rows, cw=W/cols, abc=$('names').getAttribute('aria-pressed')==='true';
+  g.clearRect(0,0,W,H); g.textAlign='center'; g.textBaseline='middle';
+  for(let v=0;v<rows;v++){
+    const row=rows-1-v, y=v*rh, mid=y+rh/2;
+    for(let c=0;c<cols;c++){
+      const semi=semiOf(degOf(row,c)), p=((semi%12)+12)%12, sa=p===0, x=c*cw, rad=Math.min(cw,rh)*0.34;
+      g.fillStyle=sa?'#5a3a16':p===7?'#43291f':'#2c1d17'; g.fillRect(x+1,y+1,cw-2,rh-2);
+      for(const t of touches.values()){
+        if(((t.note%12)+12)%12===p){g.fillStyle=t.note===semi?'rgba(255,205,100,.55)':'rgba(255,205,100,.28)';g.fillRect(x+1,y+1,cw-2,rh-2);break;}
+      }
+      g.strokeStyle=sa?'#f0bd55':'#6b4a2b'; g.lineWidth=sa?2:1; g.strokeRect(x+1.5,y+1.5,cw-3,rh-3);
+      g.beginPath(); g.arc(x+cw/2,mid,rad,0,7); g.stroke();
+    }
+    g.strokeStyle='rgba(217,164,65,.7)'; g.lineWidth=1+(rows-1-row)*0.3; g.beginPath(); g.moveTo(0,mid); g.lineTo(W,mid); g.stroke();
+    for(let c=0;c<cols;c++){
+      const semi=semiOf(degOf(row,c)), p=((semi%12)+12)%12, x=(c+0.5)*cw;
+      const size=Math.max(10,Math.min(18,cw*0.3,rh*0.34));
+      g.font=`600 ${size}px Georgia,serif`;
+      const midi=49+(+$('sa').value-1)+12*(oct-1)+semi;
+      const label=abc?KEYS[((midi%12)+12)%12]:SWAR[p]+(p===6?'\u02c8':'');
+      const w=g.measureText(label).width;
+      g.fillStyle='#1d1310'; g.fillRect(x-w/2-3,mid-size*0.6,w+6,size*1.2);
+      g.fillStyle='#f6e9d2'; g.fillText(label,x,mid);
+      if(!abc){
+        if(KOMAL.includes(p))g.fillRect(x-w/2,mid+size*0.6,w,1.5);
+        // dots above = higher octave, below = lower
+        const o=oct+Math.floor(semi/12)-1;
+        for(let k=0;k<Math.min(3,Math.abs(o));k++){g.beginPath();g.arc(x+(k-(Math.min(3,Math.abs(o))-1)/2)*6,o>0?mid-size*0.85:mid+size*0.95,1.8,0,7);g.fill();}
+      }
+    }
+  }
+  glow();
+}
+function glow(){
+  for(const t of touches.values()){
+    const grad=g.createRadialGradient(t.x,t.y,4,t.x,t.y,46);
+    grad.addColorStop(0,'rgba(255,224,150,.85)'); grad.addColorStop(1,'rgba(255,224,150,0)');
+    g.fillStyle=grad; g.beginPath(); g.arc(t.x,t.y,46,0,7); g.fill();
+  }
+}
+function freqAt(x,row){
+  const cols=+$('cols').value, pull=+$('snap').value;
+  const pos=Math.min(cols-1,Math.max(0,x/W*cols-0.5)), i=Math.min(cols-2,Math.floor(pos)), u=pos-i;
+  const t=u+pull*(u*u*(3-2*u)-u);
+  const a=semiOf(degOf(row,i)), b=semiOf(degOf(row,i+1));
+  return hz(a+(b-a)*t);
+}
+const at=e=>{const r=cv.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top};};
+cv.addEventListener('pointerdown',e=>{
+  e.preventDefault(); unlock();
+  cv.setPointerCapture(e.pointerId);
+  const p=at(e), rows=+$('rows').value, cols=+$('cols').value;
+  const v=Math.min(rows-1,Math.max(0,Math.floor(p.y/H*rows))), row=rows-1-v;
+  const b=Math.min(1,Math.max(0,1-(p.y/(H/rows)-v)));
+  const col=Math.min(cols-1,Math.max(0,Math.floor(p.x/W*cols)));
+  // offset so a touch starts in tune, then fades out as the finger travels
+  const dot=keys()?dots(row).find(d=>Math.hypot(p.x-d.x,p.y-d.y)<d.r*1.25):null;
+  const semi=dot?dot.semi:semiOf(degOf(row,col));
+  const f=hz(semi), off=Math.log2(f/freqAt(p.x,row));
+  touches.set(e.pointerId,{...p,row,off,x0:p.x,note:semi});
+  send({t:'on',id:e.pointerId,f,inst:$('inst').value,b}); draw();
+});
+cv.addEventListener('pointermove',e=>{
+  const t=touches.get(e.pointerId); if(!t)return;
+  Object.assign(t,at(e));
+  const keep=Math.max(0,1-Math.abs(t.x-t.x0)/(W/+$('cols').value*0.5));
+  const f=freqAt(t.x,t.row)*Math.pow(2,t.off*keep);
+  t.note=Math.round(12*Math.log2(f/hz(0)));
+  send({t:'move',id:e.pointerId,f}); draw();
+});
+for(const ev of ['pointerup','pointercancel','lostpointercapture'])cv.addEventListener(ev,e=>{
+  if(touches.delete(e.pointerId)){send({t:'off',id:e.pointerId});draw();}
+});
+$('start').onclick=()=>{if(matchMedia('(pointer: coarse)').matches&&!installed)goFull();start();};
+$('tonebtn').onclick=()=>{const p=$('tone');p.hidden=!p.hidden;$('tonebtn').setAttribute('aria-pressed',!p.hidden);};
+
+// recording: captures only the synth's own output, not the microphone
+let recorder=null, take=null, url='', downloads=null;
+downloads={save:async({filename})=>{const a=document.createElement('a');a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();}};
+$('rec').onclick=async()=>{
+  if(recorder){recorder.stop();return;}
+  await start();
+  if(!tap||!window.MediaRecorder){$('take').hidden=false;$('player').hidden=true;$('msg').textContent='Recording is not supported in this browser.';return;}
+  const type=['audio/mp4;codecs=mp4a.40.2','audio/webm;codecs=opus','audio/webm'].find(t=>MediaRecorder.isTypeSupported(t));
+  const chunks=[], r=new MediaRecorder(tap.stream,{mimeType:type,audioBitsPerSecond:160000});
+  r.ondataavailable=e=>chunks.push(e.data);
+  r.onstop=()=>{
+    recorder=null; $('rec').setAttribute('aria-pressed','false'); $('rec').innerHTML='&#9679; Rec';
+    take={blob:new Blob(chunks,{type:r.mimeType}),ext:r.mimeType.includes('mp4')?'m4a':'webm'};
+    URL.revokeObjectURL(url); url=URL.createObjectURL(take.blob); $('player').src=url;
+    $('take').hidden=false; $('save').hidden=!downloads;
+    $('msg').textContent='This take is lost if you close the page without saving it.';
+  };
+  r.start(); recorder=r; $('take').hidden=true; $('rec').setAttribute('aria-pressed','true'); $('rec').innerHTML='&#9632; Stop';
+};
+$('save').onclick=async()=>{
+  try{await downloads.save({filename:'swara-take.'+take.ext,data:take.blob});$('msg').textContent='Check your downloads.';}
+  catch(e){$('msg').textContent=e.code==='declined'?'Not saved.':'This app could not save the file. Try opening the page in Chrome.';}
+};
+$('close').onclick=()=>{$('player').pause();$('take').hidden=true;};
+$('raag').onchange=$('sa').onchange=tune;
+$('rows').onchange=$('cols').onchange=()=>draw();
+$('layout').onchange=()=>{fit();draw();};
+const shift=n=>{oct=Math.min(2,Math.max(-1,oct+n));$('octv').value='Oct '+(oct>0?'+':'')+oct;draw();};
+$('down').onclick=()=>shift(-1); $('up').onclick=()=>shift(1);
+$('names').onclick=()=>{const b=$('names');const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.textContent=on?'Sa Re Ga':'C D E';try{localStorage.setItem('swara-abc',on?1:'')}catch(e){}draw();};
+try{if(localStorage.getItem('swara-abc'))$('names').click();}catch(e){}
+$('drone').onclick=async()=>{const b=$('drone');b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');await start();setup();};
+// full screen, held sideways where the device allows it
+const goFull=()=>document.documentElement.requestFullscreen?.({navigationUI:'hide'})
+  .then(()=>screen.orientation?.lock?.('landscape')).catch(()=>{});
+const installed=matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches;
+if(!document.documentElement.requestFullscreen)$('full').hidden=true;
+$('full').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else goFull();};
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){for(const id of touches.keys())send({t:'off',id});touches.clear();draw();}
+  if(ctx)document.hidden?ctx.suspend():ctx.resume();});
+new ResizeObserver(resize).observe(stage);
+</script>
+</body>
+</html>
