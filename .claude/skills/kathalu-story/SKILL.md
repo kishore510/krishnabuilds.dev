@@ -37,7 +37,8 @@ chat or the repo.
   kept character (`apps/kathalu/characters/`) where the story fits one.
 - **Start inside the trouble, with easy names** (the owner's call,
   2026-12-24): no debate or introductions first; animals get names a
-  five-year-old can say, or none, never Sanskrit ones; and Ammamma tells new
+  five-year-old can say, or none, never Sanskrit ones; the lesson is one short line after the story
+  has finished, never before; and Ammamma tells new
   Panchatantra tales to Seenu in one short line, with no ashram frame. See
   "For today's viewers" in `docs/kathalu/backlog.md`.
 - **Speech tags before the quote**: keep each voiced quote in one piece and

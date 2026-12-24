@@ -53,6 +53,11 @@ names hard too. So, in every new story, Panchatantra above all:
   introductions first.
 - **Names a five-year-old can shout**, or just "the mouse", "the crow". No
   Sanskrit animal names (Hiranyaka, Laghupatanaka, Mantharaka).
+- **The lesson comes last** (the owner's call): never at the start, in the
+  middle, or in the title or cover. The story finishes first, then one short
+  line. Those who stayed will listen; those who came for a story get one. In
+  a set, each tale ends on its own ending, and the shared lesson waits for
+  the end of the video.
 - **Ammamma tells it to Seenu**, in one short line, in place of Vishnusharma,
   the princes and the ashram. Videos already made stay as they are.
 
