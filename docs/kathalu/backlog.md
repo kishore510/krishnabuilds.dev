@@ -39,7 +39,8 @@ bet to test, not a rule.
   story, never more description.
 - **At most one collection for every five new videos**, and no story put
   out on its own just before a collection that has it.
-- **Never two of the same kind in a row** on YouTube.
+- **Mostly village tales** (the owner's call, 2026-12-24): no more than one
+  Tenali video a month, and never two Tenali or two Panchatantra in a row.
 - Still our own plots and people: take the length and the kind of subject
   from those channels, never a story, title or picture.
 
@@ -79,6 +80,9 @@ this list if another length or shelf does better.
 | 16 February | L2, The three brothers of Pedapalli |
 | 23 February | L3, The miser and his servant |
 | 2 March | L4, A wedding in Erramattipalle |
+| 9 March | T1, The 17 horses (Tenali) |
+| 16 March | L5, Pullamma's market stall |
+| April | T2, The two mothers (Tenali), between village tales |
 
 | # | Story | From | Est. | PR |
 |---|---|---|---|---|
@@ -144,6 +148,35 @@ Telugu people ate 500 years ago, showed 481,000 views in a day.
   the sparrows go at night; why there is a bommala koluvu at Sankranti; why
   a clay pot keeps water cool; a wedding before phones and cars; what
   children played before television.
+
+### T1 and T2, long Tenali puzzles (the owner's call, 2026-12-24)
+
+A three-month-old Telugu channel's Tenali story of 15:38, with a puzzle on
+its cover (three fish shared among five people, uncut), showed 1.5 million
+views in a month: three quarters of that channel's views, from one of its 56
+videos. So, one long story with a question on the cover that viewers try to
+answer themselves. Both are old tales told of many wise men; don't use the
+fish one. The story sets the length: 12 to 13 minutes, not padded to 15.
+About £3 each.
+
+**T1, the 17 horses.** Cover: 17 గుర్రాలు, 3 కొడుకులు. ఎలా పంచాలి?
+
+1. Three brothers about to come to blows, 17 horses between them.
+2. Their father's will: half to the eldest, a third to the second, a ninth
+   to the youngest. He was clever, so why shares that don't work?
+3. They try to solve it, and it gets sillier: sell one, hide one, race.
+4. A greedy trader offers to buy the lot cheaply; they nearly agree.
+5. Tenali lends his own horse, making 18: 9, 6 and 2 are 17, and he rides
+   his own home.
+6. The twist (ours): their father meant it to be impossible, so they would
+   have to sit down together and ask for help.
+
+**T2, the two mothers.** Cover: అసలు తల్లి ఎవరు? Two women claim one little
+girl. Use the gentler old Indian telling (the Jataka's), not a sword: each is
+to pull her over a line, she cries out, and her real mother lets go. Check
+the source first.
+
+The crows of the city (Set H, #43) has less in it, so it stays in a set.
 
 **Before L1:** there is already a Rangayya among the kept characters, so give
 the moneylender another name. A single story's video has no `hook` or trailer (only sets
