@@ -54,8 +54,7 @@ names hard too. So, in every new story, Panchatantra above all:
 - **Names a five-year-old can shout**, or just "the mouse", "the crow". No
   Sanskrit animal names (Hiranyaka, Laghupatanaka, Mantharaka).
 - **Ammamma tells it to Seenu**, in one short line, in place of Vishnusharma,
-  the princes and the ashram. This replaces the ashram frames planned in Sets
-  D and G below. Videos already made stay as they are.
+  the princes and the ashram. Videos already made stay as they are.
 
 **When (the owner's call, 2026-12-23): one video a week, Tuesdays at 12:00,
 no gaps, and two finished videos in hand.** One long story is one plot from
@@ -71,7 +70,7 @@ this list if another length or shelf does better.
 |---|---|
 | 26 January | L1, The clever daughter-in-law |
 | 2 February | W1, Ammamma, why? How did food keep without a fridge? (a test, below) |
-| 9 February | Set D, The blue jackal (three Panchatantra tales) |
+| 9 February | Set D, the Panchatantra finale: the blue jackal, the three crooks, the talkative tortoise |
 | 16 February | L2, The three brothers of Pedapalli |
 | 23 February | L3, The miser and his servant |
 | 2 March | L4, A wedding in Erramattipalle |
@@ -85,7 +84,7 @@ this list if another length or shelf does better.
 | L5 | **Pullamma's market stall**: a lost purse, a proud cart and a stray dog | Set K as one story | £3 | |
 | L6 | **Kanakam's boat**: a season on the ferry until she crosses alone (best in November) | Set F as one story | £3 | |
 
-Sets D (the blue jackal), G and H stay as they are below, for the one video
+Sets D (the Panchatantra finale) and H stay as they are below, for the one video
 in four. Sets F, I, J and K are kept below for their plots.
 
 ### L1, first draft of the plot (the owner has seen it, not yet approved it)
@@ -141,7 +140,8 @@ Telugu people ate 500 years ago, showed 481,000 views in a day.
   a clay pot keeps water cool; a wedding before phones and cars; what
   children played before television.
 
-**Before L1:** a single story's video has no `hook` or trailer (only sets
+**Before L1:** there is already a Rangayya among the kept characters, so give
+the moneylender another name. A single story's video has no `hook` or trailer (only sets
 have them), so check that and a 25-scene draft in the tools first.
 
 ## Budget
@@ -259,9 +259,9 @@ Erramattipalle", ~9 min.
 | B: One Dasara at Vijayanagara (on YouTube: Tathacharya's Tricks) | 24, 25, 26 | £1.40 (made for about £1.70) | #332 | https://youtu.be/t7xPCDcZEDM (private) |
 | C: A year in Erramattipalle (on YouTube: Ammamma's Six Tastes of Life) | 27, 28, 29 | £1.45 (made for about £1.98, incl. 57p of beats and depth) | #333 | https://youtu.be/gBwZJModY2o (private; replaced dNkAxnKO9kU with a trailer) |
 | E: The King's temper (on YouTube: Tenali under the Pot) | 30, 31, 32 | £2.00 (made for about £2.60) | #336 | https://youtu.be/PRRr9Y4H-b4 (private) |
-| D: Three noises | 33, 34, 35 | £2.30 | | |
+| D: The Panchatantra finale | 33, 34, 35 | £3 | | |
 | F: One season on the ferry | 36, 37, 38 | £2.20 | | |
-| G: Whom to believe? | 39, 40, 41 | £2.30 | | |
+| G: parked (Panchatantra spares) | (39, 40, 41) | – | | |
 | H: Guests at Vijayanagara | 42, 43, 44 | £2.15 | | |
 | I: A wedding in Erramattipalle | 45, 46, 47 | £2.10 | | |
 | J: The three brothers of Pedapalli (moral tales) | 48, 49, 50 | £2.15 | | |
@@ -314,29 +314,39 @@ Every set's title is offered to the owner up front as a choice of two or
 three, drawn from its thread and its cover, not from its frame (the
 owner's catch on Sets A and B). The titles below are working titles.
 
-### Set D: Panchatantra, "Three noises" (#33–35)
+### Set D: Panchatantra, the finale (#33–35)
 
-(The frame below is out of date: Ammamma tells these to Seenu, with no
-ashram; see "For today's viewers" at the top. Rework it with the drafts.)
+**The last Panchatantra set for now, and a tribute** (the owner's call,
+2026-12-24: whatever it earns, the Panchatantra deserves the respect). The
+three strongest of the well-known tales not yet told. Told for today: see
+"For today's viewers" at the top. Give it the best covers, pictures and time.
 
-The princes laugh at a noisy crow in the ashram, and Vishnusharma tells
-three tales about noises. The thread: a noise can be harmless, can give you
-away, or can be what you really are; in the third tale the blue jackal's
-own howl unmasks him, and the princes see the noise was never the danger,
-the fool making it was. The jackal is painted once in #33 and kept for
-#34 and #35; the ashram frame is reused.
+The thread, suggested and not yet approved: **one mouth**. The jackal can't
+hold in his howl, the crooks' mouths win over a man's own eyes, and the
+tortoise can't keep his shut. Ammamma has one short line before each tale,
+and the proverb నోరు మంచిదైతే ఊరు మంచిది (a kind mouth finds a kind town)
+closes the third.
 
-| # | Story | Themes | Length · new scenes | New sheets | Est. |
+| # | Story | Opens on | Length · new scenes | New sheets | Est. |
 |---|---|---|---|---|---|
-| 33 | **The donkey who sang** (Book 5): a donkey and his jackal friend raid a cucumber field at night, and the donkey insists on singing | animals, clever | 3½ min · 8 | 2: donkey, jackal; keep the jackal | £0.80 |
-| 34 | **The jackal and the drum** (Book 1): a hungry jackal is terrified by a booming noise in a battlefield, and finds an empty drum | animals, clever | 3½ min · 8 | 0: the jackal kept | £0.60 |
-| 35 | **The blue jackal** (Book 1): the jackal falls in a dyer's indigo vat, rules the forest as a strange blue beast, and howls | animals, clever | 3¾ min · 9 | 1: the forest animals (one sheet) | £0.75 |
+| 33 | **The blue jackal** (Book 1): he falls in a dyer's vat, rules the forest as a strange blue beast, and howls | dogs at his heels, and a leap into the dark vat | 3¾ min · 9 | 2: jackal, forest animals (one sheet) | £0.90 |
+| 34 | **The three crooks and the goat** (Book 3): three crooks convince a man that his goat is a dog | "Why are you carrying a dog?" | 3½ min · 8 | 2: the man, the crooks (one sheet) | £0.80 |
+| 35 | **The talkative tortoise** (Book 1): two geese fly a tortoise to a new lake on a stick, if only he keeps his mouth shut | high in the air, and he is about to speak | 3¾ min · 9 | 2: tortoise, geese | £0.90 |
 
-Trailer lines (one spoken line per story, to cut for the set's trailer; finalise the Telugu in the drafts): the donkey, sure of himself: "ఒక్క పాట పాడతా, అంతే!" (just one song); the jackal, shaking: "ఎవరది? ఎంత పెద్ద గొంతు!" (who is it, what a voice!); the blue jackal on his rock: "నేనే ఈ అడవికి రాజును!" (I am king of this forest!). Narrated line: which noise gave whom away.
+**The tribute**, after the third tale, about 20 seconds: Seenu asks who made
+up these stories, and Ammamma says they are some two thousand years old, first
+told by a teacher called Vishnusharma to three princes who hated lessons, and
+since carried to children across the world. A few pictures from our own eight
+tales pass by. Check the facts against sources first. Then the end screen.
 
-Set D: about **£2.30**. Title ideas: "నక్క నీలం, గాడిద రాగం · The Blue
-Jackal and the Singing Donkey"; "శబ్దం చెప్పిన కథలు · Stories a Noise
-Told".
+Trailer lines: the jackal on his rock: "నేనే ఈ అడవికి రాజును!" (I am king of
+this forest!); the first crook, all innocence: "కుక్కను భుజాన ఎందుకు
+మోస్తున్నావు?" (why carry a dog on your shoulder?); the geese: "నోరు మాత్రం
+తెరవకు!" (just don't open your mouth!).
+
+Set D: about **£3** with the tribute (sets have come out about a third over
+their estimates). It goes out on 9 February. In the description, link the
+two earlier Panchatantra videos.
 
 ### Set E: Tenali, "The King's temper" (#30–32)
 
@@ -382,25 +392,13 @@ Set F: about **£2.20**. Good for November (Karthika masam): add
 `search` words for it. Title ideas: "కనకం పడవ · Kanakam's Boat";
 "గోదావరి రేవు కథలు · Tales of the Godavari Ferry".
 
-### Set G: Panchatantra, "Whom to believe?" (#39–41)
+### Set G: Panchatantra, parked (2026-12-24)
 
-(The frame below is out of date, as in Set D: Ammamma and Seenu, no ashram.)
-
-A trader visits the ashram and fools the princes with a smooth story;
-Vishnusharma tells three tales about believing. The thread: believe your
-own eyes over a crowd (the crooks), not a holy look (the cat), and your
-friends' warning over your own pride (the tortoise). The hare from The
-Lion and the Clever Hare is kept and comes back in #40.
-
-| # | Story | Themes | Length · new scenes | New sheets | Est. |
-|---|---|---|---|---|---|
-| 39 | **The Brahmin and the three crooks** (Book 3): three crooks convince a Brahmin his goat is a dog | clever | 3½ min · 8 | 2: the Brahmin, the crooks (one sheet) | £0.75 |
-| 40 | **The cat who judged** (Book 3): a partridge and the hare take their quarrel to a cat who seems very holy | animals, clever | 3½ min · 8 | 2: the partridge, the cat; hare kept | £0.75 |
-| 41 | **The talkative tortoise** (Book 1): two geese fly a tortoise to a new lake on a stick, if only he keeps his mouth shut | animals, friends | 3¾ min · 9 | 2: the tortoise, the geese | £0.80 |
-
-Trailer lines (one spoken line per story, to cut for the set's trailer; finalise the Telugu in the drafts): the first crook, all innocence: "బ్రాహ్మణా, కుక్కను భుజాన ఎందుకు మోస్తున్నావు?" (why carry a dog on your shoulder?); the cat, eyes shut: "దగ్గరకు రండి, నాకు సరిగా వినపడదు" (come closer, I can't hear well); the geese: "నోరు మాత్రం తెరవకు!" (just don't open your mouth!). Narrated line: whom should you believe.
-
-Set G: about **£2.30**.
+Set D is the finale. Its crooks and tortoise came from here; the cat who
+judged, the donkey who sang and the jackal and the drum are spare. Make
+another Panchatantra set only if Set D does clearly well. The other famous
+tales left: the pot of flour, the monkey and the wedge, and the mongoose and
+the baby (sad, so not for small children).
 
 ### Set H: Tenali, "Guests at Vijayanagara" (#42–44)
 
