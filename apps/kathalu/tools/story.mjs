@@ -403,6 +403,7 @@ async function cmdAssemble() {
     ...(d.youtube ? { youtube: d.youtube } : {}),
     ...(d.cover ? { cover: d.cover } : {}),
     ...(d.coverEn ? { coverEn: d.coverEn } : {}),
+    ...(d.coverOneLine ? { coverOneLine: true } : {}),
     ...(Object.keys(d.translit).length ? { translit: d.translit } : {}),
     narration: {
       file: "narration.mp3",
@@ -551,12 +552,13 @@ function coverKind(story) {
 /**
  * The YouTube cover, 1280x720: one of the story's paintings (the first,
  * unless --cover=<n> picks another), its Telugu title large at the top, the
- * English title under it, and the channel's name on a vermilion badge.
+ * English title under it, and the channel's name on a vermilion badge at the
+ * bottom left, since YouTube's time label covers the bottom right.
  * Drawn with sharp and ffmpeg and the site's fonts, so it is free.
  * @param {Story} story @param {string} dir @param {string} out @param {number} n
  */
 async function makeCover(story, dir, out, n) {
-  const words = { title: story.title, titleEn: story.titleEn, kind: coverKind(story), enY: story.coverEn };
+  const words = { title: story.title, titleEn: story.titleEn, kind: coverKind(story), enY: story.coverEn, oneLine: story.coverOneLine, badge: /** @type {"left" | undefined} */ (story.coverEn === "bottom-left" ? undefined : "left") };
   await drawCover(words, `${storyDir(story.id)}img/${story.scenes[n - 1].img}`, dir, out);
 }
 
@@ -905,7 +907,7 @@ async function youtubeTestClip() {
       description: "A 5-second private test of Kathalu's upload tool: a plain card and silence. Not a story. Safe to delete.",
       tags: ["test"],
       categoryId: "24",
-      defaultLanguage: "en",
+      defaultLanguage: "te",
       defaultAudioLanguage: "te",
     },
     status: { privacyStatus: privacyFor("private"), selfDeclaredMadeForKids: false, containsSyntheticMedia: false, embeddable: false, license: "youtube" },
@@ -1021,7 +1023,7 @@ async function cmdYoutube() {
   say(`Title:          ${meta.snippet.title}`);
   say(`Description:\n${meta.snippet.description.replace(/^/gm, "  | ")}`);
   say(`Tags:           ${meta.snippet.tags.join(", ")}`);
-  say(`Category:       ${meta.snippet.categoryId} (Entertainment) · audio Telugu · metadata English`);
+  say(`Category:       ${meta.snippet.categoryId} (Entertainment) · audio Telugu · title and description Telugu`);
   say(`Privacy:        ${meta.status.privacyStatus} (locked until Google's API audit passes)`);
   say(`Made for kids:  ${meta.status.selfDeclaredMadeForKids} · AI-made content declared: ${meta.status.containsSyntheticMedia}`);
   const seconds = videoSeconds(file);
@@ -1309,7 +1311,7 @@ async function youtubeSet() {
   say(`Title:          ${meta.snippet.title}`);
   say(`Description:\n${meta.snippet.description.replace(/^/gm, "  | ")}`);
   say(`Tags:           ${meta.snippet.tags.join(", ")}`);
-  say(`Category:       ${meta.snippet.categoryId} (Entertainment) · audio Telugu · metadata English`);
+  say(`Category:       ${meta.snippet.categoryId} (Entertainment) · audio Telugu · title and description Telugu`);
   say(`Privacy:        ${meta.status.privacyStatus} (locked until Google's API audit passes)`);
   say(`Made for kids:  ${meta.status.selfDeclaredMadeForKids} · AI-made content declared: ${meta.status.containsSyntheticMedia}`);
   say(`Video:          ${file} (${(secs / 60).toFixed(1)} minutes, ${(statSync(file).size / 1e6).toFixed(1)} MB; ${ch.length} chapters)`);
