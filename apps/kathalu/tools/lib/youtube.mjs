@@ -171,7 +171,7 @@ export function metadata(story, opts = {}) {
   const tags = [];
   for (const t of wanted.map(clean)) if (!tags.includes(t) && tagsLength([...tags, t]) <= 500) tags.push(t);
   return {
-    snippet: { title, description, tags, categoryId: "24", defaultLanguage: "en", defaultAudioLanguage: "te" },
+    snippet: { title, description, tags, categoryId: "24", defaultLanguage: "te", defaultAudioLanguage: "te" },
     status: {
       privacyStatus: privacyFor(opts.privacy, opts.audited),
       selfDeclaredMadeForKids: false,
@@ -262,7 +262,7 @@ export function setMetadata(set, stories, chapters, opts = {}) {
   const tags = [];
   for (const t of wanted.map(clean)) if (!tags.includes(t) && tagsLength([...tags, t]) <= 500) tags.push(t);
   return {
-    snippet: { title, description, tags, categoryId: "24", defaultLanguage: "en", defaultAudioLanguage: "te" },
+    snippet: { title, description, tags, categoryId: "24", defaultLanguage: "te", defaultAudioLanguage: "te" },
     status: { privacyStatus: privacyFor(opts.privacy, opts.audited), selfDeclaredMadeForKids: false, containsSyntheticMedia: false, embeddable: true, license: "youtube" },
   };
 }

@@ -55,12 +55,12 @@ import { AREAS, EFFECTS, isBox, LIGHTS, SUMMARY_MAX, THEMES } from "../../script
  * @typedef {{
  *   id: string, title: string, titleEn: string, number: number, published: string, themes: string[],
  *   summary: string, description: string, place: string, moral: string,
- *   series?: { id: string, part: number }, youtube?: string, cover?: number, coverEn?: number | "right" | "left" | "bottom-left" | "none", style?: string, voice: string, direction: string[],
+ *   series?: { id: string, part: number }, youtube?: string, cover?: number, coverEn?: number | "right" | "left" | "bottom-left" | "none", coverOneLine?: boolean, style?: string, voice: string, direction: string[],
  *   characters: DraftCharacter[], translit: Record<string, string>, voices: Record<string, string>, scenes: DraftScene[]
  * }} Draft
  */
 
-const HEAD_KEYS = ["id", "title", "titleEn", "number", "published", "themes", "series", "summary", "description", "place", "moral", "youtube", "cover", "coverEn", "style", "voice", "direction"];
+const HEAD_KEYS = ["id", "title", "titleEn", "number", "published", "themes", "series", "summary", "description", "place", "moral", "youtube", "cover", "coverEn", "coverOneLine", "style", "voice", "direction"];
 const SCENE_KEYS = ["fx", "cam", "cut", "move", "area", "light", "beat", "depth", "who", "paint", "alt", "te", "en"];
 const KEY = /^([A-Za-z]+):\s*(.*)$/;
 // Scene keys that can come more than once.
@@ -186,6 +186,7 @@ export function parseDraft(text) {
     ...(series ? { series: sm ? { id: sm[1], part: Number(sm[2]) } : { id: series, part: NaN } } : {}),
     ...(one("youtube") ? { youtube: one("youtube") } : {}),
     ...(one("cover") ? { cover: Number(one("cover")) } : {}),
+    ...(one("coverOneLine") === "true" ? { coverOneLine: true } : {}),
     ...(one("coverEn") ? { coverEn: one("coverEn") === "right" ? "right" : one("coverEn") === "left" ? "left" : one("coverEn") === "bottom-left" ? "bottom-left" : one("coverEn") === "none" ? "none" : Number(one("coverEn")) } : {}),
     ...(one("style") ? { style: one("style") } : {}),
     voice: one("voice") || "Kore",

@@ -36,7 +36,7 @@ export const SUMMARY_MAX = 100;
  * @typedef {{
  *   id: string, title: string, titleEn: string, description: string, place: string, moral: string,
  *   number: number, published: string, themes: string[], summary: string,
- *   series?: { id: string, part: number }, youtube?: string, cover?: number, coverEn?: number | "right" | "left" | "bottom-left" | "none", translit?: Record<string, string>,
+ *   series?: { id: string, part: number }, youtube?: string, cover?: number, coverEn?: number | "right" | "left" | "bottom-left" | "none", coverOneLine?: boolean, translit?: Record<string, string>,
  *   narration: { file: string, seconds: number, credit: string },
  *   lightning?: number[], scenes: Scene[], cues: [number, number, string][]
  * }} Story

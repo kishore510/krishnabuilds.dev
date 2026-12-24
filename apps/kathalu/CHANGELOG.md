@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.41.2 (2026-12-24): clearer YouTube covers
+
+- YouTube only: a story's cover has the channel's badge at the bottom left, as the sets' covers do, since YouTube's time label covers the bottom right. New covers for The Thieves Who Watered the Garden and The Guard's Share, without the English band.
+- A draft can say `coverOneLine: true`, as a set can, to keep a long cover title off a face.
+- Uploads mark the title and description as Telugu, not English.
+
 ## 0.41.1 (2026-12-23): the channel's new look
 
 - YouTube only: a bright logo (Ammamma and Seenu), banner and description for the channel, kept in `tools/assets/channel/`, in place of the dark, small-lettered ones.

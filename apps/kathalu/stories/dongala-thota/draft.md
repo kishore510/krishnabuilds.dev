@@ -15,6 +15,8 @@ style: stories/gowri-hotel/img/s6.jpg
 voice: Achernar
 direction: Tell the hot summer with a sigh, the plan with a wink, the night's work with mischief, and the ending with laughter.
 cover: 5
+coverEn: none
+coverOneLine: true
 
 ## Characters
 

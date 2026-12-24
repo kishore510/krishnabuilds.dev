@@ -384,7 +384,9 @@ for a series; on a second line when the English title is long, so it is never le
 draft's `coverEn:` (a pixel row of the 720-high cover, or `right` for the
 top right corner, beside the title, where the sky is empty) where the picture's
 middle is quiet; and the channel's name, **Telugu Kathala Mandapam** (తెలుగు
-కథల మండపం), on a vermilion badge in the bottom right. It is drawn with sharp,
+కథల మండపం), on a vermilion badge in the bottom left (YouTube's time label covers the
+bottom right). `coverOneLine: true` keeps a long title on one smaller line,
+where a second would cover a face. It is drawn with sharp,
 ffmpeg and the fonts, so it is free (`coverLayout`, `buildCoverAss`,
 `coverOverlaySvg` and `coverGraph` in `tools/lib/video.mjs`). If the owner
 makes a cover of their own, `--picture=<file>` uploads that instead (made
