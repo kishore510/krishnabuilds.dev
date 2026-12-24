@@ -203,6 +203,10 @@ blue for the crows' war), and the tale told inside that in another (bright
 green and lotus pink for the snake's pond). Say the level and its colours at
 the start of each `paint` brief. `stories/paamu-veepu/draft.md` is the first.
 
+**No ashram frame in new stories** (the owner's call, 2026-12-24): Ammamma
+tells new Panchatantra tales to Seenu in one short line, and the tale starts
+inside its trouble. The ashram notes here are for the stories already made.
+
 **Covers from the tale, not the frame.** The ashram opening is the same
 every time, so a Panchatantra story names a scene of the tale itself as its
 `cover:` (the owner's call, 2026-12-18): a busy, curious moment with the

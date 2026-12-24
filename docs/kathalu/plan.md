@@ -497,9 +497,8 @@ next Kathalu set" (or "Finish the Kathalu set" to carry one on); see
   village story a video, one video a week from 26 January 2027, made from
   the Christmas holidays: see "Next: long village stories" at the top of
   `docs/kathalu/backlog.md`, which comes before the note on Set D below.
-- **Set D, later.** Sets A to C are made. The owner is
-  looking at January's viewing data first; then "Make the next Kathalu
-  set" takes Set D (#33–35) in `docs/kathalu/backlog.md`, written to the
+- **Set D, for 9 February.** Sets A to C and E are made. "Make the next
+  Kathalu set" takes Set D, the Panchatantra finale (#33–35), in `docs/kathalu/backlog.md`, written to the
   longer length (see "Longer sets and moral tales"). Check the Gemini
   credit covers about £3 first.
 - **From Phase C1** (0.34.0): `pnpm story set <set-id>` reads

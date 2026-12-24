@@ -35,6 +35,12 @@ chat or the repo.
 - `pnpm story new <id>`, then fill in the draft: the backlog row's length and
   scene count (no more than twelve scenes), simple spoken Telugu a child can follow. Reuse a
   kept character (`apps/kathalu/characters/`) where the story fits one.
+- **Start inside the trouble, with easy names** (the owner's call,
+  2026-12-24): no debate or introductions first; animals get names a
+  five-year-old can say, or none, never Sanskrit ones; the lesson is one short line after the story
+  has finished, never before; and Ammamma tells new
+  Panchatantra tales to Seenu in one short line, with no ashram frame. See
+  "For today's viewers" in `docs/kathalu/backlog.md`.
 - **Speech tags before the quote**: keep each voiced quote in one piece and
   put any tag before it, or leave a plain అన్నాడు out; never "…," అన్నాడు,
   "…" (see "Speech tags" in `docs/kathalu/making-a-story.md`). When adapting
