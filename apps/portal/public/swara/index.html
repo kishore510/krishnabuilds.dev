@@ -31,7 +31,7 @@ button[aria-pressed=true]{background:var(--brass);color:#241508}
 <select id="inst" aria-label="Instrument"><option value="sitar">Sitar</option><option value="sarod">Sarod</option><option value="santoor">Santoor</option><option value="violin">Violin</option><option value="harmonium">Harmonium</option><option value="shehnai">Shehnai</option><option value="veena">Veena</option><option value="bansuri">Bansuri</option><option value="sarangi">Sarangi</option></select>
 <select id="raag" aria-label="Raag"></select>
 <select id="sa" aria-label="Sa (tonic)"></select>
-<span class="oct"><button id="down" aria-label="Octave down">&#9664;</button><output id="octv">Oct 0</output><button id="up" aria-label="Octave up">&#9654;</button></span>
+<span class="oct"><button id="down" aria-label="Octave down">&#9664;</button><output id="octv">Oct +1</output><button id="up" aria-label="Octave up">&#9654;</button></span>
 <button id="names" aria-pressed="false">C D E</button>
 <button id="tonebtn" aria-pressed="false">Setup</button>
 <button id="rec" aria-pressed="false">&#9679; Rec</button>
@@ -307,7 +307,7 @@ function setup(){
   const n=RAAGS[$('raag').value], fifth=n.includes(7)?1.5:n.includes(5)?4/3:5/3;
   send({t:'drone',on:$('drone').getAttribute('aria-pressed')==='true',sa:saFreq(),fifth});
 }
-let oct=0;
+let oct=1;
 for(let i=3;i<=8;i++)$('rows').add(new Option(i+' strings',i));
 for(let i=5;i<=18;i++)$('cols').add(new Option(i+' across',i));
 const small=Math.min(innerWidth,innerHeight)<500;
