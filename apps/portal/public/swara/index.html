@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <title>Swara Slide</title>
 <meta name="robots" content="noindex">
+<link rel="manifest" href="/swara/manifest.webmanifest">
+<meta name="theme-color" content="#1d1310">
+<link rel="icon" href="/swara/icon-192.png">
 <meta name="description" content="A touch-playable Indian instrument synth. An early test version.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <style>
@@ -33,7 +36,7 @@ button[aria-pressed=true]{background:var(--brass);color:#241508}
 <button id="tonebtn" aria-pressed="false">Setup</button>
 <button id="rec" aria-pressed="false">&#9679; Rec</button>
 <button id="drone" aria-pressed="false">Tanpura</button>
-<button id="full">Full</button>
+<button id="full">Full screen</button>
 </header>
 <style>
 #stage{flex:1;position:relative;min-height:0;touch-action:none}
@@ -417,7 +420,7 @@ cv.addEventListener('pointermove',e=>{
 for(const ev of ['pointerup','pointercancel','lostpointercapture'])cv.addEventListener(ev,e=>{
   if(touches.delete(e.pointerId)){send({t:'off',id:e.pointerId});draw();}
 });
-$('start').onclick=start;
+$('start').onclick=()=>{if(matchMedia('(pointer: coarse)').matches&&!installed)goFull();start();};
 $('tonebtn').onclick=()=>{const p=$('tone');p.hidden=!p.hidden;$('tonebtn').setAttribute('aria-pressed',!p.hidden);};
 
 // recording: captures only the synth's own output, not the microphone
@@ -452,7 +455,12 @@ $('down').onclick=()=>shift(-1); $('up').onclick=()=>shift(1);
 $('names').onclick=()=>{const b=$('names');const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.textContent=on?'Sa Re Ga':'C D E';try{localStorage.setItem('swara-abc',on?1:'')}catch(e){}draw();};
 try{if(localStorage.getItem('swara-abc'))$('names').click();}catch(e){}
 $('drone').onclick=async()=>{const b=$('drone');b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');await start();setup();};
-$('full').onclick=()=>{const f=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();f?.catch(()=>{});};
+// full screen, held sideways where the device allows it
+const goFull=()=>document.documentElement.requestFullscreen?.({navigationUI:'hide'})
+  .then(()=>screen.orientation?.lock?.('landscape')).catch(()=>{});
+const installed=matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches;
+if(!document.documentElement.requestFullscreen)$('full').hidden=true;
+$('full').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else goFull();};
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden){for(const id of touches.keys())send({t:'off',id});touches.clear();draw();}
   if(ctx)document.hidden?ctx.suspend():ctx.resume();});
