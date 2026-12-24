@@ -65,6 +65,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 <label>Strings <select id="rows" aria-label="Strings"></select></label>
 <label>Notes across <select id="cols" aria-label="Notes per string"></select></label>
 <label>Slide <select id="snap" aria-label="Slide feel"><option value="0">Free slide</option><option value="0.5" selected>Gentle snap</option><option value="1">Firm snap</option></select></label>
+<label>Touch sensitivity <select id="touch"><option value="off" selected>Off (every note the same)</option><option value="position">Finger position (higher on a key = stronger)</option></select></label>
 </section>
 <section class="card"><h3>Sound</h3>
 <label>Warmth<input type="range" id="warm" min="0" max="1" step="0.05" value="0.65"></label>
@@ -283,9 +284,10 @@ function makeEngine(sr){
         const plucked=['sitar','veena','sarod','santoor'].includes(m.inst);
         const nv=plucked?ks(m.f,m.inst,m.b):sus(m.f,m.inst,m.b);
         if(plucked)nv.twin=ks(m.f*(m.inst==='santoor'?1.0025:1.0016),m.inst,m.b*0.7);
+        nv.vel=nv.velT=m.v??1;
         voices.set(m.id,nv);
         while(voices.size>8)voices.delete(voices.keys().next().value);
-      }else if(m.t==='move'){const v=voices.get(m.id);if(v){v.target=m.f;if(v.twin)v.twin.target=m.f*(v.inst==='santoor'?1.0025:1.0016);}}
+      }else if(m.t==='move'){const v=voices.get(m.id);if(v){v.target=m.f;if(m.v!==undefined&&v.type==='sus')v.velT=m.v;if(v.twin)v.twin.target=m.f*(v.inst==='santoor'?1.0025:1.0016);}}
       else if(m.t==='off'){const v=voices.get(m.id);if(v){v.rel=true;if(v.twin)v.twin.rel=true;voices.delete(m.id);voices.set('r'+Math.random(),v);}}
       else if(m.t==='tone')setTone(m);
       else if(m.t==='drone'){
@@ -302,7 +304,8 @@ function makeEngine(sr){
       for(let n=0;n<out.length;n++){
         let mix=0, feed=0;
         for(const [id,v] of voices){
-          const y=v.twin?0.7*tickKs(v)+0.35*tickKs(v.twin):v.type==='ks'?tickKs(v):tickSus(v);
+          let y=v.twin?0.7*tickKs(v)+0.35*tickKs(v.twin):v.type==='ks'?tickKs(v):tickSus(v);
+          v.vel+=(v.velT-v.vel)*0.0007; y*=v.vel;
           mix+=y*0.7; if(['sitar','sarangi','sarod','santoor'].includes(v.inst))feed+=y;
           if(v.env<0.001&&(v.rel||v.type==='ks'))voices.delete(id);
         }
@@ -530,6 +533,8 @@ function freqAt(x,row){
   const a=semiOf(degOf(row,i)), b=semiOf(degOf(row,i+1));
   return hz(a+(b-a)*t);
 }
+// how hard a note sounds, from where the finger is on the key (0 bottom, 1 top)
+const strength=b=>$('touch').value==='off'?{b:0.5,v:1}:{b,v:0.3+1.4*b};
 const at=e=>{const r=cv.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top};};
 cv.addEventListener('pointerdown',e=>{
   e.preventDefault(); unlock();
@@ -543,7 +548,7 @@ cv.addEventListener('pointerdown',e=>{
   const semi=dot?dot.semi:semiOf(degOf(row,col));
   const f=hz(semi), off=Math.log2(f/freqAt(p.x,row));
   touches.set(e.pointerId,{...p,row,off,x0:p.x,note:semi});
-  send({t:'on',id:e.pointerId,f,inst:$('inst').value,b}); draw();
+  send({t:'on',id:e.pointerId,f,inst:$('inst').value,...strength(b)}); draw();
 });
 cv.addEventListener('pointermove',e=>{
   const t=touches.get(e.pointerId); if(!t)return;
@@ -555,7 +560,8 @@ cv.addEventListener('pointermove',e=>{
   const keep=Math.max(0,1-Math.abs(t.x-t.x0)/(W/+$('cols').value*0.5));
   const f=freqAt(t.x,t.row)*Math.pow(2,t.off*keep);
   t.note=Math.round(12*Math.log2(f/hz(0)));
-  send({t:'move',id:e.pointerId,f}); draw();
+  const rows=+$('rows').value, b2=Math.min(1,Math.max(0,1-(t.y/(H/rows)-(rows-1-t.row))));
+  send({t:'move',id:e.pointerId,f,...($('touch').value==='off'?{}:{v:strength(b2).v})}); draw();
 });
 for(const ev of ['pointerup','pointercancel','lostpointercapture'])cv.addEventListener(ev,e=>{
   if(touches.delete(e.pointerId)){send({t:'off',id:e.pointerId});draw();}
@@ -644,7 +650,7 @@ new ResizeObserver(resize).observe(stage);
 // settings: remember only what has been changed, so improved defaults still reach everyone else
 const closeSettings=()=>{$('tone').hidden=true;$('tonebtn').setAttribute('aria-pressed',false);};
 $('done').onclick=closeSettings;
-const KEPT=['inst','raag','sa','layout','rows','cols','snap','warm','glide','sus','vib','symp','room','dvol','dvoice','dfirst','doct','dtempo','tvol','taal'];
+const KEPT=['inst','raag','sa','layout','rows','cols','snap','touch','warm','glide','sus','vib','symp','room','dvol','dvoice','dfirst','doct','dtempo','tvol','taal'];
 const DEFAULTS=Object.fromEntries(KEPT.map(id=>[id,$(id).value]));
 let saved={};
 try{saved=JSON.parse(localStorage.getItem('swara-settings'))||{};}catch(e){}
