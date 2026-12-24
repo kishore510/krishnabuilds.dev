@@ -1,0 +1,52 @@
+# Swara Slide
+
+A touch-playable synthesizer for Indian instrument sounds. Live at <https://krishnabuilds.dev/swara/> (unlisted, `noindex`).
+
+## Where the code is
+
+One self-contained file: `apps/portal/public/swara/index.html` (plus its manifest and icons).
+It has no build step and no dependencies, and ships with the portal deploy. **This file is the master copy.**
+
+Inside it:
+
+| Part | What it does |
+| --- | --- |
+| `<script id="engine">` | `makeEngine(sampleRate)`: all sound, with `msg()` and `render()`. Runs in an AudioWorklet, with a ScriptProcessor fallback. |
+| Second `<script>` | Raags, keyboard layouts, touch handling, taals, settings, recording. |
+
+## What it does
+
+- Instruments: sitar, sarod, santoor, veena (plucked or struck string models); violin, sarangi, bansuri, harmonium, shehnai (sustained voices).
+- 27 raags, choice of Sa, octave shift, Sa Re Ga or C D E names.
+- Layouts: rows a fourth apart (default), one octave per line, big swar keys, raag grid.
+- Held notes slide along a row and can move between rows without re-plucking.
+- Sympathetic strings tuned to the raag and Sa.
+- Continuous tanpura with three tones, first string, octave and tempo.
+- Tabla: Teental, Keherwa, Dadra, Rupak, Jhaptal, Ektal.
+- Touch sensitivity (off by default), recording, full screen, remembered settings.
+
+All sounds are synthesised. There are no samples.
+
+## Decisions
+
+- Web first; settle the feel before any native app.
+- Settings store only what the player changed, so better defaults still reach everyone else.
+- Keep our own look. Do not copy another app's code, sounds, presets, artwork or name.
+
+## Checking a change
+
+```sh
+node docs/swara/check.mjs   # every instrument is in tune and makes sound
+```
+
+Then try it on a phone: levels and tone can only be judged by ear.
+
+## Ideas for next time
+
+- Tune the tanpura, tabla and instrument tones by ear; tabla sounds are the most basic.
+- Saved presets (raag, instrument, Sa, tabla).
+- A short how-to-play screen for first-time players.
+- Themes.
+- Larger keys when the phone is upright.
+- Offline install (service worker).
+- Native Android app (Kotlin screen, C++ audio with Oboe) if the web version's touch delay is too high.
