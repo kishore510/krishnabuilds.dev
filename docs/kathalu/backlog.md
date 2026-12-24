@@ -43,6 +43,20 @@ bet to test, not a rule.
 - Still our own plots and people: take the length and the kind of subject
   from those channels, never a story, title or picture.
 
+**For today's viewers, not purists (the owner's call, 2026-12-24).** In the
+first ashram video, half the (few) viewers had gone by about 25 seconds, with
+the princes still debating, and most of the rest by about 50, as the mouse
+Hiranyaka and the crow Laghupatanaka were named; a friend's child found the
+names hard too. So, in every new story, Panchatantra above all:
+
+- **Start inside the trouble**: the deer already in the net. No debate or
+  introductions first.
+- **Names a five-year-old can shout**, or just "the mouse", "the crow". No
+  Sanskrit animal names (Hiranyaka, Laghupatanaka, Mantharaka).
+- **Ammamma tells it to Seenu**, in one short line, in place of Vishnusharma,
+  the princes and the ashram. This replaces the ashram frames planned in Sets
+  D and G below. Videos already made stay as they are.
+
 **When (the owner's call, 2026-12-23): one video a week, Tuesdays at 12:00,
 no gaps, and two finished videos in hand.** One long story is one plot from
 start to finish, not several short tales. Videos are scheduled to 19
@@ -302,6 +316,9 @@ owner's catch on Sets A and B). The titles below are working titles.
 
 ### Set D: Panchatantra, "Three noises" (#33–35)
 
+(The frame below is out of date: Ammamma tells these to Seenu, with no
+ashram; see "For today's viewers" at the top. Rework it with the drafts.)
+
 The princes laugh at a noisy crow in the ashram, and Vishnusharma tells
 three tales about noises. The thread: a noise can be harmless, can give you
 away, or can be what you really are; in the third tale the blue jackal's
@@ -366,6 +383,8 @@ Set F: about **£2.20**. Good for November (Karthika masam): add
 "గోదావరి రేవు కథలు · Tales of the Godavari Ferry".
 
 ### Set G: Panchatantra, "Whom to believe?" (#39–41)
+
+(The frame below is out of date, as in Set D: Ammamma and Seenu, no ashram.)
 
 A trader visits the ashram and fools the princes with a smooth story;
 Vishnusharma tells three tales about believing. The thread: believe your
