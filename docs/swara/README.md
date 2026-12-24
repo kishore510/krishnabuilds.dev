@@ -22,10 +22,12 @@ Inside it:
 - Held notes slide along a row and can move between rows without re-plucking.
 - Sympathetic strings tuned to the raag and Sa.
 - Continuous tanpura with three tones, first string, octave and tempo.
-- Tabla: Teental, Keherwa, Dadra, Rupak, Jhaptal, Ektal.
+- Tabla: Teental, Keherwa, Dadra, Rupak, Jhaptal, Ektal, from recorded strokes, starting at 120 bpm. The right drum tunes to Sa or Pa, whichever is nearer its recorded pitch.
 - Touch sensitivity (off by default), recording, full screen, remembered settings.
+- Settings shows the sound engine and the delay the device reports; key animation can be turned off.
 
-All sounds are synthesised. There are no samples.
+Instruments and tanpura are synthesised. The tabla strokes are CC0 recordings by freesound.org user dio_333,
+taken from the Sonic Pi sample library (see its `etc/samples/README.md`), embedded in the page as base64.
 
 ## Decisions
 
@@ -43,7 +45,7 @@ Then try it on a phone: levels and tone can only be judged by ear.
 
 ## Ideas for next time
 
-- Tune the tanpura, tabla and instrument tones by ear; tabla sounds are the most basic.
+- Tune the tanpura, tabla and instrument tones by ear.
 - Saved presets (raag, instrument, Sa, tabla).
 - A short how-to-play screen for first-time players.
 - Themes.
