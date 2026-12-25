@@ -25,6 +25,8 @@ Inside it:
 - Continuous tanpura with three tones, first string, octave and tempo.
 - Tabla: Teental, Keherwa, Dadra, Rupak, Jhaptal, Ektal, from recorded strokes, starting at 120 bpm. The right drum tunes to Sa or Pa, whichever is nearer its recorded pitch.
 - A play counter: each Start adds one, kept in the arcade's KV namespace (key `swara-plays`) by the portal Worker.
+- First-time walkthrough in English and Telugu (`swara-tour` in localStorage once dismissed; **? Help** reopens it).
+- Picture guide at `/swara/guide/` (`apps/portal/public/swara/guide/`). Retake its screenshots when the top bar changes.
 - Touch sensitivity (off by default), recording, full screen, remembered settings.
 - Settings shows the sound engine and the delay the device reports; key animation can be turned off.
 
