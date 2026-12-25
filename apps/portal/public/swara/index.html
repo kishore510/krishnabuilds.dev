@@ -28,7 +28,7 @@ button[aria-pressed=true]{background:var(--brass);color:#241508}
 </style>
 <header>
 <h1>Swara Slide</h1>
-<select id="inst" aria-label="Instrument"><option value="sitar">Sitar</option><option value="sarod">Sarod</option><option value="santoor">Santoor</option><option value="violin">Violin</option><option value="harmonium">Harmonium</option><option value="shehnai">Shehnai</option><option value="veena">Veena</option><option value="bansuri">Bansuri</option><option value="sarangi">Sarangi</option></select>
+<select id="inst" aria-label="Instrument"><option value="sitar">Sitar</option><option value="sarod">Sarod</option><option value="santoor">Santoor</option><option value="violin">Violin</option><option value="harmonium">Harmonium</option><option value="shehnai">Shehnai</option><option value="sax">Saxophone</option><option value="clarinet">Clarinet</option><option value="veena">Veena</option><option value="bansuri">Bansuri</option><option value="sarangi">Sarangi</option></select>
 <select id="raag" aria-label="Raag"></select>
 <select id="sa" aria-label="Sa (tonic)"></select>
 <span class="oct"><button id="down" aria-label="Octave down">&#9664;</button><output id="octv">Oct +1</output><button id="up" aria-label="Octave up">&#9654;</button></span>
@@ -66,6 +66,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 <label>Notes across <select id="cols" aria-label="Notes per string"></select></label>
 <label>Slide <select id="snap" aria-label="Slide feel"><option value="0">Free slide</option><option value="0.5" selected>Gentle snap</option><option value="1">Firm snap</option></select></label>
 <label>Key animation <select id="anim"><option value="on" selected>On (glow and lit notes)</option><option value="off">Off (for slower devices)</option></select></label>
+<label>Gamak (shake your finger on a note) <select id="shake"><option value="0">Off (smooth slide only)</option><option value="1">Natural</option><option value="1.8" selected>Deep</option><option value="3">Very deep</option></select></label>
 <label>Touch sensitivity <select id="touch"><option value="off" selected>Off (every note the same)</option><option value="position">Finger position (higher on a key = stronger)</option></select></label>
 </section>
 <section class="card"><h3>Sound</h3>
@@ -165,7 +166,7 @@ function makeEngine(sr){
     return v;
   }
   function tickKs(v){
-    v.m+=(v.target-v.m)*glide*1.8; v.f+=(v.m-v.f)*glide*1.8;
+    const gl=v.quick?0.004:glide*1.8; v.m+=(v.target-v.m)*gl; v.f+=(v.m-v.f)*gl;
     const s=v.inst==='veena'?0.5:v.inst==='tanpura'?0.25:v.inst==='sarod'?0.4:v.inst==='santoor'?0.12:0.3;
     let f=v.f;
     if(v.inst!=='tanpura'&&v.age>sr*0.7){
@@ -203,14 +204,40 @@ function makeEngine(sr){
   }
   function sus(f,inst,bright){return {type:'sus',f:f,m:f,target:f,inst:inst,bright:bright,ph:0,vib:0,age:0,env:0,rel:false,lp:0,b1:0,b2:0};}
   function tickSus(v){
-    v.m+=(v.target-v.m)*glide*1.8; v.f+=(v.m-v.f)*glide*1.8; v.age++;
+    const gl=v.quick?0.004:glide*1.8; v.m+=(v.target-v.m)*gl; v.f+=(v.m-v.f)*gl; v.age++;
     v.vib+=5.3/sr;
-    const depth=Math.min(1,v.age/(sr*0.7))*vib*(v.inst==='violin'?0.03:v.inst==='harmonium'?0:0.02);
+    const depth=Math.min(1,v.age/(sr*0.7))*vib*(v.inst==='violin'?0.03:v.inst==='harmonium'?0:v.inst==='sax'?0.028:v.inst==='clarinet'?0.012:0.02);
     const f=v.f*(1+depth*Math.sin(6.2832*v.vib));
     v.ph+=f/sr; v.ph-=Math.floor(v.ph);
     v.env+=((v.rel?0:1)-v.env)*(v.rel?0.0006:0.0012);
     const p=6.2832*v.ph; let y=0;
-    if(v.inst==='bansuri'){
+    if(v.inst==='sax'){
+      // every harmonic, shaped by the horn's own resonances; blown harder, it brightens
+      if(!v.w||(v.age&63)===1){
+        const top=Math.min(28,Math.floor(sr*0.45/f)), body=(x,c,w)=>Math.exp(-Math.pow((x-c)/w,2));
+        v.w=[]; let sum=0;
+        for(let h=1;h<=top;h++){const x=h*f, a=Math.pow(h,-0.85)*(0.45+0.9*body(x,600,380)+0.75*body(x,1500,500)+0.25*body(x,2700,600))/(1+Math.pow(x/(1700+2300*v.env),4));v.w.push(a);sum+=a*a;}
+        const n=0.34/Math.sqrt(sum); for(let h=0;h<v.w.length;h++)v.w[h]*=n;
+      }
+      // a small scoop up into the note, as a player would tongue it
+      v.ph-=f/sr*0.022*Math.exp(-v.age/(sr*0.05)); if(v.ph<0)v.ph+=1;
+      const q=6.2832*v.ph, c=2*Math.cos(q); let s0=0,s1=Math.sin(q);
+      for(let h=0;h<v.w.length;h++){y+=s1*v.w[h];const s2=c*s1-s0;s0=s1;s1=s2;}
+      v.lp+=0.45*((Math.random()*2-1)-v.lp); v.b1+=0.08*(v.lp-v.b1);
+      y=Math.tanh(y*1.6)*0.62+(v.lp-v.b1)*(0.025+0.09*Math.exp(-v.age/(sr*0.06)));
+    }else if(v.inst==='clarinet'){
+      // a closed tube: odd harmonics dominate low down, giving the hollow, woody tone
+      if(!v.w||(v.age&63)===1){
+        const top=Math.min(24,Math.floor(sr*0.45/f));
+        v.w=[]; let sum=0;
+        for(let h=1;h<=top;h++){const x=h*f, odd=h%2, even=x>1500?0.55:0.05, a=(odd?1:even)*Math.pow(h,-0.95)/(1+Math.pow(x/(1500+1800*v.env),4));v.w.push(a);sum+=a*a;}
+        const n=0.33/Math.sqrt(sum); for(let h=0;h<v.w.length;h++)v.w[h]*=n;
+      }
+      const q=6.2832*v.ph, c=2*Math.cos(q); let s0=0,s1=Math.sin(q);
+      for(let h=0;h<v.w.length;h++){y+=s1*v.w[h];const s2=c*s1-s0;s0=s1;s1=s2;}
+      v.lp+=0.3*((Math.random()*2-1)-v.lp);
+      y+=v.lp*(0.012+0.035*Math.exp(-v.age/(sr*0.05)));
+    }else if(v.inst==='bansuri'){
       v.lp+=0.12*((Math.random()*2-1)-v.lp);
       y=Math.sin(p)+0.22*Math.sin(2*p)+0.07*Math.sin(3*p)+v.lp*(0.12+0.2*v.bright);
       y*=0.32;
@@ -296,7 +323,7 @@ function makeEngine(sr){
         nv.vel=nv.velT=m.v??1;
         voices.set(m.id,nv);
         while(voices.size>8)voices.delete(voices.keys().next().value);
-      }else if(m.t==='move'){const v=voices.get(m.id);if(v){v.target=m.f;if(m.v!==undefined&&v.type==='sus')v.velT=m.v;if(v.twin)v.twin.target=m.f*(v.inst==='santoor'?1.0025:1.0016);}}
+      }else if(m.t==='move'){const v=voices.get(m.id);if(v){v.target=m.f;v.quick=m.q;if(m.v!==undefined&&v.type==='sus')v.velT=m.v;if(v.twin)v.twin.target=m.f*(v.inst==='santoor'?1.0025:1.0016);}}
       else if(m.t==='off'){const v=voices.get(m.id);if(v){v.rel=true;if(v.twin)v.twin.rel=true;voices.delete(m.id);voices.set('r'+Math.random(),v);}}
       else if(m.t==='tone')setTone(m);
       else if(m.t==='drone'){
@@ -553,8 +580,8 @@ function glow(){
     g.fillStyle=grad; g.beginPath(); g.arc(t.x,t.y,46,0,7); g.fill();
   }
 }
-function freqAt(x,row){
-  const cols=+$('cols').value, pull=+$('snap').value;
+function freqAt(x,row,snap){
+  const cols=+$('cols').value, pull=snap??+$('snap').value;
   const pos=Math.min(cols-1,Math.max(0,x/W*cols-0.5)), i=Math.min(cols-2,Math.floor(pos)), u=pos-i;
   const t=u+pull*(u*u*(3-2*u)-u);
   const a=semiOf(degOf(row,i)), b=semiOf(degOf(row,i+1));
@@ -580,6 +607,18 @@ cv.addEventListener('pointerdown',e=>{
   touches.set(e.pointerId,{...p,row,off,x0:p.x,note:semi});
   send({t:'on',id:e.pointerId,f,inst:$('inst').value,...strength(b)}); live();
 });
+// a shake is the finger turning back twice in quick succession, within about a key's width
+function shaking(t,now){
+  if(t.ex===undefined){t.ex=t.x;t.dir=0;t.turns=[];}
+  const d=t.x-t.ex;
+  if(!t.dir){if(Math.abs(d)>3){t.dir=Math.sign(d);t.ex=t.x;}}
+  else if(d*t.dir>0)t.ex=t.x;
+  else if(Math.abs(d)>3){t.turns=[...t.turns.slice(-1),{x:t.ex,at:now}];t.dir=-t.dir;t.ex=t.x;}
+  const [a,b]=t.turns;
+  if(!b||now-b.at>220||b.at-a.at>220||Math.abs(b.x-a.x)>W/+$('cols').value*0.9)return null;
+  const mid=(a.x+b.x)/2;
+  return Math.abs(t.x-mid)<W/+$('cols').value?mid:null;
+}
 cv.addEventListener('pointermove',e=>{
   const t=touches.get(e.pointerId); if(!t)return;
   Object.assign(t,at(e));
@@ -588,10 +627,15 @@ cv.addEventListener('pointermove',e=>{
     if(v<cur-0.2||v>cur+1.2){t.row=rows-1-Math.min(rows-1,Math.max(0,Math.floor(v)));t.off=0;}
   }
   const keep=Math.max(0,1-Math.abs(t.x-t.x0)/(W/+$('cols').value*0.5));
-  const f=freqAt(t.x,t.row)*Math.pow(2,t.off*keep);
+  const depth=+$('shake').value, mid=depth?shaking(t,e.timeStamp):null;
+  let f=freqAt(mid??t.x,t.row)*Math.pow(2,t.off*keep);
+  // snapping applies to the note being shaken, never to the shake itself
+  if(mid!==null)f*=freqAt(mid+(t.x-mid)*depth,t.row,0)/freqAt(mid,t.row,0);
+  clearTimeout(t.still);
+  if(mid!==null)t.still=setTimeout(()=>{if(touches.get(e.pointerId)===t)send({t:'move',id:e.pointerId,f:freqAt(t.x,t.row)*Math.pow(2,t.off*keep)});},240);
   t.note=Math.round(12*Math.log2(f/hz(0)));
   const rows=+$('rows').value, b2=Math.min(1,Math.max(0,1-(t.y/(H/rows)-(rows-1-t.row))));
-  send({t:'move',id:e.pointerId,f,...($('touch').value==='off'?{}:{v:strength(b2).v})}); live();
+  send({t:'move',id:e.pointerId,f,q:mid!==null,...($('touch').value==='off'?{}:{v:strength(b2).v})}); live();
 });
 for(const ev of ['pointerup','pointercancel','lostpointercapture'])cv.addEventListener(ev,e=>{
   if(touches.delete(e.pointerId)){send({t:'off',id:e.pointerId});live();}
@@ -685,7 +729,7 @@ function info(){
   $('info').textContent=ctx?`Sound engine: ${mode||'starting'} \u00b7 browser buffer: ${ms(ctx.baseLatency)} \u00b7 output delay: ${ms(ctx.outputLatency)}`:'Sound engine: press Start first';
 }
 $('tonebtn').addEventListener('click',info);
-const KEPT=['inst','raag','sa','layout','rows','cols','snap','touch','anim','warm','glide','sus','vib','symp','room','dvol','dvoice','dfirst','doct','dtempo','tvol','taal'];
+const KEPT=['inst','raag','sa','layout','rows','cols','snap','touch','anim','shake','warm','glide','sus','vib','symp','room','dvol','dvoice','dfirst','doct','dtempo','tvol','taal'];
 const DEFAULTS=Object.fromEntries(KEPT.map(id=>[id,$(id).value]));
 let saved={};
 try{saved=JSON.parse(localStorage.getItem('swara-settings'))||{};}catch(e){}

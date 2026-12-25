@@ -16,10 +16,11 @@ Inside it:
 
 ## What it does
 
-- Instruments: sitar, sarod, santoor, veena (plucked or struck string models); violin, sarangi, bansuri, harmonium, shehnai (sustained voices).
+- Instruments: sitar, sarod, santoor, veena (plucked or struck string models); violin, sarangi, bansuri, harmonium, shehnai, saxophone, clarinet (sustained voices).
 - 29 raags, choice of Sa, octave shift, Sa Re Ga or C D E names.
 - Layouts: rows a fourth apart (default), one octave per line, big swar keys, raag grid.
 - Held notes slide along a row and can move between rows without re-plucking.
+- Gamak: a quick finger shake is detected (two turns close together) and bypasses snap and glide; depth is a setting.
 - Sympathetic strings tuned to the raag and Sa.
 - Continuous tanpura with three tones, first string, octave and tempo.
 - Tabla: Teental, Keherwa, Dadra, Rupak, Jhaptal, Ektal, from recorded strokes, starting at 120 bpm. The right drum tunes to Sa or Pa, whichever is nearer its recorded pitch.
