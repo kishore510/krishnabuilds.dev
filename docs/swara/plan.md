@@ -16,7 +16,8 @@ Lessons, tunes and players' own recordings should share one note player and one 
 
 - [ ] A small tune format: notes counted from Sa, lengths in beats, slides, plus the raag, taal and speed
 - [ ] A player that sounds each note and lights its key, in every layout, with pause, repeat and slower/faster
-- [ ] A **Learn** button with three starter tunes, to prove the feel before adding more
+- [ ] A **Learn** button with three starter tunes: a Sa Re Ga Ma pattern, Twinkle Twinkle and Vaishnava Jana To (the owner's pick)
+- [ ] Vaishnava Jana To: use the traditional melody, not a particular singer's or film's arrangement, and have its notes checked by ear before release
 
 ### Phase 2: Now you try
 
@@ -27,7 +28,7 @@ Lessons, tunes and players' own recordings should share one note player and one 
 ### Phase 3: A small library of famous tunes
 
 - [ ] About ten tunes, easy to hard, in English and Telugu
-- [ ] Candidates: Sa Re Ga Ma practice patterns (sarali varisai), Raghupati Raghava, Vaishnava Jana To, Twinkle Twinkle, Ode to Joy, Jingle Bells, Happy Birthday
+- [ ] Candidates: more Sa Re Ga Ma practice patterns (sarali varisai), Raghupati Raghava, Ode to Joy, Jingle Bells, Happy Birthday
 - [ ] Only traditional or out-of-copyright tunes, each one's status checked before it is added. No film songs without permission
 - [ ] Someone who knows each tune checks the notes by ear
 
