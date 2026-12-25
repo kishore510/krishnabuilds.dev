@@ -53,6 +53,10 @@ body {
   --pt-vermilion: #ff8fab;
 }
 
+[data-app="swara-slide"] {
+  --hue: var(--pt-amber);
+}
+
 [data-app="chalkline"] {
   --hue: var(--pt-teal);
 }

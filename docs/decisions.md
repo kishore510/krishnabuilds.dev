@@ -926,3 +926,11 @@ not in the answer fade) gives the same help without it.
 ## 2026-12-25 — Swara Slide counts plays
 
 The portal gains a small Worker for one thing: `/api/swara/plays`, a count of how often Swara Slide has been started, shown on its start screen and in its settings. It reuses the arcade's KV namespace under its own key (`swara-plays`) rather than creating one. Only the number is stored; the IP address is used for the rate limit and not kept. As in the arcade, two starts at the same instant can lose one.
+
+## 2026-12-25 — Swara Slide is launched
+
+Swara Slide moves from an unlisted test link to a listed app: a card on the home
+page, a write-up at /stories/swara-slide, the English and Telugu guide, sitemap
+entries, and no more `noindex`. It has its own logo (`apps/portal/public/swara/logo.svg`).
+It warns once if the measured audio delay is 90 ms or more, the basic engine is
+in use, or the device reports 2 GB of memory or less.

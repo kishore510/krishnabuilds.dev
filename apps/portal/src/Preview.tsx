@@ -31,6 +31,17 @@ const gone = new Set(["2-3", "3-2", "3-3", "3-4", "3-5", "2-4"]);
 const brickHues: Hue[] = ["saffron", "amber", "teal", "purple"];
 
 const previews: Record<string, () => React.JSX.Element> = {
+  // Strings with one note sliding up between them, a fingertip glowing on it.
+  "Swara Slide": () => (
+    <>
+      <path className="pv-grid" d="M20 44h280M20 136h280M20 90h280" />
+      <path className="pv-hue-stroke pv-march" d="M20 128c54 0 70 0 98-34s50-60 82-48 40 44 100 44" />
+      <circle className="pv-halo pv-pulse" cx="194" cy="45" r="24" />
+      <circle className="pv-hue-fill" cx="194" cy="45" r="11" />
+      <circle className="pv-panel" cx="64" cy="128" r="13" />
+      <circle className="pv-panel" cx="268" cy="90" r="13" />
+    </>
+  ),
   // A diagram being edited: boxes, a database, a queue, one node selected.
   Chalkline: () => (
     <>

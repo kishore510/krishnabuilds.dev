@@ -26,6 +26,7 @@
   // Must match the shared app list in packages/ui (src/apps.ts). Only live
   // and beta apps are linked, same as SiteLinks there.
   const APPS = [
+    { name: 'Swara Slide', url: 'https://krishnabuilds.dev/swara/', status: 'live' },
     { name: 'Arcade', url: 'https://arcade.krishnabuilds.dev', status: 'live' },
     { name: 'Chalkline', url: 'https://chalkline.krishnabuilds.dev', status: 'live' },
     { name: 'Stickyard', url: 'https://stickyard.krishnabuilds.dev', status: 'live' },

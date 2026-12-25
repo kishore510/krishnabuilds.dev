@@ -37,6 +37,14 @@ export function isOpen(app: AppEntry): boolean {
 
 export const apps: AppEntry[] = [
   {
+    name: "Swara Slide",
+    blurb: "Play Indian instruments with your fingers. Swap a few minutes of scrolling for music of your own.",
+    url: "https://krishnabuilds.dev/swara/",
+    group: "create",
+    status: "live",
+    stack: ["HTML", "Web Audio", "Cloudflare"],
+  },
+  {
     name: "Arcade",
     blurb: "Quick browser games to play in a spare minute.",
     url: "https://arcade.krishnabuilds.dev",

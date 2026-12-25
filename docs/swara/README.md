@@ -1,6 +1,6 @@
 # Swara Slide
 
-A touch-playable synthesizer for Indian instrument sounds. Live at <https://krishnabuilds.dev/swara/> (unlisted, `noindex`).
+A touch-playable synthesizer for Indian instrument sounds. Live at <https://krishnabuilds.dev/swara/> (listed on the home page, write-up at /stories/swara-slide).
 
 ## Where the code is
 
