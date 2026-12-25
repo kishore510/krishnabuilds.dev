@@ -49,7 +49,7 @@ export const stories: Story[] = [
         "Sitar, sarod, santoor, veena, violin, sarangi, bansuri, harmonium, shehnai, saxophone and clarinet, with raags to choose from and any Sa you like.",
         "Slide between notes for meend, rock your finger for gamak, and play along with a tanpura and tabla. Record a take and keep it.",
         "A short walkthrough in English and Telugu shows you round the first time. No sign-up and nothing to install.",
-        "For the best sound, use wired headphones or speakers rather than Bluetooth, which adds a delay. Some cheaper devices are slow to respond whatever you use; the app tells you if yours looks like one.",
+        "For the best sound, use wired headphones or speakers rather than Bluetooth, which adds a delay. Some lower-spec devices are slow to respond whatever you use; the app tells you if yours looks like one.",
       ],
       architecture: [
         "One self-contained web page. The instruments and tanpura are generated in the browser with the Web Audio API; the tabla strokes are public-domain (CC0) recordings.",
