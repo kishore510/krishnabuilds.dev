@@ -30,12 +30,12 @@ export function StoryPage({ story }: { story: Story }) {
           <div className="hero__links">
             {app && isOpen(app) && (
               <a className="button button--primary" href={app.url}>
-                Open {story.app}
+                <span aria-hidden="true">▶</span> Open {story.app}
               </a>
             )}
             {story.guide && (
               <a className="button" href={story.guide.url}>
-                {story.guide.label}
+                <span aria-hidden="true">?</span> {story.guide.label}
               </a>
             )}
           </div>
