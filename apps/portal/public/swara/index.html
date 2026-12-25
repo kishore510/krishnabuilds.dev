@@ -728,13 +728,27 @@ $('names').onclick=()=>{const b=$('names');const on=b.getAttribute('aria-pressed
 try{if(localStorage.getItem('swara-abc'))$('names').click();}catch(e){}
 $('drone').onclick=async()=>{const b=$('drone');b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');await start();setup();};
 // full screen, held sideways where the device allows it
-const goFull=()=>document.documentElement.requestFullscreen?.({navigationUI:'hide'})
-  .then(()=>screen.orientation?.lock?.('landscape')).catch(()=>{});
+const goFull=async()=>{
+  try{await document.documentElement.requestFullscreen?.({navigationUI:'hide'});}catch(e){return false;}
+  try{await screen.orientation?.lock?.('landscape');}catch(e){}
+  return true;
+};
+const leaveFull=async()=>{
+  try{screen.orientation?.unlock?.();}catch(e){}
+  if(document.fullscreenElement)try{await document.exitFullscreen();}catch(e){}
+};
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)try{screen.orientation?.unlock?.();}catch(e){}});
 const installed=matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches;
 if(!document.documentElement.requestFullscreen)$('full').hidden=true;
-$('full').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else goFull();};
+// after switching away, a phone can still report full screen when the page no longer fills it
+$('full').onclick=async()=>{
+  const on=!!document.fullscreenElement, filled=innerHeight>=screen.height*0.9;
+  if(on){await leaveFull(); if(filled)return;}
+  if(!await goFull())$('full').textContent='Tap again';
+  else $('full').textContent='Full screen';
+};
 document.addEventListener('visibilitychange',()=>{
-  if(document.hidden){for(const id of touches.keys())send({t:'off',id});touches.clear();draw();}
+  if(document.hidden){for(const id of touches.keys())send({t:'off',id});touches.clear();draw();leaveFull();}
   if(ctx)document.hidden?ctx.suspend():ctx.resume();});
 new ResizeObserver(resize).observe(stage);
 // settings: remember only what has been changed, so improved defaults still reach everyone else
