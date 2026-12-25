@@ -30,6 +30,7 @@ Inside it:
 - First-time walkthrough in English and Telugu (`swara-tour` in localStorage once dismissed; **? Help** reopens it).
 - Picture guide at `/swara/guide/` (`apps/portal/public/swara/guide/`). Retake its screenshots when the top bar changes.
 - Touch sensitivity (off by default), recording, full screen, remembered settings.
+- **Learn** plays a tune with the keys lighting up and a dashed ring on the next one: whole or one line, 30% to 150% speed, repeat. Three tunes, in the `tunes` script in the page; to add one, record it, use **Copy notes** and follow the comment there.
 - Share a take through the phone's own share sheet, where the browser can share files; saving the file always works.
 - **Copy notes** on a take copies what was played as text: each note's time, length, strength and path in semitones from Sa, so slides and gamak are kept. The format is described above `finger()` in the page.
 - The screen stays on while the tanpura, tabla or a recording is running.
@@ -54,7 +55,7 @@ taken from the Sonic Pi sample library (see its `etc/samples/README.md`), embedd
 ## Checking a change
 
 ```sh
-node docs/swara/check.mjs   # every instrument is in tune and makes sound
+node docs/swara/check.mjs   # every instrument is in tune and makes sound; every tune fits its raag
 ```
 
 Then try it on a phone: levels and tone can only be judged by ear.

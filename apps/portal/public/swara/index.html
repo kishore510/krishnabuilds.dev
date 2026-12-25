@@ -30,7 +30,7 @@ body{background:var(--bg);color:var(--ink);font:14px system-ui,sans-serif;displa
 <body>
 <style>
 header{display:flex;flex-wrap:wrap;gap:4px;padding:4px 6px;align-items:center;font-size:12px}
-header select,header button{padding:4px 6px}
+header select,header button{padding:4px 6px}#raag{max-width:112px}#learn{border-color:var(--brass)}
 .oct{display:flex;align-items:center;gap:4px}.oct output{min-width:3.6em;text-align:center}
 h1{font:600 15px Georgia,serif;color:var(--brass);margin-right:6px}@media (max-width:980px){h1{display:none}}
 select,button{background:var(--panel);color:var(--ink);border:1px solid #6b4a2b;border-radius:8px;padding:7px 9px;font:inherit}
@@ -46,6 +46,7 @@ button[aria-pressed=true]{background:var(--brass);color:#241508}
 <button id="rec" aria-pressed="false">&#9679; Rec</button>
 <button id="drone" aria-pressed="false">Tanpura</button>
 <button id="tabla" aria-pressed="false">Tabla</button>
+<button id="learn" aria-pressed="false">Learn</button>
 <button id="full">Full screen</button>
 <button id="help" aria-label="Help: how to play">? Help</button>
 <button id="tonebtn" aria-pressed="false">Settings</button>
@@ -70,6 +71,8 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 @media (max-width:700px){#taalbar{flex-wrap:wrap}#bols{flex-basis:100%}}
 @media (max-width:480px){#bols{display:grid;grid-template-columns:repeat(8,1fr)}}</style>
 <div id="taalbar" hidden><select id="taal" aria-label="Taal"></select><button id="slower" aria-label="Slower">&minus;</button><output id="bpm"></output><button id="faster" aria-label="Faster">+</button><div id="bols"></div></div>
+<div id="learnbar" hidden><select id="ltune" aria-label="Tune"></select><select id="tline" aria-label="Part of the tune"></select><button id="lplay">&#9654; Play</button><button id="lslow" aria-label="Slower">&minus;</button><output id="lspeed"></output><button id="lfast" aria-label="Faster">+</button><button id="lloop" aria-pressed="false">Repeat</button></div>
+<div id="swars" hidden></div>
 <main id="stage"><div id="turn">Turn your phone sideways to play</div><div id="take" class="pop" hidden><div class="top"><b>Your take</b><button id="shut" aria-label="Close">&times;</button></div><audio id="player" controls></audio><button id="share" hidden>Share</button> <button id="save" hidden>Save file</button> <button id="copy" hidden>Copy notes</button> <button id="close">Close</button><p id="msg"></p></div><div id="tone" hidden><div class="bar"><h2>Settings</h2><button id="reset">Reset to defaults</button><button id="done">Done</button></div><p id="info" style="margin:0 12px 6px;opacity:.75;font-size:13px"></p><div class="cards">
 <section class="card"><h3>Keyboard</h3>
 <label>Layout <select id="layout"><option value="fourths">Rows a fourth apart (all 12)</option><option value="octave">One octave per line (all 12)</option><option value="keys">Big swar, small komal/tivra between</option><option value="grid">Raag grid</option></select></label>
@@ -416,7 +419,8 @@ $('raag').value='Yaman';
 KEYS.forEach((k,i)=>$('sa').add(new Option('Sa = '+k,i)));
 $('sa').value=1;
 let ctx=null, send=()=>{}, W=0, H=0;
-const touches=new Map();
+const touches=new Map();   // fingers, and the notes a tune in Learn is playing
+let learning=false, upNext=null;
 const saFreq=()=>130.81*Math.pow(2,+$('sa').value/12);
 const scale=()=>[...RAAGS[$('raag').value],12];
 
@@ -536,7 +540,7 @@ function noteName(semi){
 }
 function key(x,y,r,semi){
   const p=((semi%12)+12)%12, inRaag=RAAGS[$('raag').value].includes(p), abc=$('names').getAttribute('aria-pressed')==='true';
-  let lit=0; for(const t of touches.values()){if(t.note===semi)lit=2;else if(!lit&&(((t.note%12)+12)%12)===p)lit=1;}
+  let lit=0; for(const t of touches.values()){if(t.learn){if(Math.hypot(t.x-x,t.y-y)<r)lit=2;}else if(t.note===semi)lit=2;else if(!lit&&(((t.note%12)+12)%12)===p)lit=1;}
   g.globalAlpha=inRaag||lit?1:0.38;
   g.beginPath(); g.arc(x,y,r,0,7);
   g.fillStyle=lit===2?'#f0bd55':lit===1?'#8a6426':p===0?'#5a3a16':'#2c1d17'; g.fill();
@@ -574,6 +578,7 @@ function draw(){
       const semi=semiOf(degOf(row,c)), p=((semi%12)+12)%12, sa=p===0, x=c*cw, rad=Math.min(cw,rh)*0.34;
       g.fillStyle=sa?'#5a3a16':p===7?'#43291f':'#2c1d17'; g.fillRect(x+1,y+1,cw-2,rh-2);
       for(const t of touches.values()){
+        if(t.learn){if(Math.abs(t.x-x-cw/2)<cw/2&&Math.abs(t.y-mid)<rh/2){g.fillStyle='rgba(255,205,100,.55)';g.fillRect(x+1,y+1,cw-2,rh-2);}continue;}
         if(((t.note%12)+12)%12===p){g.fillStyle=t.note===semi?'rgba(255,205,100,.55)':'rgba(255,205,100,.28)';g.fillRect(x+1,y+1,cw-2,rh-2);break;}
       }
       g.strokeStyle=sa?'#f0bd55':'#6b4a2b'; g.lineWidth=sa?2:1; g.strokeRect(x+1.5,y+1.5,cw-3,rh-3);
@@ -600,9 +605,10 @@ function draw(){
   glow();
 }
 function glow(){
+  if(upNext){g.strokeStyle='#fff';g.lineWidth=2.5;g.setLineDash([5,5]);g.beginPath();g.arc(upNext.x,upNext.y,Math.min(W/+$('cols').value*0.5,H/+$('rows').value*0.4),0,7);g.stroke();g.setLineDash([]);}
   for(const t of touches.values()){
     const grad=g.createRadialGradient(t.x,t.y,4,t.x,t.y,46);
-    grad.addColorStop(0,'rgba(255,224,150,.85)'); grad.addColorStop(1,'rgba(255,224,150,0)');
+    grad.addColorStop(0,`rgba(255,224,150,${t.learn?0.35:0.85})`); grad.addColorStop(1,'rgba(255,224,150,0)');
     g.fillStyle=grad; g.beginPath(); g.arc(t.x,t.y,46,0,7); g.fill();
   }
 }
@@ -724,9 +730,9 @@ $('sa').addEventListener('change',()=>{if(tablaOn)playTabla();});
 $('start').onclick=()=>{if(matchMedia('(pointer: coarse)').matches&&!installed)goFull();start();};
 $('tonebtn').onclick=()=>{const p=$('tone');p.hidden=!p.hidden;$('tonebtn').setAttribute('aria-pressed',!p.hidden);};
 
-// keep the screen on while the tanpura, tabla or a recording is running
+// keep the screen on while a tune, the tanpura, tabla or a recording is running
 let lock=null, asking=false;
-const wanted=()=>!document.hidden&&(tablaOn||!!recorder||$('drone').getAttribute('aria-pressed')==='true');
+const wanted=()=>!document.hidden&&(learning||tablaOn||!!recorder||$('drone').getAttribute('aria-pressed')==='true');
 async function awake(){
   if(asking||!navigator.wakeLock)return;
   if(!wanted()){lock?.release().catch(()=>{});lock=null;return;}
@@ -836,6 +842,126 @@ for(const ev of ['input','change'])document.addEventListener(ev,e=>{
 $('reset').onclick=()=>{try{localStorage.removeItem('swara-settings');}catch(e){}location.reload();};
 restore(); tune(); plays('GET');
 </script>
+<style>#learnbar{display:flex;gap:6px;align-items:center;padding:0 6px 4px;font-size:12px}#learnbar[hidden]{display:none}#learnbar select,#learnbar button{padding:3px 8px;min-height:30px}#tline{max-width:190px}#lspeed{min-width:3.2em;text-align:center}
+#swars{display:flex;gap:2px;padding:0 6px 4px}#swars[hidden]{display:none}#swars span{flex:1;min-width:0;text-align:center;padding:3px 0;border-radius:4px;background:var(--panel);color:var(--dim);font-size:11px;white-space:nowrap;overflow:hidden}#swars span.komal{text-decoration:underline}#swars span.on{background:var(--brass);color:#241508}
+@media (max-width:600px){#learnbar{flex-wrap:wrap}#swars{display:grid;grid-template-columns:repeat(10,1fr)}}</style>
+<script id="tunes">
+// Tunes for the Learn button. Notes are [starts at (ms), length (ms), note, strength]. The note is in semitones,
+// 12 being the Sa in the middle of the keyboard, or a list of [ms into the note, semitones] steps for a slide.
+// Each line is [title, how many notes]. Traditional or out-of-copyright tunes only.
+const TUNES=(()=>{
+  // evenly timed tunes are written as [note, beats]
+  const even=(ms,lines)=>{let at=0;return {lines:lines.map(([t,n])=>[t,n.length]),notes:lines.flatMap(([,n])=>n.map(([s,b])=>{const note=[at,Math.round(ms*b*0.88),s,1];at+=ms*b;return note;}))};};
+  const run=s=>s.map((n,i)=>[n,i===s.length-1?2:1]);
+  const tw=[12,12,19,19,21,21,19], kle=[17,17,16,16,14,14,12], up=[19,19,17,17,16,16,14];
+  return [
+    {name:'Sa Re Ga Ma practice',raag:'Bilawal',...even(520,[
+      ['Going up',run([12,14,16,17,19,21,23,24])],
+      ['Coming down',run([24,23,21,19,17,16,14,12])],
+      ['Threes, going up',run([12,14,16,14,16,17,16,17,19,17,19,21,19,21,23,21,23,24])],
+      ['Threes, coming down',run([24,23,21,23,21,19,21,19,17,19,17,16,17,16,14,16,14,12])]])},
+    {name:'Twinkle Twinkle',raag:'Bilawal',...even(520,[
+      ['Twinkle, twinkle, little star',run(tw)],['How I wonder what you are',run(kle)],
+      ['Up above the world so high',run(up)],['Like a diamond in the sky',run(up)],
+      ['Twinkle, twinkle, little star',run(tw)],['How I wonder what you are',run(kle)]])},
+    // played on Swara Slide by the site's owner, with the timing and strength kept as played
+    {name:'Vaishnava Jana To',raag:'Khamaj',
+      lines:[['Vaishnava jana to',16],['Peeda parayi jaane re',16],['Para dukhe upakara kare',16],['Para dukhe, a second time',18],['Mana abhimana na aane re',16]],
+      notes:[[1660,214,12,.72],[2439,190,16,.99],[2814,157,16,.83],[3219,264,16,.72],[3640,193,16,.72],[4228,122,17,.85],[4507,93,16,.76],[4834,546,14,.95],[6013,176,16,.68],[6313,117,17,.63],[6689,166,19,.71],[7058,197,19,.65],[7750,106,19,.84],[8095,165,21,.65],[8792,151,17,.87],[9233,441,16,.76],
+      [10106,109,16,.69],[10382,96,17,.64],[10792,124,19,.66],[11170,124,19,.73],[11588,111,19,.59],[11911,138,21,.82],[12253,113,19,.8],[12604,120,21,.64],[13009,636,24,.57],[14044,206,22,.55],[14598,82,21,.76],[14897,90,19,.76],[15244,474,17,.69],[16045,126,16,1.09],[16483,360,14,.48],[17105,655,12,.77],
+      [18495,144,16,.88],[18792,143,17,.7],[19855,290,21,.74],[20476,589,21,.49],[21326,148,21,.69],[21696,620,21,.56],[22606,185,21,.72],[22902,139,22,.74],[23244,160,21,.67],[23556,160,22,.62],[23916,159,21,.63],[24356,291,22,.68],[24877,70,21,.55],[25150,80,19,.54],[25511,103,17,.82],[25900,490,16,.72],
+      [26745,131,16,.63],[27038,110,17,.72],[27364,213,19,.7],[27940,201,24,.73],[28428,144,22,.55],[28941,215,21,.58],[29339,221,21,.67],[29718,543,21,.72],[30511,166,21,.66],[30793,139,22,.68],[31122,193,21,.63],[31434,132,22,.68],[31820,108,21,.6],[32087,116,22,.63],[32535,76,21,.57],[32829,71,19,.75],[33211,50,17,.74],[33609,394,16,.85],
+      [34472,149,16,.83],[34748,106,17,.76],[35152,119,19,.69],[35501,166,19,.71],[35961,107,19,.79],[36231,112,21,.98],[36536,110,19,.73],[36829,105,21,.62],[37216,689,24,.65],[38316,231,22,.78],[38829,106,21,.49],[39126,100,19,.57],[39467,464,17,.82],[40211,143,16,1.11],[40700,73,14,.8],[41062,841,12,.74]]}];
+})();
+</script>
+<script>
+(()=>{
+// Learn: plays a tune by itself, lighting the key to press and ringing the one that comes next
+let now=TUNES[0], line=-1, at=0, clock=0, next=0, speed=1, prev=null, shownLine=-1;
+const on=new Map(), first=l=>now.lines.slice(0,l).reduce((n,x)=>n+x[1],0);
+const range=()=>line<0?[0,now.notes.length]:[first(line),first(line)+now.lines[line][1]];
+const startOf=n=>Array.isArray(n[2])?n[2][0][1]:n[2];
+// every key that sounds this note; the one nearest the last key is used, so the hand moves least
+function place(semi){
+  const rows=+$('rows').value, cols=+$('cols').value, want=Math.round(semi), all=[];
+  for(let row=0;row<rows;row++){
+    const y=(rows-1-row+(keys()||inLine()?0.6:0.5))*H/rows;
+    for(let c=0;c<cols;c++)if(semiOf(degOf(row,c))===want)all.push({x:(c+0.5)*W/cols,y,row});
+    if(keys())for(const d of dots(row))if(d.semi===want)all.push({x:d.x,y:d.y,row});
+  }
+  const p=prev||{x:W/2,y:H/2}, far=a=>Math.hypot(a.x-p.x,a.y-p.y);
+  return all.sort((a,b)=>far(a)-far(b))[0];
+}
+const inLine=()=>$('layout').value==='fourths'||$('layout').value==='octave';
+function chips(l){
+  shownLine=l; const a=first(l);
+  $('swars').replaceChildren(...now.notes.slice(a,a+now.lines[l][1]).map(n=>{
+    const s=document.createElement('span'), semi=startOf(n); s.textContent=noteName(semi);
+    if($('names').getAttribute('aria-pressed')!=='true'&&KOMAL.includes(semi%12))s.className='komal';
+    return s;}));
+}
+function light(i){
+  let l=0; while(i>=first(l+1))l++;
+  if(l!==shownLine)chips(l);
+  [...$('swars').children].forEach((c,k)=>c.classList.toggle('on',k===i-first(l)));
+}
+function hush(){for(const i of on.keys()){send({t:'off',id:'learn'+i});touches.delete('learn'+i);}on.clear();}
+function begin(i){
+  const n=now.notes[i], semi=startOf(n), p=place(semi);
+  send({t:'on',id:'learn'+i,f:hz(semi),inst:$('inst').value,b:Math.min(1,Math.max(0,(n[3]-0.3)/1.4)),v:n[3]});
+  on.set(i,{step:0,off:false});
+  if(p){touches.set('learn'+i,{...p,x0:p.x,note:semi,learn:true});prev=p;}
+  light(i);
+}
+function tick(){
+  if(!learning)return;
+  const t=ctx.currentTime, [a,b]=range(); at+=(t-clock)*1000*speed; clock=t;
+  while(next<b&&now.notes[next][0]<=at)begin(next++);
+  for(const [i,s] of on){
+    const [from,len,path]=now.notes[i], into=at-from;
+    if(Array.isArray(path))while(!s.off&&path[s.step+1]&&path[s.step+1][0]<=into){
+      const semi=path[++s.step][1], spot=touches.get('learn'+i); send({t:'move',id:'learn'+i,f:hz(semi)});
+      if(spot){if(inLine())spot.x=Math.min(W,Math.max(0,spot.x0+(semi-path[0][1])*W/+$('cols').value));else Object.assign(spot,place(semi));spot.note=Math.round(semi);prev=spot;}
+    }
+    if(!s.off&&into>=len){s.off=true;send({t:'off',id:'learn'+i});}
+    // short notes stay lit long enough to see, until the next one starts
+    if(s.off&&(into>=Math.max(len,450*speed)||next>i+1)){touches.delete('learn'+i);on.delete(i);}
+  }
+  const n=now.notes[next];
+  upNext=next<b&&n?place(startOf(n)):null;
+  if(next>=b&&!on.size){
+    if($('lloop').getAttribute('aria-pressed')==='true'){rewind();at-=500*speed;}
+    else{stop();rewind();return;}
+  }
+  draw(); requestAnimationFrame(tick);
+}
+function rewind(){next=range()[0];at=now.notes[next][0]-300*speed;prev=null;light(next);}
+function stop(){hush();learning=false;upNext=null;$('lplay').textContent='\u25b6 Play';draw();awake();}
+async function play(){
+  await start(); if(learning||!$('tour').hidden||$('learnbar').hidden)return;
+  learning=true; clock=ctx.currentTime; $('lplay').textContent='\u275a\u275a Pause'; awake(); requestAnimationFrame(tick);
+}
+function choose(){
+  stop(); now=TUNES[+$('ltune').value]; line=-1; shownLine=-1;
+  $('tline').replaceChildren(new Option('Whole tune',-1),...now.lines.map((l,i)=>new Option(`${i+1}. ${l[0]}`,i)));
+  $('raag').value=now.raag; tune(); rewind();
+}
+TUNES.forEach((t,i)=>$('ltune').add(new Option(t.name,i)));
+$('ltune').onchange=choose;
+$('tline').onchange=()=>{const was=learning;stop();line=+$('tline').value;rewind();if(was)play();};
+$('lplay').onclick=()=>learning?stop():play();
+$('lloop').onclick=()=>$('lloop').setAttribute('aria-pressed',$('lloop').getAttribute('aria-pressed')!=='true');
+const pace=d=>{speed=Math.min(1.5,Math.max(0.3,Math.round((speed+d)*10)/10));$('lspeed').value=Math.round(speed*100)+'%';};
+$('lslow').onclick=()=>pace(-0.1); $('lfast').onclick=()=>pace(0.1); pace(0);
+$('learn').onclick=()=>{
+  const open=$('learnbar').hidden; $('learnbar').hidden=$('swars').hidden=!open; $('learn').setAttribute('aria-pressed',open);
+  if(open){$('tone').hidden=true;$('tonebtn').setAttribute('aria-pressed',false);choose();}else stop();
+};
+$('names').addEventListener('click',()=>{if(!$('learnbar').hidden){shownLine=-1;light(Math.max(range()[0],next-(on.size?1:0)));}});
+$('help').addEventListener('click',()=>{if(learning)stop();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&learning)stop();});
+})();
+</script>
 <style>#tour{position:fixed;inset:0;z-index:20;touch-action:none}#tour[hidden]{display:none}
 #spot{position:absolute;border:2px solid #f0bd55;border-radius:10px;box-shadow:0 0 0 200vmax rgba(10,6,4,.72);pointer-events:none}
 #tcard{position:absolute;left:50%;transform:translateX(-50%);width:min(440px,calc(100% - 16px));max-height:calc(100% - 16px);overflow:auto;touch-action:pan-y;box-sizing:border-box;background:var(--panel);border:1px solid var(--brass);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.5}
@@ -862,6 +988,8 @@ const STEPS=[
   'స్థాయి మార్చండి','బాణం గుర్తులతో మొత్తం కీబోర్డును ఒక స్థాయి (octave) పైకి లేదా కిందికి మార్చవచ్చు.'],
  [['#drone','#tabla'],'Tanpura and tabla','Tap Tanpura for a drone that keeps you in tune. Tap Tabla for a rhythm, then pick the taal and speed.',
   'తంబురా, తబలా','శృతి నిలవడానికి Tanpura నొక్కండి. లయ కోసం Tabla నొక్కి, తాళం మరియు వేగం ఎంచుకోండి.'],
+ [['#learn'],'Learn a tune','Tap Learn, choose a tune and tap Play. The keys light up as it plays, and a dashed ring shows the next one. Slow it down, or repeat one line until you have it.',
+  'ఒక పాట నేర్చుకోండి','Learn నొక్కి, పాట ఎంచుకుని Play నొక్కండి. పాట వినిపిస్తుంటే కీలు వెలుగుతాయి, తర్వాతి స్వరం చుట్టూ చుక్కల వలయం కనిపిస్తుంది. వేగం తగ్గించవచ్చు, ఒకే వరుసను మళ్ళీ మళ్ళీ వినవచ్చు.'],
  [['#rec','#full'],'Record and full screen','Tap Rec, play, then tap Stop to hear your take. Full screen gives you more room.',
   'రికార్డ్, పూర్తి స్క్రీన్','Rec నొక్కి వాయించి, Stop నొక్కితే మీ వాదన వినవచ్చు. ఎక్కువ చోటు కోసం Full screen నొక్కండి.'],
  [['#help','#tonebtn'],'Help, and Settings if you want','Help shows this again. Everything is ready to play, so you can leave Settings for later. Use wired headphones or speakers, not Bluetooth.',
