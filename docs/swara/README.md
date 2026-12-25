@@ -24,6 +24,7 @@ Inside it:
 - Sympathetic strings tuned to the raag and Sa.
 - Continuous tanpura with three tones, first string, octave and tempo.
 - Tabla: Teental, Keherwa, Dadra, Rupak, Jhaptal, Ektal, from recorded strokes, starting at 120 bpm. The right drum tunes to Sa or Pa, whichever is nearer its recorded pitch.
+- A play counter: each Start adds one, kept in the arcade's KV namespace (key `swara-plays`) by the portal Worker.
 - Touch sensitivity (off by default), recording, full screen, remembered settings.
 - Settings shows the sound engine and the delay the device reports; key animation can be turned off.
 
