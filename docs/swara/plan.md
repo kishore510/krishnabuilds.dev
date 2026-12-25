@@ -14,10 +14,11 @@ Lessons, tunes and players' own recordings should share one note player and one 
 
 ### Phase 1: Play a tune with the keys lighting up
 
-- [ ] A small tune format: notes counted from Sa, lengths in beats, slides, plus the raag, taal and speed
-- [ ] A player that sounds each note and lights its key, in every layout, with pause, repeat and slower/faster
-- [ ] A **Learn** button with three starter tunes: a Sa Re Ga Ma pattern, Twinkle Twinkle and Vaishnava Jana To (the owner's pick)
-- [ ] Vaishnava Jana To: use the traditional melody, not a particular singer's or film's arrangement, and have its notes checked by ear before release
+- [x] A small tune format: when each note starts, its length, pitch from Sa, strength and slides, plus the raag. Times are in ms, not beats, so a tune keeps the feel of the person who played it
+- [x] A player that sounds each note and lights its key, in every layout, with pause, repeat and slower/faster
+- [x] A **Learn** button with three starter tunes: a Sa Re Ga Ma pattern, Twinkle Twinkle and Vaishnava Jana To (the owner's pick)
+- [x] Vaishnava Jana To, from the owner's own playing on Swara Slide (sent with Copy notes)
+- [ ] The owner confirms by ear that the tune and its line names are right
 
 ### Phase 2: Now you try
 

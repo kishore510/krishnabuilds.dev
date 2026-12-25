@@ -38,4 +38,18 @@ for (const inst of names) {
     console.log(`${ok ? 'ok  ' : 'FAIL'} ${inst.padEnd(10)} ${f} Hz  ${off.toFixed(1)} cents  level ${rms.toFixed(3)}`);
   }
 }
+
+// Learn tunes: line lengths add up, notes run in order, sit in the raag and fit the default keyboard
+const cut = (from, to) => html.split(from)[1].split(to)[0];
+const RAAGS = new Function(`return {${cut('const RAAGS={', '};')}}`)();
+const TUNES = new Function(`${cut('<script id="tunes">', '</script>')}; return TUNES`)();
+for (const { name, raag, lines, notes } of TUNES) {
+  const pitches = notes.flatMap(([, , n]) => (Array.isArray(n) ? [n[0][1], n.at(-1)[1]] : [n]));
+  const ok =
+    lines.reduce((sum, [, count]) => sum + count, 0) === notes.length &&
+    notes.every(([at, len], i) => len > 0 && (i === 0 || at > notes[i - 1][0])) &&
+    pitches.every((n) => n >= 0 && n <= 32 && RAAGS[raag]?.includes(n % 12));
+  failed ||= !ok;
+  console.log(`${ok ? 'ok  ' : 'FAIL'} tune: ${name}`);
+}
 process.exit(failed ? 1 : 0);
