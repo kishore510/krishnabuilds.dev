@@ -31,6 +31,7 @@ Inside it:
 - Picture guide at `/swara/guide/` (`apps/portal/public/swara/guide/`). Retake its screenshots when the top bar changes.
 - Touch sensitivity (off by default), recording, full screen, remembered settings.
 - Share a take through the phone's own share sheet, where the browser can share files; saving the file always works.
+- **Copy notes** on a take copies what was played as text: each note's time, length, strength and path in semitones from Sa, so slides and gamak are kept. The format is described above `finger()` in the page.
 - The screen stays on while the tanpura, tabla or a recording is running.
 - Settings shows the sound engine and the delay the device reports; key animation can be turned off.
 

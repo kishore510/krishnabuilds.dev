@@ -66,11 +66,11 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 <style>#taalbar{display:flex;gap:6px;align-items:center;padding:0 6px 4px;font-size:12px;overflow:hidden}#taalbar[hidden]{display:none}#taalbar select,#taalbar button{padding:3px 8px}#bpm{min-width:4.6em;text-align:center}
 #bols{display:flex;flex:1;gap:2px;min-width:0}#bols span{flex:1;text-align:center;padding:3px 0;border-radius:4px;background:var(--panel);color:var(--dim);white-space:nowrap;overflow:hidden;font-size:11px}#bols span.clap{border-left:2px solid var(--brass)}#bols span.on{background:var(--brass);color:#241508}</style>
 <style>#take{left:0;right:0;margin:0 auto;width:min(340px,calc(100% - 16px));z-index:3}#take .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}#take .top b{font:600 16px Georgia,serif;color:var(--brass)}
-#shut{font-size:24px;line-height:1;min-width:44px;min-height:40px}#take #share,#take #save,#take #close{min-height:40px;min-width:90px}#take audio{width:100%}
+#shut{font-size:24px;line-height:1;min-width:44px;min-height:40px}#take #share,#take #save,#take #copy,#take #close{min-height:40px;min-width:90px;margin-bottom:4px}#take audio{width:100%}
 @media (max-width:700px){#taalbar{flex-wrap:wrap}#bols{flex-basis:100%}}
 @media (max-width:480px){#bols{display:grid;grid-template-columns:repeat(8,1fr)}}</style>
 <div id="taalbar" hidden><select id="taal" aria-label="Taal"></select><button id="slower" aria-label="Slower">&minus;</button><output id="bpm"></output><button id="faster" aria-label="Faster">+</button><div id="bols"></div></div>
-<main id="stage"><div id="turn">Turn your phone sideways to play</div><div id="take" class="pop" hidden><div class="top"><b>Your take</b><button id="shut" aria-label="Close">&times;</button></div><audio id="player" controls></audio><button id="share" hidden>Share</button> <button id="save" hidden>Save file</button> <button id="close">Close</button><p id="msg"></p></div><div id="tone" hidden><div class="bar"><h2>Settings</h2><button id="reset">Reset to defaults</button><button id="done">Done</button></div><p id="info" style="margin:0 12px 6px;opacity:.75;font-size:13px"></p><div class="cards">
+<main id="stage"><div id="turn">Turn your phone sideways to play</div><div id="take" class="pop" hidden><div class="top"><b>Your take</b><button id="shut" aria-label="Close">&times;</button></div><audio id="player" controls></audio><button id="share" hidden>Share</button> <button id="save" hidden>Save file</button> <button id="copy" hidden>Copy notes</button> <button id="close">Close</button><p id="msg"></p></div><div id="tone" hidden><div class="bar"><h2>Settings</h2><button id="reset">Reset to defaults</button><button id="done">Done</button></div><p id="info" style="margin:0 12px 6px;opacity:.75;font-size:13px"></p><div class="cards">
 <section class="card"><h3>Keyboard</h3>
 <label>Layout <select id="layout"><option value="fourths">Rows a fourth apart (all 12)</option><option value="octave">One octave per line (all 12)</option><option value="keys">Big swar, small komal/tivra between</option><option value="grid">Raag grid</option></select></label>
 <label>Strings <select id="rows" aria-label="Strings"></select></label>
@@ -613,6 +613,28 @@ function freqAt(x,row,snap){
   const a=semiOf(degOf(row,i)), b=semiOf(degOf(row,i+1));
   return hz(a+(b-a)*t);
 }
+// While recording, the notes are written down as well as the sound. Each is
+// {at, len, v, path}: times in ms, v is strength, and path is [ms into the note, semitones from Sa]
+// steps, so slides and gamak are kept. Sa in the middle octave (Oct +1) is 0.
+let score=null;
+const round=(x,n)=>+x.toFixed(n);
+function finger(m){
+  send(m); if(!score)return;
+  const now=performance.now()-score.t0;
+  if(m.t==='on'){const n={at:Math.round(now),len:0,v:round(m.v,2),path:[[0,round(12*Math.log2(m.f/saFreq()),2)]]};score.notes.push(n);score.held.set(m.id,n);return;}
+  const n=score.held.get(m.id); if(!n)return;
+  if(m.t==='off'){n.len=Math.round(now)-n.at;score.held.delete(m.id);return;}
+  const semi=round(12*Math.log2(m.f/saFreq()),2);
+  if(Math.abs(semi-n.path.at(-1)[1])>=0.05)n.path.push([Math.round(now)-n.at,semi]);
+}
+function startScore(){
+  score={t0:performance.now(),held:new Map(),notes:[],about:{app:'swara-slide',version:1,raag:$('raag').value,sa:KEYS[+$('sa').value],inst:$('inst').value,glide:+$('glide').value,...(tablaOn?{taal:$('taal').value,bpm}:{})}};
+}
+function endScore(){
+  const {t0,held,notes,about}=score; score=null;
+  for(const n of held.values())n.len=Math.round(performance.now()-t0)-n.at;
+  return notes.length?JSON.stringify({...about,notes}):'';
+}
 // how hard a note sounds, from where the finger is on the key (0 bottom, 1 top)
 const strength=b=>$('touch').value==='off'?{b:0.5,v:1}:{b,v:0.3+1.4*b};
 // redraw while playing only if animation is wanted
@@ -631,7 +653,7 @@ cv.addEventListener('pointerdown',e=>{
   const semi=dot?dot.semi:semiOf(degOf(row,col));
   const f=hz(semi), off=Math.log2(f/freqAt(p.x,row));
   touches.set(e.pointerId,{...p,row,off,x0:p.x,note:semi});
-  send({t:'on',id:e.pointerId,f,inst:$('inst').value,...strength(b)}); live();
+  finger({t:'on',id:e.pointerId,f,inst:$('inst').value,...strength(b)}); live();
 });
 // a shake is the finger turning back twice in quick succession, within about a key's width
 function shaking(t,now){
@@ -658,13 +680,13 @@ cv.addEventListener('pointermove',e=>{
   // snapping applies to the note being shaken, never to the shake itself
   if(mid!==null)f*=freqAt(mid+(t.x-mid)*depth,t.row,0)/freqAt(mid,t.row,0);
   clearTimeout(t.still);
-  if(mid!==null)t.still=setTimeout(()=>{if(touches.get(e.pointerId)===t)send({t:'move',id:e.pointerId,f:freqAt(t.x,t.row)*Math.pow(2,t.off*keep)});},240);
+  if(mid!==null)t.still=setTimeout(()=>{if(touches.get(e.pointerId)===t)finger({t:'move',id:e.pointerId,f:freqAt(t.x,t.row)*Math.pow(2,t.off*keep)});},240);
   t.note=Math.round(12*Math.log2(f/hz(0)));
   const rows=+$('rows').value, b2=Math.min(1,Math.max(0,1-(t.y/(H/rows)-(rows-1-t.row))));
-  send({t:'move',id:e.pointerId,f,q:mid!==null,...($('touch').value==='off'?{}:{v:strength(b2).v})}); live();
+  finger({t:'move',id:e.pointerId,f,q:mid!==null,...($('touch').value==='off'?{}:{v:strength(b2).v})}); live();
 });
 for(const ev of ['pointerup','pointercancel','lostpointercapture'])cv.addEventListener(ev,e=>{
-  if(touches.delete(e.pointerId)){send({t:'off',id:e.pointerId});live();}
+  if(touches.delete(e.pointerId)){finger({t:'off',id:e.pointerId});live();}
 });
 // bols per beat (spaces split a beat); | marks where each section starts
 const TAALS={
@@ -720,18 +742,18 @@ downloads={save:async({filename})=>{const a=document.createElement('a');a.href=u
 $('rec').onclick=async()=>{
   if(recorder){recorder.stop();return;}
   await start();
-  if(!tap||!window.MediaRecorder){$('take').hidden=false;$('player').hidden=$('share').hidden=$('save').hidden=true;$('msg').textContent='Recording is not supported in this browser.';return;}
+  if(!tap||!window.MediaRecorder){$('take').hidden=false;$('player').hidden=$('share').hidden=$('save').hidden=$('copy').hidden=true;$('msg').textContent='Recording is not supported in this browser.';return;}
   const type=['audio/mp4;codecs=mp4a.40.2','audio/webm;codecs=opus','audio/webm'].find(t=>MediaRecorder.isTypeSupported(t));
   const chunks=[], r=new MediaRecorder(tap.stream,{mimeType:type,audioBitsPerSecond:160000});
   r.ondataavailable=e=>chunks.push(e.data);
   r.onstop=()=>{
     recorder=null; awake(); $('rec').setAttribute('aria-pressed','false'); $('rec').innerHTML='&#9679; Rec';
-    take={blob:new Blob(chunks,{type:r.mimeType}),ext:r.mimeType.includes('mp4')?'m4a':'webm'};
+    take={notes:endScore(),blob:new Blob(chunks,{type:r.mimeType}),ext:r.mimeType.includes('mp4')?'m4a':'webm'};
     URL.revokeObjectURL(url); url=URL.createObjectURL(take.blob); $('player').src=url;
-    $('take').hidden=false; $('save').hidden=!downloads; $('share').hidden=!canShare();
+    $('take').hidden=false; $('save').hidden=!downloads; $('share').hidden=!canShare(); $('copy').hidden=!take.notes;
     $('msg').textContent='This take is lost if you close the page without saving it.';
   };
-  r.start(); recorder=r; awake(); $('take').hidden=true; $('rec').setAttribute('aria-pressed','true'); $('rec').innerHTML='&#9632; Stop';
+  r.start(); recorder=r; startScore(); awake(); $('take').hidden=true; $('rec').setAttribute('aria-pressed','true'); $('rec').innerHTML='&#9632; Stop';
 };
 $('save').onclick=async()=>{
   try{await downloads.save({filename:'swara-take.'+take.ext,data:take.blob});$('msg').textContent='Check your downloads.';}
@@ -743,6 +765,14 @@ const canShare=()=>{try{return !!navigator.canShare?.({files:[takeFile()]});}cat
 $('share').onclick=async()=>{
   try{await navigator.share({files:[takeFile()],title:'My Swara Slide take'});}
   catch(e){if(e.name!=='AbortError')$('msg').textContent='This device could not share the take. Try Save file instead.';}
+};
+$('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText(take.notes);$('msg').textContent='Notes copied. Paste them into a message.';}
+  catch(e){   // no clipboard here: hand over a file instead
+    const a=document.createElement('a'), u=URL.createObjectURL(new Blob([take.notes],{type:'text/plain'}));
+    a.href=u;a.download='swara-notes.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);
+    $('msg').textContent='Could not copy, so the notes were saved as a file. Check your downloads.';
+  }
 };
 const shutTake=()=>{$('player').pause();$('take').hidden=true;};
 $('close').onclick=$('shut').onclick=shutTake;
@@ -777,7 +807,7 @@ $('full').onclick=async()=>{
   else $('full').textContent='Full screen';
 };
 document.addEventListener('visibilitychange',()=>{
-  if(document.hidden){for(const id of touches.keys())send({t:'off',id});touches.clear();draw();leaveFull();}
+  if(document.hidden){for(const id of touches.keys())finger({t:'off',id});touches.clear();draw();leaveFull();}
   if(ctx)document.hidden?ctx.suspend():ctx.resume(); awake();});
 new ResizeObserver(resize).observe(stage);
 // settings: remember only what has been changed, so improved defaults still reach everyone else

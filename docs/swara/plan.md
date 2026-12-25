@@ -34,7 +34,8 @@ Lessons, tunes and players' own recordings should share one note player and one 
 
 ### Phase 4: Save and share your own notes
 
-- [ ] Record the notes as well as the sound, slides and gamak included, so a take plays back with the keys lighting up
+- [x] Record the notes as well as the sound, slides and gamak included (**Copy notes** on a take; also how the owner sends in tunes for the library)
+- [ ] Play those notes back with the keys lighting up
 - [ ] Name takes and keep them on the device
 - [ ] Share one as a link that opens Swara Slide and plays it. Keep the notes inside the link, so there are no accounts and nothing is stored on a server; limit the length to suit
 - [ ] Treat a shared link as untrusted: check every value, and show any name as plain text
