@@ -937,4 +937,4 @@ in use, or the device reports 2 GB of memory or less.
 
 ## 2026-12-25 — Swara Slide joins the homepage
 
-Swara Slide is listed on krishnabuilds.dev and in the shared app links, as a beta because it still asks for feedback on its start screen. It stays at `/swara/` on the portal rather than getting its own app folder and subdomain: it is one static page, and moving it would lose players' saved settings and installed copies. Its logo is painted with an image model, and its homepage card is hand-drawn SVG like the other cards, so it follows the theme and moves. It keeps `noindex` for now.
+Swara Slide is listed on krishnabuilds.dev and in the shared app links, as live; the request for feedback has come off its start screen. It stays at `/swara/` on the portal rather than getting its own app folder and subdomain: it is one static page, and moving it would lose players' saved settings and installed copies. Its logo is painted with an image model, and its homepage card is hand-drawn SVG like the other cards, so it follows the theme and moves. It keeps `noindex` for now.

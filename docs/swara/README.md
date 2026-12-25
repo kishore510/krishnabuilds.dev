@@ -1,6 +1,6 @@
 # Swara Slide
 
-A touch-playable synthesizer for Indian instrument sounds. Live at <https://krishnabuilds.dev/swara/> and listed on the krishnabuilds.dev homepage as a beta. Search engines may index it (write-up at `/stories/swara-slide`).
+A touch-playable synthesizer for Indian instrument sounds. Live at <https://krishnabuilds.dev/swara/> and listed on the krishnabuilds.dev homepage. Search engines may index it (write-up at `/stories/swara-slide`).
 
 **Logo:** a note sliding over three strings in the shape of an S. Master: `docs/swara/logo.jpg` (made with `gemini-3-pro-image`); the page icons beside `index.html` are resized from it. The homepage card art is separate, hand-drawn SVG in `apps/portal/src/Preview.tsx`.
 
@@ -41,6 +41,13 @@ taken from the Sonic Pi sample library (see its `etc/samples/README.md`), embedd
 - Settings store only what the player changed, so better defaults still reach everyone else.
 - Keep our own look. Do not copy another app's code, sounds, presets, artwork or name.
 
+## Also part of the app
+
+- Write-up: the `swara-slide` entry in `apps/portal/src/stories.ts`.
+- Guide: `apps/portal/public/swara/guide/index.html`, edited by hand (English and Telugu; the Telugu has not been checked by a native speaker).
+- Play counter: `apps/portal/src/worker/index.js`.
+- A one-off warning appears on devices likely to lag (delay of 90 ms or more, basic engine, or 2 GB of memory or less).
+
 ## Checking a change
 
 ```sh
@@ -53,7 +60,6 @@ Then try it on a phone: levels and tone can only be judged by ear.
 
 - Tune the tanpura, tabla and instrument tones by ear.
 - Saved presets (raag, instrument, Sa, tabla).
-- A short how-to-play screen for first-time players.
 - Themes.
 - Larger keys when the phone is upright.
 - Offline install (service worker).

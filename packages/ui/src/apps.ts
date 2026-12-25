@@ -94,11 +94,11 @@ export const apps: AppEntry[] = [
   },
   {
     name: "Swara Slide",
-    blurb: "Play sitar, bansuri, violin and more by sliding a finger, with tanpura and tabla alongside.",
+    blurb: "Play Indian instruments with your fingers. Swap a few minutes of scrolling for music of your own.",
     // Served by the portal itself. No trailing slash: vite.config.ts adds one.
     url: "https://krishnabuilds.dev/swara",
     group: "play",
-    status: "beta",
+    status: "live",
     stack: ["HTML", "Canvas", "Web Audio", "Cloudflare"],
   },
 ];
