@@ -28,6 +28,7 @@ Lessons, tunes and players' own recordings should share one note player and one 
 
 ### Phase 3: A small library of famous tunes
 
+- [x] Samaja Vara Gamana (Tyagaraja): pallavi and anupallavi. Charanam still to add, and gamakas are not written in
 - [ ] About ten tunes, easy to hard, in English and Telugu
 - [ ] Candidates: more Sa Re Ga Ma practice patterns (sarali varisai), Raghupati Raghava, Ode to Joy, Jingle Bells, Happy Birthday
 - [ ] Only traditional or out-of-copyright tunes, each one's status checked before it is added. No film songs without permission

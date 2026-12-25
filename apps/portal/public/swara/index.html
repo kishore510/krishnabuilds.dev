@@ -843,7 +843,7 @@ $('reset').onclick=()=>{try{localStorage.removeItem('swara-settings');}catch(e){
 restore(); tune(); plays('GET');
 </script>
 <style>#learnbar{display:flex;gap:6px;align-items:center;padding:0 6px 4px;font-size:12px}#learnbar[hidden]{display:none}#learnbar select,#learnbar button{padding:3px 8px;min-height:30px}#tline{max-width:190px}#lspeed{min-width:3.2em;text-align:center}
-#swars{display:flex;gap:2px;padding:0 6px 4px}#swars[hidden]{display:none}#swars span{flex:1;min-width:0;text-align:center;padding:3px 0;border-radius:4px;background:var(--panel);color:var(--dim);font-size:11px;white-space:nowrap;overflow:hidden}#swars span.komal{text-decoration:underline}#swars span.on{background:var(--brass);color:#241508}
+#swars{display:flex;gap:2px;padding:0 6px 4px}#swars[hidden]{display:none}#swars span{flex:1;min-width:0;text-align:center;padding:3px 0;border-radius:4px;background:var(--panel);color:var(--dim);font-size:11px;white-space:nowrap;overflow:hidden}#swars span.on{background:var(--brass);color:#241508}
 @media (max-width:600px){#learnbar{flex-wrap:wrap}#swars{display:grid;grid-template-columns:repeat(10,1fr)}}</style>
 <script id="tunes">
 // Tunes for the Learn button. Notes are [starts at (ms), length (ms), note, strength]. The note is in semitones,
@@ -852,6 +852,25 @@ restore(); tune(); plays('GET');
 const TUNES=(()=>{
   // evenly timed tunes are written as [note, beats]
   const even=(ms,lines)=>{let at=0;return {lines:lines.map(([t,n])=>[t,n.length]),notes:lines.flatMap(([,n])=>n.map(([s,b])=>{const note=[at,Math.round(ms*b*0.88),s,1];at+=ms*b;return note;}))};};
+  // tunes in Carnatic notation: a capital lasts one count and a small letter half; ; holds one count more and , half;
+  // .N is the lower octave and S' the upper; ~ slides to the next note
+  const written=(ms,pitch,lines)=>{
+    let at=0; const notes=[], counts=[];
+    for(const [title,text] of lines){
+      const before=notes.length; let slide=false;
+      for(const w of text.match(/[~;,]|\.?[A-Za-z]'?/g)){
+        const last=notes.at(-1);
+        if(w==='~'){slide=true;continue;}
+        if(w===';'||w===','){const d=ms*(w===';'?1:0.5);last[1]+=d;at+=d;continue;}
+        const letter=w.replace(/[.']/g,''), d=ms*(letter===letter.toUpperCase()?1:0.5);
+        const semi=pitch[letter.toUpperCase()]-(w[0]==='.'?12:0)+(w.endsWith("'")?12:0);
+        if(slide){last[2].push([at-last[0],semi]);last[1]+=d;slide=false;}else notes.push([at,d-25,[[0,semi]],1]);
+        at+=d;
+      }
+      counts.push([title,notes.length-before]);
+    }
+    return {lines:counts,notes};
+  };
   const run=s=>s.map((n,i)=>[n,i===s.length-1?2:1]);
   const tw=[12,12,19,19,21,21,19], kle=[17,17,16,16,14,14,12], up=[19,19,17,17,16,16,14];
   return [
@@ -864,6 +883,16 @@ const TUNES=(()=>{
       ['Twinkle, twinkle, little star',run(tw)],['How I wonder what you are',run(kle)],
       ['Up above the world so high',run(up)],['Like a diamond in the sky',run(up)],
       ['Twinkle, twinkle, little star',run(tw)],['How I wonder what you are',run(kle)]])},
+    // by Tyagaraja, following Peri Sriramamurthy's version as notated at shivkumar.org/music; octaves and slides are our reading
+    {name:'Samaja Vara Gamana',raag:'Malkauns',...written(480,{S:12,G:15,M:17,D:20,N:22},[
+      ['Saamaja vara gamana',"M ; G~S .N .D .N .N S ; ; S M G M ;"],
+      ['Again, from upper Sa',"S' ; n d M m g S .n .d .N S ; ; S M G M ;"],
+      ['Saara saabja paala',"G , m D , n S' , n d~m~d~n S' ; S' , n d~n~s'~n d~m d n"],
+      ['Saamaja vara gamana',"M ; G~S .N .D .N .N S ; ; S M G M ;"],
+      ['Saama nigamaja',"S ; M N D N S' N S' ; d~n~S' d~n~S' n~d~m~g"],
+      ['Saama nigamaja sudhaamaya',"S ; M N D N S' N S' , g' S' N D~N S' G'"],
+      ['Vichakshana gunasheela',"M' ; m' g' S' s' n D d~n s' g' S' , n D , n s'~n~d~m g~m d n"],
+      ['Back to the start',"M ; G~S .N .D .N .N S ; ; ;"]])},
     // played on Swara Slide by the site's owner, with the timing and strength kept as played
     {name:'Vaishnava Jana To',raag:'Khamaj',
       lines:[['Vaishnava jana to',16],['Peeda parayi jaane re',16],['Para dukhe upakara kare',16],['Para dukhe, a second time',18],['Mana abhimana na aane re',16]],
@@ -896,9 +925,14 @@ const inLine=()=>$('layout').value==='fourths'||$('layout').value==='octave';
 function chips(l){
   shownLine=l; const a=first(l);
   $('swars').replaceChildren(...now.notes.slice(a,a+now.lines[l][1]).map(n=>{
-    const s=document.createElement('span'), semi=startOf(n); s.textContent=noteName(semi);
-    if($('names').getAttribute('aria-pressed')!=='true'&&KOMAL.includes(semi%12))s.className='komal';
-    return s;}));
+    const s=document.createElement('span'), all=Array.isArray(n[2])?n[2].map(p=>p[1]):[n[2]];
+    // every note of a slide, with .Ni for the lower octave and Sa' for the upper
+    all.forEach((semi,k)=>{
+      const u=document.createElement('u'); u.textContent=noteName(semi);
+      if($('names').getAttribute('aria-pressed')==='true'||!KOMAL.includes(semi%12))u.style.textDecoration='none';
+      s.append(k?'~':'',semi<12?'.':'',u,semi>=24?"'":'');
+    });
+    s.style.flexGrow=all.length; return s;}));
 }
 function light(i){
   let l=0; while(i>=first(l+1))l++;
@@ -921,7 +955,8 @@ function tick(){
     const [from,len,path]=now.notes[i], into=at-from;
     if(Array.isArray(path))while(!s.off&&path[s.step+1]&&path[s.step+1][0]<=into){
       const semi=path[++s.step][1], spot=touches.get('learn'+i); send({t:'move',id:'learn'+i,f:hz(semi)});
-      if(spot){if(inLine())spot.x=Math.min(W,Math.max(0,spot.x0+(semi-path[0][1])*W/+$('cols').value));else Object.assign(spot,place(semi));spot.note=Math.round(semi);prev=spot;}
+      const x=spot?spot.x0+(semi-path[0][1])*W/+$('cols').value:0;
+      if(spot){if(inLine()&&x>0&&x<W)spot.x=x;else Object.assign(spot,place(semi));spot.note=Math.round(semi);prev=spot;}
     }
     if(!s.off&&into>=len){s.off=true;send({t:'off',id:'learn'+i});}
     // short notes stay lit long enough to see, until the next one starts

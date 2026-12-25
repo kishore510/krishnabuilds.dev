@@ -44,7 +44,7 @@ const cut = (from, to) => html.split(from)[1].split(to)[0];
 const RAAGS = new Function(`return {${cut('const RAAGS={', '};')}}`)();
 const TUNES = new Function(`${cut('<script id="tunes">', '</script>')}; return TUNES`)();
 for (const { name, raag, lines, notes } of TUNES) {
-  const pitches = notes.flatMap(([, , n]) => (Array.isArray(n) ? [n[0][1], n.at(-1)[1]] : [n]));
+  const pitches = notes.flatMap(([, , n]) => (Array.isArray(n) ? n.map((p) => p[1]) : [n]));
   const ok =
     lines.reduce((sum, [, count]) => sum + count, 0) === notes.length &&
     notes.every(([at, len], i) => len > 0 && (i === 0 || at > notes[i - 1][0])) &&
