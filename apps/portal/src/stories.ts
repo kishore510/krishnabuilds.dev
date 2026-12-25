@@ -12,6 +12,8 @@ export type Story = {
   app: string;
   draft: boolean;
   intro: Block;
+  /** What a shared link shows. vite.config.ts writes it into the page. The image is 1200 x 630. */
+  share?: { title: string; description: string; image: string };
   /** A how-to page, linked beside the Open button. */
   guide?: { url: string; label: string };
   sections: {
@@ -39,6 +41,11 @@ export const stories: Story[] = [
     app: "Swara Slide",
     draft: false,
     intro: "Anyone can make music. Put a finger on a note, hold it, slide to the next, and you are playing. The phone in your hand that shows you reels can be an instrument too.",
+    share: {
+      title: "Swara Slide: play Indian instruments with your fingers",
+      description: "Sitar, veena, bansuri and more, free in your browser. The story behind it, and how to play.",
+      image: "/swara/og.jpg",
+    },
     guide: { url: "/swara/guide/", label: "How to play · వాడే విధానం" },
     sections: {
       why: [
