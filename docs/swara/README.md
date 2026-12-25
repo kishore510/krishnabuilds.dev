@@ -17,7 +17,7 @@ Inside it:
 ## What it does
 
 - Instruments: sitar, sarod, santoor, veena (plucked or struck string models); violin, sarangi, bansuri, harmonium, shehnai (sustained voices).
-- 28 raags, choice of Sa, octave shift, Sa Re Ga or C D E names.
+- 29 raags, choice of Sa, octave shift, Sa Re Ga or C D E names.
 - Layouts: rows a fourth apart (default), one octave per line, big swar keys, raag grid.
 - Held notes slide along a row and can move between rows without re-plucking.
 - Sympathetic strings tuned to the raag and Sa.
