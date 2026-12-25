@@ -37,14 +37,6 @@ export function isOpen(app: AppEntry): boolean {
 
 export const apps: AppEntry[] = [
   {
-    name: "Swara Slide",
-    blurb: "Play Indian instruments with your fingers. Swap a few minutes of scrolling for music of your own.",
-    url: "https://krishnabuilds.dev/swara/",
-    group: "create",
-    status: "live",
-    stack: ["HTML", "Web Audio", "Cloudflare"],
-  },
-  {
     name: "Arcade",
     blurb: "Quick browser games to play in a spare minute.",
     url: "https://arcade.krishnabuilds.dev",
@@ -99,5 +91,14 @@ export const apps: AppEntry[] = [
     group: "explore",
     status: "live",
     stack: ["HTML", "Canvas", "Cloudflare"],
+  },
+  {
+    name: "Swara Slide",
+    blurb: "Play sitar, bansuri, violin and more by sliding a finger, with tanpura and tabla alongside.",
+    // Served by the portal itself. No trailing slash: vite.config.ts adds one.
+    url: "https://krishnabuilds.dev/swara",
+    group: "play",
+    status: "beta",
+    stack: ["HTML", "Canvas", "Web Audio", "Cloudflare"],
   },
 ];

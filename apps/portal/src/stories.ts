@@ -37,7 +37,7 @@ export const sectionTitles: Record<keyof Story["sections"], string> = {
 export const stories: Story[] = [
   {
     slug: "swara-slide",
-    logo: "/swara/logo.svg",
+    logo: "/swara/icon-192.png",
     app: "Swara Slide",
     draft: false,
     intro: "Anyone can make music. Put a finger on a note, hold it, slide to the next, and you are playing. The phone in your hand that shows you reels can be an instrument too.",

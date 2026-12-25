@@ -17,7 +17,8 @@ body {
 /* Landing page (App.tsx).
 
    App colours: one per app, borrowed from that app's own palette (Chalkline's
-   teal, Stickyard's purple, Arcade's amber, Story Maps' saffron, Blanketby's plum, Kathalu's vermilion). They are
+   teal, Stickyard's purple, Arcade's amber, Story Maps' saffron, Blanketby's plum, Kathalu's vermilion,
+   Swara Slide's brass). They are
    only used on this page, so they live here rather than in packages/tokens.
    Each is AA on --kb-color-surface in its theme. Same theme switching as the
    tokens: no data-theme follows the OS, data-theme forces one. */
@@ -29,6 +30,7 @@ body {
   --pt-saffron: #b5301a;
   --pt-plum: #8a2d6e;
   --pt-vermilion: #a3123a;
+  --pt-brass: #6f6000;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -40,6 +42,7 @@ body {
     --pt-saffron: #ff8a5c;
     --pt-plum: #e3a6cf;
     --pt-vermilion: #ff8fab;
+    --pt-brass: #e8d06a;
   }
 }
 
@@ -51,10 +54,7 @@ body {
   --pt-saffron: #ff8a5c;
   --pt-plum: #e3a6cf;
   --pt-vermilion: #ff8fab;
-}
-
-[data-app="swara-slide"] {
-  --hue: var(--pt-amber);
+  --pt-brass: #e8d06a;
 }
 
 [data-app="chalkline"] {
@@ -83,6 +83,10 @@ body {
 
 [data-app="kathalu"] {
   --hue: var(--pt-vermilion);
+}
+
+[data-app="swara-slide"] {
+  --hue: var(--pt-brass);
 }
 
 /* Backdrop behind the hero: graph-paper dots and two washes of app colour,
@@ -525,6 +529,35 @@ body {
   opacity: 0.85;
 }
 
+.pv-swar {
+  fill: var(--kb-color-text);
+  font: 600 10px Georgia, serif;
+  text-anchor: middle;
+}
+
+.pv-swar--on-hue {
+  fill: var(--kb-color-bg);
+}
+
+/* The slid note. Its resting place, for reduced motion, is the middle note. */
+.pv-trail {
+  fill: none;
+  stroke: var(--hue);
+  stroke-width: 18;
+  stroke-linecap: round;
+}
+
+.pv-touch {
+  fill: var(--hue);
+  opacity: 0.6;
+}
+
+.pv-meend {
+  offset-path: path("M132 130C168 130 176 90 212 90S256 50 292 50");
+  offset-distance: 50%;
+  offset-rotate: 0deg;
+}
+
 .pv-ball,
 .pv-paddle,
 .pv-cursor--ink {
@@ -611,8 +644,28 @@ body {
     animation-direction: alternate-reverse;
   }
 
+  /* A note slid along the strings (Swara Slide). */
+  .pv-meend {
+    animation: pv-meend 4.5s ease-in-out infinite alternate;
+  }
+
   .pv-ball {
     animation: pv-ball 2.4s linear infinite;
+  }
+}
+
+@keyframes pv-meend {
+  0%,
+  12% {
+    offset-distance: 0%;
+  }
+  44%,
+  56% {
+    offset-distance: 50%;
+  }
+  88%,
+  100% {
+    offset-distance: 100%;
   }
 }
 
