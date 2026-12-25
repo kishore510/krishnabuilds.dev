@@ -12,7 +12,6 @@ export type Story = {
   app: string;
   draft: boolean;
   intro: Block;
-  logo?: string;
   /** A how-to page, linked beside the Open button. */
   guide?: { url: string; label: string };
   sections: {
@@ -37,7 +36,6 @@ export const sectionTitles: Record<keyof Story["sections"], string> = {
 export const stories: Story[] = [
   {
     slug: "swara-slide",
-    logo: "/swara/icon-192.png",
     app: "Swara Slide",
     draft: false,
     intro: "Anyone can make music. Put a finger on a note, hold it, slide to the next, and you are playing. The phone in your hand that shows you reels can be an instrument too.",

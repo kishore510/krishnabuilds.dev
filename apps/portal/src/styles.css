@@ -864,6 +864,54 @@ body {
   color: var(--kb-color-accent);
 }
 
+/* The app's home page card art, trimmed top and bottom into a banner. */
+.story__banner {
+  margin: 0 0 var(--kb-space-6);
+  overflow: hidden;
+  border: 1px solid var(--kb-color-border);
+  border-radius: var(--kb-radius-lg);
+  background:
+    radial-gradient(90% 120% at 100% 0%, color-mix(in srgb, var(--hue) 26%, transparent), transparent 70%),
+    color-mix(in srgb, var(--hue) 7%, var(--kb-color-bg));
+}
+
+.story__banner .card__preview {
+  margin: -5% 0;
+}
+
+/* Large, solid-looking buttons, so older readers can see at once that both can be pressed. */
+.story__head .button {
+  justify-content: center;
+  gap: var(--kb-space-2);
+  min-height: 3.5rem;
+  padding: var(--kb-space-2) var(--kb-space-6);
+  border: 2px solid var(--kb-color-accent);
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--kb-color-accent) 55%, black);
+  font-size: var(--kb-font-size-lg);
+  font-weight: 700;
+  text-align: center;
+}
+
+.story__head .button:not(.button--primary) {
+  background: color-mix(in srgb, var(--kb-color-accent) 14%, var(--kb-color-surface));
+}
+
+.story__head .button:hover {
+  filter: brightness(1.08);
+}
+
+.story__head .button:active {
+  transform: translateY(3px);
+  box-shadow: none;
+}
+
+@media (max-width: 30rem) {
+  .story__head .button {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
+
 .story__head h1 {
   margin: 0 0 var(--kb-space-3);
   font-size: var(--kb-font-size-3xl);

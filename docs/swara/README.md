@@ -2,7 +2,7 @@
 
 A touch-playable synthesizer for Indian instrument sounds. Live at <https://krishnabuilds.dev/swara/> and listed on the krishnabuilds.dev homepage. Search engines may index it (write-up at `/stories/swara-slide`).
 
-**Logo:** a note sliding over three strings in the shape of an S. Master: `docs/swara/logo.jpg` (made with `gemini-3-pro-image`); the page icons beside `index.html` are resized from it. The homepage card art is separate, hand-drawn SVG in `apps/portal/src/Preview.tsx`.
+**Logo:** a note sliding over three strings in the shape of an S. Master: `docs/swara/logo.jpg` (made with `gemini-3-pro-image`); the page icons beside `index.html` are resized from it. The homepage card art is separate, hand-drawn SVG in `apps/portal/src/Preview.tsx`; the story page uses it as its banner.
 
 ## Where the code is
 

@@ -1,6 +1,7 @@
 import { apps, isOpen, SiteHeader } from "@krishnabuilds/ui";
 
 import { Footer } from "./Footer";
+import { Preview } from "./Preview";
 import { type Block, type Story, sectionTitles } from "./stories";
 
 function Paragraph({ block }: { block: Block }) {
@@ -24,18 +25,20 @@ export function StoryPage({ story }: { story: Story }) {
         </p>
         <header className="story__head">
           {story.draft && <p className="story__draft">Draft</p>}
-          {story.logo && <img src={story.logo} alt="" width={96} height={96} />}
+          <div className="story__banner" data-app={story.slug}>
+            <Preview name={story.app} />
+          </div>
           <h1>The story of {story.app}</h1>
           <Paragraph block={story.intro} />
           <div className="hero__links">
             {app && isOpen(app) && (
               <a className="button button--primary" href={app.url}>
-                Open {story.app}
+                <span aria-hidden="true">▶</span> Open {story.app}
               </a>
             )}
             {story.guide && (
               <a className="button" href={story.guide.url}>
-                {story.guide.label}
+                <span aria-hidden="true">?</span> {story.guide.label}
               </a>
             )}
           </div>
