@@ -926,3 +926,7 @@ not in the answer fade) gives the same help without it.
 ## 2026-12-25 — Swara Slide counts plays
 
 The portal gains a small Worker for one thing: `/api/swara/plays`, a count of how often Swara Slide has been started, shown on its start screen and in its settings. It reuses the arcade's KV namespace under its own key (`swara-plays`) rather than creating one. Only the number is stored; the IP address is used for the rate limit and not kept. As in the arcade, two starts at the same instant can lose one.
+
+## 2026-12-25 — Swara Slide joins the homepage
+
+Swara Slide is listed on krishnabuilds.dev and in the shared app links, as a beta because it still asks for feedback on its start screen. It stays at `/swara/` on the portal rather than getting its own app folder and subdomain: it is one static page, and moving it would lose players' saved settings and installed copies. Its logo is painted with an image model, and its homepage card is hand-drawn SVG like the other cards, so it follows the theme and moves. It keeps `noindex` for now.

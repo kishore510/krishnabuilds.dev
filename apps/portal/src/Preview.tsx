@@ -30,6 +30,13 @@ function Cursor({ x, y, hue, className }: { x: number; y: number; hue: Hue; clas
 const gone = new Set(["2-3", "3-2", "3-3", "3-4", "3-5", "2-4"]);
 const brickHues: Hue[] = ["saffron", "amber", "teal", "purple"];
 
+// Swara Slide's notes: rows a fourth apart, as in the app. Low row last.
+const swars = [
+  { y: 50, names: ["Ni", "Sa", "Re", "Ga", "Ma"] },
+  { y: 90, names: ["Ma", "Pa", "Dha", "Ni", "Sa"] },
+  { y: 130, names: ["Sa", "Re", "Ga", "Ma", "Pa"] },
+];
+
 const previews: Record<string, () => React.JSX.Element> = {
   // A diagram being edited: boxes, a database, a queue, one node selected.
   Chalkline: () => (
@@ -214,6 +221,42 @@ const previews: Record<string, () => React.JSX.Element> = {
       <rect className="pv-fill--amber" x="60" y="98" width="14" height="20" rx="2" />
       <path className="pv-line" d="M112 116c2-22 6-38 14-52" />
       <path className="pv-line" d="M126 64c-12-4-22 2-26 10M126 64c10-8 22-6 28 2M126 64c-2-10 4-18 12-20" />
+    </>
+  ),
+  // A sitar on its side: the strings run off the gourd's bridge and along a
+  // neck whose frets are the app's notes, with one note sliding up across them.
+  "Swara Slide": () => (
+    <>
+      <rect className="pv-panel" x="84" y="26" width="250" height="128" rx="4" />
+      <path className="pv-grid" d="M152 26v128M192 26v128M232 26v128M272 26v128M312 26v128" />
+      <circle className="pv-land" cx="34" cy="90" r="76" />
+      <circle className="pv-grid" cx="34" cy="90" r="66" />
+      {[0, 45, 90, 135, 180, 225, 270, 315].map((turn) => (
+        <path
+          key={turn}
+          className="pv-tint"
+          d="M26 90c-6-7-6-15 0-22 6 7 6 15 0 22z"
+          transform={`rotate(${turn} 26 90)`}
+        />
+      ))}
+      <circle className="pv-hue-fill" cx="26" cy="90" r="4" />
+      <path className="pv-line" d="M72 50h248M72 90h248M72 130h248" />
+      <rect className="pv-hue-fill" x="66" y="40" width="8" height="100" rx="3" />
+      <path className="pv-halo pv-trail" d="M132 130C168 130 176 90 212 90S256 50 292 50" />
+      {swars.flatMap(({ y, names }) =>
+        names.map((name, i) => (
+          <g key={`${y}-${name}`}>
+            <circle className={name === "Sa" ? "pv-hue-fill" : "pv-pin"} cx={132 + i * 40} cy={y} r="13" />
+            <text className={name === "Sa" ? "pv-swar pv-swar--on-hue" : "pv-swar"} x={132 + i * 40} y={y + 3.5}>
+              {name}
+            </text>
+          </g>
+        )),
+      )}
+      <g className="pv-meend">
+        <circle className="pv-halo" r="22" />
+        <circle className="pv-touch" r="13" />
+      </g>
     </>
   ),
 };

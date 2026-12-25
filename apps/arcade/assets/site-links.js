@@ -33,6 +33,7 @@
     { name: 'Story Maps', url: 'https://story-maps.krishnabuilds.dev', status: 'live' },
     { name: 'Blanketby', url: 'https://blanketby.krishnabuilds.dev', status: 'live' },
     { name: 'Kathalu', url: 'https://kathalu.krishnabuilds.dev', status: 'live' },
+    { name: 'Swara Slide', url: 'https://krishnabuilds.dev/swara', status: 'beta' },
   ];
   const CURRENT = 'Arcade';
   const HOME_URL = 'https://krishnabuilds.dev';
