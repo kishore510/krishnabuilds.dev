@@ -922,3 +922,7 @@ use. The owner asked whether a letter wheel should replace the keyboard;
 it stays a keyboard, because the wheel is Word Circle's own mechanic and the
 signature look of the best-known word-connect apps, and Easy streets (keys
 not in the answer fade) gives the same help without it.
+
+## 2026-12-25 — Swara Slide counts plays
+
+The portal gains a small Worker for one thing: `/api/swara/plays`, a count of how often Swara Slide has been started, shown on its start screen and in its settings. It reuses the arcade's KV namespace under its own key (`swara-plays`) rather than creating one. Only the number is stored; the IP address is used for the rate limit and not kept. As in the arcade, two starts at the same instant can lose one.

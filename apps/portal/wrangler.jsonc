@@ -2,9 +2,15 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "krishnabuilds-portal",
   "compatibility_date": "2026-10-24",
+  "main": "src/worker/index.js",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"],
     "not_found_handling": "single-page-application"
   },
+  // The arcade's existing namespace; Swara Slide uses its own key in it.
+  "kv_namespaces": [{ "binding": "PLAY_COUNTS", "id": "00630bb9801840ee82a86724e49bd044" }],
+  "ratelimits": [{ "name": "PLAY_LIMITER", "namespace_id": "1003", "simple": { "limit": 10, "period": 60 } }],
   "routes": [{ "pattern": "krishnabuilds.dev", "custom_domain": true }]
 }

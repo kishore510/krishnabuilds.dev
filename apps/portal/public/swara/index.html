@@ -453,6 +453,21 @@ async function loadTabla(){
   }));
   send({t:'kit',kit:out}); window._kit=Object.keys(out).length;
 }
+// how often it has been played: only the portal has the counter, so elsewhere nothing shows
+async function plays(method){
+  try{
+    const r=await fetch('/api/swara/plays',{method}); if(!r.ok)return;
+    const {count}=await r.json(); if(!Number.isInteger(count)||count<1)return;
+    const text=`Played ${count.toLocaleString('en-GB')} ${count===1?'time':'times'}`;
+    for(const [id,parent] of [['count',$('tone')],['count0',$('start')]]){
+      if(!parent)continue;
+      let el=$(id);
+      if(!el){el=document.createElement('small');el.id=id;el.style.cssText='display:block;margin:6px 12px;opacity:.75;font-size:13px';
+        if(id==='count')$('info').after(el);else parent.append(el);}
+      el.textContent=text;
+    }
+  }catch(e){}
+}
 let ready=null, mode='', tap=null;
 function fallback(){
   const eng=makeEngine(ctx.sampleRate), node=ctx.createScriptProcessor(1024,0,1);
@@ -487,7 +502,7 @@ async function start(){
     ready=build().then(loadTabla);
   }
   unlock(); await ready;
-  if($('start')){$('start').remove(); tune();}
+  if($('start')){$('start').remove(); tune(); plays('POST');}
 }
 
 function resize(){
@@ -745,7 +760,7 @@ for(const ev of ['input','change'])document.addEventListener(ev,e=>{
   saved[id]=e.target.value; keep();
 });
 $('reset').onclick=()=>{try{localStorage.removeItem('swara-settings');}catch(e){}location.reload();};
-restore(); tune();
+restore(); tune(); plays('GET');
 </script>
 </body>
 </html>
