@@ -864,6 +864,21 @@ body {
   color: var(--kb-color-accent);
 }
 
+/* The app's home page card art, trimmed top and bottom into a banner. */
+.story__banner {
+  margin: 0 0 var(--kb-space-6);
+  overflow: hidden;
+  border: 1px solid var(--kb-color-border);
+  border-radius: var(--kb-radius-lg);
+  background:
+    radial-gradient(90% 120% at 100% 0%, color-mix(in srgb, var(--hue) 26%, transparent), transparent 70%),
+    color-mix(in srgb, var(--hue) 7%, var(--kb-color-bg));
+}
+
+.story__banner .card__preview {
+  margin: -5% 0;
+}
+
 /* Large, solid-looking buttons, so older readers can see at once that both can be pressed. */
 .story__head .button {
   justify-content: center;
