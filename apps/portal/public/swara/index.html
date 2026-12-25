@@ -66,11 +66,11 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 <style>#taalbar{display:flex;gap:6px;align-items:center;padding:0 6px 4px;font-size:12px;overflow:hidden}#taalbar[hidden]{display:none}#taalbar select,#taalbar button{padding:3px 8px}#bpm{min-width:4.6em;text-align:center}
 #bols{display:flex;flex:1;gap:2px;min-width:0}#bols span{flex:1;text-align:center;padding:3px 0;border-radius:4px;background:var(--panel);color:var(--dim);white-space:nowrap;overflow:hidden;font-size:11px}#bols span.clap{border-left:2px solid var(--brass)}#bols span.on{background:var(--brass);color:#241508}</style>
 <style>#take{left:0;right:0;margin:0 auto;width:min(340px,calc(100% - 16px));z-index:3}#take .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}#take .top b{font:600 16px Georgia,serif;color:var(--brass)}
-#shut{font-size:24px;line-height:1;min-width:44px;min-height:40px}#take #save,#take #close{min-height:40px;min-width:96px}#take audio{width:100%}
+#shut{font-size:24px;line-height:1;min-width:44px;min-height:40px}#take #share,#take #save,#take #close{min-height:40px;min-width:90px}#take audio{width:100%}
 @media (max-width:700px){#taalbar{flex-wrap:wrap}#bols{flex-basis:100%}}
 @media (max-width:480px){#bols{display:grid;grid-template-columns:repeat(8,1fr)}}</style>
 <div id="taalbar" hidden><select id="taal" aria-label="Taal"></select><button id="slower" aria-label="Slower">&minus;</button><output id="bpm"></output><button id="faster" aria-label="Faster">+</button><div id="bols"></div></div>
-<main id="stage"><div id="turn">Turn your phone sideways to play</div><div id="take" class="pop" hidden><div class="top"><b>Your take</b><button id="shut" aria-label="Close">&times;</button></div><audio id="player" controls></audio><button id="save" hidden>Save file</button> <button id="close">Close</button><p id="msg"></p></div><div id="tone" hidden><div class="bar"><h2>Settings</h2><button id="reset">Reset to defaults</button><button id="done">Done</button></div><p id="info" style="margin:0 12px 6px;opacity:.75;font-size:13px"></p><div class="cards">
+<main id="stage"><div id="turn">Turn your phone sideways to play</div><div id="take" class="pop" hidden><div class="top"><b>Your take</b><button id="shut" aria-label="Close">&times;</button></div><audio id="player" controls></audio><button id="share" hidden>Share</button> <button id="save" hidden>Save file</button> <button id="close">Close</button><p id="msg"></p></div><div id="tone" hidden><div class="bar"><h2>Settings</h2><button id="reset">Reset to defaults</button><button id="done">Done</button></div><p id="info" style="margin:0 12px 6px;opacity:.75;font-size:13px"></p><div class="cards">
 <section class="card"><h3>Keyboard</h3>
 <label>Layout <select id="layout"><option value="fourths">Rows a fourth apart (all 12)</option><option value="octave">One octave per line (all 12)</option><option value="keys">Big swar, small komal/tivra between</option><option value="grid">Raag grid</option></select></label>
 <label>Strings <select id="rows" aria-label="Strings"></select></label>
@@ -693,7 +693,7 @@ function follow(){
 }
 $('tabla').onclick=async()=>{
   await start(); tablaOn=!tablaOn; $('tabla').setAttribute('aria-pressed',tablaOn); $('taalbar').hidden=!tablaOn;
-  showBols(); playTabla(); follow();
+  showBols(); playTabla(); follow(); awake();
 };
 $('taal').onchange=()=>{showBols();playTabla();};
 const tempo=d=>{bpm=Math.min(240,Math.max(40,bpm+d));playTabla();};
@@ -702,28 +702,47 @@ $('sa').addEventListener('change',()=>{if(tablaOn)playTabla();});
 $('start').onclick=()=>{if(matchMedia('(pointer: coarse)').matches&&!installed)goFull();start();};
 $('tonebtn').onclick=()=>{const p=$('tone');p.hidden=!p.hidden;$('tonebtn').setAttribute('aria-pressed',!p.hidden);};
 
+// keep the screen on while the tanpura, tabla or a recording is running
+let lock=null, asking=false;
+const wanted=()=>!document.hidden&&(tablaOn||!!recorder||$('drone').getAttribute('aria-pressed')==='true');
+async function awake(){
+  if(asking||!navigator.wakeLock)return;
+  if(!wanted()){lock?.release().catch(()=>{});lock=null;return;}
+  if(lock&&!lock.released)return;
+  asking=true;
+  try{lock=await navigator.wakeLock.request('screen');}catch(e){lock=null;}   // refused, for example on low battery
+  asking=false;
+  if(lock&&!wanted())awake();
+}
 // recording: captures only the synth's own output, not the microphone
 let recorder=null, take=null, url='', downloads=null;
 downloads={save:async({filename})=>{const a=document.createElement('a');a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();}};
 $('rec').onclick=async()=>{
   if(recorder){recorder.stop();return;}
   await start();
-  if(!tap||!window.MediaRecorder){$('take').hidden=false;$('player').hidden=true;$('msg').textContent='Recording is not supported in this browser.';return;}
+  if(!tap||!window.MediaRecorder){$('take').hidden=false;$('player').hidden=$('share').hidden=$('save').hidden=true;$('msg').textContent='Recording is not supported in this browser.';return;}
   const type=['audio/mp4;codecs=mp4a.40.2','audio/webm;codecs=opus','audio/webm'].find(t=>MediaRecorder.isTypeSupported(t));
   const chunks=[], r=new MediaRecorder(tap.stream,{mimeType:type,audioBitsPerSecond:160000});
   r.ondataavailable=e=>chunks.push(e.data);
   r.onstop=()=>{
-    recorder=null; $('rec').setAttribute('aria-pressed','false'); $('rec').innerHTML='&#9679; Rec';
+    recorder=null; awake(); $('rec').setAttribute('aria-pressed','false'); $('rec').innerHTML='&#9679; Rec';
     take={blob:new Blob(chunks,{type:r.mimeType}),ext:r.mimeType.includes('mp4')?'m4a':'webm'};
     URL.revokeObjectURL(url); url=URL.createObjectURL(take.blob); $('player').src=url;
-    $('take').hidden=false; $('save').hidden=!downloads;
+    $('take').hidden=false; $('save').hidden=!downloads; $('share').hidden=!canShare();
     $('msg').textContent='This take is lost if you close the page without saving it.';
   };
-  r.start(); recorder=r; $('take').hidden=true; $('rec').setAttribute('aria-pressed','true'); $('rec').innerHTML='&#9632; Stop';
+  r.start(); recorder=r; awake(); $('take').hidden=true; $('rec').setAttribute('aria-pressed','true'); $('rec').innerHTML='&#9632; Stop';
 };
 $('save').onclick=async()=>{
   try{await downloads.save({filename:'swara-take.'+take.ext,data:take.blob});$('msg').textContent='Check your downloads.';}
   catch(e){$('msg').textContent=e.code==='declined'?'Not saved.':'This app could not save the file. Try opening the page in Chrome.';}
+};
+// phones and some computers can hand the file straight to WhatsApp, mail and so on
+const takeFile=()=>new File([take.blob],'swara-take.'+take.ext,{type:take.ext==='m4a'?'audio/mp4':'audio/webm'});
+const canShare=()=>{try{return !!navigator.canShare?.({files:[takeFile()]});}catch(e){return false;}};
+$('share').onclick=async()=>{
+  try{await navigator.share({files:[takeFile()],title:'My Swara Slide take'});}
+  catch(e){if(e.name!=='AbortError')$('msg').textContent='This device could not share the take. Try Save file instead.';}
 };
 const shutTake=()=>{$('player').pause();$('take').hidden=true;};
 $('close').onclick=$('shut').onclick=shutTake;
@@ -736,7 +755,7 @@ const shift=n=>{oct=Math.min(2,Math.max(-1,oct+n));$('octv').value='Oct '+(oct>0
 $('down').onclick=()=>shift(-1); $('up').onclick=()=>shift(1);
 $('names').onclick=()=>{const b=$('names');const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.textContent=on?'Sa Re Ga':'C D E';try{localStorage.setItem('swara-abc',on?1:'')}catch(e){}draw();};
 try{if(localStorage.getItem('swara-abc'))$('names').click();}catch(e){}
-$('drone').onclick=async()=>{const b=$('drone');b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');await start();setup();};
+$('drone').onclick=async()=>{const b=$('drone');b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');await start();setup();awake();};
 // full screen, held sideways where the device allows it
 const goFull=async()=>{
   try{await document.documentElement.requestFullscreen?.({navigationUI:'hide'});}catch(e){return false;}
@@ -759,7 +778,7 @@ $('full').onclick=async()=>{
 };
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden){for(const id of touches.keys())send({t:'off',id});touches.clear();draw();leaveFull();}
-  if(ctx)document.hidden?ctx.suspend():ctx.resume();});
+  if(ctx)document.hidden?ctx.suspend():ctx.resume(); awake();});
 new ResizeObserver(resize).observe(stage);
 // settings: remember only what has been changed, so improved defaults still reach everyone else
 const closeSettings=()=>{$('tone').hidden=true;$('tonebtn').setAttribute('aria-pressed',false);};
