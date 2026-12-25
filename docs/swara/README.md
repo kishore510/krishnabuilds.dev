@@ -30,6 +30,9 @@ Inside it:
 - First-time walkthrough in English and Telugu (`swara-tour` in localStorage once dismissed; **? Help** reopens it).
 - Picture guide at `/swara/guide/` (`apps/portal/public/swara/guide/`). Retake its screenshots when the top bar changes.
 - Touch sensitivity (off by default), recording, full screen, remembered settings.
+- Share a take through the phone's own share sheet, where the browser can share files; saving the file always works.
+- **Copy notes** on a take copies what was played as text: each note's time, length, strength and path in semitones from Sa, so slides and gamak are kept. The format is described above `finger()` in the page.
+- The screen stays on while the tanpura, tabla or a recording is running.
 - Settings shows the sound engine and the delay the device reports; key animation can be turned off.
 
 Instruments and tanpura are synthesised. The tabla strokes are CC0 recordings by freesound.org user dio_333,
@@ -56,11 +59,6 @@ node docs/swara/check.mjs   # every instrument is in tune and makes sound
 
 Then try it on a phone: levels and tone can only be judged by ear.
 
-## Ideas for next time
+## What is next
 
-- Tune the tanpura, tabla and instrument tones by ear.
-- Saved presets (raag, instrument, Sa, tabla).
-- Themes.
-- Larger keys when the phone is upright.
-- Offline install (service worker).
-- Native Android app (Kotlin screen, C++ audio with Oboe) if the web version's touch delay is too high.
+See [plan.md](plan.md).
