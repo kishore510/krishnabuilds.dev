@@ -1,6 +1,8 @@
 # Swara Slide
 
-A touch-playable synthesizer for Indian instrument sounds. Live at <https://krishnabuilds.dev/swara/> (unlisted, `noindex`).
+A touch-playable synthesizer for Indian instrument sounds. Live at <https://krishnabuilds.dev/swara/> and listed on the krishnabuilds.dev homepage. Search engines may index it (write-up at `/stories/swara-slide`).
+
+**Logo:** a note sliding over three strings in the shape of an S. Master: `docs/swara/logo.jpg` (made with `gemini-3-pro-image`); the page icons beside `index.html` are resized from it. The homepage card art is separate, hand-drawn SVG in `apps/portal/src/Preview.tsx`.
 
 ## Where the code is
 
@@ -25,6 +27,8 @@ Inside it:
 - Continuous tanpura with three tones, first string, octave and tempo.
 - Tabla: Teental, Keherwa, Dadra, Rupak, Jhaptal, Ektal, from recorded strokes, starting at 120 bpm. The right drum tunes to Sa or Pa, whichever is nearer its recorded pitch.
 - A play counter: each Start adds one, kept in the arcade's KV namespace (key `swara-plays`) by the portal Worker.
+- First-time walkthrough in English and Telugu (`swara-tour` in localStorage once dismissed; **? Help** reopens it).
+- Picture guide at `/swara/guide/` (`apps/portal/public/swara/guide/`). Retake its screenshots when the top bar changes.
 - Touch sensitivity (off by default), recording, full screen, remembered settings.
 - Settings shows the sound engine and the delay the device reports; key animation can be turned off.
 
@@ -36,6 +40,13 @@ taken from the Sonic Pi sample library (see its `etc/samples/README.md`), embedd
 - Web first; settle the feel before any native app.
 - Settings store only what the player changed, so better defaults still reach everyone else.
 - Keep our own look. Do not copy another app's code, sounds, presets, artwork or name.
+
+## Also part of the app
+
+- Write-up: the `swara-slide` entry in `apps/portal/src/stories.ts`.
+- Guide: `apps/portal/public/swara/guide/index.html`, edited by hand (English and Telugu; the Telugu has not been checked by a native speaker).
+- Play counter: `apps/portal/src/worker/index.js`.
+- A one-off warning appears on devices likely to lag (delay of 90 ms or more, basic engine, or 2 GB of memory or less).
 
 ## Checking a change
 
@@ -49,7 +60,6 @@ Then try it on a phone: levels and tone can only be judged by ear.
 
 - Tune the tanpura, tabla and instrument tones by ear.
 - Saved presets (raag, instrument, Sa, tabla).
-- A short how-to-play screen for first-time players.
 - Themes.
 - Larger keys when the phone is upright.
 - Offline install (service worker).

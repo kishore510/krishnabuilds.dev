@@ -12,6 +12,9 @@ export type Story = {
   app: string;
   draft: boolean;
   intro: Block;
+  logo?: string;
+  /** A how-to page, linked beside the Open button. */
+  guide?: { url: string; label: string };
   sections: {
     why: Block[];
     what: Block[];
@@ -32,6 +35,42 @@ export const sectionTitles: Record<keyof Story["sections"], string> = {
 };
 
 export const stories: Story[] = [
+  {
+    slug: "swara-slide",
+    logo: "/swara/icon-192.png",
+    app: "Swara Slide",
+    draft: false,
+    intro: "Anyone can make music. Put a finger on a note, hold it, slide to the next, and you are playing. The phone in your hand that shows you reels can be an instrument too.",
+    guide: { url: "/swara/guide/", label: "How to play · వాడే విధానం" },
+    sections: {
+      why: [
+        "I bought an iPad for one app, GeoShred, because it let me express music in a way I never had before: playing raags and tunes with a finger, with the sitar and other instruments sounding wonderful. It is not available on Android, so I set out to make something of my own.",
+        "It has a second purpose now. One morning, instead of sitting on the sofa watching reels, I opened it and played soulful music, and it felt so nice. I hope it does the same for you.",
+      ],
+      what: [
+        "Sitar, sarod, santoor, veena, violin, sarangi, bansuri, harmonium, shehnai, saxophone and clarinet, with raags to choose from and any Sa you like.",
+        "Slide between notes for meend, rock your finger for gamak, and play along with a tanpura and tabla. Record a take and keep it.",
+        "A short walkthrough in English and Telugu shows you round the first time. No sign-up and nothing to install.",
+        "For the best sound, use wired headphones or speakers rather than Bluetooth, which adds a delay. Some cheaper devices are slow to respond whatever you use; the app tells you if yours looks like one.",
+      ],
+      architecture: [
+        "One self-contained web page. The instruments and tanpura are generated in the browser with the Web Audio API; the tabla strokes are public-domain (CC0) recordings.",
+        "It is served by Cloudflare. A very small Worker keeps one number: how many times it has been played.",
+      ],
+      decisions: [
+        "Web first, so that a link is all anyone needs.",
+        "Ready to play as it opens. Settings are there for those who want them, and sit at the end.",
+        "Its own look and its own sounds.",
+      ],
+      ai: [
+        "I built it with Claude. It wrote the sound and the screens; I played it and said what was wrong: a shrill sitar, a flat tabla, a slide that did not feel natural. Those needed a musician's ear.",
+      ],
+      change: [
+        "Tune the instruments further by ear, and listen to what people who play it say.",
+        "Try a native Android app if touch delay holds people back.",
+      ],
+    },
+  },
   {
     slug: "arcade",
     app: "Arcade",

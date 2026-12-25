@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <title>Swara Slide</title>
-<meta name="robots" content="noindex">
 <link rel="manifest" href="/swara/manifest.webmanifest">
 <meta name="theme-color" content="#1d1310">
 <link rel="icon" href="/swara/icon-192.png">
-<meta name="description" content="A touch-playable Indian instrument synth. An early test version.">
+<link rel="apple-touch-icon" href="/swara/icon-192.png">
+<meta name="description" content="Play sitar, sarangi, bansuri and more with your fingers. Free, in your browser.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <style>
 :root{--bg:#1d1310;--panel:#2c1d17;--brass:#d9a441;--ink:#f6e9d2;--dim:#a8917a}
@@ -33,11 +33,12 @@ button[aria-pressed=true]{background:var(--brass);color:#241508}
 <select id="sa" aria-label="Sa (tonic)"></select>
 <span class="oct"><button id="down" aria-label="Octave down">&#9664;</button><output id="octv">Oct +1</output><button id="up" aria-label="Octave up">&#9654;</button></span>
 <button id="names" aria-pressed="false">C D E</button>
-<button id="tonebtn" aria-pressed="false">Settings</button>
 <button id="rec" aria-pressed="false">&#9679; Rec</button>
 <button id="drone" aria-pressed="false">Tanpura</button>
 <button id="tabla" aria-pressed="false">Tabla</button>
 <button id="full">Full screen</button>
+<button id="help" aria-label="Help: how to play">? Help</button>
+<button id="tonebtn" aria-pressed="false">Settings</button>
 </header>
 <style>
 #stage{flex:1;position:relative;min-height:0;touch-action:none}
@@ -87,7 +88,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 <section class="card"><h3>Tabla</h3>
 <label>Tabla volume<input type="range" id="tvol" min="0" max="1" step="0.05" value="0.45"></label>
 </section>
-</div></div><canvas id="c"></canvas><button id="start">Tap to start playing<br><small>Turn up media volume and turn your phone sideways</small><br><small>Early test: tell Krish what you think</small></button></main>
+</div></div><canvas id="c"></canvas><button id="start">Tap to start playing<br><small>Turn up media volume and turn your phone sideways</small></button></main>
 <script id="engine">
 function makeEngine(sr){
   const N=4096, voices=new Map(), symp=[];
@@ -502,7 +503,7 @@ async function start(){
     ready=build().then(loadTabla);
   }
   unlock(); await ready;
-  if($('start')){$('start').remove(); tune(); plays('POST');}
+  if($('start')){$('start').remove(); tune(); plays('POST'); if(!seen())tour();}
 }
 
 function resize(){
@@ -727,13 +728,27 @@ $('names').onclick=()=>{const b=$('names');const on=b.getAttribute('aria-pressed
 try{if(localStorage.getItem('swara-abc'))$('names').click();}catch(e){}
 $('drone').onclick=async()=>{const b=$('drone');b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');await start();setup();};
 // full screen, held sideways where the device allows it
-const goFull=()=>document.documentElement.requestFullscreen?.({navigationUI:'hide'})
-  .then(()=>screen.orientation?.lock?.('landscape')).catch(()=>{});
+const goFull=async()=>{
+  try{await document.documentElement.requestFullscreen?.({navigationUI:'hide'});}catch(e){return false;}
+  try{await screen.orientation?.lock?.('landscape');}catch(e){}
+  return true;
+};
+const leaveFull=async()=>{
+  try{screen.orientation?.unlock?.();}catch(e){}
+  if(document.fullscreenElement)try{await document.exitFullscreen();}catch(e){}
+};
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)try{screen.orientation?.unlock?.();}catch(e){}});
 const installed=matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches;
 if(!document.documentElement.requestFullscreen)$('full').hidden=true;
-$('full').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else goFull();};
+// after switching away, a phone can still report full screen when the page no longer fills it
+$('full').onclick=async()=>{
+  const on=!!document.fullscreenElement, filled=innerHeight>=screen.height*0.9;
+  if(on){await leaveFull(); if(filled)return;}
+  if(!await goFull())$('full').textContent='Tap again';
+  else $('full').textContent='Full screen';
+};
 document.addEventListener('visibilitychange',()=>{
-  if(document.hidden){for(const id of touches.keys())send({t:'off',id});touches.clear();draw();}
+  if(document.hidden){for(const id of touches.keys())send({t:'off',id});touches.clear();draw();leaveFull();}
   if(ctx)document.hidden?ctx.suspend():ctx.resume();});
 new ResizeObserver(resize).observe(stage);
 // settings: remember only what has been changed, so improved defaults still reach everyone else
@@ -761,6 +776,88 @@ for(const ev of ['input','change'])document.addEventListener(ev,e=>{
 });
 $('reset').onclick=()=>{try{localStorage.removeItem('swara-settings');}catch(e){}location.reload();};
 restore(); tune(); plays('GET');
+</script>
+<style>#tour{position:fixed;inset:0;z-index:20;touch-action:none}#tour[hidden]{display:none}
+#spot{position:absolute;border:2px solid #f0bd55;border-radius:10px;box-shadow:0 0 0 200vmax rgba(10,6,4,.72);pointer-events:none}
+#tcard{position:absolute;left:50%;transform:translateX(-50%);width:min(440px,calc(100% - 16px));max-height:calc(100% - 16px);overflow:auto;touch-action:pan-y;box-sizing:border-box;background:var(--panel);border:1px solid var(--brass);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.5}
+#tcard h2{font:600 17px Georgia,serif;color:var(--brass);margin:4px 0}#tcard p{margin:4px 0 8px}#tcard a{color:var(--brass)}
+#tcard .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#tcard .row span{flex:1;color:var(--dim)}#tcard button{min-height:36px;min-width:64px}</style>
+<div id="tour" hidden role="dialog" aria-modal="true" aria-label="How to play"><div id="spot"></div><div id="tcard">
+<div class="row"><span id="tnum"></span><button id="ten" lang="en">English</button><button id="tte" lang="te">తెలుగు</button></div>
+<h2 id="thead"></h2><p id="ttext"></p><p><a id="tguide" target="_blank" rel="noopener"></a></p>
+<div class="row"><button id="tskip"></button><span></span><button id="tback"></button><button id="tnext"></button></div></div></div>
+<script>
+(()=>{
+const el=id=>document.getElementById(id);
+// each step: what to light up, then heading and text in English and Telugu
+const STEPS=[
+ [['#stage'],'Play a note','Put your finger on a circle and hold it. The note lasts as long as you hold. Right is higher, and each row up is higher too. Bright circles belong to the raag you chose.',
+  'స్వరం పలికించండి','ఒక వృత్తం మీద వేలు పెట్టి పట్టుకోండి. వేలు ఉన్నంతసేపు స్వరం వినిపిస్తుంది. కుడి వైపు, పై వరుసల్లో స్థాయి పెరుగుతుంది. ప్రకాశవంతంగా ఉన్న వృత్తాలు మీరు ఎంచుకున్న రాగానికి చెందినవి.'],
+ [['#stage'],'Slide and shake','Without lifting, slide to another note for meend. Rock your finger quickly left and right on a note for gamak.',
+  'మీండ్ మరియు గమకం','వేలు ఎత్తకుండా మరో స్వరానికి జారండి, అదే మీండ్. ఒక స్వరం మీద వేలిని వేగంగా ఎడమకు, కుడికి కదిలించండి, అదే గమకం.'],
+ [['#inst'],'Choose an instrument','Sitar, sarod, sarangi, bansuri, saxophone and more.',
+  'వాయిద్యం ఎంచుకోండి','సితార్, సరోద్, సారంగి, వేణువు (Bansuri), శాక్సోఫోన్ ఇంకా మరెన్నో.'],
+ [['#raag','#sa'],'Choose the raag and Sa','The raag decides which notes light up. Sa sets your pitch: match it to your voice or the song.',
+  'రాగం, శృతి ఎంచుకోండి','రాగాన్ని బట్టి ఏ స్వరాలు వెలుగుతాయో నిర్ణయమవుతుంది. Sa అంటే మీ శృతి: మీ గొంతుకు లేదా పాటకు సరిపోయేది ఎంచుకోండి.'],
+ [['.oct'],'Higher or lower','Use the arrows to move the whole keyboard up or down an octave.',
+  'స్థాయి మార్చండి','బాణం గుర్తులతో మొత్తం కీబోర్డును ఒక స్థాయి (octave) పైకి లేదా కిందికి మార్చవచ్చు.'],
+ [['#drone','#tabla'],'Tanpura and tabla','Tap Tanpura for a drone that keeps you in tune. Tap Tabla for a rhythm, then pick the taal and speed.',
+  'తంబురా, తబలా','శృతి నిలవడానికి Tanpura నొక్కండి. లయ కోసం Tabla నొక్కి, తాళం మరియు వేగం ఎంచుకోండి.'],
+ [['#rec','#full'],'Record and full screen','Tap Rec, play, then tap Stop to hear your take. Full screen gives you more room.',
+  'రికార్డ్, పూర్తి స్క్రీన్','Rec నొక్కి వాయించి, Stop నొక్కితే మీ వాదన వినవచ్చు. ఎక్కువ చోటు కోసం Full screen నొక్కండి.'],
+ [['#help','#tonebtn'],'Help, and Settings if you want','Help shows this again. Everything is ready to play, so you can leave Settings for later. Use wired headphones or speakers, not Bluetooth.',
+  'సహాయం, కావాలంటే సెట్టింగ్స్','ఈ సూచనలు మళ్ళీ చూడాలంటే Help నొక్కండి. అన్నీ వాయించడానికి సిద్ధంగా ఉన్నాయి, కాబట్టి Settings తర్వాత చూడవచ్చు. వైరు ఉన్న హెడ్‌ఫోన్స్ లేదా స్పీకర్లు వాడండి, Bluetooth వద్దు.']];
+const WORDS={en:{skip:'Skip',back:'Back',next:'Next',done:'Start playing',guide:'Picture guide ↗'},te:{skip:'దాటవేయి',back:'వెనుకకు',next:'తర్వాత',done:'వాయించండి',guide:'చిత్రాలతో మార్గదర్శిని ↗'}};
+const get=k=>{try{return localStorage.getItem(k);}catch(e){return null;}}, put=(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}};
+let i=0, lang=get('swara-lang')==='te'?'te':'en', shown=false;
+window.seen=()=>shown||get('swara-tour')==='seen';
+function draw(){
+  const [targets,eh,et,th,tt]=STEPS[i], w=WORDS[lang], last=i===STEPS.length-1;
+  el('tnum').textContent=`${i+1} / ${STEPS.length}`; el('tcard').lang=lang;
+  el('thead').textContent=lang==='en'?eh:th; el('ttext').textContent=lang==='en'?et:tt;
+  el('tskip').textContent=w.skip; el('tskip').hidden=last; el('tback').textContent=w.back; el('tback').hidden=!i; el('tnext').textContent=last?w.done:w.next;
+  const site=location.hostname.endsWith('krishnabuilds.dev')||location.hostname==='localhost';
+  el('tguide').href=(site?'/swara/guide/':'https://krishnabuilds.dev/swara/guide/')+'?lang='+lang; el('tguide').textContent=w.guide;
+  for(const [id,l] of [['ten','en'],['tte','te']])el(id).setAttribute('aria-pressed',l===lang);
+  const r=targets.map(q=>document.querySelector(q).getBoundingClientRect());
+  const x=Math.min(...r.map(a=>a.left)), y=Math.min(...r.map(a=>a.top)), x2=Math.max(...r.map(a=>a.right)), y2=Math.max(...r.map(a=>a.bottom));
+  Object.assign(el('spot').style,{left:x+'px',top:y+'px',width:(x2-x-4)+'px',height:(y2-y-4)+'px'});
+  // the card sits under whatever is lit, or low down when the keyboard itself is lit
+  const c=el('tcard'), h=c.offsetHeight;
+  c.style.top=(y2-y>innerHeight*0.45?innerHeight-h-8:Math.max(8,Math.min(y2+10,innerHeight-h-8)))+'px';
+}
+window.tour=()=>{shown=true;i=0;el('tour').hidden=false;draw();};
+const close=()=>{el('tour').hidden=true;put('swara-tour','seen');};
+el('tskip').onclick=close;
+el('tback').onclick=()=>{i--;draw();};
+el('tnext').onclick=()=>{if(i===STEPS.length-1)close();else{i++;draw();}};
+el('ten').onclick=()=>{lang='en';put('swara-lang',lang);draw();};
+el('tte').onclick=()=>{lang='te';put('swara-lang',lang);draw();};
+el('help').onclick=async()=>{el('tone').hidden=true;el('tonebtn').setAttribute('aria-pressed',false);await start();tour();};
+addEventListener('resize',()=>{if(!el('tour').hidden)draw();});
+})();
+</script>
+<div id="warn" class="pop" role="alert" hidden><p id="wtext"></p><button id="wok">OK</button></div>
+<style>#warn{position:fixed;left:8px;right:8px;bottom:8px;top:auto;margin:0 auto;max-width:460px;z-index:10;font-size:14px;line-height:1.5}#warn p{color:var(--ink);max-width:none;margin:0 0 6px}#wok{min-height:36px;min-width:80px}</style>
+<script>
+(()=>{
+// a web page cannot tell what you are listening on, but it can see a long delay or the slow engine
+let told=false;
+function check(){
+  const tourEl=document.getElementById('tour'), box=document.getElementById('warn');
+  if(told||!ctx||!mode||!tourEl.hidden)return;
+  const ms=Math.round(((ctx.baseLatency||0)+(ctx.outputLatency||0))*1000);
+  if(!(ms>=90||mode==='basic'||(navigator.deviceMemory&&navigator.deviceMemory<=2)))return;
+  told=true;
+  let te=false; try{te=localStorage.getItem('swara-lang')==='te';}catch(e){}
+  document.getElementById('wtext').textContent=te
+    ?`ఈ పరికరంలో శబ్దం కొంచెం ఆలస్యంగా వినిపించవచ్చు${ms>=90?` (సుమారు ${ms} ms)`:''}. Bluetooth ఆపి, వైరు ఉన్న హెడ్‌ఫోన్స్ లేదా స్పీకర్ వాడండి. అయినా ఆలస్యం ఉంటే, వేరే ఫోన్‌లో ప్రయత్నించండి.`
+    :`This device may be slow to respond${ms>=90?` (about ${ms} ms delay)`:''}. Turn Bluetooth audio off and use wired headphones or the speaker. If it still lags, try another device.`;
+  box.hidden=false;
+}
+document.getElementById('wok').onclick=()=>{document.getElementById('warn').hidden=true;};
+addEventListener('pointerup',()=>setTimeout(check,600));
+})();
 </script>
 </body>
 </html>

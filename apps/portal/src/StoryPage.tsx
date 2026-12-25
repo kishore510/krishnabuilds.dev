@@ -24,13 +24,21 @@ export function StoryPage({ story }: { story: Story }) {
         </p>
         <header className="story__head">
           {story.draft && <p className="story__draft">Draft</p>}
+          {story.logo && <img src={story.logo} alt="" width={96} height={96} />}
           <h1>The story of {story.app}</h1>
           <Paragraph block={story.intro} />
-          {app && isOpen(app) && (
-            <a className="button button--primary" href={app.url}>
-              Open {story.app}
-            </a>
-          )}
+          <div className="hero__links">
+            {app && isOpen(app) && (
+              <a className="button button--primary" href={app.url}>
+                Open {story.app}
+              </a>
+            )}
+            {story.guide && (
+              <a className="button" href={story.guide.url}>
+                {story.guide.label}
+              </a>
+            )}
+          </div>
         </header>
         {(Object.keys(sectionTitles) as (keyof Story["sections"])[]).map(
           (key) => (

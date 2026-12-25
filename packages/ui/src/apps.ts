@@ -92,4 +92,13 @@ export const apps: AppEntry[] = [
     status: "live",
     stack: ["HTML", "Canvas", "Cloudflare"],
   },
+  {
+    name: "Swara Slide",
+    blurb: "Play Indian instruments with your fingers. Swap a few minutes of scrolling for music of your own.",
+    // Served by the portal itself. No trailing slash: vite.config.ts adds one.
+    url: "https://krishnabuilds.dev/swara",
+    group: "play",
+    status: "live",
+    stack: ["HTML", "Canvas", "Web Audio", "Cloudflare"],
+  },
 ];

@@ -16,7 +16,7 @@ Guidance for Claude (and humans) working in this repo.
 | **Story Maps** | Illustrated, data-driven story maps; one self-contained page per story. Notes in `apps/story-maps/CLAUDE.md` |
 | **Blanketby** | Bedtime stories for toddlers, built in phases. Plan in `docs/blanketby/plan.md`; notes in `apps/blanketby/CLAUDE.md` |
 | **Kathalu** | Telugu village tales told aloud, with painted pictures that move. Notes in `apps/kathalu/CLAUDE.md` |
-| **Swara Slide** | Touch synth for Indian instruments; one self-contained page in `apps/portal/public/swara/`. Notes in `docs/swara/README.md` |
+| **Swara Slide** | Touch synth for Indian instruments, one self-contained page in `apps/portal/public/swara/`. Notes in `docs/swara/README.md` |
 | **Stonks** | Portfolio tracker: GitHub Actions cron + D1 + read-only Worker dashboard |
 
 The Android allotment app is a **separate repo** and does not live here.
