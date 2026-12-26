@@ -39,6 +39,33 @@ for (const inst of names) {
   }
 }
 
+// Taraf pad: rings on after the note, stays within the loudness of the loudest instruments, and dies away once let go
+for (const inst of names) {
+  const ring = (pad) => {
+    const engine = makeEngine(sr);
+    const part = (seconds) => {
+      const out = new Float32Array(sr * seconds);
+      engine.render(out);
+      return { level: Math.sqrt(out.reduce((t, v) => t + v * v, 0) / out.length), peak: out.reduce((t, v) => Math.max(t, Math.abs(v)), 0) };
+    };
+    engine.msg({ t: 'tone', warm: 0.65, glide: 0.6, room: 0.55, sus: 1, vib: 0.3, symp: 0.5 });
+    engine.msg({ t: 'symp', freqs: [0, 4, 7, 12, 16, 19, 24].map((s) => 138.6 * 2 ** (s / 12)) });
+    if (pad) engine.msg({ t: 'taraf', a: 1, b: 1 });
+    engine.msg({ t: 'on', id: 1, f: 277.2, inst, b: 0.5 });
+    const held = part(1.5);
+    engine.msg({ t: 'off', id: 1 });
+    part(0.5);
+    const after = part(0.5);
+    engine.msg({ t: 'taraf', a: 0 });
+    part(3);
+    return { held, after, end: part(0.5) };
+  };
+  const [off, on] = [ring(false), ring(true)];
+  const ok = on.after.level > off.after.level * 1.5 && on.held.peak < 0.99 && on.held.level < 0.4 && on.end.level < 0.005;
+  failed ||= !ok;
+  console.log(`${ok ? 'ok  ' : 'FAIL'} taraf ${inst.padEnd(10)} ring ${off.after.level.toFixed(3)} to ${on.after.level.toFixed(3)}, held ${off.held.level.toFixed(3)} to ${on.held.level.toFixed(3)}, peak ${on.held.peak.toFixed(2)}, end ${on.end.level.toFixed(4)}`);
+}
+
 // Learn tunes: line lengths add up, notes run in order, sit in the raag and fit the default keyboard
 const cut = (from, to) => html.split(from)[1].split(to)[0];
 const RAAGS = new Function(`return {${cut('const RAAGS={', '};')}}`)();
