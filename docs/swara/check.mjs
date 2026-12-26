@@ -43,12 +43,15 @@ for (const inst of names) {
 const cut = (from, to) => html.split(from)[1].split(to)[0];
 const RAAGS = new Function(`return {${cut('const RAAGS={', '};')}}`)();
 const TUNES = new Function(`${cut('<script id="tunes">', '</script>')}; return TUNES`)();
-for (const { name, raag, lines, notes } of TUNES) {
+const TAALS = new Function(`return {${cut('const TAALS={', '};')}}`)();
+for (const { name, raag, lines, notes, taal, beat } of TUNES) {
   const pitches = notes.flatMap(([, , n]) => (Array.isArray(n) ? n.map((p) => p[1]) : [n]));
   const ok =
     lines.reduce((sum, [, count]) => sum + count, 0) === notes.length &&
     notes.every(([at, len], i) => len > 0 && (i === 0 || at > notes[i - 1][0])) &&
-    pitches.every((n) => n >= 0 && n <= 32 && RAAGS[raag]?.includes(n % 12));
+    pitches.every((n) => n >= 0 && n <= 32 && RAAGS[raag]?.includes(n % 12)) &&
+    // with tabla, every line fills whole cycles
+    (!taal || lines.every(([, , from, to]) => (to - from) % (TAALS[taal].split(/[ |]/).length * beat) === 0));
   failed ||= !ok;
   console.log(`${ok ? 'ok  ' : 'FAIL'} tune: ${name}`);
 }

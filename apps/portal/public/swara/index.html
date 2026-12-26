@@ -329,7 +329,7 @@ function makeEngine(sr){
   return {
     msg(m){
       if(m.t==='kit'){kit=m.kit;return;}
-      if(m.t==='tabla'){tabla=m.on?m:null;beat=0;clock=0;queue=[];return;}
+      if(m.t==='tabla'){tabla=m.on?m:null;beat=Math.ceil((m.from||0)-1e-6);clock=(beat-(m.from||0))*sr*60/m.bpm;queue=[];return;}
       if(m.t==='on'){
         const plucked=['sitar','veena','sarod','santoor'].includes(m.inst);
         const nv=plucked?ks(m.f,m.inst,m.b):sus(m.f,m.inst,m.b);
@@ -714,11 +714,14 @@ const TAALS={
  'Ektal (12)':'Dhin Dhin|Dha_Ge Ti_Ra_Ki_Ta|Tu Na|Kat Ta|Dha_Ge Ti_Ra_Ki_Ta|Dhin Na'};
 for(const t in TAALS)$('taal').add(new Option(t));
 let bpm=120, tablaOn=false, t0=0, shown=-1;
+let lesson=null;   // while Learn plays a tune with tabla: a function giving the beat it has reached
 const beats=()=>TAALS[$('taal').value].split('|').flatMap(sec=>sec.split(' ').map((b,i)=>({bol:b.replaceAll('_',' '),first:i===0})));
 function playTabla(){
+  const from=lesson?lesson():0;
   $('bpm').value=bpm+' bpm';
-  send({t:'tabla',on:tablaOn,bols:beats().map(b=>b.bol),bpm,f:saFreq()*2});
-  if(ctx)t0=ctx.currentTime; shown=-1;
+  send({t:'tabla',on:tablaOn,bols:beats().map(b=>b.bol),bpm,from,f:saFreq()*2});
+  if(ctx)t0=ctx.currentTime-from*60/bpm;
+  $('bols').children[shown]?.classList.remove('on'); shown=-1;
 }
 function showBols(){
   $('bols').replaceChildren(...beats().map(b=>{const s=document.createElement('span');s.textContent=b.bol.replaceAll(' ','');if(b.first)s.className='clap';return s;}));
@@ -730,7 +733,7 @@ function follow(){
   requestAnimationFrame(follow);
 }
 $('tabla').onclick=async()=>{
-  await start(); tablaOn=!tablaOn; $('tabla').setAttribute('aria-pressed',tablaOn); $('taalbar').hidden=!tablaOn;
+  await start(); tablaOn=!tablaOn; $('tabla').setAttribute('aria-pressed',tablaOn); $('taalbar').hidden=!tablaOn&&!$('taalbar').classList.contains('lesson');
   showBols(); playTabla(); follow(); awake();
 };
 $('taal').onchange=()=>{showBols();playTabla();};
@@ -853,12 +856,13 @@ $('reset').onclick=()=>{try{localStorage.removeItem('swara-settings');}catch(e){
 restore(); tune(); plays('GET');
 </script>
 <style>#learnbar{display:flex;gap:6px;align-items:center;padding:0 6px 4px;font-size:12px}#learnbar[hidden]{display:none}#learnbar select,#learnbar button{padding:3px 8px;min-height:30px}#tline{max-width:190px}#lspeed{min-width:3.2em;text-align:center}
-#swars{display:flex;gap:2px;padding:0 6px 4px}#swars[hidden]{display:none}#swars span{flex:1;min-width:0;text-align:center;padding:3px 0;border-radius:4px;background:var(--panel);color:var(--dim);font-size:11px;white-space:nowrap;overflow:hidden}#swars span.on{background:var(--brass);color:#241508}
+#swars{display:flex;gap:2px;padding:0 6px 4px}#swars[hidden]{display:none}#swars span{flex:1;min-width:0;text-align:center;padding:3px 0;border-radius:4px;background:var(--panel);color:var(--dim);font-size:11px;white-space:nowrap;overflow:hidden}#swars span.sam{box-shadow:inset 3px 0 var(--brass)}#taalbar.lesson select,#taalbar.lesson button{display:none}#swars span.on{background:var(--brass);color:#241508}
 @media (max-width:600px){#learnbar{flex-wrap:wrap}#swars{display:grid;grid-template-columns:repeat(10,1fr)}}</style>
 <script id="tunes">
 // Tunes for the Learn button. Notes are [starts at (ms), length (ms), note, strength]. The note is in semitones,
 // 12 being the Sa in the middle of the keyboard, or a list of [ms into the note, semitones] steps for a slide.
-// Each line is [title, how many notes]. Traditional or out-of-copyright tunes only.
+// Each line is [title, how many notes]. A tune with a taal also needs its beat in ms, the beat of the cycle it starts
+// on (from), and lines a whole number of cycles long, with their start and end in ms (written() adds these). Traditional or out-of-copyright tunes only.
 const TUNES=(()=>{
   // evenly timed tunes are written as [note, beats]
   const even=(ms,lines)=>{let at=0;return {lines:lines.map(([t,n])=>[t,n.length]),notes:lines.flatMap(([,n])=>n.map(([s,b])=>{const note=[at,Math.round(ms*b*0.88),s,1];at+=ms*b;return note;}))};};
@@ -867,7 +871,7 @@ const TUNES=(()=>{
   const written=(ms,pitch,lines)=>{
     let at=0; const notes=[], counts=[];
     for(const [title,text] of lines){
-      const before=notes.length; let slide=false;
+      const before=notes.length, start=at; let slide=false;
       for(const w of text.match(/[~;,]|\.?[A-Za-z]'?/g)){
         const last=notes.at(-1);
         if(w==='~'){slide=true;continue;}
@@ -877,7 +881,7 @@ const TUNES=(()=>{
         if(slide){last[2].push([at-last[0],semi]);last[1]+=d;slide=false;}else notes.push([at,d-25,[[0,semi]],1]);
         at+=d;
       }
-      counts.push([title,notes.length-before]);
+      counts.push([title,notes.length-before,start,at]);
     }
     return {lines:counts,notes};
   };
@@ -903,6 +907,16 @@ const TUNES=(()=>{
       ['Saama nigamaja sudhaamaya',"S ; M N D N S' N S' , g' S' N D~N S' G'"],
       ['Vichakshana gunasheela',"M' ; m' g' S' s' n D d~n s' g' S' , n D , n s'~n~d~m g~m d n"],
       ['Back to the start',"M ; G~S .N .D .N .N S ; ; ;"]])},
+    // our own small gat, taans and tihai, made from everyday Yaman phrases. Each line starts on khali (beat 9), so the
+    // ninth beat of a line is sam. The gat's opening leads into each taan, as it would in a performance
+    {name:'Yaman with tabla',raag:'Yaman',taal:'Teental (16)',beat:750,from:8,...written(750,{S:12,R:14,G:16,M:18,P:19,D:21,N:23},[
+      ['Climb to sam, then down',".N R G M D N S' ; S' N D P M G R S"],
+      ['The gat',".N .N R R G M P M G ; ; R .N R S ;"],
+      ['The gat, going higher',".N .N R R G M P M G M D N D P R S"],
+      ['Antara, up to high Sa',"G G M D N N S' S' S' ; N R' S' N D P"],
+      ['Gat, then a straight taan',".N .N R R G M P M .n r g m d n s' r' s' n d p m g r s"],
+      ['Gat, then a turning taan',".N .N R R G M P M .n r g r g m g m d n d p m g r s"],
+      ['Tihai: three times, to sam',".n r g r s , .n r g r s , .n r g r S ; ; ; ; ; ; ;"]])},
     // played on Swara Slide by the site's owner, with the timing and strength kept as played
     {name:'Vaishnava Jana To',raag:'Khamaj',
       lines:[['Vaishnava jana to',16],['Peeda parayi jaane re',16],['Para dukhe upakara kare',16],['Para dukhe, a second time',18],['Mana abhimana na aane re',16]],
@@ -919,6 +933,9 @@ const TUNES=(()=>{
 let now=TUNES[0], line=-1, at=0, clock=0, next=0, speed=1, prev=null, shownLine=-1;
 const on=new Map(), first=l=>now.lines.slice(0,l).reduce((n,x)=>n+x[1],0);
 const range=()=>line<0?[0,now.notes.length]:[first(line),first(line)+now.lines[line][1]];
+// a tune with tabla plays in whole cycles: where this part starts and ends, and one cycle, in ms
+const span=()=>line<0?[now.lines[0][2],now.lines.at(-1)[3]]:now.lines[line].slice(2);
+const cycle=()=>beats().length*now.beat;
 const startOf=n=>Array.isArray(n[2])?n[2][0][1]:n[2];
 // every key that sounds this note; the one nearest the last key is used, so the hand moves least
 function place(semi){
@@ -942,7 +959,9 @@ function chips(l){
       if($('names').getAttribute('aria-pressed')==='true'||!KOMAL.includes(semi%12))u.style.textDecoration='none';
       s.append(k?'~':'',semi<12?'.':'',u,semi>=24?"'":'');
     });
-    s.style.flexGrow=all.length; return s;}));
+    s.style.flexGrow=all.length;
+    if(now.taal&&(now.from*now.beat+n[0])%cycle()===0)s.className='sam';
+    return s;}));
 }
 function light(i){
   let l=0; while(i>=first(l+1))l++;
@@ -960,6 +979,10 @@ function begin(i){
 function tick(){
   if(!learning)return;
   const t=ctx.currentTime, [a,b]=range(); at+=(t-clock)*1000*speed; clock=t;
+  if(now.taal&&at>=span()[1]){
+    if($('lloop').getAttribute('aria-pressed')!=='true'){stop();rewind();return;}
+    hush(); next=a; at-=span()[1]-span()[0];   // straight round again, so the tabla never breaks
+  }
   while(next<b&&now.notes[next][0]<=at)begin(next++);
   for(const [i,s] of on){
     const [from,len,path]=now.notes[i], into=at-from;
@@ -974,33 +997,48 @@ function tick(){
   }
   const n=now.notes[next];
   upNext=next<b&&n?place(startOf(n)):null;
-  if(next>=b&&!on.size){
+  if(!now.taal&&next>=b&&!on.size){
     if($('lloop').getAttribute('aria-pressed')==='true'){rewind();at-=500*speed;}
     else{stop();rewind();return;}
   }
   draw(); requestAnimationFrame(tick);
 }
-function rewind(){next=range()[0];at=now.notes[next][0]-300*speed;prev=null;light(next);}
-function stop(){hush();learning=false;upNext=null;$('lplay').textContent='\u25b6 Play';draw();awake();}
+function rewind(){next=range()[0];at=now.taal?span()[0]-cycle():now.notes[next][0]-300*speed;prev=null;light(next);}
+// one cycle of tabla comes first, then the tune joins it
+function withTabla(on){
+  if(!now.taal)return;
+  const was=tablaOn;
+  lesson=on?()=>((at+(ctx.currentTime-clock)*1000*speed)/now.beat+now.from+beats().length)%beats().length:null;
+  tablaOn=on; bpm=Math.round(60000/now.beat*speed); $('tabla').setAttribute('aria-pressed',on);
+  playTabla(); if(on&&!was)follow();
+}
+function stop(){if(learning)withTabla(false);hush();learning=false;upNext=null;$('lplay').textContent='\u25b6 Play';draw();awake();}
 async function play(){
   await start(); if(learning||!$('tour').hidden||$('learnbar').hidden)return;
-  learning=true; clock=ctx.currentTime; $('lplay').textContent='\u275a\u275a Pause'; awake(); requestAnimationFrame(tick);
+  learning=true; clock=ctx.currentTime; withTabla(true); $('lplay').textContent='\u275a\u275a Pause'; awake(); requestAnimationFrame(tick);
 }
 function choose(){
   stop(); now=TUNES[+$('ltune').value]; line=-1; shownLine=-1;
   $('tline').replaceChildren(new Option('Whole tune',-1),...now.lines.map((l,i)=>new Option(`${i+1}. ${l[0]}`,i)));
-  $('raag').value=now.raag; tune(); rewind();
+  $('raag').value=now.raag; tune(); taalbar(true); rewind();
+}
+function taalbar(open){
+  const own=open&&!!now.taal;
+  $('taalbar').classList.toggle('lesson',own); $('taalbar').hidden=!own&&!tablaOn;
+  if(!own)return;
+  if(tablaOn){tablaOn=false;$('tabla').setAttribute('aria-pressed',false);}
+  $('taal').value=now.taal; bpm=Math.round(60000/now.beat*speed); showBols(); playTabla();
 }
 TUNES.forEach((t,i)=>$('ltune').add(new Option(t.name,i)));
 $('ltune').onchange=choose;
 $('tline').onchange=()=>{const was=learning;stop();line=+$('tline').value;rewind();if(was)play();};
 $('lplay').onclick=()=>learning?stop():play();
 $('lloop').onclick=()=>$('lloop').setAttribute('aria-pressed',$('lloop').getAttribute('aria-pressed')!=='true');
-const pace=d=>{speed=Math.min(1.5,Math.max(0.3,Math.round((speed+d)*10)/10));$('lspeed').value=Math.round(speed*100)+'%';};
+const pace=d=>{speed=Math.min(1.5,Math.max(0.3,Math.round((speed+d)*10)/10));$('lspeed').value=Math.round(speed*100)+'%';if(now.taal&&!$('learnbar').hidden){bpm=Math.round(60000/now.beat*speed);playTabla();}};
 $('lslow').onclick=()=>pace(-0.1); $('lfast').onclick=()=>pace(0.1); pace(0);
 $('learn').onclick=()=>{
   const open=$('learnbar').hidden; $('learnbar').hidden=$('swars').hidden=!open; $('learn').setAttribute('aria-pressed',open);
-  if(open){$('tone').hidden=true;$('tonebtn').setAttribute('aria-pressed',false);choose();}else stop();
+  if(open){$('tone').hidden=true;$('tonebtn').setAttribute('aria-pressed',false);choose();}else{stop();taalbar(false);}
 };
 $('names').addEventListener('click',()=>{if(!$('learnbar').hidden){shownLine=-1;light(Math.max(range()[0],next-(on.size?1:0)));}});
 $('help').addEventListener('click',()=>{if(learning)stop();});
