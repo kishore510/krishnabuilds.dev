@@ -38,7 +38,7 @@ button[aria-pressed=true]{background:var(--brass);color:#241508}
 </style>
 <header>
 <h1>Swara Slide</h1>
-<select id="inst" aria-label="Instrument"><option value="sitar">Sitar</option><option value="sarod">Sarod</option><option value="santoor">Santoor</option><option value="violin">Violin</option><option value="harmonium">Harmonium</option><option value="shehnai">Shehnai</option><option value="sax">Saxophone</option><option value="clarinet">Clarinet</option><option value="veena">Veena</option><option value="bansuri">Bansuri</option><option value="sarangi">Sarangi</option></select>
+<select id="inst" aria-label="Instrument"><option value="sitar">Sitar</option><option value="sarod">Sarod</option><option value="slide">Slide guitar</option><option value="santoor">Santoor</option><option value="violin">Violin</option><option value="harmonium">Harmonium</option><option value="shehnai">Shehnai</option><option value="sax">Saxophone</option><option value="clarinet">Clarinet</option><option value="veena">Veena</option><option value="bansuri">Bansuri</option><option value="sarangi">Sarangi</option></select>
 <select id="raag" aria-label="Raag"></select>
 <select id="sa" aria-label="Sa (tonic)"></select>
 <span class="oct"><button id="down" aria-label="Octave down">&#9664;</button><output id="octv">Oct +1</output><button id="up" aria-label="Octave up">&#9654;</button></span>
@@ -88,7 +88,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 <label>Glide (longer = smoother slide)<input type="range" id="glide" min="0" max="1" step="0.05" value="0.6"></label>
 <label>Sustain (far right = rings while held)<input type="range" id="sus" min="0" max="1" step="0.05" value="1"></label>
 <label>Vibrato on held notes<input type="range" id="vib" min="0" max="1" step="0.05" value="0.3"></label>
-<label>Sympathetic strings (sitar, sarod, sarangi, santoor)<input type="range" id="symp" min="0" max="1" step="0.05" value="0.5"></label>
+<label>Sympathetic strings (sitar, sarod, slide guitar, sarangi, santoor)<input type="range" id="symp" min="0" max="1" step="0.05" value="0.5"></label>
 <label>Room echo<input type="range" id="room" min="0" max="1" step="0.05" value="0.55"></label>
 </section>
 <section class="card"><h3>Tanpura</h3>
@@ -170,10 +170,14 @@ function makeEngine(sr){
     return y;
   }
   function ks(f,inst,bright){
-    if(inst==='sitar')bright*=0.6; if(inst==='sarod')bright=Math.min(1,bright+0.35); if(inst==='santoor')bright=1;
+    if(inst==='sitar')bright*=0.6; if(inst==='sarod')bright=Math.min(1,bright+0.35); if(inst==='santoor')bright=1; if(inst==='slide')bright=0.3+0.5*bright;
     const v={type:'ks',buf:new Float32Array(N),w:0,f:f,m:f,target:f,last:0,inst:inst,rel:false,env:1,dc:0,px:0,age:0,floor:0,hist:new Float32Array(N),h:0,cnt:0,sum:0};
     const len=Math.ceil(sr/f); let lp=0; const a=0.22+0.45*bright, pick=Math.floor(len*0.13)+1, n=new Float32Array(len);
-    for(let i=0;i<len;i++){lp+=a*((Math.random()*2-1)-lp);n[i]=lp;}
+    for(let i=0;i<len;i++){
+      // the slide guitar gets one clean pluck with a little scrape, so every note starts alike
+      const x=inst==='slide'?(i<4?1:0.05*(Math.random()*2-1)):Math.random()*2-1;
+      lp+=a*(x-lp);n[i]=lp;
+    }
     let peak=1e-6; const x=new Float32Array(len);
     for(let i=0;i<len;i++){x[i]=n[i]-n[(i+len-pick)%len];peak=Math.max(peak,Math.abs(x[i]));}
     for(let i=0;i<len;i++) v.buf[(N-len+i)%N]=x[i]*0.55/peak;
@@ -181,14 +185,14 @@ function makeEngine(sr){
   }
   function tickKs(v){
     const gl=v.quick?0.004:glide*1.8; v.m+=(v.target-v.m)*gl; v.f+=(v.m-v.f)*gl;
-    const s=v.inst==='veena'?0.5:v.inst==='tanpura'?0.25:v.inst==='sarod'?0.4:v.inst==='santoor'?0.12:0.3;
+    const s=v.inst==='veena'?0.5:v.inst==='tanpura'?0.25:v.inst==='sarod'?0.4:v.inst==='santoor'?0.12:v.inst==='slide'?0.12:0.3;
     let f=v.f;
     if(v.inst!=='tanpura'&&v.age>sr*0.7){
       const t=v.age/sr-0.7;
       f*=1+vib*0.006*Math.min(1,t/1.2)*Math.sin(6.2832*4.6*t);
     }
     let d=sr/f-s;
-    const jaw=(v.inst==='sitar'?0.8:v.inst==='tanpura'?2.6:v.inst==='sarod'?0.45:v.inst==='santoor'?0:0.2)*Math.min(1,300/v.f);
+    const jaw=(v.inst==='sitar'?0.8:v.inst==='tanpura'?2.6:v.inst==='sarod'?0.45:v.inst==='santoor'||v.inst==='slide'?0:0.2)*Math.min(1,300/v.f);
     d-=jaw*Math.min(1,Math.max(0,v.last));
     let r=v.w-d; if(r<0)r+=N;
     const i=r|0, u=r-i, b=v.buf;
@@ -215,6 +219,19 @@ function makeEngine(sr){
     v.w=(v.w+1)&(N-1); v.last=y;
     v.env=Math.max(Math.abs(y),v.env*0.9995);
     return y*Math.min(1,++v.age/(sr*0.006));
+  }
+  // slide guitar: a steel string through a warm amp. The low end is thinned, the string is pushed
+  // into soft clipping so it sings, then the box favours 800 to 1350 Hz and little passes 3 kHz.
+  const peak=(f,q,db)=>{const w=6.2832*f/sr, A=Math.pow(10,db/40), al=Math.sin(w)/(2*q), a0=1+al/A;
+    return [(1+al*A)/a0,-2*Math.cos(w)/a0,(1-al*A)/a0,-2*Math.cos(w)/a0,(1-al/A)/a0];};
+  const BOX=[peak(1050,1.1,11),peak(1800,2.2,-12),peak(2400,3,5)], boxLow=1-Math.exp(-6.2832*2600/sr), boxHigh=1-Math.exp(-6.2832*650/sr);
+  function box(v,x){
+    const z=v.z||(v.z=new Float64Array(9));
+    z[0]+=boxHigh*(x-z[0]); x=x-0.92*z[0];
+    x=Math.tanh(x*9+0.15)-0.1489;
+    for(let i=0;i<3;i++){const c=BOX[i],j=1+i*2,y=c[0]*x+z[j];z[j]=c[1]*x-c[3]*y+z[j+1];z[j+1]=c[2]*x-c[4]*y;x=y;}
+    z[7]+=boxLow*(x-z[7]); z[8]+=boxLow*(z[7]-z[8]);
+    return z[8]*0.13;
   }
   function sus(f,inst,bright){return {type:'sus',f:f,m:f,target:f,inst:inst,bright:bright,ph:0,vib:0,age:0,env:0,rel:false,lp:0,b1:0,b2:0};}
   function tickSus(v){
@@ -331,7 +348,7 @@ function makeEngine(sr){
       if(m.t==='kit'){kit=m.kit;return;}
       if(m.t==='tabla'){tabla=m.on?m:null;beat=0;clock=0;queue=[];return;}
       if(m.t==='on'){
-        const plucked=['sitar','veena','sarod','santoor'].includes(m.inst);
+        const plucked=['sitar','veena','sarod','santoor','slide'].includes(m.inst);
         const nv=plucked?ks(m.f,m.inst,m.b):sus(m.f,m.inst,m.b);
         if(plucked)nv.twin=ks(m.f*(m.inst==='santoor'?1.0025:1.0016),m.inst,m.b*0.7);
         nv.vel=nv.velT=m.v??1;
@@ -355,8 +372,9 @@ function makeEngine(sr){
         let mix=0, feed=0;
         for(const [id,v] of voices){
           let y=v.twin?0.7*tickKs(v)+0.35*tickKs(v.twin):v.type==='ks'?tickKs(v):tickSus(v);
+          if(v.inst==='slide')y=box(v,y);
           v.vel+=(v.velT-v.vel)*0.0007; y*=v.vel;
-          mix+=y*0.7; if(['sitar','sarangi','sarod','santoor'].includes(v.inst))feed+=y;
+          mix+=y*0.7; if(['sitar','sarangi','sarod','santoor','slide'].includes(v.inst))feed+=y;
           if(v.env<0.001&&(v.rel||v.type==='ks'))voices.delete(id);
         }
         let sh=0;
@@ -1025,7 +1043,7 @@ const STEPS=[
   'స్వరం పలికించండి','ఒక వృత్తం మీద వేలు పెట్టి పట్టుకోండి. వేలు ఉన్నంతసేపు స్వరం వినిపిస్తుంది. కుడి వైపు, పై వరుసల్లో స్థాయి పెరుగుతుంది. ప్రకాశవంతంగా ఉన్న వృత్తాలు మీరు ఎంచుకున్న రాగానికి చెందినవి.'],
  [['#stage'],'Slide and shake','Without lifting, slide to another note for meend. Rock your finger quickly left and right on a note for gamak.',
   'మీండ్ మరియు గమకం','వేలు ఎత్తకుండా మరో స్వరానికి జారండి, అదే మీండ్. ఒక స్వరం మీద వేలిని వేగంగా ఎడమకు, కుడికి కదిలించండి, అదే గమకం.'],
- [['#inst'],'Choose an instrument','Sitar, sarod, sarangi, bansuri, saxophone and more.',
+ [['#inst'],'Choose an instrument','Sitar, sarod, slide guitar, sarangi, bansuri, saxophone and more.',
   'వాయిద్యం ఎంచుకోండి','సితార్, సరోద్, సారంగి, వేణువు (Bansuri), శాక్సోఫోన్ ఇంకా మరెన్నో.'],
  [['#raag','#sa'],'Choose the raag and Sa','The raag decides which notes light up. Sa sets your pitch: match it to your voice or the song.',
   'రాగం, శృతి ఎంచుకోండి','రాగాన్ని బట్టి ఏ స్వరాలు వెలుగుతాయో నిర్ణయమవుతుంది. Sa అంటే మీ శృతి: మీ గొంతుకు లేదా పాటకు సరిపోయేది ఎంచుకోండి.'],
