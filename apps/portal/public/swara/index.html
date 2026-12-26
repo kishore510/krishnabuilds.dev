@@ -30,7 +30,7 @@ body{background:var(--bg);color:var(--ink);font:14px system-ui,sans-serif;displa
 <body>
 <style>
 header{display:flex;flex-wrap:wrap;gap:4px;padding:4px 6px;align-items:center;font-size:12px}
-header select,header button{padding:4px 6px}#raag{max-width:112px}#learn{border-color:var(--brass)}
+header select,header button{padding:4px 6px}#raag{max-width:112px}#learn{border-color:var(--brass)}@media (max-width:980px){header{gap:3px;padding:4px}header select,header button{padding:4px}}@media (max-width:870px){#raag{max-width:94px}#inst{max-width:86px}}
 .oct{display:flex;align-items:center;gap:4px}.oct output{min-width:3.6em;text-align:center}
 h1{font:600 15px Georgia,serif;color:var(--brass);margin-right:6px}@media (max-width:980px){h1{display:none}}
 select,button{background:var(--panel);color:var(--ink);border:1px solid #6b4a2b;border-radius:8px;padding:7px 9px;font:inherit}
@@ -46,6 +46,7 @@ button[aria-pressed=true]{background:var(--brass);color:#241508}
 <button id="rec" aria-pressed="false">&#9679; Rec</button>
 <button id="drone" aria-pressed="false">Tanpura</button>
 <button id="tabla" aria-pressed="false">Tabla</button>
+<button id="tarafbtn" aria-pressed="false">Taraf</button>
 <button id="learn" aria-pressed="false">Learn</button>
 <button id="full">Full screen</button>
 <button id="help" aria-label="Help: how to play">? Help</button>
@@ -54,6 +55,14 @@ button[aria-pressed=true]{background:var(--brass);color:#241508}
 <style>
 #stage{flex:1;position:relative;min-height:0;touch-action:none}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#stage{--pad:clamp(68px,12vw,130px)}#stage.pad canvas{left:var(--pad);width:calc(100% - var(--pad))}
+#pad{position:absolute;left:0;top:0;bottom:0;width:var(--pad);overflow:hidden;touch-action:none;border-right:2px solid var(--brass);background:linear-gradient(#3a2417,#1d1310);cursor:pointer;--ring:0}#pad[hidden]{display:none}
+#pad i{position:absolute;inset:0;opacity:calc(.25 + .75*var(--ring));background:repeating-linear-gradient(90deg,transparent 0 11px,var(--brass) 11px 12px);pointer-events:none}
+#pad span{position:absolute;left:0;right:0;text-align:center;font-size:11px;white-space:nowrap;letter-spacing:-.2px;color:var(--ink);pointer-events:none}#pad span b{background:#2c1d17;border-radius:6px;padding:2px 6px;font-weight:500}
+#ripple{position:absolute;width:0;height:0;pointer-events:none}#ripple[hidden]{display:none}
+#ripple::before,#ripple::after{content:'';position:absolute;left:-44px;top:-44px;width:88px;height:88px;border-radius:50%;border:2px solid var(--brass);background:radial-gradient(circle,rgba(255,224,150,.7),rgba(217,164,65,0) 65%)}
+#ripple::after{background:none;animation:ripple 1.3s ease-out infinite}.still #ripple::after{animation:none}
+@keyframes ripple{from{transform:scale(.5);opacity:1}to{transform:scale(2.1);opacity:0}}
 #start{position:absolute;inset:0;width:100%;height:100%;font-size:20px;background:rgba(29,19,16,.82);color:#f0bd55}
 </style>
 <style>#tone{position:absolute;inset:0;z-index:2;background:var(--panel);overflow:auto;touch-action:pan-y;padding:0 14px 14px}#tone[hidden]{display:none}
@@ -73,7 +82,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 <div id="taalbar" hidden><select id="taal" aria-label="Taal"></select><button id="slower" aria-label="Slower">&minus;</button><output id="bpm"></output><button id="faster" aria-label="Faster">+</button><div id="bols"></div></div>
 <div id="learnbar" hidden><select id="ltune" aria-label="Tune"></select><select id="tline" aria-label="Part of the tune"></select><button id="lplay">&#9654; Play</button><button id="lslow" aria-label="Slower">&minus;</button><output id="lspeed"></output><button id="lfast" aria-label="Faster">+</button><button id="lloop" aria-pressed="false">Repeat</button></div>
 <div id="swars" hidden></div>
-<main id="stage"><div id="turn">Turn your phone sideways to play</div><div id="take" class="pop" hidden><div class="top"><b>Your take</b><button id="shut" aria-label="Close">&times;</button></div><audio id="player" controls></audio><button id="share" hidden>Share</button> <button id="save" hidden>Save file</button> <button id="copy" hidden>Copy notes</button> <button id="close">Close</button><p id="msg"></p></div><div id="tone" hidden><div class="bar"><h2>Settings</h2><button id="reset">Reset to defaults</button><button id="done">Done</button></div><p id="info" style="margin:0 12px 6px;opacity:.75;font-size:13px"></p><div class="cards">
+<main id="stage"><div id="pad" hidden role="img" aria-label="Taraf pad: hold it while you play to make the strings ring. Up rings more, right is brighter."><i></i><span style="top:8px"><b>More ring</b></span><span style="bottom:22px"><b>Less ring</b></span><span style="bottom:4px;color:var(--dim)">soft &#8596; bright</span><div id="ripple" hidden></div></div><div id="turn">Turn your phone sideways to play</div><div id="take" class="pop" hidden><div class="top"><b>Your take</b><button id="shut" aria-label="Close">&times;</button></div><audio id="player" controls></audio><button id="share" hidden>Share</button> <button id="save" hidden>Save file</button> <button id="copy" hidden>Copy notes</button> <button id="close">Close</button><p id="msg"></p></div><div id="tone" hidden><div class="bar"><h2>Settings</h2><button id="reset">Reset to defaults</button><button id="done">Done</button></div><p id="info" style="margin:0 12px 6px;opacity:.75;font-size:13px"></p><div class="cards">
 <section class="card"><h3>Keyboard</h3>
 <label>Layout <select id="layout"><option value="fourths">Rows a fourth apart (all 12)</option><option value="octave">One octave per line (all 12)</option><option value="keys">Big swar, small komal/tivra between</option><option value="grid">Raag grid</option></select></label>
 <label>Strings <select id="rows" aria-label="Strings"></select></label>
@@ -106,10 +115,12 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 function makeEngine(sr){
   const N=4096, voices=new Map(), symp=[];
   let sympVol=0.5, sympHp=0, sympX=0;
+  // the Taraf pad: how far the sympathetic strings are opened up (0 to 1) and how bright they are (-1 to 1)
+  let taraf=0, tarafTo=0, shade=0, shadeTo=0, tick64=0, toneNow=0, cut=7000;
   let glide=0, lp1=0, lp2=0, tone=0, room=0.25, sustain=1, vib=0.3, droneVol=0.6, tablaVol=0.45;
   function setTone(m){
     glide=1-Math.exp(-1/(sr*(0.008+0.11*m.glide)));
-    tone=1-Math.exp(-6.2832*(7000*Math.pow(0.22,m.warm))/sr); room=m.room; sustain=m.sus; vib=m.vib; droneVol=m.drone??droneVol; tablaVol=m.tabla??tablaVol; sympVol=m.symp??sympVol;
+    cut=7000*Math.pow(0.22,m.warm); tone=1-Math.exp(-6.2832*cut/sr); toneNow=toneNow||tone; room=m.room; sustain=m.sus; vib=m.vib; droneVol=m.drone??droneVol; tablaVol=m.tabla??tablaVol; sympVol=m.symp??sympVol;
   }
   setTone({glide:0.6,warm:0.5,room:0.55,sus:1,vib:0.3});
   const combs=[0.0297,0.0371,0.0411,0.0437].map(t=>({b:new Float32Array(Math.round(sr*t)),i:0,lp:0,fb:Math.pow(0.001,t/1.6)}));
@@ -199,13 +210,14 @@ function makeEngine(sr){
     const p0=b[(i-1)&(N-1)], p1=b[i&(N-1)], p2=b[(i+1)&(N-1)], p3=b[(i+2)&(N-1)];
     const x=p1+0.5*u*(p2-p0+u*(2*p0-5*p1+4*p2-p3+u*(3*(p1-p2)+p3-p0)));
     const y=(1-s)*x+s*v.px; v.px=x;
-    const t60=v.rel?0.5:(v.inst==='veena'?3.5:v.inst==='tanpura'?7:v.inst==='santoor'?2.2:v.inst==='sarod'?2+9*sustain:3+12*sustain);
+    const t60=v.rel?0.5+1.2*taraf:(v.inst==='veena'?3.5:v.inst==='tanpura'?7:v.inst==='santoor'?2.2:v.inst==='sarod'?2+9*sustain:3+12*sustain);
     let k=Math.pow(0.001,1/(t60*v.f));
     // at full sustain a held string never drops below a share of its opening level
-    const held=sustain>0.97&&!v.rel&&v.inst!=='tanpura'&&v.inst!=='santoor';
+    const held=(sustain>0.97||taraf>0.05)&&!v.rel&&v.inst!=='tanpura'&&v.inst!=='santoor';
     if(held&&v.floor){
-      if(v.env<v.floor) k=1+0.02*(1-v.env/v.floor);
-      else if(v.env>v.floor*1.15) k=Math.max(0.97,1-0.03*(v.env/v.floor-1.15));
+      const least=v.floor*(1+0.6*taraf);           // the pad makes a held string bloom
+      if(v.env<least) k=1+0.02*(1-v.env/least);
+      else if(v.env>least*1.15) k=Math.max(0.97,1-0.03*(v.env/least-1.15));
     }
     // remove build-up below the note: subtract the average of the last period,
     // which leaves the note and its harmonics untouched
@@ -343,6 +355,7 @@ function makeEngine(sr){
     if(done)hits=hits.filter(v=>(v.pos|0)<v.d.length-1&&v.gain>=0.001);
     return y;
   }
+  const ease=1-Math.exp(-1/(sr*0.12)), easeOut=1-Math.exp(-1/(sr*0.35));
   return {
     msg(m){
       if(m.t==='kit'){kit=m.kit;return;}
@@ -357,6 +370,7 @@ function makeEngine(sr){
       }else if(m.t==='move'){const v=voices.get(m.id);if(v){v.target=m.f;v.quick=m.q;if(m.v!==undefined&&v.type==='sus')v.velT=m.v;if(v.twin)v.twin.target=m.f*(v.inst==='santoor'?1.0025:1.0016);}}
       else if(m.t==='off'){const v=voices.get(m.id);if(v){v.rel=true;if(v.twin)v.twin.rel=true;voices.delete(m.id);voices.set('r'+Math.random(),v);}}
       else if(m.t==='tone')setTone(m);
+      else if(m.t==='taraf'){tarafTo=m.a;if(m.a)shadeTo=m.b;}
       else if(m.t==='drone'){
         const restart=m.on&&(!droneOn||m.sa!==droneSa||m.ratio!==first||m.oct!==dOct);
         droneOn=m.on;droneSa=m.sa;dTone=TONES[m.tone]||TONES.shimmer;first=m.ratio;dOct=m.oct;dBeat=60/m.tempo;
@@ -369,30 +383,36 @@ function makeEngine(sr){
     },
     render(out){
       for(let n=0;n<out.length;n++){
-        let mix=0, feed=0;
+        let mix=0, feed=0, rest=0;
+        taraf+=(tarafTo-taraf)*(tarafTo>taraf?ease:easeOut); shade+=((tarafTo?shadeTo:0)-shade)*ease;
+        if((tick64++&63)===0)toneNow=1-Math.exp(-6.2832*Math.min(12000,cut*Math.pow(2.4,shade))/sr);
         for(const [id,v] of voices){
           let y=v.twin?0.7*tickKs(v)+0.35*tickKs(v.twin):v.type==='ks'?tickKs(v):tickSus(v);
           if(v.inst==='slide')y=box(v,y);
           v.vel+=(v.velT-v.vel)*0.0007; y*=v.vel;
-          mix+=y*0.7; if(['sitar','sarangi','sarod','santoor','slide'].includes(v.inst))feed+=y;
+          mix+=y*0.7; if(['sitar','sarangi','sarod','santoor','slide'].includes(v.inst))feed+=y; else rest+=y;
           if(v.env<0.001&&(v.rel||v.type==='ks'))voices.delete(id);
         }
         let sh=0;
+        // with the pad down every instrument sets the strings ringing, and they ring for longer
+        const drive=(feed*(1+taraf)+rest*0.5*taraf)*0.0022, keepOn=0.6*taraf;
         for(const s of symp){
           const o=s.buf[s.i];
           s.lp+=0.92*(o-s.lp);
           const ap=s.c*s.lp+s.x1-s.c*s.y1; s.x1=s.lp; s.y1=ap;
-          s.buf[s.i]=ap*s.g+feed*0.0022;
+          s.buf[s.i]=ap*(s.g+(1-s.g)*keepOn)+drive;
           if(++s.i===s.buf.length)s.i=0;
           sh+=o;
         }
         sympHp=0.995*(sympHp+sh-sympX); sympX=sh; sh=sympHp;
         const dr=tickDrone();
-        let dry=mix+sh*sympVol*2.2; dry+=0.45*resonate(dry);
+        // opened right up they would swamp the note, so the pad also holds them to a steady level under it
+        const own=sh*sympVol*2.2, open=Math.min(1,taraf*2.5);
+        let dry=mix*(1-0.2*taraf)+(open>0.0005?own+(0.08*(0.4+0.6*taraf)*Math.tanh(sh*9)-own)*open:own); dry+=0.45*resonate(dry);
         const tb=tick()*tablaVol;
         dry+=dr*droneVol*0.04;
-        lp1+=tone*(dry-lp1); lp2+=tone*(lp1-lp2);
-        out[n]=Math.tanh((lp2+tb*0.6)*1.9+reverb(lp2+tb*0.2)*room);
+        lp1+=toneNow*(dry-lp1); lp2+=toneNow*(lp1-lp2);
+        out[n]=Math.tanh((lp2+tb*0.6)*1.9+reverb(lp2+tb*0.2)*(room+0.25*taraf));
       }
     }
   };
@@ -539,7 +559,7 @@ async function start(){
 }
 
 function resize(){
-  const d=devicePixelRatio||1; W=stage.clientWidth; H=stage.clientHeight;
+  const d=devicePixelRatio||1; W=cv.clientWidth; H=cv.clientHeight;
   cv.width=W*d; cv.height=H*d; g.setTransform(d,0,0,d,0,0); draw();
 }
 // komal and tivra notes sit between two main swar that are a whole tone apart
@@ -722,6 +742,23 @@ cv.addEventListener('pointermove',e=>{
 for(const ev of ['pointerup','pointercancel','lostpointercapture'])cv.addEventListener(ev,e=>{
   if(touches.delete(e.pointerId)){finger({t:'off',id:e.pointerId});live();}
 });
+// The Taraf pad: hold it with one thumb and the sympathetic strings, tuned to the raag, open up under any
+// instrument. Higher rings more, further right is brighter, and letting go puts the sound back.
+let thumb=null;
+function press(e){
+  const r=$('pad').getBoundingClientRect(), x=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)), y=Math.min(1,Math.max(0,1-(e.clientY-r.top)/r.height));
+  const a=0.3+0.7*y; send({t:'taraf',a,b:x*2-1});
+  $('ripple').hidden=false; $('ripple').style.transform=`translate(${x*r.width}px,${(1-y)*r.height}px)`; $('pad').style.setProperty('--ring',a.toFixed(2));
+}
+function lift(){thumb=null; send({t:'taraf',a:0}); $('ripple').hidden=true; $('pad').style.setProperty('--ring',0);}
+$('pad').addEventListener('pointerdown',e=>{e.preventDefault();unlock();if(thumb!==null)return;thumb=e.pointerId;$('pad').setPointerCapture(thumb);$('pad').classList.toggle('still',$('anim').value==='off');press(e);});
+$('pad').addEventListener('pointermove',e=>{if(e.pointerId===thumb)press(e);});
+for(const ev of ['pointerup','pointercancel','lostpointercapture'])$('pad').addEventListener(ev,e=>{if(e.pointerId===thumb)lift();});
+function showPad(on){
+  if(thumb!==null)lift();
+  $('pad').hidden=!on; stage.classList.toggle('pad',on); $('tarafbtn').setAttribute('aria-pressed',on); resize();
+}
+$('tarafbtn').onclick=()=>{const on=$('pad').hidden;showPad(on);try{on?localStorage.setItem('swara-taraf','1'):localStorage.removeItem('swara-taraf');}catch(e){}};
 // bols per beat (spaces split a beat); | marks where each section starts
 const TAALS={
  'Teental (16)':'Dha Dhin Dhin Dha|Dha Dhin Dhin Dha|Dha Tin Tin Ta|Ta Dhin Dhin Dha',
@@ -841,7 +878,7 @@ $('full').onclick=async()=>{
   else $('full').textContent='Full screen';
 };
 document.addEventListener('visibilitychange',()=>{
-  if(document.hidden){for(const id of touches.keys())finger({t:'off',id});touches.clear();draw();leaveFull();}
+  if(document.hidden){if(thumb!==null)lift();for(const id of touches.keys())finger({t:'off',id});touches.clear();draw();leaveFull();}
   if(ctx)document.hidden?ctx.suspend():ctx.resume(); awake();});
 new ResizeObserver(resize).observe(stage);
 // settings: remember only what has been changed, so improved defaults still reach everyone else
@@ -867,8 +904,9 @@ for(const ev of ['input','change'])document.addEventListener(ev,e=>{
   if(id==='layout'){delete saved.rows;delete saved.cols;}
   saved[id]=e.target.value; keep();
 });
-$('reset').onclick=()=>{try{localStorage.removeItem('swara-settings');}catch(e){}location.reload();};
+$('reset').onclick=()=>{try{localStorage.removeItem('swara-settings');localStorage.removeItem('swara-taraf');}catch(e){}location.reload();};
 restore(); tune(); plays('GET');
+try{if(localStorage.getItem('swara-taraf'))showPad(true);}catch(e){}
 </script>
 <style>#learnbar{display:flex;gap:6px;align-items:center;padding:0 6px 4px;font-size:12px}#learnbar[hidden]{display:none}#learnbar select,#learnbar button{padding:3px 8px;min-height:30px}#tline{max-width:190px}#lspeed{min-width:3.2em;text-align:center}
 #swars{display:flex;gap:2px;padding:0 6px 4px}#swars[hidden]{display:none}#swars span{flex:1;min-width:0;text-align:center;padding:3px 0;border-radius:4px;background:var(--panel);color:var(--dim);font-size:11px;white-space:nowrap;overflow:hidden}#swars span.on{background:var(--brass);color:#241508}
@@ -1051,6 +1089,8 @@ const STEPS=[
   'స్థాయి మార్చండి','బాణం గుర్తులతో మొత్తం కీబోర్డును ఒక స్థాయి (octave) పైకి లేదా కిందికి మార్చవచ్చు.'],
  [['#drone','#tabla'],'Tanpura and tabla','Tap Tanpura for a drone that keeps you in tune. Tap Tabla for a rhythm, then pick the taal and speed.',
   'తంబురా, తబలా','శృతి నిలవడానికి Tanpura నొక్కండి. లయ కోసం Tabla నొక్కి, తాళం మరియు వేగం ఎంచుకోండి.'],
+ [['#tarafbtn'],'Taraf pad','Tap Taraf for a pad on the left. Hold it with your thumb while you play, and strings tuned to your raag ring along. Slide up for more ring, right for brighter.',
+  'తరఫ్ ప్యాడ్','Taraf నొక్కితే ఎడమ వైపు ఒక ప్యాడ్ వస్తుంది. వాయిస్తూ దాన్ని బొటనవేలితో పట్టుకోండి, మీ రాగానికి శృతి చేసిన తీగలు కలిసి మోగుతాయి. పైకి జరిపితే ఎక్కువ మోగుతుంది, కుడికి జరిపితే శబ్దం ప్రకాశవంతంగా ఉంటుంది.'],
  [['#learn'],'Learn a tune','Tap Learn, choose a tune and tap Play. The keys light up as it plays, and a dashed ring shows the next one. Slow it down, or repeat one line until you have it.',
   'ఒక పాట నేర్చుకోండి','Learn నొక్కి, పాట ఎంచుకుని Play నొక్కండి. పాట వినిపిస్తుంటే కీలు వెలుగుతాయి, తర్వాతి స్వరం చుట్టూ చుక్కల వలయం కనిపిస్తుంది. వేగం తగ్గించవచ్చు, ఒకే వరుసను మళ్ళీ మళ్ళీ వినవచ్చు.'],
  [['#rec','#full'],'Record and full screen','Tap Rec, play, then tap Stop to hear your take. Full screen gives you more room.',

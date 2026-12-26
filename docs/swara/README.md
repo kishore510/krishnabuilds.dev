@@ -24,11 +24,12 @@ Inside it:
 - Held notes slide along a row and can move between rows without re-plucking.
 - Gamak: a quick finger shake is detected (three turns close together, of similar size, so a slip during a slide does not count) and bypasses snap and glide. It eases in and out so the pitch never jumps. Depth is a setting.
 - Sympathetic strings tuned to the raag and Sa.
+- **Taraf pad** (off by default, remembered): held with one thumb, it opens those strings up under any instrument. Up rings more, right is brighter; notes bloom and ring on, and letting go puts the sound back. Copy notes does not record it, but the sound recording does.
 - Continuous tanpura with three tones, first string, octave and tempo.
 - Tabla: Teental, Keherwa, Dadra, Rupak, Jhaptal, Ektal, from recorded strokes, starting at 120 bpm. The right drum tunes to Sa or Pa, whichever is nearer its recorded pitch.
 - A play counter: each Start adds one, kept in the arcade's KV namespace (key `swara-plays`) by the portal Worker.
 - First-time walkthrough in English and Telugu (`swara-tour` in localStorage once dismissed; **? Help** reopens it).
-- Picture guide at `/swara/guide/` (`apps/portal/public/swara/guide/`). Retake its screenshots when the top bar changes.
+- Picture guide at `/swara/guide/` (`apps/portal/public/swara/guide/`). When the top bar changes, retake its screenshots with `node docs/swara/guide-shots.mjs`.
 - Touch sensitivity (off by default), recording, full screen, remembered settings.
 - **Learn** plays a tune with the keys lighting up and a dashed ring on the next one: whole or one line, 30% to 150% speed, repeat. Four tunes, in the `tunes` script in the page. To add one, record it and use **Copy notes**, or write it in letters as Samaja Vara Gamana is; the comments there explain both.
 - Share a take through the phone's own share sheet, where the browser can share files; saving the file always works.
@@ -57,7 +58,7 @@ taken from the Sonic Pi sample library (see its `etc/samples/README.md`), embedd
 ## Checking a change
 
 ```sh
-node docs/swara/check.mjs   # every instrument is in tune and makes sound; every tune fits its raag
+node docs/swara/check.mjs   # instruments in tune and sounding; Taraf pad rings, stays in range and lets go; tunes fit their raag
 ```
 
 Then try it on a phone: levels and tone can only be judged by ear.
