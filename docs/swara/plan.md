@@ -30,7 +30,7 @@ Lessons, tunes and players' own recordings should share one note player and one 
 
 - [x] Samaja Vara Gamana (Tyagaraja): pallavi and anupallavi. Charanam still to add, and gamakas are not written in
 - [x] Yaman with tabla (Teental): gat, two taans and a tihai, made from common phrases. To be checked by ear
-- [ ] A traditional Yaman bandish such as Eri Aali Piya Bin, from a printed notation
+- [x] Eri Aali Piya Bin, a traditional Yaman bandish in Teental, from the notation at raag-hindustani.com. To be checked by ear
 - [ ] About ten tunes, easy to hard, in English and Telugu
 - [ ] Candidates: more Sa Re Ga Ma practice patterns (sarali varisai), Raghupati Raghava, Ode to Joy, Jingle Bells, Happy Birthday
 - [ ] Only traditional or out-of-copyright tunes, each one's status checked before it is added. No film songs without permission
