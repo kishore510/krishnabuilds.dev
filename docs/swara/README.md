@@ -18,7 +18,7 @@ Inside it:
 
 ## What it does
 
-- Instruments: sitar, sarod, slide guitar, santoor, veena (plucked or struck string models); violin, sarangi, bansuri, harmonium, shehnai, saxophone, clarinet (sustained voices).
+- Instruments: sitar, sarod, slide guitar, santoor, veena (plucked or struck string models); violin, sarangi, bansuri, harmonium, shehnai, saxophone, soprano sax, clarinet (sustained voices).
 - 31 raags, choice of Sa, octave shift, Sa Re Ga or C D E names.
 - Layouts: rows a fourth apart (default), one octave per line, big swar keys, raag grid.
 - Held notes slide along a row and can move between rows without re-plucking.
@@ -38,6 +38,8 @@ Inside it:
 - Settings shows the sound engine and the delay the device reports; key animation can be turned off.
 
 The slide guitar is a string model through a small amp model (`box()` in the engine), voiced by measuring the harmonics of a recording the owner liked; nothing was sampled from it.
+
+The soprano sax is harmonics shaped by one fixed curve (`HORN` in the engine), fitted the same way to a recording of a live player; nothing was sampled.
 
 Instruments and tanpura are synthesised. The tabla strokes are CC0 recordings by freesound.org user dio_333,
 taken from the Sonic Pi sample library (see its `etc/samples/README.md`), embedded in the page as base64.
