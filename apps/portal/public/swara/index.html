@@ -245,10 +245,10 @@ function makeEngine(sr){
     z[7]+=boxLow*(x-z[7]); z[8]+=boxLow*(z[7]-z[8]);
     return z[8]*0.13;
   }
-  function sus(f,inst,bright){return {type:'sus',f:f,m:f,target:f,inst:inst,bright:bright,ph:0,vib:0,age:0,env:0,rel:false,lp:0,b1:0,b2:0};}
+  function sus(f,inst,bright){return {type:'sus',f:f,m:f,target:f,inst:inst,bright:bright,ph:0,vib:0,age:0,env:0,rel:false,lp:0,b1:0,b2:0,sway:Math.random()*6.28};}
   // soprano sax: how loud (dB) the horn makes a harmonic at each frequency (Hz), wherever the note is.
   // Already allows for what Warmth takes off at its usual setting.
-  const HORN=[[200,-19],[400,-17],[800,-20],[1150,-18],[1500,-7],[1850,3],[2250,1],[2700,0],[3300,3],[4000,8],[4900,9],[5500,8],[6200,3],[8000,-8],[11000,-24]];
+  const HORN=[[200,-22],[400,-20],[800,-26],[1150,-24],[1500,-9],[1850,4],[2250,0],[2700,0],[3300,2],[4000,6],[4900,9],[5500,8],[6200,4],[8000,0],[11000,-14]];
   function horn(x){
     let i=1; while(i<HORN.length-1&&x>HORN[i][0])i++;
     const [a,p]=HORN[i-1],[b,q]=HORN[i], t=Math.max(0,Math.log(x/a)/Math.log(b/a));
@@ -257,7 +257,7 @@ function makeEngine(sr){
   function tickSus(v){
     const gl=v.quick?0.004:glide*1.8; v.m+=(v.target-v.m)*gl; v.f+=(v.m-v.f)*gl; v.age++;
     v.vib+=5.3/sr;
-    const depth=Math.min(1,v.age/(sr*0.7))*vib*(v.inst==='violin'?0.03:v.inst==='harmonium'?0:v.inst==='sax'?0.028:v.inst==='soprano'?0.01:v.inst==='clarinet'?0.012:0.02);
+    const depth=Math.min(1,v.age/(sr*0.7))*vib*(v.inst==='violin'?0.03:v.inst==='harmonium'?0:v.inst==='sax'?0.028:v.inst==='soprano'?0.018:v.inst==='clarinet'?0.012:0.02);
     const f=v.f*(1+depth*Math.sin(6.2832*v.vib));
     v.ph+=f/sr; v.ph-=Math.floor(v.ph);
     v.env+=((v.rel?0:1)-v.env)*(v.rel?0.0006:0.0012);
@@ -280,15 +280,17 @@ function makeEngine(sr){
       if(!v.w||(v.age&63)===1){
         const top=Math.min(28,Math.floor(Math.min(11000,sr*0.45)/f));
         v.w=[]; let sum=0;
-        // starts rounder and opens up as the breath arrives; the phases are spread so the wave has no sharp spikes
-        for(let h=1;h<=top;h++){const x=h*f, a=horn(x)/(1+Math.pow(x/(1200+9000*v.env),4));v.w.push(a);sum+=a*a;}
-        const n=0.64/Math.sqrt(sum); v.w=v.w.map((a,i)=>[a*n*Math.cos(0.35*(i+1)*(i+1)),a*n*Math.sin(0.35*(i+1)*(i+1))]);
+        // the breath swells in and is never quite still, and the tone opens and closes with it
+        const t=v.age/sr, puff=1-0.45*Math.exp(-t/0.11)+Math.min(1,t/0.4)*(0.07*Math.sin(5.2*t+v.sway)+0.05*Math.sin(13.7*t+2*v.sway));
+        // high notes are sweeter: the top harmonics fall away from about B upwards
+        const sweet=Math.min(1,Math.max(0,(f-500)/60)), edge=1500+8500*v.env*puff;
+        for(let h=1;h<=top;h++){const x=h*f, a=horn(x)/(1+Math.pow(x/edge,4))/(1+sweet*Math.pow(x/3300,2));v.w.push(a);sum+=a*a;}
+        // the phases are spread so the wave has no sharp spikes
+        const n=0.64*puff/Math.sqrt(sum); v.w=v.w.map((a,i)=>[a*n*Math.cos(0.35*(i+1)*(i+1)),a*n*Math.sin(0.35*(i+1)*(i+1))]);
       }
       v.ph-=f/sr*0.02*Math.exp(-v.age/(sr*0.04)); if(v.ph<0)v.ph+=1;
       const q=6.2832*v.ph, s=Math.sin(q), c=Math.cos(q); let sh=s, ch=c;
       for(let h=0;h<v.w.length;h++){y+=sh*v.w[h][0]+ch*v.w[h][1];const s2=sh*c+ch*s;ch=ch*c-sh*s;sh=s2;}
-      v.lp+=0.45*((Math.random()*2-1)-v.lp); v.b1+=0.08*(v.lp-v.b1);
-      y+=(v.lp-v.b1)*(0.02+0.12*Math.exp(-v.age/(sr*0.05)));
     }else if(v.inst==='clarinet'){
       // a closed tube: odd harmonics dominate low down, giving the hollow, woody tone
       if(!v.w||(v.age&63)===1){
