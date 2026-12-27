@@ -14,6 +14,7 @@ style: stories/gowri-hotel/img/s6.jpg
 voice: Achernar
 direction: Tell the banging at the door urgently, the first sale with rising delight, the spoiled pickle quietly, the tasting contest with giggles, and the end with a big warm laugh.
 cover: 13
+coverEn: none
 
 ## Characters
 
