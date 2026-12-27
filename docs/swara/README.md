@@ -39,7 +39,7 @@ Inside it:
 
 The slide guitar is a string model through a small amp model (`box()` in the engine), voiced by measuring the harmonics of a recording the owner liked; nothing was sampled from it.
 
-The soprano sax is harmonics shaped by one fixed curve (`HORN` in the engine), fitted the same way to a recording of a live player; nothing was sampled.
+The soprano sax is harmonics shaped by one fixed curve (`HORN` in the engine), fitted the same way to a recording of a live player, with notes from about B upwards made softer at the top; nothing was sampled.
 
 Instruments and tanpura are synthesised. The tabla strokes are CC0 recordings by freesound.org user dio_333,
 taken from the Sonic Pi sample library (see its `etc/samples/README.md`), embedded in the page as base64.
