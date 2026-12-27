@@ -93,7 +93,7 @@ once the video is uploaded and scheduled, so its link is there from the start.
 
 | # | Story | From | Est. | PR |
 |---|---|---|---|---|
-| L1 | **Mother-in-Law's Pickle** (అత్తమ్మ ఆవకాయ, `attamma-aavakaaya`), planned as The clever daughter-in-law: a family in debt sells pickle, and the moneylender is its best customer | new | £3 | |
+| L1 | **Mother-in-Law's Pickle** (అత్తమ్మ ఆవకాయ, `attamma-aavakaaya`), planned as The clever daughter-in-law: a family in debt sells pickle, and the moneylender is its best customer | new | £3 | #365 |
 | L2 | **The three brothers of Pedapalli**: greed, jealousy and kindness, and one shared well in a drought | Set J as one story | £3 | |
 | L3 | **The miser and his servant**: a master who counts every grain hires a servant who does exactly as he is told | spare idea | £3 | |
 | L4 | **A wedding in Erramattipalle**: swapped horoscopes, a runaway cook and Seenu's small gift | Set I as one story | £3 | |
