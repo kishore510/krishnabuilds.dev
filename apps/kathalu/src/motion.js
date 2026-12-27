@@ -35,10 +35,12 @@ window.kathaluMotion = (() => {
 
   /**
    * Where a scene's camera is at time t: [scale, x%, y%], the shift clamped
-   * so no edge of the picture shows. `end` is when the scene ends.
-   * @param {{ t: number, cam: number[], move?: number[] }} s @param {number} end @param {number} t
+   * so no edge of the picture shows. `end` is when the scene ends. With
+   * `glide` (a story's shots) it is already moving at the cut and still
+   * moving at the next, instead of starting and stopping in every shot.
+   * @param {{ t: number, cam: number[], move?: number[] }} s @param {number} end @param {number} t @param {boolean} [glide]
    */
-  function camAt(s, end, t) {
+  function camAt(s, end, t, glide) {
     const c = s.cam;
     const m = s.move;
     let a = [c[0], c[1], c[2]];
@@ -49,7 +51,8 @@ window.kathaluMotion = (() => {
       b = [m[1], m[2], m[3]];
       k = (t - m[0]) / (end - m[0]);
     }
-    const e = ease(clamp01(k));
+    const p = clamp01(k);
+    const e = glide ? 0.6 * p + 0.4 * p * p * (3 - 2 * p) : ease(p);
     const sc = a[0] + (b[0] - a[0]) * e;
     const lim = (sc - 1) * 50;
     const cl = (/** @type {number} */ v) => Math.max(-lim, Math.min(lim, v));

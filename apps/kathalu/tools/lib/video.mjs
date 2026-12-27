@@ -17,7 +17,7 @@ export const FPS = 30;
 /**
  * The page's motion numbers and functions (src/motion.js), run here so the
  * video's fades and lightning follow the same ones.
- * @type {{ FADE: { cross: number, out: number, in: number }, FLASH: { d: number, at: number[] }, outFor: (S: { t: number }[], i: number) => number, look: (S: { t: number, cut?: string }[], t: number) => { i: number, op: number, prev: number, fx: number }, camAt: (s: { t: number, cam: number[], move?: number[] }, end: number, t: number) => number[], flashAt: (bolts: number[], t: number) => number, BEAT: number, DEPTH: number, deeper: (s: { t: number, cam: number[], move?: number[] }) => { t: number, cam: number[], move?: number[] }, beatOp: (s: { beat?: { t: number, before?: boolean } }, t: number) => number }}
+ * @type {{ FADE: { cross: number, out: number, in: number }, FLASH: { d: number, at: number[] }, outFor: (S: { t: number }[], i: number) => number, look: (S: { t: number, cut?: string }[], t: number) => { i: number, op: number, prev: number, fx: number }, camAt: (s: { t: number, cam: number[], move?: number[] }, end: number, t: number, glide?: boolean) => number[], flashAt: (bolts: number[], t: number) => number, BEAT: number, DEPTH: number, deeper: (s: { t: number, cam: number[], move?: number[] }) => { t: number, cam: number[], move?: number[] }, beatOp: (s: { beat?: { t: number, before?: boolean } }, t: number) => number }}
  */
 export const MOTION = (() => {
   /** @type {{ window: Record<string, any> }} */
@@ -293,7 +293,21 @@ export function filterGraph(s, cut) {
   const opening = lead ? [`[${acc}]tpad=start_duration=${lead}:start_mode=clone,fade=t=in:st=0:d=${INTRO.fadeIn}[open]`] : [];
   if (lead) acc = "open";
   const weather = s.overlay ? [`[${n + 1}:v]${cut === "wide" ? "" : `scale=${size.replace("x", ":")},`}format=rgba${lead ? `,tpad=start_duration=${lead}:color=black@0` : ""}[fx]`, `[${acc}][fx]overlay=0:0:eof_action=pass[pic]`] : [];
-  const pic = s.overlay ? "[pic]" : `[${acc}]`;
+  return [...parts, ...joins, ...opening, ...weather, ...ending(s, cut, s.overlay ? "[pic]" : `[${acc}]`, n)].join(";\n");
+}
+
+/** @typedef {{ input: number, at: number, seconds: number, volume: number }} FilmSound a moving shot's own sound: its input, when it starts in the video, how long and how loud */
+
+/**
+ * The end of every graph: the words and the frame over the finished picture
+ * `pic`, the end screen, and the sound (narration in input `narration`).
+ * @param {{ end: number, ass: string, fonts: string, fadeAt?: number, endScreen?: number, intro?: number, sounds?: FilmSound[] }} s
+ * @param {"wide" | "short"} cut @param {string} pic @param {number} narration
+ */
+function ending(s, cut, pic, narration) {
+  const n = narration;
+  const size = cut === "wide" ? "1920x1080" : "1032x576";
+  const lead = s.intro !== undefined ? INTRO.seconds : 0;
   const frame = cut === "wide" ? "" : `pad=1056:600:12:12:color=${GOLD},pad=1080:1920:12:440:color=${RED},`;
   const ass = s.ass.replace(/[\\':]/g, (c) => `\\${c}`);
   const fonts = s.fonts.replace(/[\\':]/g, (c) => `\\${c}`);
@@ -318,7 +332,26 @@ export function filterGraph(s, cut) {
     ? [`[${n}:a]adelay=${lead * 1000}:all=1,apad${fade}[story_a]`, `[${s.intro}:a]volume=${INTRO.volume},apad[veena]`, `[veena][story_a]amix=inputs=2:normalize=0:duration=first,atrim=0:${until}${card ? FMT : ""}[${out}]`]
     : [`[${n}:a]apad${fade},atrim=0:${until}${card ? FMT : ""}[${out}]`];
   if (card) audio.push(`[${s.endScreen}:a]aresample=44100,apad,atrim=0:${END_SCREEN.seconds},asetpts=PTS-STARTPTS,afade=t=in:st=0:d=${END_SCREEN.fadeIn}${FMT}[outro]`, `[told][outro]concat=n=2:v=0:a=1,atrim=0:${total}[aout]`);
-  return [...parts, ...joins, ...opening, ...weather, video, ...end, ...audio].join(";\n");
+  if (s.sounds?.length) {
+    // Laid over the finished story sound, held under full volume.
+    const k = audio.findIndex((l) => l.endsWith(`[${out}]`));
+    audio[k] = audio[k].replace(/\[\w+\]$/, "[quiet]");
+    const own = s.sounds.map((x, i) => `[${x.input}:a]aresample=44100,atrim=0:${x.seconds},asetpts=PTS-STARTPTS,volume=${x.volume},adelay=${Math.round(x.at * 1000)}:all=1[own${i}]`);
+    audio.splice(k + 1, 0, ...own, `[quiet]${own.map((_, i) => `[own${i}]`).join("")}amix=inputs=${own.length + 1}:normalize=0:duration=first,alimiter=limit=0.95:level=0${FMT}[${out}]`);
+  }
+  return [video, ...end, ...audio];
+}
+
+/**
+ * The filter graph for a story with shots: input 0 is the finished picture
+ * (its shots joined, the opening, weather and fades already in it) and input
+ * 1 the narration. The rest is as filterGraph.
+ * @param {{ end: number, lead: number, ass: string, fonts: string, fadeAt?: number, endScreen?: number, intro?: number, sounds?: FilmSound[] }} s `lead`: the opening in the picture, cut off for the Short
+ * @param {"wide" | "short"} cut
+ */
+export function filmGraph(s, cut) {
+  const pic = cut === "wide" ? `[0:v]setsar=1,settb=1/${FPS}[pic]` : `[0:v]trim=start=${s.lead}:duration=${s.end},setpts=PTS-STARTPTS,scale=1032:576,setsar=1,settb=1/${FPS}[pic]`;
+  return [pic, ...ending(s, cut, "[pic]", 1)].join(";\n");
 }
 
 /** Where the short cut ends: after the last sentence that is done by `max` seconds. @param {[number, number, string][]} cues @param {number} [max] */

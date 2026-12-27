@@ -30,8 +30,8 @@ bet to test, not a rule.
 
 - **One long story a video, about 15 minutes**, in place of three short
   ones: about 1,400 Telugu words over 24 to 28 scenes, with people and
-  places reused. Estimate **about £3** (not yet proved: the first one sets
-  the real figure).
+  places reused. **About £4**, cut like a film ("Shots" in
+  `docs/kathalu/making-a-story.md`), inside a limit agreed before painting.
 - **Village and family tales first.** Panchatantra and Tenali carry on more
   slowly, for search: about one video in four.
 - **A strong opening and a turn every two or three minutes**: a debt, a
@@ -95,10 +95,10 @@ once the video is uploaded and scheduled, so its link is there from the start.
 | From March | Decided after the look at the figures at the end of February. Waiting: L2 The three brothers of Pedapalli, L3 The miser and his servant, L4 A wedding in Erramattipalle, L5 Pullamma's market stall, T2 The two mothers (April) |
 
 **February alternates (the owner's call, 2026-12-27):** a long story one
-Tuesday, a set of three short ones (11 to 12 minutes) the next, about £10 for
-the month, until the figures show whether long stories hold people. A long
+Tuesday, a set of three short ones (11 to 12 minutes) the next, at most £4 a
+week, until the figures show whether long stories hold people. A long
 story is 12 to 15 minutes, about 1,300 to 1,600 Telugu words over 24 to 28
-scenes; L1 cost £3.10. A single 4-minute story is an extra, never a week's
+scenes; L1 cost £3.10, then about £4 more to repaint it as a film. A single 4-minute story is an extra, never a week's
 only video. Look at L1's first week (around 12 January) before paying for the
 next long story's pictures and voices. Go to a long story every week if
 people watch around half of each one and they clearly beat the other videos.
@@ -106,11 +106,11 @@ people watch around half of each one and they clearly beat the other videos.
 | # | Story | From | Est. | PR |
 |---|---|---|---|---|
 | L1 | **Mother-in-Law's Pickle** (అత్తమ్మ ఆవకాయ, `attamma-aavakaaya`), planned as The clever daughter-in-law: a family in debt sells pickle, and the moneylender is its best customer | new | £3 | #365 |
-| L2 | **The three brothers of Pedapalli**: greed, jealousy and kindness, and one shared well in a drought | Set J as one story | £3 | |
-| L3 | **The miser and his servant**: a master who counts every grain hires a servant who does exactly as he is told | spare idea | £3 | |
-| L4 | **A wedding in Erramattipalle**: swapped horoscopes, a runaway cook and Seenu's small gift | Set I as one story | £3 | |
-| L5 | **Pullamma's market stall**: a lost purse, a proud cart and a stray dog | Set K as one story | £3 | |
-| L6 | **Kanakam's boat**: a season on the ferry until she crosses alone (best in November) | Set F as one story | £3 | |
+| L2 | **The three brothers of Pedapalli**: greed, jealousy and kindness, and one shared well in a drought | Set J as one story | £4 | |
+| L3 | **The miser and his servant**: a master who counts every grain hires a servant who does exactly as he is told | spare idea | £4 | |
+| L4 | **A wedding in Erramattipalle**: swapped horoscopes, a runaway cook and Seenu's small gift | Set I as one story | £4 | |
+| L5 | **Pullamma's market stall**: a lost purse, a proud cart and a stray dog | Set K as one story | £4 | |
+| L6 | **Kanakam's boat**: a season on the ferry until she crosses alone (best in November) | Set F as one story | £4 | |
 
 Sets D (the Panchatantra finale) and H stay as they are below, for the one video
 in four. Sets F, I, J and K are kept below for their plots.

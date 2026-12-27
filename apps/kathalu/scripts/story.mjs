@@ -32,7 +32,7 @@ export const SUMMARY_MAX = 100;
  * @typedef {{ img: string, t: number, before?: boolean }} Beat a second version of the picture with one change, crossfaded on a line at t (shown until t if before)
  * @typedef {{ back: string, front: string }} Depth the picture as two layers, the people (front, with alpha) lifted off the background (back)
  * @typedef {{ img: string, alt: string, t: number, fx: string, cam: number[], te: string, en: string, cut?: string, move?: number[], areas?: Area[], light?: Light[], beat?: Beat, depth?: Depth }} Scene
- * @typedef {{ t: number, img: string, fx: string, cam: number[], cut?: string, areas?: Area[], light?: Light[] }} Shot one camera shot, shown from t to the next one's; `cut` is "hard" (a straight cut) or "black", else a crossfade
+ * @typedef {{ t: number, img: string, fx: string, cam: number[], cut?: string, areas?: Area[], light?: Light[], clip?: string, sound?: number }} Shot one camera shot, shown from t to the next one's; `cut` is "hard" (a straight cut) or "black", else a crossfade; `clip` is a moving shot for the video only (the site shows the picture), with its own sound at `sound`
  * @typedef {{ id: string, title: string, titleEn: string, blurb: string }} Series
  * @typedef {{
  *   id: string, title: string, titleEn: string, description: string, place: string, moral: string,

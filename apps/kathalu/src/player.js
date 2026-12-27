@@ -508,7 +508,7 @@
         // Whichever comes later in the page lies on top, so it does the fading.
         const over = under && im.compareDocumentPosition(under) & 4 /* DOCUMENT_POSITION_FOLLOWING */;
         for (const p of pics) if (p !== im && p !== under) show(p, 0, null);
-        show(im, over || (L.prev >= 0 && !under) ? 1 : L.op, here && !reduce ? KM.camAt(V[i], viewEnd(i), t) : null);
+        show(im, over || (L.prev >= 0 && !under) ? 1 : L.op, here && !reduce ? KM.camAt(V[i], viewEnd(i), t, true) : null);
         if (under) show(under, over ? 1 - L.op : 1, null);
         held = im;
       } else imgs.forEach((im, k) => {
@@ -551,7 +551,7 @@
       const s = V[i];
       if (s.areas || s.light) {
         const end = viewEnd(i);
-        LIFE.draw(cx, cw, ch, s, ready(imgs[i]) ? imgs[i] : null, KM.camAt(s, end, t), t, Math.min(1, Math.max(0, (t - s.t) / (end - s.t))), "cover", KM.flashAt);
+        LIFE.draw(cx, cw, ch, s, ready(imgs[i]) ? imgs[i] : null, KM.camAt(s, end, t, !!data.shots), t, Math.min(1, Math.max(0, (t - s.t) / (end - s.t))), "cover", KM.flashAt);
       }
     }
     raf = requestAnimationFrame(frame);

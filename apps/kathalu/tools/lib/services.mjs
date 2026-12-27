@@ -25,12 +25,50 @@ function geminiKey() {
  */
 export const calls = {};
 
+/** What one request costs in pence, about, from the owner's bills (December 2026). @type {Record<string, number>} */
+export const PRICES = { [IMAGE_MODEL]: 5, [TTS_MODEL]: 2, [ANIMATE_MODEL]: 45 };
+
+/**
+ * The money: `spent` in pence so far on this story (kept by tools/story.mjs
+ * in the work folder), and `limit`, the owner's budget. With a limit, a
+ * request that would pass it is not sent.
+ * @type {{ spent: number, limit: number, waiting: number, save: (model: string) => void }}
+ */
+export const money = { spent: 0, limit: Infinity, waiting: 0, save: () => {} };
+
+/** Sends one paid request, inside the budget. @template T @param {string} model @param {() => Promise<T>} send @returns {Promise<T>} */
+export async function paying(model, send) {
+  const price = PRICES[model] ?? 0;
+  if (money.spent + money.waiting + price > money.limit)
+    throw new Error(`Stopped at the budget: about £${(money.spent / 100).toFixed(2)} of £${(money.limit / 100).toFixed(2)} spent on this story, and the next request is about ${price}p. Ask the owner before going on.`);
+  const paid = () => {
+    money.spent += price;
+    calls[model] = (calls[model] ?? 0) + 1;
+    money.save(model);
+  };
+  money.waiting += price;
+  try {
+    const got = await send();
+    paid();
+    return got;
+  } catch (e) {
+    // Answered with nothing in it: counted, since it may be on the bill.
+    if (/** @type {{ paid?: boolean }} */ (e).paid) paid();
+    throw e;
+  } finally {
+    money.waiting -= price;
+  }
+}
+
 /** How long to wait after a 429 (Gemini's per-minute limit), and how often. */
 export const RATE_WAIT_MS = 65000;
 export const RATE_TRIES = 8;
 
+/** A paid Gemini request. @param {string} model @param {unknown} body */
+const gemini = (model, body) => paying(model, () => ask(model, body));
+
 /** @param {string} model @param {unknown} body */
-async function gemini(model, body) {
+async function ask(model, body) {
   let res;
   let json;
   for (let attempt = 1; ; attempt++) {
@@ -48,11 +86,10 @@ async function gemini(model, body) {
     await sleep(RATE_WAIT_MS);
   }
   if (!res.ok) throw new Error(`${model}: ${res.status} ${JSON.stringify(json).slice(0, 400)}${res.status === 429 ? " (still 429 after waiting: the day's quota, or the credit, may be used up)" : ""}`);
-  calls[model] = (calls[model] ?? 0) + 1;
   /** @type {{ inlineData?: { mimeType: string, data: string }, text?: string }[]} */
   const parts = json.candidates?.[0]?.content?.parts ?? [];
   const data = parts.find((p) => p.inlineData)?.inlineData;
-  if (!data) throw new Error(`${model} sent nothing back: ${JSON.stringify(json).slice(0, 400)}`);
+  if (!data) throw Object.assign(new Error(`${model} sent nothing back: ${JSON.stringify(json).slice(0, 400)}`), { paid: true });
   return { mime: data.mimeType, bytes: Buffer.from(data.data, "base64"), text: parts.map((p) => p.text ?? "").join("") };
 }
 
@@ -109,7 +146,10 @@ export async function speakLines(lines, voices) {
  * @param {Buffer} image @param {string} mime @param {string} prompt
  * @returns {Promise<{ bytes: Buffer, usage: Record<string, number> }>}
  */
-export async function animate(image, mime, prompt) {
+export const animate = (image, mime, prompt) => paying(ANIMATE_MODEL, () => askClip(image, mime, prompt));
+
+/** @param {Buffer} image @param {string} mime @param {string} prompt */
+async function askClip(image, mime, prompt) {
   const res = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
     method: "POST",
     headers: { "content-type": "application/json", "x-goog-api-key": geminiKey() },
@@ -127,7 +167,7 @@ export async function animate(image, mime, prompt) {
   /** @type {{ type?: string, data?: string }[]} */
   const content = (json.steps ?? []).flatMap((/** @type {{ content?: unknown[] }} */ s) => s.content ?? []);
   const video = content.find((c) => c.type === "video" && c.data);
-  if (!video?.data) throw new Error(`${ANIMATE_MODEL} sent no video back: ${JSON.stringify(json).slice(0, 400)}`);
+  if (!video?.data) throw Object.assign(new Error(`${ANIMATE_MODEL} sent no video back: ${JSON.stringify(json).slice(0, 400)}`), { paid: true });
   return { bytes: Buffer.from(video.data, "base64"), usage: json.usage ?? {} };
 }
 

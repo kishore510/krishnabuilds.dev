@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.44.0 (2026-12-27): film-style shots in the story tool
+
+- `pnpm story shots <id>`: a story's camera shots are written in a plain-text `shots.md` beside its draft. The tool checks them, says what the pictures will cost, paints them, puts the cut into the story and makes sheets of every shot to look through.
+- `pnpm story video <id>` now makes the video of a story with shots, drawn with the page's own camera, weather and light. Only shots that changed are drawn again.
+- `--budget=<pounds>` on the paid steps stops before a story's requests, all together, would pass the owner's limit; shots are never painted without one.
+- On the page, shots keep moving through each cut instead of starting and stopping, as in the video.
+
 ## 0.43.0 (2026-12-27): Mother-in-Law's Pickle, cut like a film
 
 - Attamma Aavakaaya now has 138 camera shots over 58 new pictures, instead of one picture a scene: close-ups on the key lines, and the moments the story only told before (the loan paper and the thumbprint, the goat jumping the wall, the moneylender eating alone and remembering his mother).
