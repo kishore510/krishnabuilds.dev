@@ -37,6 +37,8 @@ Inside it:
 - The screen stays on while the tanpura, tabla or a recording is running.
 - Settings shows the sound engine and the delay the device reports; key animation can be turned off.
 
+The sitar is a steel string model (`steel()`) heard through a wooden body (`wood()`): it fades slowly while held, keeps its high overtones, and the sympathetic strings ring on brightly behind it. It was voiced by measuring recordings the owner liked; nothing was sampled from them. Avoid adding a sharp tap on every vibration to get the buzz: it sounds like phone interference.
+
 The slide guitar is a string model through a small amp model (`box()` in the engine), voiced by measuring the harmonics of a recording the owner liked; nothing was sampled from it.
 
 The soprano sax is harmonics shaped by one fixed curve (`HORN` in the engine), fitted the same way to a recording of a live player, with notes from about B upwards made softer at the top; nothing was sampled.
