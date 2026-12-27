@@ -64,7 +64,7 @@ names hard too. So, in every new story, Panchatantra above all:
 
 **When (the owner's call, 2026-12-23): one video a week, Tuesdays at 12:00,
 no gaps, and two finished videos in hand.** One long story is one plot from
-start to finish, not several short tales. Videos are scheduled to 19
+start to finish, not several short tales. Videos are scheduled to 26
 January 2027. L1 is made over the Christmas holidays, unhurried (the story
 and its Telugu first, then the pictures and voices), and the rest in evening
 sessions from January. **Open with the trouble**: How Tenali Came to the
@@ -81,16 +81,27 @@ once the video is uploaded and scheduled, so its link is there from the start.
 
 | Goes live | Video |
 |---|---|
-| 5 January | L1, Mother-in-Law's Pickle (https://youtu.be/YzgpzRIYips), moved up from 26 January (the owner's call, 2026-12-27) |
-| 26 January | Panchatantra Moral Stories, five tales (https://youtu.be/TBBvIBiWrWw), moved back from 5 January |
-| 2 February | W1, Ammamma, why? How did food keep without a fridge? (a test, below) |
+| 29 December | The Well Is Yours, the Water Is Mine! (collection), scheduled |
+| 1 January (Friday extra) | The thieves who watered the garden (Tenali, one short story), scheduled |
+| 5 January | L1, Mother-in-Law's Pickle (https://youtu.be/YzgpzRIYips), scheduled; moved up from 26 January |
+| 8 January (Friday extra) | The Guard's Share (Tenali, one short story), scheduled |
+| 13 January | Set C, Ammamma's Six Tastes of Life, scheduled |
+| 19 January | Set B, Tathacharya's Tricks (Tenali), scheduled |
+| 26 January | Panchatantra Moral Stories (collection, https://youtu.be/TBBvIBiWrWw), scheduled; moved back from 5 January |
+| 2 February | Long: W1, Ammamma, why? How did food keep without a fridge? (a test, below) |
 | 9 February | Set D, the Panchatantra finale: the blue jackal, the three crooks, the talkative tortoise |
-| 16 February | L2, The three brothers of Pedapalli |
-| 23 February | L3, The miser and his servant |
-| 2 March | L4, A wedding in Erramattipalle |
-| 9 March | T1, The 17 horses (Tenali) |
-| 16 March | L5, Pullamma's market stall |
-| April | T2, The two mothers (Tenali), between village tales |
+| 16 February | Long: T1, The 17 horses (Tenali), moved up from 9 March |
+| 23 February | A village set, to be chosen |
+| From March | Decided after the look at the figures at the end of February. Waiting: L2 The three brothers of Pedapalli, L3 The miser and his servant, L4 A wedding in Erramattipalle, L5 Pullamma's market stall, T2 The two mothers (April) |
+
+**February alternates (the owner's call, 2026-12-27):** a long story one
+Tuesday, a set of three short ones (11 to 12 minutes) the next, about £10 for
+the month, until the figures show whether long stories hold people. A long
+story is 12 to 15 minutes, about 1,300 to 1,600 Telugu words over 24 to 28
+scenes; L1 cost £3.10. A single 4-minute story is an extra, never a week's
+only video. Look at L1's first week (around 12 January) before paying for the
+next long story's pictures and voices. Go to a long story every week if
+people watch around half of each one and they clearly beat the other videos.
 
 | # | Story | From | Est. | PR |
 |---|---|---|---|---|
