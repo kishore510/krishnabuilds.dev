@@ -291,8 +291,6 @@ function makeEngine(sr){
       v.ph-=f/sr*0.02*Math.exp(-v.age/(sr*0.04)); if(v.ph<0)v.ph+=1;
       const q=6.2832*v.ph, s=Math.sin(q), c=Math.cos(q); let sh=s, ch=c;
       for(let h=0;h<v.w.length;h++){y+=sh*v.w[h][0]+ch*v.w[h][1];const s2=sh*c+ch*s;ch=ch*c-sh*s;sh=s2;}
-      v.lp+=0.45*((Math.random()*2-1)-v.lp); v.b1+=0.08*(v.lp-v.b1);
-      y+=(v.lp-v.b1)*(0.045+0.08*Math.exp(-v.age/(sr*0.06)));
     }else if(v.inst==='clarinet'){
       // a closed tube: odd harmonics dominate low down, giving the hollow, woody tone
       if(!v.w||(v.age&63)===1){
