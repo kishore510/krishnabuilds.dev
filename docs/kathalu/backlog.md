@@ -96,7 +96,17 @@ this list if another length or shelf does better.
 Sets D (the Panchatantra finale) and H stay as they are below, for the one video
 in four. Sets F, I, J and K are kept below for their plots.
 
-### L1, first draft of the plot (the owner has seen it, not yet approved it)
+**No atha-against-kodalu stories (the owner's call, 2026-12-27):** the
+fault-finding mother-in-law may not ring true today. Families stand on the
+same side, plots stay simple (an idea that grows, hard work, obstacles
+overcome), and the trouble comes from outside.
+
+L1 is now **అత్తమ్మ ఆవకాయ · Mother-in-Law's Pickle** (`attamma-aavakaaya`):
+Subbamma can cook, Malli can count, and they build the business together,
+with no secret. Its draft is `docs/kathalu/drafts/attamma-aavakaaya.md`,
+waiting for the owner's read. The plot below is the old one.
+
+### L1, first draft of the plot (replaced, see above)
 
 1. The moneylender Rangayya at the door: pay by Sankranti or lose the house.
    Malli, a bride of one day, hears it; nobody had told her.
