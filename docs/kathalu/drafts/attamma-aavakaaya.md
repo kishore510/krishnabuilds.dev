@@ -45,6 +45,7 @@ cover: 8
 - veerayya: Algenib
 - child: Leda
 - villagers: Orus
+- customer: Aoede
 
 ## Scene 1
 
@@ -151,7 +152,6 @@ en: Where would they get ten pots? They went to Veerayya Tata, the potter. Tata 
 ## Scene 11
 
 fx: sun
-cut: black
 cam: 1.04 0 0 1.12 0 3
 who: malli, subbamma
 paint: Bright, vivid colours, lively expressions. Funny scene on the verandah in the evening. The bride turns an empty basket upside down, puzzled, two coins in her palm. The older woman smiles sheepishly, twisting the end of her saree. Down the lane behind them, several happy villagers walk away, each hugging a small clay pot. Every person is whole. No writing anywhere.
@@ -182,6 +182,7 @@ en: The house became a little factory. Subbamma mixed, Malli filled, and Suri to
 ## Scene 14
 
 fx: sun
+cut: black
 cam: 1.04 0 0 1.12 0 3
 who: malli, subbamma
 paint: Bright, vivid colours, lively expressions. The sunny back yard under an amla tree heavy with pale green round gooseberries. The bride sits downcast by the huge empty ceramic jar lying on its side; the older woman stands under the tree, one hand reaching up to a loaded branch, turning back with a sparkling, clever smile. Every person is whole. No writing anywhere.
@@ -192,7 +193,6 @@ en: One morning they could see the bottom of the jar. The mango pickle was finis
 ## Scene 15
 
 fx: rain
-cut: black
 cam: 1.04 0 0 1.12 -3 3
 who: malli, suri
 paint: Bright, vivid colours, lively expressions. Grey rainy night in the courtyard, a leaking tiled roof. The bride and her husband, drenched, hurry to drag rows of small open clay pots of pickle under shelter; rain drips into the pots. A wet wooden ladle lies across one of them. Worried faces, one swinging lantern. Every person is whole. No writing anywhere.
@@ -238,75 +238,65 @@ cam: 1.04 0 0 1.12 3 3
 who: malli, subbamma, suri
 paint: Bright, vivid colours, lively expressions. Night on the verandah by an oil lamp. The bride, worried, holds her closed notebook; the older woman calmly eats a small mouthful from a clay pot marked with a scrap of red cloth and pulls a comic sour face, one eye shut. The husband leans in for her verdict. Every person is whole. No writing anywhere.
 alt: Subbamma tastes the rival pickle by lamplight and pulls a comic sour face
-te: ఆ రాత్రి మల్లి పుస్తకం మూసేసింది: [malli] "మనం కూడా ధర తగ్గిద్దామా, అత్తయ్యా?" సుబ్బమ్మ ఏమీ అనలేదు. సూరి కొనుక్కొచ్చిన పాపయ్య పచ్చడి కొంచెం నోట్లో పెట్టుకుంది. ఒక కన్ను మూసుకుపోయింది! [subbamma] "రంగు బాగానే ఉంది. రుచే లేదు! ధర తగ్గించొద్దమ్మా. మొదటి రోజు మనకు జనాన్ని తెచ్చింది ఏమిటి?" మల్లికి వెంటనే అర్థమైంది: [malli] "రుచి! జనాన్నే రుచి చూడమందాం!"
-en: That night Malli closed the book: "Should we bring our price down too, Attayya?" Subbamma said nothing. Suri had bought a pot of Papayya's pickle, and she put a little in her mouth. One of her eyes squeezed shut! "The colour is fine. There's just no taste! Don't bring the price down, child. What was it that brought us people on the very first day?" Malli understood at once: "The taste! Let the people taste for themselves!"
+te: ఆ రాత్రి మల్లి పుస్తకం మూసేసింది: [malli] "మనం కూడా ధర తగ్గిద్దామా, అత్తయ్యా?" సుబ్బమ్మ ఏమీ అనలేదు. సూరి కొనుక్కొచ్చిన పాపయ్య పచ్చడి కొంచెం నోట్లో పెట్టుకుంది. ఒక కన్ను మూసుకుపోయింది! [subbamma] "రంగు బాగానే ఉంది. రుచే లేదు! ధర తగ్గించొద్దమ్మా. ఇది ఒకసారి తిన్నవాళ్లు మళ్లీ కొనరు. చూస్తూ ఉండు!" మల్లికి మాత్రం ఆ రాత్రి నిద్ర పట్టలేదు. సంక్రాంతి దగ్గరపడుతోంది.
+en: That night Malli closed the book: "Should we bring our price down too, Attayya?" Subbamma said nothing. Suri had bought a pot of Papayya's pickle, and she put a little in her mouth. One of her eyes squeezed shut! "The colour is fine. There's just no taste! Don't bring the price down, child. Nobody who eats this once will buy it again. You wait and see!" But Malli couldn't sleep that night. Sankranti was getting close.
 
 ## Scene 20
 
 fx: sun
+cut: black
 cam: 1.04 0 0 1.12 0 3
-who: subbamma, papayya, malli, kotayya
-paint: Bright, vivid colours, lively expressions. The market square, a big excited crowd in a ring. In the middle a low table with two identical plain clay pots. The older woman stands with hands on hips, chin up, grinning a challenge; the round moneylender puffs out his chest with a smug smile; the bride holds up a long strip of blue cloth for a blindfold; the shopkeeper in spectacles raises one hand like a referee. Every person is whole. No writing anywhere.
-alt: Before a crowd Subbamma challenges the moneylender over two identical pots
-te: మరుసటి సంతలో సుబ్బమ్మ నేరుగా పాపయ్య ముందుకు వెళ్లి నిలబడింది: [subbamma] "పాపయ్యా, పందెం! ఇది నీ పచ్చడి, ఇది నా పచ్చడి. కళ్లకు గంతలు కట్టుకుని, ఏది బాగుందో రుచి చూసి చెప్పాలి!" జనం ఈలలు వేశారు. కోటయ్య మధ్యవర్తిగా నిలబడ్డాడు: [kotayya] "ముందు ఎవరు రుచి చూస్తారు?" పాపయ్య ఛాతీ విరుచుకున్నాడు: [papayya] "నేనే చూస్తాను! నా పచ్చడి నాకు తెలియదా?"
-en: At the next market, Subbamma walked straight up to Papayya: "Papayya, a contest! This is your pickle, and this is mine. Taste them blindfolded, and say which is better!" The crowd whistled. Kotayya stood in as the judge: "Who'll taste first?" Papayya puffed out his chest: "I will! Don't I know my own pickle?"
+who: papayya, subbamma, malli
+paint: Bright, vivid colours, lively expressions. Funny market scene. At the gaudy stall hung with red cloth, annoyed customers bang small clay pots back down on the counter in front of the flustered round moneylender, who has been caught at his lunch: a banana leaf of rice and one small clay pot with a blue cloth top, which he tries to hide behind his back. A laughing woman points at the blue-topped pot. Behind, at their own mat, the older woman and the bride look on in surprise beside a row of the same blue-topped pots. Every person is whole. No writing anywhere.
+alt: Customers bring their pots back as the moneylender is caught lunching on Subbamma's pickle
+te: మరుసటి సంత రోజు. పాపయ్య దుకాణం ముందు మళ్లీ జనం! కానీ కొనడానికి కాదు: [villagers] "ఇదేం పచ్చడి? ఉప్పు తప్ప ఏమీ లేదు! మా డబ్బు మాకివ్వు!" అప్పుడే పాపయ్య భోజనం చేస్తున్నాడు. అతని ఆకు పక్కన ఒక పచ్చడి కుండ. అది అతని కుండ కాదు, సుబ్బమ్మది! ఒకావిడ అది చూసి పగలబడి నవ్వింది: [customer] "చూడండి! ఆయన పచ్చడి ఆయనే తినడం లేదు!" అంతే! జనమంతా సుబ్బమ్మ దగ్గరికి వచ్చేశారు: [villagers] "అసలైన అత్తమ్మ పచ్చడి ఇవ్వమ్మా!"
+en: The next market day, there was a crowd at Papayya's stall again! But not to buy: "What sort of pickle is this? There's nothing in it but salt! Give us our money back!" Papayya was just having his lunch. Beside his leaf was a pot of pickle. It wasn't his own pot, it was Subbamma's! A woman saw it and burst out laughing: "Look! Even he won't eat his own pickle!" That did it! Everyone came over to Subbamma: "Give us the real Attamma's Pickle, Amma!"
 
 ## Scene 21
 
-fx: sun
-cut: black
-cam: 1.04 0 0 1.12 -3 3
-who: papayya, subbamma, malli, kotayya
-paint: Bright, vivid colours, lively expressions. Comic climax in the market ring. The round moneylender, a blue cloth blindfold over his eyes, hugs one small clay pot to his chest in bliss, pickle on his moustache, pointing to it triumphantly. All round him the crowd is doubled up with laughter; the older woman laughs with her hands on her knees; the bride claps; the shopkeeper wipes his spectacles. Every person is whole. No writing anywhere.
-alt: Blindfolded, the moneylender hugs one of the pots in bliss while everyone laughs
-te: కళ్లకు గంతలు కట్టారు. మొదటి పచ్చడి. పాపయ్య మొహం ముడుచుకుంది: [papayya] "థూ! ఇదేంటి, ఉప్పు నీళ్లా?" రెండో పచ్చడి. పాపయ్య మొహం వెలిగిపోయింది! [papayya] "అబ్బా! ఇదే! ఇదే నాది! ఇంకొంచెం పెట్టండి!" గంతలు విప్పాడు. చేతిలో ఉన్నది సుబ్బమ్మ కుండ! సంతంతా పగలబడి నవ్వింది. సుబ్బమ్మ నవ్వు ఆపుకుంటూ అంది: [subbamma] "పాపయ్యా, నువ్వు అబద్ధం చెప్పినా, నీ నాలుక నిజం చెప్పేసింది!"
-en: They tied on the blindfold. The first pickle. Papayya's face crumpled: "Pah! What's this, salt water?" The second pickle. Papayya's face lit up! "Ahh! This one! This one is mine! Give me a little more!" He took off the blindfold. In his hand was Subbamma's pot! The whole market roared with laughter. Trying not to laugh, Subbamma said: "Papayya, you may tell lies, but your tongue has told the truth!"
-
-## Scene 22
-
 fx: lamp
-cam: 1.04 0 0 1.12 3 3
+cam: 1.04 0 0 1.12 -3 3
 who: malli, subbamma, suri, kotayya
 paint: Bright, vivid colours, lively expressions. Evening at the shop counter lit by a hanging lantern. The bride looks up from her closed notebook, hand to her forehead, shocked and excited; the shopkeeper holds up six fingers, beaming; the husband's mouth hangs open; the older woman is already tucking in her saree end, ready for work. Every person is whole. No writing anywhere.
 alt: At the lantern-lit counter the shopkeeper holds up six fingers and Subbamma tucks in her saree
 te: ఆ రోజే కుండలన్నీ అమ్ముడుపోయాయి. మల్లి లెక్క చూసింది: [malli] "ఖర్చులు పోను ఏడు వేలు! ఇంకా మూడు వేలు కావాలి. కానీ మిగిలింది నాలుగు రోజులే!" కోటయ్య కళ్లద్దాలు సర్దుకున్నాడు: [kotayya] "సంక్రాంతికి నాకు అరవై కుండలు కావాలి. భోగి పొద్దున్నే ఇవ్వగలరా?" అరవై యాభైలు మూడు వేలు! సూరి గుటక మింగాడు: [suri] "నాలుగు రోజుల్లో అరవైయా?" సుబ్బమ్మ చీర కొంగు దోపుకుంది: [subbamma] "పొయ్యి వెలిగించండి!"
 en: That very day every pot was sold. Malli checked the accounts: "After our costs, seven thousand! We need three thousand more. But there are only four days left!" Kotayya straightened his spectacles: "I want sixty pots for Sankranti. Can you give me them early on Bhogi morning?" Sixty fifties are three thousand! Suri gulped: "Sixty, in four days?" Subbamma tucked in her saree: "Light the stove!"
 
-## Scene 23
+## Scene 22
 
 fx: lamp
-cam: 1.04 0 0 1.12 0 3
+cam: 1.04 0 0 1.12 3 3
 who: subbamma, malli, veerayya
 paint: Bright, vivid colours, lively expressions. A joyful night scene in the courtyard lit by oil lamps and a big cooking fire. Village women in bright sarees sit in a ring cutting green gooseberries and pounding red chillies; the older woman directs them all, ladle raised like a conductor; the bride wipes a ladle carefully dry with a cloth; the old potter arrives with a stack of small new clay pots. Every person is whole. No writing anywhere.
 alt: By firelight the whole village helps make pickle while Subbamma conducts with her ladle
 te: ఆ మాట ఊరంతా పాకింది. ఇన్నేళ్లూ సుబ్బమ్మ అరుగు మీద "ఇంకో ముద్ద" తిన్నవాళ్లంతా వచ్చేశారు! ఒకరు ఉసిరికాయలు తెచ్చారు, ఒకరు నూనె, ఒకరు కారం. వీరయ్య తాత వేడి వేడి కుండలు మోసుకొచ్చాడు: [veerayya] "ఇదిగో అరవై! లెక్క పెట్టుకో కోడలా!" మల్లి ప్రతి గరిటెనూ మూడుసార్లు తుడిచింది. చివర్లో సుబ్బమ్మ అందరినీ అటు తిరగమని, చిటికెడు బెల్లం వేసింది. మల్లికి మాత్రం కన్ను గీటింది.
 en: The word went all round the village. Everyone who had ever eaten "one more mouthful" on Subbamma's verandah came! One brought gooseberries, one brought oil, one brought chilli powder. Veerayya Tata came carrying pots still hot from the kiln: "Here you are, sixty! Count them, daughter-in-law!" Malli wiped every ladle three times. At the very end Subbamma told everyone to look the other way, and put in a pinch of jaggery. But she winked at Malli.
 
-## Scene 24
+## Scene 23
 
 fx: sun
-cam: 1.04 0 0 1.12 -3 3
+cut: black
+cam: 1.04 0 0 1.12 0 3
 who: papayya, subbamma, malli, suri, veerayya
 paint: Bright, vivid colours, lively expressions. Bright festive Bhogi morning before the red-tiled house, a big colourful muggu on the ground, marigold garlands, villagers gathered. The round moneylender sits on a stool with piles of coins and notes before him, one finger raised in triumph. The older woman and the bride stand hand in hand, shocked; the husband scratches his head, looking guilty. Every person is whole. No writing anywhere.
 alt: On the festival morning the moneylender counts the money and raises a triumphant finger
 te: భోగి రోజు పొద్దున, ఊరంతా చూస్తుండగా పాపయ్య డబ్బు లెక్కపెట్టాడు. తొమ్మిది వేల తొమ్మిది వందలు... తొమ్మిది వేల తొమ్మిది వందల యాభై... అంతే! [papayya] "యాభై రూపాయలు తక్కువ! ఇల్లు నాది!" అందరూ సూరి వైపు చూశారు. సూరి తల గోక్కున్నాడు: [suri] "దారిలో బండి ఎగిరింది... ఒక కుండ పగిలిపోయింది." ఒక్క కుండ! సుబ్బమ్మ మల్లి చెయ్యి గట్టిగా పట్టుకుంది. అప్పుడే పాపయ్య ముక్కు ఎగరేసి, గాలి పీల్చాడు. ఏమిటా వాసన?
 en: On the morning of Bhogi, with the whole village watching, Papayya counted the money. Nine thousand nine hundred... nine thousand nine hundred and fifty... and that was all! "Fifty rupees short! The house is mine!" Everyone looked at Suri. Suri scratched his head: "The cart hit a bump on the way... and one pot broke." One pot! Subbamma gripped Malli's hand tight. Just then Papayya lifted his nose and sniffed. What was that smell?
 
-## Scene 25
+## Scene 24
 
 fx: sun
-cut: black
-cam: 1.04 0 0 1.12 3 3
+cam: 1.04 0 0 1.12 -3 3
 who: papayya, subbamma, malli, veerayya
 paint: Bright, vivid colours, lively expressions. The same festive yard. The older woman holds one small clay pot of red pickle just out of reach, eyebrow raised, the other palm held out for money, enjoying herself. The round moneylender, on tiptoe, mouth watering, digs desperately in his purse. The bride beside her bursts out laughing; the old potter and the villagers roar with laughter. Every person is whole. No writing anywhere.
 alt: Subbamma holds a pot of pickle just out of the moneylender's reach, palm out for his money
-te: అరుగు మీద, ఊరి వాళ్ల భోజనం కోసం ఉంచిన ఒక పచ్చడి కుండ! పాపయ్యకు నోరూరింది: [papayya] "సుబ్బమ్మా, నా పచ్చడి నేనే తినలేకపోతున్నాను. పండక్కి ఆ ఒక్క కుండ ఇవ్వవా? యాభై రూపాయలిస్తాను!" ఒకప్పుడు డబ్బు అడగడానికి సిగ్గుపడిన సుబ్బమ్మ, కుండను పైకెత్తింది: [subbamma] "నీకైతే వంద రూపాయలు!" పాపయ్య ఆగలేక వంద తీసిచ్చాడు. మల్లి అందులోంచి యాభై, తిరిగి ఆయన చేతిలోనే పెట్టింది: [malli] "ఇదిగో మీ పది వేలు. అప్పు తీరిపోయింది!"
-en: On the verandah stood one pot of pickle, kept for the villagers' meal! Papayya's mouth watered: "Subbamma, even I can't eat my own pickle. Won't you give me that one pot for the festival? I'll pay fifty rupees!" Subbamma, who had once been too shy to ask for money, lifted the pot high: "For you, a hundred rupees!" Papayya couldn't wait, and handed over a hundred. Malli took fifty of it and put it straight back in his hand: "There's your ten thousand. The debt is paid!"
+te: అరుగు మీద, ఊరి వాళ్ల భోజనం కోసం ఉంచిన ఒక పచ్చడి కుండ! పాపయ్యకు నోరూరింది: [papayya] "సుబ్బమ్మా, పండగ పూట నీ పచ్చడి లేకపోతే ఎలా? ఆ ఒక్క కుండ ఇవ్వు! యాభై రూపాయలిస్తాను!" ఒకప్పుడు డబ్బు అడగడానికి సిగ్గుపడిన సుబ్బమ్మ, కుండను పైకెత్తింది: [subbamma] "నీకైతే వంద రూపాయలు!" పాపయ్య ఆగలేక వంద తీసిచ్చాడు. మల్లి అందులోంచి యాభై, తిరిగి ఆయన చేతిలోనే పెట్టింది: [malli] "ఇదిగో మీ పది వేలు. అప్పు తీరిపోయింది!"
+en: On the verandah stood one pot of pickle, kept for the villagers' meal! Papayya's mouth watered: "Subbamma, how can it be a festival without your pickle? Give me that one pot! I'll pay fifty rupees!" Subbamma, who had once been too shy to ask for money, lifted the pot high: "For you, a hundred rupees!" Papayya couldn't wait, and handed over a hundred. Malli took fifty of it and put it straight back in his hand: "There's your ten thousand. The debt is paid!"
 
-## Scene 26
+## Scene 25
 
 fx: petals
-cam: 1.04 0 0 1.12 0 3
+cam: 1.04 0 0 1.12 3 3
 who: subbamma, malli, suri
 paint: Bright, vivid colours, lively expressions. Golden, joyful festival afternoon. On the raised verandah the older woman and the bride sit side by side, serving hot rice with red pickle on banana leaves to a long row of happy villagers and children; the older woman, laughing, holds out one more big mouthful to the bride herself, who throws up her hands. At one side of the yard, a small new thatched shop stall with rows of small cloth-topped clay pots and no sign, the husband proudly behind its counter. Marigold garlands, colourful muggu. Every person is whole. No writing anywhere.
 alt: On the verandah Subbamma holds out one more mouthful to Malli as the village feasts
