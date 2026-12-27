@@ -72,9 +72,16 @@ Court lost most of its (few) viewers about 25 to 30 seconds in, where the
 introductions end and nothing has gone wrong yet. Look at the figures around 12 January and again at the end of February, and change
 this list if another length or shelf does better.
 
+**The site and YouTube on the same day (the owner's call, 2026-12-27).**
+Set `published:` in the draft to the video's date below, and merge the story
+as soon as it is ready: the site leaves it out until 12:00 UK time that day,
+and `deploy-kathalu.yml` rebuilds just after noon every day. If a video's
+date moves in YouTube Studio, change `published:` to match. Add `youtube:`
+once the video is uploaded and scheduled, so its link is there from the start.
+
 | Goes live | Video |
 |---|---|
-| 26 January | L1, The clever daughter-in-law |
+| 26 January | L1, Mother-in-Law's Pickle |
 | 2 February | W1, Ammamma, why? How did food keep without a fridge? (a test, below) |
 | 9 February | Set D, the Panchatantra finale: the blue jackal, the three crooks, the talkative tortoise |
 | 16 February | L2, The three brothers of Pedapalli |
@@ -86,7 +93,7 @@ this list if another length or shelf does better.
 
 | # | Story | From | Est. | PR |
 |---|---|---|---|---|
-| L1 | **The clever daughter-in-law** (తెలివైన కోడలు): a bride finds her new family deep in debt to a moneylender, and turns her stern mother-in-law's pickles into a business | new | £3 | |
+| L1 | **Mother-in-Law's Pickle** (అత్తమ్మ ఆవకాయ, `attamma-aavakaaya`), planned as The clever daughter-in-law: a family in debt sells pickle, and the moneylender is its best customer | new | £3 | #365 |
 | L2 | **The three brothers of Pedapalli**: greed, jealousy and kindness, and one shared well in a drought | Set J as one story | £3 | |
 | L3 | **The miser and his servant**: a master who counts every grain hires a servant who does exactly as he is told | spare idea | £3 | |
 | L4 | **A wedding in Erramattipalle**: swapped horoscopes, a runaway cook and Seenu's small gift | Set I as one story | £3 | |
@@ -96,7 +103,19 @@ this list if another length or shelf does better.
 Sets D (the Panchatantra finale) and H stay as they are below, for the one video
 in four. Sets F, I, J and K are kept below for their plots.
 
-### L1, first draft of the plot (the owner has seen it, not yet approved it)
+**No atha-against-kodalu stories (the owner's call, 2026-12-27):** the
+fault-finding mother-in-law may not ring true today. Families stand on the
+same side, plots stay simple (an idea that grows, hard work, obstacles
+overcome), and the trouble comes from outside.
+
+L1 was made as **అత్తమ్మ ఆవకాయ · Mother-in-Law's Pickle**
+(`attamma-aavakaaya`, 25 scenes, 1,292 words, 12 minutes): Subbamma can cook,
+Malli can count, and they build the business together; the moneylender is
+the pickle's best customer and doesn't know who makes it. The narration runs
+at about 105 words a minute, so 15 minutes needs about 1,600 words. The plot
+below is the old one.
+
+### L1, first draft of the plot (replaced, see above)
 
 1. The moneylender Rangayya at the door: pay by Sankranti or lose the house.
    Malli, a bride of one day, hears it; nobody had told her.

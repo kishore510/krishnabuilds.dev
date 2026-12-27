@@ -53,7 +53,7 @@ id: chillu-kunda
 title: చిల్లు కుండ
 titleEn: The Leaky Pot
 number: 5
-published: 2026-12-13
+published: 2026-12-13           its YouTube date; a later date keeps it off the site until 12:00 UK time that day
 themes: clever, fields          one or more of THEMES in scripts/story.mjs
 series: tenali 3                optional: series id and part
 summary: One line for its card, 100 characters at most.

@@ -24,7 +24,7 @@ import sharp from "sharp";
 import { COVER, feedXml } from "./feed.mjs";
 import { fold, LENGTHS, pick, searchIndex } from "./search.mjs";
 import { minutes, playNext, playOrder, seriesShelves, themeShelves } from "./library.mjs";
-import { APP_DIR, coverScene, loadSeries, loadStories, THEMES } from "./story.mjs";
+import { APP_DIR, coverScene, isLive, loadSeries, loadStories, THEMES } from "./story.mjs";
 import { SITE, siteProblems } from "./site.mjs";
 import { latinFor } from "./translit.mjs";
 
@@ -143,7 +143,11 @@ const footer = (credit = "", note = "") => `<footer class="k-foot">
 ${credit ? `<p>${esc(credit)} The pictures are AI-generated in the style of 1990s Indian story magazines.</p>\n` : ""}${note ? `<p>${esc(note)}</p>\n` : ""}<p><a href="/about/">About Kathalu</a> · <a href="/privacy/">Privacy</a> · <a href="/feed.xml">Podcast feed</a>${SITE.whatsapp ? ` · <a href="${esc(SITE.whatsapp)}" rel="noopener">WhatsApp channel</a>` : ""} · <a href="https://krishnabuilds.dev">Made at krishnabuilds.dev</a></p>
 </footer>`;
 
-const stories = loadStories();
+// A story dated ahead is left out of everything until its day (see isLive).
+// KATHALU_ALL=1 pnpm build puts them in, to look at one locally.
+const everyStory = loadStories();
+const stories = process.env.KATHALU_ALL ? everyStory : everyStory.filter((s) => isLive(s.story));
+for (const { story } of everyStory) if (!stories.some((s) => s.story === story)) console.log(`Held back until 12:00 UK time on ${story.published}: ${story.id}`);
 const all = stories.map((s) => s.story);
 const seriesById = loadSeries();
 const themeById = new Map(THEMES.map((t) => [t.id, t]));

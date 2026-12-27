@@ -170,6 +170,21 @@ export function libraryProblems(stories, series) {
   return out;
 }
 
+/**
+ * Is a story out yet? It goes live at 12:00 UK time on its `published` date,
+ * with its YouTube video. The build leaves out the ones that aren't, and
+ * deploy-kathalu.yml rebuilds just after noon every day.
+ * @param {{ published: string }} story @param {Date} [now]
+ */
+export function isLive(story, now = new Date()) {
+  const uk = Object.fromEntries(
+    new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", hourCycle: "h23" })
+      .formatToParts(now)
+      .map((p) => [p.type, p.value]),
+  );
+  return `${uk.year}-${uk.month}-${uk.day}T${uk.hour}` >= `${story.published}T12`;
+}
+
 /** Every story, newest first (by number), checked. @returns {{ story: Story, dir: string }[]} */
 export function loadStories() {
   const root = `${APP_DIR}stories/`;

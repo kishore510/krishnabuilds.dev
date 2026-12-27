@@ -50,6 +50,9 @@ chat or the repo.
   a scene of the tale, never the ashram frame: a busy, curious moment with
   the main animals that doesn't give the ending away. Look at the contact
   sheet after `make` and change it if a better scene came out.
+- Set `published:` to the video's date in the backlog. The site keeps the
+  story hidden until 12:00 UK time that day and then puts it live by itself
+  (`KATHALU_ALL=1 pnpm build` shows it locally before then).
 - `pnpm story check <id>` until it has no problems and no speech-tag warnings.
 
 ## 2. The owner reads the Telugu (stop here)
@@ -172,8 +175,9 @@ skip this step. Never print them.
    private until Google's API audit passes (`AUDIT_PASSED` in
    `tools/lib/youtube.mjs`, held by a test; never change it unless the
    owner says the audit has passed, in its own PR). While private, don't
-   add `youtube:` to the draft; once the owner makes it public, add the
-   link and assemble again.
+   add `youtube:` to the draft of a story already on the site; once the owner makes it public, add the
+   link and assemble again. A story still waiting for its date takes the link
+   once the owner has scheduled the video for that date.
 
 What we learned making it (2026-12-17):
 

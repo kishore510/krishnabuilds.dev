@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 
-import { APP_DIR, AREAS, coverScene, libraryProblems, LIGHTS, loadSeries, loadStories, problems, SUMMARY_MAX } from "../scripts/story.mjs";
+import { APP_DIR, AREAS, coverScene, isLive, libraryProblems, LIGHTS, loadSeries, loadStories, problems, SUMMARY_MAX } from "../scripts/story.mjs";
 
 describe("stories", () => {
   it("every story passes its checks", () => {
@@ -126,5 +126,18 @@ describe("library fields", () => {
     const numbers = loadStories().map((s) => s.story.number);
     expect(numbers).toEqual([...numbers].sort((x, y) => y - x));
     expect(new Set(numbers).size).toBe(numbers.length);
+  });
+});
+
+describe("a story dated ahead", () => {
+  it("goes live at noon UK time on its date, winter and summer", () => {
+    const winter = { published: "2027-01-26" };
+    expect(isLive(winter, new Date("2027-01-25T23:00:00Z"))).toBe(false);
+    expect(isLive(winter, new Date("2027-01-26T11:59:00Z"))).toBe(false);
+    expect(isLive(winter, new Date("2027-01-26T12:00:00Z"))).toBe(true);
+    expect(isLive(winter, new Date("2027-02-01T03:00:00Z"))).toBe(true);
+    const summer = { published: "2027-07-06" };
+    expect(isLive(summer, new Date("2027-07-06T10:59:00Z"))).toBe(false);
+    expect(isLive(summer, new Date("2027-07-06T11:00:00Z"))).toBe(true);
   });
 });
