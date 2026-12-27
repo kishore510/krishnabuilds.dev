@@ -48,6 +48,22 @@ describe("stories", () => {
     expect(found).toMatch(/scene 3: a flash has a time t/);
   });
 
+  it("catches shots out of order, with no picture, crossfading into themselves, or missing a scene's start", () => {
+    const { story, dir } = loadStories().find((x) => x.story.shots);
+    const shot = JSON.parse(JSON.stringify(story));
+    expect(problems(shot, dir)).toEqual([]);
+    shot.shots[1].t = 0;
+    shot.shots[2].img = "nope.jpg";
+    shot.shots = shot.shots.filter((x) => x.t !== shot.scenes[3].t);
+    const k = shot.shots.findIndex((x, i) => i > 3 && x.img === shot.shots[i - 1].img);
+    delete shot.shots[k].cut;
+    const found = problems(shot, dir).join("\n");
+    expect(found).toMatch(/shot 2: starts at 0, out of order/);
+    expect(found).toMatch(/shot 3: picture img\/nope.jpg is missing/);
+    expect(found).toMatch(/scene 4: no shot starts with it/);
+    expect(found).toMatch(/a picture can't crossfade into itself/);
+  });
+
   it("catches a beat with no picture or outside its scene, depth with moving areas, and too many beats", () => {
     const [{ story, dir }] = loadStories();
     const broken = JSON.parse(JSON.stringify(story));

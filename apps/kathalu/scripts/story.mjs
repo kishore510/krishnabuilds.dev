@@ -32,13 +32,14 @@ export const SUMMARY_MAX = 100;
  * @typedef {{ img: string, t: number, before?: boolean }} Beat a second version of the picture with one change, crossfaded on a line at t (shown until t if before)
  * @typedef {{ back: string, front: string }} Depth the picture as two layers, the people (front, with alpha) lifted off the background (back)
  * @typedef {{ img: string, alt: string, t: number, fx: string, cam: number[], te: string, en: string, cut?: string, move?: number[], areas?: Area[], light?: Light[], beat?: Beat, depth?: Depth }} Scene
+ * @typedef {{ t: number, img: string, fx: string, cam: number[], cut?: string, areas?: Area[], light?: Light[] }} Shot one camera shot, shown from t to the next one's; `cut` is "hard" (a straight cut) or "black", else a crossfade
  * @typedef {{ id: string, title: string, titleEn: string, blurb: string }} Series
  * @typedef {{
  *   id: string, title: string, titleEn: string, description: string, place: string, moral: string,
  *   number: number, published: string, themes: string[], summary: string,
  *   series?: { id: string, part: number }, youtube?: string, cover?: number, coverEn?: number | "right" | "left" | "bottom-left" | "none", coverOneLine?: boolean, translit?: Record<string, string>,
  *   narration: { file: string, seconds: number, credit: string },
- *   lightning?: number[], scenes: Scene[], cues: [number, number, string][]
+ *   lightning?: number[], shots?: Shot[], scenes: Scene[], cues: [number, number, string][]
  * }} Story
  */
 
@@ -128,11 +129,40 @@ export function problems(story, dir) {
     }
   });
   if (story.scenes.filter((s) => s.beat).length > 2) out.push("two beats a story at most");
+  if (story.shots !== undefined) out.push(...shotProblems(story, dir));
   let prev = -1;
   story.cues.forEach(([start, end, text], i) => {
     if (!(start > prev) || !(end > start) || !text) out.push(`caption ${i + 1} is out of order, empty or ends before it starts`);
     if (n && end > n.seconds + 0.5) out.push(`caption ${i + 1} ends after the narration`);
     prev = start;
+  });
+  return out;
+}
+
+/**
+ * Problems with a story's shots: many pictures a scene, cut like a film.
+ * They run from 0 in order, and every scene starts with one of its own.
+ * @param {Story} story @param {string} dir
+ */
+function shotProblems(story, dir) {
+  const shots = story.shots;
+  if (!Array.isArray(shots) || !shots.length) return ["shots is a list of { t, img, fx, cam, cut?, areas?, light? }"];
+  /** @type {string[]} */
+  const out = [];
+  shots.forEach((s, i) => {
+    const at = `shot ${i + 1}`;
+    if (i === 0 ? s.t !== 0 : !(s.t > shots[i - 1].t)) out.push(`${at}: starts at ${s.t}, out of order (the first starts at 0)`);
+    if (s.t >= story.narration.seconds) out.push(`${at}: starts after the narration ends`);
+    if (typeof s.img !== "string" || !existsSync(`${dir}img/${s.img}`)) out.push(`${at}: picture img/${s.img} is missing`);
+    if (!EFFECTS.includes(s.fx)) out.push(`${at}: unknown effect "${s.fx}"`);
+    if (!Array.isArray(s.cam) || s.cam.length !== 6 || !s.cam.every(Number.isFinite) || s.cam[0] < 1 || s.cam[3] < 1) out.push(`${at}: cam is [scale, x%, y%, scale, x%, y%] with scales of 1 or more`);
+    if (s.cut !== undefined && ((s.cut !== "hard" && s.cut !== "black") || i === 0)) out.push(`${at}: cut is "hard" or "black", and not on the first shot`);
+    if (i && s.cut === undefined && s.img === shots[i - 1].img) out.push(`${at}: a picture can't crossfade into itself; give it cut: "hard"`);
+    if (s.areas?.some((a) => !AREAS.includes(a.kind) || !isBox(a.box))) out.push(`${at}: an area is { kind: one of ${AREAS.join(", ")}, box: [x%, y%, w%, h%] inside the picture }`);
+    if (s.light?.some((l) => !LIGHTS.includes(l.kind))) out.push(`${at}: unknown light (one of ${LIGHTS.join(", ")})`);
+  });
+  story.scenes.forEach((s, i) => {
+    if (!shots.some((x) => x.t === s.t)) out.push(`scene ${i + 1}: no shot starts with it, at ${s.t}`);
   });
   return out;
 }

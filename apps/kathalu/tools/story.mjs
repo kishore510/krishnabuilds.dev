@@ -412,6 +412,8 @@ async function cmdAssemble() {
     },
     // Lightning is set by hand after timing; a remake keeps the old times.
     ...(old?.lightning ? { lightning: old.lightning } : {}),
+    // So are its shots.
+    ...(old?.shots ? { shots: old.shots } : {}),
     scenes: d.scenes.map((s, i) => ({ img: `s${i + 1}.jpg`, alt: s.alt, t: timing.sceneTimes[i], ...staged[i], te: s.te, en: s.en })),
     cues: timing.cues,
   };

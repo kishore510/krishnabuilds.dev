@@ -208,13 +208,18 @@ for (const { story, dir } of stories) {
   // A scene's extra pictures (a beat, depth's back and front) are layers the
   // player shows over it; they say nothing new, so their alt is empty.
   const layer = (/** @type {string} */ kind, /** @type {number} */ i, /** @type {string} */ file) => `<img class="k-layer" data-${kind}="${i}" src="img/${file}" alt="" loading="lazy">`;
-  const imgs = story.scenes
+  // A story with shots: each picture once, fetched by the player when its
+  // shot is near (data-src); the scenes' own keep their alt text.
+  const alts = new Map(story.scenes.map((s) => [s.img, s.alt]));
+  const imgs = story.shots
+    ? [...new Set(story.shots.map((s) => s.img))].map((f, i) => `<img data-pic="${f}" ${i ? "data-src" : `class="on" src`}="img/${f}" alt="${esc(alts.get(f) ?? "")}">`).join("\n")
+    : story.scenes
     .map((s, i) => [`<img src="img/${s.img}" alt="${esc(s.alt)}"${i ? ` loading="lazy"` : ` class="on"`}>`, ...(s.depth ? [layer("back", i, s.depth.back), layer("front", i, s.depth.front)] : []), ...(s.beat ? [layer("beat", i, s.beat.img)] : [])].join("\n"))
     .join("\n");
   const rows = story.scenes
     .map((s, i) => `<div class="k-row"><img src="img/${s.img}" alt="Play scene ${i + 1}" data-i="${i}" loading="lazy" tabindex="0"><div class="k-say"><p class="te" lang="te">${esc(s.te)}</p><p class="lat" lang="te-Latn">${esc(lat(s.te))}</p></div><p class="en">${esc(s.en)}</p></div>`)
     .join("\n");
-  const data = { id: story.id, title: story.title, titleEn: story.titleEn, after: playOrder(story, all).map((s) => ({ id: s.id, title: s.title })), scenes: story.scenes.map(({ t, fx, cam, en, cut, move, areas, light, beat, depth }) => ({ t, fx, cam, en, ...(cut ? { cut } : {}), ...(move ? { move } : {}), ...(areas ? { areas } : {}), ...(light ? { light } : {}), ...(beat ? { beat } : {}), ...(depth ? { depth } : {}) })), cues: story.cues, lat: story.cues.map((c) => lat(c[2])), lightning: story.lightning ?? [], moral: story.moral, narration: story.narration };
+  const data = { id: story.id, title: story.title, titleEn: story.titleEn, after: playOrder(story, all).map((s) => ({ id: s.id, title: s.title })), scenes: story.scenes.map(({ t, fx, cam, en, cut, move, areas, light, beat, depth }) => ({ t, fx, cam, en, ...(cut ? { cut } : {}), ...(move ? { move } : {}), ...(areas ? { areas } : {}), ...(light ? { light } : {}), ...(beat ? { beat } : {}), ...(depth ? { depth } : {}) })), cues: story.cues, lat: story.cues.map((c) => lat(c[2])), ...(story.shots ? { shots: story.shots } : {}), lightning: story.lightning ?? [], moral: story.moral, narration: story.narration };
   const title = `${story.title} · ${story.titleEn}`;
   writeFileSync(
     `${out}index.html`,

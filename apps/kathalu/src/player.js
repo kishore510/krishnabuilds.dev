@@ -160,7 +160,25 @@
     const LAT = data.lat || [];
     const BOLTS = data.lightning || [];
     const stage = $("k-stage");
-    const imgs = [...stage.querySelectorAll("img:not(.k-layer)")];
+    // What the stage shows: the scenes' pictures, or in a story with `shots`,
+    // each shot in turn. Shots share pictures, and each picture is fetched
+    // only shortly before its shot.
+    const V = data.shots || S;
+    const imgs = data.shots ? V.map((v) => stage.querySelector(`[data-pic="${v.img}"]`)) : [...stage.querySelectorAll("img:not(.k-layer)")];
+    const pics = [...new Set(imgs)];
+    let held = pics[0];
+    const ready = (im) => im.complete && im.naturalWidth > 0;
+    /** Fetch the pictures of shot i and of the shots starting in the next AHEAD seconds. */
+    const AHEAD = 20;
+    function fetchShots(i, t) {
+      for (let k = i; k < V.length && (k === i || V[k].t < t + AHEAD); k++) {
+        const im = imgs[k];
+        if (im.dataset.src) {
+          im.src = im.dataset.src;
+          delete im.dataset.src;
+        }
+      }
+    }
     // A scene's extra pictures: a beat, and depth's back and front.
     const layers = imgs.map((_, k) => ({ beat: stage.querySelector(`[data-beat="${k}"]`), back: stage.querySelector(`[data-back="${k}"]`), front: stage.querySelector(`[data-front="${k}"]`) }));
     const cv = $("k-fx");
@@ -187,6 +205,7 @@
     const upHref = up && `/${up.id}/`;
     let DUR = data.narration.seconds;
     let cur = -1;
+    let curScene = -1;
     let lastCue = -2;
     let ended = false;
     let want = null;
@@ -208,6 +227,7 @@
     const dots = [...dotsEl.children];
     const sceneAt = (t) => KM.sceneAt(S, t);
     const endOf = (i) => (i < S.length - 1 ? S[i + 1].t : DUR);
+    const viewEnd = (i) => (i < V.length - 1 ? V[i + 1].t : DUR);
 
     function start() {
       cancelNext();
@@ -462,19 +482,36 @@
       // What shows: this scene's picture, fading in over the last one (a
       // crossfade) or over black (a fade through black), each with its
       // camera; the weather fades with the picture. Reduced motion cuts.
-      const L = reduce ? { i: sceneAt(t), op: 1, prev: -1, fx: 0 } : KM.look(S, t);
+      const L = reduce ? { i: KM.sceneAt(V, t), op: 1, prev: -1, fx: 0 } : KM.look(V, t);
       const i = L.i;
       if (i !== cur) {
         cur = i;
-        FX.spawn(S[i].fx);
-        en.textContent = S[i].en;
+        FX.spawn(V[i].fx);
+      }
+      const sc = sceneAt(t);
+      if (sc !== curScene) {
+        curScene = sc;
+        en.textContent = S[sc].en;
       }
       const show = (el, op, cam) => {
         if (!el) return;
         if (el.style.opacity !== String(op)) el.style.opacity = String(op);
         if (op && cam) el.style.transform = `translate(${cam[1]}%,${cam[2]}%) scale(${cam[0]})`;
       };
-      imgs.forEach((im, k) => {
+      if (data.shots) {
+        // Before the first play only the first picture is fetched.
+        if (!au.paused || t > 0) fetchShots(i, t);
+        // A picture still on its way: the last one stays up until it is here.
+        const here = ready(imgs[i]);
+        const im = here ? imgs[i] : held;
+        const under = here && L.prev >= 0 && imgs[L.prev] !== im && ready(imgs[L.prev]) ? imgs[L.prev] : null;
+        // Whichever comes later in the page lies on top, so it does the fading.
+        const over = under && im.compareDocumentPosition(under) & 4 /* DOCUMENT_POSITION_FOLLOWING */;
+        for (const p of pics) if (p !== im && p !== under) show(p, 0, null);
+        show(im, over || (L.prev >= 0 && !under) ? 1 : L.op, here && !reduce ? KM.camAt(V[i], viewEnd(i), t) : null);
+        if (under) show(under, over ? 1 - L.op : 1, null);
+        held = im;
+      } else imgs.forEach((im, k) => {
         const op = k === i ? L.op : k === L.prev ? 1 : 0;
         const lay = layers[k];
         const cam = op && !reduce ? KM.camAt(S[k], endOf(k), t) : null;
@@ -510,11 +547,11 @@
       time.textContent = fmt(t) + " / " + fmt(DUR);
       if (reduce) return;
       // The story's clock, so the weather pauses with the story.
-      FX.draw(cx, S[i].fx, t, au.paused ? 0 : dt);
-      const s = S[i];
+      FX.draw(cx, V[i].fx, t, au.paused ? 0 : dt);
+      const s = V[i];
       if (s.areas || s.light) {
-        const end = endOf(i);
-        LIFE.draw(cx, cw, ch, s, imgs[i].complete ? imgs[i] : null, KM.camAt(s, end, t), t, Math.min(1, Math.max(0, (t - s.t) / (end - s.t))), "cover", KM.flashAt);
+        const end = viewEnd(i);
+        LIFE.draw(cx, cw, ch, s, ready(imgs[i]) ? imgs[i] : null, KM.camAt(s, end, t), t, Math.min(1, Math.max(0, (t - s.t) / (end - s.t))), "cover", KM.flashAt);
       }
     }
     raf = requestAnimationFrame(frame);
