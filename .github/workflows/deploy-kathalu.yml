@@ -9,6 +9,14 @@ on:
       - pnpm-lock.yaml
       - .github/workflows/deploy-kathalu.yml
 
+  # Puts a story live on its date: a story dated ahead is left out of the build
+  # until 12:00 UK time that day. Noon is 11:00 UTC in summer, 12:00 in winter.
+  schedule:
+    - cron: "7 11 * * *"
+    - cron: "7 12 * * *"
+  # To run it by hand if a scheduled run is late or fails.
+  workflow_dispatch:
+
 permissions:
   contents: read
 

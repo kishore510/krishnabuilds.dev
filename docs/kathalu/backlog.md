@@ -72,6 +72,13 @@ Court lost most of its (few) viewers about 25 to 30 seconds in, where the
 introductions end and nothing has gone wrong yet. Look at the figures around 12 January and again at the end of February, and change
 this list if another length or shelf does better.
 
+**The site and YouTube on the same day (the owner's call, 2026-12-27).**
+Set `published:` in the draft to the video's date below, and merge the story
+as soon as it is ready: the site leaves it out until 12:00 UK time that day,
+and `deploy-kathalu.yml` rebuilds just after noon every day. If a video's
+date moves in YouTube Studio, change `published:` to match. Add `youtube:`
+once the video is uploaded and scheduled, so its link is there from the start.
+
 | Goes live | Video |
 |---|---|
 | 26 January | L1, Mother-in-Law's Pickle |

@@ -4,6 +4,7 @@
 
 - Attamma Aavakaaya (Mother-in-Law's Pickle), story 33: a family in debt turns one jar of mango pickle into a business, and its best customer is the moneylender who wants their house, and has no idea who makes it. 25 scenes and 12 minutes, the longest story so far and the first of the long village stories.
 - Achernar narrates, with Laomedeia (Malli), Puck (Suri), Gacrux (Subbamma), Rasalgethi (Papayya), Sadachbia (Kotayya) and Algenib (Veerayya Tata). Staged with lamp flames, steam, rain and lightning, garlands and leaves, a camera push on the key line of nearly every scene, and two beats: Malli's tears turning into a laugh, and Papayya's smile turning into tears at the first mouthful.
+- A story can now wait for its day: one dated ahead stays off the site, the search and the podcast until 12:00 UK time on that date, and the site rebuilds itself daily just after noon. This one is dated 26 January 2027, the day of its YouTube video.
 - In the backlog: no mother-in-law-against-daughter-in-law stories, the owner's call.
 
 ## 0.41.2 (2026-12-24): clearer YouTube covers
