@@ -336,7 +336,8 @@ function ending(s, cut, pic, narration) {
     // Laid over the finished story sound, held under full volume.
     const k = audio.findIndex((l) => l.endsWith(`[${out}]`));
     audio[k] = audio[k].replace(/\[\w+\]$/, "[quiet]");
-    const own = s.sounds.map((x, i) => `[${x.input}:a]aresample=44100,atrim=0:${x.seconds},asetpts=PTS-STARTPTS,volume=${x.volume},adelay=${Math.round(x.at * 1000)}:all=1[own${i}]`);
+    // first_pts: a clip whose sound starts late keeps its silence, so it stays with the picture.
+    const own = s.sounds.map((x, i) => `[${x.input}:a]aresample=44100:async=1:first_pts=0,atrim=0:${x.seconds},asetpts=PTS-STARTPTS,volume=${x.volume},adelay=${Math.round(x.at * 1000)}:all=1[own${i}]`);
     audio.splice(k + 1, 0, ...own, `[quiet]${own.map((_, i) => `[own${i}]`).join("")}amix=inputs=${own.length + 1}:normalize=0:duration=first,alimiter=limit=0.95:level=0${FMT}[${out}]`);
   }
   return [video, ...end, ...audio];

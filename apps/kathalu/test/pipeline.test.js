@@ -704,6 +704,8 @@ over two lines -->
     span.slice(1).forEach((s, i) => expect(s.from).toBe(span[i].to));
     const g = filmGraph({ end: 10, lead: INTRO.seconds, ass: "/a.ass", fonts: "/f/", endScreen: 2, intro: 3, sounds: [{ input: 4, at: 0, seconds: 7.2, volume: 0.9 }] }, "wide");
     expect(g).toMatch(/\[4:a\].*volume=0.9,adelay=0:all=1\[own0\]/);
+    // A clip's sound that starts late stays with its picture.
+    expect(g).toMatch(/\[4:a\]aresample=44100:async=1:first_pts=0,/);
     expect(g).toMatch(/\[quiet\]\[own0\]amix=inputs=2.*\[told\]/);
     expect(g.match(/\[told\]\[outro\]/g)).toHaveLength(1);
     expect(filmGraph({ end: 10, lead: INTRO.seconds, ass: "/a.ass", fonts: "/f/", fadeAt: 6 }, "short")).toMatch(/trim=start=1.2:duration=10.*scale=1032:576/);
