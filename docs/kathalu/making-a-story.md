@@ -31,6 +31,7 @@ it from there.
 | Assemble | `pnpm story assemble <id>` | Writes `stories/<id>/`: `story.json`, the pictures at 1376x768, the narration and `draft.md`, then checks it and prints the English letters again | free |
 | Beat, depth (optional) | `pnpm story beat <id> <n>`, `pnpm story depth <id> <n>` | Repaints scene n's picture once (Gemini) for its `beat:` or `depth:` line and makes the layers in `stories/<id>/img/`; the repaint is kept and used again unless `--again` | about 5p each |
 | Stage | `pnpm story stage <id>` | Copies the draft's `fx`, `cam`, `cut`, `move`, areas, light, beat and depth into an assembled story's `story.json`, keeping its recording and timing: for restaging a story that is already in | free |
+| Shots (long stories) | `pnpm story shots <id>`, then `--paint --budget=<pounds>`, `--write`, `--sheet` | The story cut like a film, from its `shots.md`: checks it with its cost, paints its pictures, puts the cut in the story, and draws every shot's first and last frame to look through. See "Shots" | about 5p a picture, 45p a moving shot; the rest free |
 | Video | `pnpm story video <id>` | `<id>.mp4` (1920x1080, the whole story) and `<id>-short.mp4` (1080x1920, under a minute) for YouTube, with the site's weather, crossfades and camera, no captions in the picture, and `<id>.srt` to upload as captions | free, about 3 minutes plus the weather (about 1.3 times the story's length, drawn once) |
 | YouTube | `pnpm story youtube <id>`, then on the owner's yes `pnpm story youtube <id> --confirm=<code>` | Shows the title, description, tags, the cover (the first picture with the title on it), captions (`<id>.srt`), privacy and made-for-kids, and a code; with the code, uploads the video **private**, then the thumbnail and the captions | free: no money, no Gemini; about 2,052 of YouTube's 10,000 free daily API units (upload 1,600, captions 400, thumbnail 50, reads 2) |
 | Animate (optional) | `pnpm story animate <id> --go --budget=<pounds>`, then `pnpm story video <id> --animated` | A moving clip for each stretch of each scene (`gemini-omni-1.2-flash`), then `<id>-animated.mp4` from them for YouTube | **costly**: about 43p a clip, about £8.60 a story (more than everything else together); only when the owner asks, within their budget |
@@ -172,6 +173,71 @@ one scene.
 
 To restage a story that is already in, change its `stories/<id>/draft.md`
 and run `pnpm story stage <id>`: the recording and the timing stay.
+
+## Shots: a story cut like a film
+
+A long story shows many camera shots a scene instead of one picture: the
+wide painting, then closer pictures of the same moment, each held about five
+seconds and changed on the words. Mother-in-Law's Pickle was the first (138
+shots over 58 extra pictures); its `shots.md` is the worked example. Write
+`shots.md` in the work folder once the story is assembled, so its times are
+known. It is kept with the story, like the draft.
+
+```
+## Words
+- avakaya: raw green mango pieces, skin on, in coarse brick-red masala …
+
+## Pictures
+- 4b: 4: Close, looking down into the wide mouth of the jar: {avakaya}
+- 4c: 4 malli subbamma: The two women, heads together, in the store room …
+- 8x: 8 edit: Change: the rice in the bundle is mixed orange-red with {avakaya}
+- knock: clip s1: He pounds on the blue door, three heavy knocks …
+
+## Scene 4
+- 0 4a 1.25 60 40 > 1.06 50 50 | black | dust
+- #2 4b 1.3 45 50 > 1.05 50 50
+- 9.7 s4 1.75 58 32 > 1.9 58 30 | fade | area smoke 62 14 7 48 | light glow 50 88
+```
+
+- **Words**: a phrase used in several briefs, written once, so the pickle
+  looks the same in every picture.
+- **Pictures**: a name, its scene, who is in it (their sheets go with it),
+  then the brief. `edit` repaints the scene's picture with one change.
+  `clip <picture>` is a moving 8 second shot, about 45p, video only: the
+  site shows its still picture. One, for the opening, is enough.
+- **The cut**: when the shot starts (seconds into its scene, `#2` for the
+  scene's second sentence, or `#2+1.5`), the picture (`s4` is the scene's
+  own), then from and to: the scale and the point it looks at, x% y% of the
+  picture. A straight cut unless it says `fade` or `black`. After that, any
+  weather effect, `area` and `light` as in Staging (`flash 0.5` is half a
+  second into the shot), and `clip knock 0.9` with how loud its own sound is
+  (leave it off for silent; listen first, since clips sometimes speak).
+
+The steps:
+
+1. `pnpm story shots <id>` checks it, lists each scene's sentences with their
+   times, and says what is still to paint and what that costs.
+2. `pnpm story shots <id> --paint --budget=<pounds>`, with the limit **the
+   owner agreed for the whole story**. Pictures, voices and clips paid for so
+   far are counted in the work folder's `paid.json`; it paints nothing if the
+   rest would pass the limit, and nothing at all without one. `--paint 4b`
+   paints one again. If a story needs more than the limit, stop and ask.
+3. Look at every picture: a person painted twice, an extra hand, written
+   words, and whether it shows **what the words say at that moment** (the
+   owner caught a fist on the wall when the story said door, and a festival
+   meal of only rice and pickle).
+4. `--write` puts the pictures and the cut in the story, `--sheet` draws each
+   shot's first and last frame: look for cut-off heads. Both are free.
+5. `pnpm story video <id>` draws it (about 10 minutes for a 12 minute story),
+   then joins it (about 13 more). After a change only the changed shots are
+   drawn again. `--no-clips` uses the stills where a moving shot's file is
+   gone with its work folder.
+
+A long story comes to about **£4 in all**: about 50 pictures (25 scenes and
+25 closer ones) £2.50, voices 50p, one moving shot 45p, repaints 50p. (The
+pickle story's 58 extra pictures came to more: it was made twice.) With fewer
+pictures, use each in two or three shots at different scales.
+Without a new budget from the owner, keep the total to £4.
 
 ## Pictures
 

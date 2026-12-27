@@ -135,6 +135,16 @@ Telugu.
   picture, 2p a voice request). The work folder stays outside the
   repo.
 
+**A long story (the backlog's L rows) is cut like a film** (the owner's
+call, 2026-12-27: strong visuals that match the narration, about £4 a
+story). Agree the limit with the owner **before painting anything**, pass it
+as `--budget=<pounds>` to `make` and to `shots --paint`, and stop and ask if
+the story needs more. After `assemble`, write `shots.md` and follow "Shots" in
+`docs/kathalu/making-a-story.md`: about 25 closer pictures beside the 25 scenes, a new shot about
+every five seconds on the words, one moving shot for the opening. Check each
+picture against the sentence it plays under, show the owner the sheets, then
+make the video.
+
 ## 6. YouTube (only on the owner's yes)
 
 Every new story goes to the channel, **Telugu Kathala Mandapam**, once the

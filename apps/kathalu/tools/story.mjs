@@ -12,9 +12,15 @@
 //   pnpm story time <id>             captions and scene times from the recording
 //   pnpm story assemble <id>         write stories/<id>/ from the work folder
 //   pnpm story stage <id>            camera, effects, cuts and moves from the draft into story.json (no re-recording)
+//   pnpm story shots <id>            a story cut like a film (shots.md): checks it, with its pictures, cost and times
+//   pnpm story shots <id> --paint --budget=<pounds>   its pictures not yet painted (or: --paint <name> … again)
+//   pnpm story shots <id> --write    the pictures and the cut into stories/<id>/ (free, as often as you like)
+//   pnpm story shots <id> --sheet    every shot's first and last frame on sheets, to look through (free)
 //   pnpm story beat <id> <n>         optional: scene n repainted with its beat's one change (about 5p; --again repaints)
 //   pnpm story depth <id> <n>        optional: scene n's people lifted off the background (about 5p; --again repaints)
 //   pnpm story video <id>            the MP4s for YouTube and Shorts
+//                                    (--budget=<pounds> on paint, record, make or shots: stops before this
+//                                    story's paid requests, all together, would pass it)
 //   pnpm story animate <id> [n] --go optional, costly: a moving clip per scene, for
 //                                    pnpm story video <id> --animated
 //   pnpm story youtube <id>          what would go to YouTube, and a code to confirm it with
@@ -35,7 +41,7 @@
 
 import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, statSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { setTimeout as sleep } from "node:timers/promises";
 import { homedir } from "node:os";
@@ -45,11 +51,13 @@ import sharp from "sharp";
 import { APP_DIR, loadSeries, libraryProblems, loadStories, problems } from "../scripts/story.mjs";
 import { latinFor } from "../scripts/translit.mjs";
 import { castFor, draftProblems, staging, hasVoices, speechTagWarnings, loadDraft, NARRATOR, parseDraft, teluguHash, template } from "./lib/draft.mjs";
-import { animate, ANIMATE_MODEL, calls, IMAGE_MODEL, paint, speak, speakLines, transcribe, TTS_MODEL } from "./lib/services.mjs";
+import { animate, ANIMATE_MODEL, calls, IMAGE_MODEL, money, paint, PRICES, speak, speakLines, transcribe, TTS_MODEL } from "./lib/services.mjs";
 import { budgetPence, clipPlan, COST_NOTE, finishGraph, hasSpeech, motionPrompt, pence, pounds, sceneGraph, TOKENS_PER_CLIP } from "./lib/animation.mjs";
 import { capPieces, compareCues, piecesFromSilences, sentences, timeStory, unLatin } from "./lib/timing.mjs";
-import { badgeBox, buildAss, buildCoverAss, buildSrt, coverGraph, coverLayout, coverOverlaySvg, END_SCREEN, filterGraph, FPS, INTRO, sceneFrames, shortCut, videoPictures } from "./lib/video.mjs";
+import { badgeBox, buildAss, buildCoverAss, buildSrt, coverGraph, coverLayout, coverOverlaySvg, END_SCREEN, filmGraph, filterGraph, FPS, INTRO, sceneFrames, shortCut, videoPictures } from "./lib/video.mjs";
 import { overlayKey, renderOverlay } from "./lib/overlay.mjs";
+import { drawShots, shotStills } from "./lib/film.mjs";
+import { clipPrompt, cutShots, parseShots, pictureFile, shotListProblems, shotPrompt } from "./lib/shots.mjs";
 import { beatPicture, depthLayers } from "./lib/layers.mjs";
 import { accessToken, confirmCode, deleteVideo, insertCaptions, metadata, myChannel, privacyFor, QUOTA, setMetadata, setThumbnail, updateSnippet, uploadVideo, videoStatus } from "./lib/youtube.mjs";
 import { bridgeGraph, bridgesHash, chapters, hookAss, joinGraph, openAss, openGraph, openSeconds, panelsAss, panelsGraph, picturePath, SET_VOICE, trailerAss, trailerGraph, setKind, setParts, setProblems, setSeconds, setSrt, uploadable } from "./lib/set.mjs";
@@ -64,6 +72,7 @@ const SIZE = { w: 1376, h: 768 };
 
 /** @typedef {import("./lib/draft.mjs").Draft} Draft */
 /** @typedef {import("../scripts/story.mjs").Story} Story */
+/** @typedef {import("../scripts/story.mjs").Shot} Shot */
 
 const [, , cmd, id, ...rest] = process.argv;
 const work = (/** @type {string} */ sid) => `${WORK}${sid}/`;
@@ -387,6 +396,9 @@ async function cmdAssemble() {
   else if (timing.audio !== `${dir}narration.mp3`) copyFileSync(timing.audio, `${dir}narration.mp3`);
 
   const staged = staging(d, timing.sceneTimes, timing.cues, timing.seconds);
+  // A story with a shot list is cut again to this recording.
+  const list = shotList(d);
+  if (list) await shotPictures(list);
   /** @type {Story} */
   const story = {
     id: d.id,
@@ -412,13 +424,13 @@ async function cmdAssemble() {
     },
     // Lightning is set by hand after timing; a remake keeps the old times.
     ...(old?.lightning ? { lightning: old.lightning } : {}),
-    // So are its shots.
-    ...(old?.shots ? { shots: old.shots } : {}),
+    ...(list ? { shots: cutShots(list, timing.sceneTimes, timing.cues, timing.seconds) } : {}),
     scenes: d.scenes.map((s, i) => ({ img: `s${i + 1}.jpg`, alt: s.alt, t: timing.sceneTimes[i], ...staged[i], te: s.te, en: s.en })),
     cues: timing.cues,
   };
   writeFileSync(`${dir}story.json`, storyJson(story));
   if (draftPath(id) !== `${dir}draft.md`) copyFileSync(draftPath(id), `${dir}draft.md`);
+  keepShotList();
   const found = [...problems(story, dir), ...libraryProblems(loadStories().map((s) => s.story), loadSeries())];
   if (found.length) throw new Error(`stories/${id}: ${found.join("\n")}`);
   say(`Written stories/${id}/: story.json, draft.md, img/, narration.mp3.\n`);
@@ -528,6 +540,251 @@ async function cmdDepth() {
   say(`Look at the front layer's edges, then pnpm story stage ${id}.`);
 }
 
+/** The story's shot list: in the work folder while it is made, then kept with the story. */
+function shotsPath() {
+  const inWork = `${work(id)}shots.md`;
+  return existsSync(inWork) || !existsSync(`${storyDir(id)}shots.md`) ? inWork : `${storyDir(id)}shots.md`;
+}
+
+/** The shot list, checked, or null when the story has none. @param {Draft} d */
+function shotList(d) {
+  if (!existsSync(shotsPath())) return null;
+  const list = parseShots(readFileSync(shotsPath(), "utf8"));
+  const people = [...new Set([...d.characters.map((c) => c.id), ...d.scenes.flatMap((s) => s.who)])];
+  const found = shotListProblems(list, d.scenes.length, people);
+  if (found.length) throw new Error(`${shotsPath()}:\n${found.join("\n")}`);
+  return list;
+}
+
+function keepShotList() {
+  if (existsSync(shotsPath()) && shotsPath() !== `${storyDir(id)}shots.md`) copyFileSync(shotsPath(), `${storyDir(id)}shots.md`);
+}
+
+/** Where a shot's painting or clip is kept in the work folder. @param {import("./lib/shots.mjs").Picture} p */
+const shotFile = (p) => `${work(id)}shots/${p.name}.${p.kind === "clip" ? "mp4" : "jpg"}`;
+
+/** Whether a picture is made: in the work folder, or already with the story. @param {import("./lib/shots.mjs").Picture} p */
+const shotMade = (p) => existsSync(shotFile(p)) || (p.kind !== "clip" && existsSync(`${storyDir(id)}img/${pictureFile(p.name)}`));
+
+/** The shot list's pictures into the story's img/, and any it no longer has taken out. @param {import("./lib/shots.mjs").ShotList} list */
+async function shotPictures(list) {
+  const pics = list.pictures.filter((p) => p.kind !== "clip");
+  const missing = pics.filter((p) => !shotMade(p));
+  if (missing.length) throw new Error(`Not painted yet: ${missing.map((p) => p.name).join(", ")}. pnpm story shots ${id} --paint --budget=<pounds>`);
+  const img = `${storyDir(id)}img/`;
+  for (const p of pics) if (existsSync(shotFile(p))) await sharp(shotFile(p)).resize(SIZE.w, SIZE.h, { fit: "cover" }).jpeg({ quality: 80, mozjpeg: true }).toFile(`${img}${pictureFile(p.name)}`);
+  const keep = new Set(pics.map((p) => pictureFile(p.name)));
+  for (const f of readdirSync(img)) if (f.startsWith("p-") && !keep.has(f)) rmSync(`${img}${f}`);
+}
+
+/**
+ * A story cut like a film (docs/kathalu/making-a-story.md, "Shots"): checks
+ * its shots.md and says what is painted and what the rest costs; --paint
+ * paints, inside the owner's budget; --write puts it in the story; --sheet
+ * draws every shot's first and last frame to look at.
+ */
+async function cmdShots() {
+  const d = loadDraft(draftPath(id));
+  const list = shotList(d);
+  if (!list) throw new Error(`No ${shotsPath()} yet. See "Shots" in docs/kathalu/making-a-story.md.`);
+  if (rest.includes("--paint")) return paintShots(d, list);
+  const path = `${storyDir(id)}story.json`;
+  if (rest.includes("--write")) {
+    const story = /** @type {Story} */ (readJson(path));
+    if (story.scenes.length !== d.scenes.length) throw new Error("The story has a different set of scenes from the draft: assemble it first");
+    await shotPictures(list);
+    const shots = cutShots(list, story.scenes.map((s) => s.t), story.cues, story.narration.seconds);
+    const { scenes, cues, ...head } = story;
+    const next = { ...head, shots, scenes, cues };
+    const bad = problems(next, storyDir(id));
+    if (bad.length) throw new Error(`stories/${id}: ${bad.join("\n")}`);
+    writeFileSync(path, storyJson(next));
+    keepShotList();
+    return say(`Written ${shots.length} shots into stories/${id}/. Next: pnpm story shots ${id} --sheet, and look at them.`);
+  }
+  if (rest.includes("--sheet")) {
+    const story = /** @type {Story} */ (readJson(path));
+    if (!story.shots) throw new Error(`Write the shots into the story first: pnpm story shots ${id} --write`);
+    const dir = `${work(id)}shots/`;
+    mkdirSync(dir, { recursive: true });
+    const stills = await shotStills(filmOf(story, Math.round((story.narration.seconds + 3) * 100) / 100, 0, `${dir}frames/`));
+    const [w, h, cols, rows] = [320, 180, 3, 12];
+    for (let p = 0; p * cols * rows < stills.length; p++) {
+      const part = stills.slice(p * cols * rows, (p + 1) * cols * rows);
+      const tiles = await Promise.all(
+        part.flatMap((two, k) => {
+          const [left, top] = [(k % cols) * (2 * w + 12), Math.floor(k / cols) * (h + 8)];
+          const n = p * cols * rows + k;
+          const label = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="92" height="17"><rect width="92" height="17"/><text x="3" y="13" font-family="sans-serif" font-size="12" fill="#ff0">${n + 1} · ${/** @type {Shot[]} */ (story.shots)[n].t} s</text></svg>`);
+          return [...two.map(async (b, j) => ({ input: await sharp(b).resize(w, h).toBuffer(), left: left + j * w, top })), Promise.resolve({ input: label, left, top: top + h - 17 })];
+        }),
+      );
+      const out = `${dir}sheet-${p + 1}.jpg`;
+      await sharp({ create: { width: cols * (2 * w + 12), height: Math.ceil(part.length / cols) * (h + 8), channels: 3, background: "#111" } }).composite(tiles).jpeg({ quality: 85 }).toFile(out);
+      say(out);
+    }
+    return say(`Each pair is a shot's first and last frame, with its number and start. Look for cut-off heads, then: pnpm story video ${id} wide`);
+  }
+  // The plan: what there is, what it costs, and each scene's sentences to cut on.
+  const todo = list.pictures.filter((p) => !shotMade(p));
+  const cost = todo.reduce((n, p) => n + PRICES[p.kind === "clip" ? ANIMATE_MODEL : IMAGE_MODEL], 0);
+  const count = (/** @type {typeof todo} */ of) => `${of.filter((p) => p.kind !== "clip").length} pictures and ${of.filter((p) => p.kind === "clip").length} moving shots`;
+  say(`${shotsPath()}: no problems. ${count(list.pictures)}; ${todo.length ? `${count(todo)} still to make, about ${pounds(cost)}` : "all made"}. This story has cost about ${pounds(money.spent)} so far, by this work folder's count.`);
+  const timing = existsSync(path) ? /** @type {Story} */ (readJson(path)) : null;
+  if (!timing || timing.scenes.length !== d.scenes.length) return say("Assemble the story to see its times.");
+  const times = timing.scenes.map((s) => s.t);
+  const shots = cutShots(list, times, timing.cues, timing.narration.seconds);
+  const ends = shots.map((s, i) => (shots[i + 1]?.t ?? timing.narration.seconds) - s.t);
+  say(`${shots.length} shots, ${(timing.narration.seconds / shots.length).toFixed(1)} s each on average.`);
+  shots.forEach((s, i) => ends[i] > 12 && say(`  Long: shot ${i + 1} (${s.img}, at ${s.t} s) stays ${ends[i].toFixed(1)} s`));
+  times.forEach((t, i) => {
+    const end = times[i + 1] ?? timing.narration.seconds;
+    say(`\nScene ${i + 1}, ${(end - t).toFixed(1)} s: shots at ${shots.filter((s) => s.t >= t && s.t < end).map((s) => `${(s.t - t).toFixed(1)} ${s.img.replace(/^p-|\.jpg$/g, "")}`).join(" · ")}`);
+    timing.cues.filter((c) => c[0] >= t - 0.2 && c[0] < end - 0.2).forEach((c, k) => say(`  #${k + 1} at ${Math.max(0, c[0] - t).toFixed(1)}: ${c[2]}`));
+  });
+}
+
+/** Paints the shot list's pictures, a few at a time, then its moving shots. @param {Draft} d @param {import("./lib/shots.mjs").ShotList} list */
+async function paintShots(d, list) {
+  const asked = rest.filter((a) => !a.startsWith("--"));
+  const unknown = asked.filter((n) => !list.pictures.some((p) => p.name === n));
+  if (unknown.length) throw new Error(`Not under Pictures in shots.md: ${unknown.join(", ")}`);
+  const todo = list.pictures.filter((p) => (asked.length ? asked.includes(p.name) : !shotMade(p)));
+  if (!todo.length) return say("Every picture is painted. To paint one again, name it.");
+  const cost = todo.reduce((n, p) => n + PRICES[p.kind === "clip" ? ANIMATE_MODEL : IMAGE_MODEL], 0);
+  say(`${todo.length} to make, about ${pounds(cost)}; about ${pounds(money.spent)} spent on this story so far.`);
+  if (money.limit === Infinity) return say(`Nothing is painted without the owner's budget for the whole story: pnpm story shots ${id} --paint --budget=<pounds>`);
+  // All or nothing: a half-painted story is no use, so ask before starting.
+  if (money.spent + cost > money.limit) throw new Error(`That would pass the budget of ${pounds(money.limit)}: nothing painted. Ask the owner, or cut some pictures.`);
+  mkdirSync(`${work(id)}shots/`, { recursive: true });
+  const own = (/** @type {string} */ name) => [`${work(id)}paint/${name}.jpg`, `${work(id)}shots/${name}.jpg`, `${storyDir(id)}img/${pictureFile(name)}`].find((f) => existsSync(f));
+  /** @type {string[]} */
+  const failed = [];
+  const one = async (/** @type {typeof todo[number]} */ p) => {
+    if (p.kind === "clip") {
+      const from = own(p.of);
+      if (!from) throw new Error(`no picture ${p.of}`);
+      const bytes = await patiently(() => animate(readFileSync(from), "image/jpeg", clipPrompt(p)));
+      keepOld(shotFile(p));
+      writeFileSync(shotFile(p), bytes.bytes);
+      return say(`  ${shotFile(p)}`);
+    }
+    const base = own(`s${p.scene}`);
+    if (!base) throw new Error(`scene ${p.scene} has no painting yet`);
+    const cast = p.who.map((w) => character(d, w));
+    for (const c of cast) if (!c.sheet) throw new Error(`no sheet for ${c.who}: pnpm story paint ${id} sheet ${c.who}`);
+    await savePicture(await paint(shotPrompt(p, cast.map((c) => `${c.who} (${c.look})`)), [base, ...cast.map((c) => c.sheet)]), shotFile(p));
+  };
+  // Pictures first: a moving shot may start from one of them.
+  for (const group of [todo.filter((p) => p.kind !== "clip"), todo.filter((p) => p.kind === "clip")]) {
+    const queue = [...group];
+    await Promise.all(
+      Array.from({ length: 4 }, async () => {
+        for (let p; (p = queue.shift()); ) {
+          try {
+            await one(p);
+          } catch (e) {
+            failed.push(`${p.name}: ${e instanceof Error ? e.message : e}`);
+          }
+        }
+      }),
+    );
+  }
+  say(`\nAbout ${pounds(money.spent)} spent on this story of ${pounds(money.limit)}.`);
+  if (failed.length) throw new Error(`Not made (run it again to try these):\n${failed.join("\n")}`);
+  say(`Look at every one in ${work(id)}shots/ for doubled people, extra hands and written words; listen to a moving shot. Then: pnpm story shots ${id} --write`);
+}
+
+/** A clip request, waiting out Gemini's per-minute limit (a 429 is not charged). @template T @param {() => Promise<T>} send @returns {Promise<T>} */
+async function patiently(send) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await send();
+    } catch (e) {
+      if (/** @type {{ status?: number }} */ (e).status !== 429 || attempt >= 6) throw e;
+      say("  Gemini's per-minute limit: waiting 70 s");
+      await sleep(70000);
+    }
+  }
+}
+
+/**
+ * A story's shots as the film tool takes them: the work folder's full-size
+ * paintings where they are, else the story's own, and its moving shots'
+ * frames, taken out of their clips into `frames`.
+ * @param {Story} story @param {number} end @param {number} lead @param {string} frames
+ * @returns {import("./lib/film.mjs").Film}
+ */
+function filmOf(story, end, lead, frames) {
+  const still = rest.includes("--no-clips");
+  const shots = /** @type {Shot[]} */ (story.shots).filter((s) => s.t < end).map(/** @returns {Shot} */ (s) => {
+    const { clip, sound, ...plain } = s;
+    return still || !clip ? plain : { ...plain, clip, ...(sound ? { sound } : {}) };
+  });
+  /** @type {Map<string, string[]>} */
+  const clips = new Map();
+  for (const { clip } of shots) {
+    if (!clip || clips.has(clip)) continue;
+    const file = `${work(id)}shots/${clip}.mp4`;
+    if (!existsSync(file)) throw new Error(`The moving shot ${file} is not here (the work folder is not kept with the repo). --no-clips uses its still picture instead.`);
+    const dir = `${frames}${clip}/`;
+    rmSync(dir, { recursive: true, force: true });
+    mkdirSync(dir, { recursive: true });
+    ffmpeg(["-i", file, "-vf", `fps=${FPS},scale=1920:1080`, "-q:v", "2", `${dir}%04d.jpg`]);
+    clips.set(clip, readdirSync(dir).sort().map((f) => `${dir}${f}`));
+  }
+  const art = (/** @type {string} */ img) => (img.startsWith("p-") && existsSync(`${work(id)}shots/${img.slice(2)}`) ? `${work(id)}shots/${img.slice(2)}` : `${storyDir(id)}img/${img}`);
+  return { shots, end, lead, lightning: story.lightning ?? [], art, clip: (name) => clips.get(name) ?? [] };
+}
+
+/**
+ * The video of a story with shots: every shot drawn (tools/lib/film.mjs),
+ * joined, then the title, the sound and the end screen as on every video.
+ * @param {Story} story @param {{ cuts: ("wide" | "short")[], dir: string, fonts: string, name: string, captions: boolean, intro: number }} v
+ */
+async function videoShots(story, v) {
+  const lat = latinFor(story);
+  const full = Math.round((story.narration.seconds + 3) * 100) / 100;
+  const film = filmOf(story, full, v.intro, `${v.dir}frames/`);
+  const files = await drawShots(film, `${v.dir}shots${v.intro ? "" : "-no-intro"}/`, say);
+  const list = `${v.dir}shots.txt`;
+  writeFileSync(list, files.map((f) => `file '${f.replace(/'/g, "'\\''")}'\n`).join(""));
+  for (const cut of v.cuts) {
+    const short = cut === "short";
+    const stop = short ? shortCut(story.cues) : story.narration.seconds;
+    const end = short ? Math.round((stop + 4) * 100) / 100 : full;
+    const lead = short ? 0 : v.intro;
+    const cues = story.cues.filter((c) => c[0] < stop);
+    const ass = `${v.dir}${cut}.ass`;
+    writeFileSync(ass, buildAss({ title: story.title, titleEn: story.titleEn, titleLat: lat(story.title), cues, lat: cues.map((c) => lat(c[2])), end, captions: v.captions, intro: lead, kind: coverKind(story) }, cut));
+    const inputs = ["-f", "concat", "-safe", "0", "-i", list, "-i", `${storyDir(id)}narration.mp3`];
+    let n = 2;
+    const card = !short && !rest.includes("--no-end-screen") ? n++ : undefined;
+    if (card !== undefined) inputs.push("-i", `${APP_DIR}${END_SCREEN.file}`);
+    const veena = lead ? n++ : undefined;
+    if (veena !== undefined) inputs.push("-i", `${APP_DIR}${INTRO.file}`);
+    /** @type {import("./lib/video.mjs").FilmSound[]} */
+    const sounds = [];
+    film.shots.forEach((s, i) => {
+      if (!s.clip || !s.sound || s.t >= end) return;
+      const file = `${work(id)}shots/${s.clip}.mp4`;
+      if (!hasSound(file)) return;
+      inputs.push("-i", file);
+      const at = i ? s.t + lead : 0;
+      sounds.push({ input: n++, at, seconds: Math.round(((film.shots[i + 1]?.t ?? end) + lead - at) * 100) / 100, volume: s.sound });
+    });
+    const graph = `${v.dir}${cut}.filter`;
+    writeFileSync(graph, filmGraph({ end, lead: v.intro, ass, fonts: v.fonts, sounds, ...(short ? { fadeAt: stop } : {}), ...(card !== undefined ? { endScreen: card } : {}), ...(veena !== undefined ? { intro: veena } : {}) }, cut));
+    const out = `${v.dir}${v.name}${short ? "-short" : ""}.mp4`;
+    const length = end + lead + (card !== undefined ? END_SCREEN.seconds : 0);
+    say(`Joining ${out} (${length.toFixed(0)} s)…`);
+    // Beside the old one until it is whole, so a half-made video is never taken for it.
+    ffmpeg([...inputs, "-filter_complex_script", graph, "-map", "[vout]", "-map", "[aout]", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", "-t", String(length), `${out}.part.mp4`]);
+    renameSync(`${out}.part.mp4`, out);
+  }
+  say(`\nDone: ${v.dir}. Look at frames all through it, then: pnpm story youtube ${id}`);
+}
+
 /** The fonts the video and the cover draw with, into <dir>fonts/. @param {string} dir */
 function copyFonts(dir) {
   const fonts = `${dir}fonts/`;
@@ -596,6 +853,7 @@ async function cmdVideo() {
   if (animated) return videoAnimated(story, lat, dir, fonts, captions);
   const asked = rest.filter((a) => !a.startsWith("--"));
   const cuts = asked.length ? asked : ["wide", "short"];
+  if (story.shots) return videoShots(story, { cuts: /** @type {("wide" | "short")[]} */ (cuts), dir, fonts, name, captions, intro });
   // The weather, drawn once for the whole story by the page's own effects
   // and kept until the scenes or the effects change. --no-weather leaves it out.
   let weather = "";
@@ -804,6 +1062,7 @@ async function cmdMake() {
   await sharp({ create: { width: cols * (w + 8) + 8, height: rows * (h + 8) + 8, channels: 3, background: "#b83a1e" } }).composite(tiles).jpeg({ quality: 82 }).toFile(contact);
   const paid = Object.entries(calls).map(([m, n]) => `${n} × ${m}`).join(", ") || "none";
   say(`\nMade ${id}, ${t0.toISOString().slice(11, 19)} to ${new Date().toISOString().slice(11, 19)} UTC.`);
+  say(`This story so far: about ${pounds(money.spent)}, by this work folder's count.`);
   say(`Gemini requests paid for: ${paid} (plus the Sarvam transcripts for the timing).`);
   say(`Every picture on one sheet: ${contact}. Narration: ${work(id)}narration.mp3.`);
   say(`Send the owner both. Repaint only what is really wrong (pnpm story paint ${id} <n>), then: pnpm story assemble ${id}`);
@@ -1333,10 +1592,26 @@ async function youtubeSet() {
 }
 
 /** @type {Record<string, () => unknown>} */
-const COMMANDS = { youtube: cmdYoutube, new: cmdNew, check: cmdCheck, approve: cmdApprove, paint: () => cmdPaint(rest), keep: cmdKeep, record: cmdRecord, time: cmdTime, assemble: cmdAssemble, stage: cmdStage, beat: cmdBeat, depth: cmdDepth, video: cmdVideo, animate: cmdAnimate, make: cmdMake, set: cmdSet };
+const COMMANDS = { youtube: cmdYoutube, new: cmdNew, check: cmdCheck, approve: cmdApprove, paint: () => cmdPaint(rest.filter((a) => !a.startsWith("--"))), keep: cmdKeep, record: cmdRecord, time: cmdTime, assemble: cmdAssemble, stage: cmdStage, shots: cmdShots, beat: cmdBeat, depth: cmdDepth, video: cmdVideo, animate: cmdAnimate, make: cmdMake, set: cmdSet };
 if (!cmd || !(cmd in COMMANDS) || !id) {
   say(`pnpm story <${Object.keys(COMMANDS).join("|")}> <id>`);
   process.exit(1);
+}
+// What this story's paid requests come to, kept in its work folder (a set's
+// and a test clip's are their own), and the owner's --budget for all of them.
+const PAID = ["paint", "record", "make", "shots", "beat", "depth", "animate"];
+if (PAID.includes(cmd)) {
+  const path = `${work(id)}paid.json`;
+  /** @type {Record<string, number>} */
+  const paid = existsSync(path) ? readJson(path) : {};
+  money.spent = Object.entries(paid).reduce((n, [model, count]) => n + (PRICES[model] ?? 0) * count, 0);
+  money.save = (model) => {
+    paid[model] = (paid[model] ?? 0) + 1;
+    mkdirSync(work(id), { recursive: true });
+    writeFileSync(path, `${JSON.stringify(paid)}\n`);
+  };
+  // animate keeps its own budget, for its clips alone.
+  if (cmd !== "animate") money.limit = budgetPence(rest) ?? Infinity;
 }
 try {
   await COMMANDS[cmd]();

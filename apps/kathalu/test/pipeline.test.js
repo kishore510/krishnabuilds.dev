@@ -9,7 +9,10 @@ import { castFor, draftProblems, hasVoices, moveStart, staging, speechTagWarning
 import { bridge, fillHoles, peopleMask } from "../tools/lib/layers.mjs";
 import { capPieces, compareCues, numbersInWords, piecesFromSilences, sentences, timeStory, unLatin } from "../tools/lib/timing.mjs";
 import { budgetPence, clipPlan, finishGraph, hasSpeech, motionPrompt, pence, pounds, sceneGraph, TOKENS_PER_CLIP } from "../tools/lib/animation.mjs";
-import { assTime, buildAss, buildCoverAss, buildSrt, camExpr, CHANNEL, coverGraph, coverLayout, coverLines, coverOverlaySvg, END_SCREEN, filterGraph, INTRO, MOTION, sceneFrames, shortCut, videoPictures } from "../tools/lib/video.mjs";
+import { shotFrames } from "../tools/lib/film.mjs";
+import { money, paying, TTS_MODEL } from "../tools/lib/services.mjs";
+import { cutShots, parseShots, shotListProblems, shotPrompt } from "../tools/lib/shots.mjs";
+import { assTime, buildAss, buildCoverAss, buildSrt, camExpr, CHANNEL, coverGraph, coverLayout, coverLines, coverOverlaySvg, END_SCREEN, filmGraph, filterGraph, INTRO, MOTION, sceneFrames, shortCut, videoPictures } from "../tools/lib/video.mjs";
 
 const read = (path) => readFileSync(`${APP_DIR}${path}`, "utf8");
 const story = JSON.parse(read("stories/chillu-kunda/story.json"));
@@ -627,5 +630,102 @@ describe("numbers in a transcript", () => {
     expect(numbersInWords("3")).toBe("మూడు");
     expect(numbersInWords("మిగిలిన 3 కూజాలను, 10")).toBe("మిగిలిన మూడు కూజాలను, పది");
     expect(numbersInWords("1509")).toBe("1509");
+  });
+});
+
+describe("shots.md", () => {
+  const text = `## Words
+- pickle: green mango in red masala
+<!-- a note
+over two lines -->
+## Pictures
+- jar: 1: Close on the jar,
+  {pickle}
+- jar-red: 1 edit: Change: the jar is full of {pickle}
+- faces: 2 malli subbamma: The two women
+- knock: clip s1: He knocks
+## Scene 1
+- 0 s1 1 50 50 > 1.2 60 40 | clip knock 0.9
+- #2 jar 1.5 100 50 > 1.5 50 50 | fade | dust | light flash 0.5
+- 4 jar-red 1.1 50 50 > 1 50 50
+## Scene 2
+- 0 s2 1 50 50 > 1.1 50 50 | black | area flame 10 10 5 5 | light glow 12 12
+- #1+2 faces 1.2 50 50 > 1.3 50 50`;
+  const cues = [
+    [0, 1, "ఒకటి."],
+    [1.5, 3, "రెండు."],
+    [10, 12, "మూడు."],
+  ];
+
+  it("reads the pictures and times the cut from the recording", () => {
+    const list = parseShots(text);
+    expect(shotListProblems(list, 2, ["malli", "subbamma"])).toEqual([]);
+    expect(list.pictures.map((p) => [p.name, p.kind, p.scene, p.who])).toEqual([
+      ["jar", "shot", 1, []],
+      ["jar-red", "edit", 1, []],
+      ["faces", "shot", 2, ["malli", "subbamma"]],
+      ["knock", "clip", 0, []],
+    ]);
+    expect(list.pictures[0].brief).toBe("Close on the jar, green mango in red masala");
+    expect(cutShots(list, [0, 10], cues, 20)).toEqual([
+      { t: 0, img: "s1.jpg", fx: "none", cam: [1, 0, 0, 1.2, -10, 10], clip: "knock", sound: 0.9 },
+      // Looking at the edge: moved as far as the picture goes, no further.
+      { t: 1.5, img: "p-jar.jpg", fx: "dust", cam: [1.5, -25, 0, 1.5, 0, 0], light: [{ kind: "flash", t: 2 }] },
+      { t: 4, img: "p-jar-red.jpg", fx: "none", cam: [1.1, 0, 0, 1, 0, 0], cut: "hard" },
+      { t: 10, img: "s2.jpg", fx: "none", cam: [1, 0, 0, 1.1, 0, 0], cut: "black", areas: [{ kind: "flame", box: [10, 10, 5, 5] }], light: [{ kind: "glow", at: [12, 12] }] },
+      { t: 12, img: "p-faces.jpg", fx: "none", cam: [1.2, 0, 0, 1.3, 0, 0], cut: "hard" },
+    ]);
+    expect(shotPrompt(list.pictures[2], ["malli (a bride)", "subbamma (her mother-in-law)"])).toMatch(/NEW CAMERA SHOT[\s\S]*malli \(a bride\)[\s\S]*The two women/);
+    expect(shotPrompt(list.pictures[1], [])).toMatch(/^Repaint the first picture exactly/);
+  });
+
+  it("catches a picture nobody paints, one no shot uses, unknown people and shots out of place", () => {
+    const list = parseShots(text.replace("- 4 jar-red", "- 4 jar-blue").replace("2 malli", "3 mali"));
+    const found = shotListProblems(list, 2, ["malli", "subbamma"]).join("\n");
+    expect(found).toMatch(/no picture "jar-blue"/);
+    expect(found).toMatch(/picture jar-red is in no shot/);
+    expect(found).toMatch(/"mali" is not under Characters/);
+    expect(found).toMatch(/there is no scene 3/);
+    expect(() => cutShots(parseShots(text.replace("- 4 jar-red", "- 11 jar-red")), [0, 10], cues, 20)).toThrow(/after scene 1 ends/);
+    expect(() => cutShots(parseShots(text.replace("- #2", "- #5")), [0, 10], cues, 20)).toThrow(/2 sentences, no #5/);
+    expect(() => parseShots(text.replace("| dust", "| dusty"))).toThrow(/line 13: unknown "dusty"/);
+  });
+
+  it("the pickle story's shot list says what its story.json says", () => {
+    const s = JSON.parse(read("stories/attamma-aavakaaya/story.json"));
+    const list = parseShots(read("stories/attamma-aavakaaya/shots.md"));
+    expect(cutShots(list, s.scenes.map((x) => x.t), s.cues, s.narration.seconds)).toEqual(s.shots);
+  });
+
+  it("draws every frame once, the opening on the first shot, and lays a moving shot's sound over the story's", () => {
+    const span = shotFrames({ shots: [{ t: 0 }, { t: 1.5 }, { t: 4.01 }], end: 10, lead: INTRO.seconds });
+    expect(span[0].from).toBe(0);
+    expect(span.at(-1).to).toBe(Math.round(11.2 * 30));
+    span.slice(1).forEach((s, i) => expect(s.from).toBe(span[i].to));
+    const g = filmGraph({ end: 10, lead: INTRO.seconds, ass: "/a.ass", fonts: "/f/", endScreen: 2, intro: 3, sounds: [{ input: 4, at: 0, seconds: 7.2, volume: 0.9 }] }, "wide");
+    expect(g).toMatch(/\[4:a\].*volume=0.9,adelay=0:all=1\[own0\]/);
+    // A clip's sound that starts late stays with its picture.
+    expect(g).toMatch(/\[4:a\]aresample=44100:async=1:first_pts=0,/);
+    expect(g).toMatch(/\[quiet\]\[own0\]amix=inputs=2.*\[told\]/);
+    expect(g.match(/\[told\]\[outro\]/g)).toHaveLength(1);
+    expect(filmGraph({ end: 10, lead: INTRO.seconds, ass: "/a.ass", fonts: "/f/", fadeAt: 6 }, "short")).toMatch(/trim=start=1.2:duration=10.*scale=1032:576/);
+  });
+});
+
+describe("the owner's budget", () => {
+  it("counts what is paid, and never sends a request that would pass it", async () => {
+    let sent = 0;
+    const send = async () => ++sent;
+    Object.assign(money, { spent: 0, limit: 5 });
+    // Side by side: the third would pass 5p, though none has come back yet.
+    const got = await Promise.allSettled([paying(TTS_MODEL, send), paying(TTS_MODEL, send), paying(TTS_MODEL, send)]);
+    expect(got.map((g) => g.status)).toEqual(["fulfilled", "fulfilled", "rejected"]);
+    expect(got[2].reason.message).toMatch(/Stopped at the budget/);
+    expect(sent).toBe(2);
+    expect(money.spent).toBe(4);
+    // A request that fails is not counted.
+    Object.assign(money, { spent: 0, limit: Infinity });
+    await expect(paying(TTS_MODEL, () => Promise.reject(new Error("500")))).rejects.toThrow("500");
+    expect(money.spent).toBe(0);
   });
 });
