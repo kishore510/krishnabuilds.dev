@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.42.0 (2026-12-27): Mother-in-Law's Pickle, the first long village story
+
+- Attamma Aavakaaya (Mother-in-Law's Pickle), story 33: a family in debt turns one jar of mango pickle into a business, and its best customer is the moneylender who wants their house, and has no idea who makes it. 25 scenes and 12 minutes, the longest story so far and the first of the long village stories.
+- Achernar narrates, with Laomedeia (Malli), Puck (Suri), Gacrux (Subbamma), Rasalgethi (Papayya), Sadachbia (Kotayya) and Algenib (Veerayya Tata). Staged with lamp flames, steam, rain and lightning, garlands and leaves, a camera push on the key line of nearly every scene, and two beats: Malli's tears turning into a laugh, and Papayya's smile turning into tears at the first mouthful.
+- In the backlog: no mother-in-law-against-daughter-in-law stories, the owner's call.
+
 ## 0.41.2 (2026-12-24): clearer YouTube covers
 
 - YouTube only: a story's cover has the channel's badge at the bottom left, as the sets' covers do, since YouTube's time label covers the bottom right. New covers for The Thieves Who Watered the Garden and The Guard's Share, without the English band.

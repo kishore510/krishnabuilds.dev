@@ -1,0 +1,715 @@
+{
+  "id": "attamma-aavakaaya",
+  "title": "అత్తమ్మ ఆవకాయ",
+  "titleEn": "Mother-in-Law's Pickle",
+  "description": "Malli has been married one day when the moneylender bangs on the door. Her mother-in-law Subbamma knows all about cooking and nothing about business; Malli knows how to count. Together they try to turn one jar of mango pickle into ten thousand rupees by Sankranti. A long Telugu village tale, with painted pictures and voices that tell it.",
+  "place": "Erramattipalle, a red-soil village, and the market in the next village, in the seventy days before Sankranti",
+  "moral": "ఇంట్లో అందరూ కలిసి కష్టపడితే, ఎంత పెద్ద అప్పైనా తీరుతుంది.",
+  "number": 33,
+  "published": "2026-12-27",
+  "themes": ["clever", "together"],
+  "summary": "A family in debt, a jar of wonderful pickle, and a moneylender who can't stop eating it.",
+  "cover": 13,
+  "translit": {
+    "ఎర్రమట్టిపల్లె": "Erramattipalle",
+    "మల్లి": "Malli",
+    "సూరి": "Suri",
+    "సుబ్బమ్మ": "Subbamma",
+    "పాపయ్య": "Papayya",
+    "కోటయ్య": "Kotayya",
+    "వీరయ్య": "Veerayya",
+    "అత్తమ్మ": "Attamma"
+  },
+  "narration": {
+    "file": "narration.mp3",
+    "seconds": 732.37,
+    "credit": "Told in Telugu by computer-made voices (Google Gemini: “Achernar” tells the story; “Rasalgethi”, “Gacrux”, “Puck”, “Laomedeia”, “Sadachbia”, “Leda”, “Orus” and “Algenib” speak for the people in it)."
+  },
+  "scenes": [
+    {
+      "img": "s1.jpg",
+      "alt": "Before dawn the moneylender bangs on the door while a new bride listens inside",
+      "t": 0,
+      "fx": "none",
+      "cam": [1.04, 0, 0, 1.18, -9, 9],
+      "move": [14.38, 1.4, -20, 20],
+      "areas": [
+        {
+          "kind": "cloth",
+          "box": [67, 4, 27, 15]
+        },
+        {
+          "kind": "flame",
+          "box": [45, 43, 2.4, 7]
+        }
+      ],
+      "light": [
+        {
+          "kind": "glow",
+          "at": [46, 47]
+        }
+      ],
+      "te": "దబ్! దబ్! దబ్! ఇంకా తెల్లవారలేదు. సుబ్బమ్మ ఇంటి తలుపును ఎవరో బాదుతున్నారు. వడ్డీ వ్యాపారి పాపయ్య! \"సుబ్బమ్మా! నా పది వేల రూపాయల అప్పు, సంక్రాంతి లోపు కట్టాలి. లేకపోతే ఈ ఇల్లు నాది!\" తలుపు వెనక నిలబడి, ఒక కొత్త కోడలు అంతా వింటోంది. ఆమె పేరు మల్లి. పెళ్లయి ఒక్క రోజే అయింది. ఈ అప్పు సంగతి ఆమెకు ఎవరూ చెప్పలేదు!",
+      "en": "Bang! Bang! Bang! It wasn't even light yet. Somebody was pounding on Subbamma's door. Papayya the moneylender! \"Subbamma! My ten thousand rupees must be paid by Sankranti. If not, this house is mine!\" Behind the door stood a new bride, hearing it all. Her name was Malli. She had been married just one day. Nobody had told her about this debt!"
+    },
+    {
+      "img": "s2.jpg",
+      "alt": "Subbamma holds Malli's hand on the verandah while Suri sits with his head low",
+      "t": 24.16,
+      "fx": "sun",
+      "cam": [1.04, 0, 0, 1.1, 0, 5],
+      "move": [47.87, 1.32, -5.3, 15.8],
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [0, 84, 12, 16]
+        }
+      ],
+      "te": "సుబ్బమ్మ మల్లి చెయ్యి పట్టుకుంది: \"కొత్త పెళ్లికూతురివి, దిగులు పడతావని చెప్పలేదమ్మా. మీ మామయ్య జబ్బు పడ్డప్పుడు చేసిన అప్పు. ఆ కాగితంలో ఏం రాసుందో కూడా నాకు తెలియదు. వేలిముద్ర వేశాను, అంతే.\" సూరి తల దించుకున్నాడు: \"కూలి డబ్బు తిండికే సరిపోతోంది, మల్లీ.\" మల్లి వేళ్ల మీద లెక్కపెట్టింది. సంక్రాంతికి ఇంకా డెబ్బై రోజులు! \"అయితే ఇంకా సమయం ఉంది, అత్తయ్యా!\"",
+      "en": "Subbamma took Malli's hand: \"You're a new bride. I didn't tell you because I didn't want you to worry, child. We borrowed it when your father-in-law fell ill. I don't even know what that paper says. I put my thumbprint on it, that's all.\" Suri hung his head: \"What I earn only just feeds us, Malli.\" Malli counted on her fingers. Seventy days to Sankranti! \"Then we still have time, Attayya!\""
+    },
+    {
+      "img": "s3.jpg",
+      "alt": "Subbamma heaps yet more rice on Malli's overflowing leaf",
+      "t": 50.49,
+      "fx": "none",
+      "cam": [1.05, 0, 0, 1.12, -5.6, 5.6],
+      "move": [68.63, 1.34, 17, 17],
+      "areas": [
+        {
+          "kind": "smoke",
+          "box": [62, 14, 7, 48]
+        },
+        {
+          "kind": "flame",
+          "box": [48.6, 82, 2.6, 9]
+        }
+      ],
+      "light": [
+        {
+          "kind": "glow",
+          "at": [50, 88]
+        },
+        {
+          "kind": "glow",
+          "at": [58, 50]
+        }
+      ],
+      "te": "సుబ్బమ్మకు ఒక అలవాటు ఉంది. ఇంటికి ఎవరు వచ్చినా, కడుపు నిండే వరకూ వదలదు. నిండిన తర్వాత కూడా వదలదు! \"ఇంకో ముద్ద తిను!\" మల్లి చేతులు అడ్డం పెట్టింది: \"చాలు అత్తయ్యా, లేవలేను!\" \"లేవడం ఎందుకు? కూర్చునే తిను!\" సూరి నవ్వాడు: \"ఆ మాట వింటూనే నేను ఇంత పొడుగయ్యాను!\" అప్పు ఉన్నా, ఆ ఇంట్లో నవ్వుకు మాత్రం కరువు లేదు.",
+      "en": "Subbamma had a habit. Whoever came to the house, she wouldn't let them go until they were full. And even when they were full, she wouldn't let them go! \"One more mouthful!\" Malli put up her hands: \"Enough, Attayya, I won't be able to get up!\" \"Why get up? Eat sitting down!\" Suri laughed: \"I grew this tall listening to that!\" There was a debt, but there was no shortage of laughter in that house."
+    },
+    {
+      "img": "s4.jpg",
+      "alt": "In the storeroom Malli tastes the red mango pickle and her eyes go wide",
+      "t": 76.21,
+      "fx": "dust",
+      "cam": [1.3, 14.3, -10.4, 1.06, 0, 0],
+      "cut": "black",
+      "move": [102.06, 1.36, -18, 18],
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [80, 13, 11, 24]
+        }
+      ],
+      "te": "ఒక రోజు సుబ్బమ్మ వంటింటి పక్కనున్న చిన్న గది తలుపు తీసింది. లోపల నడుమెత్తు జాడీ. దాని నిండా ఎర్రగా మెరిసే ఆవకాయ! మల్లి ఒక ముక్క నోట్లో పెట్టుకుంది. కారం, పులుపు, ఆ వెనకే సన్నగా ఒక తీపి. ఆమె కళ్లు పెద్దవయ్యాయి: \"అత్తయ్యా! ఇలాంటి ఆవకాయ నేను ఎప్పుడూ తినలేదు! ఏం వేశారు?\" సుబ్బమ్మ అటూ ఇటూ చూసి, గుసగుసలాడింది: \"చివర్లో చిటికెడు బెల్లం! మా అమ్మ చెప్పిన రహస్యం.\"",
+      "en": "One day Subbamma opened the door of the little room beside the kitchen. Inside stood a jar as high as your waist, full of shining red mango pickle! Malli put a piece in her mouth. Hot, sour, and just behind them, a faint sweetness. Her eyes went wide: \"Attayya! I've never eaten mango pickle like this! What did you put in it?\" Subbamma looked this way and that, and whispered: \"A pinch of jaggery, right at the end! It's my mother's secret.\""
+    },
+    {
+      "img": "s5.jpg",
+      "alt": "Subbamma laughs out loud at Malli's idea while Malli holds out the pickle, quite serious",
+      "t": 107.1,
+      "fx": "sun",
+      "cam": [1.04, 0, 0, 1.08, 0, 2.2],
+      "move": [114.51, 1.32, 16, 5.3],
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [0, 0, 15, 15]
+        },
+        {
+          "kind": "leaves",
+          "box": [12, 78, 6, 9]
+        }
+      ],
+      "te": "మల్లికి ఒక ఆలోచన వచ్చింది: \"అత్తయ్యా, మనం ఈ ఆవకాయ అమ్మితే?\" సుబ్బమ్మ పగలబడి నవ్వింది: \"పచ్చడి కొనేవాళ్లు ఉంటారా, పిచ్చిదానా? ప్రతి ఇంట్లో ఉండేదేగా!\" \"ప్రతి ఇంట్లో పచ్చడి ఉంటుంది. కానీ మీ చేతి రుచి ఉండదు!\" సుబ్బమ్మ నవ్వు ఆపి అంది: \"నాకు వంట తెలుసమ్మా. వ్యాపారం ఏం తెలుసు? నేను ఈ ఊరు దాటి ఏనాడూ ఏదీ అమ్మలేదు.\"",
+      "en": "Malli had an idea: \"Attayya, what if we sold this pickle?\" Subbamma burst out laughing: \"Would anyone buy pickle, silly girl? Every house has its own!\" \"Every house has pickle. But not with the taste of your hands!\" Subbamma stopped laughing: \"I know cooking, child. What do I know about business? I've never gone outside this village and sold a thing.\""
+    },
+    {
+      "img": "s6.jpg",
+      "alt": "By lamplight Malli lays out rows of tamarind seeds to explain her sums",
+      "t": 134.13,
+      "fx": "none",
+      "cam": [1.25, -10, -12.5, 1.08, 0, 0],
+      "move": [151.16, 1.34, 5.4, 17],
+      "areas": [
+        {
+          "kind": "flame",
+          "box": [65.2, 44, 2.8, 14]
+        },
+        {
+          "kind": "flame",
+          "box": [57.9, 67, 2, 14]
+        }
+      ],
+      "light": [
+        {
+          "kind": "glow",
+          "at": [60, 74]
+        }
+      ],
+      "te": "మల్లి పదో తరగతి దాకా చదువుకుంది. ఆ రాత్రి ఆమె చింతగింజలు వరుసగా పేర్చింది: \"ఒక్క గింజ ఒక్క కుండ. కుండకు యాభై రూపాయలు. రెండు వందల కుండలు అమ్మితే, పది వేలు!\" సుబ్బమ్మ గింజల వైపు నోరు తెరిచి చూసింది: \"రెండు వందలా! ఎవరూ కొనకపోతే?\" \"మనమే తిందాం!\" సుబ్బమ్మ కాసేపు ఆలోచించి, ఒకే ఒక్క గింజ చేతిలోకి తీసుకుంది: \"సరే. ముందు ఒక్క కుండ.\"",
+      "en": "Malli had been to school up to the tenth class. That night she laid out tamarind seeds in rows: \"One seed is one pot. Fifty rupees a pot. If we sell two hundred pots, that's ten thousand!\" Subbamma stared at the seeds with her mouth open: \"Two hundred! And if nobody buys?\" \"Then we'll eat it ourselves!\" Subbamma thought for a while, and picked up one single seed: \"All right. One pot, to begin with.\""
+    },
+    {
+      "img": "s7.jpg",
+      "alt": "In the busy market Subbamma hides behind her saree while Malli calls out and nobody stops",
+      "t": 165.39,
+      "fx": "dust",
+      "cam": [1.25, 0, 12.5, 1.05, 0, 0],
+      "cut": "black",
+      "move": [187.59, 1.34, -2.7, -6.7],
+      "areas": [
+        {
+          "kind": "cloth",
+          "box": [32, 1, 40, 14]
+        },
+        {
+          "kind": "cloth",
+          "box": [3, 3, 24, 13]
+        }
+      ],
+      "te": "మర్నాడు పక్క ఊరి సంతలో ముగ్గురూ చాప వేసుకుని కూర్చున్నారు. సుబ్బమ్మ సిగ్గుతో చీర కొంగు మొహానికి అడ్డం పెట్టుకుంది. మల్లి గట్టిగా పిలిచింది: \"రండి బాబూ! కమ్మని ఆవకాయ!\" ఒక గంట గడిచింది. రెండు గంటలు గడిచాయి. ఎవరూ ఆగలేదు. కళ్లద్దాల ఆయన ఒకరు ముక్కు చిట్లించారు: \"పచ్చడి కొనడమా? మా ఇంట్లోనే ఉంది!\" సుబ్బమ్మ మెల్లగా అంది: \"నేను చెప్పలేదూ? పదండి, ఇంటికి పోదాం.\"",
+      "en": "The next day the three of them sat on a mat in the next village's market. Subbamma, shy, held the end of her saree across her face. Malli called out loudly: \"Come, sir! Delicious mango pickle!\" One hour went by. Two hours went by. Nobody stopped. A man in spectacles wrinkled his nose: \"Buy pickle? I've got some at home!\" Subbamma said softly: \"Didn't I tell you? Come on, let's go home.\""
+    },
+    {
+      "img": "s8.jpg",
+      "alt": "A small boy eats pickle rice from a leaf beside Subbamma as passers-by stop, drawn by the smell",
+      "t": 196.73,
+      "fx": "dust",
+      "cam": [1.04, 0, 0, 1.1, -4.4, -5],
+      "move": [216.07, 1.36, -6.8, -10.9],
+      "areas": [
+        {
+          "kind": "smoke",
+          "box": [45, 60, 7, 22]
+        }
+      ],
+      "te": "మధ్యాహ్నం అయింది. పక్క చాప మీద గాజులమ్మే అమ్మాయి, చిన్న కొడుకుతో ఖాళీగా కూర్చుంది. వాడు ఏడుస్తున్నాడు: \"అమ్మా, ఆకలి!\" అంతే! సుబ్బమ్మ సిగ్గు మర్చిపోయింది. తమ కోసం తెచ్చుకున్న అన్నం మూట విప్పి, ఆవకాయ కలిపి, ఆకులో పెట్టి ఇచ్చింది: \"తిను నాన్నా. ఇంకో ముద్ద తిను!\" ఆ ఘుమఘుమ సంతంతా పాకింది. వెళ్లిపోయేవాళ్లు ఆగారు: \"ఏం పచ్చడమ్మా అది? వాసనే అదిరిపోతోంది!\" మల్లి కళ్లు మెరిశాయి.",
+      "en": "It was midday. On the next mat a young bangle-seller sat with no customers and her little son. He was crying: \"Amma, I'm hungry!\" That did it! Subbamma forgot to be shy. She opened the rice they had brought for themselves, mixed in the pickle, and gave it to him on a leaf: \"Eat, little one. One more mouthful!\" The smell went all through the market. People walking past stopped: \"What pickle is that, Amma? The smell alone is wonderful!\" Malli's eyes shone."
+    },
+    {
+      "img": "s9.jpg",
+      "alt": "The shopkeeper tastes a dab of pickle, delighted, as Malli proudly presents her flustered mother-in-law",
+      "t": 229.12,
+      "fx": "sun",
+      "cam": [1.04, 0, 0, 1.08, 4, 4],
+      "move": [246.18, 1.32, -15.8, 16],
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [23, 16, 9, 8]
+        }
+      ],
+      "te": "మల్లి వెంటనే చిన్న ఆకు ముక్కల్లో కొంచెం కొంచెం పచ్చడి పెట్టింది: \"రుచి చూడండి! నచ్చితేనే కొనండి!\" ముక్కు చిట్లించిన కళ్లద్దాల ఆయన కూడా వెనక్కి వచ్చాడు. ఆయన పేరు కోటయ్య, సంతలో పెద్ద కొట్టు ఆయనదే. కొంచెం నాలుక మీద వేసుకుని, అలాగే నిలబడిపోయాడు: \"అబ్బ! ఏం రుచి! ఇలాంటి పచ్చడి నేనెక్కడా తినలేదు. నా కొట్టుకు పది కుండలు కావాలి. ఏం పచ్చడి ఇది?\" మల్లి నవ్వుతూ అత్తగారి వైపు చూసింది: \"అత్తమ్మ ఆవకాయ!\"",
+      "en": "At once Malli put a little pickle on small pieces of leaf: \"Have a taste! Buy it only if you like it!\" Even the man in spectacles who had wrinkled his nose came back. His name was Kotayya, and he had the biggest shop in the market. He put a little on his tongue, and stood quite still: \"Oh my! What a taste! I've never eaten pickle like this anywhere. I want ten pots for my shop. What pickle is this?\" Smiling, Malli looked at her mother-in-law: \"Attamma's Pickle! Mother-in-law's own!\""
+    },
+    {
+      "img": "s10.jpg",
+      "alt": "Malli shakes out an empty basket as villagers stroll off with free pots of pickle",
+      "t": 259.01,
+      "fx": "sun",
+      "cam": [1.05, -2.5, -2.5, 1.12, -6, 0],
+      "move": [274.68, 1.3, 10.4, -10.4],
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [88, 10, 12, 17]
+        }
+      ],
+      "te": "కుమ్మరి వీరయ్య తాత పది చిన్న కుండలు చేసి ఇచ్చాడు: \"డబ్బు తర్వాత ఇవ్వండి. అమ్ముడుపోకపోతే, నాకు పచ్చడి ఇవ్వండి!\" రెండు రోజుల్లోనే కుండలన్నీ ఖాళీ! కానీ డబ్బు? మల్లి బుట్ట తిరగేసి చూసింది: \"అత్తయ్యా, పది కుండలు పోయాయి. ఇక్కడ రెండు కుండల డబ్బే ఉంది!\" సుబ్బమ్మ కొంగు మెలిపెట్టింది: \"పక్కింటి వాళ్లు అడిగారు... వాళ్ల చుట్టాలు కూడా అడిగారు... తినేదానికి డబ్బు ఎలా అడగనమ్మా?\" మల్లికి కోపం రాలేదు. నవ్వి అంది: \"అయితే ఒక పద్ధతి పెట్టుకుందాం. రుచి చూడటానికి ఉచితం. కుండ యాభై రూపాయలు!\"",
+      "en": "Veerayya Tata, the potter, made them ten little pots: \"Pay me later. And if they don't sell, give me pickle instead!\" In just two days the pots were all gone! But the money? Malli turned the basket upside down: \"Attayya, ten pots have gone. There's only the money for two here!\" Subbamma twisted the end of her saree: \"The neighbours asked... and their relations asked too... How can I ask for money for food, child?\" Malli wasn't cross. She smiled: \"Then let's make a rule. A taste is free. A pot is fifty rupees!\""
+    },
+    {
+      "img": "s11.jpg",
+      "alt": "By lamplight Malli guides Subbamma's finger through a tray of rice flour",
+      "t": 297.52,
+      "fx": "none",
+      "cam": [1.04, 0, 0, 1.12, 0, 5.6],
+      "move": [309.51, 1.4, 0, -20],
+      "areas": [
+        {
+          "kind": "flame",
+          "box": [19.5, 50, 3, 16]
+        }
+      ],
+      "light": [
+        {
+          "kind": "glow",
+          "at": [21, 56]
+        }
+      ],
+      "te": "ప్రతి రాత్రీ మల్లి ఒక పుస్తకంలో లెక్క రాసేది. ఒక రోజు సుబ్బమ్మ పక్కన కూర్చుంది: \"ఇందులో నా పేరు ఎక్కడుందమ్మా?\" \"ప్రతి పేజీ పైనా ఉంది, అత్తయ్యా. మీరే రాస్తారా?\" మల్లి పళ్లెంలో బియ్యపు పిండి పరిచి, అత్తగారి వేలు పట్టుకుని దిద్దించింది. \"సు... బ్బ... మ్మ.\" వేలిముద్ర వేసిన ఆ వేలే, మొదటిసారి తన పేరు రాసింది. ఆ రాత్రి సుబ్బమ్మకు నిద్ర పట్టలేదు, సంతోషంతో!",
+      "en": "Every night Malli wrote the accounts in a little book. One day Subbamma sat down beside her: \"Where is my name in this, child?\" \"At the top of every page, Attayya. Would you like to write it yourself?\" Malli spread rice flour in a tray, took her mother-in-law's finger, and helped her trace it. \"Su... bba... mma.\" The same finger that had given a thumbprint's mark wrote her own name for the first time. That night Subbamma couldn't sleep, for joy!"
+    },
+    {
+      "img": "s12.jpg",
+      "alt": "The courtyard is a busy little workshop, with rows of cloth-topped pots and a cart to load",
+      "t": 325.76,
+      "fx": "sun",
+      "cam": [1.28, 14, -14, 1.28, -6.4, -14],
+      "move": [341.86, 1.34, -17, -13.4],
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [0, 0, 21, 20]
+        },
+        {
+          "kind": "leaves",
+          "box": [0, 88, 14, 12]
+        }
+      ],
+      "te": "ఇల్లు చిన్న కార్ఖానా అయింది. సుబ్బమ్మ కలుపుతుంది, మల్లి నింపుతుంది, సూరి బండి మీద కోటయ్య కొట్టుకు చేరుస్తాడు. పది కుండలు ఇరవై అయ్యాయి, ఇరవై నలభై అయ్యాయి. ఒకప్పుడు డబ్బు అడగడానికి సిగ్గుపడిన సుబ్బమ్మ, ఇప్పుడు కోటయ్యతోనే బేరం ఆడుతోంది: \"యాభై అంటే యాభై! ఒక్క రూపాయి కూడా తగ్గదు!\" సూరి మల్లి చెవిలో అన్నాడు: \"ఈవిడ మా అమ్మేనా?\" పుస్తకంలో నాలుగు వేల రూపాయలు చేరాయి.",
+      "en": "The house became a little factory. Subbamma mixed, Malli filled, and Suri took the pots to Kotayya's shop on the cart. Ten pots became twenty, and twenty became forty. Subbamma, once too shy to ask for money, now drove a bargain with Kotayya himself: \"Fifty means fifty! Not one rupee less!\" Suri said in Malli's ear: \"Is this really my mother?\" In the book there were four thousand rupees."
+    },
+    {
+      "img": "s13.jpg",
+      "alt": "In Kotayya's shop the moneylender hugs four pots of pickle while the shopkeeper keeps a secret",
+      "t": 351.51,
+      "fx": "dust",
+      "cam": [1.2, 10, -10, 1.08, -4, 4],
+      "move": [363.3, 1.32, -16, 16],
+      "areas": [
+        {
+          "kind": "cloth",
+          "box": [44, 10, 4, 13]
+        }
+      ],
+      "te": "కోటయ్య కొట్టులో ఆ పచ్చడి కోసం రోజూ అందరికంటే ముందు వచ్చేది ఎవరో తెలుసా? వడ్డీ వ్యాపారి పాపయ్య! ఎవరికీ ఒక్క రూపాయి వదలని పాపయ్య, వారానికి నాలుగు కుండలు కొంటున్నాడు: \"కోటయ్యా, ఇది తింటే మా అమ్మ గుర్తొస్తుందయ్యా. ఎవరు ఆ అత్తమ్మ?\" కోటయ్య నవ్వాడు: \"అది మాత్రం చెప్పను! చెబితే అందరూ నేరుగా ఆమె దగ్గరికే వెళ్తారు!\" పాపం పాపయ్య! తను ఇల్లు లాక్కోవాలనుకున్నది ఆ అత్తమ్మ దగ్గరే అని ఆయనకు తెలియదు.",
+      "en": "Do you know who was first in Kotayya's shop every day for that pickle? Papayya the moneylender! Papayya, who never let anyone off a single rupee, was buying four pots a week: \"Kotayya, when I eat this I remember my mother. Who is this Attamma?\" Kotayya smiled: \"That I won't tell you! If I did, everyone would go straight to her!\" Poor Papayya! He had no idea that this Attamma was the very woman whose house he meant to take."
+    },
+    {
+      "img": "s14.jpg",
+      "alt": "Under a loaded gooseberry tree Subbamma turns round with a clever smile",
+      "t": 380.43,
+      "fx": "sun",
+      "cam": [1.04, 0, 0, 1.1, 5, -5],
+      "cut": "black",
+      "move": [397.72, 1.34, -17, 17],
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [84, 8, 16, 40]
+        },
+        {
+          "kind": "leaves",
+          "box": [0, 80, 9, 20]
+        }
+      ],
+      "light": [
+        {
+          "kind": "glow",
+          "at": [46, 11]
+        }
+      ],
+      "te": "ఒక పొద్దున జాడీ అడుగు కనిపించింది. ఆవకాయ అయిపోయింది! మల్లి దిగులుగా కూర్చుంది: \"మామిడికాయలు వేసవిలోనే వస్తాయి. ఇప్పుడెలా, అత్తయ్యా?\" ఈసారి ఆలోచన సుబ్బమ్మది! ఆమె పెరట్లో ఉసిరి చెట్టు కింద నిలబడి నవ్వింది: \"మామిడికాయ లేకపోతే ఏంటమ్మా? ఉసిరికాయ పెడదాం, నిమ్మకాయ పెడదాం, గోంగూర పెడదాం! నాకు రాని పచ్చడి ఉందా?\"",
+      "en": "One morning they could see the bottom of the jar. The mango pickle was finished! Malli sat down, disheartened: \"Mangoes only come in summer. What do we do now, Attayya?\" This time the idea was Subbamma's! She stood under the amla tree in the back yard and smiled: \"So what if there are no mangoes, child? We'll make gooseberry, we'll make lemon, we'll make gongura! Is there a pickle I can't make?\""
+    },
+    {
+      "img": "s15.jpg",
+      "alt": "In the rain Malli and Suri rush to drag the open pots under shelter",
+      "t": 405.42,
+      "fx": "rain",
+      "cam": [1.04, 0, 0, 1.12, -2.2, 0],
+      "move": [417.36, 1.34, 17, -17],
+      "areas": [
+        {
+          "kind": "flame",
+          "box": [78.4, 60, 2.6, 8]
+        },
+        {
+          "kind": "water",
+          "box": [20, 72, 18, 20]
+        }
+      ],
+      "light": [
+        {
+          "kind": "glow",
+          "at": [79, 64]
+        },
+        {
+          "kind": "flash",
+          "t": 411.79
+        }
+      ],
+      "te": "ఉసిరి పచ్చడి ఇంకా పేరు తెచ్చింది. కోటయ్య నలభై కుండలు అడిగాడు. తొందర ఎక్కువైంది. ఆ రాత్రి అకాల వర్షం! మల్లి, సూరి తడుస్తూ కుండలు లోపలికి లాగారు. మల్లి హడావిడిగా తడి గరిటెతోనే పచ్చడి కలిపి, మూతలు కట్టేసింది: \"హమ్మయ్య! అన్నీ కాపాడాం.\" కానీ నాలుగు రోజుల తర్వాత మూత విప్పితే, పచ్చడి మీద తెల్లటి బూజు! ఒక్క కుండ కాదు. నలభై కుండలూ పాడయ్యాయి!",
+      "en": "The gooseberry pickle was even more popular. Kotayya asked for forty pots. Everything was a rush. And that night it rained, out of season! Malli and Suri, getting soaked, dragged the pots inside. In her hurry Malli stirred the pickle with a wet ladle, and tied on the lids: \"Phew! We've saved them all.\" But four days later, when they opened a lid, there was white mould on the pickle! Not one pot. All forty pots were spoiled!"
+    },
+    {
+      "img": "s16.jpg",
+      "alt": "Subbamma puts an arm round tearful Malli beside the spoiled pots as a goat looks on",
+      "t": 433.11,
+      "fx": "clouds",
+      "cam": [1.05, 0, 0, 1.2, 0, 10],
+      "move": [450.92, 1.4, 0, 20],
+      "beat": {
+        "img": "s16b.jpg",
+        "t": 450.92,
+        "before": true
+      },
+      "te": "మల్లి ఏడుస్తూ కూర్చుంది: \"నా తప్పే అత్తయ్యా! రెండు వేల రూపాయలు నేలపాలు చేశాను!\" సుబ్బమ్మ పక్కన కూర్చుని, కొంగుతో ఆమె కళ్లు తుడిచింది: \"పచ్చడికి తడి తగలకూడదమ్మా. నేను మొదటిసారి పెట్టిన పచ్చడి ఎలా ఉందో తెలుసా? మా మేక వాసన చూసి, గోడ దూకి పారిపోయింది!\" మల్లికి ఏడుపులోనే నవ్వొచ్చింది. \"లేమ్మా. చెయ్యి తుడుచుకో. మళ్లీ మొదలుపెడదాం.\"",
+      "en": "Malli sat there crying: \"It's my fault, Attayya! I've thrown away two thousand rupees!\" Subbamma sat down beside her and wiped her eyes with the end of her saree: \"Pickle must never get wet, child. Do you know what my very first pickle was like? Our goat took one sniff, jumped over the wall and ran away!\" Even through her tears, Malli had to laugh. \"Up you get, child. Dry your hands. Let's start again.\""
+    },
+    {
+      "img": "s17.jpg",
+      "alt": "The moneylender despairs with a box of plain rice before an empty shelf",
+      "t": 456.89,
+      "fx": "dust",
+      "cam": [1.05, 0, 0, 1.1, -5, 5],
+      "move": [473.7, 1.36, 18, 18],
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [21, 26, 9, 7]
+        }
+      ],
+      "te": "అక్కడ కోటయ్య కొట్టులో పచ్చడి లేదు. పాపయ్య అన్నం డబ్బా పట్టుకుని వచ్చాడు: \"ఒక్క కుండ కూడా లేదా? రెండు రోజులుగా నాకు ముద్ద దిగడం లేదయ్యా!\" కోటయ్య చేతులు చూపించాడు: \"వానకు అంతా పాడైందట. కొత్తది పెడుతున్నారు. ఓపిక పట్టండి.\" పాపయ్యకు ఇంట్లో ఎవరూ లేరు. పెద్ద ఇల్లు, నిండా డబ్బు. కానీ ఒక్కడే కూర్చుని తినాలి. ఆ పచ్చడి ఉన్నప్పుడు మాత్రం, అమ్మ పక్కన కూర్చున్నట్టు ఉండేది.",
+      "en": "Over in Kotayya's shop, there was no pickle. Papayya came in clutching his box of rice: \"Not even one pot? I haven't been able to swallow a mouthful for two days!\" Kotayya showed his empty hands: \"They say the rain spoiled it all. They're making more. Be patient.\" Papayya had nobody at home. A big house, full of money. But he had to sit and eat alone. Only when he had that pickle did it feel as if his mother were sitting beside him."
+    },
+    {
+      "img": "s18.jpg",
+      "alt": "The moneylender shows off a pot of pickle to the very woman who made it, as Suri stuffs a towel in his mouth",
+      "t": 485.91,
+      "fx": "sun",
+      "cam": [1.05, 0, 0, 1.18, -2.4, 9],
+      "cut": "black",
+      "move": [514.11, 1.5, -25, 25],
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [82, 84, 7, 10]
+        }
+      ],
+      "te": "పది రోజుల తర్వాత పాపయ్య సుబ్బమ్మ ఇంటికి వచ్చాడు. సంచిలో ఒక కొత్త పచ్చడి కుండ! \"సంక్రాంతి దగ్గరపడింది. సామాన్లు సర్దుకోవడం మొదలుపెట్టు, సుబ్బమ్మా!\" \"అవసరం లేదు పాపయ్యా. పచ్చడి అమ్మి నీ అప్పు తీర్చేస్తాను.\" పాపయ్య పొట్ట పట్టుకుని నవ్వాడు: \"నీ పచ్చడా? డబ్బులిచ్చి ఎవరు కొంటారు?\" సంచిలోంచి కుండ తీసి చూపించాడు: \"పచ్చడంటే ఇదీ! అత్తమ్మ పచ్చడి! నువ్వు జన్మలో ఇలా పెట్టలేవు!\" సూరి నవ్వు ఆపుకోలేక, తువ్వాలు నోట్లో కుక్కుకున్నాడు. సుబ్బమ్మ అమాయకంగా అడిగింది: \"అవునా? అంత బాగుంటుందా?\"",
+      "en": "Ten days later Papayya came to Subbamma's house. In his bag was a new pot of pickle! \"Sankranti is nearly here. Start packing your things, Subbamma!\" \"No need, Papayya. I'll pay off your debt by selling pickle.\" Papayya held his belly and laughed: \"Your pickle? Who would pay money for that?\" He took the pot out of his bag and showed it to her: \"Now this is what I call pickle! Attamma's Pickle! You couldn't make this in a lifetime!\" Suri couldn't hold in his laughter, and stuffed his towel in his mouth. Innocently Subbamma asked: \"Is that so? Is it as good as all that?\""
+    },
+    {
+      "img": "s19.jpg",
+      "alt": "By lantern light the shopkeeper holds up six fingers and Subbamma tucks in her saree",
+      "t": 524.23,
+      "fx": "none",
+      "cam": [1.05, 0, 0, 1.1, -5, 5],
+      "move": [544.15, 1.32, 13.2, 16],
+      "areas": [
+        {
+          "kind": "flame",
+          "box": [49.4, 27, 4.4, 13]
+        }
+      ],
+      "light": [
+        {
+          "kind": "glow",
+          "at": [51.5, 34]
+        }
+      ],
+      "te": "పాపయ్య వెళ్లగానే అందరూ పగలబడి నవ్వారు. సూరి అడిగాడు: \"ఆయనకు చెప్పేద్దామా?\" \"వద్దు! తెలిస్తే కొనడం మానేస్తాడు!\" కానీ పుస్తకం తెరవగానే మల్లి నవ్వు ఆగిపోయింది: \"ఏడు వేలే ఉన్నాయి. ఇంకా మూడు వేలు కావాలి. మిగిలింది నాలుగు రోజులే!\" అప్పుడే కోటయ్య పరుగున వచ్చాడు: \"పండక్కి అరవై కుండలు కావాలి! భోగి పొద్దున్నే ఇవ్వగలరా?\" అరవై యాభైలు మూడు వేలు! సుబ్బమ్మ చీర కొంగు దోపుకుంది: \"పొయ్యి వెలిగించండి!\"",
+      "en": "As soon as Papayya had gone, they all burst out laughing. Suri asked: \"Shall we tell him?\" \"No! If he knew, he'd stop buying!\" But when Malli opened the book, her laughter stopped: \"There's only seven thousand. We need three thousand more. And there are only four days left!\" Just then Kotayya came running: \"I need sixty pots for the festival! Can you give me them early on Bhogi morning?\" Sixty fifties are three thousand! Subbamma tucked in her saree: \"Light the stove!\""
+    },
+    {
+      "img": "s20.jpg",
+      "alt": "By firelight the whole village helps make pickle while Subbamma conducts with her ladle",
+      "t": 554.81,
+      "fx": "fireflies",
+      "cam": [1.34, 5.4, -17, 1.04, 0, 0],
+      "areas": [
+        {
+          "kind": "flame",
+          "box": [41, 56, 11, 28]
+        },
+        {
+          "kind": "flame",
+          "box": [36, 91, 2.2, 6]
+        }
+      ],
+      "light": [
+        {
+          "kind": "glow",
+          "at": [46, 74]
+        }
+      ],
+      "te": "ఆ మాట ఊరంతా పాకింది. ఇన్నేళ్లూ సుబ్బమ్మ అరుగు మీద \"ఇంకో ముద్ద\" తిన్నవాళ్లంతా వచ్చేశారు! ఒకరు ఉసిరికాయలు తెచ్చారు, ఒకరు నూనె, ఒకరు కారం. వీరయ్య తాత వేడి వేడి కుండలు మోసుకొచ్చాడు: \"ఇదిగో అరవై! లెక్క పెట్టుకో కోడలా!\" మల్లి ప్రతి గరిటెనూ మూడుసార్లు తుడిచింది. చివర్లో సుబ్బమ్మ అందరినీ అటు తిరగమని, చిటికెడు బెల్లం వేసింది. మల్లికి మాత్రం కన్ను గీటింది.",
+      "en": "The word went all round the village. Everyone who had ever eaten \"one more mouthful\" on Subbamma's verandah came! One brought gooseberries, one brought oil, one brought chilli powder. Veerayya Tata came carrying pots still hot from the kiln: \"Here you are, sixty! Count them, daughter-in-law!\" Malli wiped every ladle three times. At the very end Subbamma told everyone to look the other way, and put in a pinch of jaggery. But she winked at Malli."
+    },
+    {
+      "img": "s21.jpg",
+      "alt": "The moneylender, his lock ready in his lap, stares at the piles of money on the table",
+      "t": 582.98,
+      "fx": "petals",
+      "cam": [1.04, 0, 0, 1.1, 5, 2.2],
+      "cut": "black",
+      "move": [602.76, 1.44, 22, -14.4],
+      "areas": [
+        {
+          "kind": "cloth",
+          "box": [43, 11, 16, 11]
+        },
+        {
+          "kind": "cloth",
+          "box": [19, 12, 14, 10]
+        }
+      ],
+      "te": "భోగి రోజు పొద్దున్నే పాపయ్య వచ్చాడు, చేతిలో పెద్ద తాళం కప్పతో! \"ఇల్లు ఖాళీ చేశారా?\" సుబ్బమ్మ ఏమీ మాట్లాడలేదు. ఒక మూట తెచ్చి, ఆయన ముందు విప్పింది. ఊరంతా ఊపిరి బిగబట్టి చూస్తోంది. పాపయ్య లెక్కపెట్టాడు. ఎనిమిది వేలు... తొమ్మిది వేలు... పది వేలు! మళ్లీ లెక్కపెట్టాడు. పది వేలే! \"పచ్చడి అమ్మితే ఇంత డబ్బా? ఎవరు కొన్నారు?\" మల్లి నవ్వింది: \"చెబుతాం. ముందు భోజనం చేయండి!\"",
+      "en": "Early on Bhogi morning Papayya came, with a big padlock in his hand! \"Have you emptied the house?\" Subbamma said nothing. She brought a bundle and opened it in front of him. The whole village held its breath. Papayya counted. Eight thousand... nine thousand... ten thousand! He counted again. It was ten thousand! \"So much money, from selling pickle? Who bought it?\" Malli smiled: \"We'll tell you. First, have something to eat!\""
+    },
+    {
+      "img": "s22.jpg",
+      "alt": "His hand stopped halfway, the moneylender looks up at Subbamma and her bowl of pickle",
+      "t": 614.63,
+      "fx": "dust",
+      "cam": [1.05, 0, 0, 1.16, 5.8, 0],
+      "move": [629.22, 1.42, 21, 11.4],
+      "beat": {
+        "img": "s22b.jpg",
+        "t": 622.73,
+        "before": true
+      },
+      "te": "సుబ్బమ్మ ఆకు వేసి, అన్నం వడ్డించి, పక్కన కొంచెం పచ్చడి వేసింది. పాపయ్య ఒక ముద్ద నోట్లో పెట్టుకున్నాడు. చెయ్యి అలాగే ఆగిపోయింది. కారం. పులుపు. ఆ వెనకే సన్నగా ఒక తీపి! \"ఇది... ఇది అత్తమ్మ పచ్చడి! ఎక్కడ కొన్నారు?\" ఎవరూ మాట్లాడలేదు. మల్లి మెల్లగా అత్తగారి భుజం మీద చెయ్యి వేసింది: \"కొనలేదండీ. ఆ అత్తమ్మ... ఈవిడే!\"",
+      "en": "Subbamma laid a leaf, served him rice, and put a little pickle beside it. Papayya put a mouthful in his mouth. His hand stopped just where it was. Hot. Sour. And just behind them, a faint sweetness! \"This... this is Attamma's Pickle! Where did you buy it?\" Nobody spoke. Gently Malli laid a hand on her mother-in-law's shoulder: \"We didn't buy it, sir. That Attamma... is her!\""
+    },
+    {
+      "img": "s23.jpg",
+      "alt": "The humbled moneylender holds out double the price for the last pot, his lock forgotten on the ground",
+      "t": 643.71,
+      "fx": "sun",
+      "cam": [1.05, 0, 0, 1.2, 10, 10],
+      "move": [666.74, 1.26, 2.5, 10.1],
+      "areas": [
+        {
+          "kind": "leaves",
+          "box": [30, 0, 15, 22]
+        }
+      ],
+      "te": "పాపయ్య తల వంచుకున్నాడు: \"నీ పచ్చడి ఎవరు కొంటారని నవ్వాను. వారం వారం కొన్నది నేనే! ఇన్నాళ్లూ మా అమ్మను గుర్తు చేసిన చేతులివి. ఆ ఇంటికే తాళం వేయడానికి వచ్చాను. నన్ను క్షమించు, సుబ్బమ్మా.\" ఆయన అరుగు మీద మిగిలిన ఒక్క కుండ వైపు చూశాడు: \"అది నాకివ్వు. ఇదిగో వంద రూపాయలు!\" \"కుండ యాభై రూపాయలే, పాపయ్యా.\" \"నా జీవితంలో మొదటిసారి ఎక్కువ ఇస్తున్నాను. కాదనకు, తీసుకో!\" ఊరంతా నవ్వేసింది.",
+      "en": "Papayya hung his head: \"I laughed and asked who would buy your pickle. It was me, buying it every week! These are the hands that kept bringing my mother back to me. And I came to put a lock on their house. Forgive me, Subbamma.\" He looked at the one pot left on the verandah: \"Give me that. Here's a hundred rupees!\" \"A pot is only fifty rupees, Papayya.\" \"For the first time in my life I'm paying more than I need to. Don't say no, take it!\" The whole village laughed."
+    },
+    {
+      "img": "s24.jpg",
+      "alt": "Before their own new shop Subbamma signs her name as the moneylender holds out the key",
+      "t": 676.21,
+      "fx": "petals",
+      "cam": [1.05, 0, 0, 1.1, -5, 5],
+      "cut": "black",
+      "move": [695.67, 1.42, 2.8, -21],
+      "areas": [
+        {
+          "kind": "cloth",
+          "box": [13, 2, 17, 13]
+        },
+        {
+          "kind": "cloth",
+          "box": [53, 12, 9, 12]
+        }
+      ],
+      "te": "పాపయ్య అంతటితో ఆగలేదు: \"సంతలో నా కొట్టు ఒకటి ఖాళీగా ఉంది. అందులో మీ దుకాణం పెట్టండి. అద్దె, వారానికి ఒక్క పచ్చడి కుండ!\" ఆయన కాగితం తీసి, సిరా డబ్బా ముందుకు తోశాడు. మల్లి ఆపింది: \"ఆగండి! ఈసారి ముందు చదువుతాం!\" చదివింది. తల ఊపింది. సుబ్బమ్మ సిరా డబ్బా పక్కకు పెట్టి, కలం అందుకుంది. వేలిముద్ర కాదు. మెల్లగా, గర్వంగా, తన పేరు రాసింది!",
+      "en": "Papayya didn't stop there: \"One of my shops in the market is standing empty. Set up your shop in it. The rent is one pot of pickle a week!\" He took out a paper and pushed the ink pad forward. Malli stopped him: \"Wait! This time we'll read it first!\" She read it. She nodded. Subbamma moved the ink pad aside and picked up the pen. Not a thumbprint. Slowly, proudly, she wrote her name!"
+    },
+    {
+      "img": "s25.jpg",
+      "alt": "At the festival meal Subbamma heaps more on the moneylender's leaf as he laughs and protests",
+      "t": 704.74,
+      "fx": "petals",
+      "cam": [1.04, 2, 0, 1.1, -5, 0],
+      "move": [728.79, 1.32, -16, 7.9],
+      "areas": [
+        {
+          "kind": "cloth",
+          "box": [62, 5, 25, 14]
+        },
+        {
+          "kind": "leaves",
+          "box": [0, 0, 20, 22]
+        }
+      ],
+      "te": "ఇప్పుడు అత్తమ్మ పచ్చడి నెలకు రెండు వందల కుండలు అమ్ముడుపోతోంది. ఇంట్లో అందరూ కలిసి కష్టపడితే, ఎంత పెద్ద అప్పైనా తీరుతుంది. ఆ సంక్రాంతికి పాపయ్య ఒక్కడే తినలేదు. సుబ్బమ్మ అరుగు మీద, అందరి మధ్యా కూర్చున్నాడు. కడుపు నిండిపోయింది: \"చాలు సుబ్బమ్మా, చాలు! లేవలేను!\" సుబ్బమ్మ గరిటె పట్టుకుని నవ్వింది: \"అప్పు తీరింది పాపయ్యా. ఇది వడ్డీ! ఇంకో ముద్ద తిను!\"",
+      "en": "Now two hundred pots of Attamma's Pickle are sold every month. When everyone at home works hard together, even the biggest debt can be paid. That Sankranti, Papayya didn't eat alone. He sat on Subbamma's verandah, among everybody. He was full to bursting: \"Enough, Subbamma, enough! I won't be able to get up!\" Ladle in hand, Subbamma laughed: \"The debt is paid, Papayya. This is the interest! One more mouthful!\""
+    }
+  ],
+  "cues": [
+    [0, 0.3, "దబ్!"],
+    [0.56, 0.93, "దబ్!"],
+    [0.93, 1.3, "దబ్!"],
+    [1.68, 2.75, "ఇంకా తెల్లవారలేదు."],
+    [3.11, 5.43, "సుబ్బమ్మ ఇంటి తలుపును ఎవరో బాదుతున్నారు."],
+    [6.04, 7.45, "వడ్డీ వ్యాపారి పాపయ్య!"],
+    [8.08, 13.77, "\"సుబ్బమ్మా! నా పది వేల రూపాయల అప్పు, సంక్రాంతి లోపు కట్టాలి. లేకపోతే ఈ ఇల్లు నాది!\""],
+    [14.38, 17.02, "తలుపు వెనక నిలబడి, ఒక కొత్త కోడలు అంతా వింటోంది."],
+    [17.47, 18.42, "ఆమె పేరు మల్లి."],
+    [19.14, 20.42, "పెళ్లయి ఒక్క రోజే అయింది."],
+    [21.16, 23.15, "ఈ అప్పు సంగతి ఆమెకు ఎవరూ చెప్పలేదు!"],
+    [24.16, 37.34, "సుబ్బమ్మ మల్లి చెయ్యి పట్టుకుంది: \"కొత్త పెళ్లికూతురివి, దిగులు పడతావని చెప్పలేదమ్మా. మీ మామయ్య జబ్బు పడ్డప్పుడు చేసిన అప్పు. ఆ కాగితంలో ఏం రాసుందో కూడా నాకు తెలియదు. వేలిముద్ర వేశాను, అంతే.\""],
+    [37.83, 41.99, "సూరి తల దించుకున్నాడు: \"కూలి డబ్బు తిండికే సరిపోతోంది, మల్లీ.\""],
+    [42.57, 44.27, "మల్లి వేళ్ల మీద లెక్కపెట్టింది."],
+    [44.57, 47.06, "సంక్రాంతికి ఇంకా డెబ్బై రోజులు!"],
+    [47.87, 49.49, "\"అయితే ఇంకా సమయం ఉంది, అత్తయ్యా!\""],
+    [50.49, 51.99, "సుబ్బమ్మకు ఒక అలవాటు ఉంది."],
+    [52.35, 55.62, "ఇంటికి ఎవరు వచ్చినా, కడుపు నిండే వరకూ వదలదు."],
+    [56.1, 57.78, "నిండిన తర్వాత కూడా వదలదు!"],
+    [58.39, 59.44, "\"ఇంకో ముద్ద తిను!\""],
+    [60.09, 64.12, "మల్లి చేతులు అడ్డం పెట్టింది: \"చాలు అత్తయ్యా, లేవలేను!\""],
+    [64.75, 66.96, "\"లేవడం ఎందుకు? కూర్చునే తిను!\""],
+    [67.51, 71.56, "సూరి నవ్వాడు: \"ఆ మాట వింటూనే నేను ఇంత పొడుగయ్యాను!\""],
+    [72.16, 75.21, "అప్పు ఉన్నా, ఆ ఇంట్లో నవ్వుకు మాత్రం కరువు లేదు."],
+    [76.21, 80.02, "ఒక రోజు సుబ్బమ్మ వంటింటి పక్కనున్న చిన్న గది తలుపు తీసింది."],
+    [80.54, 82.05, "లోపల నడుమెత్తు జాడీ."],
+    [82.69, 85.31, "దాని నిండా ఎర్రగా మెరిసే ఆవకాయ!"],
+    [86.02, 87.83, "మల్లి ఒక ముక్క నోట్లో పెట్టుకుంది."],
+    [88.33, 91.61, "కారం, పులుపు, ఆ వెనకే సన్నగా ఒక తీపి."],
+    [92.19, 98.23, "ఆమె కళ్లు పెద్దవయ్యాయి: \"అత్తయ్యా! ఇలాంటి ఆవకాయ నేను ఎప్పుడూ తినలేదు! ఏం వేశారు?\""],
+    [98.89, 106.1, "సుబ్బమ్మ అటూ ఇటూ చూసి, గుసగుసలాడింది: \"చివర్లో చిటికెడు బెల్లం! మా అమ్మ చెప్పిన రహస్యం.\""],
+    [107.1, 112.01, "మల్లికి ఒక ఆలోచన వచ్చింది: \"అత్తయ్యా, మనం ఈ ఆవకాయ అమ్మితే?\""],
+    [112.56, 118.97, "సుబ్బమ్మ పగలబడి నవ్వింది: \"పచ్చడి కొనేవాళ్లు ఉంటారా, పిచ్చిదానా? ప్రతి ఇంట్లో ఉండేదేగా!\""],
+    [119.52, 123.8, "\"ప్రతి ఇంట్లో పచ్చడి ఉంటుంది. కానీ మీ చేతి రుచి ఉండదు!\""],
+    [124.34, 133.13, "సుబ్బమ్మ నవ్వు ఆపి అంది: \"నాకు వంట తెలుసమ్మా. వ్యాపారం ఏం తెలుసు? నేను ఈ ఊరు దాటి ఏనాడూ ఏదీ అమ్మలేదు.\""],
+    [134.13, 136.26, "మల్లి పదో తరగతి దాకా చదువుకుంది."],
+    [136.93, 146.94, "ఆ రాత్రి ఆమె చింతగింజలు వరుసగా పేర్చింది: \"ఒక్క గింజ ఒక్క కుండ. కుండకు యాభై రూపాయలు. రెండు వందల కుండలు అమ్మితే, పది వేలు!\""],
+    [147.52, 153.43, "సుబ్బమ్మ గింజల వైపు నోరు తెరిచి చూసింది: \"రెండు వందలా! ఎవరూ కొనకపోతే?\""],
+    [154.26, 155.12, "\"మనమే తిందాం!\""],
+    [155.79, 164.39, "సుబ్బమ్మ కాసేపు ఆలోచించి, ఒకే ఒక్క గింజ చేతిలోకి తీసుకుంది: \"సరే. ముందు ఒక్క కుండ.\""],
+    [165.39, 169.09, "మర్నాడు పక్క ఊరి సంతలో ముగ్గురూ చాప వేసుకుని కూర్చున్నారు."],
+    [169.73, 172.85, "సుబ్బమ్మ సిగ్గుతో చీర కొంగు మొహానికి అడ్డం పెట్టుకుంది."],
+    [173.89, 178.21, "మల్లి గట్టిగా పిలిచింది: \"రండి బాబూ! కమ్మని ఆవకాయ!\""],
+    [179.08, 180.06, "ఒక గంట గడిచింది."],
+    [180.56, 181.76, "రెండు గంటలు గడిచాయి."],
+    [182.59, 183.61, "ఎవరూ ఆగలేదు."],
+    [184.45, 190.06, "కళ్లద్దాల ఆయన ఒకరు ముక్కు చిట్లించారు: \"పచ్చడి కొనడమా? మా ఇంట్లోనే ఉంది!\""],
+    [190.79, 195.73, "సుబ్బమ్మ మెల్లగా అంది: \"నేను చెప్పలేదూ? పదండి, ఇంటికి పోదాం.\""],
+    [196.73, 197.66, "మధ్యాహ్నం అయింది."],
+    [198.24, 202.82, "పక్క చాప మీద గాజులమ్మే అమ్మాయి, చిన్న కొడుకుతో ఖాళీగా కూర్చుంది."],
+    [203.26, 207.11, "వాడు ఏడుస్తున్నాడు: \"అమ్మా, ఆకలి!\""],
+    [207.84, 208.24, "అంతే!"],
+    [208.7, 210.37, "సుబ్బమ్మ సిగ్గు మర్చిపోయింది."],
+    [210.8, 218.07, "తమ కోసం తెచ్చుకున్న అన్నం మూట విప్పి, ఆవకాయ కలిపి, ఆకులో పెట్టి ఇచ్చింది: \"తిను నాన్నా. ఇంకో ముద్ద తిను!\""],
+    [218.75, 220.79, "ఆ ఘుమఘుమ సంతంతా పాకింది."],
+    [221.32, 225.95, "వెళ్లిపోయేవాళ్లు ఆగారు: \"ఏం పచ్చడమ్మా అది? వాసనే అదిరిపోతోంది!\""],
+    [226.74, 228.12, "మల్లి కళ్లు మెరిశాయి."],
+    [229.12, 235.56, "మల్లి వెంటనే చిన్న ఆకు ముక్కల్లో కొంచెం కొంచెం పచ్చడి పెట్టింది: \"రుచి చూడండి! నచ్చితేనే కొనండి!\""],
+    [236.33, 238.95, "ముక్కు చిట్లించిన కళ్లద్దాల ఆయన కూడా వెనక్కి వచ్చాడు."],
+    [239.34, 242.11, "ఆయన పేరు కోటయ్య, సంతలో పెద్ద కొట్టు ఆయనదే."],
+    [242.48, 253.41, "కొంచెం నాలుక మీద వేసుకుని, అలాగే నిలబడిపోయాడు: \"అబ్బ! ఏం రుచి! ఇలాంటి పచ్చడి నేనెక్కడా తినలేదు. నా కొట్టుకు పది కుండలు కావాలి. ఏం పచ్చడి ఇది?\""],
+    [254.14, 258.01, "మల్లి నవ్వుతూ అత్తగారి వైపు చూసింది: \"అత్తమ్మ ఆవకాయ!\""],
+    [259.01, 267.29, "కుమ్మరి వీరయ్య తాత పది చిన్న కుండలు చేసి ఇచ్చాడు: \"డబ్బు తర్వాత ఇవ్వండి. అమ్ముడుపోకపోతే, నాకు పచ్చడి ఇవ్వండి!\""],
+    [268.37, 270.39, "రెండు రోజుల్లోనే కుండలన్నీ ఖాళీ!"],
+    [270.89, 271.8, "కానీ డబ్బు?"],
+    [272.49, 278.98, "మల్లి బుట్ట తిరగేసి చూసింది: \"అత్తయ్యా, పది కుండలు పోయాయి. ఇక్కడ రెండు కుండల డబ్బే ఉంది!\""],
+    [279.83, 287.33, "సుబ్బమ్మ కొంగు మెలిపెట్టింది: \"పక్కింటి వాళ్లు అడిగారు... వాళ్ల చుట్టాలు కూడా అడిగారు... తినేదానికి డబ్బు ఎలా అడగనమ్మా?\""],
+    [288.16, 289.4, "మల్లికి కోపం రాలేదు."],
+    [289.98, 296.51, "నవ్వి అంది: \"అయితే ఒక పద్ధతి పెట్టుకుందాం. రుచి చూడటానికి ఉచితం. కుండ యాభై రూపాయలు!\""],
+    [297.52, 300.2, "ప్రతి రాత్రీ మల్లి ఒక పుస్తకంలో లెక్క రాసేది."],
+    [300.61, 305.43, "ఒక రోజు సుబ్బమ్మ పక్కన కూర్చుంది: \"ఇందులో నా పేరు ఎక్కడుందమ్మా?\""],
+    [306.11, 308.89, "\"ప్రతి పేజీ పైనా ఉంది, అత్తయ్యా. మీరే రాస్తారా?\""],
+    [309.51, 313.89, "మల్లి పళ్లెంలో బియ్యపు పిండి పరిచి, అత్తగారి వేలు పట్టుకుని దిద్దించింది."],
+    [314.54, 317.06, "\"సు... బ్బ... మ్మ.\""],
+    [317.77, 321.24, "వేలిముద్ర వేసిన ఆ వేలే, మొదటిసారి తన పేరు రాసింది."],
+    [321.64, 324.76, "ఆ రాత్రి సుబ్బమ్మకు నిద్ర పట్టలేదు, సంతోషంతో!"],
+    [325.76, 327.39, "ఇల్లు చిన్న కార్ఖానా అయింది."],
+    [327.79, 333.08, "సుబ్బమ్మ కలుపుతుంది, మల్లి నింపుతుంది, సూరి బండి మీద కోటయ్య కొట్టుకు చేరుస్తాడు."],
+    [333.52, 336.54, "పది కుండలు ఇరవై అయ్యాయి, ఇరవై నలభై అయ్యాయి."],
+    [336.88, 344.28, "ఒకప్పుడు డబ్బు అడగడానికి సిగ్గుపడిన సుబ్బమ్మ, ఇప్పుడు కోటయ్యతోనే బేరం ఆడుతోంది: \"యాభై అంటే యాభై! ఒక్క రూపాయి కూడా తగ్గదు!\""],
+    [344.71, 347.62, "సూరి మల్లి చెవిలో అన్నాడు: \"ఈవిడ మా అమ్మేనా?\""],
+    [348.15, 350.51, "పుస్తకంలో నాలుగు వేల రూపాయలు చేరాయి."],
+    [351.51, 355.77, "కోటయ్య కొట్టులో ఆ పచ్చడి కోసం రోజూ అందరికంటే ముందు వచ్చేది ఎవరో తెలుసా?"],
+    [356.22, 357.7, "వడ్డీ వ్యాపారి పాపయ్య!"],
+    [358.01, 367.8, "ఎవరికీ ఒక్క రూపాయి వదలని పాపయ్య, వారానికి నాలుగు కుండలు కొంటున్నాడు: \"కోటయ్యా, ఇది తింటే మా అమ్మ గుర్తొస్తుందయ్యా. ఎవరు ఆ అత్తమ్మ?\""],
+    [368.31, 373.07, "కోటయ్య నవ్వాడు: \"అది మాత్రం చెప్పను! చెబితే అందరూ నేరుగా ఆమె దగ్గరికే వెళ్తారు!\""],
+    [373.91, 375.23, "పాపం పాపయ్య!"],
+    [375.68, 379.43, "తను ఇల్లు లాక్కోవాలనుకున్నది ఆ అత్తమ్మ దగ్గరే అని ఆయనకు తెలియదు."],
+    [380.43, 383.01, "ఒక పొద్దున జాడీ అడుగు కనిపించింది."],
+    [383.6, 384.9, "ఆవకాయ అయిపోయింది!"],
+    [385.48, 391.37, "మల్లి దిగులుగా కూర్చుంది: \"మామిడికాయలు వేసవిలోనే వస్తాయి. ఇప్పుడెలా, అత్తయ్యా?\""],
+    [392.03, 393.61, "ఈసారి ఆలోచన సుబ్బమ్మది!"],
+    [394.4, 404.42, "ఆమె పెరట్లో ఉసిరి చెట్టు కింద నిలబడి నవ్వింది: \"మామిడికాయ లేకపోతే ఏంటమ్మా? ఉసిరికాయ పెడదాం, నిమ్మకాయ పెడదాం, గోంగూర పెడదాం! నాకు రాని పచ్చడి ఉందా?\""],
+    [405.42, 407.47, "ఉసిరి పచ్చడి ఇంకా పేరు తెచ్చింది."],
+    [408.03, 409.67, "కోటయ్య నలభై కుండలు అడిగాడు."],
+    [410.2, 411.1, "తొందర ఎక్కువైంది."],
+    [411.79, 413.38, "ఆ రాత్రి అకాల వర్షం!"],
+    [413.95, 416.87, "మల్లి, సూరి తడుస్తూ కుండలు లోపలికి లాగారు."],
+    [417.36, 422.97, "మల్లి హడావిడిగా తడి గరిటెతోనే పచ్చడి కలిపి, మూతలు కట్టేసింది: \"హమ్మయ్య! అన్నీ కాపాడాం.\""],
+    [423.63, 428.68, "కానీ నాలుగు రోజుల తర్వాత మూత విప్పితే, పచ్చడి మీద తెల్లటి బూజు!"],
+    [429.38, 430.25, "ఒక్క కుండ కాదు."],
+    [430.63, 432.1, "నలభై కుండలూ పాడయ్యాయి!"],
+    [433.11, 438.65, "మల్లి ఏడుస్తూ కూర్చుంది: \"నా తప్పే అత్తయ్యా! రెండు వేల రూపాయలు నేలపాలు చేశాను!\""],
+    [439.17, 450.3, "సుబ్బమ్మ పక్కన కూర్చుని, కొంగుతో ఆమె కళ్లు తుడిచింది: \"పచ్చడికి తడి తగలకూడదమ్మా. నేను మొదటిసారి పెట్టిన పచ్చడి ఎలా ఉందో తెలుసా? మా మేక వాసన చూసి, గోడ దూకి పారిపోయింది!\""],
+    [450.92, 452.75, "మల్లికి ఏడుపులోనే నవ్వొచ్చింది."],
+    [453.53, 455.89, "\"లేమ్మా. చెయ్యి తుడుచుకో. మళ్లీ మొదలుపెడదాం.\""],
+    [456.89, 459.08, "అక్కడ కోటయ్య కొట్టులో పచ్చడి లేదు."],
+    [459.52, 466.56, "పాపయ్య అన్నం డబ్బా పట్టుకుని వచ్చాడు: \"ఒక్క కుండ కూడా లేదా? రెండు రోజులుగా నాకు ముద్ద దిగడం లేదయ్యా!\""],
+    [467.1, 473.15, "కోటయ్య చేతులు చూపించాడు: \"వానకు అంతా పాడైందట. కొత్తది పెడుతున్నారు. ఓపిక పట్టండి.\""],
+    [473.7, 475.49, "పాపయ్యకు ఇంట్లో ఎవరూ లేరు."],
+    [476.13, 478.04, "పెద్ద ఇల్లు, నిండా డబ్బు."],
+    [478.65, 480.75, "కానీ ఒక్కడే కూర్చుని తినాలి."],
+    [481.28, 484.91, "ఆ పచ్చడి ఉన్నప్పుడు మాత్రం, అమ్మ పక్కన కూర్చున్నట్టు ఉండేది."],
+    [485.91, 489.09, "పది రోజుల తర్వాత పాపయ్య సుబ్బమ్మ ఇంటికి వచ్చాడు."],
+    [489.09, 490.87, "సంచిలో ఒక కొత్త పచ్చడి కుండ!"],
+    [491.55, 495.14, "\"సంక్రాంతి దగ్గరపడింది. సామాన్లు సర్దుకోవడం మొదలుపెట్టు, సుబ్బమ్మా!\""],
+    [495.98, 499.29, "\"అవసరం లేదు పాపయ్యా. పచ్చడి అమ్మి నీ అప్పు తీర్చేస్తాను.\""],
+    [500.31, 505.46, "పాపయ్య పొట్ట పట్టుకుని నవ్వాడు: \"నీ పచ్చడా? డబ్బులిచ్చి ఎవరు కొంటారు?\""],
+    [506.32, 513.42, "సంచిలోంచి కుండ తీసి చూపించాడు: \"పచ్చడంటే ఇదీ! అత్తమ్మ పచ్చడి! నువ్వు జన్మలో ఇలా పెట్టలేవు!\""],
+    [514.11, 518.08, "సూరి నవ్వు ఆపుకోలేక, తువ్వాలు నోట్లో కుక్కుకున్నాడు."],
+    [518.6, 523.22, "సుబ్బమ్మ అమాయకంగా అడిగింది: \"అవునా? అంత బాగుంటుందా?\""],
+    [524.23, 526.71, "పాపయ్య వెళ్లగానే అందరూ పగలబడి నవ్వారు."],
+    [527.02, 529.59, "సూరి అడిగాడు: \"ఆయనకు చెప్పేద్దామా?\""],
+    [530.25, 532.6, "\"వద్దు! తెలిస్తే కొనడం మానేస్తాడు!\""],
+    [533.05, 541.68, "కానీ పుస్తకం తెరవగానే మల్లి నవ్వు ఆగిపోయింది: \"ఏడు వేలే ఉన్నాయి. ఇంకా మూడు వేలు కావాలి. మిగిలింది నాలుగు రోజులే!\""],
+    [542.12, 547.59, "అప్పుడే కోటయ్య పరుగున వచ్చాడు: \"పండక్కి అరవై కుండలు కావాలి! భోగి పొద్దున్నే ఇవ్వగలరా?\""],
+    [547.59, 549.83, "అరవై యాభైలు మూడు వేలు!"],
+    [550.5, 553.81, "సుబ్బమ్మ చీర కొంగు దోపుకుంది: \"పొయ్యి వెలిగించండి!\""],
+    [554.81, 556.43, "ఆ మాట ఊరంతా పాకింది."],
+    [557.04, 560.9, "ఇన్నేళ్లూ సుబ్బమ్మ అరుగు మీద \"ఇంకో ముద్ద\" తిన్నవాళ్లంతా వచ్చేశారు!"],
+    [561.53, 565.08, "ఒకరు ఉసిరికాయలు తెచ్చారు, ఒకరు నూనె, ఒకరు కారం."],
+    [565.5, 571.62, "వీరయ్య తాత వేడి వేడి కుండలు మోసుకొచ్చాడు: \"ఇదిగో అరవై! లెక్క పెట్టుకో కోడలా!\""],
+    [572.19, 575.2, "మల్లి ప్రతి గరిటెనూ మూడుసార్లు తుడిచింది."],
+    [575.51, 579.79, "చివర్లో సుబ్బమ్మ అందరినీ అటు తిరగమని, చిటికెడు బెల్లం వేసింది."],
+    [580.32, 581.98, "మల్లికి మాత్రం కన్ను గీటింది."],
+    [582.98, 587.65, "భోగి రోజు పొద్దున్నే పాపయ్య వచ్చాడు, చేతిలో పెద్ద తాళం కప్పతో!"],
+    [588.33, 589.33, "\"ఇల్లు ఖాళీ చేశారా?\""],
+    [589.76, 591.44, "సుబ్బమ్మ ఏమీ మాట్లాడలేదు."],
+    [591.79, 594.78, "ఒక మూట తెచ్చి, ఆయన ముందు విప్పింది."],
+    [594.78, 597.09, "ఊరంతా ఊపిరి బిగబట్టి చూస్తోంది."],
+    [597.66, 599.01, "పాపయ్య లెక్కపెట్టాడు."],
+    [599.01, 599.31, "ఎనిమిది వేలు..."],
+    [601.17, 602.17, "తొమ్మిది వేలు..."],
+    [602.76, 603.34, "పది వేలు!"],
+    [603.86, 605.04, "మళ్లీ లెక్కపెట్టాడు."],
+    [605.56, 606.14, "పది వేలే!"],
+    [606.66, 609.39, "\"పచ్చడి అమ్మితే ఇంత డబ్బా? ఎవరు కొన్నారు?\""],
+    [610.01, 613.63, "మల్లి నవ్వింది: \"చెబుతాం. ముందు భోజనం చేయండి!\""],
+    [614.63, 619.64, "సుబ్బమ్మ ఆకు వేసి, అన్నం వడ్డించి, పక్కన కొంచెం పచ్చడి వేసింది."],
+    [620.13, 622.18, "పాపయ్య ఒక ముద్ద నోట్లో పెట్టుకున్నాడు."],
+    [622.73, 624.12, "చెయ్యి అలాగే ఆగిపోయింది."],
+    [624.64, 625.13, "కారం."],
+    [625.55, 626.02, "పులుపు."],
+    [626.57, 628.55, "ఆ వెనకే సన్నగా ఒక తీపి!"],
+    [629.22, 632.48, "\"ఇది... ఇది అత్తమ్మ పచ్చడి! ఎక్కడ కొన్నారు?\""],
+    [633.17, 634.41, "ఎవరూ మాట్లాడలేదు."],
+    [635.11, 642.71, "మల్లి మెల్లగా అత్తగారి భుజం మీద చెయ్యి వేసింది: \"కొనలేదండీ. ఆ అత్తమ్మ... ఈవిడే!\""],
+    [643.71, 658.1, "పాపయ్య తల వంచుకున్నాడు: \"నీ పచ్చడి ఎవరు కొంటారని నవ్వాను. వారం వారం కొన్నది నేనే! ఇన్నాళ్లూ మా అమ్మను గుర్తు చేసిన చేతులివి. ఆ ఇంటికే తాళం వేయడానికి వచ్చాను. నన్ను క్షమించు, సుబ్బమ్మా.\""],
+    [659.03, 666.74, "ఆయన అరుగు మీద మిగిలిన ఒక్క కుండ వైపు చూశాడు: \"అది నాకివ్వు. ఇదిగో వంద రూపాయలు!\""],
+    [666.74, 668.33, "\"కుండ యాభై రూపాయలే, పాపయ్యా.\""],
+    [669.27, 673.16, "\"నా జీవితంలో మొదటిసారి ఎక్కువ ఇస్తున్నాను. కాదనకు, తీసుకో!\""],
+    [674, 675.21, "ఊరంతా నవ్వేసింది."],
+    [676.21, 684.35, "పాపయ్య అంతటితో ఆగలేదు: \"సంతలో నా కొట్టు ఒకటి ఖాళీగా ఉంది. అందులో మీ దుకాణం పెట్టండి. అద్దె, వారానికి ఒక్క పచ్చడి కుండ!\""],
+    [685.15, 688.29, "ఆయన కాగితం తీసి, సిరా డబ్బా ముందుకు తోశాడు."],
+    [688.7, 692.29, "మల్లి ఆపింది: \"ఆగండి! ఈసారి ముందు చదువుతాం!\""],
+    [693.34, 693.81, "చదివింది."],
+    [694.4, 695.07, "తల ఊపింది."],
+    [695.67, 699.16, "సుబ్బమ్మ సిరా డబ్బా పక్కకు పెట్టి, కలం అందుకుంది."],
+    [699.16, 700.26, "వేలిముద్ర కాదు."],
+    [700.72, 703.74, "మెల్లగా, గర్వంగా, తన పేరు రాసింది!"],
+    [704.74, 708.42, "ఇప్పుడు అత్తమ్మ పచ్చడి నెలకు రెండు వందల కుండలు అమ్ముడుపోతోంది."],
+    [709.28, 713.41, "ఇంట్లో అందరూ కలిసి కష్టపడితే, ఎంత పెద్ద అప్పైనా తీరుతుంది."],
+    [714.31, 716.76, "ఆ సంక్రాంతికి పాపయ్య ఒక్కడే తినలేదు."],
+    [717.18, 719.94, "సుబ్బమ్మ అరుగు మీద, అందరి మధ్యా కూర్చున్నాడు."],
+    [720.52, 725.36, "కడుపు నిండిపోయింది: \"చాలు సుబ్బమ్మా, చాలు! లేవలేను!\""],
+    [726.2, 732.37, "సుబ్బమ్మ గరిటె పట్టుకుని నవ్వింది: \"అప్పు తీరింది పాపయ్యా. ఇది వడ్డీ! ఇంకో ముద్ద తిను!\""]
+  ]
+}
