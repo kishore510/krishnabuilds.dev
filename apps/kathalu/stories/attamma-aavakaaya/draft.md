@@ -13,7 +13,7 @@ moral: ఇంట్లో అందరూ కలిసి కష్టపడి�
 style: stories/gowri-hotel/img/s6.jpg
 voice: Achernar
 direction: Tell the banging at the door urgently, the first sale with rising delight, the spoiled pickle quietly, the tasting contest with giggles, and the end with a big warm laugh.
-youtube: https://youtu.be/YzgpzRIYips
+youtube: https://youtu.be/jfPjthBDvBU
 cover: 13
 coverEn: none
 
