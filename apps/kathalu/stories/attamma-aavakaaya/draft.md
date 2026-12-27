@@ -4,7 +4,7 @@ id: attamma-aavakaaya
 title: అత్తమ్మ ఆవకాయ
 titleEn: Mother-in-Law's Pickle
 number: 33
-published: 2027-01-26
+published: 2027-01-05
 themes: clever, together
 summary: A family in debt, a jar of wonderful pickle, and a moneylender who can't stop eating it.
 description: Malli has been married one day when the moneylender bangs on the door. Her mother-in-law Subbamma knows all about cooking and nothing about business; Malli knows how to count. Together they try to turn one jar of mango pickle into ten thousand rupees by Sankranti. A long Telugu village tale, with painted pictures and voices that tell it.
@@ -13,6 +13,7 @@ moral: ఇంట్లో అందరూ కలిసి కష్టపడి�
 style: stories/gowri-hotel/img/s6.jpg
 voice: Achernar
 direction: Tell the banging at the door urgently, the first sale with rising delight, the spoiled pickle quietly, the tasting contest with giggles, and the end with a big warm laugh.
+youtube: https://youtu.be/YzgpzRIYips
 cover: 13
 coverEn: none
 

@@ -81,7 +81,8 @@ once the video is uploaded and scheduled, so its link is there from the start.
 
 | Goes live | Video |
 |---|---|
-| 26 January | L1, Mother-in-Law's Pickle |
+| 5 January | L1, Mother-in-Law's Pickle (https://youtu.be/YzgpzRIYips), moved up from 26 January (the owner's call, 2026-12-27) |
+| 26 January | Panchatantra Moral Stories, five tales (https://youtu.be/TBBvIBiWrWw), moved back from 5 January |
 | 2 February | W1, Ammamma, why? How did food keep without a fridge? (a test, below) |
 | 9 February | Set D, the Panchatantra finale: the blue jackal, the three crooks, the talkative tortoise |
 | 16 February | L2, The three brothers of Pedapalli |

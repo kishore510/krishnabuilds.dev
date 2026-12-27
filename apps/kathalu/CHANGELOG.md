@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.42.1 (2026-12-27): Mother-in-Law's Pickle on 5 January
+
+- Attamma Aavakaaya goes live on 5 January 2027 instead of 26 January, in time for Sankranti, with its YouTube link.
+- Its YouTube cover has no English band, which hid two faces.
+
 ## 0.42.0 (2026-12-27): Mother-in-Law's Pickle, the first long village story
 
 - Attamma Aavakaaya (Mother-in-Law's Pickle), story 33: a family in debt turns one jar of mango pickle into a business, and its best customer is the moneylender who wants their house, and has no idea who makes it. 25 scenes and 12 minutes, the longest story so far and the first of the long village stories.
