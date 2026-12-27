@@ -38,7 +38,7 @@ button[aria-pressed=true]{background:var(--brass);color:#241508}
 </style>
 <header>
 <h1>Swara Slide</h1>
-<select id="inst" aria-label="Instrument"><option value="sitar">Sitar</option><option value="sarod">Sarod</option><option value="slide">Slide guitar</option><option value="santoor">Santoor</option><option value="violin">Violin</option><option value="harmonium">Harmonium</option><option value="shehnai">Shehnai</option><option value="sax">Saxophone</option><option value="clarinet">Clarinet</option><option value="veena">Veena</option><option value="bansuri">Bansuri</option><option value="sarangi">Sarangi</option></select>
+<select id="inst" aria-label="Instrument"><option value="sitar">Sitar</option><option value="sarod">Sarod</option><option value="slide">Slide guitar</option><option value="santoor">Santoor</option><option value="violin">Violin</option><option value="harmonium">Harmonium</option><option value="shehnai">Shehnai</option><option value="sax">Saxophone</option><option value="soprano">Soprano sax</option><option value="clarinet">Clarinet</option><option value="veena">Veena</option><option value="bansuri">Bansuri</option><option value="sarangi">Sarangi</option></select>
 <select id="raag" aria-label="Raag"></select>
 <select id="sa" aria-label="Sa (tonic)"></select>
 <span class="oct"><button id="down" aria-label="Octave down">&#9664;</button><output id="octv">Oct +1</output><button id="up" aria-label="Octave up">&#9654;</button></span>
@@ -246,10 +246,18 @@ function makeEngine(sr){
     return z[8]*0.13;
   }
   function sus(f,inst,bright){return {type:'sus',f:f,m:f,target:f,inst:inst,bright:bright,ph:0,vib:0,age:0,env:0,rel:false,lp:0,b1:0,b2:0};}
+  // soprano sax: how loud (dB) the horn makes a harmonic at each frequency (Hz), wherever the note is.
+  // Already allows for what Warmth takes off at its usual setting.
+  const HORN=[[200,-19],[400,-17],[800,-20],[1150,-18],[1500,-7],[1850,3],[2250,1],[2700,0],[3300,3],[4000,8],[4900,9],[5500,8],[6200,3],[8000,-8],[11000,-24]];
+  function horn(x){
+    let i=1; while(i<HORN.length-1&&x>HORN[i][0])i++;
+    const [a,p]=HORN[i-1],[b,q]=HORN[i], t=Math.max(0,Math.log(x/a)/Math.log(b/a));
+    return Math.pow(10,(p+(q-p)*t)/20);
+  }
   function tickSus(v){
     const gl=v.quick?0.004:glide*1.8; v.m+=(v.target-v.m)*gl; v.f+=(v.m-v.f)*gl; v.age++;
     v.vib+=5.3/sr;
-    const depth=Math.min(1,v.age/(sr*0.7))*vib*(v.inst==='violin'?0.03:v.inst==='harmonium'?0:v.inst==='sax'?0.028:v.inst==='clarinet'?0.012:0.02);
+    const depth=Math.min(1,v.age/(sr*0.7))*vib*(v.inst==='violin'?0.03:v.inst==='harmonium'?0:v.inst==='sax'?0.028:v.inst==='soprano'?0.01:v.inst==='clarinet'?0.012:0.02);
     const f=v.f*(1+depth*Math.sin(6.2832*v.vib));
     v.ph+=f/sr; v.ph-=Math.floor(v.ph);
     v.env+=((v.rel?0:1)-v.env)*(v.rel?0.0006:0.0012);
@@ -268,6 +276,19 @@ function makeEngine(sr){
       for(let h=0;h<v.w.length;h++){y+=s1*v.w[h];const s2=c*s1-s0;s0=s1;s1=s2;}
       v.lp+=0.45*((Math.random()*2-1)-v.lp); v.b1+=0.08*(v.lp-v.b1);
       y=Math.tanh(y*1.6)*0.62+(v.lp-v.b1)*(0.025+0.09*Math.exp(-v.age/(sr*0.06)));
+    }else if(v.inst==='soprano'){
+      if(!v.w||(v.age&63)===1){
+        const top=Math.min(28,Math.floor(Math.min(11000,sr*0.45)/f));
+        v.w=[]; let sum=0;
+        // starts rounder and opens up as the breath arrives; the phases are spread so the wave has no sharp spikes
+        for(let h=1;h<=top;h++){const x=h*f, a=horn(x)/(1+Math.pow(x/(1200+9000*v.env),4));v.w.push(a);sum+=a*a;}
+        const n=0.64/Math.sqrt(sum); v.w=v.w.map((a,i)=>[a*n*Math.cos(0.35*(i+1)*(i+1)),a*n*Math.sin(0.35*(i+1)*(i+1))]);
+      }
+      v.ph-=f/sr*0.02*Math.exp(-v.age/(sr*0.04)); if(v.ph<0)v.ph+=1;
+      const q=6.2832*v.ph, s=Math.sin(q), c=Math.cos(q); let sh=s, ch=c;
+      for(let h=0;h<v.w.length;h++){y+=sh*v.w[h][0]+ch*v.w[h][1];const s2=sh*c+ch*s;ch=ch*c-sh*s;sh=s2;}
+      v.lp+=0.45*((Math.random()*2-1)-v.lp); v.b1+=0.08*(v.lp-v.b1);
+      y+=(v.lp-v.b1)*(0.02+0.12*Math.exp(-v.age/(sr*0.05)));
     }else if(v.inst==='clarinet'){
       // a closed tube: odd harmonics dominate low down, giving the hollow, woody tone
       if(!v.w||(v.age&63)===1){
