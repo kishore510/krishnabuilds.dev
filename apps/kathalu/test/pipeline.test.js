@@ -280,6 +280,8 @@ describe("motion: the fades and the camera (src/motion.js)", () => {
     expect(out.op).toBeCloseTo(0.5);
     expect(out.prev).toBe(-1);
     expect(MOTION.look(S, 20).op).toBe(0);
+    // A shot's straight cut: the next picture at once, over nothing.
+    expect(MOTION.look([{ t: 0 }, { t: 5, cut: "hard" }], 5)).toEqual({ i: 1, op: 1, prev: -1, fx: 1 });
     expect(MOTION.look(S, 20 + MOTION.FADE.in)).toEqual({ i: 2, op: 1, prev: -1, fx: 1 });
   });
 

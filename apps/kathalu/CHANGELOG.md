@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.43.0 (2026-12-27): Mother-in-Law's Pickle, cut like a film
+
+- Attamma Aavakaaya now has 138 camera shots over 58 new pictures, instead of one picture a scene: close-ups on the key lines, and the moments the story only told before (the loan paper and the thumbprint, the goat jumping the wall, the moneylender eating alone and remembering his mother).
+- Its pictures match the words: the moneylender bangs on the door, not the wall; the avakaya is cut green mango in coarse red masala with garlic and oil; after the mangoes run out it is amla; and his meal is a full festival spread, not rice and pickle alone.
+- Any story can have such `shots`. The page fetches each picture shortly before it is needed.
+
 ## 0.42.1 (2026-12-27): Mother-in-Law's Pickle on 5 January
 
 - Attamma Aavakaaya goes live on 5 January 2027 instead of 26 January, in time for Sankranti, with its YouTube link.

@@ -83,7 +83,7 @@ once the video is uploaded and scheduled, so its link is there from the start.
 |---|---|
 | 29 December | The Well Is Yours, the Water Is Mine! (collection), scheduled |
 | 1 January (Friday extra) | The thieves who watered the garden (Tenali, one short story), scheduled |
-| 5 January | L1, Mother-in-Law's Pickle (https://youtu.be/YzgpzRIYips), scheduled; moved up from 26 January |
+| 5 January | L1, Mother-in-Law's Pickle (https://youtu.be/jfPjthBDvBU), scheduled; moved up from 26 January |
 | 8 January (Friday extra) | The Guard's Share (Tenali, one short story), scheduled |
 | 13 January | Set C, Ammamma's Six Tastes of Life, scheduled |
 | 19 January | Set B, Tathacharya's Tricks (Tenali), scheduled |

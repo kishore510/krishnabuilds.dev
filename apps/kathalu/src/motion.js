@@ -8,6 +8,8 @@
 // its end. With `move` ([at, scale, x%, y%]) the first move ends at `at` (a
 // line's start) and a second one runs from there to the end of the scene.
 // Into a scene: a crossfade, or with `cut: "black"`, a fade through black.
+// A story's `shots` are read the same way; most of them have `cut: "hard"`,
+// a straight cut, as in a film.
 // A `beat` ({ img, t, before }) is a second picture of the scene that
 // crossfades in at t (or, `before`, shows until t and crossfades out). With
 // `depth` ({ back, front }) the people (front) drift a little against the
@@ -93,7 +95,7 @@ window.kathaluMotion = (() => {
       }
     }
     const s = S[i];
-    if (i > 0) {
+    if (i > 0 && s.cut !== "hard") {
       const d = s.cut === "black" ? FADE.in : FADE.cross;
       if (t < s.t + d) {
         const p = clamp01((t - s.t) / d);
