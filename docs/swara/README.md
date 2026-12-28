@@ -33,6 +33,8 @@ Inside it:
 - Touch sensitivity (off by default), recording, full screen, remembered settings.
 - **Learn** plays a tune with the keys lighting up and a dashed ring on the next one: whole or one line, 30% to 150% speed, repeat. Four tunes, in the `tunes` script in the page. To add one, record it and use **Copy notes**, or write it in letters as Samaja Vara Gamana is; the comments there explain both.
 - **My song** (in Learn, **+ My song**): practise along with a song file from your own device. Split it into parts as it plays, repeat a part, skip back and forward, slow it down at the same pitch, and name or adjust parts in **Edit**. The file and its parts are kept in this browser only (IndexedDB `swara-songs`), never uploaded, and never in a recording. The code is `songs` in the page.
+- **Song mode**: a song in My songs has its own Sa, raag, octave, up to four instruments, tanpura and tabla, set in **Edit**. While it is open its instruments are buttons in the top bar and the settings it has made are hidden; closing it puts everything back. A part can bring its own instrument. The tanpura starts with the song; the tabla waits to be tapped, because it cannot follow a recording. The code is `songMode` in the page.
+- **Song list** (in Learn): songs whose setup ships with the app, in the `songbook` script in the page. Facts only: never notes, words or sound. **Copy setup** in Edit gives a song's setup as text. The owner confirms every entry before it is committed.
 - Share a take through the phone's own share sheet, where the browser can share files; saving the file always works.
 - **Copy notes** on a take copies what was played as text: each note's time, length, strength and path in semitones from Sa, so slides and gamak are kept. The format is described above `finger()` in the page.
 - The screen stays on while the tanpura, tabla or a recording is running.
@@ -63,7 +65,7 @@ taken from the Sonic Pi sample library (see its `etc/samples/README.md`), embedd
 ## Checking a change
 
 ```sh
-node docs/swara/check.mjs   # instruments in tune and sounding; Taraf pad rings, stays in range and lets go; tunes fit their raag
+node docs/swara/check.mjs   # instruments in tune and sounding; Taraf pad rings, stays in range and lets go; tunes fit their raag; song list entries can be opened
 ```
 
 If you changed My song, also run this (needs Playwright; give it a folder to get screenshots):

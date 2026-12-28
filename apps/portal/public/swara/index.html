@@ -38,7 +38,7 @@ button[aria-pressed=true]{background:var(--brass);color:#241508}
 </style>
 <header>
 <h1>Swara Slide</h1>
-<select id="inst" aria-label="Instrument"><option value="sitar">Sitar</option><option value="sarod">Sarod</option><option value="slide">Slide guitar</option><option value="santoor">Santoor</option><option value="violin">Violin</option><option value="harmonium">Harmonium</option><option value="shehnai">Shehnai</option><option value="sax">Saxophone</option><option value="soprano">Soprano sax</option><option value="clarinet">Clarinet</option><option value="veena">Veena</option><option value="bansuri">Bansuri</option><option value="sarangi">Sarangi</option></select>
+<span id="sinsts" hidden></span><select id="inst" aria-label="Instrument"><option value="sitar">Sitar</option><option value="sarod">Sarod</option><option value="slide">Slide guitar</option><option value="santoor">Santoor</option><option value="violin">Violin</option><option value="harmonium">Harmonium</option><option value="shehnai">Shehnai</option><option value="sax">Saxophone</option><option value="soprano">Soprano sax</option><option value="clarinet">Clarinet</option><option value="veena">Veena</option><option value="bansuri">Bansuri</option><option value="sarangi">Sarangi</option></select>
 <select id="raag" aria-label="Raag"></select>
 <select id="sa" aria-label="Sa (tonic)"></select>
 <span class="oct"><button id="down" aria-label="Octave down">&#9664;</button><output id="octv">Oct +1</output><button id="up" aria-label="Octave up">&#9654;</button></span>
@@ -81,12 +81,19 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 @media (max-width:480px){#bols{display:grid;grid-template-columns:repeat(8,1fr)}}</style>
 <div id="taalbar" hidden><select id="taal" aria-label="Taal"></select><button id="slower" aria-label="Slower">&minus;</button><output id="bpm"></output><button id="faster" aria-label="Faster">+</button><div id="bols"></div></div>
 <div id="learnbar" hidden><select id="ltune" aria-label="Tune or song"></select><span id="tunebits"><select id="tline" aria-label="Part of the tune"></select><button id="lplay">&#9654; Play</button><button id="lslow" aria-label="Slower">&minus;</button><output id="lspeed"></output><button id="lfast" aria-label="Faster">+</button><button id="lloop" aria-pressed="false">Repeat</button><button id="sadd">+ My song</button></span>
-<span id="songbits" hidden><select id="spart" aria-label="Part of the song"></select><button id="sprev" aria-label="Start of this part, or the part before">&#9198;&#65038;</button><button id="sback" aria-label="Back 5 seconds">&minus;5s</button><button id="splay">&#9654; Play</button><button id="sfwd" aria-label="Forward 5 seconds">+5s</button><button id="snext" aria-label="Next part">&#9197;&#65038;</button><button id="sloop" aria-pressed="true">Repeat</button><button id="sslow" aria-label="Slower">&minus;</button><output id="sspeed"></output><button id="sfast" aria-label="Faster">+</button><button id="scut">Split here</button><button id="sedit" aria-pressed="false">Edit</button></span></div>
+<span id="songbits" hidden><select id="spart" aria-label="Part of the song"></select><button id="sprev" aria-label="Start of this part, or the part before">&#9198;&#65038;</button><button id="sback" aria-label="Back 5 seconds">&minus;5s</button><button id="splay">&#9654; Play</button><button id="sfwd" aria-label="Forward 5 seconds">+5s</button><button id="snext" aria-label="Next part">&#9197;&#65038;</button><button id="sloop" aria-pressed="true">Repeat</button><button id="sslow" aria-label="Slower">&minus;</button><output id="sspeed"></output><button id="sfast" aria-label="Faster">+</button><button id="scut">Split here</button><button id="sedit" aria-pressed="false">Edit</button></span><span id="bookbits" hidden><span id="binfo"></span><button id="bfile">+ Add recording</button></span></div>
 <div id="strip" hidden role="slider" aria-label="Place in the song" aria-valuemin="0" tabindex="0"><div id="blocks"></div><i id="head"></i><output id="stime"></output></div><input type="file" id="sfile" accept="audio/*,video/*" hidden><div id="smsg" role="status" hidden></div>
 <div id="swars" hidden></div>
 <main id="stage"><div id="pad" hidden role="img" aria-label="Taraf pad: hold it while you play to make the strings ring. Up rings more, right is brighter."><i></i><span style="top:8px"><b>More ring</b></span><span style="bottom:22px"><b>Less ring</b></span><span style="bottom:4px;color:var(--dim)">soft &#8596; bright</span><div id="ripple" hidden></div></div><div id="turn">Turn your phone sideways to play</div><div id="songedit" class="pop" hidden><div class="top"><b>Edit</b><button id="sshut" aria-label="Close">&times;</button></div>
 <label>Part name <input id="pname" maxlength="40" autocomplete="off"></label>
 <div class="line"><span>Starts at <output id="pstart"></output></span><button id="pearly" aria-label="Start this part earlier">&minus;0.2s</button><button id="plate" aria-label="Start this part later">+0.2s</button><button id="pjoin">Join to part before</button></div>
+<label>Instrument for this part <select id="pinst"></select></label>
+<h3>Setup for this song</h3>
+<div class="line"><label>Sa <select id="esa"></select></label><label>Raag <select id="eraag"></select></label></div>
+<div>Instruments (up to four)</div><div id="einsts"></div>
+<div class="line"><label>Tanpura <select id="edrone"><option value="">Off</option><option value="1">On</option></select></label><label>Tabla <select id="etaal"><option value="">Off</option></select></label></div>
+<button id="ecopy">Copy setup</button>
+<h3>Song</h3>
 <label>Song name <input id="sname" maxlength="60" autocomplete="off"></label>
 <label id="svolrow">Song volume <input type="range" id="svol" min="0" max="1" step="0.05"></label>
 <div class="line"><button id="sadd2">+ Another song</button><button id="sdel">Remove song</button></div>
@@ -981,7 +988,7 @@ function restore(){
   $('dbpm').value=$('dtempo').value;
 }
 for(const ev of ['input','change'])document.addEventListener(ev,e=>{
-  const id=e.target.id; if(!KEPT.includes(id))return;
+  const id=e.target.id; if(!KEPT.includes(id)||(songMode.on()&&id==='taal'))return;   // a song keeps its own taal
   if(id==='layout'){delete saved.rows;delete saved.cols;}
   saved[id]=e.target.value; keep();
 });
@@ -1050,7 +1057,8 @@ const TUNES=(()=>{
       [34472,149,16,.83],[34748,106,17,.76],[35152,119,19,.69],[35501,166,19,.71],[35961,107,19,.79],[36231,112,21,.98],[36536,110,19,.73],[36829,105,21,.62],[37216,689,24,.65],[38316,231,22,.78],[38829,106,21,.49],[39126,100,19,.57],[39467,464,17,.82],[40211,143,16,1.11],[40700,73,14,.8],[41062,841,12,.74]]}];
 })();
 </script>
-<style>#tunebits,#songbits{display:contents}#tunebits[hidden],#songbits[hidden]{display:none}
+<style>#tunebits,#songbits,#bookbits,#sinsts{display:contents}#tunebits[hidden],#songbits[hidden],#bookbits[hidden],#sinsts[hidden]{display:none}
+#binfo{flex:1;color:var(--dim);line-height:1.3}#sinsts button{padding:6px 8px;font-weight:600}#sinsts span{color:var(--brass);margin:0 2px;white-space:nowrap;max-width:96px;overflow:hidden;text-overflow:ellipsis}.songmode #inst,.songmode #raag,.songmode #sa,.songmode #help,.songmode .unused{display:none}
 #ltune{max-width:150px}#songbits #spart{max-width:130px}#songbits button{white-space:nowrap}#sspeed{min-width:3em;text-align:center}
 #strip{position:relative;height:32px;margin:0 6px 4px;border-radius:6px;overflow:hidden;background:var(--panel);touch-action:none;cursor:pointer}#strip[hidden]{display:none}
 #blocks div{position:absolute;top:0;bottom:0;padding:0 5px;font-size:11px;line-height:32px;white-space:nowrap;overflow:hidden;color:var(--ink);background:#3a2417;border-left:2px solid var(--brass)}#blocks div:nth-child(even){background:#4a2f1c}#blocks div:first-child{border-left:0}#blocks div.on{background:#7d5a22}
@@ -1058,7 +1066,64 @@ const TUNES=(()=>{
 #stime{position:absolute;right:4px;top:7px;font-size:11px;line-height:18px;padding:0 5px;border-radius:5px;background:rgba(29,19,16,.85);pointer-events:none;font-variant-numeric:tabular-nums}
 #smsg{padding:2px 8px 6px;font-size:13px;color:#f0bd55}#smsg[hidden]{display:none}
 #songedit{width:min(360px,calc(100% - 12px));touch-action:pan-y}#songedit .top,#songedit .line{display:flex;gap:6px;align-items:center;margin:6px 0}#songedit .top{justify-content:space-between;margin-top:0}#songedit .top b{font:600 16px Georgia,serif;color:var(--brass)}#songedit .line span{flex:1}#songedit label{display:block;margin:8px 0}
-#songedit input{display:block;width:100%;margin-top:3px;accent-color:var(--brass)}#songedit input:not([type=range]){background:var(--bg);color:var(--ink);border:1px solid #6b4a2b;border-radius:8px;padding:7px 9px;font:inherit;-webkit-user-select:text;user-select:text}#songedit button{min-height:36px}#sshut{min-width:44px;font-size:22px;line-height:1}#songedit p{max-width:none}</style>
+#songedit input{display:block;width:100%;margin-top:3px;accent-color:var(--brass)}#songedit input:not([type=range]){background:var(--bg);color:var(--ink);border:1px solid #6b4a2b;border-radius:8px;padding:7px 9px;font:inherit;-webkit-user-select:text;user-select:text}#songedit select{display:block;width:100%;margin-top:3px}#songedit .line label{flex:1;margin:0;min-width:0}#songedit h3{font:600 14px Georgia,serif;color:var(--brass);margin:12px 0 4px;border-top:1px solid #6b4a2b;padding-top:8px}#einsts{display:flex;flex-wrap:wrap;gap:5px;margin:5px 0}#songedit button{min-height:36px}#sshut{min-width:44px;font-size:22px;line-height:1}#songedit p{max-width:none}</style>
+<script id="songbook">
+// Songs whose details the owner has confirmed: facts about each song, never its notes, words or sound. For example:
+// {id:'short-name', name:'', film:'', about:'one short line', basis:'by ear' or 'measured' or 'from a source',
+//  set:{sa:'D', raag:'Yaman', oct:1, insts:['violin','bansuri'], drone:true, taal:'Keherwa (8)', bpm:90}}
+// drone is the tanpura; leave taal empty for no tabla. docs/swara/check.mjs checks every entry.
+const SONGBOOK=[
+  {id:'maate-mantramu',name:'Maate Mantramu',film:'Seethakoka Chiluka, music by Ilaiyaraaja',about:'Sa matches the Staccato version; the raag is the closest scale',basis:'measured',
+    set:{sa:'D',raag:'Shankarabharanam',oct:1,insts:['violin','bansuri','sitar'],drone:false,taal:'',bpm:120}},
+  {id:'vaishnava-jana-to',name:'Vaishnava Jana To (setup)',film:'Bhajan by Narsinh Mehta',about:'Often given as Mishra Khamaj; any Sa that suits your voice',basis:'from a source, with our choice of Sa and tabla',
+    set:{sa:'C#',raag:'Khamaj',oct:1,insts:['bansuri','sarangi','veena'],drone:true,taal:'Keherwa (8)',bpm:80}},
+];
+</script>
+<script>
+// Song mode: while a song is open the top bar shows its instruments in place of the settings it has already made,
+// and everything goes back as it was when the song is closed. A song's setup is the set described above.
+const songMode=(()=>{
+let before=null, set=null, changed=()=>{};
+const pressed=id=>$(id).getAttribute('aria-pressed')==='true', title=v=>[...$('inst').options].find(o=>o.value===v)?.textContent;
+const now=()=>({sa:KEYS[+$('sa').value],raag:$('raag').value,oct,insts:[$('inst').value],drone:pressed('drone'),taal:'',bpm});
+// the setup a new song starts from: what is being played now, with a few more instruments to hand
+const fresh=()=>{const n=now();return {...n,insts:[...new Set([...n.insts,'violin','bansuri','sitar'])].slice(0,3)};};
+const has=(id,v)=>[...$(id).options].some(o=>o.value===v);
+function tabla(on){tablaOn=on;$('tabla').setAttribute('aria-pressed',on);$('taalbar').hidden=!on;showBols();playTabla();if(on)follow();}
+function apply(){
+  if(KEYS.includes(set.sa))$('sa').value=KEYS.indexOf(set.sa);
+  if(has('raag',set.raag))$('raag').value=set.raag;
+  if(has('taal',set.taal))$('taal').value=set.taal;
+  bpm=Math.min(240,Math.max(40,+set.bpm||bpm)); shift((Number.isInteger(set.oct)?set.oct:1)-oct);
+  $('drone').setAttribute('aria-pressed',!!set.drone); if(!set.taal&&tablaOn)tabla(false); else if(tablaOn)tabla(true);
+  tune(); if(set.drone)start(); awake();
+}
+function bar(){
+  const list=set.insts.filter(title), info=document.createElement('span'); info.textContent=`${set.sa} \u00b7 ${set.raag}`;
+  $('sinsts').replaceChildren(...list.map(v=>{const b=document.createElement('button');b.textContent=title(v);b.dataset.v=v;b.onclick=()=>play(v);return b;}),info);
+  if(!list.includes($('inst').value)&&list.length)$('inst').value=list[0];
+  play($('inst').value);
+  $('drone').classList.toggle('unused',!set.drone); $('tabla').classList.toggle('unused',!set.taal); $('tarafbtn').classList.toggle('unused',$('pad').hidden);
+}
+function play(v){if(!title(v))return;$('inst').value=v;for(const b of $('sinsts').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.v===v);}
+function enter(s,save){
+  if(!before){before={...now(),tabla:tablaOn,taal:$('taal').value};if(tablaOn)tabla(false);}
+  else if(tablaOn)tabla(false);
+  set=s; changed=save||(()=>{}); document.body.classList.add('songmode'); $('sinsts').hidden=false;
+  if(set.insts[0])$('inst').value=set.insts[0]; apply(); bar();
+}
+function update(s){set=s;apply();bar();}
+function exit(){
+  if(!before)return; const b=before; before=null; set=b; changed=()=>{};
+  if(tablaOn)tabla(false); apply(); $('inst').value=b.insts[0]; if(b.tabla)tabla(true);
+  set=null; document.body.classList.remove('songmode'); $('sinsts').hidden=true; awake();
+}
+// the octave, taal and tabla speed can still be changed while playing, and the song remembers them
+const note=()=>{if(!before)return;set.oct=oct;if(set.taal){set.taal=$('taal').value;set.bpm=bpm;}changed();};
+for(const id of ['up','down','slower','faster'])$(id).addEventListener('click',note); $('taal').addEventListener('change',note);
+return {enter,update,exit,play,fresh,title,on:()=>!!before};
+})();
+</script>
 <script>
 // My songs: practise along with a song from the player's own device. The file stays in this browser (IndexedDB)
 // and plays through a plain audio element, so it never leaves the device and never gets into a recording.
@@ -1095,12 +1160,13 @@ function show(){
   where(); if(!$('songedit').hidden)fields();
 }
 let lit=-1;
+const useInst=()=>{const v=song.cuts[lit]?.inst;if(v)songMode.play(v);};   // a part can bring its own instrument
 function where(){
   const t=A.currentTime, i=current(), [a,b]=range();
   $('head').style.left=t/song.dur*100+'%'; $('strip').setAttribute('aria-valuenow',Math.round(t));
   $('stime').value=sel<0?`${clock(t)} / ${clock(song.dur)}`:`${clock(t-a)} / ${clock(b-a)}`;
   [...$('blocks').children].forEach((d,k)=>d.classList.toggle('on',k===i));
-  if(i!==lit){lit=i;if(!$('songedit').hidden)fields();}
+  if(i!==lit){lit=i;useInst();if(!$('songedit').hidden)fields();}
 }
 function go(t){A.currentTime=Math.min(song.dur-0.05,Math.max(0,t));where();}
 function pick(i){sel=i;$('spart').value=i;go(range()[0]);}
@@ -1137,15 +1203,16 @@ function load(blob){
   });
 }
 function options(){
-  $('ltune').querySelector('optgroup')?.remove(); if(!list.length)return;
-  const o=document.createElement('optgroup'); o.label='My songs';
+  $('ltune').querySelector('#mine')?.remove(); if(!list.length)return;
+  const o=document.createElement('optgroup'); o.label='My songs'; o.id='mine';
   o.append(...list.map(s=>new Option(s.name,'song'+s.id))); $('ltune').append(o);
 }
 async function open(id){
   const mine=++turn; if(song)pause(); $('songedit').hidden=true; $('sedit').setAttribute('aria-pressed',false);
-  song=list.find(s=>s.id===id); sel=-1; loaded=0; A.currentTime=0;
-  $('songbits').hidden=$('strip').hidden=false; say(''); show();
-  try{localStorage.setItem('swara-song',id);}catch(e){}
+  song=list.find(s=>s.id===id); sel=-1; loaded=0; lit=-1; A.currentTime=0;
+  song.set??=songMode.fresh(); songMode.enter(song.set,keepSong);
+  $('songbits').hidden=$('strip').hidden=false; $('bookbits').hidden=true; say(''); show();
+  remember('song'+id);
   try{
     const blob=files.get(id)||await store('readonly',(s,a)=>a.get(id)); if(mine!==turn)return;
     if(!blob)throw new Error('gone');
@@ -1153,15 +1220,24 @@ async function open(id){
     loaded=id; A.volume=song.vol; A.playbackRate=song.speed; $('svol').value=song.vol; show();
   }catch(e){if(mine===turn)say('This song could not be opened. Remove it in Edit, then add it again.');}
 }
-function close(){
+const remember=v=>{try{localStorage.setItem('swara-song',v);}catch(e){}};
+// a song from the list: its setup is ready to play, with no recording unless one is added
+let entry=null;
+function book(id){
+  close(false); entry=SONGBOOK.find(b=>b.id===id); if(!entry)return;
+  songMode.enter(structuredClone(entry.set)); $('bookbits').hidden=false; remember('book'+id);
+  $('binfo').textContent=[entry.film,entry.about,entry.basis&&`Details: ${entry.basis}`].filter(Boolean).join(' \u00b7 ');
+}
+function close(leave=true){
+  if(leave)songMode.exit(); entry=null; $('bookbits').hidden=true;
   turn++; if(song)pause(); song=null; sel=-1; $('songbits').hidden=$('strip').hidden=$('songedit').hidden=true; $('sedit').setAttribute('aria-pressed',false); say('');
 }
 async function add(file){
-  if(!file)return; const mine=++turn; if(song)pause(); say('Opening '+file.name+'\u2026');
+  if(!file)return; const from=entry; const mine=++turn; if(song)pause(); say('Opening '+file.name+'\u2026');
   let dur; try{dur=await load(file);}catch(e){
     if(mine!==turn)return; if(song){const id=song.id;await open(id);} say('This browser cannot play that file. Try an MP3 or M4A.');return;}
   if(mine!==turn)return;
-  const s={id:Date.now(),name:file.name.replace(/\.[^.]+$/,'').slice(0,60)||'My song',dur,cuts:[{t:0,name:''}],speed:1,vol:0.8};
+  const s={id:Date.now(),name:from?.name||file.name.replace(/\.[^.]+$/,'').slice(0,60)||'My song',dur,cuts:[{t:0,name:''}],speed:1,vol:0.8,...(from?{set:structuredClone(from.set)}:{})};
   let kept=true;
   try{await store('readwrite',(a,b)=>{a.put(s);b.put(file,s.id);});navigator.storage?.persist?.().catch(()=>{});}
   catch(e){kept=false;files.set(s.id,file);}
@@ -1174,19 +1250,35 @@ function fields(){
   if(document.activeElement!==$('sname'))$('sname').value=song.name;
   const t=startAt(i); $('pstart').value=clock(t)+'.'+Math.floor(t*10%10);
   $('pearly').disabled=$('plate').disabled=$('pjoin').disabled=!i;
+  const set=song.set; $('pinst').replaceChildren(new Option('No change',''),...set.insts.map(v=>new Option(songMode.title(v),v))); $('pinst').value=song.cuts[i].inst||'';
+  $('esa').value=set.sa; $('eraag').value=set.raag; $('edrone').value=set.drone?1:''; $('etaal').value=set.taal||'';
+  for(const b of $('einsts').children)b.setAttribute('aria-pressed',set.insts.includes(b.dataset.v));
 }
 const LEAST=0.5;   // seconds: shorter than this is a slip, not a part
 function split(){
   // a tap while it plays comes a little after the moment it was meant for
   const t=A.currentTime-(singing?0.2*song.speed:0), i=partAt(t);
   if(t-startAt(i)<LEAST||endAt(i)-t<LEAST){say('That is too close to another split.');return;}
-  song.cuts.splice(i+1,0,{t,name:''}); if(sel>i)sel++; say(''); show(); keepSong();
+  song.cuts.splice(i+1,0,{t,name:'',inst:song.cuts[i].inst}); if(sel>i)sel++; say(''); show(); keepSong();
 }
 function nudge(d){
   const i=current(); if(!i)return;
   song.cuts[i].t=Math.min(endAt(i)-LEAST,Math.max(startAt(i-1)+LEAST,startAt(i)+d)); show(); go(startAt(i)); keepSong();   // so the new start is heard at once
 }
-$('sadd').onclick=$('sadd2').onclick=()=>{$('sfile').value='';$('sfile').click();};
+// setting up a song, in Edit
+$('esa').append(...KEYS.map(k=>new Option(k))); $('eraag').append(...Object.keys(RAAGS).map(k=>new Option(k))); $('etaal').append(...Object.keys(TAALS).map(k=>new Option(k)));
+const setTo=change=>{Object.assign(song.set,change);songMode.update(song.set);useInst();fields();keepSong();};
+$('esa').onchange=()=>setTo({sa:$('esa').value}); $('eraag').onchange=()=>setTo({raag:$('eraag').value});
+$('edrone').onchange=()=>setTo({drone:!!$('edrone').value}); $('etaal').onchange=()=>setTo({taal:$('etaal').value});
+$('einsts').append(...[...$('inst').options].map(o=>{const b=document.createElement('button');b.textContent=o.textContent;b.dataset.v=o.value;b.onclick=()=>{
+  const had=song.set.insts.includes(o.value), insts=had?song.set.insts.filter(v=>v!==o.value):[...song.set.insts,o.value];
+  if(!insts.length||insts.length>4)return;
+  if(had)for(const c of song.cuts)if(c.inst===o.value)c.inst='';
+  setTo({insts});};return b;}));
+$('pinst').onchange=()=>{song.cuts[current()].inst=$('pinst').value;useInst();keepSong();};
+$('ecopy').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText(JSON.stringify({name:song.name,set:song.set}));}catch(e){ok=false;}
+  $('ecopy').textContent=ok?'Copied':'Could not copy';setTimeout(()=>{$('ecopy').textContent='Copy setup';},1500);};
+$('bfile').onclick=$('sadd').onclick=$('sadd2').onclick=()=>{$('sfile').value='';$('sfile').click();};
 $('sfile').onchange=()=>add($('sfile').files[0]);
 $('splay').onclick=()=>singing?pause():play();
 $('spart').onchange=()=>pick(+$('spart').value);
@@ -1228,8 +1320,9 @@ $('help').addEventListener('click',()=>{if(singing)pause();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&singing)pause();});
 const ready=store('readonly',a=>a.getAll()).then(all=>{list=[...all,...list];options();}).catch(()=>{});
 // Learn opens on the song used last
-const recall=()=>{let id='';try{id=localStorage.getItem('swara-song');}catch(e){} if(list.some(s=>s.id===+id))$('ltune').value='song'+id;};
-return {open,close,recall,ready};
+const recall=()=>{let v='';try{v=localStorage.getItem('swara-song')||'';}catch(e){} if(/^\d+$/.test(v))v='song'+v; if([...$('ltune').options].some(o=>o.value===v))$('ltune').value=v;};
+const listBook=()=>{if(!SONGBOOK.length)return;const o=document.createElement('optgroup');o.label='Song list';o.append(...SONGBOOK.map(b=>new Option(b.name,'book'+b.id)));$('ltune').append(o);};
+return {listBook,book,open,close,recall,ready};
 })();
 </script>
 <script>
@@ -1307,14 +1400,15 @@ async function play(){
 }
 function choose(){
   stop();
-  const own=$('ltune').value.startsWith('song'); $('tunebits').hidden=own; $('swars').hidden=own;
+  const own=$('ltune').value.startsWith('song'), book=$('ltune').value.startsWith('book'); $('tunebits').hidden=$('swars').hidden=own||book;
   if(own){songs.open(+$('ltune').value.slice(4));return;}
+  if(book){songs.book($('ltune').value.slice(4));return;}
   songs.close(); try{localStorage.removeItem('swara-song');}catch(e){}
   now=TUNES[+$('ltune').value]; line=-1; shownLine=-1;
   $('tline').replaceChildren(new Option('Whole tune',-1),...now.lines.map((l,i)=>new Option(`${i+1}. ${l[0]}`,i)));
   $('raag').value=now.raag; tune(); rewind();
 }
-TUNES.forEach((t,i)=>$('ltune').add(new Option(t.name,i)));
+TUNES.forEach((t,i)=>$('ltune').add(new Option(t.name,i))); songs.listBook();   // after the tunes, so Learn still opens on the first of them
 $('ltune').onchange=choose;
 $('tline').onchange=()=>{const was=learning;stop();line=+$('tline').value;rewind();if(was)play();};
 $('lplay').onclick=()=>learning?stop():play();
