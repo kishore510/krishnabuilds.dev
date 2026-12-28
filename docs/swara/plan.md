@@ -17,19 +17,21 @@ The owner practises with a second device playing the song. These phases put it a
 - [x] Load a song from the device; it stays in the browser and out of recordings
 - [x] Split it into parts while it plays; repeat a part; back, forward, next, previous; slower and faster
 - [x] Parts can be named, moved and joined, and are remembered
-- [ ] The owner tries it on a phone with a real song, including a screen recording (MP4)
+- [x] The owner tried it on a phone with a screen recording (MP4)
+- [ ] Keep only the audio when a video is added, to save space (about 3 MB a song, not 90)
 - [ ] Then add it to the picture guide, and retake the Learn picture
 
 ### Song phase 2: Song mode
 
-- [ ] Each song remembers its Sa, raag and two to four instruments
-- [ ] While a song is open, hide the settings it does not need and show large buttons to switch instrument
+- [x] Each song remembers its Sa, raag, octave, tanpura, tabla and up to four instruments; a part can have its own instrument
+- [x] While a song is open, hide the settings it does not need and show large buttons to switch instrument
 
 ### Song phase 3: Song list
 
+- [x] A song list in the app, so a setup is there on every device, and a recording can be added to it
+- [ ] Entries, one at a time: the owner names a song or sends a recording, Claude finds or measures the details, the owner confirms, then it is committed
 - [ ] The owner's favourite songs with film, Sa, raag, tempo and a short note, for reference. Basic facts only, no notes of the tune
-- [ ] Say for each whether it was checked by ear or is a best guess
-- [ ] Add and edit entries on the device
+- [x] Say for each whether it was checked by ear or is a best guess
 
 ## Teaching (next, in this order)
 

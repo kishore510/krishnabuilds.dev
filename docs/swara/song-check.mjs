@@ -5,7 +5,9 @@ import { createRequire } from 'node:module';
 import { readFile } from 'node:fs/promises';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
-const page0 = await readFile(new URL('../../apps/portal/public/swara/index.html', import.meta.url));
+// one made-up entry stands in for the song list
+const page0 = (await readFile(new URL('../../apps/portal/public/swara/index.html', import.meta.url), 'utf8')).replace(/const SONGBOOK=\[[\s\S]*?\];/,
+  "const SONGBOOK=[{id:'demo',name:'Demo song',film:'A film',about:'Slow',basis:'by ear',set:{sa:'D',raag:'Khamaj',oct:0,insts:['veena','sarod'],drone:true,taal:'Dadra (6)',bpm:80}}];");
 const requests = [];
 const server = createServer((req, res) => {
   requests.push(`${req.method} ${req.url}`);
@@ -31,6 +33,7 @@ await context.addInitScript(() => {
 const page = await context.newPage();
 let failed = false;
 const ok = (good, what) => { failed ||= !good; console.log(good ? 'ok  ' : 'FAIL', what); };
+page.setDefaultTimeout(5000);
 page.on('pageerror', (e) => ok(false, 'page error: ' + e.message));
 const time = () => page.evaluate(() => player0.currentTime);
 const seek = (t) => page.evaluate((t) => { player0.currentTime = t; }, t);
@@ -49,7 +52,7 @@ await page.waitForFunction(() => document.getElementById('smsg').textContent.inc
 ok(true, 'a file that is not a song is refused with a message');
 await page.setInputFiles('#sfile', { name: 'Maate <b>x</b>.wav', mimeType: 'audio/wav', buffer: wav });
 await page.waitForSelector('#songbits:not([hidden])', { state: 'attached' }); await page.waitForFunction(() => player0.duration > 19);
-ok((await page.textContent('#ltune optgroup option')) === 'Maate <b>x</b>', 'song is listed under its own name, as plain text');
+ok((await page.textContent('#mine option')) === 'Maate <b>x</b>', 'song is listed under its own name, as plain text');
 const fits = await page.evaluate(() => [...document.querySelectorAll('#songbits > *')].every((e) => e.getBoundingClientRect().right <= innerWidth) && document.getElementById('learnbar').offsetHeight < 45);
 ok(fits, 'controls fit on one line of a phone held sideways');
 await wait(200);
@@ -94,16 +97,37 @@ const heard = await page.evaluate(async () => {
 });
 ok(heard.playing && heard.top < 0.001, 'the song is not in the recording');
 
+// song mode: each song has its own setup, and the player's own comes back afterwards
+const state = () => page.evaluate(() => ({ sa: KEYS[+sa.value], raag: raag.value, inst: inst.value, oct, drone: drone.getAttribute('aria-pressed'), tabla: tablaOn, taal: taal.value, bpm }));
+await page.selectOption('#spart', '0'); await page.click('#sedit');
+await page.selectOption('#esa', 'D'); await page.selectOption('#eraag', 'Shankarabharanam'); await page.selectOption('#edrone', '1'); await page.selectOption('#etaal', 'Keherwa (8)');
+await page.click('#einsts [data-v=sarangi]'); await page.selectOption('#pinst', 'sarangi'); await shot('setup'); await page.click('#sshut');
+let now = await state();
+ok(now.sa === 'D' && now.raag === 'Shankarabharanam' && now.drone === 'true' && now.inst === 'sarangi' && !now.tabla, 'the setup takes effect; the tabla waits to be tapped');
+ok(!(await page.isVisible('#raag')) && !(await page.isVisible('#inst')) && await page.locator('#sinsts button').count() === 4, 'instrument buttons take the place of the settings');
+ok(await page.evaluate(() => document.querySelector('header').offsetHeight < 45), 'the top bar stays on one line');
+await page.click('#sinsts [data-v=violin]'); ok((await state()).inst === 'violin', 'one tap changes instrument');
+await page.selectOption('#spart', '1'); await page.selectOption('#spart', '0'); ok((await state()).inst === 'sarangi', 'a part brings its own instrument');
+await page.click('#tabla'); await page.click('#faster'); await page.click('#up'); await shot('songmode'); now = await state();
+await page.click('#learn'); const back = await state();
+ok(back.sa === 'C#' && back.raag === 'Bilawal' && back.inst === 'sitar' && back.oct === 1 && back.drone === 'false' && !back.tabla && back.bpm === 120 && back.taal === 'Teental (16)' && await page.isVisible('#raag'), 'closing puts everything back: ' + JSON.stringify(back));
+await page.click('#learn'); await page.waitForFunction(() => player0.duration > 19);
+const again = await state(); ok(again.oct === now.oct && again.bpm === now.bpm && again.taal === 'Keherwa (8)', 'the song remembers its octave, taal and speed');
 await wait(300); const names = await parts(); await start(); await page.waitForFunction(() => player0.duration > 19); await wait(200);
-ok(JSON.stringify(await parts()) === JSON.stringify(names) && names.includes('2. Pallavi') && await page.textContent('#sspeed') === '80%', 'song, parts, names and speed are still there after a reload');
+ok((await state()).sa === 'D' && JSON.stringify(await parts()) === JSON.stringify(names) && names.includes('2. Pallavi') && await page.textContent('#sspeed') === '80%', 'song, parts, names and speed are still there after a reload');
 await page.click('#splay'); await wait(300); await page.click('#learn'); ok(await page.evaluate(() => player0.paused), 'closing Learn stops the song');
 await page.click('#learn'); await page.waitForFunction(() => player0.duration > 19);
 await page.selectOption('#ltune', '1'); await page.click('#lplay'); await wait(400);
 ok(await page.isVisible('#tline') && !(await page.isVisible('#strip')) && await page.textContent('#lplay') !== '▶ Play', 'the built-in tunes still play');
 await page.click('#lplay'); await shot('tunes');
 await page.selectOption('#ltune', { label: 'Maate <b>x</b>' }); await page.click('#sedit'); await page.click('#sdel'); await page.click('#sdel');
-await page.waitForFunction(() => !document.querySelector('#ltune optgroup'));
+await page.waitForFunction(() => !document.querySelector('#mine'));
 await wait(200); const left = await page.evaluate(() => new Promise((r) => { const q = indexedDB.open('swara-songs', 1); q.onsuccess = () => { const c = q.result.transaction('audio').objectStore('audio').count(); c.onsuccess = () => r(c.result); }; }));
+await page.selectOption('#ltune', 'bookdemo'); await wait(200); now = await state(); await shot('book');
+ok(now.sa === 'D' && now.raag === 'Khamaj' && now.oct === 0 && now.inst === 'veena' && now.drone === 'true' && (await page.textContent('#binfo')).includes('A film'), 'a song from the list opens ready to play');
+await page.setInputFiles('#sfile', { name: 'x.wav', mimeType: 'audio/wav', buffer: wav }); await page.waitForSelector('#strip:not([hidden])');
+ok(await page.textContent('#mine option') === 'Demo song' && (await state()).raag === 'Khamaj', 'a recording added to it keeps its name and setup');
+await page.selectOption('#ltune', '1'); now = await state(); ok(now.sa === 'C#' && now.drone === 'false', 'going to a tune ends song mode');
 ok(left === 0, 'removing a song deletes its file from the browser');
 ok(requests.every((r) => /^(GET|POST) \/(swara\/|api\/swara\/plays|favicon)/.test(r)), 'nothing was sent anywhere');
 await browser.close(); server.close();
