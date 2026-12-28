@@ -1072,7 +1072,12 @@ const TUNES=(()=>{
 // {id:'short-name', name:'', film:'', about:'one short line', basis:'by ear' or 'measured' or 'from a source',
 //  set:{sa:'D', raag:'Yaman', oct:1, insts:['violin','bansuri'], drone:true, taal:'Keherwa (8)', bpm:90}}
 // drone is the tanpura; leave taal empty for no tabla. docs/swara/check.mjs checks every entry.
-const SONGBOOK=[];
+const SONGBOOK=[
+  {id:'maate-mantramu',name:'Maate Mantramu',film:'Seethakoka Chiluka, music by Ilaiyaraaja',about:'Sa matches the Staccato version; the raag is the closest scale',basis:'measured',
+    set:{sa:'D',raag:'Shankarabharanam',oct:1,insts:['violin','bansuri','sitar'],drone:false,taal:'',bpm:120}},
+  {id:'vaishnava-jana-to',name:'Vaishnava Jana To (setup)',film:'Bhajan by Narsinh Mehta',about:'Often given as Mishra Khamaj; any Sa that suits your voice',basis:'from a source, with our choice of Sa and tabla',
+    set:{sa:'C#',raag:'Khamaj',oct:1,insts:['bansuri','sarangi','veena'],drone:true,taal:'Keherwa (8)',bpm:80}},
+];
 </script>
 <script>
 // Song mode: while a song is open the top bar shows its instruments in place of the settings it has already made,
