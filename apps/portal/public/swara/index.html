@@ -30,7 +30,7 @@ body{background:var(--bg);color:var(--ink);font:14px system-ui,sans-serif;displa
 <body>
 <style>
 header{display:flex;flex-wrap:wrap;gap:4px;padding:4px 6px;align-items:center;font-size:12px}
-header select,header button{padding:4px 6px}#raag{max-width:112px}#learn{border-color:var(--brass)}@media (max-width:980px){header{gap:3px;padding:4px}header select,header button{padding:4px}}@media (max-width:870px){#raag{max-width:94px}#inst{max-width:86px}}
+header select,header button{padding:4px 6px}#raag{max-width:112px}#learn{border-color:var(--brass)}@media (max-width:980px){header{gap:3px;padding:4px}header select,header button{padding:4px}}@media (max-width:870px){#raag{max-width:94px}#inst{max-width:86px}}@media (max-width:740px){header{gap:2px;padding:4px 3px;font-size:11px}header select{padding:4px 2px}header button{padding:4px 3px}#raag{max-width:76px}#inst{max-width:72px}.oct{gap:1px}.oct output{min-width:3em}}
 .oct{display:flex;align-items:center;gap:4px}.oct output{min-width:3.6em;text-align:center}
 h1{font:600 15px Georgia,serif;color:var(--brass);margin-right:6px}@media (max-width:980px){h1{display:none}}
 select,button{background:var(--panel);color:var(--ink);border:1px solid #6b4a2b;border-radius:8px;padding:7px 9px;font:inherit}
@@ -42,7 +42,6 @@ button[aria-pressed=true]{background:var(--brass);color:#241508}
 <select id="raag" aria-label="Raag"></select>
 <select id="sa" aria-label="Sa (tonic)"></select>
 <span class="oct"><button id="down" aria-label="Octave down">&#9664;</button><output id="octv">Oct +1</output><button id="up" aria-label="Octave up">&#9654;</button></span>
-<button id="names" aria-pressed="false">C D E</button>
 <button id="rec" aria-pressed="false">&#9679; Rec</button>
 <button id="drone" aria-pressed="false">Tanpura</button>
 <button id="tabla" aria-pressed="false">Tabla</button>
@@ -103,6 +102,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 <label>Strings <select id="rows" aria-label="Strings"></select></label>
 <label>Notes across <select id="cols" aria-label="Notes per string"></select></label>
 <label>Slide <select id="snap" aria-label="Slide feel"><option value="0">Free slide</option><option value="0.5" selected>Gentle snap</option><option value="1">Firm snap</option></select></label>
+<label>Note names <select id="names"><option value="sargam">Sa Re Ga</option><option value="abc">C D E</option></select></label>
 <label>Key animation <select id="anim"><option value="on" selected>On (glow and lit notes)</option><option value="off">Off (for slower devices)</option></select></label>
 <label>Gamak (shake your finger on a note) <select id="shake"><option value="0">Off (smooth slide only)</option><option value="1">Natural</option><option value="1.8" selected>Deep</option><option value="3">Very deep</option></select></label>
 <label>Touch sensitivity <select id="touch"><option value="off" selected>Off (every note the same)</option><option value="position">Finger position (higher on a key = stronger)</option></select></label>
@@ -661,11 +661,11 @@ function dots(row){
 }
 function noteName(semi){
   const p=((semi%12)+12)%12;
-  if($('names').getAttribute('aria-pressed')==='true')return KEYS[(((+$('sa').value+semi)%12)+12)%12];
+  if($('names').value==='abc')return KEYS[(((+$('sa').value+semi)%12)+12)%12];
   return SWAR[p];
 }
 function key(x,y,r,semi){
-  const p=((semi%12)+12)%12, inRaag=RAAGS[$('raag').value].includes(p), abc=$('names').getAttribute('aria-pressed')==='true';
+  const p=((semi%12)+12)%12, inRaag=RAAGS[$('raag').value].includes(p), abc=$('names').value==='abc';
   let lit=0; for(const t of touches.values()){if(t.learn){if(Math.hypot(t.x-x,t.y-y)<r)lit=2;}else if(t.note===semi)lit=2;else if(!lit&&(((t.note%12)+12)%12)===p)lit=1;}
   g.globalAlpha=inRaag||lit?1:0.38;
   g.beginPath(); g.arc(x,y,r,0,7);
@@ -696,7 +696,7 @@ function drawKeys(){
 }
 function draw(){
   if(keys()||line()){drawKeys();glow();return;}
-  const rows=+$('rows').value, cols=+$('cols').value, rh=H/rows, cw=W/cols, abc=$('names').getAttribute('aria-pressed')==='true';
+  const rows=+$('rows').value, cols=+$('cols').value, rh=H/rows, cw=W/cols, abc=$('names').value==='abc';
   g.clearRect(0,0,W,H); g.textAlign='center'; g.textBaseline='middle';
   for(let v=0;v<rows;v++){
     const row=rows-1-v, y=v*rh, mid=y+rh/2;
@@ -942,8 +942,8 @@ $('rows').onchange=$('cols').onchange=()=>draw();
 $('layout').onchange=()=>{fit();draw();};
 const shift=n=>{oct=Math.min(2,Math.max(-1,oct+n));$('octv').value='Oct '+(oct>0?'+':'')+oct;setup();draw();};
 $('down').onclick=()=>shift(-1); $('up').onclick=()=>shift(1);
-$('names').onclick=()=>{const b=$('names');const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.textContent=on?'Sa Re Ga':'C D E';try{localStorage.setItem('swara-abc',on?1:'')}catch(e){}draw();};
-try{if(localStorage.getItem('swara-abc'))$('names').click();}catch(e){}
+$('names').onchange=()=>{try{localStorage.setItem('swara-abc',$('names').value==='abc'?1:'')}catch(e){}draw();};
+try{if(localStorage.getItem('swara-abc'))$('names').value='abc';}catch(e){}
 $('drone').onclick=async()=>{const b=$('drone');b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');await start();setup();awake();};
 // full screen, held sideways where the device allows it
 const goFull=async()=>{
@@ -1062,7 +1062,7 @@ const TUNES=(()=>{
 #ltune{max-width:150px}#songbits #spart{max-width:130px}#songbits button{white-space:nowrap}#sspeed{min-width:3em;text-align:center}
 /* the names give way first, so every button stays on the screen */
 #learnbar #ltune,#learnbar #tline,#songbits #spart{flex:0 1 auto;min-width:44px}#songbits button,#songbits output{flex:none}
-@media (max-width:870px){#learnbar{gap:3px}#learnbar select,#learnbar button{padding:3px 5px}#songbits #sspeed{min-width:2.7em}.songmode header{gap:3px}.songmode header button{padding:5px 4px}.songmode .oct{gap:1px}.songmode .oct output{min-width:3em}.songmode #sinsts span,.songmode #names{display:none}}
+@media (max-width:870px){#learnbar{gap:3px}#learnbar select,#learnbar button{padding:3px 5px}#songbits #sspeed{min-width:2.7em}.songmode header{gap:3px}.songmode header button{padding:5px 4px}.songmode .oct{gap:1px}.songmode .oct output{min-width:3em}.songmode #sinsts span{display:none}}
 @media (max-width:600px){#songbits #spart{flex:1}}
 #strip{position:relative;height:32px;margin:0 6px 4px;border-radius:6px;overflow:hidden;background:var(--panel);touch-action:none;cursor:pointer}#strip[hidden]{display:none}
 #blocks div{position:absolute;top:0;bottom:0;padding:0 5px;font-size:11px;line-height:32px;white-space:nowrap;overflow:hidden;color:var(--ink);background:#3a2417;border-left:2px solid var(--brass)}#blocks div:nth-child(even){background:#4a2f1c}#blocks div:first-child{border-left:0}#blocks div.on{background:#7d5a22}
@@ -1113,14 +1113,14 @@ function play(v){if(!title(v))return;$('inst').value=v;for(const b of $('sinsts'
 function enter(s,save){
   if(!before){before={...now(),tabla:tablaOn,taal:$('taal').value};if(tablaOn)tabla(false);}
   else if(tablaOn)tabla(false);
-  set=s; changed=save||(()=>{}); document.body.classList.add('songmode'); $('sinsts').hidden=false;
+  set=s; changed=save||(()=>{}); document.body.classList.add('songmode'); $('learn').textContent='\u2715 Close song'; $('sinsts').hidden=false;
   if(set.insts[0])$('inst').value=set.insts[0]; apply(); bar();
 }
 function update(s){set=s;apply();bar();}
 function exit(){
   if(!before)return; const b=before; before=null; set=b; changed=()=>{};
   if(tablaOn)tabla(false); apply(); $('inst').value=b.insts[0]; if(b.tabla)tabla(true);
-  set=null; document.body.classList.remove('songmode'); $('sinsts').hidden=true; awake();
+  set=null; document.body.classList.remove('songmode'); $('learn').textContent='Learn'; $('sinsts').hidden=true; awake();
 }
 // the octave, taal and tabla speed can still be changed while playing, and the song remembers them
 const note=()=>{if(!before)return;set.oct=oct;if(set.taal){set.taal=$('taal').value;set.bpm=bpm;}changed();};
@@ -1355,7 +1355,7 @@ function chips(l){
     // every note of a slide, with .Ni for the lower octave and Sa' for the upper
     all.forEach((semi,k)=>{
       const u=document.createElement('u'); u.textContent=noteName(semi);
-      if($('names').getAttribute('aria-pressed')==='true'||!KOMAL.includes(semi%12))u.style.textDecoration='none';
+      if($('names').value==='abc'||!KOMAL.includes(semi%12))u.style.textDecoration='none';
       s.append(k?'~':'',semi<12?'.':'',u,semi>=24?"'":'');
     });
     s.style.flexGrow=all.length; return s;}));
@@ -1423,7 +1423,7 @@ $('learn').onclick=()=>{
   const open=$('learnbar').hidden; $('learnbar').hidden=$('swars').hidden=!open; $('learn').setAttribute('aria-pressed',open);
   if(open){$('tone').hidden=true;$('tonebtn').setAttribute('aria-pressed',false);songs.recall();choose();}else{stop();songs.close();}
 };
-$('names').addEventListener('click',()=>{if(!$('learnbar').hidden&&!$('tunebits').hidden){shownLine=-1;light(Math.max(range()[0],next-(on.size?1:0)));}});
+$('names').addEventListener('change',()=>{if(!$('learnbar').hidden&&!$('tunebits').hidden){shownLine=-1;light(Math.max(range()[0],next-(on.size?1:0)));}});
 $('help').addEventListener('click',()=>{if(learning)stop();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&learning)stop();});
 })();

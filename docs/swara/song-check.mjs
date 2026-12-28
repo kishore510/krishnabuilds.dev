@@ -116,7 +116,12 @@ ok(await page.evaluate(() => document.querySelector('header').offsetHeight < 45)
 await page.click('#sinsts [data-v=violin]'); ok((await state()).inst === 'violin', 'one tap changes instrument');
 await page.selectOption('#spart', '1'); await page.selectOption('#spart', '0'); ok((await state()).inst === 'sarangi', 'a part brings its own instrument');
 await page.click('#tabla'); await page.click('#faster'); await page.click('#up'); await shot('songmode'); now = await state();
+ok(await page.textContent('#learn') === '✕ Close song', 'the way out of song mode is named');
 await page.click('#learn'); const back = await state();
+ok(await page.textContent('#learn') === 'Learn', 'and Learn comes back');
+await page.evaluate(() => { names.value = 'abc'; names.dispatchEvent(new Event('change', { bubbles: true })); });
+ok(await page.evaluate(() => noteName(0)) === 'C#', 'Western note names, from Settings');
+await page.evaluate(() => { names.value = 'sargam'; names.dispatchEvent(new Event('change', { bubbles: true })); });
 ok(back.sa === 'C#' && back.raag === 'Bilawal' && back.inst === 'sitar' && back.oct === 1 && back.drone === 'false' && !back.tabla && back.bpm === 120 && back.taal === 'Teental (16)' && await page.isVisible('#raag'), 'closing puts everything back: ' + JSON.stringify(back));
 await page.click('#learn'); await page.waitForFunction(() => player0.duration > 19);
 const again = await state(); ok(again.oct === now.oct && again.bpm === now.bpm && again.taal === 'Keherwa (8)', 'the song remembers its octave, taal and speed');
