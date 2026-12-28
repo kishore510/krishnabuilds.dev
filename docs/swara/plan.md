@@ -8,6 +8,29 @@ One phase per session, each merged and tried on a phone before the next.
 - [x] Keep the screen on while the tanpura, tabla or a recording is running
 - [x] Share a take from the phone's share sheet
 
+## Play along with a song (now, before the rest of Teaching)
+
+The owner practises with a second device playing the song. These phases put it all on one.
+
+### Song phase 1: Practise with your own song
+
+- [x] Load a song from the device; it stays in the browser and out of recordings
+- [x] Split it into parts while it plays; repeat a part; back, forward, next, previous; slower and faster
+- [x] Parts can be named, moved and joined, and are remembered
+- [ ] The owner tries it on a phone with a real song, including a screen recording (MP4)
+- [ ] Then add it to the picture guide, and retake the Learn picture
+
+### Song phase 2: Song mode
+
+- [ ] Each song remembers its Sa, raag and two to four instruments
+- [ ] While a song is open, hide the settings it does not need and show large buttons to switch instrument
+
+### Song phase 3: Song list
+
+- [ ] The owner's favourite songs with film, Sa, raag, tempo and a short note, for reference. Basic facts only, no notes of the tune
+- [ ] Say for each whether it was checked by ear or is a best guess
+- [ ] Add and edit entries on the device
+
 ## Teaching (next, in this order)
 
 Lessons, tunes and players' own recordings should share one note player and one format, so build that once.
