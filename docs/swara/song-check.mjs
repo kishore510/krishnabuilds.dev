@@ -55,6 +55,13 @@ await page.waitForSelector('#songbits:not([hidden])', { state: 'attached' }); aw
 ok((await page.textContent('#mine option')) === 'Maate <b>x</b>', 'song is listed under its own name, as plain text');
 const fits = await page.evaluate(() => [...document.querySelectorAll('#songbits > *')].every((e) => e.getBoundingClientRect().right <= innerWidth) && document.getElementById('learnbar').offsetHeight < 45);
 ok(fits, 'controls fit on one line of a phone held sideways');
+await page.evaluate(() => document.fullscreenElement && document.exitFullscreen());
+for (const width of [640, 712, 800]) {   // smaller phones, held sideways
+  await page.setViewportSize({ width, height: 343 });
+  const off = await page.evaluate(() => [...document.querySelectorAll('#learnbar *, header *')].filter((e) => e.offsetWidth && e.getBoundingClientRect().right > innerWidth + 0.5).map((e) => e.id || e.tagName));
+  ok(!off.length, `every button is on the screen at ${width} wide ${off}`);
+}
+await page.setViewportSize({ width: 892, height: 412 });
 await wait(200);
 await seek(5); await page.click('#scut'); await seek(8); await page.click('#scut'); await seek(12); await page.click('#scut');
 ok((await parts()).length === 5, 'three splits make four parts');
