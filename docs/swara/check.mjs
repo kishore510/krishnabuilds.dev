@@ -45,7 +45,7 @@ for (const inst of names) {
   const keys = 'C C# D D# E F F# G G# A A# B'.split(' '), seen = new Set();
   const raags = html.split('const RAAGS={')[1].split('};')[0], taals = html.split('const TAALS={')[1].split('};')[0];
   for (const { id, name, basis, set } of SONGBOOK) {
-    const good = /^[a-z0-9-]+$/.test(id) && !seen.has(id) && name && basis && keys.includes(set.sa) && raags.includes(`'${set.raag}':`) && Number.isInteger(set.oct) && Math.abs(set.oct) <= 2 &&
+    const good = /^[a-z0-9-]+$/.test(id) && !seen.has(id) && name && basis && keys.includes(set.sa) && raags.includes(`'${set.raag}':`) && (set.raags ?? []).every((x) => raags.includes(`'${x}':`)) && (!set.raags || set.raags.includes(set.raag)) && Number.isInteger(set.oct) && Math.abs(set.oct) <= 2 &&
       set.insts.length >= 1 && set.insts.length <= 4 && set.insts.every((i) => names.includes(i)) && (!set.taal || (taals.includes(`'${set.taal}':`) && set.bpm >= 40 && set.bpm <= 240));
     seen.add(id); failed ||= !good;
     console.log(`${good ? 'ok  ' : 'FAIL'} song list: ${name}`);

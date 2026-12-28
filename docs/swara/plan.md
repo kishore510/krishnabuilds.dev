@@ -18,19 +18,19 @@ The owner practises with a second device playing the song. These phases put it a
 - [x] Split it into parts while it plays; repeat a part; back, forward, next, previous; slower and faster
 - [x] Parts can be named, moved and joined, and are remembered
 - [x] The owner tried it on a phone with a screen recording (MP4)
-- [ ] Keep only the audio when a video is added, to save space (about 3 MB a song, not 90)
-- [ ] Then add it to the picture guide, and retake the Learn picture
+- [x] Keep only the audio when a video is added, to save space (about 3 MB a song, not 90)
+- [x] Then add it to the picture guide, and retake the Learn picture
 
 ### Song phase 2: Song mode
 
-- [x] Each song remembers its Sa, raag, octave, tanpura, tabla and up to four instruments; a part can have its own instrument
+- [x] Each song remembers its Sa, raag, octave, tanpura, tabla and up to four instruments; a part can have its own instrument and raag
 - [x] While a song is open, hide the settings it does not need and show large buttons to switch instrument
 
 ### Song phase 3: Song list
 
 - [x] A song list in the app, so a setup is there on every device, and a recording can be added to it
 - [ ] Entries, one at a time: the owner names a song or sends a recording, Claude finds or measures the details, the owner confirms, then it is committed
-- [x] First two, confirmed by the owner: Maate Mantramu and Vaishnava Jana To
+- [x] First two, confirmed by the owner: Maate Mantramu and Vaishnava Jana To, then Tu Hi Re
 - [ ] The owner's favourite songs with film, Sa, raag, tempo and a short note, for reference. Basic facts only, no notes of the tune
 - [x] Say for each whether it was checked by ear or is a best guess
 
@@ -79,6 +79,7 @@ Several raags have the same notes today: Bageshri, Bhimpalasi and Kafi; Asavari 
 
 ## Backlog (no order yet)
 
+- [ ] Improve the violin: the owner finds it needs work (its own session)
 - [ ] Favourites: raag, instrument, Sa and taal saved together, opened with one tap
 - [ ] Work offline (service worker)
 - [ ] Pure tuning against the tanpura, and finer notes such as Darbari's low Ga

@@ -3,11 +3,12 @@
 import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
 import { readFile } from 'node:fs/promises';
+import { spawnSync } from 'node:child_process';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 // one made-up entry stands in for the song list
 const page0 = (await readFile(new URL('../../apps/portal/public/swara/index.html', import.meta.url), 'utf8')).replace(/const SONGBOOK=\[[\s\S]*?\];/,
-  "const SONGBOOK=[{id:'demo',name:'Demo song',film:'A film',about:'Slow',basis:'by ear',set:{sa:'D',raag:'Khamaj',oct:0,insts:['veena','sarod'],drone:true,taal:'Dadra (6)',bpm:80}}];");
+  "const SONGBOOK=[{id:'demo',name:'Demo song',film:'A film',about:'Slow',basis:'by ear',set:{sa:'D',raag:'Khamaj',raags:['Khamaj','Des'],oct:0,insts:['veena','sarod'],drone:true,taal:'Dadra (6)',bpm:80}}];");
 const requests = [];
 const server = createServer((req, res) => {
   requests.push(`${req.method} ${req.url}`);
@@ -115,6 +116,9 @@ ok(!(await page.isVisible('#raag')) && !(await page.isVisible('#inst')) && await
 ok(await page.evaluate(() => document.querySelector('header').offsetHeight < 45), 'the top bar stays on one line');
 await page.click('#sinsts [data-v=violin]'); ok((await state()).inst === 'violin', 'one tap changes instrument');
 await page.selectOption('#spart', '1'); await page.selectOption('#spart', '0'); ok((await state()).inst === 'sarangi', 'a part brings its own instrument');
+await page.selectOption('#spart', '1'); await page.click('#sedit'); await page.selectOption('#praag', 'Charukeshi'); await page.click('#sshut');
+ok((await state()).raag === 'Charukeshi', 'a part can have its own raag');
+await page.selectOption('#spart', '0'); ok((await state()).raag === 'Shankarabharanam', 'and the next part goes back to the song\'s');
 await page.click('#tabla'); await page.click('#faster'); await page.click('#up'); await shot('songmode'); now = await state();
 ok(await page.textContent('#learn') === '✕ Close song', 'the way out of song mode is named');
 await page.click('#learn'); const back = await state();
@@ -137,10 +141,27 @@ await page.waitForFunction(() => !document.querySelector('#mine'));
 await wait(200); const left = await page.evaluate(() => new Promise((r) => { const q = indexedDB.open('swara-songs', 1); q.onsuccess = () => { const c = q.result.transaction('audio').objectStore('audio').count(); c.onsuccess = () => r(c.result); }; }));
 await page.selectOption('#ltune', 'bookdemo'); await wait(200); now = await state(); await shot('book');
 ok(now.sa === 'D' && now.raag === 'Khamaj' && now.oct === 0 && now.inst === 'veena' && now.drone === 'true' && (await page.textContent('#binfo')).includes('A film'), 'a song from the list opens ready to play');
+await page.click('#braags button:nth-child(2)'); ok((await state()).raag === 'Des', 'its other raag is one tap away');
 await page.setInputFiles('#sfile', { name: 'x.wav', mimeType: 'audio/wav', buffer: wav }); await page.waitForSelector('#strip:not([hidden])');
 ok(await page.textContent('#mine option') === 'Demo song' && (await state()).raag === 'Khamaj', 'a recording added to it keeps its name and setup');
 await page.selectOption('#ltune', '1'); now = await state(); ok(now.sa === 'C#' && now.drone === 'false', 'going to a tune ends song mode');
 ok(left === 0, 'removing a song deletes its file from the browser');
+// a screen recording: only its sound is kept (made with ffmpeg, so skipped where there is none)
+const video = spawnSync('ffmpeg', '-loglevel error -f lavfi -i testsrc=s=320x240:r=15 -f lavfi -i sine=f=300 -t 20 -c:v libvpx-vp9 -deadline realtime -cpu-used 8 -b:v 200k -c:a libopus -strict -2 -f mp4 -y /tmp/swara-check.mp4'.split(' '));
+if (video.status === 0) {
+  const kept = () => page.evaluate(() => new Promise((r) => { const q = indexedDB.open('swara-songs', 1); q.onsuccess = () => { const c = q.result.transaction('audio').objectStore('audio').getAll(); c.onsuccess = () => r(c.result.map((b) => [b.type, b.size])); }; }));
+  const file = await readFile('/tmp/swara-check.mp4');
+  await page.click('#sadd'); await page.setInputFiles('#sfile', { name: 'screen.mp4', mimeType: 'video/mp4', buffer: file });
+  await page.waitForSelector('#strip:not([hidden])'); await wait(500);
+  const small = (await kept()).find((k) => k[0] === 'audio/mp4');
+  ok(small && small[1] < file.length * 0.6, `only the sound of a video is kept: ${file.length} to ${small?.[1]} bytes`);
+  await page.click('#splay'); await seek(10); await wait(500); ok((await time()) > 10.2, 'and it plays, and can be moved about in');
+  await page.click('#splay');
+  // one saved whole by an earlier version
+  await page.evaluate((b) => new Promise((r) => { const q = indexedDB.open('swara-songs', 1); q.onsuccess = () => { const a = q.result.transaction('audio', 'readwrite').objectStore('audio'), k = a.getAllKeys(); k.onsuccess = () => { a.put(new Blob([Uint8Array.from(atob(b), (c) => c.charCodeAt(0))], { type: 'video/mp4' }), k.result.at(-1)); a.transaction.oncomplete = r; }; }; }), file.toString('base64'));
+  await start(); await page.waitForFunction(() => player0.duration > 19); await wait(500);
+  ok(!(await kept()).some((k) => k[0] === 'video/mp4'), 'a video saved whole earlier is slimmed when opened');
+} else console.log('skip screen recording (no ffmpeg)');
 ok(requests.every((r) => /^(GET|POST) \/(swara\/|api\/swara\/plays|favicon)/.test(r)), 'nothing was sent anywhere');
 await browser.close(); server.close();
 process.exitCode = failed ? 1 : 0;

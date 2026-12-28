@@ -80,14 +80,14 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 @media (max-width:480px){#bols{display:grid;grid-template-columns:repeat(8,1fr)}}</style>
 <div id="taalbar" hidden><select id="taal" aria-label="Taal"></select><button id="slower" aria-label="Slower">&minus;</button><output id="bpm"></output><button id="faster" aria-label="Faster">+</button><div id="bols"></div></div>
 <div id="learnbar" hidden><select id="ltune" aria-label="Tune or song"></select><span id="tunebits"><select id="tline" aria-label="Part of the tune"></select><button id="lplay">&#9654; Play</button><button id="lslow" aria-label="Slower">&minus;</button><output id="lspeed"></output><button id="lfast" aria-label="Faster">+</button><button id="lloop" aria-pressed="false">Repeat</button><button id="sadd">+ My song</button></span>
-<span id="songbits" hidden><select id="spart" aria-label="Part of the song"></select><button id="sprev" aria-label="Start of this part, or the part before">&#9198;&#65038;</button><button id="sback" aria-label="Back 5 seconds">&minus;5s</button><button id="splay">&#9654; Play</button><button id="sfwd" aria-label="Forward 5 seconds">+5s</button><button id="snext" aria-label="Next part">&#9197;&#65038;</button><button id="sloop" aria-pressed="true">Repeat</button><button id="sslow" aria-label="Slower">&minus;</button><output id="sspeed"></output><button id="sfast" aria-label="Faster">+</button><button id="scut">Split here</button><button id="sedit" aria-pressed="false">Edit</button></span><span id="bookbits" hidden><span id="binfo"></span><button id="bfile">+ Add recording</button></span></div>
+<span id="songbits" hidden><select id="spart" aria-label="Part of the song"></select><button id="sprev" aria-label="Start of this part, or the part before">&#9198;&#65038;</button><button id="sback" aria-label="Back 5 seconds">&minus;5s</button><button id="splay">&#9654; Play</button><button id="sfwd" aria-label="Forward 5 seconds">+5s</button><button id="snext" aria-label="Next part">&#9197;&#65038;</button><button id="sloop" aria-pressed="true">Repeat</button><button id="sslow" aria-label="Slower">&minus;</button><output id="sspeed"></output><button id="sfast" aria-label="Faster">+</button><button id="scut">Split here</button><button id="sedit" aria-pressed="false">Edit</button></span><span id="bookbits" hidden><span id="binfo"></span><span id="braags"></span><button id="bfile">+ Add recording</button></span></div>
 <div id="strip" hidden role="slider" aria-label="Place in the song" aria-valuemin="0" tabindex="0"><div id="blocks"></div><i id="head"></i><output id="stime"></output></div><input type="file" id="sfile" accept="audio/*,video/*" hidden><div id="smsg" role="status" hidden></div>
 <div id="swars" hidden></div>
 <main id="stage"><div id="pad" hidden role="img" aria-label="Taraf pad: hold it while you play to make the strings ring. Up rings more, right is brighter."><i></i><span style="top:8px"><b>More ring</b></span><span style="bottom:22px"><b>Less ring</b></span><span style="bottom:4px;color:var(--dim)">soft &#8596; bright</span><div id="ripple" hidden></div></div><div id="turn">Turn your phone sideways to play</div><div id="songedit" class="pop" hidden><div class="top"><b>Edit</b><button id="sshut" aria-label="Close">&times;</button></div>
 <label id="svolrow">Song volume <input type="range" id="svol" min="0" max="1" step="0.05"></label>
 <label>Part name <input id="pname" maxlength="40" autocomplete="off"></label>
 <div class="line"><span>Starts at <output id="pstart"></output></span><button id="pearly" aria-label="Start this part earlier">&minus;0.2s</button><button id="plate" aria-label="Start this part later">+0.2s</button><button id="pjoin">Join to part before</button></div>
-<label>Instrument for this part <select id="pinst"></select></label>
+<div class="line"><label>Instrument here <select id="pinst"></select></label><label>Raag here <select id="praag"></select></label></div>
 <h3>Setup for this song</h3>
 <div class="line"><label>Sa <select id="esa"></select></label><label>Raag <select id="eraag"></select></label></div>
 <div>Instruments (up to four)</div><div id="einsts"></div>
@@ -519,6 +519,7 @@ const RAAGS={
  'Darbari Kanada':[0,2,3,5,7,8,10],
  'Des':[0,2,4,5,7,9,10,11],
  'Durga':[0,2,5,7,9],
+ 'Harikambhoji':[0,2,4,5,7,9,10],
  'Hamsadhwani':[0,2,4,7,11],
  'Hamsanadam':[0,2,6,7,11],
  'Jog':[0,3,4,5,7,10],
@@ -1057,7 +1058,7 @@ const TUNES=(()=>{
       [34472,149,16,.83],[34748,106,17,.76],[35152,119,19,.69],[35501,166,19,.71],[35961,107,19,.79],[36231,112,21,.98],[36536,110,19,.73],[36829,105,21,.62],[37216,689,24,.65],[38316,231,22,.78],[38829,106,21,.49],[39126,100,19,.57],[39467,464,17,.82],[40211,143,16,1.11],[40700,73,14,.8],[41062,841,12,.74]]}];
 })();
 </script>
-<style>#tunebits,#songbits,#bookbits,#sinsts{display:contents}#tunebits[hidden],#songbits[hidden],#bookbits[hidden],#sinsts[hidden]{display:none}
+<style>#tunebits,#songbits,#bookbits,#sinsts,#braags{display:contents}#tunebits[hidden],#songbits[hidden],#bookbits[hidden],#sinsts[hidden]{display:none}
 #binfo{flex:1;color:var(--dim);line-height:1.3}#sinsts button{padding:6px 8px;font-weight:600}#sinsts span{color:var(--brass);margin:0 2px;white-space:nowrap;max-width:96px;overflow:hidden;text-overflow:ellipsis}.songmode #inst,.songmode #raag,.songmode #sa,.songmode #help,.songmode .unused{display:none}
 #ltune{max-width:150px}#songbits #spart{max-width:130px}#songbits button{white-space:nowrap}#sspeed{min-width:3em;text-align:center}
 /* the names give way first, so every button stays on the screen */
@@ -1075,12 +1076,15 @@ const TUNES=(()=>{
 // Songs whose details the owner has confirmed: facts about each song, never its notes, words or sound. For example:
 // {id:'short-name', name:'', film:'', about:'one short line', basis:'by ear' or 'measured' or 'from a source',
 //  set:{sa:'D', raag:'Yaman', oct:1, insts:['violin','bansuri'], drone:true, taal:'Keherwa (8)', bpm:90}}
+// raags:['Yaman','Des'] adds a button for each when a song moves between raags; raag is the one it opens in.
 // drone is the tanpura; leave taal empty for no tabla. docs/swara/check.mjs checks every entry.
 const SONGBOOK=[
   {id:'maate-mantramu',name:'Maate Mantramu',film:'Seethakoka Chiluka, music by Ilaiyaraaja',about:'Sa matches the Staccato version; the raag is the closest scale',basis:'measured',
     set:{sa:'D',raag:'Shankarabharanam',oct:1,insts:['violin','bansuri','sitar'],drone:false,taal:'',bpm:120}},
   {id:'vaishnava-jana-to',name:'Vaishnava Jana To (setup)',film:'Bhajan by Narsinh Mehta',about:'Often given as Mishra Khamaj; any Sa that suits your voice',basis:'from a source, with our choice of Sa and tabla',
     set:{sa:'C#',raag:'Khamaj',oct:1,insts:['bansuri','sarangi','veena'],drone:true,taal:'Keherwa (8)',bpm:80}},
+  {id:'tu-hi-re',name:'Tu Hi Re',film:'Bombay (1995), music by A.R. Rahman',about:'Opens in Harikambhoji, verses in Charukeshi',basis:'from sources, not measured',
+    set:{sa:'D#',raag:'Harikambhoji',raags:['Harikambhoji','Charukeshi'],oct:1,insts:['bansuri','sitar','sarangi'],drone:true,taal:'',bpm:100}},
 ];
 </script>
 <script>
@@ -1110,6 +1114,11 @@ function bar(){
   $('drone').classList.toggle('unused',!set.drone); $('tabla').classList.toggle('unused',!set.taal); $('tarafbtn').classList.toggle('unused',$('pad').hidden);
 }
 function play(v){if(!title(v))return;$('inst').value=v;for(const b of $('sinsts').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.v===v);}
+// a raag for part of the song: the keys and the ringing strings follow it
+function raag(v){
+  if(!has('raag',v))return; if($('raag').value!==v){$('raag').value=v;tune();}
+  $('sinsts').querySelector('span').textContent=`${set.sa} \u00b7 ${v}`;
+}
 function enter(s,save){
   if(!before){before={...now(),tabla:tablaOn,taal:$('taal').value};if(tablaOn)tabla(false);}
   else if(tablaOn)tabla(false);
@@ -1125,7 +1134,7 @@ function exit(){
 // the octave, taal and tabla speed can still be changed while playing, and the song remembers them
 const note=()=>{if(!before)return;set.oct=oct;if(set.taal){set.taal=$('taal').value;set.bpm=bpm;}changed();};
 for(const id of ['up','down','slower','faster'])$(id).addEventListener('click',note); $('taal').addEventListener('change',note);
-return {enter,update,exit,play,fresh,title,on:()=>!!before};
+return {enter,update,exit,play,raag,fresh,title,on:()=>!!before};
 })();
 </script>
 <script>
@@ -1146,6 +1155,49 @@ const opened=new Promise(ok=>{try{
 const store=async(mode,work)=>{await opened;if(!db)throw new Error('no storage');return new Promise((ok,no)=>{
   const t=db.transaction(['songs','audio'],mode), q=work(t.objectStore('songs'),t.objectStore('audio'));
   t.oncomplete=()=>ok(q?.result); t.onerror=t.onabort=()=>no(t.error);});};
+// An MP4 or MOV holds the sound in runs, listed in its index. This copies those runs, untouched, into a file of their
+// own and corrects the list, so nothing is re-encoded. Gives back null for anything it does not recognise.
+async function soundOnly(file){
+  const boxes=(d,from,to)=>{const out=[];for(let p=from;p+8<=to;){let n=d.getUint32(p),h=8;if(n===1){n=Number(d.getBigUint64(p+8));h=16;}else if(!n)n=to-p;
+    if(n<h||p+n>to)throw new Error('box');out.push({at:p,end:p+n,in:p+h,type:String.fromCharCode(d.getUint8(p+4),d.getUint8(p+5),d.getUint8(p+6),d.getUint8(p+7))});p+=n;}return out;};
+  try{
+    // the top level is read a header at a time, as the pictures can be very large
+    let ftyp=null, moov=null;
+    for(let p=0;p+8<=file.size;){
+      const d=new DataView(await file.slice(p,p+16).arrayBuffer()), type=String.fromCharCode(d.getUint8(4),d.getUint8(5),d.getUint8(6),d.getUint8(7));
+      let n=d.getUint32(0); if(n===1)n=Number(d.getBigUint64(8)); else if(!n)n=file.size-p; if(n<8)return null;
+      if(!p&&type!=='ftyp')return null; if(type==='moof')return null;
+      if(type==='ftyp')ftyp=file.slice(p,p+n); if(type==='moov'){if(n>3e7)return null;moov=await file.slice(p,p+n).arrayBuffer();}
+      p+=n;
+    }
+    if(!moov)return null;
+    const d=new DataView(moov), bytes=new Uint8Array(moov), top=boxes(d,8,moov.byteLength), find=(b,...path)=>path.reduce((a,t)=>a&&boxes(d,a.in,a.end).find(x=>x.type===t),b);
+    if(top.some(b=>b.type==='mvex'))return null;
+    const kind=t=>{const h=find(t,'mdia','hdlr');return h&&String.fromCharCode(...bytes.slice(h.in+8,h.in+12));}, traks=top.filter(b=>b.type==='trak');
+    const sound=traks.find(t=>kind(t)==='soun'), head=top.find(b=>b.type==='mvhd');
+    if(!sound||!head||!traks.some(t=>kind(t)==='vide'))return null;
+    const st=find(sound,'mdia','minf','stbl'), sz=find(st,'stsz'), sc=find(st,'stsc'), long=find(st,'co64'), co=long||find(st,'stco');
+    if(!sz||!sc||!co)return null;
+    const each=d.getUint32(sz.in+4), samples=d.getUint32(sz.in+8), chunks=d.getUint32(co.in+4), rules=d.getUint32(sc.in+4), runs=[];
+    for(let c=0,k=0,s=0;c<chunks;c++){
+      while(k+1<rules&&d.getUint32(sc.in+8+(k+1)*12)<=c+1)k++;
+      let size=0; for(let i=d.getUint32(sc.in+12+k*12);i>0&&s<samples;i--,s++)size+=each||d.getUint32(sz.in+12+s*4);
+      runs.push([long?Number(d.getBigUint64(co.in+8+c*8)):d.getUint32(co.in+8+c*4),size]);
+    }
+    const total=runs.reduce((a,b)=>a+b[1],0); if(!total||runs.some(([a,n])=>a+n>file.size))return null;
+    const moovSize=8+(head.end-head.at)+(sound.end-sound.at); let to=ftyp.size+moovSize+8;
+    runs.forEach(([,n],c)=>{long?d.setBigUint64(co.in+8+c*8,BigInt(to)):d.setUint32(co.in+8+c*4,to);to+=n;});
+    const start=(n,t)=>{const b=new Uint8Array(8);new DataView(b.buffer).setUint32(0,n);b.set([...t].map(x=>x.charCodeAt(0)),4);return b;};
+    // read out now rather than pointing back at the video, so the whole of it is not kept
+    return new Blob([await new Blob([ftyp,start(moovSize,'moov'),bytes.slice(head.at,head.end),bytes.slice(sound.at,sound.end),start(total+8,'mdat'),...runs.map(([a,n])=>file.slice(a,a+n))]).arrayBuffer()],{type:'audio/mp4'});
+  }catch(e){return null;}
+}
+// loads a song, and the sound alone if it came as a video and that plays just as long
+async function loadSmall(file){
+  const dur=await load(file), small=await soundOnly(file); if(!small)return {dur,file};
+  try{const d=await load(small);if(Math.abs(d-dur)<1)return {dur:d,file:small};}catch(e){}
+  return {dur:await load(file),file};
+}
 const keepSong=()=>{if(song&&!files.has(song.id)){const s=song;store('readwrite',a=>a.put(s)).catch(()=>say('Could not save that change.'));}};
 const say=m=>{$('smsg').textContent=m;$('smsg').hidden=!m;};
 const clock=t=>{t=Math.max(0,t);return Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');};
@@ -1164,7 +1216,8 @@ function show(){
   where(); if(!$('songedit').hidden)fields();
 }
 let lit=-1;
-const useInst=()=>{const v=song.cuts[lit]?.inst;if(v)songMode.play(v);};   // a part can bring its own instrument
+// a part can bring its own instrument and raag; with no raag of its own it goes back to the song's
+const useInst=()=>{const c=song.cuts[lit];if(!c)return;if(c.inst)songMode.play(c.inst);songMode.raag(c.raag||song.set.raag);};
 function where(){
   const t=A.currentTime, i=current(), [a,b]=range();
   $('head').style.left=t/song.dur*100+'%'; $('strip').setAttribute('aria-valuenow',Math.round(t));
@@ -1220,7 +1273,9 @@ async function open(id){
   try{
     const blob=files.get(id)||await store('readonly',(s,a)=>a.get(id)); if(mine!==turn)return;
     if(!blob)throw new Error('gone');
-    await load(blob); if(mine!==turn)return;
+    // songs added before this kept the whole video: slim them the first time they are opened
+    const got=await loadSmall(blob); if(mine!==turn)return;
+    if(got.file!==blob&&!files.has(id))store('readwrite',(s,a)=>{a.put(got.file,id);}).catch(()=>{});
     loaded=id; A.volume=song.vol; A.playbackRate=song.speed; $('svol').value=song.vol; show();
   }catch(e){if(mine===turn)say('This song could not be opened. Remove it in Edit, then add it again.');}
 }
@@ -1230,6 +1285,8 @@ let entry=null;
 function book(id){
   close(false); entry=SONGBOOK.find(b=>b.id===id); if(!entry)return;
   songMode.enter(structuredClone(entry.set)); $('bookbits').hidden=false; remember('book'+id);
+  $('braags').replaceChildren(...(entry.set.raags||[]).map(v=>{const b=document.createElement('button');b.textContent=v;b.setAttribute('aria-pressed',v===entry.set.raag);
+    b.onclick=()=>{songMode.raag(v);for(const o of $('braags').children)o.setAttribute('aria-pressed',o===b);};return b;}));
   $('binfo').textContent=[entry.film,entry.about,entry.basis&&`Details: ${entry.basis}`].filter(Boolean).join(' \u00b7 ');
 }
 function close(leave=true){
@@ -1237,11 +1294,11 @@ function close(leave=true){
   turn++; if(song)pause(); song=null; sel=-1; $('songbits').hidden=$('strip').hidden=$('songedit').hidden=true; $('sedit').setAttribute('aria-pressed',false); say('');
 }
 async function add(file){
-  if(!file)return; const from=entry; const mine=++turn; if(song)pause(); say('Opening '+file.name+'\u2026');
-  let dur; try{dur=await load(file);}catch(e){
+  if(!file)return; const from=entry, title=file.name; const mine=++turn; if(song)pause(); say('Opening '+file.name+'\u2026');
+  let dur; try{({dur,file}=await loadSmall(file));}catch(e){
     if(mine!==turn)return; if(song){const id=song.id;await open(id);} say('This browser cannot play that file. Try an MP3 or M4A.');return;}
   if(mine!==turn)return;
-  const s={id:Date.now(),name:from?.name||file.name.replace(/\.[^.]+$/,'').slice(0,60)||'My song',dur,cuts:[{t:0,name:''}],speed:1,vol:0.8,...(from?{set:structuredClone(from.set)}:{})};
+  const s={id:Date.now(),name:from?.name||title.replace(/\.[^.]+$/,'').slice(0,60)||'My song',dur,cuts:[{t:0,name:''}],speed:1,vol:0.8,...(from?{set:structuredClone(from.set)}:{})};
   let kept=true;
   try{await store('readwrite',(a,b)=>{a.put(s);b.put(file,s.id);});navigator.storage?.persist?.().catch(()=>{});}
   catch(e){kept=false;files.set(s.id,file);}
@@ -1254,7 +1311,7 @@ function fields(){
   if(document.activeElement!==$('sname'))$('sname').value=song.name;
   const t=startAt(i); $('pstart').value=clock(t)+'.'+Math.floor(t*10%10);
   $('pearly').disabled=$('plate').disabled=$('pjoin').disabled=!i;
-  const set=song.set; $('pinst').replaceChildren(new Option('No change',''),...set.insts.map(v=>new Option(songMode.title(v),v))); $('pinst').value=song.cuts[i].inst||'';
+  const set=song.set; $('pinst').replaceChildren(new Option('No change',''),...set.insts.map(v=>new Option(songMode.title(v),v))); $('pinst').value=song.cuts[i].inst||''; $('praag').value=song.cuts[i].raag||'';
   $('esa').value=set.sa; $('eraag').value=set.raag; $('edrone').value=set.drone?1:''; $('etaal').value=set.taal||'';
   for(const b of $('einsts').children)b.setAttribute('aria-pressed',set.insts.includes(b.dataset.v));
 }
@@ -1263,14 +1320,14 @@ function split(){
   // a tap while it plays comes a little after the moment it was meant for
   const t=A.currentTime-(singing?0.2*song.speed:0), i=partAt(t);
   if(t-startAt(i)<LEAST||endAt(i)-t<LEAST){say('That is too close to another split.');return;}
-  song.cuts.splice(i+1,0,{t,name:'',inst:song.cuts[i].inst}); if(sel>i)sel++; say(''); show(); keepSong();
+  song.cuts.splice(i+1,0,{t,name:'',inst:song.cuts[i].inst,raag:song.cuts[i].raag}); if(sel>i)sel++; say(''); show(); keepSong();
 }
 function nudge(d){
   const i=current(); if(!i)return;
   song.cuts[i].t=Math.min(endAt(i)-LEAST,Math.max(startAt(i-1)+LEAST,startAt(i)+d)); show(); go(startAt(i)); keepSong();   // so the new start is heard at once
 }
 // setting up a song, in Edit
-$('esa').append(...KEYS.map(k=>new Option(k))); $('eraag').append(...Object.keys(RAAGS).map(k=>new Option(k))); $('etaal').append(...Object.keys(TAALS).map(k=>new Option(k)));
+$('esa').append(...KEYS.map(k=>new Option(k))); $('eraag').append(...Object.keys(RAAGS).map(k=>new Option(k))); $('praag').append(new Option('Same as song',''),...Object.keys(RAAGS).map(k=>new Option(k))); $('etaal').append(...Object.keys(TAALS).map(k=>new Option(k)));
 const setTo=change=>{Object.assign(song.set,change);songMode.update(song.set);useInst();fields();keepSong();};
 $('esa').onchange=()=>setTo({sa:$('esa').value}); $('eraag').onchange=()=>setTo({raag:$('eraag').value});
 $('edrone').onchange=()=>setTo({drone:!!$('edrone').value}); $('etaal').onchange=()=>setTo({taal:$('etaal').value});
@@ -1280,6 +1337,7 @@ $('einsts').append(...[...$('inst').options].map(o=>{const b=document.createElem
   if(had)for(const c of song.cuts)if(c.inst===o.value)c.inst='';
   setTo({insts});};return b;}));
 $('pinst').onchange=()=>{song.cuts[current()].inst=$('pinst').value;useInst();keepSong();};
+$('praag').onchange=()=>{song.cuts[current()].raag=$('praag').value;useInst();keepSong();};
 $('ecopy').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText(JSON.stringify({name:song.name,set:song.set}));}catch(e){ok=false;}
   $('ecopy').textContent=ok?'Copied':'Could not copy';setTimeout(()=>{$('ecopy').textContent='Copy setup';},1500);};
 $('bfile').onclick=$('sadd').onclick=$('sadd2').onclick=()=>{$('sfile').value='';$('sfile').click();};
