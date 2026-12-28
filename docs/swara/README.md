@@ -19,7 +19,7 @@ Inside it:
 ## What it does
 
 - Instruments: sitar, sarod, slide guitar, santoor, veena (plucked or struck string models); violin, sarangi, bansuri, harmonium, shehnai, saxophone, soprano sax, clarinet (sustained voices).
-- 31 raags, choice of Sa, octave shift, Sa Re Ga or C D E names (in Settings).
+- 32 raags, choice of Sa, octave shift, Sa Re Ga or C D E names (in Settings).
 - Layouts: rows a fourth apart (default), one octave per line, big swar keys, raag grid.
 - Held notes slide along a row and can move between rows without re-plucking.
 - Gamak: a quick finger shake is detected (three turns close together, of similar size, so a slip during a slide does not count) and bypasses snap and glide. It eases in and out so the pitch never jumps. Depth is a setting.
@@ -32,8 +32,8 @@ Inside it:
 - Picture guide at `/swara/guide/` (`apps/portal/public/swara/guide/`). When the top bar changes, retake its screenshots with `node docs/swara/guide-shots.mjs`.
 - Touch sensitivity (off by default), recording, full screen, remembered settings.
 - **Learn** plays a tune with the keys lighting up and a dashed ring on the next one: whole or one line, 30% to 150% speed, repeat. Four tunes, in the `tunes` script in the page. To add one, record it and use **Copy notes**, or write it in letters as Samaja Vara Gamana is; the comments there explain both.
-- **My song** (in Learn, **+ My song**): practise along with a song file from your own device. Split it into parts as it plays, repeat a part, skip back and forward, slow it down at the same pitch, and name or adjust parts in **Edit**. The file and its parts are kept in this browser only (IndexedDB `swara-songs`), never uploaded, and never in a recording. The code is `songs` in the page.
-- **Song mode**: a song in My songs has its own Sa, raag, octave, up to four instruments, tanpura and tabla, set in **Edit**. While it is open its instruments are buttons in the top bar and the settings it has made are hidden; closing it (**Close song**, where Learn was) puts everything back. A part can bring its own instrument. The tanpura starts with the song; the tabla waits to be tapped, because it cannot follow a recording. The code is `songMode` in the page.
+- **My song** (in Learn, **+ My song**): practise along with a song file from your own device. Split it into parts as it plays, repeat a part, skip back and forward, slow it down at the same pitch, and name or adjust parts in **Edit**. The file and its parts are kept in this browser only (IndexedDB `swara-songs`), never uploaded, and never in a recording. From an MP4 or MOV only the sound is kept, copied out without re-encoding (`soundOnly`). The code is `songs` in the page.
+- **Song mode**: a song in My songs has its own Sa, raag, octave, up to four instruments, tanpura and tabla, set in **Edit**. While it is open its instruments are buttons in the top bar and the settings it has made are hidden; closing it (**Close song**, where Learn was) puts everything back. A part can bring its own instrument and raag. The tanpura starts with the song; the tabla waits to be tapped, because it cannot follow a recording. The code is `songMode` in the page.
 - **Song list** (in Learn): songs whose setup ships with the app, in the `songbook` script in the page. Facts only: never notes, words or sound. **Copy setup** in Edit gives a song's setup as text. The owner confirms every entry before it is committed.
 - Share a take through the phone's own share sheet, where the browser can share files; saving the file always works.
 - **Copy notes** on a take copies what was played as text: each note's time, length, strength and path in semitones from Sa, so slides and gamak are kept. The format is described above `finger()` in the page.
