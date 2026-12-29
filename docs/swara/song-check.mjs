@@ -54,6 +54,7 @@ const shot = async (name) => { if (process.argv[2]) await page.screenshot({ path
 const found = async (q) => { await page.fill('#rfind', q); return page.locator('#rlist button').evaluateAll((l) => l.map((b) => b.dataset.r)); };
 await start(); await page.click('#songsbtn'); await page.click('#raagbtn'); await shot('raags');
 ok((await found('')).length === await page.evaluate(() => Object.keys(RAAGS).length), 'every raag is listed');
+ok(await page.evaluate(() => { const has = (r, tag) => !!document.querySelector(`#rlist [data-r="${r}"] small ${tag}`); return has('Yaman', 'i') && !has('Bilawal', 'i') && has('Bhairav', 'u') && !has('Yaman', 'u'); }), 'teevra Ma and komal notes are marked');
 ok((await found('kalyani')).join() === 'Yaman,Kalyani,Saranga Tarangini', 'a Carnatic name finds its Hindustani twin'); await shot('raagfind');
 ok((await found('Bageshree')).join() === 'Bageshri' && (await found('thodi')).includes('Todi (Carnatic)') && (await found('zzz')).length === 0, 'other spellings are found');
 await found(''); await page.click('#rtop [data-f=Carnatic]'); ok(!(await page.locator('#rlist button').evaluateAll((l) => l.map((b) => b.dataset.r))).includes('Yaman'), 'one tradition at a time'); await shot('raagcarn');

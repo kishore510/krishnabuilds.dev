@@ -1613,7 +1613,7 @@ return {open,close};
 <style>#raags{position:fixed;inset:0;z-index:8;background:var(--panel);display:flex;flex-direction:column}#raags[hidden]{display:none}
 #rtop{display:flex;gap:6px;padding:8px 12px;border-bottom:1px solid #6b4a2b;align-items:center}#rtop button{min-height:40px;padding:6px 10px}#rfind{flex:1;min-width:0;min-height:40px;background:var(--bg);color:var(--ink);border:1px solid var(--brass);border-radius:8px;padding:6px 10px;font:inherit;font-size:16px;-webkit-user-select:text;user-select:text}#rshut{min-width:44px;font-size:22px;line-height:1}
 #rlist{flex:1;overflow:auto;touch-action:pan-y;padding:4px 12px 16px}#rlist h2{font:600 17px Georgia,serif;color:var(--brass);margin:12px 0 0}#rlist h3{font-size:12px;font-weight:600;color:var(--dim);margin:10px 0 5px}
-#rlist div{display:flex;flex-wrap:wrap;gap:6px}#rlist .family{gap:0 14px}#rlist button{width:164px;text-align:left;padding:8px 10px;min-height:44px}#rlist button b{display:block;font:600 15px Georgia,serif}#rlist button small{color:var(--dim)}#rlist button.on{border-color:var(--brass);background:#5a3a18}#rlist button.on small{color:inherit}
+#rlist div{display:flex;flex-wrap:wrap;gap:6px}#rlist .family{gap:0 14px}#rlist button{width:164px;text-align:left;padding:8px 10px;min-height:44px}#rlist button b{display:block;font:600 15px Georgia,serif}#rlist button small{color:var(--dim);line-height:1.5}#rlist small>*{margin-right:6px}#rlist .twin{display:block}#rlist u{text-underline-offset:2px}#rlist i{font-style:normal;position:relative}#rlist i::before{content:'';position:absolute;left:50%;top:-4px;margin-left:-1px;width:2px;height:6px;background:var(--brass)}#rkey{color:var(--dim);font-size:12px;margin-top:8px}#rlist button.on{border-color:var(--brass);background:#5a3a18}#rlist button.on small{color:inherit}
 @media (max-width:480px){#rtop{flex-wrap:wrap}#rfind{flex-basis:70%}#rshut{order:-1;margin-left:auto}#rfind{order:-2}}</style>
 <script>
 // The Raags screen: search, one tradition or both, parent headings, and the last few used
@@ -1622,9 +1622,10 @@ let ask=null, only='', opener=null;
 let recent=[]; try{recent=JSON.parse(localStorage.getItem('swara-raags')||'[]').filter(r=>RAAGS[r]);}catch(e){}
 // spellings vary: Bageshree finds Bageshri, Thodi finds Todi
 const plain=t=>t.toLowerCase().replace(/[^a-z ]/g,'').replace(/ee/g,'i').replace(/oo/g,'u').replace(/w/g,'v').replace(/([a-z])h/g,'$1').replace(/(.)\1+/g,'$1').trim();
-const swaras=r=>RAAGS[r].length>9?'':RAAGS[r].map(n=>['S','r','R','g','G','m','M','P','d','D','n','N'][n]).join(' ');
+// notes marked as on the keys: a line under komal, a mark over teevra Ma
+const swaras=r=>RAAGS[r].length>9?[]:RAAGS[r].map(n=>{const e=document.createElement(KOMAL.includes(n)?'u':n===6?'i':'span');e.textContent=SWAR[n][0];e.setAttribute('aria-label',(KOMAL.includes(n)?'komal ':n===6?'teevra ':'')+SWAR[n]);return e;});
 function choose(r){const a=ask;close();if(r){recent=[r,...recent.filter(x=>x!==r)].slice(0,4);try{localStorage.setItem('swara-raags',JSON.stringify(recent));}catch(e){}}a.pick(r);}
-function button(r,label){const b=document.createElement('button'),n=document.createElement('b'),s=document.createElement('small'),t=twinOf(r);n.textContent=label||r;s.textContent=[swaras(r||'All 12 notes'),t&&'like '+t].filter(Boolean).join(' \u00b7 ');b.append(n,s);b.dataset.r=r;if(r===ask.now){b.className='on';b.setAttribute('aria-current','true');}b.onclick=()=>choose(r);return b;}
+function button(r,label){const b=document.createElement('button'),n=document.createElement('b'),s=document.createElement('small'),t=twinOf(r);n.textContent=label||r;s.append(...swaras(r||'All 12 notes'));b.append(n,s);if(t){const l=document.createElement('small');l.className='twin';l.textContent='like '+t;b.append(l);}b.dataset.r=r;if(r===ask.now){b.className='on';b.setAttribute('aria-current','true');}b.onclick=()=>choose(r);return b;}
 const row=items=>{const d=document.createElement('div');d.append(...items);return d;}, head=(tag,t)=>{const h=document.createElement(tag);h.textContent=t;return h;};
 function draw(){
   const q=plain($('rfind').value), out=[], fits=(r,parent)=>(!ask.of||ask.of.includes(r))&&(!q||[r,twinOf(r),ALSO[r]||'',parent].some(t=>plain(t).includes(q)));
@@ -1637,6 +1638,7 @@ function draw(){
     if(part.length){const all=document.createElement('div');all.className='family';all.append(...part);out.push(...(name?[head('h2',name)]:[]),all);}
   }
   if(!out.length)out.push(head('h3','No raag here has that name. Try fewer letters.'));
+  else{const k=document.createElement('p');k.id='rkey';k.innerHTML='<u>R</u> komal \u00b7 <i>M</i> teevra';out.unshift(k);}
   $('rlist').replaceChildren(...out); $('rlist').scrollTop=0;
 }
 // what: {now, pick(raag), none: a label for no raag, of: only these raags}
