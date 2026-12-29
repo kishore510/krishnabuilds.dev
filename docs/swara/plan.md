@@ -37,7 +37,7 @@ The owner practises with a second device playing the song. These phases put it a
 
 - [x] A song list in the app, so a setup is there on every device, and a recording can be added to it
 - [ ] Entries, one at a time: the owner names a song or sends a recording, Claude finds or measures the details, the owner confirms, then it is committed
-- [x] First two, confirmed by the owner: Maate Mantramu and Vaishnava Jana To, then Tu Hi Re
+- [x] First two, confirmed by the owner: Maate Mantramu and Vaishnava Jana To, then Tu Hi Re and five Yaman songs
 - [ ] The owner's favourite songs with film, Sa, raag, tempo and a short note, for reference. Basic facts only, no notes of the tune
 - [x] Say for each whether it was checked by ear or is a best guess
 
@@ -86,7 +86,6 @@ Several raags have the same notes today: Bageshri, Bhimpalasi and Kafi; Asavari 
 
 ## Backlog (no order yet)
 
-- [ ] Yaman songs waiting for the owner to confirm Sa: Jab Deep Jale Aana, Chandan Sa Badan, Moh Moh Ke Dhaage, Abhi Na Jao Chhod Kar. Yaman Kalyan (both Ma) may be needed as a raag
 - [ ] Improve the violin: the owner finds it needs work (its own session)
 - [ ] Work offline (service worker)
 - [ ] Pure tuning against the tanpura, and finer notes such as Darbari's low Ga
