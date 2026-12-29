@@ -26,6 +26,13 @@ The owner practises with a second device playing the song. These phases put it a
 - [x] Each song remembers its Sa, raag, octave, tanpura, tabla and up to four instruments; a part can have its own instrument and raag
 - [x] While a song is open, hide the settings it does not need and show large buttons to switch instrument
 
+### Songs, not recordings, come first
+
+- [x] **Songs** in place of Learn: a song is a setup, with or without a recording, and Learn is a switch inside it
+- [x] Built-in songs can be changed (tanpura, Taraf, instruments and so on) and put back
+- [ ] Song on one side and the instrument on the other: with one speaker the two blend and are hard to tell apart (owner's finding)
+- [ ] Listen, then play: a part plays, then the same length is left silent for the player
+
 ### Song phase 3: Song list
 
 - [x] A song list in the app, so a setup is there on every device, and a recording can be added to it
@@ -79,8 +86,8 @@ Several raags have the same notes today: Bageshri, Bhimpalasi and Kafi; Asavari 
 
 ## Backlog (no order yet)
 
+- [ ] Yaman songs waiting for the owner to confirm Sa: Jab Deep Jale Aana, Chandan Sa Badan, Moh Moh Ke Dhaage, Abhi Na Jao Chhod Kar. Yaman Kalyan (both Ma) may be needed as a raag
 - [ ] Improve the violin: the owner finds it needs work (its own session)
-- [ ] Favourites: raag, instrument, Sa and taal saved together, opened with one tap
 - [ ] Work offline (service worker)
 - [ ] Pure tuning against the tanpura, and finer notes such as Darbari's low Ga
 - [ ] Loop a take and play over it

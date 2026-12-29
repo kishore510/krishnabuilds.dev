@@ -70,7 +70,7 @@ await Promise.all([
       document.body.insertAdjacentHTML('beforeend', `<svg style="position:fixed;inset:0;width:100%;height:100%;z-index:99;pointer-events:none" fill="none" stroke="#ff5a3c" stroke-width="4">${ring(a, 'A')}${ring(b, 'B')}${ring(c, 'C')}${arrow(a.x + 21, b.x - 21, a.y)}${arrow(c.x + 21, c.x + 54, c.y)}${arrow(c.x - 21, c.x - 54, c.y)}</svg>`);
     }, [a, b, c]);
   }),
-  shot('buttons', (page) => mark(page, [['#inst'], ['#raag'], ['#sa'], ['.oct'], ['#rec'], ['#drone'], ['#tabla'], ['#tarafbtn'], ['#learn'], ['#full'], ['#help'], ['#tonebtn']])),
+  shot('buttons', (page) => mark(page, [['#inst'], ['#raag'], ['#sa'], ['.oct'], ['#rec'], ['#drone'], ['#tabla'], ['#tarafbtn'], ['#songsbtn'], ['#full'], ['#help'], ['#tonebtn']])),
   shot('tabla', async (page) => { await page.click('#drone'); await page.click('#tabla'); await mark(page, [['#taal'], ['#slower', '#faster']]); }),
   shot('rec', async (page) => { await page.click('#rec'); await page.waitForTimeout(300); await mark(page, [['#rec']]); }),
   shot('take', async (page) => {
@@ -81,17 +81,17 @@ await Promise.all([
   }),
   shot('settings', async (page) => { await page.click('#tonebtn'); await mark(page, [['#done']]); }),
   shot('learn', async (page) => {
-    await page.click('#learn');
-    const tune = await page.$$eval('#ltune option', (o) => o.find((x) => x.textContent.startsWith('Vaishnava')).value);
-    await page.selectOption('#ltune', tune); await page.click('#lplay'); await page.waitForTimeout(3000);
-    await mark(page, [['#ltune'], ['#tline'], ['#lplay'], ['#lslow', '#lfast'], ['#lloop']]);
+    await page.click('#songsbtn'); await page.locator('#slist button', { hasText: 'Vaishnava Jana To' }).click();
+    await page.click('#learn'); await page.click('#lplay'); await page.waitForTimeout(3000);
+    await mark(page, [['#sedit'], ['#learn'], ['#tline'], ['#lplay'], ['#lslow', '#lfast'], ['#lloop'], ['#songsbtn']]);
   }),
   shot('song', async (page) => {
     // 90 seconds of silence stands in for a song
     const wav = Buffer.alloc(44 + 8000 * 90, 128);
     wav.write('RIFF', 0); wav.writeUInt32LE(wav.length - 8, 4); wav.write('WAVEfmt ', 8); wav.writeUInt32LE(16, 16); wav.writeUInt16LE(1, 20); wav.writeUInt16LE(1, 22);
     wav.writeUInt32LE(8000, 24); wav.writeUInt32LE(8000, 28); wav.writeUInt16LE(1, 32); wav.writeUInt16LE(8, 34); wav.write('data', 36); wav.writeUInt32LE(8000 * 90, 40);
-    await page.click('#learn'); await page.setInputFiles('#sfile', { name: 'My favourite song.wav', mimeType: 'audio/wav', buffer: wav });
+    await page.click('#songsbtn'); await page.click('#snew'); await page.fill('#newname', 'My favourite song'); await page.press('#newname', 'Enter'); await page.click('#sshut');
+    await page.setInputFiles('#sfile', { name: 'My favourite song.wav', mimeType: 'audio/wav', buffer: wav });
     await page.waitForSelector('#strip:not([hidden])'); await page.waitForTimeout(500);
     const box = await page.locator('#strip').boundingBox();
     for (const [at, name] of [[0.2, 'Intro'], [0.45, 'Pallavi'], [0.75, 'Charanam']]) {
@@ -99,7 +99,7 @@ await Promise.all([
       await page.click('#sedit'); await page.selectOption('#spart', { index: [0.2, 0.45, 0.75].indexOf(at) + 1 }); await page.fill('#pname', name); await page.click('#sshut'); await page.selectOption('#spart', '-1');
     }
     await page.selectOption('#spart', '1');
-    await mark(page, [['#spart'], ['#sprev', '#snext'], ['#sloop'], ['#sslow', '#sfast'], ['#scut'], ['#sedit'], ['#strip'], ['#sinsts button:first-child', '#sinsts button:nth-child(3)'], ['#learn']]);
+    await mark(page, [['#spart'], ['#sprev', '#snext'], ['#sloop'], ['#sslow', '#sfast'], ['#scut'], ['#sedit'], ['#strip'], ['#sinsts button:first-child', '#sinsts button:nth-child(3)'], ['#songsbtn']]);
   }),
   shot('taraf', async (page, context) => {
     await page.selectOption('#inst', 'slide'); await page.click('#tarafbtn');
