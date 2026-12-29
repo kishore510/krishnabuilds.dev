@@ -87,13 +87,20 @@ const TWINS = new Function(`return [${cut('const TWINS=[', '];')}]`)();
 const sorted = placed.length === Object.keys(RAAGS).length && Object.keys(RAAGS).every((r) => placed.includes(r)) && TWINS.every(([a, b]) => String(RAAGS[a]) === String(RAAGS[b]) && RAAGS[a]);
 failed ||= !sorted; console.log(`${sorted ? 'ok  ' : 'FAIL'} every raag is in the list once, and twins share their notes`);
 const TUNES = new Function(`${cut('<script id="tunes">', '</script>')}; return TUNES`)();
-for (const { name, raag, lines, notes } of TUNES) {
-  const pitches = notes.flatMap(([, , n]) => (Array.isArray(n) ? n.map((p) => p[1]) : [n]));
+for (const { name, raag, lines, notes, practice } of TUNES) {
+  const pitches = notes.flatMap(([, , n]) => (Array.isArray(n) ? n.filter((p) => !p[2]).map((p) => p[1]) : [n]));
   const ok =
     lines.reduce((sum, [, count]) => sum + count, 0) === notes.length &&
     notes.every(([at, len], i) => len > 0 && (i === 0 || at > notes[i - 1][0])) &&
     pitches.every((n) => n >= 0 && n <= 32 && RAAGS[raag]?.includes(n % 12));
   failed ||= !ok;
   console.log(`${ok ? 'ok  ' : 'FAIL'} tune: ${name}`);
+  if (practice) {
+    // the aaroh only rises to upper Sa, the avroh reaches Sa without rising, and every step is on the beat
+    const up = pitches.slice(0, lines[0][1]), down = pitches.slice(lines[0][1], lines[0][1] + lines[1][1]), sa = down.indexOf(12);
+    const good = up.at(-1) === 24 && up.every((n, i) => !i || n > up[i - 1]) && down[0] === 24 && sa > 0 && down.slice(0, sa + 1).every((n, i) => !i || n < down[i - 1]) && notes.every(([at]) => at % 750 === 0)
+      && notes.every(([, len, n]) => n.every((p, i) => p[0] < len && (!i || p[0] >= n[i - 1][0])));
+    failed ||= !good; console.log(`${good ? 'ok  ' : 'FAIL'} ${name}: up, down and timing`);
+  }
 }
 process.exit(failed ? 1 : 0);

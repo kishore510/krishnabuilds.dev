@@ -180,6 +180,12 @@ await page.click('#songsbtn'); await page.click('#songsbtn'); await pick('Maate 
 await page.waitForFunction(() => !document.getElementById('songlist').hidden && !document.getElementById('slist').textContent.includes('Maate <b>'));
 const left = await page.evaluate(() => new Promise((r) => { const q = indexedDB.open('swara-songs', 1); q.onsuccess = () => { const c = q.result.transaction('audio').objectStore('audio').count(); c.onsuccess = () => r(c.result); }; }));
 ok(left === 0, 'deleting a song deletes its file from the browser');
+// raag practice: at the player's own Sa, with Learn already on
+await page.evaluate(() => { const q = document.getElementById('sa'); q.value = 5; q.dispatchEvent(new Event('change', { bubbles: true })); });
+if (await page.isVisible('#songlist')) await page.click('#sdone'); await page.click('#songsbtn'); await pick('Yaman practice'); now = await state(); await shot('practice');
+ok(now.sa === 'F' && now.raag === 'Yaman' && now.drone === 'true' && await page.isVisible('#tunebits') && await page.locator('#tline option').count() === 4, 'raag practice opens at the player\'s Sa, ready to learn');
+await page.selectOption('#tline', '2'); ok((await page.locator('#swars span').allTextContents()).join(' ') === '.Ni Re Ga Re Sa Pa~Ma Ga Re~Sa', 'its slides are named by their notes');
+await page.click('#songsbtn'); await page.evaluate(() => { const q = document.getElementById('sa'); q.value = 1; q.dispatchEvent(new Event('change', { bubbles: true })); });
 // songs saved before a song could be without a recording
 await page.evaluate((b) => new Promise((r) => { const q = indexedDB.open('swara-songs', 1); q.onsuccess = () => { const t = q.result.transaction(['songs', 'audio'], 'readwrite');
   t.objectStore('songs').put({ id: 1798465467236, name: 'Older song', dur: 20, cuts: [{ t: 0, name: 'One' }, { t: 9, name: 'Two' }], speed: 0.7, vol: 0.4 }); t.objectStore('audio').put(new Blob([Uint8Array.from(atob(b), (c) => c.charCodeAt(0))], { type: 'audio/wav' }), 1798465467236); t.oncomplete = r; }; }), wav.toString('base64'));
