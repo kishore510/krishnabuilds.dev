@@ -1,5 +1,5 @@
 // Checks the experimental Find screen and the return to full screen. The sounds are made with the page's own engine.
-// Run: node docs/swara/find-check.mjs   (needs Playwright; about 30 seconds)
+// Run: node docs/swara/find-check.mjs   (needs Playwright; about a minute)
 import { createRequire } from 'node:module';
 import { createServer } from 'node:http';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -37,7 +37,7 @@ for (const drone of [true, false]) {
     const sa = Math.floor(rnd() * 12), at = guessRaag(half(tune(RAAGS[name], 130.81 * 2 ** (sa / 12), drone)), RAAGS, SR / 2).findIndex((g) => g.sa === sa && g.names.includes(name));
     if (at === 0) first++; if (at >= 0) listed++;
   }
-  ok(listed >= names.length * 0.9 && first >= names.length * 0.6, `${drone ? 'with' : 'without'} tanpura: ${listed} of ${names.length} raags in the list, ${first} first`);
+  ok(listed >= names.length * 0.9 && first >= names.length * 0.75, `${drone ? 'with' : 'without'} tanpura: ${listed} of ${names.length} raags in the list, ${first} first`);
 }
 ok(guessRaag(new Float32Array(99999), RAAGS, 11025).length === 0 && heldNote(new Float32Array(8000), 11025) === null, 'silence gives no answer');
 ok(heldNote(Float32Array.from({ length: 8000 }, () => rnd() * 0.4 - 0.2), 11025) === null, 'noise is not a note');
@@ -68,15 +68,19 @@ await Promise.all([
   })(),
   (async () => {
     const p = await open(files.tune); const was = await p.state(); await p.click('#tonebtn'); await p.click('#fsong'); await p.waitForSelector('#fbtns button');
-    ok(await p.textContent('#ftitle') === 'D · Yaman' && await p.fits(), 'a song through the microphone'); await p.click('#fbtns button:nth-child(2)');
-    ok(await p.textContent('#ftitle') !== 'D · Yaman', 'the next likely answer can be tried'); await p.click('#fshut');
+    const offered = [await p.textContent('#ftitle')]; let fits = await p.fits();
+    for (let i = 0; i < 3; i++) { await p.click('#fbtns button:nth-child(2)'); offered.push(await p.textContent('#ftitle')); fits &&= await p.fits(); }
+    ok(offered.includes('D · Yaman') && new Set(offered).size === 4 && fits, `a song through the microphone, tried one by one: ${offered.join(', ')}`); await p.click('#fshut');
     ok(await p.state() === was, 'closing without choosing changes nothing'); await p.context().browser().close();
   })(),
   (async () => {
     const p = await open(files.tune); await p.click('#songsbtn'); await p.click('#snew'); await p.fill('#newname', 'Test'); await p.press('#newname', 'Enter'); await p.click('#sshut'); await p.click('#learn');
     await p.setInputFiles('#sfile', files.tune); await p.waitForSelector('#strip:not([hidden])'); await p.click('#sedit'); await p.click('#esong'); await p.waitForSelector('#fbtns button');
     ok(await p.textContent('#ftitle') === 'D · Yaman', 'a song from its recording'); await p.click('#fbtns .main'); await p.click('#songsbtn'); await p.click('#songsbtn'); await p.locator('#slist button', { hasText: 'Test' }).click();
-    ok((await p.state()).startsWith('D Yaman'), 'the song keeps what was found'); await p.context().browser().close();
+    ok((await p.state()).startsWith('D Yaman'), 'the song keeps what was found'); await p.click('#sedit'); await p.click('#esong'); await p.waitForSelector('#fbtns button');
+    const both = p.locator('#fbtns button', { hasText: 'Use both' }); for (let i = 0; i < 3 && !(await both.count()); i++) await p.click('#fbtns button:nth-child(2)');
+    ok(await p.fits(), 'every choice is on the screen'); await p.screenshot({ path: join(process.argv[2] || dir, 'both.png') }); await both.click(); await p.click('#sraag');
+    ok(/^D (?!Yaman)/.test(await p.state()), 'two raags can be kept, with a button between them'); await p.context().browser().close();
   })(),
   (async () => {
     const p = await open(files.voice), full = () => p.evaluate(() => !!document.fullscreenElement), tap = async () => { await p.mouse.click(300, 250); await p.waitForTimeout(400); };

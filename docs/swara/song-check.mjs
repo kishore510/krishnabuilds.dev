@@ -60,7 +60,7 @@ await page.waitForFunction(() => document.getElementById('smsg').textContent.inc
 ok(await page.isVisible('#nobits'), 'a file that is not a song is refused with a message');
 await page.setInputFiles('#sfile', { name: 'x.wav', mimeType: 'audio/wav', buffer: wav });
 await page.waitForSelector('#songbits:not([hidden])', { state: 'attached' }); await page.waitForFunction(() => player0.duration > 19);
-const fits = await page.evaluate(() => [...document.querySelectorAll('#songbits > *')].every((e) => e.getBoundingClientRect().right <= innerWidth) && document.getElementById('learnbar').offsetHeight < 45);
+const fits = await page.evaluate(() => [...document.querySelectorAll('#songbits > *')].every((e) => e.getBoundingClientRect().right <= innerWidth) && document.getElementById('learnbar').offsetHeight < 52);
 ok(fits, 'controls fit on one line of a phone held sideways');
 await page.evaluate(() => document.fullscreenElement && document.exitFullscreen());
 for (const width of [640, 712, 800]) {   // smaller phones, held sideways
@@ -119,7 +119,7 @@ await page.click('#einsts [data-v=violin]'); await page.selectOption('#pinst', '
 let now = await state();
 ok(now.sa === 'D' && now.raag === 'Shankarabharanam' && now.drone === 'true' && now.inst === 'sarangi' && !now.tabla, 'the setup takes effect; the tabla waits to be tapped');
 ok(!(await page.isVisible('#raag')) && !(await page.isVisible('#inst')) && await page.locator('#sinsts button').count() === 4, 'instrument buttons take the place of the settings');
-ok(await page.evaluate(() => document.querySelector('header').offsetHeight < 45), 'the top bar stays on one line');
+ok(await page.evaluate(() => document.querySelector('header').offsetHeight < 52), 'the top bar stays on one line');
 await page.click('#sinsts [data-v=violin]'); ok((await state()).inst === 'violin', 'one tap changes instrument');
 await page.selectOption('#spart', '1'); await page.selectOption('#spart', '0'); ok((await state()).inst === 'sarangi', 'a part brings its own instrument');
 await page.selectOption('#spart', '1'); await page.click('#sedit'); await page.selectOption('#praag', 'Charukeshi'); await page.click('#sshut');

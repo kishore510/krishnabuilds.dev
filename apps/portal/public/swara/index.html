@@ -49,8 +49,8 @@ button[aria-pressed=true]{background:var(--brass);color:#241508}
 <button id="songsbtn" aria-pressed="false">Songs</button>
 <button id="learn" aria-pressed="false" hidden>Learn</button>
 <button id="sedit" aria-pressed="false" hidden>Edit</button>
-<button id="full">Full screen</button>
-<button id="help" aria-label="Help: how to play">? Help</button>
+<button id="full" aria-label="Full screen" title="Full screen">&#x26F6;&#xFE0E;</button>
+<button id="help" aria-label="Help: how to play">?</button>
 <button id="tonebtn" aria-pressed="false">Settings</button>
 </header>
 <style>
@@ -949,7 +949,7 @@ addEventListener('pointerdown',e=>{if(!$('take').hidden&&!e.target.closest('#tak
 $('raag').onchange=$('sa').onchange=tune;
 $('rows').onchange=$('cols').onchange=()=>draw();
 $('layout').onchange=()=>{fit();draw();};
-const shift=n=>{oct=Math.min(2,Math.max(-1,oct+n));$('octv').value='Oct '+(oct>0?'+':'')+oct;setup();draw();};
+const shift=n=>{oct=Math.min(2,Math.max(-1,oct+n));$('octv').innerHTML='<i>Oct </i>'+(oct>0?'+':'')+oct;setup();draw();};
 $('down').onclick=()=>shift(-1); $('up').onclick=()=>shift(1);
 $('names').onchange=()=>{try{localStorage.setItem('swara-abc',$('names').value==='abc'?1:'')}catch(e){}draw();};
 try{if(localStorage.getItem('swara-abc'))$('names').value='abc';}catch(e){}
@@ -984,7 +984,7 @@ $('full').onclick=async()=>{
   backToFull=false; awayUntil=0; const on=!!document.fullscreenElement, filled=innerHeight>=screen.height*0.9;
   if(on){await leaveFull(); if(filled)return;}
   if(!await goFull())$('full').textContent='Tap again';
-  else $('full').textContent='Full screen';
+  else $('full').textContent='\u26F6\uFE0E';
 };
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden){if(thumb!==null)lift();for(const id of touches.keys())finger({t:'off',id});touches.clear();draw();if(document.fullscreenElement)backToFull=true;leaveFull();}
@@ -1087,7 +1087,8 @@ const TUNES=(()=>{
 #learnbar #tline,#songbits #spart{flex:0 1 auto;min-width:44px}#songbits button,#songbits output{flex:none}
 @media (max-width:999px){#sinsts span{display:none}}   /* the song's name matters more here; Sa and raag are in Edit */
 @media (max-width:870px){:fullscreen .songmode #full{display:none}}
-@media (max-width:870px){#learnbar{gap:3px}#learnbar select,#learnbar button{padding:3px 5px}#songbits #sspeed{min-width:2.7em}.songmode header{gap:3px}.songmode header button{padding:5px 4px}.songmode .oct{gap:1px}.songmode .oct output{min-width:3em}#sinsts span{display:none}}
+header{font-size:13px}header select,header button{min-height:38px}#help{min-width:32px}#full{min-width:30px;font-size:16px}.oct output i{font-style:normal}@media (max-width:870px){.songmode header{font-size:12.5px}.songmode .oct output i{display:none}.songmode .oct output{min-width:1.8em}#sinsts #sraag{max-width:70px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+@media (max-width:870px){#learnbar{gap:3px}#learnbar select,#learnbar button{padding:3px 5px}#songbits #sspeed{min-width:2.7em}.songmode header{gap:3px}.songmode header button{padding:5px 4px}.songmode .oct{gap:1px}#sinsts span{display:none}}
 @media (max-width:600px){#songbits #spart{flex:1}}
 #strip{position:relative;height:32px;margin:0 6px 4px;border-radius:6px;overflow:hidden;background:var(--panel);touch-action:none;cursor:pointer}#strip[hidden]{display:none}
 #blocks div{position:absolute;top:0;bottom:0;padding:0 5px;font-size:11px;line-height:32px;white-space:nowrap;overflow:hidden;color:var(--ink);background:#3a2417;border-left:2px solid var(--brass)}#blocks div:nth-child(even){background:#4a2f1c}#blocks div:first-child{border-left:0}#blocks div.on{background:#7d5a22}
@@ -1152,7 +1153,7 @@ function play(v){if(!title(v))return;$('inst').value=v;for(const b of $('sinsts'
 // a raag for part of the song: the keys and the ringing strings follow it
 function raag(v){
   if(!has('raag',v))return; if($('raag').value!==v){$('raag').value=v;tune();}
-  $('sraag').textContent=set.raags?.length>1?`${v} \u21c4`:`${set.sa} \u00b7 ${v}`;
+  $('sraag').textContent=set.raags?.length>1?`\u21c4 ${v}`:`${set.sa} \u00b7 ${v}`;
 }
 // the button that closes a song carries its name, so it is always clear which one is open
 function name(t){$('songsbtn').textContent='\u2715 '+t;$('songsbtn').setAttribute('aria-label','Close song: '+t);$('ename').textContent=t;}
@@ -1445,7 +1446,7 @@ $('help').addEventListener('click',()=>{if(singing)pause();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&singing)pause();});
 store('readonly',a=>a.getAll()).then(all=>{list=[...all,...list];if(!$('songlist').hidden)listing();}).catch(()=>{});
 // for the Find screen: the recording (or the part being learned), and what it found
-const recorded=()=>!!song?.dur, use=change=>{if(song.set.raags&&change.raag&&!song.set.raags.includes(change.raag))delete song.set.raags;setTo(change);};
+const recorded=()=>!!song?.dur, use=change=>{if(!change.raags&&song.set.raags&&change.raag&&!song.set.raags.includes(change.raag))delete song.set.raags;setTo(change);};
 const sound=async()=>{if(!recorded())return null;const [from,to]=view==='rec'?range():[0,song.dur], vol=song.vol, blob=files.get(song.id)||await store('readonly',(s,a)=>a.get(song.id));return blob?{blob,from,to,vol}:null;};
 return {open,close,recorded,use,sound,hush:()=>{if(singing)pause();editing(false);}};
 })();
@@ -1593,9 +1594,9 @@ function guessRaag(x,raags,rate,count=4){
   for(let sa=0;sa<12;sa++){
     const all=heard.all.map((_,i)=>heard.all[(i+sa)%12]), bass=heard.bass.map((_,i)=>heard.bass[(i+sa)%12]);
     for(const {notes,names} of sets.values()){
-      const want=all.map((_,i)=>!notes.includes(i)?0:i===0?1:i===7?0.8:i===5&&!notes.includes(7)?0.8:0.5);
+      const want=all.map((_,i)=>!notes.includes(i)?0:i===0?1.3:i===7?0.8:i===5&&!notes.includes(7)?0.8:0.5);
       const outside=all.reduce((t,v,i)=>t+(notes.includes(i)?0:v),0)/all.reduce((t,v)=>t+v,0);
-      out.push({sa,names,score:alike(all,want)-0.6*outside+0.25*bass[0]+0.08*bass[7]*(notes.includes(7)?1:0)});
+      out.push({sa,names,score:alike(all,want)-0.6*outside+0.1*bass[0]+0.08*bass[7]*(notes.includes(7)?1:0)});
     }
   }
   return out.sort((a,b)=>b.score-a.score).slice(0,count);
@@ -1643,9 +1644,9 @@ function scaleUp(raag){
 function putBack(){if(!was)return;$('sa').value=was.sa;$('raag').value=was.raag;$('drone').setAttribute('aria-pressed',was.drone);tune();awake();}
 function halt(){run++;stopMic?.();stopMic=null;quiet();}
 function close(){halt();putBack();was=null;if(player){URL.revokeObjectURL(player.src);player=null;}panel.hidden=true;}
-function keep(sa,raag){
+function keep(sa,raag,raags){
   halt(); putBack(); was=null; close();
-  if(songMode.on())songs.use({sa:KEYS[sa],...(raag?{raag}:{})});
+  if(songMode.on())songs.use({sa:KEYS[sa],...(raag?{raag}:{}),...(raags?{raags}:{})});
   else{$('sa').value=sa;if(raag)$('raag').value=raag;for(const id of raag?['sa','raag']:['sa'])$(id).dispatchEvent(new Event('change',{bubbles:true}));}
 }
 // the microphone as plain samples, about 11,000 a second; nothing is kept or sent
@@ -1706,7 +1707,7 @@ async function song(mine,what){
     rate=d.sampleRate; from=Math.floor(recorded.from*rate); to=Math.min(d.length,Math.ceil(recorded.to*rate)); const a=d.getChannelData(0), b=d.numberOfChannels>1?d.getChannelData(1):null;
     x=a.slice(from,to); if(b)for(let i=0;i<x.length;i++)x[i]=(x[i]+b[from+i])/2;
   }else{
-    recorded=null; say('\u2026','Play the song nearby','Hold the phone near it. Singing works too. This takes 15 to 30 seconds.');
+    recorded=null; say('\u2026','Play the song nearby','Hold the phone near it. Singing works too. This takes about 25 seconds.');
     mic=await listen(34); if(mine!==run)return; rate=mic.rate;
   }
   let last='', same=0, best=[], step=0;
@@ -1717,7 +1718,7 @@ async function song(mine,what){
     }else{step++;await wait(250);if(mine!==run)return;const part=x.subarray(0,Math.floor(x.length*step/4));best=guessRaag(part,RAAGS,rate);ring(noteStrengths(part,rate)?.all);bar(step/4);}
     const top=best[0]; if(top){$('fbig').textContent=KEYS[top.sa]; $('ftitle').textContent=`It sounds like ${KEYS[top.sa]}, ${top.names[0]}`; $('ftext').textContent=mic?'Still checking. Keep the song playing.':'Still checking.';}
     const key=top?top.sa+top.names[0]:''; same=key&&key===last?same+1:0; last=key;
-    if(mic?(same>=2&&mic.n/rate>14)||mic.n/rate>=30:step>=4)break;
+    if(mic?(same>=2&&mic.n/rate>=22)||mic.n/rate>=30:step>=4)break;
   }
   stopMic?.(); stopMic=null;
   if(!best.length){say('','I could not hear a tune','Try it louder or closer, or a part with singing.',['Try again',()=>begin(what),1]);return;}
@@ -1726,9 +1727,11 @@ async function song(mine,what){
 function attempt(i){
   quiet(); at=i; const {sa,names}=tries[i], raag=names[0], more=i+1<tries.length; ring(null,sa,RAAGS[raag]); sound(sa,raag); awake();
   if(recorded){player??=new Audio(URL.createObjectURL(recorded.blob)); player.volume=recorded.vol; player.currentTime=recorded.from; player.play().catch(()=>{});} else scaleUp(raag);
+  // a song can move between two raags: offer this one together with the likeliest other from the same Sa
+  const best=songMode.on()&&tries.slice(0,i).find(t=>t.sa===sa)?.names[0];
   const others=names.length>1?` ${names.slice(1).join(' and ')} ${names.length>2?'have':'has'} the same notes.`:'';
   say(KEYS[sa],`${KEYS[sa]} \u00b7 ${raag}`,`${i+1} of ${tries.length}. ${recorded?'The recording is playing with the tanpura.':'The tanpura and the raag are playing.'} Does it sound settled?${others}`,
-    ['Yes, use this',()=>keep(sa,raag),1],[more?'No, try the next':'Back to the first',()=>attempt(more?i+1:0)],...names.slice(1).map(n=>[`Use ${n}`,()=>keep(sa,n)]),['Listen again',()=>begin(mode)]);
+    ['Yes, use this',()=>keep(sa,raag),1],best&&[`Use both: ${best} and ${raag}`,()=>keep(sa,best,[best,raag])],[more?'No, try the next':'Back to the first',()=>attempt(more?i+1:0)],...names.slice(1).map(n=>[`Use ${n}`,()=>keep(sa,n)]),['Listen again',()=>begin(mode)]);
 }
 async function open(what){
   await start(); if(!$('tour').hidden)return;
