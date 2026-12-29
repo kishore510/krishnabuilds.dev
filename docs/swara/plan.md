@@ -33,6 +33,12 @@ The owner practises with a second device playing the song. These phases put it a
 - [ ] Song on one side and the instrument on the other: with one speaker the two blend and are hard to tell apart (owner's finding)
 - [ ] Listen, then play: a part plays, then the same length is left silent for the player
 
+### Find Sa and raag (experimental)
+
+- [x] Find my Sa from two held notes
+- [x] Suggest a song's Sa and raag, then try each out loud
+- [ ] Try it on the owner's real recordings with known answers; so far it has met one real clip and generated tunes
+
 ### Song phase 3: Song list
 
 - [x] A song list in the app, so a setup is there on every device, and a recording can be added to it
