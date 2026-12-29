@@ -45,9 +45,23 @@ const start = async () => {
   await page.goto(`http://localhost:${server.address().port}/swara/`);
   await page.click('#start'); await page.waitForSelector('#start', { state: 'detached' }); await page.click('#songsbtn');
 };
+const raag = async (id, name) => { await page.click(`#${id}btn`); await page.fill('#rfind', name); await page.locator('#rlist button', { has: page.locator('b', { hasText: name }) }).first().click(); };
 const pick = (name) => page.locator('#slist button', { has: page.locator('b', { hasText: name }) }).click();
 const learn = async () => { await page.click('#learn'); await page.waitForFunction(() => player0.duration > 19); await wait(300); };
 const shot = async (name) => { if (process.argv[2]) await page.screenshot({ path: `${process.argv[2]}/${name}.png` }); };
+
+// the Raags screen
+const found = async (q) => { await page.fill('#rfind', q); return page.locator('#rlist button').evaluateAll((l) => l.map((b) => b.dataset.r)); };
+await start(); await page.click('#songsbtn'); await page.click('#raagbtn'); await shot('raags');
+ok((await found('')).length === await page.evaluate(() => Object.keys(RAAGS).length), 'every raag is listed');
+ok(await page.evaluate(() => { const has = (r, tag) => !!document.querySelector(`#rlist [data-r="${r}"] small ${tag}`); return has('Yaman', 'i') && !has('Bilawal', 'i') && has('Bhairav', 'u') && !has('Yaman', 'u'); }), 'teevra Ma and komal notes are marked');
+ok((await found('kalyani')).join() === 'Yaman,Kalyani,Saranga Tarangini', 'a Carnatic name finds its Hindustani twin'); await shot('raagfind');
+ok((await found('Bageshree')).join() === 'Bageshri' && (await found('thodi')).includes('Todi (Carnatic)') && (await found('zzz')).length === 0, 'other spellings are found');
+await found(''); await page.click('#rtop [data-f=Carnatic]'); ok(!(await page.locator('#rlist button').evaluateAll((l) => l.map((b) => b.dataset.r))).includes('Yaman'), 'one tradition at a time'); await shot('raagcarn');
+await page.locator('#rlist [data-r=Mohanam]').click(); ok(await page.evaluate(() => raag.value) === 'Mohanam' && (await page.textContent('#raagbtn')).startsWith('Mohanam') && !(await page.isVisible('#raags')), 'choosing one uses it');
+await page.evaluate(() => document.fullscreenElement && document.exitFullscreen()); await wait(300); await page.setViewportSize({ width: 712, height: 343 });
+await page.evaluate(() => { raag.value = 'Simhendramadhyamam'; }); ok(await page.evaluate(() => document.querySelector('header').offsetHeight < 52), 'a long raag name keeps the top bar on one line'); await page.evaluate(() => { raag.value = 'Mohanam'; }); await page.setViewportSize({ width: 892, height: 412 });
+await page.click('#raagbtn'); ok(await page.locator('#rlist button').first().getAttribute('data-r') === 'Mohanam', 'and it comes first next time'); await page.locator('#rlist [data-r=Yaman]').first().click();
 
 // a song is a setup first: it needs only a name, and a recording can come later
 await start(); await page.click('#snew'); await page.fill('#newname', 'Maate <b>x</b>'); await page.press('#newname', 'Enter');
@@ -114,15 +128,15 @@ ok(heard.playing && heard.top < 0.001, 'the song is not in the recording');
 // song mode: each song has its own setup, and the player's own comes back afterwards
 const state = () => page.evaluate(() => ({ sa: KEYS[+sa.value], raag: raag.value, inst: inst.value, oct, drone: drone.getAttribute('aria-pressed'), tabla: tablaOn, taal: taal.value, bpm }));
 await page.selectOption('#spart', '0'); await page.click('#sedit');
-await page.selectOption('#esa', 'D'); await page.selectOption('#eraag', 'Shankarabharanam'); await page.selectOption('#edrone', '1'); await page.selectOption('#etaal', 'Keherwa (8)');
+await page.selectOption('#esa', 'D'); await raag('eraag', 'Shankarabharanam'); await page.selectOption('#edrone', '1'); await page.selectOption('#etaal', 'Keherwa (8)');
 await page.click('#einsts [data-v=violin]'); await page.selectOption('#pinst', 'sarangi'); await shot('setup'); await page.click('#sshut');
 let now = await state();
 ok(now.sa === 'D' && now.raag === 'Shankarabharanam' && now.drone === 'true' && now.inst === 'sarangi' && !now.tabla, 'the setup takes effect; the tabla waits to be tapped');
-ok(!(await page.isVisible('#raag')) && !(await page.isVisible('#inst')) && await page.locator('#sinsts button').count() === 4, 'instrument buttons take the place of the settings');
+ok(!(await page.isVisible('#raagbtn')) && !(await page.isVisible('#inst')) && await page.locator('#sinsts button').count() === 4, 'instrument buttons take the place of the settings');
 ok(await page.evaluate(() => document.querySelector('header').offsetHeight < 52), 'the top bar stays on one line');
 await page.click('#sinsts [data-v=violin]'); ok((await state()).inst === 'violin', 'one tap changes instrument');
 await page.selectOption('#spart', '1'); await page.selectOption('#spart', '0'); ok((await state()).inst === 'sarangi', 'a part brings its own instrument');
-await page.selectOption('#spart', '1'); await page.click('#sedit'); await page.selectOption('#praag', 'Charukeshi'); await page.click('#sshut');
+await page.selectOption('#spart', '1'); await page.click('#sedit'); await raag('praag', 'Charukeshi'); await page.click('#sshut');
 ok((await state()).raag === 'Charukeshi', 'a part can have its own raag');
 await page.selectOption('#spart', '0'); ok((await state()).raag === 'Shankarabharanam', 'and the next part goes back to the song\'s');
 await page.click('#tabla'); await page.click('#faster'); await page.click('#up'); await page.click('#tarafbtn'); await shot('songmode'); now = await state();
@@ -134,7 +148,7 @@ ok(await page.textContent('#songsbtn') === 'Songs' && !(await page.isVisible('#l
 await page.evaluate(() => { names.value = 'abc'; names.dispatchEvent(new Event('change', { bubbles: true })); });
 ok(await page.evaluate(() => noteName(0)) === 'C#', 'Western note names, from Settings');
 await page.evaluate(() => { names.value = 'sargam'; names.dispatchEvent(new Event('change', { bubbles: true })); });
-ok(back.sa === 'C#' && back.raag === 'Yaman' && back.inst === 'sitar' && back.oct === 1 && back.drone === 'false' && !back.tabla && back.bpm === 120 && back.taal === 'Teental (16)' && await page.isVisible('#raag') && !(await page.isVisible('#pad')) && !(await page.evaluate(() => localStorage.getItem('swara-taraf'))), 'closing puts everything back: ' + JSON.stringify(back));
+ok(back.sa === 'C#' && back.raag === 'Yaman' && back.inst === 'sitar' && back.oct === 1 && back.drone === 'false' && !back.tabla && back.bpm === 120 && back.taal === 'Teental (16)' && await page.isVisible('#raagbtn') && !(await page.isVisible('#pad')) && !(await page.evaluate(() => localStorage.getItem('swara-taraf'))), 'closing puts everything back: ' + JSON.stringify(back));
 await page.click('#songsbtn'); await shot('list');
 ok(await page.locator('#slist b').first().textContent() === 'Maate <b>x</b>', 'the song is listed under its own name, as plain text');
 await pick('Maate <b>'); const again = await state();

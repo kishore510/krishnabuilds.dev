@@ -82,6 +82,10 @@ for (const inst of names) {
 // Learn tunes: line lengths add up, notes run in order, sit in the raag and fit the default keyboard
 const cut = (from, to) => html.split(from)[1].split(to)[0];
 const RAAGS = new Function(`return {${cut('const RAAGS={', '};')}}`)();
+const lists = new Function(`return {${cut('const FAMILIES={', '};')}}`)(), placed = Object.values(lists).flatMap((f) => Object.values(f).flat());
+const TWINS = new Function(`return [${cut('const TWINS=[', '];')}]`)();
+const sorted = placed.length === Object.keys(RAAGS).length && Object.keys(RAAGS).every((r) => placed.includes(r)) && TWINS.every(([a, b]) => String(RAAGS[a]) === String(RAAGS[b]) && RAAGS[a]);
+failed ||= !sorted; console.log(`${sorted ? 'ok  ' : 'FAIL'} every raag is in the list once, and twins share their notes`);
 const TUNES = new Function(`${cut('<script id="tunes">', '</script>')}; return TUNES`)();
 for (const { name, raag, lines, notes } of TUNES) {
   const pitches = notes.flatMap(([, , n]) => (Array.isArray(n) ? n.map((p) => p[1]) : [n]));

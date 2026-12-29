@@ -33,6 +33,11 @@ The owner practises with a second device playing the song. These phases put it a
 - [ ] Song on one side and the instrument on the other: with one speaker the two blend and are hard to tell apart (owner's finding)
 - [ ] Listen, then play: a part plays, then the same length is left silent for the player
 
+### Raags screen
+
+- [x] Raags under their parent, Hindustani by thaat and Carnatic by melakarta, with search and recent ones; 13 common Carnatic raags added
+- [ ] More raags as the owner asks for them
+
 ### Find Sa and raag (experimental)
 
 - [x] Find my Sa from two held notes

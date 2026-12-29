@@ -70,7 +70,7 @@ await Promise.all([
       document.body.insertAdjacentHTML('beforeend', `<svg style="position:fixed;inset:0;width:100%;height:100%;z-index:99;pointer-events:none" fill="none" stroke="#ff5a3c" stroke-width="4">${ring(a, 'A')}${ring(b, 'B')}${ring(c, 'C')}${arrow(a.x + 21, b.x - 21, a.y)}${arrow(c.x + 21, c.x + 54, c.y)}${arrow(c.x - 21, c.x - 54, c.y)}</svg>`);
     }, [a, b, c]);
   }),
-  shot('buttons', (page) => mark(page, [['#inst'], ['#raag'], ['#sa'], ['.oct'], ['#rec'], ['#drone'], ['#tabla'], ['#tarafbtn'], ['#songsbtn'], ['#full'], ['#help'], ['#tonebtn']])),
+  shot('buttons', (page) => mark(page, [['#inst'], ['#raagbtn'], ['#sa'], ['.oct'], ['#rec'], ['#drone'], ['#tabla'], ['#tarafbtn'], ['#songsbtn'], ['#full'], ['#help'], ['#tonebtn']])),
   shot('tabla', async (page) => { await page.click('#drone'); await page.click('#tabla'); await mark(page, [['#taal'], ['#slower', '#faster']]); }),
   shot('rec', async (page) => { await page.click('#rec'); await page.waitForTimeout(300); await mark(page, [['#rec']]); }),
   shot('take', async (page) => {

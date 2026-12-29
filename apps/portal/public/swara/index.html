@@ -30,7 +30,7 @@ body{background:var(--bg);color:var(--ink);font:14px system-ui,sans-serif;displa
 <body>
 <style>
 header{display:flex;flex-wrap:wrap;gap:4px;padding:4px 6px;align-items:center;font-size:12px}
-header select,header button{padding:4px 6px}#raag{max-width:112px}#songsbtn,#learn{border-color:var(--brass)}#songsbtn{max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}@media (max-width:870px){#songsbtn{max-width:108px}}@media (min-width:1000px){#songsbtn{max-width:240px}}@media (max-width:980px){header{gap:3px;padding:4px}header select,header button{padding:4px}}@media (max-width:870px){#raag{max-width:94px}#inst{max-width:86px}}@media (max-width:740px){header{gap:2px;padding:4px 3px;font-size:11px}header select{padding:4px 2px}header button{padding:4px 3px}#raag{max-width:76px}#inst{max-width:72px}.oct{gap:1px}.oct output{min-width:3em}}
+header select,header button{padding:4px 6px}#raag[hidden]{display:none}.raagbtn{max-width:124px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}label .raagbtn{max-width:none}@media (max-width:870px){header .raagbtn{max-width:86px}}#songsbtn,#learn{border-color:var(--brass)}#songsbtn{max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}@media (max-width:870px){#songsbtn{max-width:108px}}@media (min-width:1000px){#songsbtn{max-width:240px}}@media (max-width:980px){header{gap:3px;padding:4px}header select,header button{padding:4px}}@media (max-width:870px){#raag{max-width:94px}#inst{max-width:86px}}@media (max-width:740px){header{gap:2px;padding:4px 3px;font-size:11px}header select{padding:4px 2px}header button{padding:4px 3px}#raag{max-width:76px}#inst{max-width:72px}.oct{gap:1px}.oct output{min-width:3em}}
 .oct{display:flex;align-items:center;gap:4px}.oct output{min-width:3.6em;text-align:center}
 h1{font:600 15px Georgia,serif;color:var(--brass);margin-right:6px}@media (max-width:980px){h1{display:none}}
 select,button{background:var(--panel);color:var(--ink);border:1px solid #6b4a2b;border-radius:8px;padding:7px 9px;font:inherit}
@@ -98,7 +98,8 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 <label id="snamerow">Song name <input id="sname" maxlength="60" autocomplete="off"></label>
 <div class="line"><button id="sadd2">+ Add recording</button><button id="srecdel">Remove recording</button></div>
 <div class="line"><button id="esound">Sound settings</button><button id="ecopy">Copy setup</button><button id="sdel"></button></div>
-<p>Changes are kept in this browser on this device. Recordings are never uploaded, and Rec does not record them.</p></div><div id="take" class="pop" hidden><div class="top"><b>Your take</b><button id="shut" aria-label="Close">&times;</button></div><audio id="player" controls></audio><button id="share" hidden>Share</button> <button id="save" hidden>Save file</button> <button id="copy" hidden>Copy notes</button> <button id="close">Close</button><p id="msg"></p></div><div id="find" hidden role="dialog" aria-label="Find Sa and raag"><div id="fring"><div id="fbig"></div></div><div id="fside"><small>Experimental</small><h2 id="ftitle" aria-live="polite"></h2><div id="ftrack"><div id="fbar"></div></div><p id="ftext"></p><div id="fbtns"></div></div><button id="fshut" aria-label="Close">&times;</button></div><div id="songlist" hidden><div class="bar"><h2>Songs</h2><button id="snew">+ New song</button><button id="sdone">Done</button></div><form id="newform" hidden><input id="newname" maxlength="60" placeholder="Name of the song" autocomplete="off" aria-label="Name of the song"><button>Create</button></form><div id="slist"></div></div><div id="tone" hidden><div class="bar"><h2>Settings</h2><button id="reset">Reset to defaults</button><button id="done">Done</button></div><p id="info" style="margin:0 12px 6px;opacity:.75;font-size:13px"></p><div class="cards">
+<p>Changes are kept in this browser on this device. Recordings are never uploaded, and Rec does not record them.</p></div><div id="take" class="pop" hidden><div class="top"><b>Your take</b><button id="shut" aria-label="Close">&times;</button></div><audio id="player" controls></audio><button id="share" hidden>Share</button> <button id="save" hidden>Save file</button> <button id="copy" hidden>Copy notes</button> <button id="close">Close</button><p id="msg"></p></div><div id="raags" hidden role="dialog" aria-label="Raags"><div id="rtop"><input id="rfind" type="search" placeholder="Search raags" aria-label="Search raags" autocomplete="off" autocapitalize="off" spellcheck="false"><button data-f="" aria-pressed="true">All</button><button data-f="Hindustani" aria-pressed="false">Hindustani</button><button data-f="Carnatic" aria-pressed="false">Carnatic</button><button id="rshut" aria-label="Close">&times;</button></div><div id="rlist"></div></div>
+<div id="find" hidden role="dialog" aria-label="Find Sa and raag"><div id="fring"><div id="fbig"></div></div><div id="fside"><small>Experimental</small><h2 id="ftitle" aria-live="polite"></h2><div id="ftrack"><div id="fbar"></div></div><p id="ftext"></p><div id="fbtns"></div></div><button id="fshut" aria-label="Close">&times;</button></div><div id="songlist" hidden><div class="bar"><h2>Songs</h2><button id="snew">+ New song</button><button id="sdone">Done</button></div><form id="newform" hidden><input id="newname" maxlength="60" placeholder="Name of the song" autocomplete="off" aria-label="Name of the song"><button>Create</button></form><div id="slist"></div></div><div id="tone" hidden><div class="bar"><h2>Settings</h2><button id="reset">Reset to defaults</button><button id="done">Done</button></div><p id="info" style="margin:0 12px 6px;opacity:.75;font-size:13px"></p><div class="cards">
 <section class="card"><h3>Experimental</h3>
 <p style="margin:4px 0 8px;color:var(--dim)">These listen with the microphone. The sound stays on this device and is not kept.</p>
 <button id="fvoice">Find my Sa</button> <button id="fsong">Find a song's Sa and raag</button>
@@ -543,12 +544,70 @@ const RAAGS={
  'Todi':[0,1,3,6,7,8,11],
  'Yaman':[0,2,4,6,7,9,11],
  'Yaman Kalyan':[0,2,4,5,6,7,9,11],
- 'All 12 notes':[0,1,2,3,4,5,6,7,8,9,10,11]};
+ 'All 12 notes':[0,1,2,3,4,5,6,7,8,9,10,11],
+ 'Abheri':[0,2,3,5,7,9,10],
+ 'Hindolam':[0,3,5,8,10],
+ 'Kalyani':[0,2,4,6,7,9,11],
+ 'Kharaharapriya':[0,2,3,5,7,9,10],
+ 'Madhyamavati':[0,2,5,7,10],
+ 'Mayamalavagowla':[0,1,4,5,7,8,11],
+ 'Mohanam':[0,2,4,7,9],
+ 'Pantuvarali':[0,1,4,6,7,8,11],
+ 'Shanmukhapriya':[0,2,3,6,7,8,10],
+ 'Shubhapantuvarali':[0,1,3,6,7,8,11],
+ 'Shuddha Saveri':[0,2,5,7,9],
+ 'Simhendramadhyamam':[0,2,3,6,7,8,11],
+ 'Todi (Carnatic)':[0,1,3,5,7,8,10]};
+// Where each raag sits in the list. Hindustani raags go under the ten thaats as Bhatkhande set them out (teachers place
+// a few differently), Carnatic ones under their melakarta. Every raag is here once.
+const FAMILIES={
+ Hindustani:{
+  'Bilawal thaat':['Bilawal','Bihag','Durga'],
+  'Kalyan thaat':['Yaman','Yaman Kalyan','Bhupali','Kedar'],
+  'Khamaj thaat':['Khamaj','Des','Jog','Kalavati'],
+  'Bhairav thaat':['Bhairav','Ahir Bhairav'],
+  'Purvi thaat':['Puriya Dhanashri'],
+  'Marwa thaat':['Marwa'],
+  'Kafi thaat':['Kafi','Bageshri','Bhimpalasi','Pilu','Shivaranjani'],
+  'Asavari thaat':['Asavari','Darbari Kanada'],
+  'Bhairavi thaat':['Bhairavi','Malkauns'],
+  'Todi thaat':['Todi','Madhuvanti']},
+ Carnatic:{
+  'Hanumatodi (8)':['Todi (Carnatic)'],
+  'Mayamalavagowla (15)':['Mayamalavagowla'],
+  'Natabhairavi (20)':['Hindolam'],
+  'Keeravani (21)':['Kirwani'],
+  'Kharaharapriya (22)':['Kharaharapriya','Abheri','Madhyamavati'],
+  'Charukeshi (26)':['Charukeshi'],
+  'Harikambhoji (28)':['Harikambhoji','Mohanam'],
+  'Shankarabharanam (29)':['Shankarabharanam','Hamsadhwani','Shuddha Saveri'],
+  'Shubhapantuvarali (45)':['Shubhapantuvarali'],
+  'Kamavardhini (51)':['Pantuvarali'],
+  'Shanmukhapriya (56)':['Shanmukhapriya'],
+  'Simhendramadhyamam (57)':['Simhendramadhyamam'],
+  'Neetimati (60)':['Hamsanadam'],
+  'Mechakalyani (65)':['Kalyani','Saranga Tarangini']},
+ '':{'Any note':['All 12 notes']}};
+// the nearest raag in the other tradition: the same notes, though the phrases and slides differ
+const TWINS=[['Yaman','Kalyani'],['Bilawal','Shankarabharanam'],['Bhupali','Mohanam'],['Malkauns','Hindolam'],['Durga','Shuddha Saveri'],['Kafi','Kharaharapriya'],
+ ['Bhimpalasi','Abheri'],['Bhairav','Mayamalavagowla'],['Bhairavi','Todi (Carnatic)'],['Todi','Shubhapantuvarali'],['Puriya Dhanashri','Pantuvarali']];
+// other names and spellings to search by
+const ALSO={'Bhupali':'Bhoop','Des':'Desh','Kirwani':'Keeravani','Malkauns':'Malkosh','Todi (Carnatic)':'Hanumatodi','Pantuvarali':'Kamavardhini','Darbari Kanada':'Durbari','Hamsanadam':'Hamsanandi Hamsanaadam'};
+const twinOf=r=>{const t=TWINS.find(p=>p.includes(r));return t?t[t[0]===r?1:0]:'';};
 const SWAR=['Sa','Re','Re','Ga','Ga','Ma','Ma','Pa','Dha','Dha','Ni','Ni'];
 const KOMAL=[1,3,8,10];
 const KEYS=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
 const $=id=>document.getElementById(id), cv=$('c'), g=cv.getContext('2d'), stage=$('stage');
+// each raag menu is a button that opens the Raags screen; the menu itself stays, hidden, to hold the choice
+function raagButton(id){
+  const s=$(id), b=document.createElement('button'), own=Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'value');
+  const show=()=>{const t=s.selectedOptions[0]?.text||'';b.textContent=t+' \u25BE';b.setAttribute('aria-label','Raag: '+t);};
+  Object.defineProperty(s,'value',{get(){return own.get.call(s);},set(v){own.set.call(s,v);show();}});
+  b.id=id+'btn'; b.type='button'; b.className='raagbtn'; b.onclick=()=>raagPanel.open({now:s.value,none:s.options[0].value?'':s.options[0].text,pick:v=>{s.value=v;s.dispatchEvent(new Event('change',{bubbles:true}));}});
+  s.hidden=true; s.before(b); show();
+}
 for(const r in RAAGS)$('raag').add(new Option(r));
+raagButton('raag');
 $('raag').value='Yaman';
 KEYS.forEach((k,i)=>$('sa').add(new Option('Sa = '+k,i)));
 $('sa').value=1;
@@ -1082,7 +1141,7 @@ const TUNES=(()=>{
 <style>#tunebits,#songbits,#nobits,#sinsts{display:contents}#tunebits[hidden],#songbits[hidden],#nobits[hidden],#sinsts[hidden]{display:none}
 #songlist{position:absolute;inset:0;z-index:2;background:var(--panel);overflow:auto;touch-action:pan-y;padding:0 14px 14px}#songlist[hidden],#newform[hidden]{display:none}#newform{display:flex;gap:8px;margin:10px 0}#newname{flex:1;min-width:0;background:var(--bg);color:var(--ink);border:1px solid var(--brass);border-radius:8px;padding:9px;font:inherit;-webkit-user-select:text;user-select:text}
 #slist h3{font:600 14px Georgia,serif;color:var(--brass);margin:14px 0 6px}#slist .all{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}#slist button{text-align:left;padding:9px 12px;min-height:52px}#slist b{display:block;font:600 15px Georgia,serif}#slist small{display:block;color:var(--dim);font-size:12px;margin-top:2px}
-#binfo{flex:1;color:var(--dim);line-height:1.3}#sinsts button{padding:6px 8px;font-weight:600}#sinsts span{color:var(--brass);margin:0 2px;white-space:nowrap;max-width:96px;overflow:hidden;text-overflow:ellipsis}.songmode #inst,.songmode #raag,.songmode #sa,.songmode #help,.songmode #tonebtn{display:none}
+#binfo{flex:1;color:var(--dim);line-height:1.3}#sinsts button{padding:6px 8px;font-weight:600}#sinsts span{color:var(--brass);margin:0 2px;white-space:nowrap;max-width:96px;overflow:hidden;text-overflow:ellipsis}.songmode #inst,.songmode #raagbtn,.songmode #sa,.songmode #help,.songmode #tonebtn{display:none}
 #songbits #spart{max-width:130px}#songbits button{white-space:nowrap}#sspeed{min-width:3em;text-align:center}
 /* the names give way first, so every button stays on the screen */
 #learnbar #tline,#songbits #spart{flex:0 1 auto;min-width:44px}#songbits button,#songbits output{flex:none}
@@ -1383,7 +1442,7 @@ function nudge(d){
   song.cuts[i].t=Math.min(endAt(i)-LEAST,Math.max(startAt(i-1)+LEAST,startAt(i)+d)); show(); go(startAt(i)); keepSong();   // so the new start is heard at once
 }
 // setting up a song, in Edit
-$('esa').append(...KEYS.map(k=>new Option(k))); $('eraag').append(...Object.keys(RAAGS).map(k=>new Option(k))); $('praag').append(new Option('Same as song',''),...Object.keys(RAAGS).map(k=>new Option(k))); $('etaal').append(...Object.keys(TAALS).map(k=>new Option(k)));
+$('esa').append(...KEYS.map(k=>new Option(k))); $('eraag').append(...Object.keys(RAAGS).map(k=>new Option(k))); $('praag').append(new Option('Same as song',''),...Object.keys(RAAGS).map(k=>new Option(k))); raagButton('eraag'); raagButton('praag'); $('etaal').append(...Object.keys(TAALS).map(k=>new Option(k)));
 const setTo=change=>{Object.assign(song.set,change);songMode.update(song.set);useInst();fields();keepSong();};
 $('esa').onchange=()=>setTo({sa:$('esa').value}); $('eraag').onchange=()=>{const v=$('eraag').value;if(song.set.raags&&!song.set.raags.includes(v))delete song.set.raags;setTo({raag:v});};
 $('edrone').onchange=()=>setTo({drone:!!$('edrone').value}); $('etaal').onchange=()=>setTo({taal:$('etaal').value}); $('etaraf').onchange=()=>setTo({taraf:!!$('etaraf').value});
@@ -1551,6 +1610,46 @@ return {open,close};
 #ftrack{height:5px;border-radius:3px;background:var(--panel);margin:0 0 10px;overflow:hidden}#fbar{height:100%;width:0;background:var(--brass);transition:width .3s}
 #fbtns{display:flex;flex-wrap:wrap;gap:8px}#fbtns button{min-height:40px;padding:8px 12px}#fbtns .main{background:var(--brass);color:#241508;font-weight:600}#fshut{position:absolute;right:8px;top:8px;min-width:44px;min-height:40px;font-size:22px;line-height:1}
 @media (orientation:portrait){#find{flex-direction:column;justify-content:flex-start;padding-top:56px}#fring{width:min(78vw,300px)}#fside{flex:none;width:100%}}</style>
+<style>#raags{position:fixed;inset:0;z-index:8;background:var(--panel);display:flex;flex-direction:column}#raags[hidden]{display:none}
+#rtop{display:flex;gap:6px;padding:8px 12px;border-bottom:1px solid #6b4a2b;align-items:center}#rtop button{min-height:40px;padding:6px 10px}#rfind{flex:1;min-width:0;min-height:40px;background:var(--bg);color:var(--ink);border:1px solid var(--brass);border-radius:8px;padding:6px 10px;font:inherit;font-size:16px;-webkit-user-select:text;user-select:text}#rshut{min-width:44px;font-size:22px;line-height:1}
+#rlist{flex:1;overflow:auto;touch-action:pan-y;padding:4px 12px 16px}#rlist h2{font:600 17px Georgia,serif;color:var(--brass);margin:12px 0 0}#rlist h3{font-size:12px;font-weight:600;color:var(--dim);margin:10px 0 5px}
+#rlist div{display:flex;flex-wrap:wrap;gap:6px}#rlist .family{gap:0 14px}#rlist button{width:164px;text-align:left;padding:8px 10px;min-height:44px}#rlist button b{display:block;font:600 15px Georgia,serif}#rlist button small{color:var(--dim);line-height:1.5}#rlist small>*{margin-right:6px}#rlist .twin{display:block}#rlist u{text-underline-offset:2px}#rlist i{font-style:normal;position:relative}#rlist i::before{content:'';position:absolute;left:50%;top:-4px;margin-left:-1px;width:2px;height:6px;background:var(--brass)}#rkey{color:var(--dim);font-size:12px;margin-top:8px}#rlist button.on{border-color:var(--brass);background:#5a3a18}#rlist button.on small{color:inherit}
+@media (max-width:480px){#rtop{flex-wrap:wrap}#rfind{flex-basis:70%}#rshut{order:-1;margin-left:auto}#rfind{order:-2}}</style>
+<script>
+// The Raags screen: search, one tradition or both, parent headings, and the last few used
+const raagPanel=(()=>{
+let ask=null, only='', opener=null;
+let recent=[]; try{recent=JSON.parse(localStorage.getItem('swara-raags')||'[]').filter(r=>RAAGS[r]);}catch(e){}
+// spellings vary: Bageshree finds Bageshri, Thodi finds Todi
+const plain=t=>t.toLowerCase().replace(/[^a-z ]/g,'').replace(/ee/g,'i').replace(/oo/g,'u').replace(/w/g,'v').replace(/([a-z])h/g,'$1').replace(/(.)\1+/g,'$1').trim();
+// notes marked as on the keys: a line under komal, a mark over teevra Ma
+const swaras=r=>RAAGS[r].length>9?[]:RAAGS[r].map(n=>{const e=document.createElement(KOMAL.includes(n)?'u':n===6?'i':'span');e.textContent=SWAR[n][0];e.setAttribute('aria-label',(KOMAL.includes(n)?'komal ':n===6?'teevra ':'')+SWAR[n]);return e;});
+function choose(r){const a=ask;close();if(r){recent=[r,...recent.filter(x=>x!==r)].slice(0,4);try{localStorage.setItem('swara-raags',JSON.stringify(recent));}catch(e){}}a.pick(r);}
+function button(r,label){const b=document.createElement('button'),n=document.createElement('b'),s=document.createElement('small'),t=twinOf(r);n.textContent=label||r;s.append(...swaras(r||'All 12 notes'));b.append(n,s);if(t){const l=document.createElement('small');l.className='twin';l.textContent='like '+t;b.append(l);}b.dataset.r=r;if(r===ask.now){b.className='on';b.setAttribute('aria-current','true');}b.onclick=()=>choose(r);return b;}
+const row=items=>{const d=document.createElement('div');d.append(...items);return d;}, head=(tag,t)=>{const h=document.createElement(tag);h.textContent=t;return h;};
+function draw(){
+  const q=plain($('rfind').value), out=[], fits=(r,parent)=>(!ask.of||ask.of.includes(r))&&(!q||[r,twinOf(r),ALSO[r]||'',parent].some(t=>plain(t).includes(q)));
+  for(const b of $('rtop').querySelectorAll('[data-f]'))b.setAttribute('aria-pressed',b.dataset.f===only);
+  if(!q&&ask.none)out.push(row([button('',ask.none)]));
+  if(!q&&!ask.of&&!only&&recent.length)out.push(head('h2','Recent'),row(recent.map(r=>button(r))));
+  for(const [name,parents] of Object.entries(FAMILIES)){
+    if(only&&name!==only)continue; const part=[];
+    for(const [parent,list] of Object.entries(parents)){const hit=list.filter(r=>fits(r,parent));if(hit.length){const g=document.createElement('section');g.append(head('h3',parent),row(hit.map(r=>button(r))));part.push(g);}}
+    if(part.length){const all=document.createElement('div');all.className='family';all.append(...part);out.push(...(name?[head('h2',name)]:[]),all);}
+  }
+  if(!out.length)out.push(head('h3','No raag here has that name. Try fewer letters.'));
+  else{const k=document.createElement('p');k.id='rkey';k.innerHTML='<u>R</u> komal \u00b7 <i>M</i> teevra';out.unshift(k);}
+  $('rlist').replaceChildren(...out); $('rlist').scrollTop=0;
+}
+// what: {now, pick(raag), none: a label for no raag, of: only these raags}
+function open(what){ask=what;only='';opener=document.activeElement;$('rfind').value='';$('raags').hidden=false;draw();if(!recent.includes(what.now))$('rlist').querySelector('.on')?.scrollIntoView({block:'center'});$('rshut').focus({preventScroll:true});}
+function close(){$('raags').hidden=true;$('rfind').blur();opener?.focus?.({preventScroll:true});}
+$('rfind').oninput=draw; $('rfind').onkeydown=e=>{if(e.key==='Enter')$('rfind').blur();}; $('rshut').onclick=close;
+$('raags').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape')close();});
+for(const b of $('rtop').querySelectorAll('[data-f]'))b.onclick=()=>{only=b.dataset.f;draw();};
+return {open};
+})();
+</script>
 <script id="listen">
 // Finds the Sa and likely raags of some sound, all on the device. It counts how strongly each of the 12 notes is
 // heard and compares that with every raag from every Sa. Raags with the same notes cannot be told apart this way.
@@ -1737,11 +1836,11 @@ function attempt(i){
   if(recorded){player??=new Audio(URL.createObjectURL(recorded.blob)); player.volume=recorded.vol; player.currentTime=recorded.from; player.play().catch(()=>{});} else scaleUp(raag);
   // a song can move between two raags: offer this one together with the likeliest other from the same Sa
   const best=songMode.on()&&tries.slice(0,i).find(t=>t.sa===sa)?.names[0];
-  const others=names.length>1?` ${names.slice(1).join(' and ')} ${names.length>2?'have':'has'} the same notes.`:'';
+  const others=names.length>3?` ${names.length-1} other raags have the same notes.`:names.length>1?` ${names.slice(1).join(' and ')} ${names.length>2?'have':'has'} the same notes.`:'';
   const all=t=>RAAGS[t.names[0]].map(n=>(n+t.sa)%12).sort((a,b)=>a-b).join(), twin=tries.slice(0,i).find(t=>t.sa!==sa&&all(t)===all(tries[i]));
   const same=twin?` It is the same notes as ${KEYS[twin.sa]} ${twin.names[0]}, with a different home note.`:'';
   say(KEYS[sa],`${KEYS[sa]} \u00b7 ${raag}`,`${i+1} of ${tries.length}. ${recorded?'The recording is playing with the tanpura.':'The tanpura and the raag are playing.'} Does it sound settled?${same}${others}`,
-    ['Yes, use this',()=>keep(sa,raag),1],best&&[`Use both: ${best} and ${raag}`,()=>keep(sa,best,[best,raag])],[more?'No, try the next':'Back to the first',()=>attempt(more?i+1:0)],...names.slice(1).map(n=>[`Use ${n}`,()=>keep(sa,n)]),['Listen again',()=>begin(mode)]);
+    ['Yes, use this',()=>keep(sa,raag),1],best&&[`Use both: ${best} and ${raag}`,()=>keep(sa,best,[best,raag])],[more?'No, try the next':'Back to the first',()=>attempt(more?i+1:0)],...(names.length>3?[['Same notes, other raags',()=>raagPanel.open({now:raag,of:names,pick:n=>keep(sa,n)})]]:names.slice(1).map(n=>[`Use ${n}`,()=>keep(sa,n)])),['Listen again',()=>begin(mode)]);
 }
 async function open(what){
   await start(); if(!$('tour').hidden)return;
@@ -1773,7 +1872,7 @@ const STEPS=[
   'మీండ్ మరియు గమకం','వేలు ఎత్తకుండా మరో స్వరానికి జారండి, అదే మీండ్. ఒక స్వరం మీద వేలిని వేగంగా ఎడమకు, కుడికి కదిలించండి, అదే గమకం.'],
  [['#inst'],'Choose an instrument','Sitar, sarod, slide guitar, sarangi, bansuri, saxophone and more.',
   'వాయిద్యం ఎంచుకోండి','సితార్, సరోద్, సారంగి, వేణువు (Bansuri), శాక్సోఫోన్ ఇంకా మరెన్నో.'],
- [['#raag','#sa'],'Choose the raag and Sa','The raag decides which notes light up. Sa sets your pitch: match it to your voice or the song.',
+ [['#raagbtn','#sa'],'Choose the raag and Sa','The raag decides which notes light up. Sa sets your pitch: match it to your voice or the song.',
   'రాగం, శృతి ఎంచుకోండి','రాగాన్ని బట్టి ఏ స్వరాలు వెలుగుతాయో నిర్ణయమవుతుంది. Sa అంటే మీ శృతి: మీ గొంతుకు లేదా పాటకు సరిపోయేది ఎంచుకోండి.'],
  [['.oct'],'Higher or lower','Use the arrows to move the whole keyboard up or down an octave.',
   'స్థాయి మార్చండి','బాణం గుర్తులతో మొత్తం కీబోర్డును ఒక స్థాయి (octave) పైకి లేదా కిందికి మార్చవచ్చు.'],

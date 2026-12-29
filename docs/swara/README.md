@@ -19,7 +19,7 @@ Inside it:
 ## What it does
 
 - Instruments: sitar, sarod, slide guitar, santoor, veena (plucked or struck string models); violin, sarangi, bansuri, harmonium, shehnai, saxophone, soprano sax, clarinet (sustained voices).
-- 33 raags, choice of Sa, octave shift, Sa Re Ga or C D E names (in Settings).
+- 46 raags, Hindustani under their thaat and Carnatic under their melakarta, on a screen with search (`raagPanel`). A new raag needs its notes in `RAAGS` and a place in `FAMILIES`; `TWINS` pairs the two traditions, choice of Sa, octave shift, Sa Re Ga or C D E names (in Settings).
 - Layouts: rows a fourth apart (default), one octave per line, big swar keys, raag grid.
 - Held notes slide along a row and can move between rows without re-plucking.
 - Gamak: a quick finger shake is detected (three turns close together, of similar size, so a slip during a slide does not count) and bypasses snap and glide. It eases in and out so the pitch never jumps. Depth is a setting.
