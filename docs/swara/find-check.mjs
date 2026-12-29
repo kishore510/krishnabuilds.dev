@@ -39,6 +39,8 @@ for (const drone of [true, false]) {
   }
   ok(listed >= names.length * 0.9 && first >= names.length * 0.75, `${drone ? 'with' : 'without'} tanpura: ${listed} of ${names.length} raags in the list, ${first} first`);
 }
+const swap = guessRaag(half(tune(RAAGS.Yaman, 130.81, false)), RAAGS, SR / 2);
+ok(swap.length === 5 && swap.some((g) => g.sa === 7 && g.names.includes('Bilawal')), 'C Yaman also offers G Bilawal, the same notes from another Sa');
 ok(guessRaag(new Float32Array(99999), RAAGS, 11025).length === 0 && heldNote(new Float32Array(8000), 11025) === null, 'silence gives no answer');
 ok(heldNote(Float32Array.from({ length: 8000 }, () => rnd() * 0.4 - 0.2), 11025) === null, 'noise is not a note');
 
@@ -69,8 +71,8 @@ await Promise.all([
   (async () => {
     const p = await open(files.tune); const was = await p.state(); await p.click('#tonebtn'); await p.click('#fsong'); await p.waitForSelector('#fbtns button');
     const offered = [await p.textContent('#ftitle')]; let fits = await p.fits();
-    for (let i = 0; i < 3; i++) { await p.click('#fbtns button:nth-child(2)'); offered.push(await p.textContent('#ftitle')); fits &&= await p.fits(); }
-    ok(offered.includes('D · Yaman') && new Set(offered).size === 4 && fits, `a song through the microphone, tried one by one: ${offered.join(', ')}`); await p.click('#fshut');
+    for (let i = 0; i < 4; i++) { await p.locator('#fbtns button', { hasText: 'try the next' }).click(); offered.push(await p.textContent('#ftitle')); fits &&= await p.fits(); }
+    ok(offered.includes('D · Yaman') && new Set(offered).size === 5 && fits, `a song through the microphone, tried one by one: ${offered.join(', ')}`); await p.click('#fshut');
     ok(await p.state() === was, 'closing without choosing changes nothing'); await p.context().browser().close();
   })(),
   (async () => {
@@ -78,7 +80,7 @@ await Promise.all([
     await p.setInputFiles('#sfile', files.tune); await p.waitForSelector('#strip:not([hidden])'); await p.click('#sedit'); await p.click('#esong'); await p.waitForSelector('#fbtns button');
     ok(await p.textContent('#ftitle') === 'D · Yaman', 'a song from its recording'); await p.click('#fbtns .main'); await p.click('#songsbtn'); await p.click('#songsbtn'); await p.locator('#slist button', { hasText: 'Test' }).click();
     ok((await p.state()).startsWith('D Yaman'), 'the song keeps what was found'); await p.click('#sedit'); await p.click('#esong'); await p.waitForSelector('#fbtns button');
-    const both = p.locator('#fbtns button', { hasText: 'Use both' }); for (let i = 0; i < 3 && !(await both.count()); i++) await p.click('#fbtns button:nth-child(2)');
+    const both = p.locator('#fbtns button', { hasText: 'Use both' }); for (let i = 0; i < 4 && !(await both.count()); i++) await p.locator('#fbtns button', { hasText: 'try the next' }).click();
     ok(await p.fits(), 'every choice is on the screen'); await p.screenshot({ path: join(process.argv[2] || dir, 'both.png') }); await both.click(); await p.click('#sraag');
     ok(/^D (?!Yaman)/.test(await p.state()), 'two raags can be kept, with a button between them'); await p.context().browser().close();
   })(),

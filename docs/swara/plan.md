@@ -37,7 +37,7 @@ The owner practises with a second device playing the song. These phases put it a
 
 - [x] Find my Sa from two held notes
 - [x] Suggest a song's Sa and raag, then try each out loud
-- [ ] Try it on the owner's real recordings with known answers; so far it has met one real clip and generated tunes
+- [ ] Try it on the owner's real recordings with known answers; so far it has met two real clips and generated tunes. A performance of Jab Deep Jale Aana (C Yaman) was heard as G Bilawal, which is why both are now offered
 
 ### Song phase 3: Song list
 
