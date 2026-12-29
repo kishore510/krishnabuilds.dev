@@ -1599,7 +1599,14 @@ function guessRaag(x,raags,rate,count=4){
       out.push({sa,names,score:alike(all,want)-0.6*outside+0.1*bass[0]+0.08*bass[7]*(notes.includes(7)?1:0)});
     }
   }
-  return out.sort((a,b)=>b.score-a.score).slice(0,count);
+  return offer(out.sort((a,b)=>b.score-a.score),count);
+}
+// Pa and Ma are the notes most easily taken for Sa: C Yaman and G Bilawal are the same seven notes. So the list always
+// has the best answers from a Sa a fifth away as well, for the ear to choose between.
+function offer(out,count){
+  const sa=out[0].sa, near=out.filter(o=>o.sa===(sa+5)%12||o.sa===(sa+7)%12), other=near.filter(o=>o.sa===near[0].sa).slice(0,2);
+  const main=out.filter(o=>!other.includes(o)).slice(0,count-1);
+  return [...main.slice(0,2),...other,...main.slice(2)];
 }
 // the one note being held, as {note: 0 is C, cents, hz, semi: from middle C}, or null if there was no steady note
 function heldNote(x,rate){
@@ -1730,7 +1737,9 @@ function attempt(i){
   // a song can move between two raags: offer this one together with the likeliest other from the same Sa
   const best=songMode.on()&&tries.slice(0,i).find(t=>t.sa===sa)?.names[0];
   const others=names.length>1?` ${names.slice(1).join(' and ')} ${names.length>2?'have':'has'} the same notes.`:'';
-  say(KEYS[sa],`${KEYS[sa]} \u00b7 ${raag}`,`${i+1} of ${tries.length}. ${recorded?'The recording is playing with the tanpura.':'The tanpura and the raag are playing.'} Does it sound settled?${others}`,
+  const all=t=>RAAGS[t.names[0]].map(n=>(n+t.sa)%12).sort((a,b)=>a-b).join(), twin=tries.slice(0,i).find(t=>t.sa!==sa&&all(t)===all(tries[i]));
+  const same=twin?` It is the same notes as ${KEYS[twin.sa]} ${twin.names[0]}, with a different home note.`:'';
+  say(KEYS[sa],`${KEYS[sa]} \u00b7 ${raag}`,`${i+1} of ${tries.length}. ${recorded?'The recording is playing with the tanpura.':'The tanpura and the raag are playing.'} Does it sound settled?${same}${others}`,
     ['Yes, use this',()=>keep(sa,raag),1],best&&[`Use both: ${best} and ${raag}`,()=>keep(sa,best,[best,raag])],[more?'No, try the next':'Back to the first',()=>attempt(more?i+1:0)],...names.slice(1).map(n=>[`Use ${n}`,()=>keep(sa,n)]),['Listen again',()=>begin(mode)]);
 }
 async function open(what){
