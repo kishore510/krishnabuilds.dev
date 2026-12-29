@@ -94,10 +94,15 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 <div class="line"><label>Sa <select id="esa"></select></label><label>Raag <select id="eraag"></select></label></div>
 <div>Instruments (up to four)</div><div id="einsts"></div>
 <div class="line"><label>Tanpura <select id="edrone"><option value="">Off</option><option value="1">On</option></select></label><label>Taraf pad <select id="etaraf"><option value="">Off</option><option value="1">On</option></select></label><label>Tabla rhythm <select id="etaal"></select></label></div>
+<button id="esong">Find Sa and raag (experimental)</button>
 <label id="snamerow">Song name <input id="sname" maxlength="60" autocomplete="off"></label>
 <div class="line"><button id="sadd2">+ Add recording</button><button id="srecdel">Remove recording</button></div>
 <div class="line"><button id="esound">Sound settings</button><button id="ecopy">Copy setup</button><button id="sdel"></button></div>
-<p>Changes are kept in this browser on this device. Recordings are never uploaded, and Rec does not record them.</p></div><div id="take" class="pop" hidden><div class="top"><b>Your take</b><button id="shut" aria-label="Close">&times;</button></div><audio id="player" controls></audio><button id="share" hidden>Share</button> <button id="save" hidden>Save file</button> <button id="copy" hidden>Copy notes</button> <button id="close">Close</button><p id="msg"></p></div><div id="songlist" hidden><div class="bar"><h2>Songs</h2><button id="snew">+ New song</button><button id="sdone">Done</button></div><form id="newform" hidden><input id="newname" maxlength="60" placeholder="Name of the song" autocomplete="off" aria-label="Name of the song"><button>Create</button></form><div id="slist"></div></div><div id="tone" hidden><div class="bar"><h2>Settings</h2><button id="reset">Reset to defaults</button><button id="done">Done</button></div><p id="info" style="margin:0 12px 6px;opacity:.75;font-size:13px"></p><div class="cards">
+<p>Changes are kept in this browser on this device. Recordings are never uploaded, and Rec does not record them.</p></div><div id="take" class="pop" hidden><div class="top"><b>Your take</b><button id="shut" aria-label="Close">&times;</button></div><audio id="player" controls></audio><button id="share" hidden>Share</button> <button id="save" hidden>Save file</button> <button id="copy" hidden>Copy notes</button> <button id="close">Close</button><p id="msg"></p></div><div id="find" hidden role="dialog" aria-label="Find Sa and raag"><div id="fring"><div id="fbig"></div></div><div id="fside"><small>Experimental</small><h2 id="ftitle" aria-live="polite"></h2><div id="ftrack"><div id="fbar"></div></div><p id="ftext"></p><div id="fbtns"></div></div><button id="fshut" aria-label="Close">&times;</button></div><div id="songlist" hidden><div class="bar"><h2>Songs</h2><button id="snew">+ New song</button><button id="sdone">Done</button></div><form id="newform" hidden><input id="newname" maxlength="60" placeholder="Name of the song" autocomplete="off" aria-label="Name of the song"><button>Create</button></form><div id="slist"></div></div><div id="tone" hidden><div class="bar"><h2>Settings</h2><button id="reset">Reset to defaults</button><button id="done">Done</button></div><p id="info" style="margin:0 12px 6px;opacity:.75;font-size:13px"></p><div class="cards">
+<section class="card"><h3>Experimental</h3>
+<p style="margin:4px 0 8px;color:var(--dim)">These listen with the microphone. The sound stays on this device and is not kept.</p>
+<button id="fvoice">Find my Sa</button> <button id="fsong">Find a song's Sa and raag</button>
+</section>
 <section class="card"><h3>Keyboard</h3>
 <label>Layout <select id="layout"><option value="fourths">Rows a fourth apart (all 12)</option><option value="octave">One octave per line (all 12)</option><option value="keys">Big swar, small komal/tivra between</option><option value="grid">Raag grid</option></select></label>
 <label>Strings <select id="rows" aria-label="Strings"></select></label>
@@ -917,6 +922,7 @@ $('rec').onclick=async()=>{
   r.start(); recorder=r; startScore(); awake(); $('take').hidden=true; $('rec').setAttribute('aria-pressed','true'); $('rec').innerHTML='&#9632; Stop';
 };
 $('save').onclick=async()=>{
+  expectAway();
   try{await downloads.save({filename:'swara-take.'+take.ext,data:take.blob});$('msg').textContent='Check your downloads.';}
   catch(e){$('msg').textContent=e.code==='declined'?'Not saved.':'This app could not save the file. Try opening the page in Chrome.';}
 };
@@ -924,6 +930,7 @@ $('save').onclick=async()=>{
 const takeFile=()=>new File([take.blob],'swara-take.'+take.ext,{type:take.ext==='m4a'?'audio/mp4':'audio/webm'});
 const canShare=()=>{try{return !!navigator.canShare?.({files:[takeFile()]});}catch(e){return false;}};
 $('share').onclick=async()=>{
+  expectAway();
   try{await navigator.share({files:[takeFile()],title:'My Swara Slide take'});}
   catch(e){if(e.name!=='AbortError')$('msg').textContent='This device could not share the take. Try Save file instead.';}
 };
@@ -957,18 +964,30 @@ const leaveFull=async()=>{
   try{screen.orientation?.unlock?.();}catch(e){}
   if(document.fullscreenElement)try{await document.exitFullscreen();}catch(e){}
 };
-document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)try{screen.orientation?.unlock?.();}catch(e){}});
+// Saving, sharing, picking a file, the microphone question and switching apps all end full screen, and with it the
+// sideways hold. Only a touch may start it again, so the next touch after coming back does. Leaving on purpose stays left.
+let backToFull=false, awayUntil=0;
+const expectAway=()=>{if(document.fullscreenElement){awayUntil=Date.now()+60000;}};
+document.addEventListener('fullscreenchange',()=>{
+  if(document.fullscreenElement){backToFull=false;return;}
+  if(Date.now()<awayUntil)backToFull=true;
+  try{screen.orientation?.unlock?.();}catch(e){}
+});
+addEventListener('pointerup',async e=>{
+  if(!backToFull||document.hidden||e.target.closest?.('#full,#save,#share,#sadd,#sadd2,select'))return;
+  backToFull=false; if(!await goFull())backToFull=true;
+},true);
 const installed=matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches;
 if(!document.documentElement.requestFullscreen)$('full').hidden=true;
 // after switching away, a phone can still report full screen when the page no longer fills it
 $('full').onclick=async()=>{
-  const on=!!document.fullscreenElement, filled=innerHeight>=screen.height*0.9;
+  backToFull=false; awayUntil=0; const on=!!document.fullscreenElement, filled=innerHeight>=screen.height*0.9;
   if(on){await leaveFull(); if(filled)return;}
   if(!await goFull())$('full').textContent='Tap again';
   else $('full').textContent='Full screen';
 };
 document.addEventListener('visibilitychange',()=>{
-  if(document.hidden){if(thumb!==null)lift();for(const id of touches.keys())finger({t:'off',id});touches.clear();draw();leaveFull();}
+  if(document.hidden){if(thumb!==null)lift();for(const id of touches.keys())finger({t:'off',id});touches.clear();draw();if(document.fullscreenElement)backToFull=true;leaveFull();}
   if(ctx)document.hidden?ctx.suspend():ctx.resume(); awake();});
 new ResizeObserver(resize).observe(stage);
 // settings: remember only what has been changed, so improved defaults still reach everyone else
@@ -1375,7 +1394,7 @@ $('pinst').onchange=()=>{song.cuts[current()].inst=$('pinst').value;useInst();ke
 $('praag').onchange=()=>{song.cuts[current()].raag=$('praag').value;useInst();keepSong();};
 $('ecopy').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText(JSON.stringify({name:song.name,set:song.set}));}catch(e){ok=false;}
   $('ecopy').textContent=ok?'Copied':'Could not copy';setTimeout(()=>{$('ecopy').textContent='Copy setup';},1500);};
-$('sadd').onclick=$('sadd2').onclick=()=>{$('sfile').value='';$('sfile').click();};
+$('sadd').onclick=$('sadd2').onclick=()=>{expectAway();$('sfile').value='';$('sfile').click();};
 $('sfile').onchange=()=>add($('sfile').files[0]);
 $('splay').onclick=()=>singing?pause():play();
 $('spart').onchange=()=>pick(+$('spart').value);
@@ -1425,7 +1444,10 @@ A.addEventListener('pause',()=>{if(singing&&!A.ended)pause();});   // a phone ca
 $('help').addEventListener('click',()=>{if(singing)pause();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&singing)pause();});
 store('readonly',a=>a.getAll()).then(all=>{list=[...all,...list];if(!$('songlist').hidden)listing();}).catch(()=>{});
-return {open,close};
+// for the Find screen: the recording (or the part being learned), and what it found
+const recorded=()=>!!song?.dur, use=change=>{if(song.set.raags&&change.raag&&!song.set.raags.includes(change.raag))delete song.set.raags;setTo(change);};
+const sound=async()=>{if(!recorded())return null;const [from,to]=view==='rec'?range():[0,song.dur], vol=song.vol, blob=files.get(song.id)||await store('readonly',(s,a)=>a.get(song.id));return blob?{blob,from,to,vol}:null;};
+return {open,close,recorded,use,sound,hush:()=>{if(singing)pause();editing(false);}};
 })();
 </script>
 <script>
@@ -1515,6 +1537,206 @@ $('lslow').onclick=()=>pace(-0.1); $('lfast').onclick=()=>pace(0.1); pace(0);
 $('names').addEventListener('change',()=>{if(!$('swars').hidden){shownLine=-1;light(Math.max(range()[0],next-(on.size?1:0)));}});
 $('help').addEventListener('click',()=>{if(learning)stop();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&learning)stop();});
+return {open,close};
+})();
+</script>
+<style>#find{position:fixed;inset:0;z-index:6;background:var(--bg);display:flex;gap:18px;align-items:center;justify-content:center;padding:10px 16px}#find[hidden]{display:none}
+#fring{position:relative;flex:none;width:min(calc(100dvh - 60px),44vw,340px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#3a2417,var(--bg) 70%)}
+#fring span{position:absolute;width:15%;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;border:1.5px solid #6b4a2b;font:600 13px Georgia,serif;transform:translate(-50%,-50%) scale(calc(.85 + .45*var(--v,0)));background:color-mix(in srgb,var(--brass) calc(var(--v,0)*75%),var(--panel));transition:transform .25s,background .25s}
+#fring span.in{border-color:var(--brass);background:#7d5a22}#fring span.sa{background:var(--brass);color:#241508;border-color:#fff;transform:translate(-50%,-50%) scale(1.25)}
+#fbig{position:absolute;inset:0;display:grid;place-items:center;font:600 54px Georgia,serif;color:#f0bd55}
+#fside{flex:1;max-width:400px;min-width:0;max-height:100%;overflow:auto;touch-action:pan-y}#fside h2{font:600 20px Georgia,serif;color:var(--brass);margin:4px 0 6px}#fside p{line-height:1.45;margin-bottom:10px}#fside small{color:var(--dim)}
+#ftrack{height:5px;border-radius:3px;background:var(--panel);margin:0 0 10px;overflow:hidden}#fbar{height:100%;width:0;background:var(--brass);transition:width .3s}
+#fbtns{display:flex;flex-wrap:wrap;gap:8px}#fbtns button{min-height:40px;padding:8px 12px}#fbtns .main{background:var(--brass);color:#241508;font-weight:600}#fshut{position:absolute;right:8px;top:8px;min-width:44px;min-height:40px;font-size:22px;line-height:1}
+@media (orientation:portrait){#find{flex-direction:column;justify-content:flex-start;padding-top:56px}#fring{width:min(78vw,300px)}#fside{flex:none;width:100%}}</style>
+<script id="listen">
+// Finds the Sa and likely raags of some sound, all on the device. It counts how strongly each of the 12 notes is
+// heard and compares that with every raag from every Sa. Raags with the same notes cannot be told apart this way.
+// Sounds come in at about 11,000 samples a second (rate), plenty for the notes that matter.
+function fft(re,im){
+  const n=re.length;
+  for(let i=1,j=0;i<n;i++){let b=n>>1;for(;j&b;b>>=1)j^=b;j^=b;if(i<j){[re[i],re[j]]=[re[j],re[i]];[im[i],im[j]]=[im[j],im[i]];}}
+  for(let len=2;len<=n;len<<=1){
+    const h=len>>1, a=-2*Math.PI/len, cr=Math.cos(a), ci=Math.sin(a);
+    for(let i=0;i<n;i+=len)for(let k=0,wr=1,wi=0;k<h;k++){
+      const p=i+k,q=p+h,xr=re[q]*wr-im[q]*wi,xi=re[q]*wi+im[q]*wr;
+      re[q]=re[p]-xr;im[q]=im[p]-xi;re[p]+=xr;im[p]+=xi;[wr,wi]=[wr*cr-wi*ci,wr*ci+wi*cr];}
+  }
+}
+// how strongly each note from C to B is heard, in all and in the bass
+function noteStrengths(x,rate){
+  const N=8192, frames=Math.floor((x.length-N)/2048)+1; if(frames<6)return null;
+  const step=Math.max(1,Math.ceil(frames/500)), peaks=[], re=new Float32Array(N), im=new Float32Array(N), mag=new Float32Array(N/2);
+  for(let f=0;f<frames;f+=step){
+    for(let i=0;i<N;i++){re[i]=x[f*2048+i]*(0.5-0.5*Math.cos(2*Math.PI*i/N));im[i]=0;}
+    fft(re,im); let top=0; for(let i=0;i<N/2;i++){mag[i]=Math.hypot(re[i],im[i]);if(i*rate/N>60)top=Math.max(top,mag[i]);}
+    if(top<0.5)continue;   // silence
+    for(let i=Math.ceil(60*N/rate);i<2000*N/rate;i++){
+      const [a,b,c]=[mag[i-1],mag[i],mag[i+1]]; if(b<a||b<=c||b<top*0.03)continue;
+      const at=(i+0.5*(a-c)/(a-2*b+c))*rate/N; peaks.push([12*Math.log2(at/261.6256),Math.sqrt(b/top),at]);
+    }
+  }
+  if(peaks.length<20)return null;
+  // the whole recording may be a little sharp or flat
+  let s=0,c=0; for(const [n,w] of peaks){s+=w*Math.sin(2*Math.PI*n);c+=w*Math.cos(2*Math.PI*n);} const off=Math.atan2(s,c)/(2*Math.PI);
+  const all=new Array(12).fill(0), bass=new Array(12).fill(0);
+  for(const [n,w,at] of peaks){const k=Math.round(n-off), d=n-off-k, near=Math.exp(-d*d/0.045), p=((k%12)+12)%12;all[p]+=w*near;if(at<260)bass[p]+=w*near;}
+  const even=v=>{const t=Math.max(...v)||1;return v.map(q=>q/t);};
+  return {all:even(all),bass:even(bass),cents:Math.round(off*100)};
+}
+const alike=(a,b)=>{const m=v=>v.reduce((p,q)=>p+q,0)/v.length, x=m(a), y=m(b);let p=0,q=0,r=0;for(let i=0;i<a.length;i++){p+=(a[i]-x)*(b[i]-y);q+=(a[i]-x)**2;r+=(b[i]-y)**2;}return p/Math.sqrt(q*r||1);};
+// the likeliest pairs of Sa (0 is C) and raags, best first; raags that share their notes come together
+function guessRaag(x,raags,rate,count=4){
+  const heard=noteStrengths(x,rate); if(!heard)return [];
+  const sets=new Map(); for(const [name,notes] of Object.entries(raags)){if(notes.length>9)continue;const k=notes.join();sets.has(k)?sets.get(k).names.push(name):sets.set(k,{notes,names:[name]});}
+  const out=[];
+  for(let sa=0;sa<12;sa++){
+    const all=heard.all.map((_,i)=>heard.all[(i+sa)%12]), bass=heard.bass.map((_,i)=>heard.bass[(i+sa)%12]);
+    for(const {notes,names} of sets.values()){
+      const want=all.map((_,i)=>!notes.includes(i)?0:i===0?1:i===7?0.8:i===5&&!notes.includes(7)?0.8:0.5);
+      const outside=all.reduce((t,v,i)=>t+(notes.includes(i)?0:v),0)/all.reduce((t,v)=>t+v,0);
+      out.push({sa,names,score:alike(all,want)-0.6*outside+0.25*bass[0]+0.08*bass[7]*(notes.includes(7)?1:0)});
+    }
+  }
+  return out.sort((a,b)=>b.score-a.score).slice(0,count);
+}
+// the one note being held, as {note: 0 is C, cents, hz, semi: from middle C}, or null if there was no steady note
+function heldNote(x,rate){
+  const N=1024, found=[];
+  for(let at=0;at+2*N<=x.length;at+=512){
+    let e=0; for(let i=0;i<N;i++)e+=x[at+i]**2; if(e/N<1e-5)continue;
+    const d=new Float32Array(N); let sum=0, hit=0;
+    for(let t=1;t<N&&!hit;t++){
+      let q=0; for(let i=0;i<N;i++){const v=x[at+i]-x[at+i+t];q+=v*v;} sum+=q; d[t]=sum?q*t/sum:1;
+      if(t>rate/900&&t>2&&d[t-1]<0.15&&d[t]>=d[t-1])hit=t-1;
+    }
+    if(hit>rate/900&&hit<rate/60){const [a,b,c]=[d[hit-1],d[hit],d[hit+1]];found.push(12*Math.log2(rate/(hit+0.5*(a-c)/((a-2*b+c)||1))/261.6256));}
+  }
+  if(found.length<7)return null;
+  const mid=[...found].sort((a,b)=>a-b)[found.length>>1], near=found.filter(v=>Math.abs(v-mid)<0.6); if(near.length<found.length*0.75)return null;
+  const n=near.reduce((a,b)=>a+b,0)/near.length, k=Math.round(n); return {note:((k%12)+12)%12,cents:Math.round((n-k)*100),hz:261.6256*2**(n/12),semi:n};
+}
+</script>
+<script>
+// The Find screen (experimental): your own Sa, from a note you hold twice, or the Sa and raag of a song, from its
+// recording or from the microphone. What it finds is then tried out loud, because the ear is the better judge.
+const find=(()=>{
+let run=0, stopMic=null, was=null, player=null, timers=[], tries=[], at=0, mode='', recorded=null;
+const panel=$('find'), wait=ms=>new Promise(ok=>setTimeout(ok,ms));
+const dots12=KEYS.map((k,i)=>{const s=document.createElement('span'), a=(i/12-0.25)*2*Math.PI; s.textContent=k; s.style.left=50+40*Math.cos(a)+'%'; s.style.top=50+40*Math.sin(a)+'%'; $('fring').append(s); return s;});
+const ring=(v,sa=-1,notes=[])=>dots12.forEach((s,i)=>{s.style.setProperty('--v',(v?.[i]||0).toFixed(2));s.classList.toggle('sa',i===sa);s.classList.toggle('in',notes.includes((i-sa+12)%12)&&sa>=0);});
+function say(big,title,text,...buttons){
+  $('fbig').textContent=big; $('ftitle').textContent=title; $('ftext').textContent=text;
+  $('fbtns').replaceChildren(...buttons.filter(Boolean).map(([t,go,main])=>{const b=document.createElement('button');b.textContent=t;b.onclick=go;if(main)b.className='main';return b;}));
+}
+const bar=p=>{$('fbar').style.width=Math.min(100,p*100)+'%';};
+// tries a Sa, and a raag if there is one, without keeping them
+function sound(sa,raag){
+  $('sa').value=sa; if(raag)$('raag').value=raag; $('drone').setAttribute('aria-pressed',true); tune();
+}
+function quiet(){for(const t of timers)clearTimeout(t);timers=[];send({t:'off',id:'find'});player?.pause();}
+function scaleUp(raag){
+  const up=[...RAAGS[raag],12], all=[...up,...up.slice(0,-1).reverse()];
+  all.forEach((n,i)=>timers.push(setTimeout(()=>send({t:i?'move':'on',id:'find',f:hz(n+12),inst:$('inst').value,b:0.5,v:0.8}),500+i*330)));
+  timers.push(setTimeout(()=>send({t:'off',id:'find'}),900+all.length*330));
+}
+function putBack(){if(!was)return;$('sa').value=was.sa;$('raag').value=was.raag;$('drone').setAttribute('aria-pressed',was.drone);tune();awake();}
+function halt(){run++;stopMic?.();stopMic=null;quiet();}
+function close(){halt();putBack();was=null;if(player){URL.revokeObjectURL(player.src);player=null;}panel.hidden=true;}
+function keep(sa,raag){
+  halt(); putBack(); was=null; close();
+  if(songMode.on())songs.use({sa:KEYS[sa],...(raag?{raag}:{})});
+  else{$('sa').value=sa;if(raag)$('raag').value=raag;for(const id of raag?['sa','raag']:['sa'])$(id).dispatchEvent(new Event('change',{bubbles:true}));}
+}
+// the microphone as plain samples, about 11,000 a second; nothing is kept or sent
+async function listen(seconds){
+  if(!navigator.mediaDevices?.getUserMedia)throw new Error('none');
+  expectAway(); const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+  const by=Math.max(1,Math.round(ctx.sampleRate/11025)), rate=ctx.sampleRate/by, buf=new Float32Array(Math.ceil(rate*seconds)), mic={rate,n:0,level:0,all:()=>buf.subarray(0,mic.n),last:s=>buf.subarray(Math.max(0,mic.n-Math.round(s*rate)),mic.n)};
+  const from=ctx.createMediaStreamSource(stream), node=ctx.createScriptProcessor(4096,1,1), mute=ctx.createGain(); mute.gain.value=0;
+  node.onaudioprocess=e=>{
+    const x=e.inputBuffer.getChannelData(0); let top=0;
+    if(mic.n+x.length/by>buf.length){buf.copyWithin(0,buf.length>>1);mic.n-=buf.length>>1;}
+    for(let i=0;i+by<=x.length;i+=by){let v=0;for(let k=0;k<by;k++)v+=x[i+k];buf[mic.n++]=v/by;top=Math.max(top,Math.abs(v/by));}
+    mic.level=top;
+  };
+  from.connect(node); node.connect(mute); mute.connect(ctx.destination);
+  stopMic=()=>{node.onaudioprocess=null;from.disconnect();node.disconnect();mute.disconnect();stream.getTracks().forEach(t=>t.stop());};
+  return mic;
+}
+const noMic=e=>say('','The microphone is not available',e.name==='NotAllowedError'?'Allow the microphone for this site in your browser, then try again.':'This browser would not open a microphone.',['Try again',()=>begin(mode),1]);
+async function begin(what){
+  halt(); const mine=run; mode=what; tries=[]; at=0; bar(0); ring();
+  putBack(); $('drone').setAttribute('aria-pressed',false); setup();   // the tanpura would be heard too
+  if(what==='voice')voice(mine).catch(e=>mine===run&&noMic(e)); else song(mine,what).catch(e=>{if(mine===run)what==='mic'?noMic(e):say('','That did not work','The recording could not be read.',['Listen with the microphone',()=>begin('mic'),1]);});
+}
+// your own Sa: two held notes have to agree
+async function voice(mine){
+  say('','Hold one note','Sing \u201cSaa\u201d where it feels easy, and hold it for two seconds.');
+  const mic=await listen(8); if(mine!==run){return;}
+  const takes=[]; let same=0, first=null, resting=false, still=0;
+  while(mine===run){
+    await wait(150); if(mine!==run)return;
+    const h=heldNote(mic.last(0.7),mic.rate); $('fbig').textContent=h?KEYS[h.note]:'\u2026'; ring(KEYS.map((_,i)=>h&&i===h.note?1:0));
+    if(!h){same=0;first=null;bar(takes.length/2);if(++still>=4)resting=false;continue;}
+    still=0; if(resting)continue;   // still the same breath as the last one
+    if(first===null||Math.abs(h.semi-first)>0.6){first=h.semi;same=0;}
+    bar((takes.length+Math.min(1,++same/9))/2);
+    if(same<9)continue;
+    const got=first=(h.semi+first)/2, match=takes.find(t=>{const d=((got-t)%12+18)%12-6;return Math.abs(d)<0.7;});
+    if(match!==undefined){
+      stopMic(); stopMic=null; const n=Math.round(got), sa=((n%12)+12)%12; bar(1); found(sa); return;
+    }
+    takes.push(got); same=0; first=null; resting=true; const name=KEYS[((Math.round(got)%12)+12)%12];
+    if(takes.length>3){stopMic();stopMic=null;say('','Let us start again','Those notes were all different. Pick one that feels easy and keep to it.',['Try again',()=>begin('voice'),1]);return;}
+    say(name,takes.length===1?`I heard ${name}`:`This time ${name}`,'Take a breath, then sing the same note again to check it.');
+  }
+}
+function found(sa){
+  ring(null,sa); sound(sa); awake();
+  say(KEYS[sa],`Your Sa is ${KEYS[sa]}`,'Both notes matched. The tanpura is playing it now: sing along and see if it feels right.',[`Use ${KEYS[sa]}`,()=>keep(sa),1],['A little lower',()=>found((sa+11)%12)],['A little higher',()=>found((sa+1)%12)],['Sing again',()=>begin('voice')]);
+}
+// a song: listen until the answer stops changing, then try the likeliest ones
+async function song(mine,what){
+  let x, rate, mic=null, from=0, to=0;
+  if(what==='recording'){
+    say('\u2026','Listening to the recording','Counting the notes it uses.');
+    recorded=await songs.sound(); if(mine!==run)return; if(!recorded)throw new Error('gone');
+    const d=await new OfflineAudioContext(1,1,11025).decodeAudioData(await recorded.blob.arrayBuffer()); if(mine!==run)return;
+    rate=d.sampleRate; from=Math.floor(recorded.from*rate); to=Math.min(d.length,Math.ceil(recorded.to*rate)); const a=d.getChannelData(0), b=d.numberOfChannels>1?d.getChannelData(1):null;
+    x=a.slice(from,to); if(b)for(let i=0;i<x.length;i++)x[i]=(x[i]+b[from+i])/2;
+  }else{
+    recorded=null; say('\u2026','Play the song nearby','Hold the phone near it. Singing works too. This takes 15 to 30 seconds.');
+    mic=await listen(34); if(mine!==run)return; rate=mic.rate;
+  }
+  let last='', same=0, best=[], step=0;
+  while(mine===run){
+    if(mic){
+      for(let i=0;i<8;i++){await wait(350);if(mine!==run)return;const live=noteStrengths(mic.last(2.2),rate);ring(live?.all);bar(mic.n/rate/30);}
+      if(mic.n/rate<8)continue; best=guessRaag(mic.all(),RAAGS,rate);
+    }else{step++;await wait(250);if(mine!==run)return;const part=x.subarray(0,Math.floor(x.length*step/4));best=guessRaag(part,RAAGS,rate);ring(noteStrengths(part,rate)?.all);bar(step/4);}
+    const top=best[0]; if(top){$('fbig').textContent=KEYS[top.sa]; $('ftitle').textContent=`It sounds like ${KEYS[top.sa]}, ${top.names[0]}`; $('ftext').textContent=mic?'Still checking. Keep the song playing.':'Still checking.';}
+    const key=top?top.sa+top.names[0]:''; same=key&&key===last?same+1:0; last=key;
+    if(mic?(same>=2&&mic.n/rate>14)||mic.n/rate>=30:step>=4)break;
+  }
+  stopMic?.(); stopMic=null;
+  if(!best.length){say('','I could not hear a tune','Try it louder or closer, or a part with singing.',['Try again',()=>begin(what),1]);return;}
+  tries=best; bar(1); attempt(0);
+}
+function attempt(i){
+  quiet(); at=i; const {sa,names}=tries[i], raag=names[0], more=i+1<tries.length; ring(null,sa,RAAGS[raag]); sound(sa,raag); awake();
+  if(recorded){player??=new Audio(URL.createObjectURL(recorded.blob)); player.volume=recorded.vol; player.currentTime=recorded.from; player.play().catch(()=>{});} else scaleUp(raag);
+  const others=names.length>1?` ${names.slice(1).join(' and ')} ${names.length>2?'have':'has'} the same notes.`:'';
+  say(KEYS[sa],`${KEYS[sa]} \u00b7 ${raag}`,`${i+1} of ${tries.length}. ${recorded?'The recording is playing with the tanpura.':'The tanpura and the raag are playing.'} Does it sound settled?${others}`,
+    ['Yes, use this',()=>keep(sa,raag),1],[more?'No, try the next':'Back to the first',()=>attempt(more?i+1:0)],...names.slice(1).map(n=>[`Use ${n}`,()=>keep(sa,n)]),['Listen again',()=>begin(mode)]);
+}
+async function open(what){
+  await start(); if(!$('tour').hidden)return;
+  $('tone').hidden=true; $('tonebtn').setAttribute('aria-pressed',false); songs.hush(); if(learning)$('lplay').click(); if(tablaOn)$('tabla').click();
+  if(!was)was={sa:$('sa').value,raag:$('raag').value,drone:$('drone').getAttribute('aria-pressed')}; panel.hidden=false; begin(what);
+}
+$('fvoice').onclick=()=>open('voice'); $('fsong').onclick=()=>open('mic'); $('esong').onclick=()=>open(songs.recorded()?'recording':'mic'); $('fshut').onclick=close;
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&!panel.hidden&&(stopMic||player||timers.length))close();});
 return {open,close};
 })();
 </script>
