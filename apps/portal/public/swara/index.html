@@ -1083,32 +1083,50 @@ try{if(localStorage.getItem('swara-taraf'))showPad(true);}catch(e){}
 <script id="tunes">
 // Tunes for the Learn button. Notes are [starts at (ms), length (ms), note, strength]. The note is in semitones,
 // 12 being the Sa in the middle of the keyboard, or a list of [ms into the note, semitones] steps for a slide.
-// Each line is [title, how many notes]. Traditional or out-of-copyright tunes only.
+// A slide step with a 1 after it is on the way to a note and is not named on screen. Each line is [title, how many notes]. Traditional or out-of-copyright tunes only.
 const TUNES=(()=>{
   // evenly timed tunes are written as [note, beats]
   const even=(ms,lines)=>{let at=0;return {lines:lines.map(([t,n])=>[t,n.length]),notes:lines.flatMap(([,n])=>n.map(([s,b])=>{const note=[at,Math.round(ms*b*0.88),s,1];at+=ms*b;return note;}))};};
   // tunes in Carnatic notation: a capital lasts one count and a small letter half; ; holds one count more and , half;
-  // .N is the lower octave and S' the upper; ~ slides to the next note
-  const written=(ms,pitch,lines)=>{
+  // .N is the lower octave and S' the upper; ~ slides to the next note, and * swings a note slowly (andolan).
+  // With meend set, slides take their time
+  const written=(ms,pitch,lines,meend=0)=>{
     let at=0; const notes=[], counts=[];
     for(const [title,text] of lines){
       const before=notes.length; let slide=false;
-      for(const w of text.match(/[~;,]|\.?[A-Za-z]'?/g)){
+      for(const w of text.match(/[~;,*]|\.?[A-Za-z]'?/g)){
         const last=notes.at(-1);
         if(w==='~'){slide=true;continue;}
+        if(w==='*'){last.push('swing');continue;}
         if(w===';'||w===','){const d=ms*(w===';'?1:0.5);last[1]+=d;at+=d;continue;}
         const letter=w.replace(/[.']/g,''), d=ms*(letter===letter.toUpperCase()?1:0.5);
         const semi=pitch[letter.toUpperCase()]-(w[0]==='.'?12:0)+(w.endsWith("'")?12:0);
-        if(slide){last[2].push([at-last[0],semi]);last[1]+=d;slide=false;}else notes.push([at,d-25,[[0,semi]],1]);
+        if(slide){
+          const from=last[2].at(-1)[1], begun=at-last[0], long=Math.min(meend,d*0.6);
+          for(let t=0;t<long;t+=20)last[2].push([begun+t,from+(semi-from)*(1-Math.cos(Math.PI*t/long))/2,1]);
+          last[2].push([begun+long,semi]);last[1]+=d;slide=false;}else notes.push([at,d-25,[[0,semi]],1]);
         at+=d;
       }
       counts.push([title,notes.length-before]);
     }
+    // andolan: up a little towards the next note and back, about three times in two seconds
+    for(const n of notes)if(n[4]){const [,semi]=n[2][0], turns=Math.max(1,Math.round((n[1]-300)/650)), each=(n[1]-300)/turns;n.length=4;
+      for(let t=0;t<=turns*each;t+=30)n[2].push([200+t,semi+0.45*(1-Math.cos(2*Math.PI*t/each))/2,1]);}
     return {lines:counts,notes};
   };
+  // aaroh, avroh and signature phrase, one note a beat. Scales and phrases follow published notation (Wikipedia,
+  // ragajunglism.org, riyazapp.com, NIOS); Yaman's aaroh is the owner's. Where to slide and swing is our reading.
+  const practice=(raag,about,pitch,[up,down,phrase])=>({name:raag+' practice',raag,about,practice:true,
+    ...written(750,{S:12,R:14,G:16,M:17,P:19,D:21,N:23,...pitch},[['Aaroh (going up)',up],['Avroh (coming down)',down],['Signature phrase',phrase]],320)});
   const run=s=>s.map((n,i)=>[n,i===s.length-1?2:1]);
   const tw=[12,12,19,19,21,21,19], kle=[17,17,16,16,14,14,12], up=[19,19,17,17,16,16,14];
   return [
+    practice('Bhupali','Rests on Ga and Dha. No Ma or Ni',{},["S R G P D S' ;","S' D P G R S ;","G ; R S .D ; S R G ; P~G ; D P G R~S ;"]),
+    practice('Yaman','Rests on Ga and Ni. Teevra Ma',{M:18},[".N R G M D N S' ;","S' N D P M G R S ; .N S ;",".N R G ; R S ; P~M G ; R~S ;"]),
+    practice('Durga','Rests on Ma and Sa. No Ga or Ni',{},["S R M P D S' ;","S' D P M R S ;","R M P D ; M P D ; M~R ; S R .D S ;"]),
+    practice('Bhairav','Rests on Dha and Re, both komal and gently swung',{R:13,D:20},["S R* ; G M P D* ; N S' ;","S' N D* ; P M G R* ; S ;","G M D* ; P ; G M R* ; ; S ;"]),
+    practice('Malkauns','Rests on Ma and Sa. No Re or Pa',{G:15,D:20,N:22},["S G M D N S' ;","S' N D M G S ;","G M D~M ; G M G~S ;"]),
+    practice('Bhairavi','Rests on Ma and Sa. Re Ga Dha Ni komal',{R:13,G:15,D:20,N:22},["S R G M P D N S' ;","S' N D P M G R S ;",".N S G M D P ; G M G R S ;"]),
     {name:'Sa Re Ga Ma practice',raag:'Bilawal',...even(520,[
       ['Going up',run([12,14,16,17,19,21,23,24])],
       ['Coming down',run([24,23,21,19,17,16,14,12])],
@@ -1299,9 +1317,12 @@ async function loadSmall(file){
 // a song is its setup; the recording and its parts are extras. A built-in song is stored only once it has been changed,
 // under 'b:' and its name, and shows its own details again when that is taken away.
 const BUILTIN=[...SONGBOOK.map(b=>({...b,id:'b:'+b.id,tune:TUNES.find(t=>t.name===b.tune)})),
-  ...TUNES.filter(t=>!SONGBOOK.some(b=>b.tune===t.name)).map(t=>({id:'b:'+t.name.toLowerCase().replace(/[^a-z]+/g,'-'),name:t.name,tune:t,set:{sa:'C#',raag:t.raag,oct:1,insts:['sitar','bansuri','veena'],drone:false,taal:'',bpm:120}}))];
+  ...TUNES.filter(t=>!SONGBOOK.some(b=>b.tune===t.name)).map(t=>({id:'b:'+t.name.toLowerCase().replace(/[^a-z]+/g,'-'),name:t.name,tune:t,practice:t.practice,about:t.about,
+    set:t.practice?{sa:'C#',raag:t.raag,oct:1,insts:['bansuri','sitar','sarangi'],drone:true,taal:'',bpm:80}:{sa:'C#',raag:t.raag,oct:1,insts:['sitar','bansuri','veena'],drone:false,taal:'',bpm:120}}))];
 const make=id=>{const def=BUILTIN.find(b=>b.id===id), rec=list.find(x=>x.id===id);
-  return structuredClone({dur:0,cuts:[],speed:1,vol:0.8,...def,...rec,...(def?{name:def.name,builtin:true}:{}),set:rec?.set||def?.set||songMode.fresh()});};
+  // raag practice is at the player's own Sa
+  const set=rec?.set||(def?.practice?{...def.set,sa:songMode.on()?song?.set.sa:songMode.fresh().sa}:def?.set)||songMode.fresh();
+  return structuredClone({dur:0,cuts:[],speed:1,vol:0.8,...def,...rec,...(def?{name:def.name,builtin:true}:{}),set});};
 const kept=({id,name,dur,cuts,speed,vol,set})=>({id,name,dur,cuts,speed,vol,set});
 const keepSong=()=>{
   if(!song)return; const k=structuredClone(kept(song)), i=list.findIndex(x=>x.id===k.id); if(i<0)list.push(k); else list[i]=k;
@@ -1369,7 +1390,7 @@ function load(blob){
 }
 // the list: your own songs first, then the built-in ones
 function listing(){
-  const own=list.filter(x=>!BUILTIN.some(b=>b.id===x.id)).map(x=>make(x.id)), groups=[['My songs',own],['Built in',BUILTIN.map(b=>make(b.id))]];
+  const own=list.filter(x=>!BUILTIN.some(b=>b.id===x.id)).map(x=>make(x.id)), built=p=>BUILTIN.filter(b=>!!b.practice===p).map(b=>make(b.id)), groups=[['My songs',own],['Raag practice: aaroh, avroh and signature phrase',built(true)],['Built in',built(false)]];
   $('slist').replaceChildren(...groups.filter(([,all])=>all.length).flatMap(([title,all])=>{
     const h=document.createElement('h3'), box=document.createElement('div'); h.textContent=title; box.className='all';
     box.append(...all.map(x=>{
@@ -1384,6 +1405,7 @@ function editing(on){$('songedit').hidden=!on;$('sedit').setAttribute('aria-pres
 function open(id){
   if(song)learn(false); song=make(id); panel(false); editing(false);
   songMode.enter(song.set,()=>{keepSong();if(!$('songedit').hidden)fields();},song.name);
+  if(song.practice)learn(true);
 }
 function close(){learn(false);editing(false);songMode.exit();song=null;}
 // Learn, inside a song: from its recording, or from notes that light the keys, where it has them
@@ -1533,7 +1555,7 @@ const inLine=()=>$('layout').value==='fourths'||$('layout').value==='octave';
 function chips(l){
   shownLine=l; const a=first(l);
   $('swars').replaceChildren(...now.notes.slice(a,a+now.lines[l][1]).map(n=>{
-    const s=document.createElement('span'), all=Array.isArray(n[2])?n[2].map(p=>p[1]):[n[2]];
+    const s=document.createElement('span'), all=Array.isArray(n[2])?n[2].filter(p=>!p[2]).map(p=>p[1]):[n[2]];
     // every note of a slide, with .Ni for the lower octave and Sa' for the upper
     all.forEach((semi,k)=>{
       const u=document.createElement('u'); u.textContent=noteName(semi);

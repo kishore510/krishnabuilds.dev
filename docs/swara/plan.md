@@ -30,8 +30,13 @@ The owner practises with a second device playing the song. These phases put it a
 
 - [x] **Songs** in place of Learn: a song is a setup, with or without a recording, and Learn is a switch inside it
 - [x] Built-in songs can be changed (tanpura, Taraf, instruments and so on) and put back
-- [ ] Song on one side and the instrument on the other: with one speaker the two blend and are hard to tell apart (owner's finding)
 - [ ] Listen, then play: a part plays, then the same length is left silent for the player
+
+### Raag practice
+
+- [x] Aaroh, avroh and signature phrase for Bhupali, Yaman, Durga, Bhairav, Malkauns and Bhairavi, with meend and andolan, at the player's own Sa
+- [ ] The owner checks each by ear; then more raags
+- [ ] Ear trainer: hear a phrase, choose between two raags, then see the phrase that gives it away
 
 ### Raags screen
 
