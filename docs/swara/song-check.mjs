@@ -128,7 +128,7 @@ await page.selectOption('#spart', '0'); ok((await state()).raag === 'Shankarabha
 await page.click('#tabla'); await page.click('#faster'); await page.click('#up'); await page.click('#tarafbtn'); await shot('songmode'); now = await state();
 await page.click('#learn'); ok(!(await page.isVisible('#strip')) && await page.isVisible('#sinsts') && await page.evaluate(() => player0.paused), 'turning Learn off leaves the song ready to play');
 await shot('play');
-ok(await page.textContent('#songsbtn') === '✕ Close song', 'the way out of a song is named');
+ok(await page.textContent('#songsbtn') === '✕ Maate <b>x</b>' && (await page.getAttribute('#songsbtn', 'aria-label')).startsWith('Close song'), 'the button that closes a song shows its name');
 await page.click('#songsbtn'); const back = await state();
 ok(await page.textContent('#songsbtn') === 'Songs' && !(await page.isVisible('#learn')), 'and Songs comes back');
 await page.evaluate(() => { names.value = 'abc'; names.dispatchEvent(new Event('change', { bubbles: true })); });

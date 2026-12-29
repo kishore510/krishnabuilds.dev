@@ -30,7 +30,7 @@ body{background:var(--bg);color:var(--ink);font:14px system-ui,sans-serif;displa
 <body>
 <style>
 header{display:flex;flex-wrap:wrap;gap:4px;padding:4px 6px;align-items:center;font-size:12px}
-header select,header button{padding:4px 6px}#raag{max-width:112px}#songsbtn,#learn{border-color:var(--brass)}@media (max-width:980px){header{gap:3px;padding:4px}header select,header button{padding:4px}}@media (max-width:870px){#raag{max-width:94px}#inst{max-width:86px}}@media (max-width:740px){header{gap:2px;padding:4px 3px;font-size:11px}header select{padding:4px 2px}header button{padding:4px 3px}#raag{max-width:76px}#inst{max-width:72px}.oct{gap:1px}.oct output{min-width:3em}}
+header select,header button{padding:4px 6px}#raag{max-width:112px}#songsbtn,#learn{border-color:var(--brass)}#songsbtn{max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}@media (max-width:870px){#songsbtn{max-width:108px}}@media (min-width:1000px){#songsbtn{max-width:240px}}@media (max-width:980px){header{gap:3px;padding:4px}header select,header button{padding:4px}}@media (max-width:870px){#raag{max-width:94px}#inst{max-width:86px}}@media (max-width:740px){header{gap:2px;padding:4px 3px;font-size:11px}header select{padding:4px 2px}header button{padding:4px 3px}#raag{max-width:76px}#inst{max-width:72px}.oct{gap:1px}.oct output{min-width:3em}}
 .oct{display:flex;align-items:center;gap:4px}.oct output{min-width:3.6em;text-align:center}
 h1{font:600 15px Georgia,serif;color:var(--brass);margin-right:6px}@media (max-width:980px){h1{display:none}}
 select,button{background:var(--panel);color:var(--ink);border:1px solid #6b4a2b;border-radius:8px;padding:7px 9px;font:inherit}
@@ -85,7 +85,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 <span id="songbits" hidden><select id="spart" aria-label="Part of the song"></select><button id="sprev" aria-label="Start of this part, or the part before">&#9198;&#65038;</button><button id="sback" aria-label="Back 5 seconds">&minus;5s</button><button id="splay">&#9654; Play</button><button id="sfwd" aria-label="Forward 5 seconds">+5s</button><button id="snext" aria-label="Next part">&#9197;&#65038;</button><button id="sloop" aria-pressed="true">Repeat</button><button id="sslow" aria-label="Slower">&minus;</button><output id="sspeed"></output><button id="sfast" aria-label="Faster">+</button><button id="scut">Split here</button></span><span id="nobits" hidden><span id="binfo">To learn this song here, add a recording of it from your phone. An MP3 or a screen recording will do.</span><button id="sadd">+ Add recording</button></span></div>
 <div id="strip" hidden role="slider" aria-label="Place in the song" aria-valuemin="0" tabindex="0"><div id="blocks"></div><i id="head"></i><output id="stime"></output></div><input type="file" id="sfile" accept="audio/*,video/*" hidden><div id="smsg" role="status" hidden></div>
 <div id="swars" hidden></div>
-<main id="stage"><div id="pad" hidden role="img" aria-label="Taraf pad: hold it while you play to make the strings ring. Up rings more, right is brighter."><i></i><span style="top:8px"><b>More ring</b></span><span style="bottom:22px"><b>Less ring</b></span><span style="bottom:4px;color:var(--dim)">soft &#8596; bright</span><div id="ripple" hidden></div></div><div id="turn">Turn your phone sideways to play</div><div id="songedit" class="pop" hidden><div class="top"><b>Edit</b><button id="sshut" aria-label="Close">&times;</button></div>
+<main id="stage"><div id="pad" hidden role="img" aria-label="Taraf pad: hold it while you play to make the strings ring. Up rings more, right is brighter."><i></i><span style="top:8px"><b>More ring</b></span><span style="bottom:22px"><b>Less ring</b></span><span style="bottom:4px;color:var(--dim)">soft &#8596; bright</span><div id="ripple" hidden></div></div><div id="turn">Turn your phone sideways to play</div><div id="songedit" class="pop" hidden><div class="top"><b id="ename"></b><button id="sshut" aria-label="Close">&times;</button></div>
 <div id="erec"><label id="svolrow">Song volume <input type="range" id="svol" min="0" max="1" step="0.05"></label>
 <label>Part name <input id="pname" maxlength="40" autocomplete="off"></label>
 <div class="line"><span>Starts at <output id="pstart"></output></span><button id="pearly" aria-label="Start this part earlier">&minus;0.2s</button><button id="plate" aria-label="Start this part later">+0.2s</button><button id="pjoin">Join to part before</button></div>
@@ -1066,6 +1066,7 @@ const TUNES=(()=>{
 #songbits #spart{max-width:130px}#songbits button{white-space:nowrap}#sspeed{min-width:3em;text-align:center}
 /* the names give way first, so every button stays on the screen */
 #learnbar #tline,#songbits #spart{flex:0 1 auto;min-width:44px}#songbits button,#songbits output{flex:none}
+@media (max-width:999px){#sinsts span{display:none}}   /* the song's name matters more here; Sa and raag are in Edit */
 @media (max-width:870px){:fullscreen .songmode #full{display:none}}
 @media (max-width:870px){#learnbar{gap:3px}#learnbar select,#learnbar button{padding:3px 5px}#songbits #sspeed{min-width:2.7em}.songmode header{gap:3px}.songmode header button{padding:5px 4px}.songmode .oct{gap:1px}.songmode .oct output{min-width:3em}#sinsts span{display:none}}
 @media (max-width:600px){#songbits #spart{flex:1}}
@@ -1134,22 +1135,24 @@ function raag(v){
   if(!has('raag',v))return; if($('raag').value!==v){$('raag').value=v;tune();}
   $('sraag').textContent=set.raags?.length>1?`${v} \u21c4`:`${set.sa} \u00b7 ${v}`;
 }
-function enter(s,save){
+// the button that closes a song carries its name, so it is always clear which one is open
+function name(t){$('songsbtn').textContent='\u2715 '+t;$('songsbtn').setAttribute('aria-label','Close song: '+t);$('ename').textContent=t;}
+function enter(s,save,t){
   if(!before){before={...now(),tabla:tablaOn,taal:$('taal').value};if(tablaOn)tabla(false);}
   else if(tablaOn)tabla(false);
-  set=s; changed=save||(()=>{}); document.body.classList.add('songmode'); $('songsbtn').textContent='\u2715 Close song'; $('songsbtn').setAttribute('aria-pressed',true); $('learn').hidden=$('sedit').hidden=false; $('sinsts').hidden=false;
+  set=s; changed=save||(()=>{}); document.body.classList.add('songmode'); name(t); $('songsbtn').setAttribute('aria-pressed',true); $('learn').hidden=$('sedit').hidden=false; $('sinsts').hidden=false;
   if(set.insts[0])$('inst').value=set.insts[0]; apply(); bar();
 }
 function update(s){set=s;apply();bar();}
 function exit(){
   if(!before)return; const b=before; before=null; set=b; changed=()=>{};
   if(tablaOn)tabla(false); apply(); $('inst').value=b.insts[0]; if(b.tabla)tabla(true);
-  set=null; document.body.classList.remove('songmode'); $('songsbtn').textContent='Songs'; $('songsbtn').setAttribute('aria-pressed',false); $('learn').hidden=$('sedit').hidden=true; $('sinsts').hidden=true; awake();
+  set=null; document.body.classList.remove('songmode'); $('songsbtn').textContent='Songs'; $('songsbtn').removeAttribute('aria-label'); $('songsbtn').setAttribute('aria-pressed',false); $('learn').hidden=$('sedit').hidden=true; $('sinsts').hidden=true; awake();
 }
 // what is changed in the top bar while a song is open belongs to the song, and is remembered with it
 const note=()=>{if(!before)return;Object.assign(set,{oct,drone:pressed('drone'),taraf:!$('pad').hidden});if(tablaOn){set.taal=$('taal').value;set.bpm=bpm;}changed();};
 for(const id of ['up','down','slower','faster','drone','tarafbtn'])$(id).addEventListener('click',note); $('taal').addEventListener('change',note);
-return {enter,update,exit,play,raag,fresh,title,on:()=>!!before};
+return {enter,name,update,exit,play,raag,fresh,title,on:()=>!!before};
 })();
 </script>
 <script>
@@ -1300,7 +1303,7 @@ function panel(on){$('songlist').hidden=!on;$('songsbtn').setAttribute('aria-pre
 function editing(on){$('songedit').hidden=!on;$('sedit').setAttribute('aria-pressed',on);if(on)fields();}
 function open(id){
   if(song)learn(false); song=make(id); panel(false); editing(false);
-  songMode.enter(song.set,()=>{keepSong();if(!$('songedit').hidden)fields();});
+  songMode.enter(song.set,()=>{keepSong();if(!$('songedit').hidden)fields();},song.name);
 }
 function close(){learn(false);editing(false);songMode.exit();song=null;}
 // Learn, inside a song: from its recording, or from notes that light the keys, where it has them
@@ -1397,7 +1400,7 @@ $('pjoin').onclick=()=>{const i=current();if(!i)return;song.cuts.splice(i,1);if(
 let naming=null;
 $('pname').onfocus=()=>{naming=song.cuts[current()];}; $('pname').onblur=()=>{naming=null;if(song&&!$('songedit').hidden)fields();};
 $('pname').oninput=()=>{if(!naming)return;naming.name=$('pname').value.trim();show();keepSong();};
-$('sname').onchange=()=>{song.name=$('sname').value.trim()||song.name;keepSong();};
+$('sname').onchange=()=>{song.name=$('sname').value.trim()||song.name;songMode.name(song.name);keepSong();};
 for(const id of ['pname','sname'])$(id).onkeydown=e=>{if(e.key==='Enter')e.target.blur();};
 $('svol').oninput=()=>{A.volume=song.vol=+$('svol').value;}; $('svol').onchange=keepSong;
 A.volume=0.5; if(A.volume!==0.5)$('svolrow').hidden=true;   // iPhones only let the volume buttons do this
