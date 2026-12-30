@@ -33,6 +33,7 @@
 - 15a: 14: Close from above on a wooden board: a young woman's hands with green glass bangles fold two of {arise} into a green leaf and tie it with thin brown twine; beside them a row of finished ones, each {parcel}. {noface}
 - 17a: 17 lakshmi: Low angle past the big spoked wooden wheel of {cart}, large in front; Lakshmi looks down at the wheel and laughs, one hand pointing at it, bright morning sky behind her. Only her.
 - 17b: 17: A village bullock race on a dusty temple ground: two strong white bullocks with painted horns and marigold garlands gallop towards us pulling a light wooden frame, the driver leaning back, dust flying, drummers and a cheering crowd along the ropes, a small white temple tower behind.
+- 18a: 18: The fair picture itself with no haze over the pan (retouched by hand from s18, not painted), so the close shots stay clear and the moving steam does the work.
 - 19a: 19: Very close: a small round brass pot tipped right over by a young woman's hand with green glass bangles, one last golden drop of ghee falling from its lip towards the hot pan below. Blurred festival colours behind. {noface}
 - 19b: 19 raju: Close on Raju at the cart, jaw set, looking straight ahead, one forearm firmly pushing {tin} away to the edge of the cart. A long blurred queue behind him. Only he is in focus.
 - 20a: 20 raju: Raju stands before the cart facing the crowd, both palms joined, head a little bowed, ashamed but honest; we look over the blurred shoulders and backs of the waiting villagers, all gone still. Golden dusty light. Nobody holds a pot. Only his face is seen.
@@ -208,12 +209,12 @@
 
 - 0 s18 1.04 50 50 > 1.2 50 52 | fade | dust | area cloth 41 5 34 7
 - #2 17b 1.35 30 44 > 1.3 66 44 | dust
-- #3 s18 1.8 14 48 > 1.9 14 46 | dust
-- #4 s18 1.8 88 50 > 1.9 88 48 | dust
-- #5 s18 1.8 50 76 > 1.95 54 80 | dust | area smoke 42 46 14 20
-- #5+3.6 s18 1.7 86 42 > 1.8 84 40 | dust
-- #6 s18 1.9 66 36 > 2 66 40 | dust
-- #7 s18 1.9 45 40 > 2.15 44 34 | dust
+- #3 18a 1.8 14 48 > 1.9 14 46 | dust
+- #4 18a 1.8 88 50 > 1.9 88 48 | dust
+- #5 18a 1.8 50 76 > 1.95 54 80 | dust | area smoke 42 46 14 20 | area smoke 58 60 14 14
+- #5+3.6 18a 1.7 86 42 > 1.8 84 40 | dust
+- #6 18a 1.9 66 36 > 2 66 40 | dust
+- #7 18a 1.9 45 40 > 2.15 44 34 | dust
 
 ## Scene 19
 
