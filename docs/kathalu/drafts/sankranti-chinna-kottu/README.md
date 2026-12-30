@@ -37,6 +37,8 @@ tied to these exact words, and any change needs the owner to read it again.
 - **YouTube words**: spell it "Sankranthi" (with "th") in the title and search
   words, which is how people type it. Uploads are private; the owner sets the
   date. No burned-in captions on the full story.
+- **A Short for it**: ask the owner once the story is assembled. `pnpm short`,
+  in "Shorts" in `docs/kathalu/making-a-story.md`.
 
 ## Dates
 

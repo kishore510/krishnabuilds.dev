@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.45.0 (2026-12-30): a maker for full-screen YouTube Shorts
+
+- `pnpm short make <name>` cuts a full-screen vertical Short from a finished story's own pictures and narration, with a hook at the start, words on screen and an end card. It is free: no Gemini.
+- `pnpm short upload <name>` shows what YouTube would be sent, and with `--go` uploads it private. A Short already on YouTube is refused.
+- The recipes of six Shorts are in `shorts/`, to copy from.
+
 ## 0.44.0 (2026-12-27): film-style shots in the story tool
 
 - `pnpm story shots <id>`: a story's camera shots are written in a plain-text `shots.md` beside its draft. The tool checks them, says what the pictures will cost, paints them, puts the cut into the story and makes sheets of every shot to look through.
