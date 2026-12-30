@@ -94,6 +94,21 @@ export const SEARCH = /** @type {Record<string, { te: string, en: string, tags: 
 });
 
 /**
+ * A story for a festival leads with the festival's own search words, and
+ * `titleEn` spells it as people type it (Sankranthi, with "th").
+ * @type {Record<string, { te: string, en: string, tags: string[], hash: string, titleEn: string }>}
+ */
+const FESTIVAL = {
+  "sankranti-chinna-kottu": {
+    te: "సంక్రాంతి కథ",
+    en: "Sankranthi Story in Telugu",
+    titleEn: "A Tiny Sankranthi Stall",
+    tags: ["Sankranthi story in Telugu", "Sankranthi stories", "Sankranthi kathalu", "సంక్రాంతి కథలు", "Telugu village stories", "palle kathalu", "తెలుగు కథలు"],
+    hash: "#సంక్రాంతి #Sankranthi #పల్లెకథలు",
+  },
+};
+
+/**
  * A search-first title (the owner's call, 2026-12-21): the Telugu title, the
  * kind of tale as people search for it, then the English title where it
  * fits, all within YouTube's 100 characters.
@@ -132,8 +147,9 @@ export function opening(story, max = 220) {
 export function metadata(story, opts = {}) {
   const lat = latinFor(story);
   const url = `${ORIGIN}/${story.id}/`;
-  const kind = SEARCH[story.series?.id ?? ""] ?? SEARCH[""];
-  const title = searchTitle(story.title, story.titleEn, kind);
+  const festival = FESTIVAL[story.id];
+  const kind = festival ?? SEARCH[story.series?.id ?? ""] ?? SEARCH[""];
+  const title = searchTitle(story.title, festival?.titleEn ?? story.titleEn, kind);
   const themes = story.themes.map((t) => THEMES.find((x) => x.id === t)?.titleEn).filter(Boolean);
   const description = clean(
     [

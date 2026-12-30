@@ -8,7 +8,7 @@ published: 2027-01-12
 themes: festivals, together
 summary: A newly married couple, one old cart, and four festival days to make it work.
 description: Raju and Lakshmi put everything they have into a little cart of ariselu for Sankranti, and on the first day nobody buys a single one. Over four festival days they learn to watch the street and find what people really need. A long Telugu village tale, with painted pictures and voices that tell it.
-place: The bus-stop junction of Erramattipalle, a red-soil village, over the four days of Sankranti some years ago
+place: Erramattipalle, a red-soil village, at its bus-stop junction over the four days of Sankranti some years ago
 moral: ఓడిపోయిన చోటే ఆగి చూస్తే, గెలిచే దారి కనిపిస్తుంది.
 style: stories/gowri-hotel/img/s6.jpg
 voice: Achernar
