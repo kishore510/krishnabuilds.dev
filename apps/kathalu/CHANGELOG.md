@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.46.0 (2026-12-30): A Tiny Sankranti Stall
+
+- Sankrantiki Chinna Kottu (A Tiny Sankranti Stall), story 34: a newly married couple put all they have into one cart of ariselu for Sankranti, sell nothing on the first day, and learn to watch the street before selling to it. 24 scenes, 9 minutes 35 seconds, live on 12 January 2027.
+- Cut like a film from the start: 160 camera shots over 51 paintings, with rain and lightning, mist, steam, flames, blowing cloth and leaves, and marigold petals at the end.
+- Achernar narrates, with Puck (Raju), Laomedeia (Lakshmi), Rasalgethi (Seshayya), Sadachbia (the conductor), Gacrux (Ammamma), Leda (Seenu), Zephyr (the hungry boy), Sulafat (the village women) and Orus (the men in the crowd).
+
 ## 0.45.0 (2026-12-30): a maker for full-screen YouTube Shorts
 
 - `pnpm short make <name>` cuts a full-screen vertical Short from a finished story's own pictures and narration, with a hook at the start, words on screen and an end card. It is free: no Gemini.

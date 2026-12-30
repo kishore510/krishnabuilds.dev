@@ -85,7 +85,7 @@ once the video is uploaded and scheduled, so its link is there from the start.
 | 1 January (Friday extra) | The thieves who watered the garden (Tenali, one short story), scheduled |
 | 5 January | L1, Mother-in-Law's Pickle (https://youtu.be/jfPjthBDvBU), scheduled; moved up from 26 January |
 | 8 January (Friday extra) | The Guard's Share (Tenali, one short story), scheduled |
-| 12 January | L6, A Tiny Sankranti Stall (`sankranti-chinna-kottu`): written and read by the owner, to be made; start from `docs/kathalu/drafts/sankranti-chinna-kottu/README.md` |
+| 12 January | L6, A Tiny Sankranti Stall (`sankranti-chinna-kottu`): made (0.46.0); to upload and schedule |
 | 19 January | Set B, Tathacharya's Tricks (Tenali), scheduled |
 | 26 January | Panchatantra Moral Stories (collection, https://youtu.be/TBBvIBiWrWw), scheduled; moved back from 5 January |
 | 2 February | Long: W1, Ammamma, why? How did food keep without a fridge? (a test, below) |

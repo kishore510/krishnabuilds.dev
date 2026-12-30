@@ -14,6 +14,7 @@ style: stories/gowri-hotel/img/s6.jpg
 voice: Achernar
 direction: Tell it warmly and simply, like a grown-up remembering real people. The rain quietly, the night talk softly, the first customers with rising hope, the Kanuma rush quick and breathless, the end with a contented smile. Never babyish.
 cover: 18
+coverEn: none
 
 ## Characters
 
@@ -33,6 +34,12 @@ cover: 18
 - లక్ష్మి: Lakshmi
 - లక్ష్మీ: Lakshmi
 - శేషయ్య: Seshayya
+- అమ్మాల్సింది: ammaalsindi
+- డ్రైవర్లు: driverlu
+- కండక్టర్: conductor
+- డ్యూటీయే: dutiye
+- హోటల్లో: hotello
+- రాజే: Raaje
 
 ## Voices
 

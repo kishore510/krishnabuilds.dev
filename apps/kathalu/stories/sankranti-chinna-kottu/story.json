@@ -10,6 +10,7 @@
   "themes": ["festivals", "together"],
   "summary": "A newly married couple, one old cart, and four festival days to make it work.",
   "cover": 18,
+  "coverEn": "none",
   "translit": {
     "ఎర్రమట్టిపల్లె": "Erramattipalle",
     "సీను": "Seenu",
@@ -17,7 +18,13 @@
     "రాజు": "Raju",
     "లక్ష్మి": "Lakshmi",
     "లక్ష్మీ": "Lakshmi",
-    "శేషయ్య": "Seshayya"
+    "శేషయ్య": "Seshayya",
+    "అమ్మాల్సింది": "ammaalsindi",
+    "డ్రైవర్లు": "driverlu",
+    "కండక్టర్": "conductor",
+    "డ్యూటీయే": "dutiye",
+    "హోటల్లో": "hotello",
+    "రాజే": "Raaje"
   },
   "narration": {
     "file": "narration.mp3",
