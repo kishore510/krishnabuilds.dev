@@ -85,13 +85,14 @@ once the video is uploaded and scheduled, so its link is there from the start.
 | 1 January (Friday extra) | The thieves who watered the garden (Tenali, one short story), scheduled |
 | 5 January | L1, Mother-in-Law's Pickle (https://youtu.be/jfPjthBDvBU), scheduled; moved up from 26 January |
 | 8 January (Friday extra) | The Guard's Share (Tenali, one short story), scheduled |
-| 13 January | Set C, Ammamma's Six Tastes of Life, scheduled |
+| 12 January | L6, A Tiny Sankranti Stall (`sankranti-chinna-kottu`): written and read by the owner, to be made; start from `docs/kathalu/drafts/sankranti-chinna-kottu/README.md` |
 | 19 January | Set B, Tathacharya's Tricks (Tenali), scheduled |
 | 26 January | Panchatantra Moral Stories (collection, https://youtu.be/TBBvIBiWrWw), scheduled; moved back from 5 January |
 | 2 February | Long: W1, Ammamma, why? How did food keep without a fridge? (a test, below) |
 | 9 February | Set D, the Panchatantra finale: the blue jackal, the three crooks, the talkative tortoise |
 | 16 February | Long: T1, The 17 horses (Tenali), moved up from 9 March |
 | 23 February | A village set, to be chosen |
+| 23 March | Set C, Ammamma's Six Tastes of Life, scheduled; moved back from 13 January, as it is an Ugadi story (Ugadi is 7 April) |
 | From March | Decided after the look at the figures at the end of February. Waiting: L2 The three brothers of Pedapalli, L3 The miser and his servant, L4 A wedding in Erramattipalle, L5 Pullamma's market stall, T2 The two mothers (April) |
 
 **February alternates (the owner's call, 2026-12-27):** a long story one
