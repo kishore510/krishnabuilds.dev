@@ -1,0 +1,85 @@
+{
+  "story": "pilli-paalu",
+  "youtube": "VlZZV2dB17A",
+  "hook": [
+    "ఈ పిల్లి పాలు తాగదు!",
+    "ఎందుకో తెలుసా?"
+  ],
+  "end": "పాలు తాగని పిల్లి",
+  "title": "ఈ పిల్లి పాలు తాగదు! ఎందుకో తెలుసా? 😹",
+  "full": "3TzTjLECcYY",
+  "fullEn": "The Cat That Wouldn't Drink Milk",
+  "tags": [
+    "తెనాలి రామకృష్ణ కథలు",
+    "Tenali Ramakrishna stories"
+  ],
+  "hashtags": [
+    "#TenaliRamakrishna"
+  ],
+  "cuts": [
+    {
+      "from": 33.9,
+      "to": 39.55,
+      "shots": [
+        { "at": 0, "picture": "s2", "from": [1, 40, 50], "to": [1.2, 37, 50] }
+      ]
+    },
+    {
+      "from": 39.8,
+      "to": 44.35,
+      "shots": [
+        { "at": 0, "picture": "s2", "from": [1.4, 35, 52], "to": [1.7, 35, 50] }
+      ]
+    },
+    {
+      "from": 45.1,
+      "to": 48.3,
+      "shots": [
+        { "at": 0, "picture": "s3", "from": [1.3, 46, 68], "to": [1.55, 45, 66], "shake": 2 }
+      ]
+    },
+    {
+      "from": 113.8,
+      "to": 118.85,
+      "shots": [
+        { "at": 0, "picture": "s6", "from": [1, 20, 50], "to": [1.12, 24, 55] }
+      ]
+    },
+    {
+      "from": 125,
+      "to": 131.65,
+      "shots": [
+        { "at": 0, "picture": "s6", "from": [1.35, 70, 52], "to": [1.5, 70, 50] }
+      ]
+    },
+    {
+      "from": 132.1,
+      "to": 136.35,
+      "shots": [
+        { "at": 0, "picture": "s6", "from": [1.4, 78, 25], "to": [1.55, 78, 22] }
+      ]
+    },
+    {
+      "from": 137.05,
+      "to": 144.85,
+      "shots": [
+        { "at": 0, "picture": "s6", "from": [1.45, 58, 25], "to": [1.55, 58, 24] },
+        { "at": 3.8, "picture": "s6", "from": [1.5, 52, 62], "to": [1.75, 52, 60] }
+      ]
+    },
+    {
+      "from": 145.25,
+      "to": 148.85,
+      "shots": [
+        { "at": 0, "picture": "s7", "from": [2, 79, 70], "to": [2.2, 79, 66] }
+      ]
+    },
+    {
+      "from": 149,
+      "to": 154.6,
+      "shots": [
+        { "at": 0, "picture": "s6", "from": [1.8, 52, 66], "to": [2, 52, 66], "shake": 2 }
+      ]
+    }
+  ]
+}

@@ -652,6 +652,39 @@ past the budget they give.
   clips' own sound quietly under it (no captions, unless `--captions`).
 - Gemini's per-minute limit (a 429) is waited out and asked again.
 
+## Shorts
+
+A full-screen Short (1080x1920, under a minute) from a story that is already
+assembled, for YouTube only. Free. This is not `<id>-short.mp4` from `pnpm
+story video`, which is only the wide picture in a tall frame; the owner
+turned that look down (2026-12-28).
+
+1. `pnpm short cues <story>`: the lines and their times. Pick one small
+   moment that makes sense alone: a hook, a build, a laugh. 35 to 50 seconds.
+2. Write `shorts/<name>.json`, copying one that is there (`goat.json`):
+   - `cuts`: stretches of the narration, `from` and `to` in seconds, starting
+     and ending just outside a line's times;
+   - each cut's `shots`: `at` (seconds into the cut), `picture` (a file in
+     the story's `img/`, no `.jpg`), and `from` and `to` as `[zoom, x%, y%]`,
+     the point of the painting to centre on. At zoom 1 only about 31% of the
+     painting's width shows, so aim at a face. `shake`: 1 strong, 2 gentle;
+   - `hook`: the banner's two lines for the first five seconds, and `hookTop`
+     (190 by default) to move it off a face;
+   - `end` (the story's name on the end card), `title`, `full` (the full
+     story's video id), `fullEn`, `tags`, `hashtags`.
+3. `pnpm short make <name>`: under a minute, into `$KATHALU_WORK/shorts/`.
+   Look at a frame from every shot. The owner checks the Telugu of the hook
+   and title, and listens.
+4. `pnpm short upload <name>` shows what would be sent; `--go` only on the
+   owner's yes. It goes up private; the owner sets the date and the Related
+   video in Studio. Commit the `youtube` id it writes, so it is never sent
+   twice.
+
+The words stay burned in on Shorts (the owner's call, 2026-12-28), never on
+full stories. Not every video needs one. Post them **ahead** of a season, not
+in it. The Papayya Short (`jMOc-bAALR8`) came from an earlier version of the
+tool, so it has no recipe here.
+
 ## Before it ships
 
 1. The owner has read the Telugu (`approve`).
