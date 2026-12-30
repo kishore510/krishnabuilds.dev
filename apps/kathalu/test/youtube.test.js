@@ -29,6 +29,15 @@ describe("privacy", () => {
 describe("metadata", () => {
   const meta = metadata(story);
 
+  it("leads a festival story with the festival's search words", () => {
+    const own = JSON.parse(readFileSync(`${APP_DIR}stories/sankranti-chinna-kottu/story.json`, "utf8"));
+    const { title, tags, description } = metadata(own).snippet;
+    expect(title).toBe("సంక్రాంతికి చిన్న కొట్టు | సంక్రాంతి కథ | A Tiny Sankranthi Stall | Sankranthi Story in Telugu");
+    expect(tags).toContain("Sankranthi stories");
+    // Who gave the ghee is the ending: the words must not tell it.
+    expect(`${title} ${description}`).not.toMatch(/ghee|నెయ్యి|నేతి/i);
+  });
+
   it("fits YouTube's limits", () => {
     expect(meta.snippet.title.length).toBeLessThanOrEqual(100);
     expect(Buffer.byteLength(meta.snippet.description)).toBeLessThanOrEqual(5000);

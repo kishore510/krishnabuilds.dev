@@ -48,6 +48,46 @@ export const SITE = "kathalu.krishnabuilds.dev";
  */
 export const INTRO = { file: "tools/assets/veena.mp3", seconds: 1.2, volume: 0.55, fadeIn: 0.5 };
 
+/**
+ * A teaser before the opening (the owner's, 2026-12-30: the question that
+ * keeps people watching comes first): a few shots of the story to come, under
+ * lines cut from its own recording, then black. Kept as `teaser.json` in the
+ * story's folder and only on its YouTube video, never on the site's page.
+ * @typedef {{ seconds: number, lines: { at: number, from: number, to: number, te: string }[], shots: import("../../scripts/story.mjs").Shot[] }} Teaser
+ */
+
+/** What is wrong with a teaser: its words must be the story's own, already read and recorded. @param {Teaser} teaser @param {{ narration: { seconds: number }, cues: [number, number, string][] }} story */
+export function teaserProblems(teaser, story) {
+  const out = [];
+  if (!(teaser.seconds > 0 && teaser.seconds <= 15)) out.push("a teaser is 15 s at most");
+  if (teaser.shots[0]?.t !== 0) out.push("its first shot starts at 0");
+  teaser.shots.forEach((s, i) => {
+    if (s.t >= (teaser.shots[i + 1]?.t ?? teaser.seconds)) out.push(`shot ${i + 1} ends before it starts`);
+  });
+  let last = 0;
+  for (const l of teaser.lines) {
+    const end = l.at + l.to - l.from;
+    if (l.from >= l.to || l.at < last || end > teaser.seconds) out.push(`"${l.te}" does not fit its place`);
+    last = end;
+    if (!story.cues.some(([a, b, te]) => a - 0.5 <= l.from && l.to <= b + 0.5 && te.includes(l.te))) out.push(`"${l.te}" is not said there in the story`);
+  }
+  return out;
+}
+
+/** The teaser's picture (input 0) and its lines from the narration (input 1), ending on black. @param {Teaser} t */
+export function teaserGraph(t) {
+  const n = t.lines.length;
+  return [
+    `[0:v]settb=1/${FPS},fade=t=out:st=${(t.seconds - 0.7).toFixed(2)}:d=0.5,format=yuv420p[vout]`,
+    `[1:a]aresample=44100,asplit=${n}${t.lines.map((_, i) => `[s${i}]`).join("")}`,
+    ...t.lines.map((l, i) => {
+      const d = l.to - l.from;
+      return `[s${i}]atrim=${l.from}:${l.to},asetpts=PTS-STARTPTS,afade=t=in:d=0.03,afade=t=out:st=${(d - 0.08).toFixed(2)}:d=0.08,adelay=${Math.round(l.at * 1000)}:all=1[l${i}]`;
+    }),
+    `${t.lines.map((_, i) => `[l${i}]`).join("")}amix=inputs=${n}:normalize=0,apad,atrim=0:${t.seconds}[aout]`,
+  ].join(";\n");
+}
+
 export const END_SCREEN = { file: "tools/assets/end-screen.mp4", seconds: 7, fadeIn: 0.6 };
 
 /**
