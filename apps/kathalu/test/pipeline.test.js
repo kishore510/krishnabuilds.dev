@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 
 import { describe, expect, it } from "vitest";
@@ -12,7 +12,7 @@ import { budgetPence, clipPlan, finishGraph, hasSpeech, motionPrompt, pence, pou
 import { shotFrames } from "../tools/lib/film.mjs";
 import { money, paying, TTS_MODEL } from "../tools/lib/services.mjs";
 import { cutShots, parseShots, shotListProblems, shotPrompt } from "../tools/lib/shots.mjs";
-import { assTime, buildAss, buildCoverAss, buildSrt, camExpr, CHANNEL, coverGraph, coverLayout, coverLines, coverOverlaySvg, END_SCREEN, filmGraph, filterGraph, INTRO, MOTION, sceneFrames, shortCut, videoPictures } from "../tools/lib/video.mjs";
+import { assTime, buildAss, buildCoverAss, buildSrt, camExpr, CHANNEL, coverGraph, coverLayout, coverLines, coverOverlaySvg, END_SCREEN, filmGraph, filterGraph, INTRO, MOTION, sceneFrames, shortCut, teaserGraph, teaserProblems, videoPictures } from "../tools/lib/video.mjs";
 
 const read = (path) => readFileSync(`${APP_DIR}${path}`, "utf8");
 const story = JSON.parse(read("stories/chillu-kunda/story.json"));
@@ -689,6 +689,17 @@ over two lines -->
     expect(() => cutShots(parseShots(text.replace("- 4 jar-red", "- 11 jar-red")), [0, 10], cues, 20)).toThrow(/after scene 1 ends/);
     expect(() => cutShots(parseShots(text.replace("- #2", "- #5")), [0, 10], cues, 20)).toThrow(/2 sentences, no #5/);
     expect(() => parseShots(text.replace("| dust", "| dusty"))).toThrow(/line 13: unknown "dusty"/);
+  });
+
+  it("a teaser says only words the story's own recording has at that time", () => {
+    const own = JSON.parse(read("stories/sankranti-chinna-kottu/story.json"));
+    const teaser = JSON.parse(read("stories/sankranti-chinna-kottu/teaser.json"));
+    expect(teaserProblems(teaser, own)).toEqual([]);
+    const pics = readdirSync(`${APP_DIR}stories/sankranti-chinna-kottu/img`);
+    for (const s of teaser.shots) expect(pics).toContain(s.img);
+    expect(teaserProblems({ ...teaser, lines: [{ ...teaser.lines[0], te: "కొత్త మాట" }] }, own)[0]).toMatch(/not said there/);
+    expect(teaserProblems({ ...teaser, seconds: 5 }, own).join()).toMatch(/does not fit/);
+    expect(teaserGraph(teaser)).toMatch(/amix=inputs=2/);
   });
 
   it("the pickle story's shot list says what its story.json says", () => {

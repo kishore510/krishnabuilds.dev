@@ -419,6 +419,16 @@ between videos with the same card (the frame and circle moved on 2026-12-23). Th
 none (Shorts have no end screens); `--no-end-screen` leaves it off. Upload with `pnpm story youtube <id>`
 (below), or by hand.
 
+**A teaser before the title** (the owner's call, 2026-12-30): the question that
+keeps people watching should come in the first seconds. A story with shots can
+keep a `teaser.json` beside its `story.json`: 15 s at most of its own pictures,
+under one or two lines cut from its own recording (`from` and `to` in the
+narration), then black, then the usual opening. No new Telugu and no cost. It
+must not hint at the ending. `pnpm story video` puts it on the YouTube video
+only, moves the captions along, and refuses words the story doesn't say there.
+Transcribe each cut to check it starts and ends cleanly. `--no-teaser` leaves
+it off. `stories/sankranti-chinna-kottu/teaser.json` is the example.
+
 ## Uploading to YouTube
 
 `pnpm story youtube <id>` uploads the whole-story video to the channel with

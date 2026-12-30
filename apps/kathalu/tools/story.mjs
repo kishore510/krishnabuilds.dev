@@ -54,7 +54,7 @@ import { castFor, draftProblems, staging, hasVoices, speechTagWarnings, loadDraf
 import { animate, ANIMATE_MODEL, calls, IMAGE_MODEL, money, paint, PRICES, speak, speakLines, transcribe, TTS_MODEL } from "./lib/services.mjs";
 import { budgetPence, clipPlan, COST_NOTE, finishGraph, hasSpeech, motionPrompt, pence, pounds, sceneGraph, TOKENS_PER_CLIP } from "./lib/animation.mjs";
 import { capPieces, compareCues, piecesFromSilences, sentences, timeStory, unLatin } from "./lib/timing.mjs";
-import { badgeBox, buildAss, buildCoverAss, buildSrt, coverGraph, coverLayout, coverOverlaySvg, END_SCREEN, filmGraph, filterGraph, FPS, INTRO, sceneFrames, shortCut, videoPictures } from "./lib/video.mjs";
+import { badgeBox, buildAss, buildCoverAss, buildSrt, coverGraph, coverLayout, coverOverlaySvg, END_SCREEN, filmGraph, filterGraph, FPS, INTRO, sceneFrames, shortCut, teaserGraph, teaserProblems, videoPictures } from "./lib/video.mjs";
 import { overlayKey, renderOverlay } from "./lib/overlay.mjs";
 import { drawShots, shotStills } from "./lib/film.mjs";
 import { clipPrompt, cutShots, parseShots, pictureFile, shotListProblems, shotPrompt } from "./lib/shots.mjs";
@@ -738,9 +738,27 @@ function filmOf(story, end, lead, frames) {
 }
 
 /**
+ * Puts a story's teaser before its finished video, joined without encoding
+ * the film again.
+ * @param {Story} story @param {import("./lib/video.mjs").Teaser} teaser @param {string} dir @param {string} video
+ */
+async function addTeaser(story, teaser, dir, video) {
+  const film = { ...filmOf(story, 0, 0, `${dir}frames/`), shots: teaser.shots, end: teaser.seconds, lightning: [] };
+  const files = await drawShots(film, `${dir}teaser/`, say);
+  const list = (/** @type {string} */ path, /** @type {string[]} */ all) => writeFileSync(path, all.map((f) => `file '${f.replace(/'/g, "'\\''")}'\n`).join(""));
+  list(`${dir}teaser.txt`, files);
+  const clip = `${dir}teaser.mp4`;
+  ffmpeg(["-f", "concat", "-safe", "0", "-i", `${dir}teaser.txt`, "-i", `${storyDir(id)}${story.narration.file}`, "-filter_complex", teaserGraph(teaser), "-map", "[vout]", "-map", "[aout]", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-c:a", "aac", "-b:a", "128k", "-t", String(teaser.seconds), clip]);
+  list(`${dir}joined.txt`, [clip, video]);
+  const joined = `${video}.joined.mp4`;
+  ffmpeg(["-f", "concat", "-safe", "0", "-i", `${dir}joined.txt`, "-c", "copy", "-movflags", "+faststart", joined]);
+  renameSync(joined, video);
+}
+
+/**
  * The video of a story with shots: every shot drawn (tools/lib/film.mjs),
  * joined, then the title, the sound and the end screen as on every video.
- * @param {Story} story @param {{ cuts: ("wide" | "short")[], dir: string, fonts: string, name: string, captions: boolean, intro: number }} v
+ * @param {Story} story @param {{ cuts: ("wide" | "short")[], dir: string, fonts: string, name: string, captions: boolean, intro: number, teaser?: import("./lib/video.mjs").Teaser }} v
  */
 async function videoShots(story, v) {
   const lat = latinFor(story);
@@ -780,6 +798,7 @@ async function videoShots(story, v) {
     say(`Joining ${out} (${length.toFixed(0)} s)…`);
     // Beside the old one until it is whole, so a half-made video is never taken for it.
     ffmpeg([...inputs, "-filter_complex_script", graph, "-map", "[vout]", "-map", "[aout]", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", "-t", String(length), `${out}.part.mp4`]);
+    if (v.teaser && !short) await addTeaser(story, v.teaser, v.dir, `${out}.part.mp4`);
     renameSync(`${out}.part.mp4`, out);
   }
   say(`\nDone: ${v.dir}. Look at frames all through it, then: pnpm story youtube ${id}`);
@@ -849,11 +868,19 @@ async function cmdVideo() {
   const intro = !animated && !rest.includes("--no-intro") ? INTRO.seconds : 0;
   // --name=<n> writes <id>-<n>.mp4 and .srt beside the usual ones (a set's parts: --name=set).
   const name = `${id}${flag("name") ? `-${flag("name")}` : ""}`;
-  writeFileSync(`${dir}${name}.srt`, buildSrt(story.cues, story.cues.map((c) => lat(c[2])), intro));
+  // A teaser opens the story's own YouTube video (not a set's part of it).
+  const teaserPath = `${storyDir(id)}teaser.json`;
+  const teaser = intro && story.shots && !flag("name") && !rest.includes("--no-teaser") && existsSync(teaserPath) ? /** @type {import("./lib/video.mjs").Teaser} */ (readJson(teaserPath)) : undefined;
+  const wrong = teaser ? teaserProblems(teaser, story) : [];
+  if (wrong.length) throw new Error(`teaser.json: ${wrong.join("; ")}`);
+  const before = teaser?.seconds ?? 0;
+  /** @type {[number, number, string][]} */
+  const cues = [...(teaser?.lines ?? []).map((l) => /** @type {[number, number, string]} */ ([l.at, l.at + l.to - l.from, l.te])), ...story.cues.map((c) => /** @type {[number, number, string]} */ ([c[0] + before + intro, c[1] + before + intro, c[2]]))];
+  writeFileSync(`${dir}${name}.srt`, buildSrt(cues, cues.map((c) => lat(c[2]))));
   if (animated) return videoAnimated(story, lat, dir, fonts, captions);
   const asked = rest.filter((a) => !a.startsWith("--"));
   const cuts = asked.length ? asked : ["wide", "short"];
-  if (story.shots) return videoShots(story, { cuts: /** @type {("wide" | "short")[]} */ (cuts), dir, fonts, name, captions, intro });
+  if (story.shots) return videoShots(story, { cuts: /** @type {("wide" | "short")[]} */ (cuts), dir, fonts, name, captions, intro, teaser });
   // The weather, drawn once for the whole story by the page's own effects
   // and kept until the scenes or the effects change. --no-weather leaves it out.
   let weather = "";

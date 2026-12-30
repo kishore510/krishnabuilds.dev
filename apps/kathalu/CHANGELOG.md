@@ -5,6 +5,8 @@
 - Sankrantiki Chinna Kottu (A Tiny Sankranti Stall), story 34: a newly married couple put all they have into one cart of ariselu for Sankranti, sell nothing on the first day, and learn to watch the street before selling to it. 24 scenes, 9 minutes 35 seconds, live on 12 January 2027.
 - Cut like a film from the start: 160 camera shots over 51 paintings, with rain and lightning, mist, steam, flames, blowing cloth and leaves, and marigold petals at the end.
 - Achernar narrates, with Puck (Raju), Laomedeia (Lakshmi), Rasalgethi (Seshayya), Sadachbia (the conductor), Gacrux (Ammamma), Leda (Seenu), Zephyr (the hungry boy), Sulafat (the village women) and Orus (the men in the crowd).
+- Its YouTube video opens with an 8.6-second teaser from the story's own pictures and voices, before the title: a story can keep one as `teaser.json` (`--no-teaser` leaves it off). The page on the site is unchanged.
+- A story for a festival leads its YouTube title and tags with the festival's search words.
 
 ## 0.45.0 (2026-12-30): a maker for full-screen YouTube Shorts
 
