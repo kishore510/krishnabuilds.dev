@@ -246,6 +246,35 @@ land, then a box of gold, which turns out to be the landlord's test.
   gossips about: on the cover, seen in the first 30 seconds, opened near the
   end.
 
+**2. What works for new Telugu channels (YouTube search data, 2026-12-31).**
+15 searches by type of story, then up to 50 recent uploads from each of the 70
+channels they turned up that began since July 2026 and had three or more
+Telugu videos over 3 minutes (911 videos, all from before 24 December).
+Channels nobody finds are missing from this, and some may be paid promotion
+or run by bigger networks, so read it as a direction, not a promise.
+
+| Type (from the title) | Videos | Channels | Median views | Over 10,000 |
+|---|---|---|---|---|
+| Life in the old days | 20 | 4, mostly one | 398,000 | 85% |
+| Rain or cold season | 81 | 20 | 60,000 | 81% |
+| Clever wife or woman | 27 | 12 | 53,000 | 85% |
+| Tenali | 31 | 9 | 46,000 | 84% |
+| A small business | 40 | 16 | 43,000 | 80% |
+| Food | 79 | 33 | 38,000 | 71% |
+| Ghost | 49 | 7 | 29,000 | 59% |
+| Kings | 25 | 14 | 8,000 | 48% |
+| Panchatantra and animals | 26 | 6 | 56 | 15% |
+
+- **Length:** 3 to 8 minutes, median 308 views; 8 to 12, 2,820; 12 to 20,
+  27,600; 20 to 40, 51,300. Partly the kind of channel, but it fits the plan
+  for long stories.
+- **New is not hopeless:** 31 of the 70 had over 10,000 views on their first
+  long video; 27 had under 500.
+- **The biggest Tenali video seen (3.1 million)** has Tenali settling
+  brothers' quarrel over property, the same ground as T1.
+- **Suggested, not yet approved:** make W1 (old days) and T1 (Tenali) next,
+  ahead of any new Panchatantra; put rain or winter into village stories.
+
 ### T1 and T2, long Tenali puzzles (the owner's call, 2026-12-24)
 
 A three-month-old Telugu channel's Tenali story of 15:38, with a puzzle on
