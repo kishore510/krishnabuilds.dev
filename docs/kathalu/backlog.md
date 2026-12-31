@@ -275,6 +275,16 @@ or run by bigger networks, so read it as a direction, not a promise.
 - **Suggested, not yet approved:** make W1 (old days) and T1 (Tenali) next,
   ahead of any new Panchatantra; put rain or winter into village stories.
 
+**3. Covers (24 of the most watched long videos from those channels, looked at
+2026-12-31).** Village stories mostly show a whole, bright scene with two to
+four people doing something, often with heaps of food, and one large title
+that says what the story is about ("the clever wife's fish business"). Big
+close-up faces are mainly on Tenali covers, often with a puzzle as the title.
+Old-days covers are one painted scene with two large lines at the top left.
+For ours: keep our paintings, make the words about twice as big, put them
+where they cover no face, and leave the bottom right corner empty for
+YouTube's time stamp.
+
 ### T1 and T2, long Tenali puzzles (the owner's call, 2026-12-24)
 
 A three-month-old Telugu channel's Tenali story of 15:38, with a puzzle on
