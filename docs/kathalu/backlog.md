@@ -182,7 +182,7 @@ Telugu people ate 500 years ago, showed 481,000 views in a day.
   children played before television.
 
 **Drafted (2026-12-31), waiting for the owner to read the Telugu:**
-`docs/kathalu/drafts/fridge-leni-kaalam.md` (28 scenes, 1,095 words, about 11
+`docs/kathalu/drafts/fridge-leni-kaalam.md` (28 scenes, about 1,100 words, about 11
 minutes). It passes `story check`. To make it, move it to
 `apps/kathalu/stories/fridge-leni-kaalam/draft.md`: it waits here because a
 story folder with no `story.json` breaks the site's build. The owner agreed to

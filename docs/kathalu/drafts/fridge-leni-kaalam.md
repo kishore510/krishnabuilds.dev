@@ -6,7 +6,7 @@ titleEn: Before the Fridge
 number: 35
 published: 2027-01-19
 themes: clever, together
-summary: No fridge, no shop, forty hungry guests, and a secret buried in the yard.
+summary: No fridge, no way to the shop, forty hungry guests, and a secret buried in the yard.
 description: The power goes, and Seenu is sure all the food in the fridge will spoil. So Ammamma tells him about the storm that left forty wedding guests at her door when she was eight, and what her grandmother had buried in the yard. A long Telugu village tale about how food was kept before fridges, with painted pictures and voices that tell it.
 place: Ammamma's childhood village among the coconut groves of Uddanam, in Srikakulam, in the late 1960s, and her house today
 moral: ఉన్నప్పుడు దాచిన గింజ, లేనప్పుడు పదిమందికి అన్నమవుతుంది.
@@ -55,8 +55,8 @@ light: glow 50 50
 who: ammamma, seenu
 paint: Night in a present-day village kitchen, the power just gone. A white fridge stands dark in the corner. The boy stands with both hands on the fridge door, alarmed. The grandmother, calm and amused, lights a small oil lamp, its gold light on both faces.
 alt: In a dark kitchen Seenu clutches the silent fridge as Ammamma lights a lamp
-te: టప్! కరెంటు పోయింది. ఇల్లంతా చీకటి. సీను వంటింట్లోకి పరుగెత్తాడు: [seenu] "అమ్మమ్మా! ఫ్రిజ్ ఆగిపోయింది! పాలు, పెరుగు, కూరలు అన్నీ పాడైపోతాయి!" అమ్మమ్మ నవ్వుతూ దీపం వెలిగించింది: [ammamma] "ఒక్క రాత్రికే ఇంత భయమా? ఫ్రిజ్ లేకుండా, కొట్టు లేకుండా, మేము మూడు రోజులు నలభై మందికి అన్నం పెట్టాం. మా పెరట్లో పాతిపెట్టిన ఒక రహస్యంతో!"
-en: Click! The power went. The whole house was dark. Seenu ran into the kitchen: "Ammamma! The fridge has stopped! The milk, the curd, the curries, they'll all spoil!" Ammamma laughed and lit a lamp: "So frightened, for one night? With no fridge and no shop, we fed forty people for three days. With a secret buried in our yard!"
+te: టప్! కరెంటు పోయింది. ఇల్లంతా చీకటి. సీను వంటింట్లోకి పరుగెత్తాడు: [seenu] "అమ్మమ్మా! ఫ్రిజ్ ఆగిపోయింది! పాలు, పెరుగు, కూరలు అన్నీ పాడైపోతాయి!" అమ్మమ్మ నవ్వుతూ దీపం వెలిగించింది: [ammamma] "ఒక్క రాత్రికే ఇంత భయమా? ఫ్రిజ్ లేకుండా, కొట్టుకి వెళ్ళే దారి కూడా లేకుండా, మేము మూడు రోజులు నలభై మందికి అన్నం పెట్టాం. మా పెరట్లో పాతిపెట్టిన ఒక రహస్యంతో!"
+en: Click! The power went. The whole house was dark. Seenu ran into the kitchen: "Ammamma! The fridge has stopped! The milk, the curd, the curries, they'll all spoil!" Ammamma laughed and lit a lamp: "So frightened, for one night? With no fridge, and no way even to get to the shop, we fed forty people for three days. With a secret buried in our yard!"
 
 ## Scene 2
 
@@ -76,8 +76,8 @@ cam: 1.04 0 0 1.2 4 0
 who: appanna, nayanamma, baburao
 paint: The doorway from inside the house, rain behind. A crowd of drenched wedding guests, men, women and children, in soaked bright silk, a few with small trunks, press under the eaves. In front, the plump town man in spectacles holds a tied sweet basket over his head. The thin father stands with his mouth open; the tall grandmother holds up a lantern.
 alt: Drenched wedding guests crowd under the eaves as the family stares
-te: తలుపు తీస్తే, వాకిట్లో నలభై మంది! అందరూ తడిసి ముద్దయ్యారు. ఒక పెద్దాయన చేతులు జోడించాడు: [guests] "అమ్మా, పెళ్ళికి వెళ్తున్నాం. వాగు పొంగింది. ముందుకీ పోలేం, వెనక్కీ పోలేం. ఈ రాత్రికి చోటిస్తారా?" వాళ్ళ మధ్యలో పెళ్ళికొడుకు నీళ్ళు కారుతూ నిలబడ్డాడు. బాసికం వంకరగా వేలాడుతోంది! నాయనమ్మ ఒక్క క్షణం కూడా ఆలోచించలేదు: [nayanamma] "లోపలికి రండి. పిల్లల్ని ముందు పంపండి."
-en: They opened the door, and there were forty people in the yard! All of them soaked through. An old man joined his hands: "Amma, we're on our way to a wedding. The stream has burst its banks. We can't go on and we can't go back. Will you give us shelter tonight?" In the middle of them stood the bridegroom, dripping, his wedding headband hanging crooked! Nayanamma didn't think for even a moment: "Come in. Send the children first."
+te: తలుపు తీస్తే, వాకిట్లో నలభై మంది! అందరూ తడిసి ముద్దయ్యారు. ఒక పెద్దాయన చేతులు జోడించాడు: [guests] "అమ్మా, పెళ్ళికి వెళ్తున్నాం. పెళ్ళికూతురి ఊరు వాగు అవతల. వాగేమో పొంగింది! ఈ రాత్రికి చోటిస్తారా?" వాళ్ళ మధ్యలో పెళ్ళికొడుకు నీళ్ళు కారుతూ నిలబడ్డాడు. బాసికం వంకరగా వేలాడుతోంది! నాయనమ్మ ఒక్క క్షణం కూడా ఆలోచించలేదు: [nayanamma] "లోపలికి రండి. పిల్లల్ని ముందు పంపండి."
+en: They opened the door, and there were forty people in the yard! All of them soaked through. An old man joined his hands: "Amma, we're on our way to a wedding. The bride's village is across the stream. And the stream has burst its banks! Will you give us shelter tonight?" In the middle of them stood the bridegroom, dripping, his wedding headband hanging crooked! Nayanamma didn't think for even a moment: "Come in. Send the children first."
 
 ## Scene 4
 
@@ -117,8 +117,8 @@ cam: 1.04 0 0 1.2 -6 2
 who: baburao, appanna, chitti
 paint: Inside the house by lantern light, rows of guests eat rice and curd from leaves on the floor. The plump town man sits apart on a trunk, one arm round his tied sweet basket, the other hand drawing a tall box in the air, boasting. The girl listens with wide eyes.
 alt: Baburao boasts about his fridge while the guests eat curd rice
-te: అందరూ పెరుగన్నం తింటున్నారు. ఒక్క బాబూరావు గారు తప్ప. ఆయన పట్నం నుంచి వచ్చారు: [baburao] "మా ఇంట్లో ఫ్రిజ్ ఉంది, తెలుసా? చల్లటి పెట్టె! అందులో పెడితే ఏదీ పాడవదు. మీ పల్లెటూళ్ళలో ఇవన్నీ ఎక్కడ?" చిట్టి కళ్ళు పెద్దవి చేసింది: [chitti] "ఆ ఫ్రిజ్ ఇప్పుడు ఎక్కడుందండీ?" బాబూరావు గారు నీళ్ళు నమిలారు: [baburao] "అది... ఇంట్లో ఉంది."
-en: Everyone was eating curd rice, all but Baburao garu. He had come from the town: "We have a fridge at home, did you know? A cold box! Nothing spoils in it. Where would you find that in your villages?" Chitti's eyes went wide: "And where is that fridge now, sir?" Baburao garu mumbled: "It's... at home."
+te: అందరూ పెరుగన్నం తింటున్నారు. పట్నం నుంచి వచ్చిన బాబూరావు గారు మాత్రం ఒక బుట్టని ఒళ్ళో పెట్టుకుని కూర్చున్నారు: [baburao] "నా దగ్గర పాలకోవా ఉంది, నాకు అది చాలు. మా ఇంట్లో ఫ్రిజ్ ఉంది, తెలుసా? చల్లటి పెట్టె! అందులో ఏదీ పాడవదు." చిట్టి కళ్ళు పెద్దవి చేసింది: [chitti] "ఆ ఫ్రిజ్ ఇప్పుడు ఎక్కడుందండీ?" బాబూరావు గారు నీళ్ళు నమిలారు: [baburao] "అది... ఇంట్లో ఉంది."
+en: Everyone was eating curd rice. Only Baburao garu, who had come from the town, sat with a basket on his lap: "I have milk sweets, that will do for me. We have a fridge at home, did you know? A cold box! Nothing spoils in it." Chitti's eyes went wide: "And where is that fridge now, sir?" Baburao garu mumbled: "It's... at home."
 
 ## Scene 8
 
@@ -134,11 +134,11 @@ en: When everyone was asleep, a little rice was left over. Nayanamma didn't thro
 
 fx: rain
 cam: 1.04 0 0 1.2 5 3
-who: nayanamma, baburao, chitti
-paint: Grey rainy morning on the verandah. Guests happily eat rice from clay bowls with small onions and green chillies. The grandmother offers a bowl to the town man, who turns up his nose and holds up a hand to refuse; a small boy guest beside him licks his bowl clean.
-alt: Baburao refuses the overnight rice while everyone else enjoys it
-te: పొద్దున్నే అందరికీ చద్దన్నం! పక్కన ఉల్లిపాయ, పచ్చిమిరపకాయ. కొంచెం పుల్లగా, చల్లగా, కమ్మగా ఉంది. పిల్లలు గిన్నెలు నాకేశారు. బాబూరావు గారు మాత్రం ముక్కు మూసుకున్నారు: [baburao] "నిన్నటి అన్నమా? ఛీ ఛీ! నా దగ్గర పట్నం మిఠాయిల బుట్ట ఉంది. పాలకోవా! నాకు అది చాలు." నాయనమ్మ ఏమీ అనలేదు. నవ్వి ఊరుకుంది.
-en: In the morning there was chaddannam for everyone! With onion and green chilli beside it. It was a little sour, cool and delicious. The children licked their bowls. But Baburao garu held his nose: "Yesterday's rice? Chhi! I have a basket of sweets from town. Milk sweets! That will do for me." Nayanamma said nothing. She only smiled.
+who: nayanamma, chitti
+paint: Grey rainy morning on the verandah. Guests happily eat rice from clay bowls with small onions and green chillies. The young bridegroom, in crumpled wedding silk, sheepishly holds out his empty bowl for more; the grandmother ladles; the girl beside her counts on her fingers, laughing; a small boy licks his bowl clean.
+alt: The bridegroom holds out his bowl for more overnight rice
+te: పొద్దున్నే అందరికీ చద్దన్నం! పక్కన ఉల్లిపాయ, పచ్చిమిరపకాయ. కొంచెం పుల్లగా, చల్లగా, కమ్మగా ఉంది. పిల్లలు గిన్నెలు నాకేశారు. పెళ్ళికొడుకు సిగ్గుపడుతూనే మళ్ళీ గిన్నె చాపాడు. చిట్టి వేళ్ళు లెక్కపెట్టింది: [chitti] "ఇది నాలుగోసారి!" నాయనమ్మ నవ్వింది: [nayanamma] "తిననీ. పెళ్ళికొడుకు నీరసంగా ఉండకూడదు!"
+en: In the morning there was chaddannam for everyone! With onion and green chilli beside it. It was a little sour, cool and delicious. The children licked their bowls. The bridegroom, shy as he was, held out his bowl again. Chitti counted on her fingers: "That's the fourth time!" Nayanamma laughed: "Let him eat. A bridegroom mustn't be weak!"
 
 ## Scene 10
 
@@ -147,18 +147,18 @@ cam: 1.04 0 0 1.2 -6 0
 who: appanna, chitti
 paint: A wide brown flooded stream roaring between coconut palms in the rain, a broken tree rushing past. The father and the girl under one big palm-leaf umbrella stand on the bank and stare; far across, a tiny shop with its shutter down.
 alt: Appanna and Chitti stare at the flooded stream, the shop far across it
-te: అప్పన్న, చిట్టి వాగు దగ్గరకి వెళ్ళి చూశారు. వాగు కాదు, సముద్రంలా ఉంది! పెద్ద చెట్టు ఒకటి కొట్టుకుపోతోంది. పెళ్ళికొడుకు ఒడ్డున నిలబడి అవతలికే చూస్తున్నాడు. పెళ్ళి ఇంకా మూడు రోజుల్లో! కొట్టు అవతలి ఒడ్డున ఉంది. [appanna] "ఇంకా రెండు రోజులైనా ఇది తగ్గదు, చిట్టీ. పొద్దున్న అన్నం అయిపోయింది. మధ్యాహ్నం ఏం పెడతాం?" చిట్టి నాన్న చెయ్యి పట్టుకుంది: [chitti] "నాయనమ్మని అడుగుదాం!"
-en: Appanna and Chitti went to look at the stream. It wasn't a stream, it was like the sea! A big tree was being swept away. The bridegroom stood on the bank, staring across. His wedding was only three days off! The shop was on the far bank. "This won't go down for two more days at least, Chitti. The morning's rice is finished. What will we give them at noon?" Chitti took her father's hand: "Let's ask Nayanamma!"
+te: అప్పన్న, చిట్టి వాగు దగ్గరకి వెళ్ళి చూశారు. వాగు కాదు, సముద్రంలా ఉంది! పెద్ద చెట్టు ఒకటి కొట్టుకుపోతోంది. పెళ్ళికొడుకు ఒడ్డున నిలబడి అవతలికే చూస్తున్నాడు. ఎల్లుండే పెళ్ళి! కొట్టు అవతలి ఒడ్డున ఉంది. [appanna] "ఇంకా రెండు రోజులైనా ఇది తగ్గదు, చిట్టీ. పొద్దున్న అన్నం అయిపోయింది. మధ్యాహ్నం ఏం పెడతాం?" చిట్టి నాన్న చెయ్యి పట్టుకుంది: [chitti] "నాయనమ్మని అడుగుదాం!"
+en: Appanna and Chitti went to look at the stream. It wasn't a stream, it was like the sea! A big tree was being swept away. The bridegroom stood on the bank, staring across. The wedding was the day after tomorrow! The shop was on the far bank. "This won't go down for two more days at least, Chitti. The morning's rice is finished. What will we give them at noon?" Chitti took her father's hand: "Let's ask Nayanamma!"
 
 ## Scene 11
 
 fx: none
 cam: 1.04 0 0 1.26 0 8
-who: nayanamma, chitti, baburao
-paint: On the covered verandah the grandmother tips a big clay pot over a wide winnowing basket; grey wood ash pours out in a soft cloud. Guests stare in disbelief; the town man laughs, hand on belly. The girl leans close, seeing something in the ash.
+who: nayanamma, chitti
+paint: On the covered verandah the grandmother tips a big clay pot over a wide winnowing basket; grey wood ash pours out in a soft cloud. Guests stare in disbelief; a small boy clutches his mother's saree in alarm. The girl leans close, seeing something in the ash.
 alt: Nayanamma pours ash from a pot while the guests stare
-te: నాయనమ్మ అటక మీద నుంచి పెద్ద కుండ దింపించింది. దాన్ని చేటలోకి వంచింది. బుస్సుమని బూడిద! బాబూరావు గారు పగలబడి నవ్వారు: [baburao] "బూడిద వండి పెడతారా, ఏమిటి?" నాయనమ్మ చేటని ఒక్కసారి చెరిగింది. బూడిద ఎగిరిపోయింది. కింద మిగిలింది చూసి చిట్టి అరిచింది: [chitti] "కందులు! ఎంత బాగున్నాయో!"
-en: Nayanamma had a big pot brought down from the loft. She tipped it into a winnowing basket. Whoosh, ash! Baburao garu burst out laughing: "Are you going to cook us ashes?" Nayanamma tossed the basket once. The ash flew away. Chitti saw what was left and shouted: "Red gram! Just look how good it is!"
+te: నాయనమ్మ అటక మీద నుంచి పెద్ద కుండ దింపించింది. దాన్ని చేటలోకి వంచింది. బుస్సుమని బూడిద! ఒక పిల్లాడు భయంగా అడిగాడు: [guests] "అమ్మా, మధ్యాహ్నం బూడిద తినాలా?" నాయనమ్మ చేటని ఒక్కసారి చెరిగింది. బూడిద ఎగిరిపోయింది. కింద మిగిలింది చూసి చిట్టి అరిచింది: [chitti] "కందులు! ఎంత బాగున్నాయో!"
+en: Nayanamma had a big pot brought down from the loft. She tipped it into a winnowing basket. Whoosh, ash! One little boy asked in alarm: "Amma, do we have to eat ash for lunch?" Nayanamma tossed the basket once. The ash flew away. Chitti saw what was left and shouted: "Red gram! Just look how good it is!"
 
 ## Scene 12
 
@@ -187,8 +187,8 @@ cam: 1.04 0 0 1.28 4 6
 who: baburao, nayanamma, chitti
 paint: Evening, lantern light. The town man has just opened his sweet basket and leans back in horror, pinching his nose: the white milk sweets are spoiled and covered in ants. The girl giggles behind her hand. The grandmother holds out a leaf of steaming rice and dal to him, kindly.
 alt: Baburao's sweets have spoiled, and Nayanamma offers him hot food
-te: ఆ సాయంత్రం బాబూరావు గారు రహస్యంగా బుట్ట విప్పారు. గుప్పుమని పుల్లటి వాసన! పాలకోవా పాడైపోయింది. దాని నిండా చీమలు! ఆయన ముఖం చిన్నబోయింది. నాయనమ్మ ఎగతాళి చేయలేదు. వేడి పప్పన్నం ముందు పెట్టింది: [nayanamma] "తినండి బాబూ. ఆకలికి పట్నం, పల్లె తేడా లేదు." ఆయన మొదటి ముద్ద తిన్నారు. తర్వాత నాలుగు సార్లు వడ్డించమన్నారు!
-en: That evening Baburao garu secretly untied his basket. Out came a sour smell! The milk sweets had spoiled. They were covered in ants! His face fell. Nayanamma didn't mock him. She set hot dal and rice before him: "Eat, babu. Hunger doesn't know town from village." He ate the first mouthful. Then he asked for four more helpings!
+te: ఆ సాయంత్రం బాబూరావు గారు రహస్యంగా బుట్ట విప్పారు. గుప్పుమని పుల్లటి వాసన! పాలకోవా పాడైపోయింది. దాని నిండా చీమలు! ఆయన ముఖం చిన్నబోయింది. నాయనమ్మ ఎగతాళి చేయలేదు. వేడి పప్పన్నం ముందు పెట్టింది: [nayanamma] "తినండి బాబూ. ఆకలికి పట్నం, పల్లె తేడా లేదు." ఆయన మొదటి ముద్ద తిన్నారు. ఆ తర్వాత ఆకు ఖాళీ అయ్యేదాకా తల ఎత్తలేదు!
+en: That evening Baburao garu secretly untied his basket. Out came a sour smell! The milk sweets had spoiled. They were covered in ants! His face fell. Nayanamma didn't mock him. She set hot dal and rice before him: "Eat, babu. Hunger doesn't know town from village." He ate the first mouthful. After that he didn't look up until his leaf was empty!
 
 ## Scene 15
 
@@ -293,10 +293,10 @@ fx: sun
 cam: 1.04 0 0 1.2 -4 0
 cut: black
 who: appanna, nayanamma, chitti
-paint: A washed, shining dawn after the storm, blue sky, wet coconut palms. On the path the bridegroom in crumpled wedding silk clutches his head in despair before the elders; the thin father comes running up from the stream pointing back excitedly, where a line of people in bright clothes is wading and crossing the now low stream with trunks and drums on their heads.
-alt: As the bridegroom despairs, the bride's family comes across the stream
-te: మర్నాడు ఎండ వచ్చింది. వాగు తగ్గింది. కానీ పెళ్ళికొడుకు తల పట్టుకున్నాడు: [guests] "ముహూర్తం ఇంకో రెండు గంటల్లో! పెళ్ళికూతురి ఊరు చేరాలంటే సాయంత్రం అవుతుంది!" అంతలో అప్పన్న పరుగున వచ్చాడు: [appanna] "వాళ్ళే వస్తున్నారు! పెళ్ళికూతురి వాళ్ళు మిమ్మల్ని వెతుక్కుంటూ వాగు దాటారు!" నాయనమ్మ వాకిలి చూపించింది: [nayanamma] "ఇంకేం? పందిరి వేయండి!"
-en: The next day the sun came out. The stream went down. But the bridegroom held his head in his hands: "The wedding hour is in two hours! It will be evening before we reach the bride's village!" Just then Appanna came running: "They're coming here! The bride's family has crossed the stream looking for you!" Nayanamma pointed to the yard: "What are you waiting for? Put up the canopy!"
+paint: A washed, shining dawn after the storm, blue sky, wet coconut palms. By the path the bridegroom in crumpled wedding silk sits holding his head. Beyond him the stream is now calm and only knee-deep: the bride's family in bright clothes cross it safely in a line, holding a long rope tied between two palms, trunks and drums on their heads, the bride in red and gold in the middle. The thin father runs up towards the house, pointing back, overjoyed.
+alt: The bride's family cross the knee-deep stream along a rope as Appanna runs with the news
+te: మర్నాడు వాన ఆగింది. తెల్లవారేసరికి వాగు మోకాలి లోతుకి తగ్గింది. కానీ పెళ్ళికొడుకు తల పట్టుకున్నాడు: [guests] "ముహూర్తం ఇంకో రెండు గంటల్లో! పెళ్ళికూతురి ఊరు చేరేసరికి సాయంత్రం అవుతుంది!" అంతలో అప్పన్న పరుగున వచ్చాడు: [appanna] "పెళ్ళికూతురే వస్తోంది! వాళ్ళు నిన్నటి నుంచి అవతలి ఒడ్డున, కొట్టు దగ్గర ఆగారట. రాత్రి మన దీపాలు చూశారట. వాగు తగ్గగానే తాడు కట్టుకుని, అందరూ క్షేమంగా దాటారు!" నాయనమ్మ వాకిలి చూపించింది: [nayanamma] "ఇంకేం? పందిరి వేయండి!"
+en: The next day the rain stopped. By dawn the stream had fallen to knee depth. But the bridegroom held his head in his hands: "The wedding hour is in two hours! It will be evening before we reach the bride's village!" Just then Appanna came running: "The bride is coming to you! They've been waiting since yesterday on the far bank, by the shop. Last night they saw our lamps. As soon as the stream went down they tied a rope, and they've all crossed safely!" Nayanamma pointed to the yard: "What are you waiting for? Put up the canopy!"
 
 ## Scene 25
 
@@ -305,7 +305,7 @@ cam: 1.04 0 0 1.22 0 5
 who: nayanamma, chitti, baburao
 paint: A joyful village wedding in the yard under a quick canopy of green coconut leaves and marigolds. The bride and groom shower each other with golden-yellow turmeric rice, laughing. The girl holds up the brass plate of rice proudly; the grandmother blesses them; the town man beats a drum with bandaged hands; everyone cheers.
 alt: The wedding is held in Chitti's yard, with rice from the pit
-te: కొబ్బరాకుల పందిరి కింద, చిట్టి వాళ్ళ వాకిట్లోనే పెళ్ళి! తలంబ్రాలకి బియ్యం ఎక్కడివి? పాతరలోవే! పసుపు కలిపితే నిజంగా బంగారంలా మెరిశాయి. పెళ్ళికొడుకు, పెళ్ళికూతురు దోసిళ్ళతో ఒకరి మీద ఒకరు పోసుకున్నారు. చిట్టి గంతులేసింది: [chitti] "చూశావా నాయనమ్మా? బంగారు వాన!" ముందు రోజు అడిగిన పిల్లాడు అరిచాడు: [guests] "నేను చెప్పానుగా, పెళ్ళి ఇక్కడేనని!"
+te: కొబ్బరాకుల పందిరి కింద, చిట్టి వాళ్ళ వాకిట్లోనే పెళ్ళి! తలంబ్రాలకి బియ్యం ఎక్కడివి? పాతరలోవే! పసుపు కలిపితే నిజంగా బంగారంలా మెరిశాయి. పెళ్ళికొడుకు, పెళ్ళికూతురు దోసిళ్ళతో ఒకరి మీద ఒకరు పోసుకున్నారు. చిట్టి గంతులేసింది: [chitti] "చూశావా నాయనమ్మా? బంగారు వాన!" మొన్న అడిగిన పిల్లాడు అరిచాడు: [guests] "నేను చెప్పానుగా, పెళ్ళి ఇక్కడేనని!"
 en: Under a canopy of coconut leaves, the wedding was in Chitti's own yard! And where did the rice come from, for the couple to shower on each other? From the paathara! Mixed with turmeric, it truly shone like gold. Bride and groom poured it over each other by the handful. Chitti jumped for joy: "See, Nayanamma? Golden rain!" And the little boy who had asked before shouted: "I told you the wedding would be here!"
 
 ## Scene 26
@@ -337,5 +337,5 @@ light: glow 50 58
 who: ammamma, seenu
 paint: The kitchen dark again but for the small oil lamp. The boy, grinning, has his hand on the light switch by the door and looks back at his grandmother; she laughs, patting the mat beside her.
 alt: Seenu switches the light off again for another story
-te: సీను లేచి వెళ్ళాడు. టప్! లైటు ఆపేశాడు. మళ్ళీ దీపం వెలుగు. పరుగున వచ్చి అమ్మమ్మ ఒళ్ళో పడుకున్నాడు: [seenu] "ఇంకో కథ చెప్పు! ఫ్యాన్ లేని రోజుల్లో ఎండాకాలం ఎలా పడుకునేవాళ్ళు?" అమ్మమ్మ నవ్వింది: [ammamma] "అదా? అది ఇంకా పెద్ద కథ!" ఉన్నప్పుడు దాచిన గింజ, లేనప్పుడు పదిమందికి అన్నమవుతుంది.
-en: Seenu got up. Click! He switched the light off. Lamplight again. He came running and lay down in Ammamma's lap: "Tell me another! Before there were fans, how did people sleep in summer?" Ammamma laughed: "That? That's an even bigger story!" The grain you put by when you have it becomes a meal for many when you don't.
+te: సీను లేచి వెళ్ళాడు. టప్! లైటు ఆపేశాడు. మళ్ళీ దీపం వెలుగు. పరుగున వచ్చి అమ్మమ్మ ఒళ్ళో పడుకున్నాడు: [seenu] "ఇంకో కథ చెప్పు! ఫ్యాన్ లేని రోజుల్లో ఎండాకాలం ఎలా పడుకునేవాళ్ళు?" అమ్మమ్మ నవ్వింది: [ammamma] "అదా? అది ఇంకా పెద్ద కథ!"
+en: Seenu got up. Click! He switched the light off. Lamplight again. He came running and lay down in Ammamma's lap: "Tell me another! Before there were fans, how did people sleep in summer?" Ammamma laughed: "That? That's an even bigger story!"
