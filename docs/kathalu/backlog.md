@@ -181,6 +181,71 @@ Telugu people ate 500 years ago, showed 481,000 views in a day.
   a clay pot keeps water cool; a wedding before phones and cars; what
   children played before television.
 
+**Ideas for the fridge story (2026-12-31, suggested, not yet approved).**
+Working plot, using the pointers from "What people are watching" below:
+
+1. **Now.** The power goes. Seenu, at the fridge: "Everything will spoil!"
+   Ammamma laughs: "Shall I tell you about the time we fed forty people for
+   three days, with no fridge and no shop?"
+2. **Then.** Ammamma is eight. The stream floods, and a wedding party is
+   stranded at the poorest-looking house in the village. Her father panics:
+   "There is nothing in this house!" Her grandmother only smiles.
+3. **The secret, early.** The village has always whispered that the
+   grandmother has gold buried in the yard. She won't say what is there.
+4. **Food from odd places,** one to a turn: the pot hanging from the roof,
+   out of the cat's reach; the pot of ash with something in it; the pickle
+   and sun-dried vadiyalu; milk turned to curd.
+5. **The boaster.** A rich guest brags about the ice box he has ordered from
+   the city. His own basket of sweets is the first thing to spoil.
+6. **The food runs out** on the last night, with the stream still high. The
+   grandmother hands her son a spade: "Dig."
+7. **The twist.** No gold: a sealed pit of grain. She went hungry once as a
+   girl, and has put some away every harvest since.
+8. **Now.** The lights have been back for a while and nobody noticed. Seenu
+   switches them off: "One more." He asks the next question.
+
+- **Cover:** the spade and the sealed pit, everyone leaning in, with the
+  question. It must not show what is inside.
+- **The answer is never a list:** each way of keeping food gets the family
+  out of one spot of trouble.
+- **Checked so far (web search summaries only; read the sources before
+  writing):** underground grain pits (paathara) are a real practice in
+  Uddanam, Srikakulam: about 1 to 1.5 m deep, clay and straw walls, sealed
+  with thatch, mud and cow dung, and said to keep grain up to six months
+  (gktoday.in, clarityupsc.com). Grain and pulses kept in pots with ash or
+  husk is reported for India generally.
+- **Still to check:** the hanging pot (utti) and overnight soaked rice
+  (chaddannam) in a Telugu source; whether a pit stays dry through a flood
+  (put it on high ground, or have the stream cut the road without flooding
+  the yard); what an ice box was called, and the year this makes Ammamma
+  eight.
+- **Leave out the wet clay-pot cooler here:** it cools by drying, so it
+  suits hot, dry weather, not days of rain. It fits the later question about
+  the clay pot.
+
+### What people are watching: notes to add to
+
+The owner sends examples of what does well; add each one here. Take the
+shape, never the plot, title or picture. Views alone don't show how long
+people stayed.
+
+**1. "The poor man's luck" (పేదవాడి అదృష్టం), Newbestprimestories, seen
+2026-12-31:** 15:32, 77,000 views and 1,300 likes, dated 26 December. A
+grumbling farmer calls his wife unlucky; her one kind act brings a job, then
+land, then a box of gold, which turns out to be the landlord's test.
+
+- **To use:** trouble inside 30 seconds; one act that causes everything
+  after it; a turn every two or three minutes; mostly people talking; a
+  family on the same side; a late twist that changes what came before.
+- **To do better:** its best hook, the box, comes at 10:02, so show ours
+  early. Its moral takes over a minute; ours is one line. Its wife is only
+  good; ours should be clever and funny too.
+- **Its description names a different story,** so the text is unlikely to be
+  what brought the views.
+- **For L3 (suggested):** the miser has a locked box the whole village
+  gossips about: on the cover, seen in the first 30 seconds, opened near the
+  end.
+
 ### T1 and T2, long Tenali puzzles (the owner's call, 2026-12-24)
 
 A three-month-old Telugu channel's Tenali story of 15:38, with a puzzle on
