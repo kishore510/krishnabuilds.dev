@@ -87,8 +87,8 @@ light: glow 60 45
 who: appanna, nayanamma, chitti
 paint: A small smoky kitchen by lamplight. The father shows a big rice pot that is less than half full, desperate. The grandmother smiles calmly with folded arms. The girl peeps from behind the door.
 alt: Appanna shows a half-empty rice pot while his mother only smiles
-te: చిట్టి వాళ్ళ నాన్న అప్పన్న వంటింట్లోకి వచ్చి గుసగుసగా అన్నాడు: [appanna] "అమ్మా! నలభై మంది! మన బియ్యం రేపటి దాకానే వస్తుంది. కొట్టేమో వాగు అవతల ఉంది. కూరలు లేవు, పప్పు కూడా కనిపించట్లేదు. ఏం పెడతాం?" నాయనమ్మ చిన్నగా నవ్వింది: [nayanamma] "ఈ ఇంట్లో ఏముందో నీకు తెలియదురా, అప్పన్నా. నువ్వు పొయ్యి వెలిగించు."
-en: Chitti's father Appanna came into the kitchen and whispered: "Amma! Forty people! Our rice will only last until tomorrow. The shop is across the stream. There are no vegetables, and I can't even see any dal. What will we give them?" Nayanamma smiled a little: "You don't know what there is in this house, Appanna. You light the stove."
+te: చిట్టి వాళ్ళ నాన్న అప్పన్న వంటింట్లోకి వచ్చి గుసగుసగా అన్నాడు: [appanna] "అమ్మా! నలభై మంది! కోతలకి ఇంకా నెల ఉంది. పోయినేడు దాచిన బియ్యం అడుగంటింది. మనకి నెల వచ్చేవి, నలభై మందికి రేపటితో అయిపోతాయి! కొట్టేమో వాగు అవతల ఉంది. కూరలు లేవు, పప్పు కూడా కనిపించట్లేదు. ఏం పెడతాం?" నాయనమ్మ చిన్నగా నవ్వింది: [nayanamma] "ఈ ఇంట్లో ఏముందో నీకు తెలియదురా, అప్పన్నా. నువ్వు పొయ్యి వెలిగించు."
+en: Chitti's father Appanna came into the kitchen and whispered: "Amma! Forty people! The harvest is still a month away. The rice we put by last year is nearly gone. What would last us a month will be finished by tomorrow with forty! And the shop is across the stream. There are no vegetables, and I can't even see any dal. What will we give them?" Nayanamma smiled a little: "You don't know what there is in this house, Appanna. You light the stove."
 
 ## Scene 5
 
@@ -147,8 +147,8 @@ cam: 1.04 0 0 1.2 -6 0
 who: appanna, chitti
 paint: A wide brown flooded stream roaring between coconut palms in the rain, a broken tree rushing past. The father and the girl under one big palm-leaf umbrella stand on the bank and stare; far across, a tiny shop with its shutter down.
 alt: Appanna and Chitti stare at the flooded stream, the shop far across it
-te: అప్పన్న, చిట్టి వాగు దగ్గరకి వెళ్ళి చూశారు. వాగు కాదు, సముద్రంలా ఉంది! పెద్ద చెట్టు ఒకటి కొట్టుకుపోతోంది. పెళ్ళికొడుకు ఒడ్డున నిలబడి అవతలికే చూస్తున్నాడు. ఎల్లుండే పెళ్ళి! కొట్టు అవతలి ఒడ్డున ఉంది. [appanna] "ఇంకా రెండు రోజులైనా ఇది తగ్గదు, చిట్టీ. బియ్యం ఈ రోజుకే సరిపోతుంది. ఉత్త అన్నం ఎలా పెడతాం? రేపు ఏం చేస్తాం?" చిట్టి నాన్న చెయ్యి పట్టుకుంది: [chitti] "నాయనమ్మని అడుగుదాం!"
-en: Appanna and Chitti went to look at the stream. It wasn't a stream, it was like the sea! A big tree was being swept away. The bridegroom stood on the bank, staring across. The wedding was the day after tomorrow! The shop was on the far bank. "This won't go down for two more days at least, Chitti. There's only rice enough for today. How can we serve them plain rice? And what will we do tomorrow?" Chitti took her father's hand: "Let's ask Nayanamma!"
+te: అప్పన్న, చిట్టి వాగు దగ్గరకి వెళ్ళి చూశారు. వాగు కాదు, సముద్రంలా ఉంది! పెద్ద చెట్టు ఒకటి కొట్టుకుపోతోంది. పెళ్ళికొడుకు ఒడ్డున నిలబడి అవతలికే చూస్తున్నాడు. ఎల్లుండే పెళ్ళి! కొట్టు అవతలి ఒడ్డున ఉంది. [appanna] "ఇంకా రెండు రోజులైనా ఇది తగ్గదు, చిట్టీ. ఊళ్ళో అందరినీ అడిగాను. కోతల ముందు కదా, అందరి కుండలూ అడుగునే ఉన్నాయి. ఈ రోజు ఉత్త అన్నం పెడతాం. మరి రేపు?" చిట్టి నాన్న చెయ్యి పట్టుకుంది: [chitti] "నాయనమ్మని అడుగుదాం!"
+en: Appanna and Chitti went to look at the stream. It wasn't a stream, it was like the sea! A big tree was being swept away. The bridegroom stood on the bank, staring across. The wedding was the day after tomorrow! The shop was on the far bank. "This won't go down for two more days at least, Chitti. I've asked everyone in the village. It's just before the harvest, and everybody's pots are down to the bottom. Today we can give them plain rice. But tomorrow?" Chitti took her father's hand: "Let's ask Nayanamma!"
 
 ## Scene 11
 
@@ -219,8 +219,8 @@ cam: 1.04 0 0 1.22 0 6
 who: nayanamma, appanna, chitti
 paint: Third day, dim grey light in the kitchen. The grandmother's hand turns the big rice pot upside down: empty. A pot lies on its side, the hanging pots are empty, the pickle jar is scraped clean. The father holds his head. A young mother in the doorway rocks a crying toddler.
 alt: On the third day every pot is empty and a child cries
-te: మూడో రోజు. వాన ఆగలేదు, వాగు తగ్గలేదు. పొద్దున తాగిన గంజే ఆఖరు. బియ్యం కుండ ఖాళీ. ఉట్టి ఖాళీ. బూడిద కుండ ఖాళీ. రాత్రయ్యేసరికి ఒక చంటిపాప ఆకలికి ఏడుపు మొదలుపెట్టింది. అప్పన్న గొంతు వణికింది: [appanna] "అమ్మా, ఇక ఏమీ లేదు. నిజంగా ఏమీ లేదు." ఇల్లంతా నిశ్శబ్దం. నాయనమ్మ లేచి నిలబడింది. మూల నుంచి గడ్డపార తీసింది.
-en: The third day. The rain hadn't stopped, the stream hadn't gone down. The morning's thin gruel was the last of it. The rice pot was empty. The hanging pots were empty. The ash pot was empty. By nightfall a baby had begun to cry from hunger. Appanna's voice shook: "Amma, there's nothing left. Truly nothing." The whole house was silent. Nayanamma stood up. From the corner she took an iron digging bar.
+te: మూడో రోజు. వాన ఆగలేదు, వాగు తగ్గలేదు. పొద్దున రాగి రొట్టెలు కాల్చారు. దాంతో పిండి కూడా అయిపోయింది. బియ్యం కుండ ఖాళీ. ఉట్టి ఖాళీ. బూడిద కుండ ఖాళీ. రాత్రయ్యేసరికి ఒక చంటిపాప ఆకలికి ఏడుపు మొదలుపెట్టింది. అప్పన్న గొంతు వణికింది: [appanna] "అమ్మా, ఇక ఏమీ లేదు. నిజంగా ఏమీ లేదు." ఇల్లంతా నిశ్శబ్దం. నాయనమ్మ లేచి నిలబడింది. మూల నుంచి గడ్డపార తీసింది.
+en: The third day. The rain hadn't stopped, the stream hadn't gone down. In the morning they had made ragi rotis. With that the flour was finished too. The rice pot was empty. The hanging pots were empty. The ash pot was empty. By nightfall a baby had begun to cry from hunger. Appanna's voice shook: "Amma, there's nothing left. Truly nothing." The whole house was silent. Nayanamma stood up. From the corner she took an iron digging bar.
 
 ## Scene 18
 
@@ -262,8 +262,8 @@ cam: 1.04 0 0 1.2 -4 4
 who: nayanamma, baburao, appanna
 paint: The town man kneels in his good coat, feeling the smooth clay wall of the pit with his hand, amazed. The grandmother explains with a shaping gesture; the father and guests fill baskets with paddy.
 alt: Baburao feels the clay wall of the grain pit as baskets are filled
-te: బాబూరావు గారు మట్టి గోడని తడిమి చూశారు: [baburao] "ఇంత వానకి లోపల ఒక్క చుక్క లేదు! ఇది ఎలా?" [nayanamma] "దీన్ని పాతర అంటారు. మెరక మీద తవ్వి, గోడలకి మట్టి, గడ్డి కలిపి మెత్తాలి. అడుగున ఊక పరచాలి, తడి ఉంటే పీల్చుకోవడానికి. ఎండిన వడ్లు పోసి, గడ్డి కప్పి, మట్టితో మూసేయాలి. గాలి పోదు, తడి రాదు, ఎలుక దూరదు." ఆయన నోరు తెరిచి ఉండిపోయారు.
-en: Baburao garu ran his hand over the clay wall: "All this rain, and not one drop inside! How?" "It's called a paathara. You dig it on high ground, and plaster the walls with clay and straw. You spread husk at the bottom, to soak up any damp. You pour in dry paddy, cover it with straw and seal it with mud. No air gets in, no damp, no rats." He just stood there with his mouth open.
+te: బాబూరావు గారు మట్టి గోడని తడిమి చూశారు: [baburao] "ఇంత వానకి లోపల ఒక్క చుక్క లేదు! ఇది ఎలా?" [nayanamma] "దీన్ని పాతర అంటారు. మెరక మీద తవ్వి, గోడలకి మట్టి, గడ్డి కలిపి మెత్తాలి. అడుగున ఊక పరచాలి, తడి ఉంటే పీల్చుకోవడానికి. ఎండిన వడ్లు పోసి, గడ్డి కప్పి, మట్టితో మూసేయాలి. గాలి పోదు, తడి రాదు, ఎలుక దూరదు." అప్పన్న ఆశ్చర్యపోయాడు: [appanna] "ఈ పాతర ఎప్పుడో ఖాళీ అయిందన్నావు కదమ్మా!" [nayanamma] "ఉందని చెబితే, నువ్వు ఎప్పుడో అమ్మేసేవాడివి!"
+en: Baburao garu ran his hand over the clay wall: "All this rain, and not one drop inside! How?" "It's called a paathara. You dig it on high ground, and plaster the walls with clay and straw. You spread husk at the bottom, to soak up any damp. You pour in dry paddy, cover it with straw and seal it with mud. No air gets in, no damp, no rats." Appanna was astonished: "But Amma, you told me this paathara was emptied long ago!" "If I'd told you it was full, you'd have sold it long ago!"
 
 ## Scene 22
 
@@ -284,8 +284,8 @@ light: glow 50 60
 who: baburao, chitti, nayanamma
 paint: Night on the wide covered verandah by several lanterns, bustling and joyful: pairs of women and men pound paddy with tall wooden pestles in stone mortars, others winnow, husk flying gold in the light. In the middle the plump town man, long coat off, sleeves rolled up, pounds with all his might, sweating and laughing. The girl claps the beat.
 alt: Everyone pounds paddy by lantern light, Baburao hardest of all
-te: [nayanamma] "ఆ రోజే ఒట్టు పెట్టుకున్నాను. నా గడపలో ఎవరూ ఆకలితో పడుకోకూడదని." బాబూరావు గారు లేచారు. కోటు విప్పారు. రోకలి అందుకున్నారు! [baburao] "పదండి! వడ్లు దంచుదాం!" ధన్! ధన్! ధన్! ఆడా మగా అందరూ దంచారు, చెరిగారు, పాడారు. ఆయన చేతులు బొబ్బలెక్కాయి. అయినా ఆపలేదు. అర్ధరాత్రికి పొయ్యి మీద అన్నం ఉడికింది. ఈసారి నిజంగా!
-en: "That day I made a vow. Nobody would go to sleep hungry on my doorstep." Baburao garu stood up. He took off his coat. He picked up a pestle! "Come on! Let's pound the paddy!" Thud! Thud! Thud! Men and women, they all pounded and winnowed and sang. His hands came up in blisters. Still he didn't stop. By midnight there was rice cooking on the stove. This time, for real!
+te: [nayanamma] "ఆ రోజే ఒట్టు పెట్టుకున్నాను. నా గడపలో ఎవరూ ఆకలితో పడుకోకూడదని. అందుకే ప్రతి కోతకీ కొంచెం కొంచెం దాచాను." బాబూరావు గారు లేచారు. కోటు విప్పారు. రోకలి అందుకున్నారు! [baburao] "పదండి! వడ్లు దంచుదాం!" ధన్! ధన్! ధన్! ఆడా మగా అందరూ దంచారు, చెరిగారు, పాడారు. ఆయన చేతులు బొబ్బలెక్కాయి. అయినా ఆపలేదు. అర్ధరాత్రికి పొయ్యి మీద అన్నం ఉడికింది. ఈసారి నిజంగా!
+en: "That day I made a vow. Nobody would go to sleep hungry on my doorstep. So at every harvest I put a little by." Baburao garu stood up. He took off his coat. He picked up a pestle! "Come on! Let's pound the paddy!" Thud! Thud! Thud! Men and women, they all pounded and winnowed and sang. His hands came up in blisters. Still he didn't stop. By midnight there was rice cooking on the stove. This time, for real!
 
 ## Scene 24
 
@@ -315,8 +315,8 @@ cam: 1.04 0 0 1.2 -5 0
 who: baburao, nayanamma, chitti, appanna
 paint: Golden evening after the wedding, clear sky, wet coconut palms, the stream low and calm. The wedding guests set off in dry bright clothes, waving. The town man, bareheaded, bows low with joined hands to the grandmother; the girl drops a small handful of paddy into his palm.
 alt: After the wedding Baburao bows to Nayanamma as the guests set off
-te: సాయంత్రం అందరూ బయలుదేరారు. బాబూరావు గారు నాయనమ్మ కాళ్ళకి దండం పెట్టారు: [baburao] "అమ్మా, నా ఫ్రిజ్‌కి కరెంటు కావాలి. మీ ఫ్రిజ్‌కి మనసు చాలు." చిట్టి ఆయన చేతిలో గుప్పెడు వడ్లు పోసింది. ఆ సంక్రాంతికి ఒక ఎడ్లబండి వచ్చింది. దాని నిండా వడ్ల బస్తాలు! మీద ఒక చీటీ: "మీ పాతర కోసం."
-en: In the evening they all set off. Baburao garu bowed at Nayanamma's feet: "Amma, my fridge needs electricity. Yours only needs a heart." Chitti poured a handful of paddy into his palm. That Sankranti a bullock cart arrived. It was full of sacks of paddy! On top was a note: "For your paathara."
+te: సాయంత్రం అందరూ బయలుదేరారు. బాబూరావు గారు నాయనమ్మ కాళ్ళకి దండం పెట్టారు: [baburao] "అమ్మా, నా ఫ్రిజ్‌కి కరెంటు కావాలి. మీ ఫ్రిజ్‌కి మనసు చాలు." చిట్టి ఆయన చేతిలో గుప్పెడు వడ్లు పోసింది. కోతలయ్యాక, సంక్రాంతికి ఒక ఎడ్లబండి వచ్చింది. దాని నిండా వడ్ల బస్తాలు! మీద ఒక చీటీ: "మీ పాతర కోసం."
+en: In the evening they all set off. Baburao garu bowed at Nayanamma's feet: "Amma, my fridge needs electricity. Yours only needs a heart." Chitti poured a handful of paddy into his palm. After the harvest, at Sankranti, a bullock cart arrived. It was full of sacks of paddy! On top was a note: "For your paathara."
 
 ## Scene 27
 
