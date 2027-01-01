@@ -88,8 +88,8 @@ once the video is uploaded and scheduled, so its link is there from the start.
 | 12 January | L6, A Tiny Sankranti Stall (`sankranti-chinna-kottu`): made (0.46.0, PR #385), scheduled |
 | 19 January | Set B, Tathacharya's Tricks (Tenali), scheduled |
 | 26 January | W1, Before the Fridge (`fridge-leni-kaalam`, story 35): made (0.47.0), scheduled |
-| 2 February | Open: nothing made yet |
-| 9 February | Set D, the Panchatantra finale: the blue jackal, the three crooks, the talkative tortoise |
+| 2 February | Brains or Brawn? (`balama-teliva`): the five old Panchatantra tales told again by Ammamma; story 36, made (0.48.0), uploaded private: https://youtu.be/c-OInRCk404 |
+| 9 February | Open: the Panchatantra finale (Set D) moves later, so two Panchatantra videos don't run back to back |
 | 16 February | Long: T1, The 17 horses (Tenali), moved up from 9 March |
 | 23 February | A village set, to be chosen |
 | 23 March | Set C, Ammamma's Six Tastes of Life, scheduled; moved back from 13 January, as it is an Ugadi story (Ugadi is 7 April) |
@@ -187,7 +187,8 @@ Telugu people ate 500 years ago, showed 481,000 views in a day.
 2027, Seenu-at-the-fridge cover); the site puts
 it live the same day. First aimed at 19 January, then moved by
 the owner to 26 January; Tathacharya's Tricks stays on 19 January. The
-Panchatantra collection is private again, with no date.
+Panchatantra collection is private again, with no date. It stays private:
+`balama-teliva` replaces it (owner, 1 January).
 
 For its shots (the owner, 2027-01-01): a cold open of 15 s at most from
 Appanna's quarrel (scene 4) and "Dig" (17), never showing the paddy; slow
@@ -527,6 +528,10 @@ three, drawn from its thread and its cover, not from its frame (the
 owner's catch on Sets A and B). The titles below are working titles.
 
 ### Set D: Panchatantra, the finale (#33–35)
+
+**First draft written (2027-01-01), waiting for the owner to read its Telugu:**
+`docs/kathalu/panchatantra-finale.md`. Story numbers 33 to 35 are taken now, so
+these take the next free ones.
 
 **The last Panchatantra set for now, and a tribute** (the owner's call,
 2026-12-24: whatever it earns, the Panchatantra deserves the respect). The

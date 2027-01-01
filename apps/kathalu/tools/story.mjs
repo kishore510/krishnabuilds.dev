@@ -51,7 +51,7 @@ import sharp from "sharp";
 import { APP_DIR, loadSeries, libraryProblems, loadStories, problems } from "../scripts/story.mjs";
 import { latinFor } from "../scripts/translit.mjs";
 import { castFor, draftProblems, staging, hasVoices, speechTagWarnings, loadDraft, NARRATOR, parseDraft, teluguHash, template } from "./lib/draft.mjs";
-import { animate, ANIMATE_MODEL, calls, IMAGE_MODEL, money, paint, PRICES, speak, speakLines, transcribe, TTS_MODEL } from "./lib/services.mjs";
+import { animate, ANIMATE_MODEL, calls, IMAGE_MODEL, money, paint, PRICES, speak, speakLines, STT_BATCH, transcribe, TTS_MODEL } from "./lib/services.mjs";
 import { budgetPence, clipPlan, COST_NOTE, finishGraph, hasSpeech, motionPrompt, pence, pounds, sceneGraph, TOKENS_PER_CLIP } from "./lib/animation.mjs";
 import { capPieces, compareCues, piecesFromSilences, sentences, timeStory, unLatin } from "./lib/timing.mjs";
 import { badgeBox, buildAss, buildCoverAss, buildSrt, coverGraph, coverLayout, coverOverlaySvg, END_SCREEN, filmGraph, filterGraph, FPS, INTRO, sceneFrames, shortCut, teaserGraph, teaserProblems, videoPictures } from "./lib/video.mjs";
@@ -330,17 +330,19 @@ async function cmdTime() {
   const key = `${audio.split("/").pop()} ${length}`;
   const cache = existsSync(cachePath) ? readJson(cachePath) : {};
   const mine = cache[key] ?? {};
-  for (const p of pieces) {
-    const k = `${p.start}-${p.end}`;
-    if (!(k in mine)) {
-      const wav = spawnSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-ss", String(p.start), "-to", String(p.end), "-i", audio, "-ar", "16000", "-ac", "1", "-f", "wav", "-"], { maxBuffer: 1 << 26 });
-      mine[k] = await transcribe(wav.stdout);
-      process.stdout.write(".");
-    }
-    p.text = unLatin(mine[k], paragraphs, lat);
+  /** @param {{ start: number, end: number }} p */
+  const name = (p) => `${p.start}-${p.end}`;
+  const todo = pieces.filter((p) => !(name(p) in mine));
+  for (let i = 0; i < todo.length; i += STT_BATCH) {
+    const some = todo.slice(i, i + STT_BATCH);
+    const heard = await Promise.all(some.map((p) => transcribe(ffmpegBytes(["-ss", String(p.start), "-to", String(p.end), "-i", audio, "-ar", "16000", "-ac", "1", "-f", "wav", "-"]))));
+    some.forEach((p, k) => (mine[name(p)] = heard[k]));
+    // Kept as they come, so a stop half way pays for nothing twice.
+    writeFileSync(cachePath, `${JSON.stringify({ ...cache, [key]: mine }, null, 1)}\n`);
+    process.stdout.write(".");
   }
+  for (const p of pieces) p.text = unLatin(mine[name(p)], paragraphs, lat);
   say("");
-  writeFileSync(cachePath, `${JSON.stringify({ ...cache, [key]: mine }, null, 1)}\n`);
 
   const result = timeStory(paragraphs, pieces);
   const timing = { audio, seconds: Math.round(length * 100) / 100, sceneTimes: result.sceneTimes, cues: result.cues, missing: result.missing, extra: result.extra, pieces };
@@ -1090,7 +1092,7 @@ async function cmdMake() {
   const paid = Object.entries(calls).map(([m, n]) => `${n} × ${m}`).join(", ") || "none";
   say(`\nMade ${id}, ${t0.toISOString().slice(11, 19)} to ${new Date().toISOString().slice(11, 19)} UTC.`);
   say(`This story so far: about ${pounds(money.spent)}, by this work folder's count.`);
-  say(`Gemini requests paid for: ${paid} (plus the Sarvam transcripts for the timing).`);
+  say(`Gemini requests paid for: ${paid}.`);
   say(`Every picture on one sheet: ${contact}. Narration: ${work(id)}narration.mp3.`);
   say(`Send the owner both. Repaint only what is really wrong (pnpm story paint ${id} <n>), then: pnpm story assemble ${id}`);
 }

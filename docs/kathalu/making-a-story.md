@@ -2,8 +2,7 @@
 
 A new story goes from a draft to the site in about an afternoon, with the
 scripts in `apps/kathalu/tools/`. They are not part of the build: they call
-Gemini and Sarvam, so they read keys from the environment (`GEMINI_API_KEY`,
-and `SARVAM_API_KEY` unless a proxy adds it). No key ever goes in the repo.
+Gemini, so they read its key from the environment (`GEMINI_API_KEY`). No key ever goes in the repo.
 
 Everything in progress lives in a **work folder outside the repo**,
 `$KATHALU_WORK/<id>/` (default `~/kathalu-work/<id>/`): the draft while it
@@ -27,7 +26,7 @@ it from there.
 | **Make** | `pnpm story make <id>` | Paint, record and time in one go, for a session that makes one story: skips any picture or take already made, waits out Gemini's per-minute limit, and ends with every picture on one contact sheet and the Gemini requests paid for | as the three steps |
 | Paint | `pnpm story paint <id>` | Character sheets first, then every scene not yet painted (`gemini-3.1-flash-image`) | a few pence a picture |
 | Record | `pnpm story record <id>` | The narration, Gemini TTS (`gemini-3.8-flash-tts`, voice Kore, with character voices if the draft has them), WAV to a 96 kbps MP3 | pennies |
-| Time | `pnpm story time <id>` | Pauses, a transcript of each piece (Sarvam `saarika`), the captions and scene times, and any word that didn't come back | pennies |
+| Time | `pnpm story time <id>` | Pauses, a transcript of each piece (Gemini Flash), the captions and scene times, and any word that didn't come back | pennies |
 | Assemble | `pnpm story assemble <id>` | Writes `stories/<id>/`: `story.json`, the pictures at 1376x768, the narration and `draft.md`, then checks it and prints the English letters again | free |
 | Beat, depth (optional) | `pnpm story beat <id> <n>`, `pnpm story depth <id> <n>` | Repaints scene n's picture once (Gemini) for its `beat:` or `depth:` line and makes the layers in `stories/<id>/img/`; the repaint is kept and used again unless `--again` | about 5p each |
 | Stage | `pnpm story stage <id>` | Copies the draft's `fx`, `cam`, `cut`, `move`, areas, light, beat and depth into an assembled story's `story.json`, keeping its recording and timing: for restaging a story that is already in | free |

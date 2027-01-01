@@ -1,0 +1,1937 @@
+{
+  "id": "balama-teliva",
+  "title": "బలమా? తెలివా?",
+  "titleEn": "Brains or Brawn?",
+  "description": "A bigger boy has snatched Seenu's spinning top, and Seenu is sure the big ones always win. So Ammamma tells him five old Panchatantra tales: a hare and a lion, a crab and a crane, a little hare and an elephant king, a frog king on a snake, and the doves who flew off with the net. Told in simple Telugu, with painted pictures and voices that tell it.",
+  "place": "a thatched mud-walled house in Erramattipalle, and the forests and lakes of Ammamma's tales",
+  "moral": "బలం ఒక్కడిదే. తెలివి, స్నేహం తోడైతే, చిన్నవాళ్ళూ గెలుస్తారు.",
+  "number": 36,
+  "published": "2027-02-02",
+  "themes": ["clever", "animals"],
+  "summary": "A big boy has taken Seenu's top, so Ammamma tells him five tales of small ones who won.",
+  "series": {
+    "id": "panchatantra",
+    "part": 9
+  },
+  "youtube": "https://youtu.be/c-OInRCk404",
+  "cover": 6,
+  "translit": {
+    "సీను": "Seenu",
+    "అమ్మమ్మ": "Ammamma",
+    "రంగడు": "Rangadu"
+  },
+  "narration": {
+    "file": "narration.mp3",
+    "seconds": 592.56,
+    "credit": "Told in Telugu by computer-made voices (Google Gemini: “Achernar” tells the story; “Leda”, “Gacrux”, “Sulafat”, “Algenib”, “Laomedeia”, “Enceladus”, “Achird”, “Orus”, “Rasalgethi”, “Fenrir”, “Charon” and “Puck” speak for the people in it)."
+  },
+  "shots": [
+    {
+      "t": 0,
+      "img": "s1.jpg",
+      "fx": "dust",
+      "cam": [1.35, 17.5, 17.5, 1.42, 18.46, 17.04]
+    },
+    {
+      "t": 2.79,
+      "img": "s1.jpg",
+      "fx": "dust",
+      "cam": [1.7, -20.4, 30.6, 1.9, -22.8, 38],
+      "cut": "hard"
+    },
+    {
+      "t": 6,
+      "img": "s1.jpg",
+      "fx": "dust",
+      "cam": [1.35, 0, 2.7, 1.5, -7.5, 6],
+      "cut": "hard"
+    },
+    {
+      "t": 9,
+      "img": "s1.jpg",
+      "fx": "dust",
+      "cam": [1.9, -22.8, 34.2, 2.05, -24.6, 45.1],
+      "cut": "hard"
+    },
+    {
+      "t": 12.38,
+      "img": "s1.jpg",
+      "fx": "dust",
+      "cam": [1.5, 7.5, 7.5, 1.6, 16, 12.8],
+      "cut": "hard"
+    },
+    {
+      "t": 14.8,
+      "img": "s1.jpg",
+      "fx": "dust",
+      "cam": [1.8, 36, 25.2, 2, 40, 36],
+      "cut": "hard"
+    },
+    {
+      "t": 19.18,
+      "img": "s2.jpg",
+      "fx": "sun",
+      "cam": [1.9, -22.8, 19, 2.1, -25.2, 29.4],
+      "cut": "hard"
+    },
+    {
+      "t": 19.75,
+      "img": "s2.jpg",
+      "fx": "sun",
+      "cam": [1.1, 0, 0, 1, 0, 0],
+      "cut": "hard"
+    },
+    {
+      "t": 24.49,
+      "img": "s2.jpg",
+      "fx": "sun",
+      "cam": [1.7, -20.4, 23.8, 1.9, -22.8, 30.4],
+      "cut": "hard"
+    },
+    {
+      "t": 28.49,
+      "img": "s2.jpg",
+      "fx": "sun",
+      "cam": [1.9, 45, -9.5, 2.05, 51.25, -10.25],
+      "cut": "hard"
+    },
+    {
+      "t": 30.6,
+      "img": "s2.jpg",
+      "fx": "sun",
+      "cam": [1.9, -45, 45, 2.05, -52.5, 52.5],
+      "cut": "hard"
+    },
+    {
+      "t": 33.25,
+      "img": "s3.jpg",
+      "fx": "sun",
+      "cam": [1.05, 0, 0, 1.15, 5.75, -2.3],
+      "cut": "hard"
+    },
+    {
+      "t": 36.54,
+      "img": "s3.jpg",
+      "fx": "sun",
+      "cam": [1.9, 3.8, -15.2, 2.05, 4.1, -12.3],
+      "cut": "hard"
+    },
+    {
+      "t": 39.1,
+      "img": "s3.jpg",
+      "fx": "sun",
+      "cam": [1.5, -7.5, 0, 1.65, -19.8, 8.25],
+      "cut": "hard"
+    },
+    {
+      "t": 43.25,
+      "img": "s3.jpg",
+      "fx": "sun",
+      "cam": [1.9, -41.8, 22.8, 2.05, -45.1, 28.7],
+      "cut": "hard"
+    },
+    {
+      "t": 46.98,
+      "img": "s4.jpg",
+      "fx": "none",
+      "cam": [1.9, -26.6, 26.6, 2.1, -29.4, 33.6],
+      "cut": "hard"
+    },
+    {
+      "t": 50.98,
+      "img": "s3.jpg",
+      "fx": "none",
+      "cam": [1.9, -41.8, 22.8, 2.1, -46.2, 33.6],
+      "cut": "hard"
+    },
+    {
+      "t": 54.06,
+      "img": "s4.jpg",
+      "fx": "none",
+      "cam": [1.05, 0, 0, 1.15, 0, -2.3],
+      "cut": "hard"
+    },
+    {
+      "t": 58.9,
+      "img": "s4.jpg",
+      "fx": "none",
+      "cam": [1.6, 30, -19.2, 1.6, -30, -16],
+      "cut": "hard"
+    },
+    {
+      "t": 61.51,
+      "img": "s4.jpg",
+      "fx": "none",
+      "cam": [1.8, 0, -21.6, 2.1, 0, -25.2],
+      "cut": "hard"
+    },
+    {
+      "t": 64.77,
+      "img": "s5.jpg",
+      "fx": "sparkle",
+      "cam": [1.05, 0, 0, 1.15, -2.3, -2.3],
+      "cut": "hard"
+    },
+    {
+      "t": 68.56,
+      "img": "s5.jpg",
+      "fx": "sparkle",
+      "cam": [1.35, 0, -13.5, 1.5, -3, -18],
+      "cut": "hard"
+    },
+    {
+      "t": 71.1,
+      "img": "s5.jpg",
+      "fx": "sparkle",
+      "cam": [1.9, -9.5, -38, 2.05, -10.25, -45.1],
+      "cut": "hard"
+    },
+    {
+      "t": 75.06,
+      "img": "s5.jpg",
+      "fx": "sparkle",
+      "cam": [2, -16, 16, 2.1, -16.8, 21],
+      "cut": "hard"
+    },
+    {
+      "t": 76.66,
+      "img": "s5.jpg",
+      "fx": "sparkle",
+      "cam": [2, -10, -44, 2.1, -10.5, -50.4],
+      "cut": "hard"
+    },
+    {
+      "t": 78.42,
+      "img": "s5.jpg",
+      "fx": "sparkle",
+      "cam": [1.9, -13.3, 19, 2.2, -15.4, 26.4],
+      "cut": "hard"
+    },
+    {
+      "t": 81.29,
+      "img": "s6.jpg",
+      "fx": "none",
+      "cam": [1.05, 0, 0, 1.15, 4.6, -4.6],
+      "cut": "hard"
+    },
+    {
+      "t": 84.1,
+      "img": "s6.jpg",
+      "fx": "none",
+      "cam": [1.8, -1.8, 10.8, 2, -2, 16],
+      "cut": "hard"
+    },
+    {
+      "t": 86.65,
+      "img": "s6.jpg",
+      "fx": "none",
+      "cam": [1.5, 6, -15, 1.6, 6.4, -19.2],
+      "cut": "hard"
+    },
+    {
+      "t": 89.49,
+      "img": "s6.jpg",
+      "fx": "none",
+      "cam": [2, 20, -50, 2.1, 21, -55],
+      "cut": "hard"
+    },
+    {
+      "t": 92.36,
+      "img": "s7.jpg",
+      "fx": "none",
+      "cam": [1.9, 9.5, -41.8, 2.05, 10.25, -41],
+      "cut": "hard"
+    },
+    {
+      "t": 95.15,
+      "img": "s7.jpg",
+      "fx": "none",
+      "cam": [1.3, -2.6, -6.5, 1.5, -3, -9],
+      "cut": "hard"
+    },
+    {
+      "t": 99.16,
+      "img": "s7.jpg",
+      "fx": "none",
+      "cam": [1.9, 7.6, -34.2, 2, 8, -34],
+      "cut": "hard"
+    },
+    {
+      "t": 101.36,
+      "img": "s7.jpg",
+      "fx": "none",
+      "cam": [1.35, -2.7, -6.75, 1.5, -3, -9],
+      "cut": "hard"
+    },
+    {
+      "t": 103.96,
+      "img": "s7.jpg",
+      "fx": "none",
+      "cam": [2, 8, -36, 2.1, 8.4, -33.6],
+      "cut": "hard"
+    },
+    {
+      "t": 106.56,
+      "img": "s7.jpg",
+      "fx": "none",
+      "cam": [1.9, -19, 19, 2, -18, 24],
+      "cut": "hard"
+    },
+    {
+      "t": 107.72,
+      "img": "s8.jpg",
+      "fx": "none",
+      "cam": [1.9, -20.9, 15.2, 2.1, -23.1, 25.2],
+      "cut": "hard"
+    },
+    {
+      "t": 111.87,
+      "img": "s8.jpg",
+      "fx": "none",
+      "cam": [1.05, 0, 0, 1.25, 2.5, -6.25],
+      "cut": "hard"
+    },
+    {
+      "t": 114.77,
+      "img": "s8.jpg",
+      "fx": "none",
+      "cam": [1.7, 34, -13.6, 1.8, 25.2, -21.6],
+      "cut": "hard"
+    },
+    {
+      "t": 118.54,
+      "img": "s8.jpg",
+      "fx": "none",
+      "cam": [2, 4, -40, 2.1, 4.2, -37.8],
+      "cut": "hard"
+    },
+    {
+      "t": 123.09,
+      "img": "s9.jpg",
+      "fx": "none",
+      "cam": [1.05, 0, 0, 1.2, 2.4, 0],
+      "cut": "hard"
+    },
+    {
+      "t": 124.9,
+      "img": "s9.jpg",
+      "fx": "none",
+      "cam": [1.9, 0, -45, 2.1, 0, -55],
+      "cut": "hard"
+    },
+    {
+      "t": 128.6,
+      "img": "s9.jpg",
+      "fx": "none",
+      "cam": [1.9, 5.7, 22.8, 2.1, 6.3, 29.4],
+      "cut": "hard"
+    },
+    {
+      "t": 130.33,
+      "img": "s9.jpg",
+      "fx": "none",
+      "cam": [2, 0, -50, 2.2, 0, -60],
+      "cut": "hard"
+    },
+    {
+      "t": 132.69,
+      "img": "s9.jpg",
+      "fx": "none",
+      "cam": [1.3, 2.6, 0, 1.9, 0, -45],
+      "cut": "hard"
+    },
+    {
+      "t": 138.01,
+      "img": "s9.jpg",
+      "fx": "none",
+      "cam": [1.9, -45, -38, 2, -50, -36],
+      "cut": "hard"
+    },
+    {
+      "t": 138.4,
+      "img": "s4.jpg",
+      "fx": "none",
+      "cam": [2, -24, -50, 2.1, -46.2, -54.6],
+      "cut": "hard"
+    },
+    {
+      "t": 142.64,
+      "img": "s10.jpg",
+      "fx": "none",
+      "cam": [1.05, 0, 0, 1.2, 6, 2.4],
+      "cut": "hard"
+    },
+    {
+      "t": 144.96,
+      "img": "s10.jpg",
+      "fx": "none",
+      "cam": [1.9, 28.5, 9.5, 2.05, 30.75, 16.4],
+      "cut": "hard"
+    },
+    {
+      "t": 151.5,
+      "img": "s10.jpg",
+      "fx": "none",
+      "cam": [1.8, -28.8, 21.6, 2, -32, 32],
+      "cut": "hard"
+    },
+    {
+      "t": 156.06,
+      "img": "s11.jpg",
+      "fx": "sun",
+      "cam": [1.05, 0, 0, 1.2, -9.6, 6],
+      "cut": "hard"
+    },
+    {
+      "t": 160.02,
+      "img": "s11.jpg",
+      "fx": "sun",
+      "cam": [2, -34, 50, 2.1, -35.7, 55],
+      "cut": "hard"
+    },
+    {
+      "t": 161.78,
+      "img": "s11.jpg",
+      "fx": "sun",
+      "cam": [1.7, -35, -35, 1.7, 8.5, -35],
+      "cut": "hard"
+    },
+    {
+      "t": 166.36,
+      "img": "s11.jpg",
+      "fx": "sun",
+      "cam": [1.9, -38, 34.2, 2, -38, 44],
+      "cut": "hard"
+    },
+    {
+      "t": 171.07,
+      "img": "s12.jpg",
+      "fx": "none",
+      "cam": [1.7, 17, -35, 1.85, 18.5, -42.5],
+      "cut": "hard"
+    },
+    {
+      "t": 175.55,
+      "img": "s12.jpg",
+      "fx": "none",
+      "cam": [1.8, -14.4, 28.8, 1.95, -13.65, 35.1],
+      "cut": "hard"
+    },
+    {
+      "t": 177.89,
+      "img": "s12.jpg",
+      "fx": "none",
+      "cam": [1.05, 0, 0, 1.2, -2.4, 0],
+      "cut": "hard"
+    },
+    {
+      "t": 182.57,
+      "img": "s12.jpg",
+      "fx": "none",
+      "cam": [2, -12, 32, 2.1, -10.5, 37.8],
+      "cut": "hard"
+    },
+    {
+      "t": 187.74,
+      "img": "s12.jpg",
+      "fx": "none",
+      "cam": [1.5, -6, 12, 1.6, -8, 19.2],
+      "cut": "hard"
+    },
+    {
+      "t": 193.94,
+      "img": "s13.jpg",
+      "fx": "none",
+      "cam": [1.5, 0, -25, 1.6, 16, -30],
+      "cut": "hard"
+    },
+    {
+      "t": 196.71,
+      "img": "s13.jpg",
+      "fx": "none",
+      "cam": [1.05, 0, 0, 1.2, -10, 9.6],
+      "cut": "hard"
+    },
+    {
+      "t": 199.74,
+      "img": "s13.jpg",
+      "fx": "none",
+      "cam": [1.8, -40, 25.2, 1.9, -45, 30.4],
+      "cut": "hard"
+    },
+    {
+      "t": 202.73,
+      "img": "s12.jpg",
+      "fx": "none",
+      "cam": [1.7, -30.6, 13.6, 1.95, -42.9, 9.75],
+      "cut": "hard"
+    },
+    {
+      "t": 205.48,
+      "img": "s14.jpg",
+      "fx": "none",
+      "cam": [1.05, 0, 0, 1.15, -5.75, 7.5],
+      "cut": "hard"
+    },
+    {
+      "t": 207.73,
+      "img": "s14.jpg",
+      "fx": "none",
+      "cam": [1.9, -19, 30.4, 2, -20, 36],
+      "cut": "hard"
+    },
+    {
+      "t": 210.41,
+      "img": "s14.jpg",
+      "fx": "none",
+      "cam": [1.6, -8, 16, 1.6, 19.2, -16],
+      "cut": "hard"
+    },
+    {
+      "t": 215.53,
+      "img": "s14.jpg",
+      "fx": "none",
+      "cam": [1.5, 25, -25, 2.1, 55, -55],
+      "cut": "hard"
+    },
+    {
+      "t": 218.44,
+      "img": "s14.jpg",
+      "fx": "none",
+      "cam": [2, -20, 32, 2.2, -22, 39.6],
+      "cut": "hard"
+    },
+    {
+      "t": 221.25,
+      "img": "s15.jpg",
+      "fx": "none",
+      "cam": [1.9, -7.6, 15.2, 2, -8, 20],
+      "cut": "hard"
+    },
+    {
+      "t": 224.92,
+      "img": "s15.jpg",
+      "fx": "none",
+      "cam": [2.1, -8.4, 16.8, 2.3, -9.2, 23],
+      "cut": "hard"
+    },
+    {
+      "t": 227.54,
+      "img": "s15.jpg",
+      "fx": "none",
+      "cam": [1.5, -9, 25, 1.3, -5.2, 13],
+      "cut": "hard"
+    },
+    {
+      "t": 230.91,
+      "img": "s15.jpg",
+      "fx": "none",
+      "cam": [1.9, -7.6, 15.2, 2.1, -6.3, 21],
+      "cut": "hard"
+    },
+    {
+      "t": 233.55,
+      "img": "s15.jpg",
+      "fx": "none",
+      "cam": [1.05, 0, 0, 1.2, 10, 0],
+      "cut": "hard"
+    },
+    {
+      "t": 235.52,
+      "img": "s16.jpg",
+      "fx": "sparkle",
+      "cam": [1.7, 27.2, -35, 1.8, 25.2, -40],
+      "cut": "hard"
+    },
+    {
+      "t": 239.64,
+      "img": "s16.jpg",
+      "fx": "sparkle",
+      "cam": [1.8, -40, -39.6, 1.9, -43.7, -34.2],
+      "cut": "hard"
+    },
+    {
+      "t": 242.79,
+      "img": "s16.jpg",
+      "fx": "sparkle",
+      "cam": [1.6, -8, 19.2, 1.7, 0, 17],
+      "cut": "hard"
+    },
+    {
+      "t": 247.02,
+      "img": "s16.jpg",
+      "fx": "sparkle",
+      "cam": [1.05, 0, 0, 1.3, -15, -6.5],
+      "cut": "hard"
+    },
+    {
+      "t": 250.6,
+      "img": "s17.jpg",
+      "fx": "none",
+      "cam": [1.05, 0, 0, 1.1, -2.2, 4.4],
+      "cut": "black",
+      "light": [
+        {
+          "kind": "glow",
+          "at": [53, 80]
+        }
+      ]
+    },
+    {
+      "t": 252.2,
+      "img": "s17.jpg",
+      "fx": "none",
+      "cam": [1.9, -24.7, 45, 2, -26, 50],
+      "cut": "hard",
+      "light": [
+        {
+          "kind": "glow",
+          "at": [53, 80]
+        }
+      ]
+    },
+    {
+      "t": 254.22,
+      "img": "s17.jpg",
+      "fx": "none",
+      "cam": [1.9, 13.3, -3.8, 2.05, 16.4, 0],
+      "cut": "hard",
+      "light": [
+        {
+          "kind": "glow",
+          "at": [53, 80]
+        }
+      ]
+    },
+    {
+      "t": 261.93,
+      "img": "s17.jpg",
+      "fx": "none",
+      "cam": [1.4, 11.2, 16.8, 1.5, -6, 25],
+      "cut": "hard",
+      "light": [
+        {
+          "kind": "glow",
+          "at": [53, 80]
+        }
+      ]
+    },
+    {
+      "t": 263.94,
+      "img": "s17.jpg",
+      "fx": "none",
+      "cam": [1.9, 39.9, 26.6, 2, 40, 32],
+      "cut": "hard",
+      "light": [
+        {
+          "kind": "glow",
+          "at": [53, 80]
+        }
+      ]
+    },
+    {
+      "t": 266.92,
+      "img": "s18.jpg",
+      "fx": "dust",
+      "cam": [1.9, -45, -22.8, 2, -50, -32],
+      "cut": "hard"
+    },
+    {
+      "t": 270.84,
+      "img": "s18.jpg",
+      "fx": "dust",
+      "cam": [1.05, 0, 0, 1.2, -6, 0],
+      "cut": "hard"
+    },
+    {
+      "t": 274.72,
+      "img": "s18.jpg",
+      "fx": "dust",
+      "cam": [2, -50, -50, 2.1, -55, -55],
+      "cut": "hard"
+    },
+    {
+      "t": 276.91,
+      "img": "s18.jpg",
+      "fx": "dust",
+      "cam": [1.9, -45, -19, 2, -50, -50],
+      "cut": "hard"
+    },
+    {
+      "t": 281.02,
+      "img": "s19.jpg",
+      "fx": "fireflies",
+      "cam": [1.15, 0, 0, 1.05, 0, 0],
+      "cut": "hard"
+    },
+    {
+      "t": 285.06,
+      "img": "s19.jpg",
+      "fx": "fireflies",
+      "cam": [1.8, 39.6, -21.6, 1.9, 34.2, -26.6],
+      "cut": "hard"
+    },
+    {
+      "t": 287.5,
+      "img": "s19.jpg",
+      "fx": "fireflies",
+      "cam": [1.4, -7, -20, 1.6, -16, -30],
+      "cut": "hard"
+    },
+    {
+      "t": 290.43,
+      "img": "s19.jpg",
+      "fx": "fireflies",
+      "cam": [1.9, -20.9, -41.8, 2.1, -23.1, -42],
+      "cut": "hard"
+    },
+    {
+      "t": 294.15,
+      "img": "s20.jpg",
+      "fx": "none",
+      "cam": [1.05, 0, 0, 1.2, -4.8, 6],
+      "cut": "hard"
+    },
+    {
+      "t": 297.73,
+      "img": "s20.jpg",
+      "fx": "none",
+      "cam": [2, -8, 40, 2.1, -8.4, 46.2],
+      "cut": "hard"
+    },
+    {
+      "t": 301.15,
+      "img": "s20.jpg",
+      "fx": "none",
+      "cam": [1.8, -40, -27, 1.95, -46.8, -23.4],
+      "cut": "hard"
+    },
+    {
+      "t": 304.15,
+      "img": "s20.jpg",
+      "fx": "none",
+      "cam": [2, -8, 40, 2.15, -8.6, 47.3],
+      "cut": "hard"
+    },
+    {
+      "t": 306.84,
+      "img": "s21.jpg",
+      "fx": "none",
+      "cam": [1.9, -34.2, 26.6, 2.05, -34.85, 32.8],
+      "cut": "hard"
+    },
+    {
+      "t": 311.6,
+      "img": "s21.jpg",
+      "fx": "none",
+      "cam": [1.9, 45, -22.8, 2, 40, -24],
+      "cut": "hard"
+    },
+    {
+      "t": 314.2,
+      "img": "s21.jpg",
+      "fx": "none",
+      "cam": [1.5, 0, -25, 2, 0, -50],
+      "cut": "hard"
+    },
+    {
+      "t": 317.31,
+      "img": "s21.jpg",
+      "fx": "none",
+      "cam": [1.05, 0, 0, 1.2, 6, -7.2],
+      "cut": "hard"
+    },
+    {
+      "t": 321.49,
+      "img": "s22.jpg",
+      "fx": "none",
+      "cam": [1.05, 0, 0, 1.3, -5.2, -5.2],
+      "cut": "hard"
+    },
+    {
+      "t": 324.94,
+      "img": "s22.jpg",
+      "fx": "none",
+      "cam": [1.8, 3.6, -40, 2, 4, -50],
+      "cut": "hard"
+    },
+    {
+      "t": 329.86,
+      "img": "s22.jpg",
+      "fx": "none",
+      "cam": [1.9, -45, -22.8, 2.1, -55, -21],
+      "cut": "hard"
+    },
+    {
+      "t": 332.49,
+      "img": "s22.jpg",
+      "fx": "none",
+      "cam": [1.5, -15, -7.5, 1.6, -3.2, -28.8],
+      "cut": "hard"
+    },
+    {
+      "t": 335.74,
+      "img": "s23.jpg",
+      "fx": "fireflies",
+      "cam": [1.9, 30.4, 11.4, 2.05, 30.75, 16.4],
+      "cut": "hard"
+    },
+    {
+      "t": 339.2,
+      "img": "s23.jpg",
+      "fx": "fireflies",
+      "cam": [1.3, -13, 2.6, 1.5, -25, 12],
+      "cut": "hard"
+    },
+    {
+      "t": 343.86,
+      "img": "s23.jpg",
+      "fx": "fireflies",
+      "cam": [1.8, -40, -40, 1.9, -45, -38],
+      "cut": "hard"
+    },
+    {
+      "t": 346.47,
+      "img": "s23.jpg",
+      "fx": "fireflies",
+      "cam": [1.7, -17, 34, 1.95, -17.55, 47.5],
+      "cut": "hard"
+    },
+    {
+      "t": 349.39,
+      "img": "s24.jpg",
+      "fx": "none",
+      "cam": [1.7, 13.6, -6.8, 1.85, 14.8, -3.7],
+      "cut": "hard",
+      "light": [
+        {
+          "kind": "glow",
+          "at": [53, 80]
+        }
+      ]
+    },
+    {
+      "t": 352.63,
+      "img": "s24.jpg",
+      "fx": "none",
+      "cam": [2, 16, 0, 2.15, 17.2, 4.3],
+      "cut": "hard",
+      "light": [
+        {
+          "kind": "glow",
+          "at": [53, 80]
+        }
+      ]
+    },
+    {
+      "t": 357.18,
+      "img": "s24.jpg",
+      "fx": "none",
+      "cam": [1.9, 39.9, 26.6, 2, 42, 32],
+      "cut": "hard",
+      "light": [
+        {
+          "kind": "glow",
+          "at": [53, 80]
+        }
+      ]
+    },
+    {
+      "t": 359.45,
+      "img": "s24.jpg",
+      "fx": "none",
+      "cam": [1.3, 10.4, 2.6, 1.5, 21, 12],
+      "cut": "hard",
+      "light": [
+        {
+          "kind": "glow",
+          "at": [53, 80]
+        }
+      ]
+    },
+    {
+      "t": 363.1,
+      "img": "s25.jpg",
+      "fx": "none",
+      "cam": [1.05, 0, 0, 1.15, 2.3, -4.6],
+      "cut": "hard"
+    },
+    {
+      "t": 364.73,
+      "img": "s25.jpg",
+      "fx": "none",
+      "cam": [1.9, 19, -22.8, 2.05, 22.55, -24.6],
+      "cut": "hard"
+    },
+    {
+      "t": 368.24,
+      "img": "s25.jpg",
+      "fx": "none",
+      "cam": [1.8, 36, -32.4, 1.9, 43.7, -34.2],
+      "cut": "hard"
+    },
+    {
+      "t": 371.61,
+      "img": "s25.jpg",
+      "fx": "none",
+      "cam": [1.5, 12, -15, 1.9, 19, -22.8],
+      "cut": "hard"
+    },
+    {
+      "t": 378.83,
+      "img": "s26.jpg",
+      "fx": "none",
+      "cam": [1.05, 0, 0, 1.2, 0, -4.8],
+      "cut": "hard"
+    },
+    {
+      "t": 381.31,
+      "img": "s26.jpg",
+      "fx": "none",
+      "cam": [1.9, 34.2, -41.8, 2, 36, -40],
+      "cut": "hard"
+    },
+    {
+      "t": 386.33,
+      "img": "s26.jpg",
+      "fx": "none",
+      "cam": [1.9, 3.8, -19, 2.05, 6.15, -16.4],
+      "cut": "hard"
+    },
+    {
+      "t": 392.54,
+      "img": "s27.jpg",
+      "fx": "sparkle",
+      "cam": [1.9, -3.8, 22.8, 2.05, -4.1, 32.8],
+      "cut": "hard"
+    },
+    {
+      "t": 398.81,
+      "img": "s27.jpg",
+      "fx": "sparkle",
+      "cam": [1.15, 0, 0, 1.05, 0, 0],
+      "cut": "hard"
+    },
+    {
+      "t": 402.04,
+      "img": "s27.jpg",
+      "fx": "sparkle",
+      "cam": [1.8, 40, -39.6, 1.9, 45, -38],
+      "cut": "hard"
+    },
+    {
+      "t": 406.65,
+      "img": "s27.jpg",
+      "fx": "sparkle",
+      "cam": [1.9, -3.8, 26.6, 2.1, -4.2, 37.8],
+      "cut": "hard"
+    },
+    {
+      "t": 409.84,
+      "img": "s28.jpg",
+      "fx": "none",
+      "cam": [1.05, 0, 0, 1.2, 2.4, -4.8],
+      "cut": "hard"
+    },
+    {
+      "t": 412.56,
+      "img": "s28.jpg",
+      "fx": "none",
+      "cam": [1.9, -13.3, 26.6, 2, -14, 32],
+      "cut": "hard"
+    },
+    {
+      "t": 414.57,
+      "img": "s28.jpg",
+      "fx": "none",
+      "cam": [1.9, 26.6, -38, 2, 28, -40],
+      "cut": "hard"
+    },
+    {
+      "t": 417.87,
+      "img": "s28.jpg",
+      "fx": "none",
+      "cam": [1.8, -12.6, 25.2, 1.9, -13.3, 30.4],
+      "cut": "hard"
+    },
+    {
+      "t": 422.24,
+      "img": "s28.jpg",
+      "fx": "none",
+      "cam": [1.8, -40, -40, 1.95, -47.5, -46.8],
+      "cut": "hard"
+    },
+    {
+      "t": 425.03,
+      "img": "s29.jpg",
+      "fx": "none",
+      "cam": [1.9, 30.4, 9.5, 2, 32, 10],
+      "cut": "hard"
+    },
+    {
+      "t": 428.4,
+      "img": "s29.jpg",
+      "fx": "none",
+      "cam": [1.05, 0, 0, 1.2, 0, 2.4],
+      "cut": "hard"
+    },
+    {
+      "t": 431.96,
+      "img": "s29.jpg",
+      "fx": "none",
+      "cam": [2, 32, 12, 2.1, 35.7, 12.6],
+      "cut": "hard"
+    },
+    {
+      "t": 436.73,
+      "img": "s29.jpg",
+      "fx": "none",
+      "cam": [2, -28, 24, 2.15, -30.1, 34.4],
+      "cut": "hard"
+    },
+    {
+      "t": 441.31,
+      "img": "s30.jpg",
+      "fx": "clouds",
+      "cam": [1.15, 0, 5.75, 1.05, 0, 0],
+      "cut": "black"
+    },
+    {
+      "t": 446.49,
+      "img": "s30.jpg",
+      "fx": "clouds",
+      "cam": [1.6, 12.8, -3.2, 1.8, 21.6, 3.6],
+      "cut": "hard"
+    },
+    {
+      "t": 448.98,
+      "img": "s30.jpg",
+      "fx": "clouds",
+      "cam": [2, 28, 4, 2.15, 30.1, 8.6],
+      "cut": "hard"
+    },
+    {
+      "t": 453.11,
+      "img": "s30.jpg",
+      "fx": "clouds",
+      "cam": [2, -36, -28, 2.1, -37.8, -25.2],
+      "cut": "hard"
+    },
+    {
+      "t": 456.08,
+      "img": "s30.jpg",
+      "fx": "clouds",
+      "cam": [1.5, 0, -12, 1.7, 0, -13.6],
+      "cut": "hard"
+    },
+    {
+      "t": 458.76,
+      "img": "s31.jpg",
+      "fx": "none",
+      "cam": [1.9, 15.2, 0, 1.8, 14.4, -3.6],
+      "cut": "black",
+      "light": [
+        {
+          "kind": "glow",
+          "at": [53, 80]
+        }
+      ]
+    },
+    {
+      "t": 465.79,
+      "img": "s31.jpg",
+      "fx": "none",
+      "cam": [1.9, 39.9, 26.6, 2.05, 43.05, 32.8],
+      "cut": "hard",
+      "light": [
+        {
+          "kind": "glow",
+          "at": [53, 80]
+        }
+      ]
+    },
+    {
+      "t": 470.31,
+      "img": "s32.jpg",
+      "fx": "sun",
+      "cam": [1.05, 0, 0, 1.25, -12.5, -6.25],
+      "cut": "hard"
+    },
+    {
+      "t": 473.12,
+      "img": "s32.jpg",
+      "fx": "sun",
+      "cam": [1.7, 0, -35, 1.85, 7.4, -42.5],
+      "cut": "hard"
+    },
+    {
+      "t": 475.55,
+      "img": "s32.jpg",
+      "fx": "sun",
+      "cam": [1.9, -45, 11.4, 2, -50, 16],
+      "cut": "hard"
+    },
+    {
+      "t": 479.11,
+      "img": "p-33a.jpg",
+      "fx": "sun",
+      "cam": [1.05, 0, 0, 1.25, 10, 12.5],
+      "cut": "hard"
+    },
+    {
+      "t": 481.17,
+      "img": "s33.jpg",
+      "fx": "sun",
+      "cam": [1.05, 0, 0, 1.25, 2.5, -12.5],
+      "cut": "hard"
+    },
+    {
+      "t": 484.01,
+      "img": "s33.jpg",
+      "fx": "sun",
+      "cam": [1.9, -34.2, 30.4, 2.05, -36.9, 36.9],
+      "cut": "hard"
+    },
+    {
+      "t": 488.8,
+      "img": "s33.jpg",
+      "fx": "sun",
+      "cam": [1.6, 9.6, -9.6, 1.75, 10.5, -31.5],
+      "cut": "hard"
+    },
+    {
+      "t": 490.53,
+      "img": "s33.jpg",
+      "fx": "sun",
+      "cam": [1.7, -30.6, 27.2, 1.5, -7.5, -3],
+      "cut": "hard"
+    },
+    {
+      "t": 495.15,
+      "img": "s34.jpg",
+      "fx": "dust",
+      "cam": [1.4, 7, -14, 1.5, 7.5, -18],
+      "cut": "hard"
+    },
+    {
+      "t": 497.48,
+      "img": "s34.jpg",
+      "fx": "dust",
+      "cam": [1.9, -34.2, -41.8, 2, -30, -44],
+      "cut": "hard"
+    },
+    {
+      "t": 500.64,
+      "img": "s34.jpg",
+      "fx": "dust",
+      "cam": [1.9, 45, -41.8, 1.9, 19, -38],
+      "cut": "hard"
+    },
+    {
+      "t": 502.74,
+      "img": "s34.jpg",
+      "fx": "dust",
+      "cam": [1.3, 6.5, -10.4, 1.5, 3, -21],
+      "cut": "hard"
+    },
+    {
+      "t": 505.2,
+      "img": "s34.jpg",
+      "fx": "dust",
+      "cam": [1.9, -45, 22.8, 2.05, -52.5, 28.7],
+      "cut": "hard"
+    },
+    {
+      "t": 508.51,
+      "img": "s35.jpg",
+      "fx": "none",
+      "cam": [1.9, -11.4, 30.4, 2.05, -12.3, 36.9],
+      "cut": "hard"
+    },
+    {
+      "t": 513.01,
+      "img": "s35.jpg",
+      "fx": "none",
+      "cam": [1.05, 0, 0, 1.2, -2.4, 2.4],
+      "cut": "hard"
+    },
+    {
+      "t": 515.91,
+      "img": "s35.jpg",
+      "fx": "none",
+      "cam": [1.9, -11.4, 30.4, 2.15, -12.9, 38.7],
+      "cut": "hard"
+    },
+    {
+      "t": 518.61,
+      "img": "s36.jpg",
+      "fx": "clouds",
+      "cam": [1.15, -2.3, 7.5, 1.05, 0, 0],
+      "cut": "hard"
+    },
+    {
+      "t": 520.55,
+      "img": "s36.jpg",
+      "fx": "clouds",
+      "cam": [1.9, 26.6, -45, 2, 26, -50],
+      "cut": "hard"
+    },
+    {
+      "t": 526.18,
+      "img": "s36.jpg",
+      "fx": "clouds",
+      "cam": [1.9, 9.5, 41.8, 2, 16, 48],
+      "cut": "hard"
+    },
+    {
+      "t": 527.8,
+      "img": "s36.jpg",
+      "fx": "clouds",
+      "cam": [1.7, -30.6, 34, 1.3, -10.4, 13],
+      "cut": "hard"
+    },
+    {
+      "t": 532.72,
+      "img": "p-37a.jpg",
+      "fx": "sun",
+      "cam": [1.05, 0, 0, 1.2, -6, 0],
+      "cut": "hard"
+    },
+    {
+      "t": 536.08,
+      "img": "p-37a.jpg",
+      "fx": "sun",
+      "cam": [2, 28, -8, 2.15, 30.1, -4.3],
+      "cut": "hard"
+    },
+    {
+      "t": 537.65,
+      "img": "p-37a.jpg",
+      "fx": "sun",
+      "cam": [1.3, 5.2, -6.5, 1.45, 2.9, -2.9],
+      "cut": "hard"
+    },
+    {
+      "t": 540,
+      "img": "p-37a.jpg",
+      "fx": "sun",
+      "cam": [1.8, -21.6, 14.4, 1.9, -22.8, 19],
+      "cut": "hard"
+    },
+    {
+      "t": 542.6,
+      "img": "p-37a.jpg",
+      "fx": "sun",
+      "cam": [1.8, 25.2, -14.4, 1.95, 27.3, -7.8],
+      "cut": "hard"
+    },
+    {
+      "t": 545.1,
+      "img": "s37.jpg",
+      "fx": "sun",
+      "cam": [1.9, 22.8, -34.2, 2.05, 24.6, -32.8],
+      "cut": "hard"
+    },
+    {
+      "t": 546.63,
+      "img": "s37.jpg",
+      "fx": "sun",
+      "cam": [1.6, -30, 12.8, 1.3, -15, 13],
+      "cut": "hard"
+    },
+    {
+      "t": 549.06,
+      "img": "s38.jpg",
+      "fx": "sun",
+      "cam": [1.05, 0, 0, 1.15, -4.6, 2.3],
+      "cut": "black"
+    },
+    {
+      "t": 552.91,
+      "img": "s38.jpg",
+      "fx": "sun",
+      "cam": [1.8, -1.8, 3.6, 1.9, -1.9, 7.6],
+      "cut": "hard"
+    },
+    {
+      "t": 554.01,
+      "img": "s38.jpg",
+      "fx": "sun",
+      "cam": [1.5, -1.5, -7.5, 1.6, 28.8, -25.6],
+      "cut": "hard"
+    },
+    {
+      "t": 558.38,
+      "img": "s38.jpg",
+      "fx": "sun",
+      "cam": [1.9, -1.9, 3.8, 2.05, -2.05, 8.2],
+      "cut": "hard"
+    },
+    {
+      "t": 561.66,
+      "img": "s38.jpg",
+      "fx": "sun",
+      "cam": [1.3, -13, 0, 1.45, -17.4, 2.9],
+      "cut": "hard"
+    },
+    {
+      "t": 564.18,
+      "img": "s38.jpg",
+      "fx": "sun",
+      "cam": [1.9, -45, 19, 2, -50, 26],
+      "cut": "hard"
+    },
+    {
+      "t": 565.98,
+      "img": "s38.jpg",
+      "fx": "sun",
+      "cam": [2, -32, 0, 2.1, -33.6, 0],
+      "cut": "hard"
+    },
+    {
+      "t": 567.55,
+      "img": "s38.jpg",
+      "fx": "sun",
+      "cam": [1.9, -45, 19, 2.1, -52.5, 29.4],
+      "cut": "hard"
+    },
+    {
+      "t": 570.49,
+      "img": "s39.jpg",
+      "fx": "none",
+      "cam": [1.05, 0, 0, 1.2, -7.2, 0],
+      "cut": "black",
+      "light": [
+        {
+          "kind": "glow",
+          "at": [51, 94]
+        }
+      ]
+    },
+    {
+      "t": 575.35,
+      "img": "s39.jpg",
+      "fx": "none",
+      "cam": [1.45, -7.25, -7.25, 1.55, -7.75, -6.2],
+      "cut": "hard",
+      "light": [
+        {
+          "kind": "glow",
+          "at": [51, 94]
+        }
+      ]
+    },
+    {
+      "t": 578.41,
+      "img": "s39.jpg",
+      "fx": "none",
+      "cam": [1.9, -32.3, 15.2, 2, -34, 24],
+      "cut": "hard",
+      "light": [
+        {
+          "kind": "glow",
+          "at": [51, 94]
+        }
+      ]
+    },
+    {
+      "t": 580.49,
+      "img": "s27.jpg",
+      "fx": "none",
+      "cam": [1.1, 0, 0, 1.2, 0, 4.8]
+    },
+    {
+      "t": 582.79,
+      "img": "s21.jpg",
+      "fx": "none",
+      "cam": [1.1, 0, 0, 1.2, 0, -4.8]
+    },
+    {
+      "t": 585.09,
+      "img": "s36.jpg",
+      "fx": "none",
+      "cam": [1.15, 0, 4.6, 1.05, 0, 0]
+    },
+    {
+      "t": 587.29,
+      "img": "s39.jpg",
+      "fx": "none",
+      "cam": [1.3, -15, 0, 1.4, -16.8, -2.8],
+      "light": [
+        {
+          "kind": "glow",
+          "at": [51, 94]
+        }
+      ]
+    },
+    {
+      "t": 589.28,
+      "img": "s39.jpg",
+      "fx": "none",
+      "cam": [1.55, -7.75, -7.75, 1.45, -8.7, -5.8],
+      "cut": "hard",
+      "light": [
+        {
+          "kind": "glow",
+          "at": [51, 94]
+        }
+      ]
+    },
+    {
+      "t": 591.47,
+      "img": "s39.jpg",
+      "fx": "none",
+      "cam": [1.15, -5.75, -2.3, 1.05, 0, 0],
+      "cut": "hard",
+      "light": [
+        {
+          "kind": "glow",
+          "at": [51, 94]
+        }
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "img": "s1.jpg",
+      "alt": "Seenu stands crying before Ammamma on the porch, an empty top string in his hand",
+      "t": 0,
+      "fx": "sun",
+      "cam": [1.04, 0, 0, 1.18, 0, 2],
+      "te": "సీను ఏడుస్తూ ఇంటికి పరుగెత్తుకొచ్చాడు. \"అమ్మమ్మా! రంగడు నా బొంగరం లాక్కున్నాడు! వాడు పెద్దవాడు. నేను చిన్నవాణ్ణి. ఎప్పుడూ పెద్దవాళ్ళే గెలుస్తారు!\" అమ్మమ్మ అతని కన్నీళ్ళు తుడిచింది. \"ఎప్పుడూనా? అయితే ఆ సింహం సంగతి నీకు తెలియదన్నమాట!\"",
+      "en": "Seenu ran home crying. \"Ammamma! Rangadu grabbed my top! He's big. I'm small. The big ones always win!\" Ammamma wiped his tears. \"Always? Then you don't know about that lion!\""
+    },
+    {
+      "img": "s2.jpg",
+      "alt": "A huge lion strides through the forest as deer and monkeys hide",
+      "t": 19.18,
+      "fx": "sun",
+      "cam": [1.04, 0, 0, 1.18, 0, 2],
+      "te": "గర్ర్ర్ర్! అడవి దద్దరిల్లింది. సింహానికి బలం కొండంత. జాలి గోరంత! ఆకలి లేకపోయినా వేటాడేది. జింకలు పొదల్లో దాక్కున్నాయి. కోతులు చెట్లు దిగడమే మానేశాయి.",
+      "en": "Grrrr! The forest shook. The lion had a mountain of strength and a fingernail of pity. It hunted even when it wasn't hungry. The deer hid in the bushes. The monkeys stopped coming down from the trees."
+    },
+    {
+      "img": "s3.jpg",
+      "alt": "The animals stand before the lion at its cave, an old deer in front",
+      "t": 33.25,
+      "fx": "sun",
+      "cam": [1.04, 0, 0, 1.18, 0, 2],
+      "te": "ఒక రోజు జంతువులన్నీ వణుకుతూ గుహ దగ్గరకు వెళ్ళాయి. ముసలి జింక ధైర్యం చేసింది. \"మహారాజా, మీకు వేట శ్రమ ఎందుకు? రోజుకు ఒకరం మేమే వస్తాం. మిగతావాళ్ళను వదిలేయండి!\"",
+      "en": "One day all the animals went trembling to the cave. The old deer found the courage. \"Your Majesty, why tire yourself hunting? One of us will come to you each day. Just leave the rest!\""
+    },
+    {
+      "img": "s4.jpg",
+      "alt": "The animals look at the little grey hare, whose turn has come",
+      "t": 46.98,
+      "fx": "sun",
+      "cam": [1.04, 0, 0, 1.18, 0, 2],
+      "te": "\"సరే. కానీ ఒక్క రోజు తప్పినా, అందరినీ తినేస్తాను!\" ఆ రోజు నుంచి రోజుకు ఒకరు వెళ్ళేవారు. వెళ్ళినవాళ్ళు తిరిగి రాలేదు. ఒక రోజు అందరూ ఒకవైపే చూశారు. ఆ రోజు వంతు చిన్న కుందేలుది.",
+      "en": "\"Fine. But miss one day, and I'll eat you all!\" From then on, one went every day. None who went came back. One day everyone looked the same way. It was the little hare's turn."
+    },
+    {
+      "img": "s5.jpg",
+      "alt": "The hare leans over an old well and sees its own reflection",
+      "t": 64.77,
+      "fx": "sparkle",
+      "cam": [1.04, 0, 0, 1.18, 0, 2],
+      "te": "కుందేలు తొందరపడలేదు. నెమ్మదిగా నడిచింది. దారిలో ఒక పాత బావి. లోపలికి తొంగి చూస్తే, నీళ్ళలో ఇంకో కుందేలు! ఇది చెవి ఊపింది. అదీ చెవి ఊపింది. కుందేలు మెల్లగా నవ్వింది.",
+      "en": "The hare didn't hurry. It walked slowly. On the way was an old well. It peeped in, and there in the water was another hare! It waggled an ear. So did the other one. Slowly, the hare smiled."
+    },
+    {
+      "img": "s6.jpg",
+      "alt": "At sunset the lion roars at the tiny hare",
+      "t": 81.29,
+      "fx": "none",
+      "cam": [1.04, 0, 0, 1.18, 0, 2],
+      "te": "కుందేలు గుహకు చేరేసరికి పొద్దు వాలిపోయింది. ఆకలితో సింహం మండిపోతోంది! \"ఇంత ఆలస్యమా? పైగా ఇంత చిన్నదానివా? నువ్వు నా పంటి కిందకి కూడా రావు!\"",
+      "en": "By the time the hare reached the cave, the sun was going down. The lion was burning with hunger! \"So late? And so small? You won't even reach my back teeth!\""
+    },
+    {
+      "img": "s7.jpg",
+      "alt": "The hare points into the forest as the lion glares down",
+      "t": 92.36,
+      "fx": "none",
+      "cam": [1.04, 0, 0, 1.18, 0, 2],
+      "te": "కుందేలు చేతులు కట్టుకుంది. \"తప్పు నాది కాదు, మహారాజా! దారిలో ఇంకో సింహం ఆపింది. ఈ అడవికి రాజు తనేనట! మీరు... చెప్పమంటారా? సింహమే కాదట! ముసలి పిల్లట!\"",
+      "en": "The hare folded its paws. \"It's not my fault, Your Majesty! Another lion stopped me. It says IT is king of this forest! And you... shall I say it? Not even a lion, it says! Just an old cat!\""
+    },
+    {
+      "img": "s8.jpg",
+      "alt": "The hare leads the furious lion to the old well",
+      "t": 107.72,
+      "fx": "none",
+      "cam": [1.04, 0, 0, 1.18, 0, 2],
+      "te": "\"నేను పిల్లినా?! ఎక్కడ వాడు? చూపించు!\" కుందేలు ముందు, సింహం వెనక. బావి దగ్గర కుందేలు ఆగి, గుసగుసగా చెప్పింది. \"ఇక్కడే దాక్కున్నాడు, మహారాజా. లోపలికి చూడండి!\"",
+      "en": "\"Me, a CAT?! Where is he? Show me!\" The hare in front, the lion behind. At the well the hare stopped and whispered: \"He's hiding in here, Your Majesty. Look inside!\""
+    },
+    {
+      "img": "s9.jpg",
+      "alt": "The lion roars at its own reflection in the well as the hare watches",
+      "t": 123.09,
+      "fx": "sparkle",
+      "cam": [1.04, 0, 0, 1.18, 0, 2],
+      "te": "సింహం తొంగి చూసింది. లోపల ఇంకో సింహం, కోపంగా తనవైపే చూస్తోంది! సింహం గర్జించింది. బావి ఇంకా గట్టిగా గర్జించింది! సింహం ఆగలేక, దాని మీదకు ఒక్క దూకు దూకింది. ఛపాక్! అంతే. ఆ రోజు నుంచి కోతులు మళ్ళీ చెట్లు దిగాయి.",
+      "en": "The lion looked in. Inside was another lion, glaring right back! The lion roared. The well roared louder! It couldn't stand it, and leapt at him. Splash! And that was that. From that day, the monkeys came down from the trees again."
+    },
+    {
+      "img": "s10.jpg",
+      "alt": "On the porch Seenu leans forward grinning as Ammamma raises a finger",
+      "t": 142.64,
+      "fx": "sun",
+      "cam": [1.04, 0, 0, 1.18, 0, 2],
+      "te": "సీను కన్నీళ్ళు ఆరిపోయాయి. \"ముసలి పిల్లి! హహ! కానీ అమ్మమ్మా, ఎదుటివాడు తీయగా మాట్లాడే మోసగాడైతే?\" \"అప్పుడు పీతలా ఉండాలి. గట్టిగా పట్టుకోవాలి!\"",
+      "en": "Seenu's tears had dried. \"An old cat! Ha ha! But Ammamma, what if it's a cheat who talks sweetly?\" \"Then you have to be like the crab. Hold on tight!\""
+    },
+    {
+      "img": "s11.jpg",
+      "alt": "An old crane stands still on one leg at the edge of a lotus lake",
+      "t": 156.06,
+      "fx": "none",
+      "cam": [1.04, 0, 0, 1.18, 0, 2],
+      "te": "చెరువు ఒడ్డున ఒక ముసలి కొంగ ఒంటి కాలి మీద నిలబడింది. కళ్ళలో నీళ్ళు! చేపలు కాళ్ళ పక్కనుంచే ఈదుతున్నా, ఒక్కదాన్నీ పట్టుకోలేదు. ఆ కొంగకు వయసైపోయింది. చేపలు చిక్కడం లేదు. అందుకే ఈ నాటకం!",
+      "en": "At the edge of the lake an old crane stood on one leg, with tears in its eyes! Fish swam right past its feet, and it didn't catch a single one. The crane had grown old. It couldn't catch fish any more. So it was putting on this act!"
+    },
+    {
+      "img": "s12.jpg",
+      "alt": "Worried fish gather round the sighing crane",
+      "t": 171.07,
+      "fx": "clouds",
+      "cam": [1.04, 0, 0, 1.18, 0, 2],
+      "te": "\"కొంగ మామా, ఎందుకు ఏడుస్తున్నావు?\" కొంగ పెద్దగా నిట్టూర్చింది. \"ఏం చెప్పను, బంగారాల్లారా! ఇక వానలు పడవట. ఈ చెరువు ఎండిపోతుందట. మీరేమైపోతారో అని నా దిగులు!\"",
+      "en": "\"Crane Mama, why are you crying?\" The crane gave a great sigh. \"What can I say, my darlings! They say the rains won't come. They say this lake will dry up. I'm so worried about what will become of you!\""
+    },
+    {
+      "img": "s13.jpg",
+      "alt": "The crane flies off with a fish in its beak as the others queue",
+      "t": 187.74,
+      "fx": "none",
+      "cam": [1.04, 0, 0, 1.18, 0, 2],
+      "te": "\"కొండ అవతల పెద్ద చెరువు ఉంది. రోజుకు ఒకరిని నేనే మోసుకెళ్తాను!\" చేపలు సంబరంగా వరుస కట్టాయి. కొంగ రోజూ ఒక చేపను తీసుకెళ్ళేది. రోజూ ఒక్కతే తిరిగి వచ్చేది. రోజురోజుకూ లావవుతోంది!",
+      "en": "\"There's a big lake beyond the hill. I'll carry one of you there every day!\" The fish lined up in delight. Every day the crane took one fish. Every day it came back alone. And every day it was getting fatter!"
+    },
+    {
+      "img": "s14.jpg",
+      "alt": "High over dry land, the crab rides on the crane's neck and sees fish bones on a rock",
+      "t": 205.48,
+      "fx": "sun",
+      "cam": [1.04, 0, 0, 1.18, 0, 2],
+      "te": "ఒక రోజు పీత వంతు వచ్చింది. పీత కొంగ మెడ పట్టుకుని ఎక్కింది. పైనుంచి కిందికి చూసింది. చెరువు లేదు. నీళ్ళు లేవు. ఒక బండ మీద... చేప ముళ్ళు! పీతకు అంతా అర్థమైంది.",
+      "en": "One day it was the crab's turn. It climbed on, holding the crane's neck, and looked down from above. No lake. No water. On a rock... fish bones! The crab understood everything."
+    },
+    {
+      "img": "s15.jpg",
+      "alt": "The crab grips the startled crane's neck with its claws",
+      "t": 221.25,
+      "fx": "dust",
+      "cam": [1.04, 0, 0, 1.18, 0, 2],
+      "te": "పీత అరవలేదు. ఏడవలేదు. మెడను గట్టిగా నొక్కింది! \"అబ్బా! వదులు, వదులు!\" \"వదులుతాను మామా. ముందు నన్ను మా చెరువు దగ్గర దించు!\"",
+      "en": "The crab didn't scream. It didn't cry. It squeezed that neck, hard! \"Ow! Let go, let go!\" \"I'll let go, Mama. First put me down at our lake!\""
+    },
+    {
+      "img": "s16.jpg",
+      "alt": "Back at the lake the crab raises its claws and the fish leap for joy",
+      "t": 235.52,
+      "fx": "sparkle",
+      "cam": [1.04, 0, 0, 1.18, 0, 2],
+      "te": "కొంగ తడబడుతూ చెరువుకు తిరిగి వచ్చి, ఒడ్డున కూలిపోయింది. పీత నీళ్ళలోకి దిగి, జరిగిందంతా చెప్పింది. ఆ రోజు నుంచి ఆ చెరువులో ఎవరైనా మరీ తీయగా మాట్లాడితే, చేపలన్నీ పీత వైపు చూసేవి!",
+      "en": "The crane staggered back to the lake and dropped down on the bank. The crab slipped into the water and told everyone what had happened. From that day, whenever anyone in that lake talked a little too sweetly, all the fish would look at the crab!"
+    },
+    {
+      "img": "s17.jpg",
+      "alt": "At dusk on the porch Ammamma points at the rising moon as Seenu eats puffed rice",
+      "t": 250.6,
+      "fx": "lamp",
+      "cam": [1.04, 0, 0, 1.18, 0, 2],
+      "te": "చీకటి పడింది. చందమామ వచ్చాడు. సీను మరమరాలు తింటూ అడిగాడు: \"మరి ఎదురుగా వంద మంది ఉంటే? ఏనుగుల్లాంటి వాళ్ళు?\" అమ్మమ్మ పైకి చూపించింది. \"అప్పుడు ఆ చందమామనే పిలవాలి!\"",
+      "en": "Night fell, and the moon came out. Munching puffed rice, Seenu asked, \"And what if there are a hundred of them? Big as elephants?\" Ammamma pointed up. \"Then you call on that moon!\""
+    },
+    {
+      "img": "s18.jpg",
+      "alt": "By moonlight a herd of elephants tramples the cracked ground by a lake as hares flee",
+      "t": 266.92,
+      "fx": "dust",
+      "cam": [1.04, 0, 0, 1.18, 0, 2],
+      "te": "ధన్! ధన్! ధన్! నేల అదిరింది. దాహంతో ఏనుగుల గుంపు చెరువుకు పరుగెత్తుకొచ్చింది. ఆ ఒడ్డునే కుందేళ్ళ బొరియలు! పెద్ద పెద్ద కాళ్ళ కింద ఇళ్ళన్నీ నలిగిపోయాయి.",
+      "en": "Thud! Thud! Thud! The ground shook. A thirsty herd of elephants came running to the lake. And on that very bank were the hares' burrows! Under those great big feet, all their homes were crushed."
+    },
+    {
+      "img": "s19.jpg",
+      "alt": "Frightened hares huddle at night as one little hare steps forward",
+      "t": 281.02,
+      "fx": "fireflies",
+      "cam": [1.04, 0, 0, 1.18, 0, 2],
+      "te": "ఆ రాత్రి కుందేళ్ళన్నీ వణుకుతూ ఒక చోట చేరాయి. ఏనుగులతో పోట్లాడేది ఎవరు? ఒక బుల్లి కుందేలు ముందుకు వచ్చింది. \"పోట్లాట ఎందుకు? నేను మాట్లాడి వస్తాను!\"",
+      "en": "That night all the hares gathered, shivering. Who could fight elephants? One tiny hare stepped forward. \"Why fight? I'll go and have a word with them!\""
+    },
+    {
+      "img": "s20.jpg",
+      "alt": "The little hare stands on a tall rock against the full moon before the elephant king",
+      "t": 294.15,
+      "fx": "none",
+      "cam": [1.04, 0, 0, 1.18, 0, 2],
+      "te": "బుల్లి కుందేలు ఎత్తైన బండ ఎక్కి, గొంతు పెంచింది. \"ఏనుగుల రాజా! నన్ను చందమామ పంపాడు. ఈ చెరువు ఆయనది. మీరు మా ఇళ్ళు తొక్కేశారని, ఆయనకు చాలా కోపంగా ఉంది!\"",
+      "en": "The tiny hare climbed a high rock and raised its voice. \"King of the elephants! The moon sent me. This lake is his. You trampled our homes, and he is very angry!\""
+    },
+    {
+      "img": "s21.jpg",
+      "alt": "The hare shows the elephant king the moon shining in the water",
+      "t": 306.84,
+      "fx": "none",
+      "cam": [1.04, 0, 0, 1.18, 0, 2],
+      "te": "ఏనుగుల రాజు గుటక వేశాడు. \"చ... చందమామా? ఎక్కడ?\" కుందేలు నీళ్ళ వైపు చూపించింది. నిండు చందమామ చెరువులో మెరుస్తున్నాడు. \"ఇదిగో! స్నానానికి దిగాడు. దణ్ణం పెట్టి వెళ్ళండి!\"",
+      "en": "The elephant king gulped. \"The m... moon? Where?\" The hare pointed at the water. There in the lake shone the full moon. \"Here! He's come down for his bath. Say your prayers and go!\""
+    },
+    {
+      "img": "s22.jpg",
+      "alt": "The elephant's trunk touches the water and the moon's reflection shivers",
+      "t": 321.49,
+      "fx": "none",
+      "cam": [1.04, 0, 0, 1.18, 0, 2],
+      "te": "రాజు దణ్ణం పెడుతూ తొండం నీళ్ళలో ముంచాడు. అలలు లేచాయి. నీళ్ళలో చందమామ గజగజా ఊగాడు! \"అయ్యయ్యో! ఆయన నీళ్ళు ముట్టుకున్నారా? చూడండి, కోపంతో ఎలా వణుకుతున్నాడో!\"",
+      "en": "As he bowed, the king dipped his trunk in the water. Ripples rose. The moon in the water shook and shook! \"Oh no, no! You touched his water? Look how he's trembling with rage!\""
+    },
+    {
+      "img": "s23.jpg",
+      "alt": "The elephants walk away over the hill as the hares watch",
+      "t": 335.74,
+      "fx": "none",
+      "cam": [1.04, 0, 0, 1.18, 0, 2],
+      "te": "\"తప్పయిపోయింది, చందమామా! మళ్ళీ రాం!\" అంత పెద్ద ఏనుగులు, తోకలు ముడిచి, ఒకదాని వెనక ఒకటి వెళ్ళిపోయాయి. కుందేళ్ళు ఆకాశం వైపు చూశాయి. చందమామ నవ్వుతున్నట్టే ఉన్నాడు!",
+      "en": "\"Forgive us, Moon! We won't come again!\" And those enormous elephants tucked in their tails and went off one behind another. The hares looked up at the sky. The moon did seem to be smiling!"
+    },
+    {
+      "img": "s24.jpg",
+      "alt": "Ammamma and Seenu on the porch under the moon",
+      "t": 349.39,
+      "fx": "lamp",
+      "cam": [1.04, 0, 0, 1.18, 0, 2],
+      "te": "సీను గర్వంగా ఛాతీ పొంగించాడు. \"అయితే నాకంటే తెలివైనవాడే లేడు! నేనే రాజును!\" అమ్మమ్మ నవ్వు ఆపుకుంది. \"అచ్చం ఇలాగే అన్నాడు, ఒక కప్పల రాజు.\"",
+      "en": "Seenu puffed out his chest. \"Then nobody is cleverer than me! I'm the king!\" Ammamma held back a laugh. \"That's exactly what a certain frog king said.\""
+    },
+    {
+      "img": "s25.jpg",
+      "alt": "An old snake by a lotus lake misses a leaping frog",
+      "t": 363.1,
+      "fx": "sun",
+      "cam": [1.04, 0, 0, 1.18, 0, 2],
+      "te": "ఒక ముసలి పాము. పళ్ళు ఊడిపోయాయి. ఒళ్ళు మొద్దుబారింది. కప్పలు దాని ముక్కు ముందే గెంతి పారిపోయేవి! పాము అనుకుంది: \"నేను కప్పల దగ్గరకు వెళ్ళలేను. కప్పలే నా దగ్గరకు వస్తే?\"",
+      "en": "There was an old snake. Its teeth had fallen out. Its body had grown stiff. Frogs hopped away right in front of its nose! The snake thought: \"I can't get to the frogs. What if the frogs came to me?\""
+    },
+    {
+      "img": "s26.jpg",
+      "alt": "The snake lies sadly on the bank as a little frog looks on",
+      "t": 378.83,
+      "fx": "none",
+      "cam": [1.04, 0, 0, 1.18, 0, 2],
+      "te": "పాము దిగులుగా ఒడ్డున పడుకుంది. ఒక పిల్ల కప్ప అడిగింది: \"పాము మామా, మమ్మల్ని తరమడం లేదేం?\" \"అవన్నీ మానేశానమ్మా. ఇక నుంచి కప్పలను వీపు మీద మోయడమే నా పని!\"",
+      "en": "The snake lay down sadly on the bank. A little frog asked, \"Snake Mama, why aren't you chasing us?\" \"I've given all that up, dear. From now on my job is to carry frogs on my back!\""
+    },
+    {
+      "img": "s27.jpg",
+      "alt": "The frog king parades across the lake on the snake's back as frogs cheer",
+      "t": 392.54,
+      "fx": "sparkle",
+      "cam": [1.04, 0, 0, 1.18, 0, 2],
+      "te": "కప్పల రాజు బుగ్గలు పొంగాయి. \"పాము నా బండి అవుతుందా? అయితే ఎక్కుతా!\" కిరీటం పెట్టుకుని, పాము మీద ఊరేగాడు. ఒడ్డున కప్పలన్నీ అరిచాయి. \"రాజుగారికీ... జై!\" ఆహా! ఎంత గొప్పగా ఉందో!",
+      "en": "The frog king's cheeks swelled. \"A snake for my carriage? I'm getting on!\" He put on his crown and paraded on the snake. All along the bank the frogs shouted, \"Long live... the king!\" Ah! How grand it felt!"
+    },
+    {
+      "img": "s28.jpg",
+      "alt": "The frog king points crossly from the slow snake's back",
+      "t": 409.84,
+      "fx": "sun",
+      "cam": [1.04, 0, 0, 1.18, 0, 2],
+      "te": "నాలుగు రోజులకు బండి నెమ్మదించింది. \"ఏయ్! వేగంగా పో!\" \"ఆకలి, మహారాజా. ఒంట్లో ఓపిక లేదు.\" రాజు చెయ్యి ఊపాడు. \"అంతేనా? ఆ చివర ఉన్న కప్పలను తిను. నాకు చాలా మంది ఉన్నారు!\"",
+      "en": "Four days later the carriage slowed down. \"Hey! Go faster!\" \"I'm hungry, Your Majesty. I've no strength left.\" The king waved a hand. \"Is that all? Eat those frogs at the end. I've got plenty!\""
+    },
+    {
+      "img": "s29.jpg",
+      "alt": "The frog king rides with his nose in the air past only a few frogs",
+      "t": 425.03,
+      "fx": "none",
+      "cam": [1.04, 0, 0, 1.18, 0, 2],
+      "te": "ఒకటి. రెండు. పది. రోజురోజుకూ జై కొట్టే గొంతులు తగ్గిపోతున్నాయి. పిల్ల కప్ప చెప్పబోయింది: \"రాజుగారూ, వెనక్కి చూడండి!\" రాజు చూడలేదు. తల ఎత్తుకుని ఊరేగుతూనే ఉన్నాడు.",
+      "en": "One. Two. Ten. Day by day, fewer voices cheered. The little frog tried to tell him: \"Your Majesty, look behind you!\" The king didn't look. He went on parading with his nose in the air."
+    },
+    {
+      "img": "s30.jpg",
+      "alt": "In the silent mist the snake turns its head to look at the frog king on its back",
+      "t": 441.31,
+      "fx": "clouds",
+      "cam": [1.04, 0, 0, 1.18, 0, 2],
+      "te": "ఒక పొద్దున చెరువంతా నిశ్శబ్దం. జై కొట్టడానికి ఎవరూ లేరు. పాము మెల్లగా తల వెనక్కి తిప్పింది. \"మహారాజా... మళ్ళీ ఆకలేస్తోంది.\" అప్పుడు రాజు మొదటిసారి చుట్టూ చూశాడు. ఇక చాలా ఆలస్యమైపోయింది!",
+      "en": "One morning the whole lake was silent. There was nobody left to cheer. Slowly the snake turned its head. \"Your Majesty... I'm hungry again.\" Then, for the first time, the king looked around him. And it was far too late!"
+    },
+    {
+      "img": "s31.jpg",
+      "alt": "Ammamma and Seenu talk on the porch",
+      "t": 458.76,
+      "fx": "lamp",
+      "cam": [1.04, 0, 0, 1.18, 0, 2],
+      "te": "సీను ఛాతీ మెల్లగా లోపలికి పోయింది. \"రాజుగారు తన వాళ్ళను చూసుకోవాల్సింది కదా, అమ్మమ్మా?\" \"అదీ! ఇప్పుడు నీకు పావురాల రాజు కథ చెప్పొచ్చు.\"",
+      "en": "Seenu's chest slowly went back in. \"The king should have looked after his own, shouldn't he, Ammamma?\" \"There! Now I can tell you about the king of the doves.\""
+    },
+    {
+      "img": "s32.jpg",
+      "alt": "A hunter spreads a net over scattered rice in a clearing",
+      "t": 470.31,
+      "fx": "sun",
+      "cam": [1.04, 0, 0, 1.18, 0, 2],
+      "te": "అడవిలో ఒక వేటగాడు బియ్యం చల్లాడు. దాని మీద సన్నటి వల పరిచాడు. పొద వెనకాల దాక్కుని, ఊపిరి బిగబట్టాడు.",
+      "en": "In the forest a hunter scattered rice. Over it he spread a fine net. He hid behind a bush and held his breath."
+    },
+    {
+      "img": "s33.jpg",
+      "alt": "Doves swoop towards the rice as their king calls out",
+      "t": 479.11,
+      "fx": "clouds",
+      "cam": [1.04, 0, 0, 1.18, 0, 2],
+      "te": "\"అదిగో! బియ్యం!\" పావురాలు సంబరంగా కిందికి వాలాయి. వాటి రాజు అరిచాడు: \"ఆగండి! అడవిలో బియ్యం ఎవరు పోశారు?\" ఎవరూ వినలేదు. తన వాళ్ళను వదలలేక, రాజు కూడా వాళ్ళ వెనకే దిగాడు.",
+      "en": "\"Look! Rice!\" The doves swooped down in delight. Their king shouted, \"Wait! Who puts rice in a forest?\" Nobody listened. He couldn't leave his own, so the king went down after them."
+    },
+    {
+      "img": "s34.jpg",
+      "alt": "The net falls on the flapping doves as the hunter steps out",
+      "t": 495.15,
+      "fx": "dust",
+      "cam": [1.04, 0, 0, 1.18, 0, 2],
+      "te": "ధబ్! వల పడింది! పావురాలన్నీ భయంతో రెక్కలు కొట్టుకున్నాయి. ఒకటి అటు, ఒకటి ఇటు! కొట్టుకున్న కొద్దీ వల బిగుసుకుంది. వేటగాడు నవ్వుతూ బయటికి వచ్చాడు.",
+      "en": "Thump! Down came the net! All the doves beat their wings in terror. One this way, one that way! The more they struggled, the tighter it got. The hunter came out laughing."
+    },
+    {
+      "img": "s35.jpg",
+      "alt": "Under the net the dove king speaks as the others get ready",
+      "t": 508.51,
+      "fx": "dust",
+      "cam": [1.04, 0, 0, 1.18, 0, 2],
+      "te": "\"ఆగండి! ఒక్కొక్కరం లాగితే ఎవరం బతకం. అందరం ఒకేసారి, ఒకే వైపు! వలతో సహా ఎగురుదాం! ఒకటి... రెండు... మూడు!\"",
+      "en": "\"Stop! If we each pull our own way, none of us will live. All together, all one way! We'll fly, net and all! One... two... three!\""
+    },
+    {
+      "img": "s36.jpg",
+      "alt": "The doves rise into the sky carrying the net as the hunter runs below",
+      "t": 518.61,
+      "fx": "clouds",
+      "cam": [1.04, 0, 0, 1.18, 0, 2],
+      "te": "వల గాల్లోకి లేచింది! వేటగాడు నోరు తెరుచుకుని కింద పరుగెత్తాడు. \"నా వల! అయ్యో, నా వల!\" చిన్న చిన్న రెక్కలే. కానీ వంద రెక్కలు కలిస్తే, ఏ వేటగాడు పట్టుకోగలడు?",
+      "en": "The net rose into the air! The hunter ran along below with his mouth open. \"My net! Oh no, my net!\" They were only little wings. But when a hundred wings beat together, what hunter can catch them?"
+    },
+    {
+      "img": "s37.jpg",
+      "alt": "A mouse gnaws the net open and the doves fly free as their king waits",
+      "t": 532.72,
+      "fx": "sparkle",
+      "cam": [1.04, 0, 0, 1.18, 0, 2],
+      "te": "పావురాల రాజుకు ఒక ఎలుక స్నేహితుడు ఉన్నాడు. ఎలుక పళ్ళు చురుకు! ముందు రాజు తాళ్ళు కొరకబోయింది. \"నావి చివర. ముందు నా వాళ్ళవి!\" \"అదీ, రాజంటే నువ్వు!\" టక్, టక్, టక్! పావురాలన్నీ ఎగిరిపోయాయి.",
+      "en": "The dove king had a friend, a mouse. Sharp teeth, that mouse! It went to gnaw the king's cords first. \"Mine last. My flock first!\" \"Now THAT is a king!\" Snip, snip, snip! All the doves flew free."
+    },
+    {
+      "img": "s38.jpg",
+      "alt": "Seenu and the small children stand together as Rangadu holds out the top",
+      "t": 549.06,
+      "fx": "sun",
+      "cam": [1.04, 0, 0, 1.18, 0, 2],
+      "te": "మర్నాడు పొద్దున. చింతచెట్టు కింద రంగడు బొంగరం తిప్పుతున్నాడు. సీను వచ్చాడు. ఒక్కడే కాదు! పక్కన ఐదుగురు బుడతలు, భుజం భుజం కలిపి. \"రంగా, నా బొంగరం ఇచ్చెయ్. ఇస్తే... నువ్వూ మాతో ఆడొచ్చు!\" రంగడు అందరినీ చూశాడు. మెల్లగా చెయ్యి చాపాడు. \"...నిజంగా ఆడనిస్తారా?\"",
+      "en": "Next morning. Under the tamarind tree Rangadu was spinning the top. Seenu came. And not alone! Beside him were five little ones, shoulder to shoulder. \"Ranga, give back my top. If you do... you can play with us too!\" Rangadu looked at them all. Slowly he held out his hand. \"...You'd really let me play?\""
+    },
+    {
+      "img": "s39.jpg",
+      "alt": "At night Seenu lies in Ammamma's lap holding his top",
+      "t": 570.49,
+      "fx": "lamp",
+      "cam": [1.04, 0, 0, 1.18, 0, 2],
+      "te": "ఆ రాత్రి సీను అమ్మమ్మ ఒళ్ళో పడుకున్నాడు, చేతిలో బొంగరం. \"అమ్మమ్మా, ఈ కథలన్నీ నువ్వే కట్టావా?\" \"నేనా? ఇవి పంచతంత్రం కథలురా. మా అమ్మమ్మకు వాళ్ళ అమ్మమ్మ చెప్పింది. వందల ఏళ్ళుగా ఇలాగే, ఒక ఒడి నుంచి ఇంకో ఒడికి!\" సీను కళ్ళు మూసుకున్నాడు. \"అయితే రేపు ఇంకోటి...\"",
+      "en": "That night Seenu lay in Ammamma's lap, his top in his hand. \"Ammamma, did you make up all these stories?\" \"Me? These are the Panchatantra stories, child. My grandmother heard them from her grandmother. For hundreds of years it's gone like this, from one lap to the next!\" Seenu closed his eyes. \"Then tomorrow, another one...\""
+    }
+  ],
+  "cues": [
+    [0, 2.2, "సీను ఏడుస్తూ ఇంటికి పరుగెత్తుకొచ్చాడు."],
+    [2.79, 11.83, "\"అమ్మమ్మా! రంగడు నా బొంగరం లాక్కున్నాడు! వాడు పెద్దవాడు. నేను చిన్నవాణ్ణి. ఎప్పుడూ పెద్దవాళ్ళే గెలుస్తారు!\""],
+    [12.38, 14.31, "అమ్మమ్మ అతని కన్నీళ్ళు తుడిచింది."],
+    [14.8, 18.17, "\"ఎప్పుడూనా? అయితే ఆ సింహం సంగతి నీకు తెలియదన్నమాట!\""],
+    [19.18, 19.75, "గర్ర్ర్ర్!"],
+    [19.75, 21.69, "అడవి దద్దరిల్లింది."],
+    [22.16, 23.95, "సింహానికి బలం కొండంత."],
+    [24.49, 25.74, "జాలి గోరంత!"],
+    [26.27, 27.79, "ఆకలి లేకపోయినా వేటాడేది."],
+    [28.49, 29.93, "జింకలు పొదల్లో దాక్కున్నాయి."],
+    [30.6, 32.25, "కోతులు చెట్లు దిగడమే మానేశాయి."],
+    [33.25, 35.95, "ఒక రోజు జంతువులన్నీ వణుకుతూ గుహ దగ్గరకు వెళ్ళాయి."],
+    [36.54, 38.11, "ముసలి జింక ధైర్యం చేసింది."],
+    [39.1, 45.98, "\"మహారాజా, మీకు వేట శ్రమ ఎందుకు? రోజుకు ఒకరం మేమే వస్తాం. మిగతావాళ్ళను వదిలేయండి!\""],
+    [46.98, 53.39, "\"సరే. కానీ ఒక్క రోజు తప్పినా, అందరినీ తినేస్తాను!\""],
+    [54.06, 56.36, "ఆ రోజు నుంచి రోజుకు ఒకరు వెళ్ళేవారు."],
+    [56.78, 58.39, "వెళ్ళినవాళ్ళు తిరిగి రాలేదు."],
+    [58.9, 61.09, "ఒక రోజు అందరూ ఒకవైపే చూశారు."],
+    [61.51, 63.77, "ఆ రోజు వంతు చిన్న కుందేలుది."],
+    [64.77, 66.42, "కుందేలు తొందరపడలేదు."],
+    [66.42, 67.97, "నెమ్మదిగా నడిచింది."],
+    [68.56, 70.51, "దారిలో ఒక పాత బావి."],
+    [71.1, 74.21, "లోపలికి తొంగి చూస్తే, నీళ్ళలో ఇంకో కుందేలు!"],
+    [75.06, 76.07, "ఇది చెవి ఊపింది."],
+    [76.66, 77.81, "అదీ చెవి ఊపింది."],
+    [78.42, 80.27, "కుందేలు మెల్లగా నవ్వింది."],
+    [81.29, 83.72, "కుందేలు గుహకు చేరేసరికి పొద్దు వాలిపోయింది."],
+    [84.1, 86.23, "ఆకలితో సింహం మండిపోతోంది!"],
+    [86.65, 91.36, "\"ఇంత ఆలస్యమా? పైగా ఇంత చిన్నదానివా? నువ్వు నా పంటి కిందకి కూడా రావు!\""],
+    [92.36, 93.81, "కుందేలు చేతులు కట్టుకుంది."],
+    [95.15, 106.72, "\"తప్పు నాది కాదు, మహారాజా! దారిలో ఇంకో సింహం ఆపింది. ఈ అడవికి రాజు తనేనట! మీరు... చెప్పమంటారా? సింహమే కాదట! ముసలి పిల్లట!\""],
+    [107.72, 111.06, "\"నేను పిల్లినా?! ఎక్కడ వాడు? చూపించు!\""],
+    [111.87, 114.18, "కుందేలు ముందు, సింహం వెనక."],
+    [114.77, 117.82, "బావి దగ్గర కుందేలు ఆగి, గుసగుసగా చెప్పింది."],
+    [118.54, 122.09, "\"ఇక్కడే దాక్కున్నాడు, మహారాజా. లోపలికి చూడండి!\""],
+    [123.09, 124.48, "సింహం తొంగి చూసింది."],
+    [124.9, 128.15, "లోపల ఇంకో సింహం, కోపంగా తనవైపే చూస్తోంది!"],
+    [128.6, 130, "సింహం గర్జించింది."],
+    [130.33, 132.33, "బావి ఇంకా గట్టిగా గర్జించింది!"],
+    [132.69, 136.32, "సింహం ఆగలేక, దాని మీదకు ఒక్క దూకు దూకింది."],
+    [136.89, 137.47, "ఛపాక్!"],
+    [138.01, 138.4, "అంతే."],
+    [138.4, 141.64, "ఆ రోజు నుంచి కోతులు మళ్ళీ చెట్లు దిగాయి."],
+    [142.64, 144.37, "సీను కన్నీళ్ళు ఆరిపోయాయి."],
+    [144.96, 151.15, "\"ముసలి పిల్లి! హహ! కానీ అమ్మమ్మా, ఎదుటివాడు తీయగా మాట్లాడే మోసగాడైతే?\""],
+    [151.5, 155.04, "\"అప్పుడు పీతలా ఉండాలి. గట్టిగా పట్టుకోవాలి!\""],
+    [156.06, 159.44, "చెరువు ఒడ్డున ఒక ముసలి కొంగ ఒంటి కాలి మీద నిలబడింది."],
+    [160.02, 160.99, "కళ్ళలో నీళ్ళు!"],
+    [161.78, 165.56, "చేపలు కాళ్ళ పక్కనుంచే ఈదుతున్నా, ఒక్కదాన్నీ పట్టుకోలేదు."],
+    [166.36, 168.03, "ఆ కొంగకు వయసైపోయింది."],
+    [168.42, 169.63, "చేపలు చిక్కడం లేదు."],
+    [170.17, 171.07, "అందుకే ఈ నాటకం!"],
+    [171.07, 174.77, "\"కొంగ మామా, ఎందుకు ఏడుస్తున్నావు?\""],
+    [175.55, 177.31, "కొంగ పెద్దగా నిట్టూర్చింది."],
+    [177.89, 186.73, "\"ఏం చెప్పను, బంగారాల్లారా! ఇక వానలు పడవట. ఈ చెరువు ఎండిపోతుందట. మీరేమైపోతారో అని నా దిగులు!\""],
+    [187.74, 192.89, "\"కొండ అవతల పెద్ద చెరువు ఉంది. రోజుకు ఒకరిని నేనే మోసుకెళ్తాను!\""],
+    [193.94, 195.91, "చేపలు సంబరంగా వరుస కట్టాయి."],
+    [196.71, 198.85, "కొంగ రోజూ ఒక చేపను తీసుకెళ్ళేది."],
+    [199.74, 201.78, "రోజూ ఒక్కతే తిరిగి వచ్చేది."],
+    [202.73, 204.48, "రోజురోజుకూ లావవుతోంది!"],
+    [205.48, 207.18, "ఒక రోజు పీత వంతు వచ్చింది."],
+    [207.73, 209.85, "పీత కొంగ మెడ పట్టుకుని ఎక్కింది."],
+    [210.41, 212.18, "పైనుంచి కిందికి చూసింది."],
+    [212.69, 213.4, "చెరువు లేదు."],
+    [214.01, 214.92, "నీళ్ళు లేవు."],
+    [215.53, 216.68, "ఒక బండ మీద..."],
+    [216.99, 217.73, "చేప ముళ్ళు!"],
+    [218.44, 219.89, "పీతకు అంతా అర్థమైంది."],
+    [221.25, 222.62, "పీత అరవలేదు."],
+    [223.34, 224.39, "ఏడవలేదు."],
+    [224.92, 226.7, "మెడను గట్టిగా నొక్కింది!"],
+    [227.54, 230.05, "\"అబ్బా! వదులు, వదులు!\""],
+    [230.91, 234.52, "\"వదులుతాను మామా. ముందు నన్ను మా చెరువు దగ్గర దించు!\""],
+    [235.52, 239.12, "కొంగ తడబడుతూ చెరువుకు తిరిగి వచ్చి, ఒడ్డున కూలిపోయింది."],
+    [239.64, 242.35, "పీత నీళ్ళలోకి దిగి, జరిగిందంతా చెప్పింది."],
+    [242.79, 249.6, "ఆ రోజు నుంచి ఆ చెరువులో ఎవరైనా మరీ తీయగా మాట్లాడితే, చేపలన్నీ పీత వైపు చూసేవి!"],
+    [250.6, 251.56, "చీకటి పడింది."],
+    [252.2, 253.32, "చందమామ వచ్చాడు."],
+    [254.22, 261.19, "సీను మరమరాలు తింటూ అడిగాడు: \"మరి ఎదురుగా వంద మంది ఉంటే? ఏనుగుల్లాంటి వాళ్ళు?\""],
+    [261.93, 263.37, "అమ్మమ్మ పైకి చూపించింది."],
+    [263.94, 265.91, "\"అప్పుడు ఆ చందమామనే పిలవాలి!\""],
+    [266.92, 267.39, "ధన్!"],
+    [267.73, 268.19, "ధన్!"],
+    [268.53, 268.92, "ధన్!"],
+    [269.4, 270.34, "నేల అదిరింది."],
+    [270.84, 274.26, "దాహంతో ఏనుగుల గుంపు చెరువుకు పరుగెత్తుకొచ్చింది."],
+    [274.72, 276.44, "ఆ ఒడ్డునే కుందేళ్ళ బొరియలు!"],
+    [276.91, 280.02, "పెద్ద పెద్ద కాళ్ళ కింద ఇళ్ళన్నీ నలిగిపోయాయి."],
+    [281.02, 284.76, "ఆ రాత్రి కుందేళ్ళన్నీ వణుకుతూ ఒక చోట చేరాయి."],
+    [285.06, 287.05, "ఏనుగులతో పోట్లాడేది ఎవరు?"],
+    [287.5, 289.53, "ఒక బుల్లి కుందేలు ముందుకు వచ్చింది."],
+    [290.43, 293.15, "\"పోట్లాట ఎందుకు? నేను మాట్లాడి వస్తాను!\""],
+    [294.15, 297.08, "బుల్లి కుందేలు ఎత్తైన బండ ఎక్కి, గొంతు పెంచింది."],
+    [297.73, 305.83, "\"ఏనుగుల రాజా! నన్ను చందమామ పంపాడు. ఈ చెరువు ఆయనది. మీరు మా ఇళ్ళు తొక్కేశారని, ఆయనకు చాలా కోపంగా ఉంది!\""],
+    [306.84, 308.76, "ఏనుగుల రాజు గుటక వేశాడు."],
+    [309.72, 311.23, "\"చ... చందమామా? ఎక్కడ?\""],
+    [311.6, 313.58, "కుందేలు నీళ్ళ వైపు చూపించింది."],
+    [314.2, 316.79, "నిండు చందమామ చెరువులో మెరుస్తున్నాడు."],
+    [317.31, 320.41, "\"ఇదిగో! స్నానానికి దిగాడు. దణ్ణం పెట్టి వెళ్ళండి!\""],
+    [321.49, 324.44, "రాజు దణ్ణం పెడుతూ తొండం నీళ్ళలో ముంచాడు."],
+    [324.94, 325.89, "అలలు లేచాయి."],
+    [326.41, 328.73, "నీళ్ళలో చందమామ గజగజా ఊగాడు!"],
+    [329.86, 334.74, "\"అయ్యయ్యో! ఆయన నీళ్ళు ముట్టుకున్నారా? చూడండి, కోపంతో ఎలా వణుకుతున్నాడో!\""],
+    [335.74, 338.05, "\"తప్పయిపోయింది, చందమామా! మళ్ళీ రాం!\""],
+    [339.2, 343.86, "అంత పెద్ద ఏనుగులు, తోకలు ముడిచి, ఒకదాని వెనక ఒకటి వెళ్ళిపోయాయి."],
+    [343.86, 346.01, "కుందేళ్ళు ఆకాశం వైపు చూశాయి."],
+    [346.47, 348.32, "చందమామ నవ్వుతున్నట్టే ఉన్నాడు!"],
+    [349.39, 351.67, "సీను గర్వంగా ఛాతీ పొంగించాడు."],
+    [352.63, 356.31, "\"అయితే నాకంటే తెలివైనవాడే లేడు! నేనే రాజును!\""],
+    [357.18, 358.65, "అమ్మమ్మ నవ్వు ఆపుకుంది."],
+    [359.45, 362.1, "\"అచ్చం ఇలాగే అన్నాడు, ఒక కప్పల రాజు.\""],
+    [363.1, 364.03, "ఒక ముసలి పాము."],
+    [364.73, 365.73, "పళ్ళు ఊడిపోయాయి."],
+    [366.45, 367.51, "ఒళ్ళు మొద్దుబారింది."],
+    [368.24, 370.72, "కప్పలు దాని ముక్కు ముందే గెంతి పారిపోయేవి!"],
+    [371.61, 377.69, "పాము అనుకుంది: \"నేను కప్పల దగ్గరకు వెళ్ళలేను. కప్పలే నా దగ్గరకు వస్తే?\""],
+    [378.83, 380.91, "పాము దిగులుగా ఒడ్డున పడుకుంది."],
+    [381.31, 385.68, "ఒక పిల్ల కప్ప అడిగింది: \"పాము మామా, మమ్మల్ని తరమడం లేదేం?\""],
+    [386.33, 391.54, "\"అవన్నీ మానేశానమ్మా. ఇక నుంచి కప్పలను వీపు మీద మోయడమే నా పని!\""],
+    [392.54, 394.66, "కప్పల రాజు బుగ్గలు పొంగాయి."],
+    [395.49, 398.12, "\"పాము నా బండి అవుతుందా? అయితే ఎక్కుతా!\""],
+    [398.81, 401.46, "కిరీటం పెట్టుకుని, పాము మీద ఊరేగాడు."],
+    [402.04, 403.77, "ఒడ్డున కప్పలన్నీ అరిచాయి."],
+    [404.29, 406.08, "\"రాజుగారికీ... జై!\""],
+    [406.65, 407.11, "ఆహా!"],
+    [407.54, 408.84, "ఎంత గొప్పగా ఉందో!"],
+    [409.84, 411.94, "నాలుగు రోజులకు బండి నెమ్మదించింది."],
+    [412.56, 413.89, "\"ఏయ్! వేగంగా పో!\""],
+    [414.57, 417.3, "\"ఆకలి, మహారాజా. ఒంట్లో ఓపిక లేదు.\""],
+    [417.87, 419.29, "రాజు చెయ్యి ఊపాడు."],
+    [419.7, 424.03, "\"అంతేనా? ఆ చివర ఉన్న కప్పలను తిను. నాకు చాలా మంది ఉన్నారు!\""],
+    [425.03, 425.69, "ఒకటి."],
+    [426.2, 426.84, "రెండు."],
+    [427.42, 427.81, "పది."],
+    [428.4, 431.17, "రోజురోజుకూ జై కొట్టే గొంతులు తగ్గిపోతున్నాయి."],
+    [431.96, 436.03, "పిల్ల కప్ప చెప్పబోయింది: \"రాజుగారూ, వెనక్కి చూడండి!\""],
+    [436.73, 437.81, "రాజు చూడలేదు."],
+    [438.29, 440.28, "తల ఎత్తుకుని ఊరేగుతూనే ఉన్నాడు."],
+    [441.31, 443.52, "ఒక పొద్దున చెరువంతా నిశ్శబ్దం."],
+    [444.21, 445.91, "జై కొట్టడానికి ఎవరూ లేరు."],
+    [446.49, 448.24, "పాము మెల్లగా తల వెనక్కి తిప్పింది."],
+    [448.98, 452.56, "\"మహారాజా... మళ్ళీ ఆకలేస్తోంది.\""],
+    [453.11, 455.31, "అప్పుడు రాజు మొదటిసారి చుట్టూ చూశాడు."],
+    [456.08, 457.75, "ఇక చాలా ఆలస్యమైపోయింది!"],
+    [458.76, 461.29, "సీను ఛాతీ మెల్లగా లోపలికి పోయింది."],
+    [462.15, 464.86, "\"రాజుగారు తన వాళ్ళను చూసుకోవాల్సింది కదా, అమ్మమ్మా?\""],
+    [465.79, 469.29, "\"అదీ! ఇప్పుడు నీకు పావురాల రాజు కథ చెప్పొచ్చు.\""],
+    [470.31, 472.63, "అడవిలో ఒక వేటగాడు బియ్యం చల్లాడు."],
+    [473.12, 475.02, "దాని మీద సన్నటి వల పరిచాడు."],
+    [475.55, 478.1, "పొద వెనకాల దాక్కుని, ఊపిరి బిగబట్టాడు."],
+    [479.11, 480.22, "\"అదిగో! బియ్యం!\""],
+    [481.17, 483.39, "పావురాలు సంబరంగా కిందికి వాలాయి."],
+    [484.01, 488.34, "వాటి రాజు అరిచాడు: \"ఆగండి! అడవిలో బియ్యం ఎవరు పోశారు?\""],
+    [488.8, 489.99, "ఎవరూ వినలేదు."],
+    [490.53, 494.11, "తన వాళ్ళను వదలలేక, రాజు కూడా వాళ్ళ వెనకే దిగాడు."],
+    [495.15, 495.65, "ధబ్!"],
+    [496.2, 496.99, "వల పడింది!"],
+    [497.48, 500.13, "పావురాలన్నీ భయంతో రెక్కలు కొట్టుకున్నాయి."],
+    [500.64, 502.39, "ఒకటి అటు, ఒకటి ఇటు!"],
+    [502.74, 504.86, "కొట్టుకున్న కొద్దీ వల బిగుసుకుంది."],
+    [505.2, 507.51, "వేటగాడు నవ్వుతూ బయటికి వచ్చాడు."],
+    [508.51, 517.61, "\"ఆగండి! ఒక్కొక్కరం లాగితే ఎవరం బతకం. అందరం ఒకేసారి, ఒకే వైపు! వలతో సహా ఎగురుదాం! ఒకటి... రెండు... మూడు!\""],
+    [518.61, 520.11, "వల గాల్లోకి లేచింది!"],
+    [520.55, 523.11, "వేటగాడు నోరు తెరుచుకుని కింద పరుగెత్తాడు."],
+    [523.8, 525.52, "\"నా వల! అయ్యో, నా వల!\""],
+    [526.18, 527.24, "చిన్న చిన్న రెక్కలే."],
+    [527.8, 531.72, "కానీ వంద రెక్కలు కలిస్తే, ఏ వేటగాడు పట్టుకోగలడు?"],
+    [532.72, 535.55, "పావురాల రాజుకు ఒక ఎలుక స్నేహితుడు ఉన్నాడు."],
+    [536.08, 537.11, "ఎలుక పళ్ళు చురుకు!"],
+    [537.65, 539.25, "ముందు రాజు తాళ్ళు కొరకబోయింది."],
+    [540, 541.8, "\"నావి చివర. ముందు నా వాళ్ళవి!\""],
+    [542.6, 544.18, "\"అదీ, రాజంటే నువ్వు!\""],
+    [545.1, 546.06, "టక్, టక్, టక్!"],
+    [546.63, 548.05, "పావురాలన్నీ ఎగిరిపోయాయి."],
+    [549.06, 550.08, "మర్నాడు పొద్దున."],
+    [550.08, 552.91, "చింతచెట్టు కింద రంగడు బొంగరం తిప్పుతున్నాడు."],
+    [552.91, 553.71, "సీను వచ్చాడు."],
+    [554.01, 554.73, "ఒక్కడే కాదు!"],
+    [555.19, 557.85, "పక్కన ఐదుగురు బుడతలు, భుజం భుజం కలిపి."],
+    [558.38, 563.87, "\"రంగా, నా బొంగరం ఇచ్చెయ్. ఇస్తే... నువ్వూ మాతో ఆడొచ్చు!\""],
+    [564.18, 565.65, "రంగడు అందరినీ చూశాడు."],
+    [565.98, 567.13, "మెల్లగా చెయ్యి చాపాడు."],
+    [567.55, 569.49, "\"...నిజంగా ఆడనిస్తారా?\""],
+    [570.49, 574.5, "ఆ రాత్రి సీను అమ్మమ్మ ఒళ్ళో పడుకున్నాడు, చేతిలో బొంగరం."],
+    [575.35, 577.81, "\"అమ్మమ్మా, ఈ కథలన్నీ నువ్వే కట్టావా?\""],
+    [578.41, 588.6, "\"నేనా? ఇవి పంచతంత్రం కథలురా. మా అమ్మమ్మకు వాళ్ళ అమ్మమ్మ చెప్పింది. వందల ఏళ్ళుగా ఇలాగే, ఒక ఒడి నుంచి ఇంకో ఒడికి!\""],
+    [589.28, 590.81, "సీను కళ్ళు మూసుకున్నాడు."],
+    [591.47, 592.56, "\"అయితే రేపు ఇంకోటి...\""]
+  ]
+}

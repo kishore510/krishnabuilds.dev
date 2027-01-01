@@ -1,7 +1,6 @@
 // @ts-check
-// The three services the pipeline calls. Keys come from the environment and
-// never enter the repo: GEMINI_API_KEY for Gemini, SARVAM_API_KEY for Sarvam
-// (in a cloud session the proxy may add Sarvam's key itself).
+// What the pipeline asks Gemini for: pictures, voices, clips and transcripts.
+// The key, GEMINI_API_KEY, comes from the environment and never enters the repo.
 
 import { readFileSync } from "node:fs";
 import { setTimeout as sleep } from "node:timers/promises";
@@ -9,7 +8,7 @@ import { setTimeout as sleep } from "node:timers/promises";
 const GEMINI = "https://generativelanguage.googleapis.com/v1beta/models";
 export const IMAGE_MODEL = "gemini-3.1-flash-image";
 export const TTS_MODEL = "gemini-3.8-flash-tts";
-export const STT_MODEL = "saarika:v2.5";
+export const STT_MODEL = "gemini-3.8-flash";
 export const ANIMATE_MODEL = "gemini-omni-1.2-flash";
 
 function geminiKey() {
@@ -26,7 +25,7 @@ function geminiKey() {
 export const calls = {};
 
 /** What one request costs in pence, about, from the owner's bills (December 2026). @type {Record<string, number>} */
-export const PRICES = { [IMAGE_MODEL]: 5, [TTS_MODEL]: 2, [ANIMATE_MODEL]: 45 };
+export const PRICES = { [IMAGE_MODEL]: 5, [TTS_MODEL]: 2, [ANIMATE_MODEL]: 45, [STT_MODEL]: 0.015 };
 
 /**
  * The money: `spent` in pence so far on this story (kept by tools/story.mjs
@@ -65,7 +64,12 @@ export const RATE_WAIT_MS = 65000;
 export const RATE_TRIES = 8;
 
 /** A paid Gemini request. @param {string} model @param {unknown} body */
-const gemini = (model, body) => paying(model, () => ask(model, body));
+const gemini = (model, body) => paying(model, async () => {
+  const { json, parts } = await ask(model, body);
+  const data = parts.find((p) => p.inlineData)?.inlineData;
+  if (!data) throw Object.assign(new Error(`${model} sent nothing back: ${JSON.stringify(json).slice(0, 400)}`), { paid: true });
+  return { mime: data.mimeType, bytes: Buffer.from(data.data, "base64"), text: parts.map((p) => p.text ?? "").join("") };
+});
 
 /** @param {string} model @param {unknown} body */
 async function ask(model, body) {
@@ -88,9 +92,7 @@ async function ask(model, body) {
   if (!res.ok) throw new Error(`${model}: ${res.status} ${JSON.stringify(json).slice(0, 400)}${res.status === 429 ? " (still 429 after waiting: the day's quota, or the credit, may be used up)" : ""}`);
   /** @type {{ inlineData?: { mimeType: string, data: string }, text?: string }[]} */
   const parts = json.candidates?.[0]?.content?.parts ?? [];
-  const data = parts.find((p) => p.inlineData)?.inlineData;
-  if (!data) throw Object.assign(new Error(`${model} sent nothing back: ${JSON.stringify(json).slice(0, 400)}`), { paid: true });
-  return { mime: data.mimeType, bytes: Buffer.from(data.data, "base64"), text: parts.map((p) => p.text ?? "").join("") };
+  return { json, parts };
 }
 
 /**
@@ -196,17 +198,25 @@ function wav(pcm, rate) {
   return Buffer.concat([h, pcm]);
 }
 
-/** What was said in a short WAV (30 s at most), in Telugu. @param {Buffer} wavBytes */
+/** How many pieces are transcribed at once. */
+export const STT_BATCH = 16;
+
+/**
+ * What was said in a short WAV, in Telugu: one recording a request, since in a
+ * longer list Gemini runs neighbours together and the times go wrong (and the
+ * Flash-Lite model mishears too much Telugu). The
+ * story's words are not sent, so the transcript stays an honest check of what
+ * the voice really read.
+ * @param {Buffer} wavBytes @returns {Promise<string>}
+ */
 export async function transcribe(wavBytes) {
-  const form = new FormData();
-  form.append("file", new Blob([new Uint8Array(wavBytes)], { type: "audio/wav" }), "piece.wav");
-  form.append("model", STT_MODEL);
-  form.append("language_code", "te-IN");
-  /** @type {Record<string, string>} */
-  const headers = {};
-  if (process.env.SARVAM_API_KEY) headers["api-subscription-key"] = process.env.SARVAM_API_KEY;
-  const res = await fetch("https://api.sarvam.ai/speech-to-text", { method: "POST", headers, body: form });
-  const json = await res.json();
-  if (!res.ok) throw new Error(`Sarvam: ${res.status} ${JSON.stringify(json).slice(0, 300)}${res.status === 403 ? " (set SARVAM_API_KEY)" : ""}`);
-  return String(json.transcript ?? "");
+  return paying(STT_MODEL, async () => {
+    const { parts } = await ask(STT_MODEL, {
+      systemInstruction: { parts: [{ text: "You are a Telugu speech transcriber. The audio is a storyteller reading a Telugu village or animal tale. Write exactly what is said, word for word, in correct Telugu script only, with the words as they are normally spelled. Add nothing. If no one speaks, answer -" }] },
+      contents: [{ parts: [{ inlineData: { mimeType: "audio/wav", data: wavBytes.toString("base64") } }] }],
+      generationConfig: { temperature: 0, thinkingConfig: { thinkingLevel: "low" } },
+    });
+    const text = parts.map((p) => p.text ?? "").join("").trim();
+    return text === "-" ? "" : text;
+  });
 }
