@@ -4,7 +4,7 @@
 
 - Balama Teliva (Brains or Brawn?), story 36: a bigger boy takes Seenu's top, and Ammamma answers with five old Panchatantra tales in which the small one wins. 39 scenes, 9 minutes 53 seconds, live on 2 February 2027.
 - The five tales are told again, with no ashram and no hard names, over the paintings the site already had; six scenes and one helper picture are new.
-- Cut like a film: 180 camera shots. Its YouTube video opens with a 15-second teaser.
+- Cut like a film: 181 camera shots. Its YouTube video opens with a 15-second teaser.
 
 ## 0.47.0 (2027-01-01): Before the Fridge
 
