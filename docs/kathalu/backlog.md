@@ -183,14 +183,14 @@ Telugu people ate 500 years ago, showed 481,000 views in a day.
 
 **Approved by the owner (2027-01-01) and being made, limit £5 (raised from £4 by the owner for quality):**
 `apps/kathalu/stories/fridge-leni-kaalam/` (27 scenes, about 1,100 words, about
-11 minutes). Until it is assembled it has no `story.json`, so the site's build
-fails on its branch. Aimed at 19 January, with T1 on 26 January and
+11 minutes). It is assembled; next its close-ups (`shots.md`, waiting on
+the owner's yes), then the video. Aimed at 19 January, with T1 on 26 January and
 Tathacharya's Tricks moved later; change the dates only once the new videos
 are ready. The owner is taking the Panchatantra collection back to private.
 
 For its shots (the owner, 2027-01-01): a cold open of 15 s at most from
 Appanna's quarrel (scene 4) and "Dig" (17), never showing the paddy; slow
-moves with depth on 18, 19, 22 and 24; close-ups of Baburao at Nayanamma's
+moves on 18, 19, 22 and 24 (depth layers do not work inside shots); close-ups of Baburao at Nayanamma's
 feet (25) and the four grains in the saree knot (26). Scene 16 opens close on
 Appanna with his head in his hands, then the empty pots, so it doesn't repeat
 4. Scene 23 opens close on the bridegroom for his own line, and shows the
