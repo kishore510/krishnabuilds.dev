@@ -528,6 +528,10 @@ owner's catch on Sets A and B). The titles below are working titles.
 
 ### Set D: Panchatantra, the finale (#33–35)
 
+**First draft written (2027-01-01), waiting for the owner to read its Telugu:**
+`docs/kathalu/panchatantra-finale.md`. Story numbers 33 to 35 are taken now, so
+these take the next free ones.
+
 **The last Panchatantra set for now, and a tribute** (the owner's call,
 2026-12-24: whatever it earns, the Panchatantra deserves the respect). The
 three strongest of the well-known tales not yet told. Told for today: see
