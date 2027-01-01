@@ -20,9 +20,8 @@ new session.
 
 Work from `apps/kathalu`. If the lockfile is not installed yet, run
 `pnpm install --frozen-lockfile` at the repo root first. The commands need
-`GEMINI_API_KEY` in the environment, and Sarvam's key unless a proxy adds it;
-if one is missing, ask the owner for it through the environment, never in
-chat or the repo.
+`GEMINI_API_KEY` in the environment; if it is missing, ask the owner for it
+through the environment, never in chat or the repo.
 
 ## 1. Write (you)
 

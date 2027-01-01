@@ -121,7 +121,7 @@ Many children abroad understand Telugu but cannot read it.
 Today a new story is made by hand in a session. Turn it into scripts so a
 weekly story is quick and the same every time. The scripts live in
 `apps/kathalu/tools/`, are not part of the build, and read keys from the
-environment (`GEMINI_API_KEY`; Sarvam through its own key).
+environment (`GEMINI_API_KEY`).
 
 - **Write**: a story draft file format (`draft.md`): title, themes, scenes,
   and per scene the Telugu, the English line, the picture brief and the
