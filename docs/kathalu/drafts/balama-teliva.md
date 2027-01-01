@@ -1,10 +1,10 @@
-# బలమా? తెలివా? · Strong or Clever?
+# బలమా? తెలివా? · Brains or Brawn?
 
 <!-- Five older Panchatantra tales told again by Ammamma, over the paintings already made (each scene's `from` note in a comment says which). No princes, no Sanskrit names. New paintings: 1, 10, 17, 30, 38, 39 (the snake's last scene is new because the old one has two heads). Scenes 24 and 31 use the porch pictures again. -->
 
 id: balama-teliva
 title: బలమా? తెలివా?
-titleEn: Strong or Clever?
+titleEn: Brains or Brawn?
 number: 36
 published: 2027-02-02
 themes: clever, animals
