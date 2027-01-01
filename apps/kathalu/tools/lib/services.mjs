@@ -86,6 +86,9 @@ async function ask(model, body) {
     // be painted or recorded in one command. Past RATE_TRIES it is likely the
     // day's quota, or the credit has run out.
     if (res.status !== 429 || attempt >= RATE_TRIES) break;
+    // The day's quota (100 voice requests, for one) says so: no use waiting.
+    if (/PerDay/.test(JSON.stringify(json)))
+      throw new Error(`${model}: the day's quota at Google is used up (not the credit). It resets at midnight Pacific time; run the same command again then, and it carries on.`);
     console.log(`  ${model}: Gemini's per-minute limit (429, not charged); waiting ${RATE_WAIT_MS / 1000} s, try ${attempt + 1} of ${RATE_TRIES}`);
     await sleep(RATE_WAIT_MS);
   }
