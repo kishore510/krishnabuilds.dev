@@ -84,9 +84,8 @@ once the video is uploaded and scheduled, so its link is there from the start.
 | 29 December | The Well Is Yours, the Water Is Mine! (collection), scheduled |
 | 1 January (Friday extra) | The thieves who watered the garden (Tenali, one short story), scheduled |
 | 5 January | L1, Mother-in-Law's Pickle (https://youtu.be/jfPjthBDvBU), scheduled; moved up from 26 January |
-| 8 January (Friday extra) | The Guard's Share (Tenali, one short story), scheduled |
 | 12 January | L6, A Tiny Sankranti Stall (`sankranti-chinna-kottu`): made (0.46.0, PR #385), scheduled |
-| 19 January | Set B, Tathacharya's Tricks (Tenali), scheduled |
+| 19 January | **The Ten-Day Bet** (`padi-rojula-pandem`, Tenali, 50 scenes, about 12 minutes): The Guard's Share and Set B, Tathacharya's Tricks, told again as one story with a bet running through it (the owner's call, 2027-01-01, so every video is a Tuesday one). Draft in `ten-day-bet.md`, waiting for the owner's reading. The two old videos stay private |
 | 26 January | W1, Before the Fridge (`fridge-leni-kaalam`, story 35): made (0.47.0), scheduled |
 | 2 February | Brains or Brawn? (`balama-teliva`): the five old Panchatantra tales told again by Ammamma; story 36, made (0.48.0), uploaded private: https://youtu.be/c-OInRCk404 |
 | 9 February | Open: the Panchatantra finale (Set D) moves later, so two Panchatantra videos don't run back to back |
