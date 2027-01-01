@@ -8,6 +8,7 @@ titleEn: Brains or Brawn?
 number: 36
 published: 2027-02-02
 themes: clever, animals
+series: panchatantra 9
 cover: 6
 summary: A big boy has taken Seenu's top, so Ammamma tells him five tales of small ones who won.
 description: A bigger boy has snatched Seenu's spinning top, and Seenu is sure the big ones always win. So Ammamma tells him five old Panchatantra tales: a hare and a lion, a crab and a crane, a little hare and an elephant king, a frog king on a snake, and the doves who flew off with the net. Told in simple Telugu, with painted pictures and voices that tell it.
@@ -377,7 +378,7 @@ en: One morning the whole lake was silent. There was nobody left to cheer. Slowl
 
 ## Scene 31
 
-<!-- picture: scene 10 again -->
+<!-- picture: scene 17 again -->
 fx: lamp
 cam: 1.04 0 0 1.18 0 2
 who:

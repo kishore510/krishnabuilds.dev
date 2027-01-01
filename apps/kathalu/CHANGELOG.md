@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.48.0 (2027-01-01): Brains or Brawn?
+
+- Balama Teliva (Brains or Brawn?), story 36: a bigger boy takes Seenu's top, and Ammamma answers with five old Panchatantra tales in which the small one wins. 39 scenes, 9 minutes 49 seconds, live on 2 February 2027.
+- The five tales are told again, with no ashram and no hard names, over the paintings the site already had; six scenes and one helper picture are new.
+- Cut like a film: 179 camera shots. Its YouTube video opens with a 14-second teaser.
+
 ## 0.47.0 (2027-01-01): Before the Fridge
 
 - Fridge Leni Kaalam (Before the Fridge), story 35: the power goes, and Ammamma tells Seenu about the storm that left forty wedding guests at her door, with no fridge, no way to the shop, and a secret buried in the yard. 27 scenes, 11 minutes 51 seconds, live on 26 January 2027.
