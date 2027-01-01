@@ -112,7 +112,7 @@ en: At midnight, Ramakrishna jumped the garden wall! Behind him came Bujji, his 
 fx: none
 cam: 1.04 0 0 1.18 0 2
 who: tathacharya
-paint: Night, moonlight through a barred window. Tathacharya sits bolt upright on his wooden cot in a simple bedroom, a cotton blanket round his waist, eyes wide, nose lifted, sniffing. A thin ribbon of cooking steam curls in through the window. Comic and lively. Only him.
+paint: Night in a simple bedroom. Exactly one man in the whole picture, painted once: Tathacharya, alone, has just sat up in the middle of his wooden cot, a cotton blanket over his legs, eyes wide, nose lifted towards the barred moonlit window on the left. A ribbon of cooking steam curls in through the window to his nose. Nobody else, no second man, no reflection. Comic and lively.
 alt: Tathacharya sits up in bed at night, sniffing the air
 te: కమల కూర వండింది. ఆ ఘుమఘుమ వీధి చివరి దాకా వెళ్లింది. అక్కడే తాతాచార్యుల ఇల్లు! ఆయన మంచం మీద లేచి కూర్చున్నారు. [tathacharya] "వంకాయ! రాజుగారి వంకాయ!"
 en: Kamala cooked the curry. The smell went all the way down the street, and there stood Tathacharya's house! He sat straight up in bed. "Brinjal! The KING'S brinjal!"

@@ -1635,9 +1635,11 @@ if (PAID.includes(cmd)) {
   const paid = existsSync(path) ? readJson(path) : {};
   money.spent = Object.entries(paid).reduce((n, [model, count]) => n + (PRICES[model] ?? 0) * count, 0);
   money.save = (model) => {
-    paid[model] = (paid[model] ?? 0) + 1;
+    // Read again each time: paint and record may be running side by side.
+    const now = existsSync(path) ? readJson(path) : {};
+    now[model] = (now[model] ?? 0) + 1;
     mkdirSync(work(id), { recursive: true });
-    writeFileSync(path, `${JSON.stringify(paid)}\n`);
+    writeFileSync(path, `${JSON.stringify(now)}\n`);
   };
   // animate keeps its own budget, for its clips alone.
   if (cmd !== "animate") money.limit = budgetPence(rest) ?? Infinity;
