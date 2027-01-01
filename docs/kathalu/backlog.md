@@ -88,7 +88,7 @@ once the video is uploaded and scheduled, so its link is there from the start.
 | 12 January | L6, A Tiny Sankranti Stall (`sankranti-chinna-kottu`): made (0.46.0, PR #385), scheduled |
 | 19 January | Set B, Tathacharya's Tricks (Tenali), scheduled |
 | 26 January | W1, Before the Fridge (`fridge-leni-kaalam`, story 35): made (0.47.0), scheduled |
-| 2 February | Brains or Brawn? (`balama-teliva`): the five old Panchatantra tales told again by Ammamma; story 36, made (0.48.0), not uploaded yet |
+| 2 February | Brains or Brawn? (`balama-teliva`): the five old Panchatantra tales told again by Ammamma; story 36, made (0.48.0), uploaded private: https://youtu.be/c-OInRCk404 |
 | 9 February | Open: the Panchatantra finale (Set D) moves later, so two Panchatantra videos don't run back to back |
 | 16 February | Long: T1, The 17 horses (Tenali), moved up from 9 March |
 | 23 February | A village set, to be chosen |

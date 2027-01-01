@@ -7,6 +7,7 @@ title: బలమా? తెలివా?
 titleEn: Brains or Brawn?
 number: 36
 published: 2027-02-02
+youtube: https://youtu.be/c-OInRCk404
 themes: clever, animals
 series: panchatantra 9
 cover: 6
