@@ -85,10 +85,10 @@ once the video is uploaded and scheduled, so its link is there from the start.
 | 1 January (Friday extra) | The thieves who watered the garden (Tenali, one short story), scheduled |
 | 5 January | L1, Mother-in-Law's Pickle (https://youtu.be/jfPjthBDvBU), scheduled; moved up from 26 January |
 | 8 January (Friday extra) | The Guard's Share (Tenali, one short story), scheduled |
-| 12 January | L6, A Tiny Sankranti Stall (`sankranti-chinna-kottu`): made (0.46.0, PR #385), uploaded private as iLVEs1R9YR8; to schedule |
+| 12 January | L6, A Tiny Sankranti Stall (`sankranti-chinna-kottu`): made (0.46.0, PR #385), scheduled |
 | 19 January | Set B, Tathacharya's Tricks (Tenali), scheduled |
-| 26 January | Panchatantra Moral Stories (collection, https://youtu.be/TBBvIBiWrWw), scheduled; moved back from 5 January |
-| 2 February | Long: W1, Ammamma, why? How did food keep without a fridge? (a test, below) |
+| 26 January | W1, Before the Fridge (`fridge-leni-kaalam`, story 35): made (0.47.0), scheduled |
+| 2 February | Open: nothing made yet |
 | 9 February | Set D, the Panchatantra finale: the blue jackal, the three crooks, the talkative tortoise |
 | 16 February | Long: T1, The 17 horses (Tenali), moved up from 9 March |
 | 23 February | A village set, to be chosen |
@@ -184,10 +184,10 @@ Telugu people ate 500 years ago, showed 481,000 views in a day.
 **Approved by the owner (2027-01-01) and being made, limit £5 (raised from £4 by the owner for quality):**
 `apps/kathalu/stories/fridge-leni-kaalam/` (27 scenes, about 1,100 words, about
 11 minutes). It is cut, rendered and on YouTube as private (1 January
-2027, Seenu-at-the-fridge cover); next, the site release, then the owner
-schedules it. Aimed at 19 January, with T1 on 26 January and
-Tathacharya's Tricks moved later; change the dates only once the new videos
-are ready. The owner is taking the Panchatantra collection back to private.
+2027, Seenu-at-the-fridge cover); the site puts
+it live the same day. First aimed at 19 January, then moved by
+the owner to 26 January; Tathacharya's Tricks stays on 19 January. The
+Panchatantra collection is private again, with no date.
 
 For its shots (the owner, 2027-01-01): a cold open of 15 s at most from
 Appanna's quarrel (scene 4) and "Dig" (17), never showing the paddy; slow
