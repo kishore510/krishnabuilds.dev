@@ -191,7 +191,11 @@ are ready. The owner is taking the Panchatantra collection back to private.
 For its shots (the owner, 2027-01-01): a cold open of 15 s at most from
 Appanna's quarrel (scene 4) and "Dig" (17), never showing the paddy; slow
 moves with depth on 18, 19, 22 and 24; close-ups of Baburao at Nayanamma's
-feet (25) and the four grains in the saree knot (26). It is the first of a
+feet (25) and the four grains in the saree knot (26). Scene 16 opens close on
+Appanna with his head in his hands, then the empty pots, so it doesn't repeat
+4. Scene 23 opens close on the bridegroom for his own line, and shows the
+crossing only when Appanna brings the news. Scene 26 holds on the lit bulb
+and fridge at "గుర్ర్ర్" before Seenu's line, then cuts to 27. It is the first of a
 "before we had..." series (next: no fans): a playlist once there are two.
 
 Facts checked, from what a search quoted of each page (the sites themselves
