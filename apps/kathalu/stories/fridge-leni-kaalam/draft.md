@@ -125,7 +125,7 @@ en: Everyone was eating curd rice. Only Baburao garu, who had come from the town
 fx: none
 cam: 1.04 0 0 1.22 0 6
 who: nayanamma, chitti
-paint: Late night in the quiet kitchen, guests asleep in the room beyond. The grandmother pours water from a brass pot over leftover rice in two big wide clay pots; the girl holds the lamp for her.
+paint: Late night in the quiet kitchen, guests asleep in the room beyond. The grandmother pours water from a brass pot over leftover rice in two big wide clay pots; the girl holds the lamp for her. Dark rain beyond the eaves, no moon. It is the 1960s: only thatched mud houses, no concrete, no electric wires.
 alt: Late at night Nayanamma pours water over the leftover rice
 te: రాత్రి అందరూ పడుకున్నాక, రెండు పెద్ద కుండల అన్నం మిగిలింది. నాయనమ్మ కావాలనే ఎక్కువ వండించింది! దానిలో మునిగేదాకా నీళ్ళు పోసి, కాస్త మజ్జిగ కలిపింది. [chitti] "అన్నంలో నీళ్ళెందుకు, నాయనమ్మా?" [nayanamma] "రాత్రంతా ఇది నిద్రపోదు. పని చేస్తూనే ఉంటుంది. పొద్దున్న చూడు!"
 en: When everyone was asleep, two big pots of rice were left over. Nayanamma had cooked extra on purpose! She poured in water until it was covered, and stirred in a little buttermilk. "Why put water in the rice, Nayanamma?" "It won't sleep tonight. It will be working all night long. You'll see in the morning!"
@@ -185,7 +185,7 @@ en: Out of the jar came bright red mango pickle. Out of a tin came vadiyalu, dri
 fx: none
 cam: 1.04 0 0 1.28 4 6
 who: baburao, nayanamma, chitti
-paint: Evening, lantern light. The town man has just opened his sweet basket and leans back in horror, pinching his nose: the white milk sweets are spoiled and covered in ants. The girl giggles behind her hand. The grandmother holds out a leaf of steaming rice and dal to him, kindly.
+paint: Evening, lantern light. The town man has just opened his sweet basket and leans back in horror, pinching his nose: the white milk sweets are spoiled and covered in ants. The girl giggles behind her hand. The grandmother holds out a leaf of steaming rice and dal to him, kindly. On the covered verandah of the thatched house, dark rain falling beyond the eaves, and nothing else in view. It is the 1960s: only thatched mud houses, no concrete, no electric wires.
 alt: Baburao's sweets have spoiled, and Nayanamma offers him hot food
 te: ఆ సాయంత్రం బాబూరావు గారు రహస్యంగా బుట్ట విప్పారు. గుప్పుమని పుల్లటి వాసన! పాలకోవా పాడైపోయింది. దాని నిండా చీమలు! ఆయన ముఖం చిన్నబోయింది. నాయనమ్మ ఎగతాళి చేయలేదు. వేడి పప్పన్నం ముందు పెట్టింది: [nayanamma] "తినండి బాబూ. ఆకలికి పట్నం, పల్లె తేడా లేదు." ఆయన మొదటి ముద్ద తిన్నారు. ఆ తర్వాత ఆకు ఖాళీ అయ్యేదాకా తల ఎత్తలేదు!
 en: That evening Baburao garu secretly untied his basket. Out came a sour smell! The milk sweets had spoiled. They were covered in ants! His face fell. Nayanamma didn't mock him. She set hot dal and rice before him: "Eat, babu. Hunger doesn't know town from village." He ate the first mouthful. After that he didn't look up until his leaf was empty!
@@ -196,7 +196,7 @@ fx: none
 cam: 1.04 0 0 1.26 -4 4
 light: glow 35 40
 who: baburao, nayanamma, chitti
-paint: Midnight in the side yard under the low lean-to roof, by the smooth rectangular mud mound. The plump town man has fallen on his seat, spectacles askew, a big kitchen ladle in his hand, the striped cat clinging to his shoulder, his head hung in shame. The tall grandmother stands over him holding up a lantern, one eyebrow raised, kindly, trying not to smile. Behind a pillar the girl laughs with her hand over her mouth.
+paint: Midnight in the side yard under the low lean-to roof, by the smooth rectangular mud mound. The plump town man has fallen on his seat, spectacles askew, a big kitchen ladle in his hand, the striped cat clinging to his shoulder, his head hung in shame. The tall grandmother stands over him holding up a lantern, one eyebrow raised, kindly, trying not to smile. Behind a pillar the girl laughs with her hand over her mouth. Dark rain beyond the eaves, no moon and no stars. The cat and each person appear once only. It is the 1960s: only thatched mud houses, no concrete, no electric wires.
 alt: Caught with a ladle by the mound, Baburao hangs his head in Nayanamma's lantern light
 te: అర్ధరాత్రి బాబూరావు గారు గరిటె పట్టుకుని, పిల్లిలా చూరు కిందకి వెళ్ళారు. బంగారం పుకారు ఆయన కూడా విన్నారు మరి! గర్ర్... ఒక్కసారి గీకారో లేదో, ధబ్! అసలు పిల్లి ఆయన భుజం మీద దూకింది! [baburao] "అమ్మో! దెయ్యం!" ఎదురుగా లాంతరుతో నాయనమ్మ. ఆయన తల దించుకున్నారు. నాయనమ్మ కేకలు వేయలేదు: [nayanamma] "పడుకోండి బాబూ. ఈ సంగతి మనిద్దరి మధ్యే ఉంటుంది." స్తంభం వెనక చిట్టి నోరు మూసుకుని నవ్వింది.
 en: At midnight Baburao garu took a ladle and crept like a cat to the place under the eaves. He had heard the rumour of the gold too, you see! Scritch... he had barely scraped once when, thump! The real cat jumped on his shoulder! "Help! A ghost!" There before him stood Nayanamma with a lantern. He hung his head. Nayanamma didn't shout: "Go to sleep, babu. This stays between the two of us." Behind a pillar, Chitti laughed with her hand over her mouth.
