@@ -85,10 +85,10 @@ fx: none
 cam: 1.06 -4 0 1.24 4 4
 light: glow 60 45
 who: appanna, nayanamma, chitti
-paint: A small smoky kitchen by lamplight. The father shows an almost empty rice pot, tilting it, desperate. The grandmother smiles calmly with folded arms. The girl peeps from behind the door.
-alt: Appanna shows an almost empty rice pot while his mother only smiles
-te: చిట్టి వాళ్ళ నాన్న అప్పన్న వంటింట్లోకి వచ్చి గుసగుసగా అన్నాడు: [appanna] "అమ్మా! నలభై మంది! మన బియ్యం కుండలో ఒక్క పూటకే ఉంది. కొట్టు వాగు అవతల ఉంది. ఈ ఇంట్లో ఏముందని పెడతాం?" నాయనమ్మ చిన్నగా నవ్వింది: [nayanamma] "ఈ ఇంట్లో ఏముందో నీకు తెలియదురా, అప్పన్నా. నువ్వు పొయ్యి వెలిగించు."
-en: Chitti's father Appanna came into the kitchen and whispered: "Amma! Forty people! Our pot has rice for just one meal. The shop is across the stream. What is there in this house to give them?" Nayanamma smiled a little: "You don't know what there is in this house, Appanna. You light the stove."
+paint: A small smoky kitchen by lamplight. The father shows a big rice pot that is less than half full, desperate. The grandmother smiles calmly with folded arms. The girl peeps from behind the door.
+alt: Appanna shows a half-empty rice pot while his mother only smiles
+te: చిట్టి వాళ్ళ నాన్న అప్పన్న వంటింట్లోకి వచ్చి గుసగుసగా అన్నాడు: [appanna] "అమ్మా! నలభై మంది! మన బియ్యం రేపటి దాకానే వస్తుంది. కొట్టేమో వాగు అవతల ఉంది. కూరలు లేవు, పప్పు కూడా కనిపించట్లేదు. ఏం పెడతాం?" నాయనమ్మ చిన్నగా నవ్వింది: [nayanamma] "ఈ ఇంట్లో ఏముందో నీకు తెలియదురా, అప్పన్నా. నువ్వు పొయ్యి వెలిగించు."
+en: Chitti's father Appanna came into the kitchen and whispered: "Amma! Forty people! Our rice will only last until tomorrow. The shop is across the stream. There are no vegetables, and I can't even see any dal. What will we give them?" Nayanamma smiled a little: "You don't know what there is in this house, Appanna. You light the stove."
 
 ## Scene 5
 
@@ -125,10 +125,10 @@ en: Everyone was eating curd rice. Only Baburao garu, who had come from the town
 fx: none
 cam: 1.04 0 0 1.22 0 6
 who: nayanamma, chitti
-paint: Late night in the quiet kitchen, guests asleep in the room beyond. The grandmother pours water from a brass pot over leftover rice in a wide clay pot; the girl holds the lamp for her.
+paint: Late night in the quiet kitchen, guests asleep in the room beyond. The grandmother pours water from a brass pot over leftover rice in two big wide clay pots; the girl holds the lamp for her.
 alt: Late at night Nayanamma pours water over the leftover rice
-te: రాత్రి అందరూ పడుకున్నాక, కొంచెం అన్నం మిగిలింది. నాయనమ్మ దాన్ని పారేయలేదు. మట్టికుండలో వేసి, మునిగేదాకా నీళ్ళు పోసి, కాస్త మజ్జిగ కలిపింది. [chitti] "అన్నంలో నీళ్ళెందుకు, నాయనమ్మా?" [nayanamma] "రాత్రంతా ఇది నిద్రపోదు. పని చేస్తూనే ఉంటుంది. పొద్దున్న చూడు!"
-en: When everyone was asleep, a little rice was left over. Nayanamma didn't throw it away. She put it in a clay pot, poured in water until it was covered, and stirred in a little buttermilk. "Why put water in the rice, Nayanamma?" "It won't sleep tonight. It will be working all night long. You'll see in the morning!"
+te: రాత్రి అందరూ పడుకున్నాక, రెండు పెద్ద కుండల అన్నం మిగిలింది. నాయనమ్మ కావాలనే ఎక్కువ వండించింది! దానిలో మునిగేదాకా నీళ్ళు పోసి, కాస్త మజ్జిగ కలిపింది. [chitti] "అన్నంలో నీళ్ళెందుకు, నాయనమ్మా?" [nayanamma] "రాత్రంతా ఇది నిద్రపోదు. పని చేస్తూనే ఉంటుంది. పొద్దున్న చూడు!"
+en: When everyone was asleep, two big pots of rice were left over. Nayanamma had cooked extra on purpose! She poured in water until it was covered, and stirred in a little buttermilk. "Why put water in the rice, Nayanamma?" "It won't sleep tonight. It will be working all night long. You'll see in the morning!"
 
 ## Scene 9
 
@@ -147,8 +147,8 @@ cam: 1.04 0 0 1.2 -6 0
 who: appanna, chitti
 paint: A wide brown flooded stream roaring between coconut palms in the rain, a broken tree rushing past. The father and the girl under one big palm-leaf umbrella stand on the bank and stare; far across, a tiny shop with its shutter down.
 alt: Appanna and Chitti stare at the flooded stream, the shop far across it
-te: అప్పన్న, చిట్టి వాగు దగ్గరకి వెళ్ళి చూశారు. వాగు కాదు, సముద్రంలా ఉంది! పెద్ద చెట్టు ఒకటి కొట్టుకుపోతోంది. పెళ్ళికొడుకు ఒడ్డున నిలబడి అవతలికే చూస్తున్నాడు. ఎల్లుండే పెళ్ళి! కొట్టు అవతలి ఒడ్డున ఉంది. [appanna] "ఇంకా రెండు రోజులైనా ఇది తగ్గదు, చిట్టీ. పొద్దున్న అన్నం అయిపోయింది. మధ్యాహ్నం ఏం పెడతాం?" చిట్టి నాన్న చెయ్యి పట్టుకుంది: [chitti] "నాయనమ్మని అడుగుదాం!"
-en: Appanna and Chitti went to look at the stream. It wasn't a stream, it was like the sea! A big tree was being swept away. The bridegroom stood on the bank, staring across. The wedding was the day after tomorrow! The shop was on the far bank. "This won't go down for two more days at least, Chitti. The morning's rice is finished. What will we give them at noon?" Chitti took her father's hand: "Let's ask Nayanamma!"
+te: అప్పన్న, చిట్టి వాగు దగ్గరకి వెళ్ళి చూశారు. వాగు కాదు, సముద్రంలా ఉంది! పెద్ద చెట్టు ఒకటి కొట్టుకుపోతోంది. పెళ్ళికొడుకు ఒడ్డున నిలబడి అవతలికే చూస్తున్నాడు. ఎల్లుండే పెళ్ళి! కొట్టు అవతలి ఒడ్డున ఉంది. [appanna] "ఇంకా రెండు రోజులైనా ఇది తగ్గదు, చిట్టీ. బియ్యం ఈ రోజుకే సరిపోతుంది. ఉత్త అన్నం ఎలా పెడతాం? రేపు ఏం చేస్తాం?" చిట్టి నాన్న చెయ్యి పట్టుకుంది: [chitti] "నాయనమ్మని అడుగుదాం!"
+en: Appanna and Chitti went to look at the stream. It wasn't a stream, it was like the sea! A big tree was being swept away. The bridegroom stood on the bank, staring across. The wedding was the day after tomorrow! The shop was on the far bank. "This won't go down for two more days at least, Chitti. There's only rice enough for today. How can we serve them plain rice? And what will we do tomorrow?" Chitti took her father's hand: "Let's ask Nayanamma!"
 
 ## Scene 11
 
@@ -219,8 +219,8 @@ cam: 1.04 0 0 1.22 0 6
 who: nayanamma, appanna, chitti
 paint: Third day, dim grey light in the kitchen. The grandmother's hand turns the big rice pot upside down: empty. A pot lies on its side, the hanging pots are empty, the pickle jar is scraped clean. The father holds his head. A young mother in the doorway rocks a crying toddler.
 alt: On the third day every pot is empty and a child cries
-te: మూడో రోజు. వాన ఆగలేదు, వాగు తగ్గలేదు. బియ్యం కుండ ఖాళీ. ఉట్టి ఖాళీ. బూడిద కుండ ఖాళీ. రాత్రయ్యేసరికి ఒక చంటిపాప ఆకలికి ఏడుపు మొదలుపెట్టింది. అప్పన్న గొంతు వణికింది: [appanna] "అమ్మా, ఇక ఏమీ లేదు. నిజంగా ఏమీ లేదు." ఇల్లంతా నిశ్శబ్దం. నాయనమ్మ లేచి నిలబడింది. మూల నుంచి గడ్డపార తీసింది.
-en: The third day. The rain hadn't stopped, the stream hadn't gone down. The rice pot was empty. The hanging pots were empty. The ash pot was empty. By nightfall a baby had begun to cry from hunger. Appanna's voice shook: "Amma, there's nothing left. Truly nothing." The whole house was silent. Nayanamma stood up. From the corner she took an iron digging bar.
+te: మూడో రోజు. వాన ఆగలేదు, వాగు తగ్గలేదు. పొద్దున తాగిన గంజే ఆఖరు. బియ్యం కుండ ఖాళీ. ఉట్టి ఖాళీ. బూడిద కుండ ఖాళీ. రాత్రయ్యేసరికి ఒక చంటిపాప ఆకలికి ఏడుపు మొదలుపెట్టింది. అప్పన్న గొంతు వణికింది: [appanna] "అమ్మా, ఇక ఏమీ లేదు. నిజంగా ఏమీ లేదు." ఇల్లంతా నిశ్శబ్దం. నాయనమ్మ లేచి నిలబడింది. మూల నుంచి గడ్డపార తీసింది.
+en: The third day. The rain hadn't stopped, the stream hadn't gone down. The morning's thin gruel was the last of it. The rice pot was empty. The hanging pots were empty. The ash pot was empty. By nightfall a baby had begun to cry from hunger. Appanna's voice shook: "Amma, there's nothing left. Truly nothing." The whole house was silent. Nayanamma stood up. From the corner she took an iron digging bar.
 
 ## Scene 18
 
