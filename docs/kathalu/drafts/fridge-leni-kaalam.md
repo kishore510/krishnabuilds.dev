@@ -13,7 +13,7 @@ moral: ఉన్నప్పుడు దాచిన గింజ, లేనప
 style: stories/gowri-hotel/img/s6.jpg
 voice: Achernar
 direction: Tell it like a family secret by lamplight. The storm urgently, the boasting guest with a twinkle, the digging slowly and with suspense, the grandmother's memory of hunger very quietly, the end warm and playful. Never babyish.
-cover: 18
+cover: 17
 coverEn: none
 
 ## Characters
@@ -193,26 +193,15 @@ en: That evening Baburao garu secretly untied his basket. Out came a sour smell!
 ## Scene 15
 
 fx: none
-cam: 1.04 0 0 1.24 4 6
-light: glow 60 62
-who: baburao, chitti
-paint: Midnight, comic and shadowy, by one tiny lamp set on the ground. In the side yard under the low lean-to roof the plump town man in his long coat crouches by the smooth mud mound, scratching at it with a big kitchen ladle, glancing guiltily over his shoulder. From behind a pillar the girl peeps, hand over her mouth. The striped cat sits on the wall above him, about to jump.
-alt: At midnight Baburao scratches at the mound with a ladle while Chitti peeps
-te: ఆ రాత్రి బాబూరావు గారికి నిద్ర పట్టలేదు. బంగారం పుకారు ఆయన చెవిన కూడా పడింది! అర్ధరాత్రి మెల్లగా లేచారు. వంటింట్లో గరిటె తీసుకున్నారు. పిల్లిలా నడుచుకుంటూ చూరు కిందకి వెళ్ళారు: [baburao] "ఊరికే... ఒక్కసారి చూస్తాను. అంతే!" గర్ర్... గర్ర్... గరిటెతో మట్టి గీకుతున్నారు. స్తంభం వెనక నుంచి చిట్టి అంతా చూస్తోంది. పైన గోడ మీద, అసలు పిల్లి కూడా!
-en: That night Baburao garu couldn't sleep. The rumour of the gold had reached his ears too! At midnight he got up quietly. He took a ladle from the kitchen. Walking like a cat, he went to the place under the eaves: "I'll just... take one look. That's all!" Scritch, scritch, he scraped at the mud with the ladle. From behind a pillar Chitti was watching it all. And so, up on the wall, was the real cat!
-
-## Scene 16
-
-fx: none
 cam: 1.04 0 0 1.26 -4 4
 light: glow 35 40
 who: baburao, nayanamma, chitti
-paint: The same yard an instant later. The town man has fallen on his seat, spectacles askew, the ladle in the air, the striped cat clinging to his shoulder. The tall grandmother stands over him holding up a lantern, one eyebrow raised, trying not to smile. The girl is doubled up laughing behind her.
-alt: Caught with the ladle, Baburao looks up at Nayanamma's lantern
-te: ధబ్! పిల్లి ఆయన భుజం మీద దూకింది! [baburao] "అమ్మో! దెయ్యం!" ఆయన వెనక్కి పడ్డారు. గరిటె ఎగిరిపడింది. కళ్ళు తెరిచేసరికి ఎదురుగా లాంతరుతో నాయనమ్మ! [nayanamma] "ఏం వెతుకుతున్నారు బాబూ, గరిటెతో?" [baburao] "అది... అది... మంచినీళ్ళు!" నాయనమ్మ నవ్వు ఆపుకుంది: [nayanamma] "నీళ్ళు కుండలో ఉన్నాయి. ఇక్కడ ఉన్నది, సమయం వచ్చినప్పుడు నేనే చూపిస్తాను."
-en: Thump! The cat jumped on his shoulder! "Help! A ghost!" He fell over backwards. The ladle went flying. When he opened his eyes, there stood Nayanamma with a lantern! "What are you looking for, babu, with a ladle?" "Er... er... drinking water!" Nayanamma held back her laughter: "The water is in the pot. What is here, I will show you myself, when the time comes."
+paint: Midnight in the side yard under the low lean-to roof, by the smooth mud mound. The plump town man has fallen on his seat, spectacles askew, a big kitchen ladle in his hand, the striped cat clinging to his shoulder, his head hung in shame. The tall grandmother stands over him holding up a lantern, one eyebrow raised, kindly, trying not to smile. Behind a pillar the girl laughs with her hand over her mouth.
+alt: Caught with a ladle by the mound, Baburao hangs his head in Nayanamma's lantern light
+te: అర్ధరాత్రి బాబూరావు గారు గరిటె పట్టుకుని, పిల్లిలా చూరు కిందకి వెళ్ళారు. బంగారం పుకారు ఆయన కూడా విన్నారు మరి! గర్ర్... ఒక్కసారి గీకారో లేదో, ధబ్! అసలు పిల్లి ఆయన భుజం మీద దూకింది! [baburao] "అమ్మో! దెయ్యం!" ఎదురుగా లాంతరుతో నాయనమ్మ. ఆయన తల దించుకున్నారు. నాయనమ్మ కేకలు వేయలేదు: [nayanamma] "పడుకోండి బాబూ. ఈ సంగతి మనిద్దరి మధ్యే ఉంటుంది." స్తంభం వెనక చిట్టి నోరు మూసుకుని నవ్వింది.
+en: At midnight Baburao garu took a ladle and crept like a cat to the place under the eaves. He had heard the rumour of the gold too, you see! Scritch... he had barely scraped once when, thump! The real cat jumped on his shoulder! "Help! A ghost!" There before him stood Nayanamma with a lantern. He hung his head. Nayanamma didn't shout: "Go to sleep, babu. This stays between the two of us." Behind a pillar, Chitti laughed with her hand over her mouth.
 
-## Scene 17
+## Scene 16
 
 fx: rain
 cam: 1.04 0 0 1.22 0 6
@@ -222,7 +211,7 @@ alt: On the third day every pot is empty and a child cries
 te: మూడో రోజు. వాన ఆగలేదు, వాగు తగ్గలేదు. పొద్దున రాగి రొట్టెలు కాల్చారు. దాంతో పిండి కూడా అయిపోయింది. బియ్యం కుండ ఖాళీ. ఉట్టి ఖాళీ. బూడిద కుండ ఖాళీ. రాత్రయ్యేసరికి ఒక చంటిపాప ఆకలికి ఏడుపు మొదలుపెట్టింది. అప్పన్న గొంతు వణికింది: [appanna] "అమ్మా, ఇక ఏమీ లేదు. నిజంగా ఏమీ లేదు." ఇల్లంతా నిశ్శబ్దం. నాయనమ్మ లేచి నిలబడింది. మూల నుంచి గడ్డపార తీసింది.
 en: The third day. The rain hadn't stopped, the stream hadn't gone down. In the morning they had made ragi rotis. With that the flour was finished too. The rice pot was empty. The hanging pots were empty. The ash pot was empty. By nightfall a baby had begun to cry from hunger. Appanna's voice shook: "Amma, there's nothing left. Truly nothing." The whole house was silent. Nayanamma stood up. From the corner she took an iron digging bar.
 
-## Scene 18
+## Scene 17
 
 fx: none
 cam: 1.04 0 0 1.3 0 8
@@ -233,7 +222,7 @@ alt: By lantern light everyone leans in as Appanna digs where nobody may dig
 te: చూరు కింద, ఎవరినీ ముట్టుకోనివ్వని ఆ చోటుకి నాయనమ్మ వెళ్ళింది. గడ్డపార కొడుకు చేతికిచ్చింది: [nayanamma] "తవ్వు." చిట్టి గుండె దడదడలాడింది. బంగారం! నలభై మంది చుట్టూ మూగారు. బాబూరావు గారు కళ్ళజోడు తుడుచుకుని ముందుకు వంగారు: [baburao] "అయితే... నిజంగానే ఉందన్నమాట! కానీ అమ్మా, బంగారం తింటామా?" నాయనమ్మ మళ్ళీ ఒక్కటే మాట: [nayanamma] "తవ్వు."
 en: Nayanamma went to the place under the eaves that she let nobody touch. She put the iron bar in her son's hand: "Dig." Chitti's heart was thumping. Gold! Forty people crowded round. Baburao garu wiped his spectacles and leaned in: "So... it really is here! But Amma, can we eat gold?" Nayanamma said just one word again: "Dig."
 
-## Scene 19
+## Scene 18
 
 fx: none
 cam: 1.06 0 0 1.32 0 8
@@ -244,7 +233,7 @@ alt: Under the mud is a layer of thatch, and under it a dark hole
 te: ఠంగ్! ఠంగ్! గట్టిపడిన మట్టి, పేడ పెచ్చులుగా లేచింది. దాని కింద గడ్డి. గడ్డి కింద చీకటి! లోతైన గొయ్యి. చిట్టి బోర్లా పడుకుని లోపలికి తొంగి చూసింది. [chitti] "ఏమీ కనిపించట్లేదు! దీపం ఇవ్వండి!" అప్పన్న లాంతరుని తాడు కట్టి మెల్లగా కిందకి దించాడు. లోపల ఏదో తళుక్కుమంది. పసుపు రంగులో! అందరూ ఊపిరి బిగబట్టారు.
 en: Clang! Clang! The hardened mud and dung came up in flakes. Under it, straw. Under the straw, darkness! A deep pit. Chitti lay on her stomach and peered in. "I can't see anything! Give me a light!" Appanna tied a rope to the lantern and slowly let it down. Something glinted inside. Something yellow! Everyone held their breath.
 
-## Scene 20
+## Scene 19
 
 fx: none
 cam: 1.04 0 0 1.26 0 5
@@ -255,7 +244,7 @@ alt: Chitti lifts two handfuls of golden paddy out of the pit
 te: చిట్టి చెయ్యి లోపలికి పెట్టి, గుప్పెట నిండా తీసింది. వేళ్ళ మధ్య నుంచి జలజలా రాలింది. బంగారం కాదు. వడ్లు! గొయ్యి నిండా బంగారు రంగు వడ్లు! ఒక్క గింజ కూడా తడవలేదు. [chitti] "నాయనమ్మా! ఇది బంగారం కాదు!" నాయనమ్మ ఆ వడ్లు చేతిలోకి తీసుకుని కళ్ళకి అద్దుకుంది: [nayanamma] "ఆకలేసినప్పుడు, ఇదేనమ్మా బంగారం."
 en: Chitti put her hand in and took a fistful. It streamed down through her fingers. It wasn't gold. It was paddy! A pit full of golden paddy! Not a single grain was wet. "Nayanamma! This isn't gold!" Nayanamma took the grain in her palm and touched it to her eyes: "When you're hungry, child, this is the gold."
 
-## Scene 21
+## Scene 20
 
 fx: none
 cam: 1.04 0 0 1.2 -4 4
@@ -265,7 +254,7 @@ alt: Baburao feels the clay wall of the grain pit as baskets are filled
 te: బాబూరావు గారు మట్టి గోడని తడిమి చూశారు: [baburao] "ఇంత వానకి లోపల ఒక్క చుక్క లేదు! ఇది ఎలా?" [nayanamma] "దీన్ని పాతర అంటారు. మెరక మీద తవ్వి, గోడలకి మట్టి, గడ్డి కలిపి మెత్తాలి. అడుగున ఊక పరచాలి, తడి ఉంటే పీల్చుకోవడానికి. ఎండిన వడ్లు పోసి, గడ్డి కప్పి, మట్టితో మూసేయాలి. గాలి పోదు, తడి రాదు, ఎలుక దూరదు." అప్పన్న ఆశ్చర్యపోయాడు: [appanna] "ఈ పాతర ఎప్పుడో ఖాళీ అయిందన్నావు కదమ్మా!" [nayanamma] "ఉందని చెబితే, నువ్వు ఎప్పుడో అమ్మేసేవాడివి!"
 en: Baburao garu ran his hand over the clay wall: "All this rain, and not one drop inside! How?" "It's called a paathara. You dig it on high ground, and plaster the walls with clay and straw. You spread husk at the bottom, to soak up any damp. You pour in dry paddy, cover it with straw and seal it with mud. No air gets in, no damp, no rats." Appanna was astonished: "But Amma, you told me this paathara was emptied long ago!" "If I'd told you it was full, you'd have sold it long ago!"
 
-## Scene 22
+## Scene 21
 
 fx: none
 cam: 1.04 0 0 1.2 0 3
@@ -276,7 +265,7 @@ alt: Long ago a mother stirs a pot while her hungry children wait
 te: [chitti] "ఇన్నాళ్ళూ ఎందుకు చెప్పలేదు, నాయనమ్మా?" నాయనమ్మ గొంతు మెత్తబడింది: [nayanamma] "నేను నీ అంత ఉన్నప్పుడు ఒక కరువు వచ్చింది. మా అమ్మ రాత్రంతా కుండలో గరిటె తిప్పుతూనే ఉండేది. అన్నం ఉడుకుతోందని మేము ఎదురుచూస్తూ నిద్రపోయేవాళ్ళం. ఆ కుండలో ఉన్నవి ఉత్త నీళ్ళని నాకు చాలా ఏళ్ళ తర్వాత తెలిసింది." ఎవరూ మాట్లాడలేదు.
 en: "Why didn't you tell us all this time, Nayanamma?" Nayanamma's voice went soft: "When I was as small as you, there was a famine. All night my mother would go on stirring the pot. We thought the rice was cooking, and we'd fall asleep waiting. It was many years before I learned there was only water in that pot." Nobody spoke.
 
-## Scene 23
+## Scene 22
 
 fx: none
 cam: 1.04 0 0 1.22 5 4
@@ -287,7 +276,7 @@ alt: Everyone pounds paddy by lantern light, Baburao hardest of all
 te: [nayanamma] "ఆ రోజే ఒట్టు పెట్టుకున్నాను. నా గడపలో ఎవరూ ఆకలితో పడుకోకూడదని. అందుకే ప్రతి కోతకీ కొంచెం కొంచెం దాచాను." బాబూరావు గారు లేచారు. కోటు విప్పారు. రోకలి అందుకున్నారు! [baburao] "పదండి! వడ్లు దంచుదాం!" ధన్! ధన్! ధన్! ఆడా మగా అందరూ దంచారు, చెరిగారు, పాడారు. ఆయన చేతులు బొబ్బలెక్కాయి. అయినా ఆపలేదు. అర్ధరాత్రికి పొయ్యి మీద అన్నం ఉడికింది. ఈసారి నిజంగా!
 en: "That day I made a vow. Nobody would go to sleep hungry on my doorstep. So at every harvest I put a little by." Baburao garu stood up. He took off his coat. He picked up a pestle! "Come on! Let's pound the paddy!" Thud! Thud! Thud! Men and women, they all pounded and winnowed and sang. His hands came up in blisters. Still he didn't stop. By midnight there was rice cooking on the stove. This time, for real!
 
-## Scene 24
+## Scene 23
 
 fx: sun
 cam: 1.04 0 0 1.2 -4 0
@@ -298,7 +287,7 @@ alt: The bride's family cross the knee-deep stream along a rope as Appanna runs 
 te: మర్నాడు వాన ఆగింది. తెల్లవారేసరికి వాగు మోకాలి లోతుకి తగ్గింది. కానీ పెళ్ళికొడుకు తల పట్టుకున్నాడు: [guests] "ముహూర్తం ఇంకో రెండు గంటల్లో! పెళ్ళికూతురి ఊరు చేరేసరికి సాయంత్రం అవుతుంది!" అంతలో అప్పన్న పరుగున వచ్చాడు: [appanna] "పెళ్ళికూతురే వస్తోంది! వాళ్ళు నిన్నటి నుంచి అవతలి ఒడ్డున, కొట్టు దగ్గర ఆగారట. రాత్రి మన దీపాలు చూశారట. వాగు తగ్గగానే తాడు కట్టుకుని, అందరూ క్షేమంగా దాటారు!" నాయనమ్మ వాకిలి చూపించింది: [nayanamma] "ఇంకేం? పందిరి వేయండి!"
 en: The next day the rain stopped. By dawn the stream had fallen to knee depth. But the bridegroom held his head in his hands: "The wedding hour is in two hours! It will be evening before we reach the bride's village!" Just then Appanna came running: "The bride is coming to you! They've been waiting since yesterday on the far bank, by the shop. Last night they saw our lamps. As soon as the stream went down they tied a rope, and they've all crossed safely!" Nayanamma pointed to the yard: "What are you waiting for? Put up the canopy!"
 
-## Scene 25
+## Scene 24
 
 fx: petals
 cam: 1.04 0 0 1.22 0 5
@@ -308,7 +297,7 @@ alt: The wedding is held in Chitti's yard, with rice from the pit
 te: కొబ్బరాకుల పందిరి కింద, చిట్టి వాళ్ళ వాకిట్లోనే పెళ్ళి! తలంబ్రాలకి బియ్యం ఎక్కడివి? పాతరలోవే! పసుపు కలిపితే నిజంగా బంగారంలా మెరిశాయి. పెళ్ళికొడుకు, పెళ్ళికూతురు దోసిళ్ళతో ఒకరి మీద ఒకరు పోసుకున్నారు. చిట్టి గంతులేసింది: [chitti] "చూశావా నాయనమ్మా? బంగారు వాన!" మొన్న అడిగిన పిల్లాడు అరిచాడు: [guests] "నేను చెప్పానుగా, పెళ్ళి ఇక్కడేనని!"
 en: Under a canopy of coconut leaves, the wedding was in Chitti's own yard! And where did the rice come from, for the couple to shower on each other? From the paathara! Mixed with turmeric, it truly shone like gold. Bride and groom poured it over each other by the handful. Chitti jumped for joy: "See, Nayanamma? Golden rain!" And the little boy who had asked before shouted: "I told you the wedding would be here!"
 
-## Scene 26
+## Scene 25
 
 fx: sun
 cam: 1.04 0 0 1.2 -5 0
@@ -318,7 +307,7 @@ alt: After the wedding Baburao bows to Nayanamma as the guests set off
 te: సాయంత్రం అందరూ బయలుదేరారు. బాబూరావు గారు నాయనమ్మ కాళ్ళకి దండం పెట్టారు: [baburao] "అమ్మా, నా ఫ్రిజ్‌కి కరెంటు కావాలి. మీ ఫ్రిజ్‌కి మనసు చాలు." చిట్టి ఆయన చేతిలో గుప్పెడు వడ్లు పోసింది. కోతలయ్యాక, సంక్రాంతికి ఒక ఎడ్లబండి వచ్చింది. దాని నిండా వడ్ల బస్తాలు! మీద ఒక చీటీ: "మీ పాతర కోసం."
 en: In the evening they all set off. Baburao garu bowed at Nayanamma's feet: "Amma, my fridge needs electricity. Yours only needs a heart." Chitti poured a handful of paddy into his palm. After the harvest, at Sankranti, a bullock cart arrived. It was full of sacks of paddy! On top was a note: "For your paathara."
 
-## Scene 27
+## Scene 26
 
 fx: none
 cam: 1.04 0 0 1.22 4 3
@@ -329,7 +318,7 @@ alt: The lights are back on, but Seenu and Ammamma haven't noticed
 te: సీను చాలాసేపు మాట్లాడలేదు. తర్వాత మెల్లగా అడిగాడు: [seenu] "అమ్మమ్మా, ఆ చిట్టి చేతిలో వడ్లు ఇంకా ఉన్నాయా?" అమ్మమ్మ కొంగు ముడి విప్పింది. అందులో నాలుగు బంగారు గింజలు! అప్పుడే సీనుకి ఏదో వినిపించింది. గుర్ర్ర్... ఫ్రిజ్! [seenu] "అరే! కరెంటు ఎప్పుడో వచ్చేసింది! మనం చూడనే లేదు!"
 en: Seenu didn't speak for a long while. Then he asked softly: "Ammamma, does Chitti still have any of that paddy?" Ammamma untied the knot in the end of her saree. In it were four golden grains! Just then Seenu heard something. Grrrr... the fridge! "Hey! The power came back ages ago! We never even noticed!"
 
-## Scene 28
+## Scene 27
 
 fx: none
 cam: 1.04 0 0 1.16 0 2
