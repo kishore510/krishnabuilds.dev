@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.47.0 (2027-01-01): Before the Fridge
+
+- Fridge Leni Kaalam (Before the Fridge), story 35: the power goes, and Ammamma tells Seenu about the storm that left forty wedding guests at her door, with no fridge, no way to the shop, and a secret buried in the yard. 27 scenes, 11 minutes 51 seconds, live on 26 January 2027.
+- Cut like a film: 207 camera shots over 46 paintings, with the storm as a moving shot.
+- Its YouTube video opens with a 13-second teaser, before the title, in the story's own voices.
+
 ## 0.46.0 (2026-12-30): A Tiny Sankranti Stall
 
 - Sankrantiki Chinna Kottu (A Tiny Sankranti Stall), story 34: a newly married couple put all they have into one cart of ariselu for Sankranti, sell nothing on the first day, and learn to watch the street before selling to it. 24 scenes, 9 minutes 35 seconds, live on 12 January 2027.

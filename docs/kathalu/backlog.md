@@ -85,10 +85,10 @@ once the video is uploaded and scheduled, so its link is there from the start.
 | 1 January (Friday extra) | The thieves who watered the garden (Tenali, one short story), scheduled |
 | 5 January | L1, Mother-in-Law's Pickle (https://youtu.be/jfPjthBDvBU), scheduled; moved up from 26 January |
 | 8 January (Friday extra) | The Guard's Share (Tenali, one short story), scheduled |
-| 12 January | L6, A Tiny Sankranti Stall (`sankranti-chinna-kottu`): made (0.46.0, PR #385), uploaded private as iLVEs1R9YR8; to schedule |
+| 12 January | L6, A Tiny Sankranti Stall (`sankranti-chinna-kottu`): made (0.46.0, PR #385), scheduled |
 | 19 January | Set B, Tathacharya's Tricks (Tenali), scheduled |
-| 26 January | Panchatantra Moral Stories (collection, https://youtu.be/TBBvIBiWrWw), scheduled; moved back from 5 January |
-| 2 February | Long: W1, Ammamma, why? How did food keep without a fridge? (a test, below) |
+| 26 January | W1, Before the Fridge (`fridge-leni-kaalam`, story 35): made (0.47.0), scheduled |
+| 2 February | Open: nothing made yet |
 | 9 February | Set D, the Panchatantra finale: the blue jackal, the three crooks, the talkative tortoise |
 | 16 February | Long: T1, The 17 horses (Tenali), moved up from 9 March |
 | 23 February | A village set, to be chosen |
@@ -180,6 +180,148 @@ Telugu people ate 500 years ago, showed 481,000 views in a day.
   the sparrows go at night; why there is a bommala koluvu at Sankranti; why
   a clay pot keeps water cool; a wedding before phones and cars; what
   children played before television.
+
+**Approved by the owner (2027-01-01) and being made, limit £5 (raised from £4 by the owner for quality):**
+`apps/kathalu/stories/fridge-leni-kaalam/` (27 scenes, about 1,100 words, about
+11 minutes). It is cut, rendered and on YouTube as private (1 January
+2027, Seenu-at-the-fridge cover); the site puts
+it live the same day. First aimed at 19 January, then moved by
+the owner to 26 January; Tathacharya's Tricks stays on 19 January. The
+Panchatantra collection is private again, with no date.
+
+For its shots (the owner, 2027-01-01): a cold open of 15 s at most from
+Appanna's quarrel (scene 4) and "Dig" (17), never showing the paddy; slow
+moves on 18, 19, 22 and 24 (depth layers do not work inside shots); close-ups of Baburao at Nayanamma's
+feet (25) and the four grains in the saree knot (26). Scene 16 opens close on
+Appanna with his head in his hands, then the empty pots, so it doesn't repeat
+4. Scene 23 opens close on the bridegroom for his own line, and shows the
+crossing only when Appanna brings the news. Scene 26 holds on the lit bulb
+and fridge at "గుర్ర్ర్" before Seenu's line, then cuts to 27. It is the first of a
+"before we had..." series (next: no fans): a playlist once there are two.
+
+Facts checked, from what a search quoted of each page (the sites themselves
+can't be opened from the cloud session):
+
+- **The pit (paathara, khoni)**: Uddanam; rectangular, plastered with straw
+  and clay, straw against the soil's damp, sealed airtight with clay and cow
+  dung (gktoday.in, vajiramandravi.com). Paddy kept "nearly six months" in one,
+  a year's needs in another. One source says the method fails in damp coastal
+  places, and none speaks of cyclones: that is why ours is on high ground,
+  under the eaves. Don't claim in the description that it is stormproof.
+- **Ash on pulses**: in an Assam study of pulses in earthen pots, wood ash did
+  best, pigeon pea included (Indian Journal of Traditional Knowledge, 25700);
+  NCIPM's pigeon pea guide has farmers mixing in dung-cake ash. That the weevil
+  "can't move about" in it is the grandmother's own way of putting it.
+- **Utti**: village homes hung milk and curd from the roof, away from cats
+  (Telugu Wikipedia). Ants: no source.
+- **Fridge**: Godrej began making them in 1958, so a rich town man could own
+  one in the late 1960s.
+- **Storms**: Cyclone Titli struck Uddanam on 11 October 2018; cyclones in
+  other years spoiled paddy near harvest. Ragi rotis: the owner's word.
+
+**Ideas for the fridge story (2026-12-31, suggested, not yet approved).**
+Working plot, using the pointers from "What people are watching" below:
+
+1. **Now.** The power goes. Seenu, at the fridge: "Everything will spoil!"
+   Ammamma laughs: "Shall I tell you about the time we fed forty people for
+   three days, with no fridge and no shop?"
+2. **Then.** Ammamma is eight. The stream floods, and a wedding party is
+   stranded at the poorest-looking house in the village. Her father panics:
+   "There is nothing in this house!" Her grandmother only smiles.
+3. **The secret, early.** The village has always whispered that the
+   grandmother has gold buried in the yard. She won't say what is there.
+4. **Food from odd places,** one to a turn: the pot hanging from the roof,
+   out of the cat's reach; the pot of ash with something in it; the pickle
+   and sun-dried vadiyalu; milk turned to curd.
+5. **The boaster.** A rich guest brags about the ice box he has ordered from
+   the city. His own basket of sweets is the first thing to spoil.
+6. **The food runs out** on the last night, with the stream still high. The
+   grandmother hands her son a spade: "Dig."
+7. **The twist.** No gold: a sealed pit of grain. She went hungry once as a
+   girl, and has put some away every harvest since.
+8. **Now.** The lights have been back for a while and nobody noticed. Seenu
+   switches them off: "One more." He asks the next question.
+
+- **Cover:** the spade and the sealed pit, everyone leaning in, with the
+  question. It must not show what is inside.
+- **The answer is never a list:** each way of keeping food gets the family
+  out of one spot of trouble.
+- **Checked so far (web search summaries only; read the sources before
+  writing):** underground grain pits (paathara) are a real practice in
+  Uddanam, Srikakulam: about 1 to 1.5 m deep, clay and straw walls, sealed
+  with thatch, mud and cow dung, and said to keep grain up to six months
+  (gktoday.in, clarityupsc.com). Grain and pulses kept in pots with ash or
+  husk is reported for India generally.
+- **Still to check:** the hanging pot (utti) and overnight soaked rice
+  (chaddannam) in a Telugu source; whether a pit stays dry through a flood
+  (put it on high ground, or have the stream cut the road without flooding
+  the yard); what an ice box was called, and the year this makes Ammamma
+  eight.
+- **Leave out the wet clay-pot cooler here:** it cools by drying, so it
+  suits hot, dry weather, not days of rain. It fits the later question about
+  the clay pot.
+
+### What people are watching: notes to add to
+
+The owner sends examples of what does well; add each one here. Take the
+shape, never the plot, title or picture. Views alone don't show how long
+people stayed.
+
+**1. "The poor man's luck" (పేదవాడి అదృష్టం), Newbestprimestories, seen
+2026-12-31:** 15:32, 77,000 views and 1,300 likes, dated 26 December. A
+grumbling farmer calls his wife unlucky; her one kind act brings a job, then
+land, then a box of gold, which turns out to be the landlord's test.
+
+- **To use:** trouble inside 30 seconds; one act that causes everything
+  after it; a turn every two or three minutes; mostly people talking; a
+  family on the same side; a late twist that changes what came before.
+- **To do better:** its best hook, the box, comes at 10:02, so show ours
+  early. Its moral takes over a minute; ours is one line. Its wife is only
+  good; ours should be clever and funny too.
+- **Its description names a different story,** so the text is unlikely to be
+  what brought the views.
+- **For L3 (suggested):** the miser has a locked box the whole village
+  gossips about: on the cover, seen in the first 30 seconds, opened near the
+  end.
+
+**2. What works for new Telugu channels (YouTube search data, 2026-12-31).**
+15 searches by type of story, then up to 50 recent uploads from each of the 70
+channels they turned up that began since July 2026 and had three or more
+Telugu videos over 3 minutes (911 videos, all from before 24 December).
+Channels nobody finds are missing from this, and some may be paid promotion
+or run by bigger networks, so read it as a direction, not a promise.
+
+| Type (from the title) | Videos | Channels | Median views | Over 10,000 |
+|---|---|---|---|---|
+| Life in the old days | 20 | 4, mostly one | 398,000 | 85% |
+| Rain or cold season | 81 | 20 | 60,000 | 81% |
+| Clever wife or woman | 27 | 12 | 53,000 | 85% |
+| Tenali | 31 | 9 | 46,000 | 84% |
+| A small business | 40 | 16 | 43,000 | 80% |
+| Food | 79 | 33 | 38,000 | 71% |
+| Ghost | 49 | 7 | 29,000 | 59% |
+| Kings | 25 | 14 | 8,000 | 48% |
+| Panchatantra and animals | 26 | 6 | 56 | 15% |
+
+- **Length:** 3 to 8 minutes, median 308 views; 8 to 12, 2,820; 12 to 20,
+  27,600; 20 to 40, 51,300. Partly the kind of channel, but it fits the plan
+  for long stories.
+- **New is not hopeless:** 31 of the 70 had over 10,000 views on their first
+  long video; 27 had under 500.
+- **The biggest Tenali video seen (3.1 million)** has Tenali settling
+  brothers' quarrel over property, the same ground as T1.
+- **Suggested, not yet approved:** make W1 (old days) and T1 (Tenali) next,
+  ahead of any new Panchatantra; put rain or winter into village stories.
+
+**3. Covers (24 of the most watched long videos from those channels, looked at
+2026-12-31).** Village stories mostly show a whole, bright scene with two to
+four people doing something, often with heaps of food, and one large title
+that says what the story is about ("the clever wife's fish business"). Big
+close-up faces are mainly on Tenali covers, often with a puzzle as the title.
+Old-days covers are one painted scene with two large lines at the top left.
+For ours: keep our paintings, make the words about twice as big, put them
+where they cover no face, and leave the bottom right corner empty for
+YouTube's time stamp.
 
 ### T1 and T2, long Tenali puzzles (the owner's call, 2026-12-24)
 
