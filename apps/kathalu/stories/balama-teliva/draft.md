@@ -123,8 +123,8 @@ cam: 1.04 0 0 1.18 0 2
 who:
 paint: Already painted: The hare points into the forest as the lion glares down.
 alt: The hare points into the forest as the lion glares down
-te: కుందేలు చేతులు కట్టుకుంది. [hare] "తప్పు నాది కాదు, మహారాజా! దారిలో ఇంకో సింహం ఆపింది. ఈ అడవికి రాజు తనేనట! మిమ్మల్ని... చెప్పమంటారా? ముసలి పిల్లి అంది!"
-en: The hare folded its paws. "It's not my fault, Your Majesty! Another lion stopped me. It says IT is king of this forest! And it called you... shall I say it? An old cat!"
+te: కుందేలు చేతులు కట్టుకుంది. [hare] "తప్పు నాది కాదు, మహారాజా! దారిలో ఇంకో సింహం ఆపింది. ఈ అడవికి రాజు తనేనట! మీరు... చెప్పమంటారా? సింహమే కాదట! ముసలి పిల్లట!"
+en: The hare folded its paws. "It's not my fault, Your Majesty! Another lion stopped me. It says IT is king of this forest! And you... shall I say it? Not even a lion, it says! Just an old cat!"
 
 ## Scene 8
 
@@ -134,8 +134,8 @@ cam: 1.04 0 0 1.18 0 2
 who:
 paint: Already painted: The hare leads the furious lion to the old well.
 alt: The hare leads the furious lion to the old well
-te: [lion] "ముసలి పిల్లా?! ఎక్కడ వాడు? చూపించు!" కుందేలు ముందు, సింహం వెనక. బావి దగ్గర కుందేలు ఆగి, గుసగుసగా చెప్పింది. [hare] "ఇక్కడే దాక్కున్నాడు, మహారాజా. లోపలికి చూడండి!"
-en: "An old CAT?! Where is he? Show me!" The hare in front, the lion behind. At the well the hare stopped and whispered: "He's hiding in here, Your Majesty. Look inside!"
+te: [lion] "నేను పిల్లినా?! ఎక్కడ వాడు? చూపించు!" కుందేలు ముందు, సింహం వెనక. బావి దగ్గర కుందేలు ఆగి, గుసగుసగా చెప్పింది. [hare] "ఇక్కడే దాక్కున్నాడు, మహారాజా. లోపలికి చూడండి!"
+en: "Me, a CAT?! Where is he? Show me!" The hare in front, the lion behind. At the well the hare stopped and whispered: "He's hiding in here, Your Majesty. Look inside!"
 
 ## Scene 9
 
