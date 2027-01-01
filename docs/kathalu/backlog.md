@@ -181,15 +181,12 @@ Telugu people ate 500 years ago, showed 481,000 views in a day.
   a clay pot keeps water cool; a wedding before phones and cars; what
   children played before television.
 
-**Approved by the owner (2027-01-01); next, agree a budget, then paint:**
-`docs/kathalu/drafts/fridge-leni-kaalam.md` (27 scenes, about 1,100 words, about
-11 minutes). To make it, move it to
-`apps/kathalu/stories/fridge-leni-kaalam/draft.md` and run `story approve`
-(the record lives in the work folder, so a new machine needs it again). It
-waits here because a story folder with no `story.json` breaks the site's
-build. Aimed at 19 January, with T1 on 26 January and Tathacharya's Tricks
-moved later; change the dates only once the new videos are ready. The owner
-is taking the Panchatantra collection back to private.
+**Approved by the owner (2027-01-01) and being made, limit £4:**
+`apps/kathalu/stories/fridge-leni-kaalam/` (27 scenes, about 1,100 words, about
+11 minutes). Until it is assembled it has no `story.json`, so the site's build
+fails on its branch. Aimed at 19 January, with T1 on 26 January and
+Tathacharya's Tricks moved later; change the dates only once the new videos
+are ready. The owner is taking the Panchatantra collection back to private.
 
 Facts checked, from what a search quoted of each page (the sites themselves
 can't be opened from the cloud session):
