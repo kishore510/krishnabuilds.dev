@@ -8,7 +8,7 @@ published: 2027-01-19
 themes: clever, together
 summary: No fridge, no way to the shop, forty hungry guests, and a secret buried in the yard.
 description: The power goes, and Seenu is sure all the food in the fridge will spoil. So Ammamma tells him about the storm that left forty wedding guests at her door when she was eight, and what her grandmother had buried in the yard. A long Telugu village tale about how food was kept before fridges, with painted pictures and voices that tell it.
-place: Ammamma's childhood village among the coconut groves of Uddanam, in Srikakulam, in the late 1960s, and her house today
+place: a thatched mud-walled house among coconut groves in Uddanam, Srikakulam
 moral: ఉన్నప్పుడు దాచిన గింజ, లేనప్పుడు పదిమందికి అన్నమవుతుంది.
 style: stories/gowri-hotel/img/s6.jpg
 voice: Achernar
@@ -74,7 +74,7 @@ en: "A secret? What did you bury?" "Listen, then. I was eight. Everyone called m
 fx: rain
 cam: 1.04 0 0 1.2 4 0
 who: appanna, nayanamma, baburao
-paint: The doorway from inside the house, rain behind. A crowd of drenched wedding guests, men, women and children, in soaked bright silk, a few with small trunks, press under the eaves. In front, the plump town man in spectacles holds a tied sweet basket over his head. The thin father stands with his mouth open; the tall grandmother holds up a lantern.
+paint: Night, black sky and pouring rain. The doorway seen from inside a mud-walled, lantern-lit house with plain bare walls. A crowd of drenched wedding guests, men, women and children, in soaked bright silk, press under the thatched eaves, hair dripping. In front, the plump town man in spectacles holds a tied sweet basket over his head. The thin father stands with his mouth open; the tall grandmother holds up a lantern. It is the 1960s: only thatched mud houses, no concrete, no electric wires.
 alt: Drenched wedding guests crowd under the eaves as the family stares
 te: తలుపు తీస్తే, వాకిట్లో నలభై మంది! అందరూ తడిసి ముద్దయ్యారు. ఒక పెద్దాయన చేతులు జోడించాడు: [guests] "అమ్మా, పెళ్ళికి వెళ్తున్నాం. పెళ్ళికూతురి ఊరు వాగు అవతల. వాగేమో పొంగింది! ఈ రాత్రికి చోటిస్తారా?" వాళ్ళ మధ్యలో పెళ్ళికొడుకు నీళ్ళు కారుతూ నిలబడ్డాడు. బాసికం వంకరగా వేలాడుతోంది! నాయనమ్మ ఒక్క క్షణం కూడా ఆలోచించలేదు: [nayanamma] "లోపలికి రండి. పిల్లల్ని ముందు పంపండి."
 en: They opened the door, and there were forty people in the yard! All of them soaked through. An old man joined his hands: "Amma, we're on our way to a wedding. The bride's village is across the stream. And the stream has burst its banks! Will you give us shelter tonight?" In the middle of them stood the bridegroom, dripping, his wedding headband hanging crooked! Nayanamma didn't think for even a moment: "Come in. Send the children first."
@@ -85,10 +85,10 @@ fx: none
 cam: 1.06 -4 0 1.24 4 4
 light: glow 60 45
 who: appanna, nayanamma, chitti
-paint: A small smoky kitchen by lamplight. The father shows a big rice pot that is less than half full, desperate. The grandmother smiles calmly with folded arms. The girl peeps from behind the door.
-alt: Appanna shows a half-empty rice pot while his mother only smiles
-te: చిట్టి వాళ్ళ నాన్న అప్పన్న వంటింట్లోకి వచ్చి గుసగుసగా అన్నాడు: [appanna] "అమ్మా! నలభై మంది! కోతలకి ఇంకా నెల ఉంది. పోయినేడు దాచిన బియ్యం అడుగంటింది. మనకి నెల వచ్చేవి, నలభై మందికి రేపటితో అయిపోతాయి! కొట్టేమో వాగు అవతల ఉంది. కూరలు లేవు, పప్పు కూడా కనిపించట్లేదు. ఏం పెడతాం?" నాయనమ్మ చిన్నగా నవ్వింది: [nayanamma] "ఈ ఇంట్లో ఏముందో నీకు తెలియదురా, అప్పన్నా. నువ్వు పొయ్యి వెలిగించు."
-en: Chitti's father Appanna came into the kitchen and whispered: "Amma! Forty people! The harvest is still a month away. The rice we put by last year is nearly gone. What would last us a month will be finished by tomorrow with forty! And the shop is across the stream. There are no vegetables, and I can't even see any dal. What will we give them?" Nayanamma smiled a little: "You don't know what there is in this house, Appanna. You light the stove."
+paint: Inside a small smoky mud-walled kitchen at night by lamplight, a dark doorway with rain behind. The father, angry and worried, leans forward and points at a big rice pot that is less than half full. The grandmother faces him, chin up, arms folded, not giving way. The girl peeps round the door frame, anxious. One single room, nothing else in view. It is the 1960s: only thatched mud houses, no concrete, no electric wires.
+alt: Appanna points at the half-empty rice pot while his mother stands firm
+te: చిట్టి వాళ్ళ నాన్న అప్పన్న వంటింట్లోకి దూసుకొచ్చాడు: [appanna] "అమ్మా! నన్ను ఒక్క మాట అడగకుండా, నలభై మందిని లోపలికి రమ్మన్నావా? కోతలకి ఇంకా నెల ఉంది. మనకి నెల వచ్చే బియ్యం, వీళ్ళకి రేపటితో అయిపోతుంది! తర్వాత మన చిట్టికి ఏం పెడతావు?" [nayanamma] "వానలో పసిపిల్లలు వణుకుతుంటే, నన్ను బియ్యం లెక్కపెట్టమంటావా?" [appanna] "కూరలు లేవు! పప్పు లేదు! కొట్టేమో వాగు అవతల!" [nayanamma] "ఈ ఇంట్లో ఏముందో నీకు తెలియదురా. ముందు పొయ్యి వెలిగించు!"
+en: Chitti's father Appanna came storming into the kitchen: "Amma! You called forty people in without a single word to me? The harvest is still a month away. Rice that would last us a month will be finished by tomorrow with this lot! And then what will you feed our Chitti?" "Little children are shivering in the rain, and you want me to count rice?" "No vegetables! No dal! And the shop is across the stream!" "You don't know what there is in this house. Light the stove first!"
 
 ## Scene 5
 
@@ -107,8 +107,8 @@ cam: 1.04 0 -4 1.26 0 -8
 who: nayanamma, chitti
 paint: Looking up in the lamplit kitchen: clay pots hang one above another from the roof beam in a sling of coconut rope. The tall grandmother lifts the girl, who reaches up and takes down a pot of thick white curd. Below, a striped cat stares up, longing.
 alt: Chitti reaches up to a pot hanging from the roof while a cat stares
-te: నాయనమ్మ చిట్టిని పైకెత్తింది. ఇంటి దూలానికి తాళ్ళతో ఒక ఉట్టి వేలాడుతోంది. అందులో ఒకదాని మీద ఒకటి మూడు కుండలు: వెన్న, పెరుగు, మజ్జిగ. కింద పిల్లి నోరు చప్పరిస్తూ చూస్తోంది! [chitti] "పాపం పిల్లి! రోజూ చూడ్డమే, తినడం లేదు." [nayanamma] "పిల్లికీ, చీమలకీ అందదు. పైన గాలి కూడా తగులుతుంది. అందుకే ఉట్టి!"
-en: Nayanamma lifted Chitti up. From the roof beam hung an utti, a sling of ropes. In it, one above another, were three pots: butter, curd and buttermilk. Below, the cat was looking up and licking its lips! "Poor cat! It looks every day and never gets to eat." "The cat can't reach it, nor the ants. And there's a breeze up there. That's what an utti is for!"
+te: నాయనమ్మ చిట్టిని పైకెత్తింది. ఇంటి దూలానికి తాళ్ళతో ఒక ఉట్టి వేలాడుతోంది. అందులో ఒకదాని మీద ఒకటి మూడు కుండలు: వెన్న, పెరుగు, మజ్జిగ. కింద పిల్లి నోరు చప్పరిస్తూ చూస్తోంది! [chitti] "పాపం పిల్లి! రోజూ చూడ్డమే, తినడం లేదు." [nayanamma] "కింద పెడితే, పెరుగు దానిది. పైన పెడితే, మనది!"
+en: Nayanamma lifted Chitti up. From the roof beam hung an utti, a sling of ropes. In it, one above another, were three pots: butter, curd and buttermilk. Below, the cat was looking up and licking its lips! "Poor cat! It looks every day and never gets to eat." "Leave it down here, and the curd is the cat's. Hang it up there, and it's ours!"
 
 ## Scene 7
 
@@ -155,7 +155,7 @@ en: Appanna and Chitti went to look at the stream. It wasn't a stream, it was li
 fx: none
 cam: 1.04 0 0 1.26 0 8
 who: nayanamma, chitti
-paint: On the covered verandah the grandmother tips a big clay pot over a wide winnowing basket; grey wood ash pours out in a soft cloud. Guests stare in disbelief; a small boy clutches his mother's saree in alarm. The girl leans close, seeing something in the ash.
+paint: Grey rainy noon on a covered verandah. The grandmother tips a big clay pot over a wide winnowing basket; grey wood ash pours out in a soft cloud. A few guests behind her stare in disbelief; one small boy clutches his mother's saree in alarm. The girl leans close, seeing something in the ash. Every person whole and standing clear of the others. It is the 1960s: only thatched mud houses, no concrete, no electric wires.
 alt: Nayanamma pours ash from a pot while the guests stare
 te: నాయనమ్మ అటక మీద నుంచి పెద్ద కుండ దింపించింది. దాన్ని చేటలోకి వంచింది. బుస్సుమని బూడిద! ఒక పిల్లాడు భయంగా అడిగాడు: [guests] "అమ్మా, మధ్యాహ్నం బూడిద తినాలా?" నాయనమ్మ చేటని ఒక్కసారి చెరిగింది. బూడిద ఎగిరిపోయింది. కింద మిగిలింది చూసి చిట్టి అరిచింది: [chitti] "కందులు! ఎంత బాగున్నాయో!"
 en: Nayanamma had a big pot brought down from the loft. She tipped it into a winnowing basket. Whoosh, ash! One little boy asked in alarm: "Amma, do we have to eat ash for lunch?" Nayanamma tossed the basket once. The ash flew away. Chitti saw what was left and shouted: "Red gram! Just look how good it is!"
@@ -167,15 +167,15 @@ cam: 1.04 0 0 1.22 4 4
 who: nayanamma, chitti
 paint: Close and warm: the grandmother holds clean red gram in her cupped palms and shows the girl, bits of ash still floating in the light from the window; behind them two women guests grind dal in a stone hand mill.
 alt: Nayanamma shows Chitti the clean red gram in her palms
-te: [chitti] "బూడిదలో ఎందుకు దాచావు, నాయనమ్మా?" [nayanamma] "పప్పుకి పెద్ద శత్రువు పురుగు. బూడిదలో పురుగు తిరగలేదు, బతకలేదు. పొయ్యిలో బూడిద ఊరికే వస్తుంది. పారేసేదే, కాపలా కాస్తుంది!" ఇద్దరు అమ్మలు తిరగలి తిప్పారు. కందులు పప్పయ్యాయి. పొయ్యి మీద పప్పు కుతకుతా ఉడికింది. ఇల్లంతా కమ్మటి వాసన!
-en: "Why did you hide it in ash, Nayanamma?" "The weevil is dal's great enemy. In ash it can't move about, and it can't live. Ash from the stove costs nothing. The thing you throw away stands guard!" Two of the mothers turned the hand mill. The gram became dal. It bubbled away on the stove. The whole house smelled wonderful!
+te: [chitti] "బూడిదలో ఎందుకు దాచావు, నాయనమ్మా?" [nayanamma] "బూడిదలో పురుగు బతకదు." [chitti] "మనం రోజూ పారేసే బూడిదా?" [nayanamma] "అవును. పారేసేదే, కాపలా కాస్తుంది!" ఇద్దరు అమ్మలు తిరగలి తిప్పారు. కందులు పప్పయ్యాయి. పొయ్యి మీద పప్పు కుతకుతా ఉడికింది. ఇల్లంతా కమ్మటి వాసన!
+en: "Why did you hide it in ash, Nayanamma?" "Weevils can't live in ash." "The ash we throw away every day?" "Yes. The thing you throw away stands guard!" Two of the mothers turned the hand mill. The gram became dal. It bubbled away on the stove. The whole house smelled wonderful!
 
 ## Scene 13
 
 fx: none
 cam: 1.04 0 0 1.24 0 6
 who: nayanamma, chitti
-paint: A mouth-watering spread on banana leaves on the floor: rice with yellow dal, bright red mango pickle from a tall brown-and-cream jar, crisp fried white vadiyalu piled high. Hands reach in from all sides; the grandmother ladles, the girl carries a basket of vadiyalu.
+paint: Close and mouth-watering, on a covered verandah in grey daylight with rain beyond: banana leaves on the floor with rice and yellow dal, bright red mango pickle from a tall brown-and-cream jar, crisp fried white vadiyalu piled high. Only guests' hands reach in at the edges of the picture. The grandmother ladles dal. The girl, who appears once only, proudly carries a basket of vadiyalu. No other children. It is the 1960s: only thatched mud houses, no concrete, no electric wires.
 alt: Dal, mango pickle and crisp vadiyalu spread on banana leaves
 te: జాడీలోంచి ఎర్రటి ఆవకాయ వచ్చింది. డబ్బాలోంచి ఎండాకాలం పెట్టిన వడియాలు వచ్చాయి. [chitti] "ఇవి నేనే పెట్టాను! కాకులు రాకుండా మంచం మీద కూర్చుని కాపలా కాశాను!" నూనెలో వెయ్యగానే పువ్వుల్లా విచ్చుకున్నాయి! వేడి పప్పన్నం, ఆవకాయ, కరకరలాడే వడియాలు. తుఫాను సంగతే అందరూ మర్చిపోయారు. ఒక పిల్లాడు అడిగాడు: [guests] "అమ్మా, పెళ్ళి ఇక్కడే చేసుకుందామా? ఇక్కడ అన్నం బాగుంది!" అందరూ ఘొల్లున నవ్వారు.
 en: Out of the jar came bright red mango pickle. Out of a tin came vadiyalu, dried in the summer sun. "I made these! I sat on the cot and kept the crows away!" The moment they touched the oil they opened like flowers! Hot dal and rice, pickle, crunchy vadiyalu. Everyone forgot about the storm. One little boy asked: "Amma, can we have the wedding here? The food is good here!" They all roared with laughter.
@@ -228,7 +228,7 @@ fx: none
 cam: 1.06 0 0 1.32 0 8
 light: glow 50 35
 who: appanna, chitti
-paint: Close: hands pull back a layer of broken dried mud and then a mat of old straw thatch at the mouth of a rectangular pit, its walls lined with clay and straw, in the ground. A lantern is being lowered. The girl lies on her stomach at the edge, peering down into the dark.
+paint: Night, by lantern light, under a low thatched lean-to roof with dark rain beyond. Close, from above: at the edge of a deep rectangular pit, its walls lined with clay and straw, old straw thatch and broken mud pushed aside. The father lowers a lantern on a rope into it. The girl lies on her stomach at the edge, peering down into the dark. What is at the bottom can't be seen. Only these two, no landscape.
 alt: Under the mud is a layer of thatch, and under it a dark hole
 te: ఠంగ్! ఠంగ్! గట్టిపడిన మట్టి, పేడ పెచ్చులుగా లేచింది. దాని కింద గడ్డి. గడ్డి కింద చీకటి! లోతైన గొయ్యి. చిట్టి బోర్లా పడుకుని లోపలికి తొంగి చూసింది. [chitti] "ఏమీ కనిపించట్లేదు! దీపం ఇవ్వండి!" అప్పన్న లాంతరుని తాడు కట్టి మెల్లగా కిందకి దించాడు. లోపల ఏదో తళుక్కుమంది. పసుపు రంగులో! అందరూ ఊపిరి బిగబట్టారు.
 en: Clang! Clang! The hardened mud and dung came up in flakes. Under it, straw. Under the straw, darkness! A deep pit. Chitti lay on her stomach and peered in. "I can't see anything! Give me a light!" Appanna tied a rope to the lantern and slowly let it down. Something glinted inside. Something yellow! Everyone held their breath.
@@ -239,7 +239,7 @@ fx: none
 cam: 1.04 0 0 1.26 0 5
 light: glow 50 60
 who: chitti, nayanamma, baburao
-paint: The girl kneels at the pit and lifts both cupped hands, golden unhusked paddy grain streaming through her fingers, glowing like gold in the lantern light. The town man stares, jaw dropped; the grandmother looks on proudly; joyful faces behind.
+paint: Night under a low thatched lean-to roof, dark rain beyond, lit by one lantern. The girl kneels inside the edge of a deep rectangular clay-lined pit that is full almost to the top with golden unhusked paddy, and lifts both cupped hands, grain streaming through her fingers and glowing like gold. The town man beside her stares, jaw dropped; the grandmother looks on proudly; joyful guests crowd behind. It is the 1960s: only thatched mud houses, no concrete, no electric wires.
 alt: Chitti lifts two handfuls of golden paddy out of the pit
 te: చిట్టి చెయ్యి లోపలికి పెట్టి, గుప్పెట నిండా తీసింది. వేళ్ళ మధ్య నుంచి జలజలా రాలింది. బంగారం కాదు. వడ్లు! గొయ్యి నిండా బంగారు రంగు వడ్లు! ఒక్క గింజ కూడా తడవలేదు. [chitti] "నాయనమ్మా! ఇది బంగారం కాదు!" నాయనమ్మ ఆ వడ్లు చేతిలోకి తీసుకుని కళ్ళకి అద్దుకుంది: [nayanamma] "ఆకలేసినప్పుడు, ఇదేనమ్మా బంగారం."
 en: Chitti put her hand in and took a fistful. It streamed down through her fingers. It wasn't gold. It was paddy! A pit full of golden paddy! Not a single grain was wet. "Nayanamma! This isn't gold!" Nayanamma took the grain in her palm and touched it to her eyes: "When you're hungry, child, this is the gold."
@@ -249,10 +249,10 @@ en: Chitti put her hand in and took a fistful. It streamed down through her fing
 fx: none
 cam: 1.04 0 0 1.2 -4 4
 who: nayanamma, baburao, appanna
-paint: The town man kneels in his good coat, feeling the smooth clay wall of the pit with his hand, amazed. The grandmother explains with a shaping gesture; the father and guests fill baskets with paddy.
+paint: Night under a low thatched lean-to roof, rain beyond, lantern light. The town man kneels in his cream coat at a deep rectangular pit half full of golden paddy, and touches its smooth clay-and-straw wall with his hand, amazed. The grandmother stands beside him, hands on hips, matter-of-fact. The father lifts out a basket heaped with paddy. It is the 1960s: only thatched mud houses, no concrete, no electric wires.
 alt: Baburao feels the clay wall of the grain pit as baskets are filled
-te: బాబూరావు గారు మట్టి గోడని తడిమి చూశారు: [baburao] "ఇంత వానకి లోపల ఒక్క చుక్క లేదు! ఇది ఎలా?" [nayanamma] "దీన్ని పాతర అంటారు. మెరక మీద తవ్వి, గోడలకి మట్టి, గడ్డి కలిపి మెత్తాలి. అడుగున ఊక పరచాలి, తడి ఉంటే పీల్చుకోవడానికి. ఎండిన వడ్లు పోసి, గడ్డి కప్పి, మట్టితో మూసేయాలి. గాలి పోదు, తడి రాదు, ఎలుక దూరదు." అప్పన్న ఆశ్చర్యపోయాడు: [appanna] "ఈ పాతర ఎప్పుడో ఖాళీ అయిందన్నావు కదమ్మా!" [nayanamma] "ఉందని చెబితే, నువ్వు ఎప్పుడో అమ్మేసేవాడివి!"
-en: Baburao garu ran his hand over the clay wall: "All this rain, and not one drop inside! How?" "It's called a paathara. You dig it on high ground, and plaster the walls with clay and straw. You spread husk at the bottom, to soak up any damp. You pour in dry paddy, cover it with straw and seal it with mud. No air gets in, no damp, no rats." Appanna was astonished: "But Amma, you told me this paathara was emptied long ago!" "If I'd told you it was full, you'd have sold it long ago!"
+te: బాబూరావు గారు మట్టి గోడని తడిమి చూశారు: [baburao] "ఇంత వానకి లోపల ఒక్క చుక్క లేదా? ఎలా?" [nayanamma] "దీన్ని పాతర అంటారు. మెరక మీద గొయ్యి, మట్టీ గడ్డీ కలిపిన గోడలు, పైన గట్టి మూత. అంతే!" [baburao] "అంతేనా? మరి కరెంటు?" [nayanamma] "అక్కర్లేదు." [baburao] "ఐసు?" [nayanamma] "అక్కర్లేదు!" అప్పన్న ఆశ్చర్యపోయాడు: [appanna] "ఈ పాతర ఎప్పుడో ఖాళీ అయిందన్నావు కదమ్మా!" [nayanamma] "ఉందని చెబితే, నువ్వు ఎప్పుడో అమ్మేసేవాడివి!"
+en: Baburao garu ran his hand over the clay wall: "All this rain, and not one drop inside? How?" "It's called a paathara. A pit on high ground, walls of clay and straw, a tight lid on top. That's all!" "That's all? What about electricity?" "No need." "Ice?" "No need!" Appanna was astonished: "But Amma, you told me this paathara was emptied long ago!" "If I'd told you it was full, you'd have sold it long ago!"
 
 ## Scene 21
 
@@ -260,7 +260,7 @@ fx: none
 cam: 1.04 0 0 1.2 0 3
 cut: black
 who: nayanamma
-paint: A sad, quiet memory in faded brown colours, many years before: a bare hut with an unlit corner and cracked earth outside. A thin young mother in a worn saree stirs a clay pot on the stove with her face turned away; three thin children sit waiting and watching the pot. Gentle, dignified, nothing harsh.
+paint: A sad, quiet memory in faded brown colours, many years before, filling the whole picture: inside a bare dark hut, cracked dry earth seen through the door. A thin young mother in a worn saree stirs a clay pot on the stove with her face turned away; three thin children sit close together, waiting and watching the pot. Gentle and dignified. Only the mother and the three children, no old woman.
 alt: Long ago a mother stirs a pot while her hungry children wait
 te: [chitti] "ఇన్నాళ్ళూ ఎందుకు చెప్పలేదు, నాయనమ్మా?" నాయనమ్మ గొంతు మెత్తబడింది: [nayanamma] "నేను నీ అంత ఉన్నప్పుడు ఒక కరువు వచ్చింది. మా అమ్మ రాత్రంతా కుండలో గరిటె తిప్పుతూనే ఉండేది. అన్నం ఉడుకుతోందని మేము ఎదురుచూస్తూ నిద్రపోయేవాళ్ళం. ఆ కుండలో ఉన్నవి ఉత్త నీళ్ళని నాకు చాలా ఏళ్ళ తర్వాత తెలిసింది." ఎవరూ మాట్లాడలేదు.
 en: "Why didn't you tell us all this time, Nayanamma?" Nayanamma's voice went soft: "When I was as small as you, there was a famine. All night my mother would go on stirring the pot. We thought the rice was cooking, and we'd fall asleep waiting. It was many years before I learned there was only water in that pot." Nobody spoke.
@@ -271,7 +271,7 @@ fx: none
 cam: 1.04 0 0 1.22 5 4
 light: glow 50 60
 who: baburao, chitti, nayanamma
-paint: Night on the wide covered verandah by several lanterns, bustling and joyful: pairs of women and men pound paddy with tall wooden pestles in stone mortars, others winnow, husk flying gold in the light. In the middle the plump town man, long coat off, sleeves rolled up, pounds with all his might, sweating and laughing. The girl claps the beat.
+paint: Night on the wide covered verandah of a thatched house, rain falling beyond the eaves, several lanterns, bustling and joyful. In the middle the plump town man, coat off, sleeves rolled up, pounds paddy in a stone mortar with a tall wooden pestle with all his might, sweating and laughing. Women and men pound and winnow around him, husk flying gold in the light. The girl, once only, claps the beat on the right; the grandmother, the only white-haired woman and the only one in brick-red, sits on the left, smiling. No other old woman. It is the 1960s: only thatched mud houses, no concrete, no electric wires.
 alt: Everyone pounds paddy by lantern light, Baburao hardest of all
 te: [nayanamma] "ఆ రోజే ఒట్టు పెట్టుకున్నాను. నా గడపలో ఎవరూ ఆకలితో పడుకోకూడదని. అందుకే ప్రతి కోతకీ కొంచెం కొంచెం దాచాను." బాబూరావు గారు లేచారు. కోటు విప్పారు. రోకలి అందుకున్నారు! [baburao] "పదండి! వడ్లు దంచుదాం!" ధన్! ధన్! ధన్! ఆడా మగా అందరూ దంచారు, చెరిగారు, పాడారు. ఆయన చేతులు బొబ్బలెక్కాయి. అయినా ఆపలేదు. అర్ధరాత్రికి పొయ్యి మీద అన్నం ఉడికింది. ఈసారి నిజంగా!
 en: "That day I made a vow. Nobody would go to sleep hungry on my doorstep. So at every harvest I put a little by." Baburao garu stood up. He took off his coat. He picked up a pestle! "Come on! Let's pound the paddy!" Thud! Thud! Thud! Men and women, they all pounded and winnowed and sang. His hands came up in blisters. Still he didn't stop. By midnight there was rice cooking on the stove. This time, for real!
@@ -292,7 +292,7 @@ en: The next day the rain stopped. By dawn the stream had fallen to knee depth. 
 fx: petals
 cam: 1.04 0 0 1.22 0 5
 who: nayanamma, chitti, baburao
-paint: A joyful village wedding in the yard under a quick canopy of green coconut leaves and marigolds. The bride and groom shower each other with golden-yellow turmeric rice, laughing. The girl holds up the brass plate of rice proudly; the grandmother blesses them; the town man beats a drum with bandaged hands; everyone cheers.
+paint: A joyful village wedding in the yard of a thatched house, one single scene, under a canopy of green coconut leaves and marigolds. In the middle the young bride in red and gold and the young groom in white silk shower each other with golden-yellow rice, laughing. The small girl, once only, holds up a brass plate of rice. The grandmother, once only, blesses them from the left. On the right the town man beats a drum. Guests cheer behind. It is the 1960s: only thatched mud houses, no concrete, no electric wires.
 alt: The wedding is held in Chitti's yard, with rice from the pit
 te: కొబ్బరాకుల పందిరి కింద, చిట్టి వాళ్ళ వాకిట్లోనే పెళ్ళి! తలంబ్రాలకి బియ్యం ఎక్కడివి? పాతరలోవే! పసుపు కలిపితే నిజంగా బంగారంలా మెరిశాయి. పెళ్ళికొడుకు, పెళ్ళికూతురు దోసిళ్ళతో ఒకరి మీద ఒకరు పోసుకున్నారు. చిట్టి గంతులేసింది: [chitti] "చూశావా నాయనమ్మా? బంగారు వాన!" మొన్న అడిగిన పిల్లాడు అరిచాడు: [guests] "నేను చెప్పానుగా, పెళ్ళి ఇక్కడేనని!"
 en: Under a canopy of coconut leaves, the wedding was in Chitti's own yard! And where did the rice come from, for the couple to shower on each other? From the paathara! Mixed with turmeric, it truly shone like gold. Bride and groom poured it over each other by the handful. Chitti jumped for joy: "See, Nayanamma? Golden rain!" And the little boy who had asked before shouted: "I told you the wedding would be here!"
@@ -302,7 +302,7 @@ en: Under a canopy of coconut leaves, the wedding was in Chitti's own yard! And 
 fx: sun
 cam: 1.04 0 0 1.2 -5 0
 who: baburao, nayanamma, chitti, appanna
-paint: Golden evening after the wedding, clear sky, wet coconut palms, the stream low and calm. The wedding guests set off in dry bright clothes, waving. The town man, bareheaded, bows low with joined hands to the grandmother; the girl drops a small handful of paddy into his palm.
+paint: Golden evening after the wedding, clear sky, wet coconut palms, one thatched house. The wedding guests set off down the path, waving, seen small from behind. In front the town man, bareheaded, bends low, holding out both his cupped hands together; the girl, once only, stands close in front of him and pours a small handful of golden paddy from her hand into his cupped hands. The grandmother and the father stand behind her, smiling. Every hand belongs to a person. Only these four people in front, no other children. It is the 1960s: only thatched mud houses, no concrete, no electric wires.
 alt: After the wedding Baburao bows to Nayanamma as the guests set off
 te: సాయంత్రం అందరూ బయలుదేరారు. బాబూరావు గారు నాయనమ్మ కాళ్ళకి దండం పెట్టారు: [baburao] "అమ్మా, నా ఫ్రిజ్‌కి కరెంటు కావాలి. మీ ఫ్రిజ్‌కి మనసు చాలు." చిట్టి ఆయన చేతిలో గుప్పెడు వడ్లు పోసింది. కోతలయ్యాక, సంక్రాంతికి ఒక ఎడ్లబండి వచ్చింది. దాని నిండా వడ్ల బస్తాలు! మీద ఒక చీటీ: "మీ పాతర కోసం."
 en: In the evening they all set off. Baburao garu bowed at Nayanamma's feet: "Amma, my fridge needs electricity. Yours only needs a heart." Chitti poured a handful of paddy into his palm. After the harvest, at Sankranti, a bullock cart arrived. It was full of sacks of paddy! On top was a note: "For your paathara."
@@ -324,7 +324,7 @@ fx: none
 cam: 1.04 0 0 1.16 0 2
 light: glow 50 58
 who: ammamma, seenu
-paint: The kitchen dark again but for the small oil lamp. The boy, grinning, has his hand on the light switch by the door and looks back at his grandmother; she laughs, patting the mat beside her.
+paint: One single room, a present-day village kitchen at night, dark but for one small clay oil lamp on the floor. The boy, grinning, has his hand on the light switch by the door and looks back at his grandmother, who sits on a mat by the lamp and laughs, patting the mat beside her. A dark window. No river, no outdoor view.
 alt: Seenu switches the light off again for another story
 te: సీను లేచి వెళ్ళాడు. టప్! లైటు ఆపేశాడు. మళ్ళీ దీపం వెలుగు. పరుగున వచ్చి అమ్మమ్మ ఒళ్ళో పడుకున్నాడు: [seenu] "ఇంకో కథ చెప్పు! ఫ్యాన్ లేని రోజుల్లో ఎండాకాలం ఎలా పడుకునేవాళ్ళు?" అమ్మమ్మ నవ్వింది: [ammamma] "అదా? అది ఇంకా పెద్ద కథ!"
 en: Seenu got up. Click! He switched the light off. Lamplight again. He came running and lay down in Ammamma's lap: "Tell me another! Before there were fans, how did people sleep in summer?" Ammamma laughed: "That? That's an even bigger story!"
