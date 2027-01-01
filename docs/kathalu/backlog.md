@@ -183,8 +183,9 @@ Telugu people ate 500 years ago, showed 481,000 views in a day.
 
 **Approved by the owner (2027-01-01) and being made, limit £5 (raised from £4 by the owner for quality):**
 `apps/kathalu/stories/fridge-leni-kaalam/` (27 scenes, about 1,100 words, about
-11 minutes). It is assembled; next its close-ups (`shots.md`, waiting on
-the owner's yes), then the video. Aimed at 19 January, with T1 on 26 January and
+11 minutes). It is cut, rendered and on YouTube as private (1 January
+2027, Seenu-at-the-fridge cover); next, the site release, then the owner
+schedules it. Aimed at 19 January, with T1 on 26 January and
 Tathacharya's Tricks moved later; change the dates only once the new videos
 are ready. The owner is taking the Panchatantra collection back to private.
 
