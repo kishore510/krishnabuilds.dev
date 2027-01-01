@@ -181,17 +181,35 @@ Telugu people ate 500 years ago, showed 481,000 views in a day.
   a clay pot keeps water cool; a wedding before phones and cars; what
   children played before television.
 
-**Drafted (2026-12-31), waiting for the owner to read the Telugu:**
-`docs/kathalu/drafts/fridge-leni-kaalam.md` (27 scenes, about 1,100 words, about 11
-minutes). It passes `story check`. To make it, move it to
-`apps/kathalu/stories/fridge-leni-kaalam/draft.md`: it waits here because a
-story folder with no `story.json` breaks the site's build. The owner agreed to
-aim it at 19 January and T1 at 26 January, moving Tathacharya's Tricks later
-(change the dates only once the new videos are ready), and is taking the
-Panchatantra collection back to private. It keeps the pit on high ground
-under the eaves, and uses a guest's 1960s fridge (Godrej's first was 1958) in
-place of an ice box. Still from web summaries only: read the sources before
-painting, above all on the pit (paathara) and the ash.
+**Approved by the owner (2027-01-01); next, agree a budget, then paint:**
+`docs/kathalu/drafts/fridge-leni-kaalam.md` (27 scenes, about 1,100 words, about
+11 minutes). To make it, move it to
+`apps/kathalu/stories/fridge-leni-kaalam/draft.md` and run `story approve`
+(the record lives in the work folder, so a new machine needs it again). It
+waits here because a story folder with no `story.json` breaks the site's
+build. Aimed at 19 January, with T1 on 26 January and Tathacharya's Tricks
+moved later; change the dates only once the new videos are ready. The owner
+is taking the Panchatantra collection back to private.
+
+Facts checked, from what a search quoted of each page (the sites themselves
+can't be opened from the cloud session):
+
+- **The pit (paathara, khoni)**: Uddanam; rectangular, plastered with straw
+  and clay, straw against the soil's damp, sealed airtight with clay and cow
+  dung (gktoday.in, vajiramandravi.com). Paddy kept "nearly six months" in one,
+  a year's needs in another. One source says the method fails in damp coastal
+  places, and none speaks of cyclones: that is why ours is on high ground,
+  under the eaves. Don't claim in the description that it is stormproof.
+- **Ash on pulses**: in an Assam study of pulses in earthen pots, wood ash did
+  best, pigeon pea included (Indian Journal of Traditional Knowledge, 25700);
+  NCIPM's pigeon pea guide has farmers mixing in dung-cake ash. That the weevil
+  "can't move about" in it is the grandmother's own way of putting it.
+- **Utti**: village homes hung milk and curd from the roof, away from cats
+  (Telugu Wikipedia). Ants: no source.
+- **Fridge**: Godrej began making them in 1958, so a rich town man could own
+  one in the late 1960s.
+- **Storms**: Cyclone Titli struck Uddanam on 11 October 2018; cyclones in
+  other years spoiled paddy near harvest. Ragi rotis: the owner's word.
 
 **Ideas for the fridge story (2026-12-31, suggested, not yet approved).**
 Working plot, using the pointers from "What people are watching" below:

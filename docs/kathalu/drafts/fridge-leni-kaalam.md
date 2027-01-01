@@ -95,7 +95,7 @@ en: Chitti's father Appanna came into the kitchen and whispered: "Amma! Forty pe
 fx: none
 cam: 1.04 0 0 1.22 6 6
 who: nayanamma, chitti
-paint: A sunny memory, some weeks earlier. A swept yard beside the thatched house; under a low lean-to roof a low smooth mound of mud and cow dung. The grandmother sits on a string cot right beside it, stick in hand, stern. The girl with a little digging stick freezes, caught; three village women whisper behind the fence.
+paint: A sunny memory, some weeks earlier. A swept yard beside the thatched house; under a low lean-to roof a low, smooth, rectangular mound of mud and cow dung, about as long as a cot. The grandmother sits on a string cot right beside it, stick in hand, stern. The girl with a little digging stick freezes, caught; three village women whisper behind the fence.
 alt: Nayanamma guards a smooth mound in the yard while neighbours whisper
 te: నిజానికి ఊళ్ళో ఒక పుకారు ఉంది. నాయనమ్మ పెరట్లో బంగారం పాతిపెట్టిందట! చూరు కింద ఒక చోట ఆమె ఎవరినీ తవ్వనిచ్చేది కాదు. ఒకసారి చిట్టి పుల్లతో గీకితే, నాయనమ్మ కర్ర పట్టుకుని వచ్చింది: [nayanamma] "అక్కడ మాత్రం ముట్టుకోకు! అది మన ప్రాణం." ఊళ్ళో వాళ్ళు గోడ మీద నుంచి తొంగి చూసి గుసగుసలాడేవాళ్ళు: [guests] "రెండు బిందెల బంగారమట!" "కాదు కాదు, నాలుగు!" అప్పటినుంచి చిట్టికి ఒకటే అనుమానం: [chitti] "అంటే, బంగారమే!"
 en: There was a rumour in the village, you see. Nayanamma had gold buried in her yard! There was one spot under the eaves where she let nobody dig. Once, when Chitti scratched at it with a stick, Nayanamma came with her cane: "Don't you touch that! That is our life." The neighbours would peep over the wall and whisper: "Two pots of gold, they say!" "No, no, four!" Ever since, Chitti had been sure: "So it is gold!"
@@ -196,7 +196,7 @@ fx: none
 cam: 1.04 0 0 1.26 -4 4
 light: glow 35 40
 who: baburao, nayanamma, chitti
-paint: Midnight in the side yard under the low lean-to roof, by the smooth mud mound. The plump town man has fallen on his seat, spectacles askew, a big kitchen ladle in his hand, the striped cat clinging to his shoulder, his head hung in shame. The tall grandmother stands over him holding up a lantern, one eyebrow raised, kindly, trying not to smile. Behind a pillar the girl laughs with her hand over her mouth.
+paint: Midnight in the side yard under the low lean-to roof, by the smooth rectangular mud mound. The plump town man has fallen on his seat, spectacles askew, a big kitchen ladle in his hand, the striped cat clinging to his shoulder, his head hung in shame. The tall grandmother stands over him holding up a lantern, one eyebrow raised, kindly, trying not to smile. Behind a pillar the girl laughs with her hand over her mouth.
 alt: Caught with a ladle by the mound, Baburao hangs his head in Nayanamma's lantern light
 te: అర్ధరాత్రి బాబూరావు గారు గరిటె పట్టుకుని, పిల్లిలా చూరు కిందకి వెళ్ళారు. బంగారం పుకారు ఆయన కూడా విన్నారు మరి! గర్ర్... ఒక్కసారి గీకారో లేదో, ధబ్! అసలు పిల్లి ఆయన భుజం మీద దూకింది! [baburao] "అమ్మో! దెయ్యం!" ఎదురుగా లాంతరుతో నాయనమ్మ. ఆయన తల దించుకున్నారు. నాయనమ్మ కేకలు వేయలేదు: [nayanamma] "పడుకోండి బాబూ. ఈ సంగతి మనిద్దరి మధ్యే ఉంటుంది." స్తంభం వెనక చిట్టి నోరు మూసుకుని నవ్వింది.
 en: At midnight Baburao garu took a ladle and crept like a cat to the place under the eaves. He had heard the rumour of the gold too, you see! Scritch... he had barely scraped once when, thump! The real cat jumped on his shoulder! "Help! A ghost!" There before him stood Nayanamma with a lantern. He hung his head. Nayanamma didn't shout: "Go to sleep, babu. This stays between the two of us." Behind a pillar, Chitti laughed with her hand over her mouth.
@@ -217,7 +217,7 @@ fx: none
 cam: 1.04 0 0 1.3 0 8
 light: glow 48 40
 who: nayanamma, appanna, chitti, baburao
-paint: Night under the low lean-to roof at the side of the house, rain beyond. By one lantern the father drives an iron bar into the smooth round mud mound. The grandmother stands over it, upright, pointing down. The girl crouches at the edge, eyes huge; the town man and a ring of guests lean in, faces gold in the lantern light. What is under the mound can't be seen.
+paint: Night under the low lean-to roof at the side of the house, rain beyond. By one lantern the father drives an iron bar into the smooth rectangular mud mound. The grandmother stands over it, upright, pointing down. The girl crouches at the edge, eyes huge; the town man and a ring of guests lean in, faces gold in the lantern light. What is under the mound can't be seen.
 alt: By lantern light everyone leans in as Appanna digs where nobody may dig
 te: చూరు కింద, ఎవరినీ ముట్టుకోనివ్వని ఆ చోటుకి నాయనమ్మ వెళ్ళింది. గడ్డపార కొడుకు చేతికిచ్చింది: [nayanamma] "తవ్వు." చిట్టి గుండె దడదడలాడింది. బంగారం! నలభై మంది చుట్టూ మూగారు. బాబూరావు గారు కళ్ళజోడు తుడుచుకుని ముందుకు వంగారు: [baburao] "అయితే... నిజంగానే ఉందన్నమాట! కానీ అమ్మా, బంగారం తింటామా?" నాయనమ్మ మళ్ళీ ఒక్కటే మాట: [nayanamma] "తవ్వు."
 en: Nayanamma went to the place under the eaves that she let nobody touch. She put the iron bar in her son's hand: "Dig." Chitti's heart was thumping. Gold! Forty people crowded round. Baburao garu wiped his spectacles and leaned in: "So... it really is here! But Amma, can we eat gold?" Nayanamma said just one word again: "Dig."
@@ -228,7 +228,7 @@ fx: none
 cam: 1.06 0 0 1.32 0 8
 light: glow 50 35
 who: appanna, chitti
-paint: Close: hands pull back a layer of broken dried mud and then a mat of old straw thatch at the mouth of a round pit in the ground. A lantern is being lowered. The girl lies on her stomach at the edge, peering down into the dark.
+paint: Close: hands pull back a layer of broken dried mud and then a mat of old straw thatch at the mouth of a rectangular pit, its walls lined with clay and straw, in the ground. A lantern is being lowered. The girl lies on her stomach at the edge, peering down into the dark.
 alt: Under the mud is a layer of thatch, and under it a dark hole
 te: ఠంగ్! ఠంగ్! గట్టిపడిన మట్టి, పేడ పెచ్చులుగా లేచింది. దాని కింద గడ్డి. గడ్డి కింద చీకటి! లోతైన గొయ్యి. చిట్టి బోర్లా పడుకుని లోపలికి తొంగి చూసింది. [chitti] "ఏమీ కనిపించట్లేదు! దీపం ఇవ్వండి!" అప్పన్న లాంతరుని తాడు కట్టి మెల్లగా కిందకి దించాడు. లోపల ఏదో తళుక్కుమంది. పసుపు రంగులో! అందరూ ఊపిరి బిగబట్టారు.
 en: Clang! Clang! The hardened mud and dung came up in flakes. Under it, straw. Under the straw, darkness! A deep pit. Chitti lay on her stomach and peered in. "I can't see anything! Give me a light!" Appanna tied a rope to the lantern and slowly let it down. Something glinted inside. Something yellow! Everyone held their breath.
