@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.50.0 (2027-01-02): checks before anything is paid for
+
+- `paint`, `record`, `make` and `shots --paint` need the owner's `--budget`, say what they will make and its cost, and don't start unless the budget covers all of it.
+- No picture is painted until it has been checked against the words: the tool writes `checks.md`, each picture's words beside its brief, and asks again when either changes.
+- A story read in one voice is no longer recorded twice by accident either (`--again` does).
+
 ## 0.49.0 (2027-01-02): The Ten-Day Bet
 
 - Padi Rojula Pandem (The Ten-Day Bet), story 37: Tathacharya bets that he can get Tenali Ramakrishna out of court in ten days, or he will cook for everyone. Four old Tenali tales (the brinjals, the greedy guard, the half-faced paintings and the pandit with a cart of books) told again as one story. 50 scenes, 11 minutes 31 seconds, live on 19 January 2027.

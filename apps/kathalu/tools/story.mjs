@@ -6,7 +6,8 @@
 //   pnpm story new <id>              start a draft in the work folder
 //   pnpm story check <id>            check the draft, and print it for the owner's read
 //   pnpm story approve <id>          record that the owner has read the Telugu (only on their word)
-//   pnpm story paint <id> [what]     character sheets, then scenes, into the work folder
+//   pnpm story paint <id> [what]     character sheets, then scenes, into the work folder (first asks for
+//                                    each picture to be checked against the words, in checks.md)
 //   pnpm story keep <id> <who>       keep a character's sheet in characters/, for later stories
 //   pnpm story record <id>           the narration, Gemini TTS, WAV to MP3
 //   pnpm story time <id>             captions and scene times from the recording
@@ -19,8 +20,8 @@
 //   pnpm story beat <id> <n>         optional: scene n repainted with its beat's one change (about 5p; --again repaints)
 //   pnpm story depth <id> <n>        optional: scene n's people lifted off the background (about 5p; --again repaints)
 //   pnpm story video <id>            the MP4s for YouTube and Shorts
-//                                    (--budget=<pounds> on paint, record, make or shots: stops before this
-//                                    story's paid requests, all together, would pass it)
+//                                    (paint, record, make and shots --paint need --budget=<pounds>, the
+//                                    owner's limit for the whole story: a step it doesn't cover whole isn't begun)
 //   pnpm story animate <id> [n] --go optional, costly: a moving clip per scene, for
 //                                    pnpm story video <id> --animated
 //   pnpm story youtube <id>          what would go to YouTube, and a code to confirm it with
@@ -51,6 +52,7 @@ import sharp from "sharp";
 import { APP_DIR, loadSeries, libraryProblems, loadStories, problems } from "../scripts/story.mjs";
 import { latinFor } from "../scripts/translit.mjs";
 import { castFor, draftProblems, staging, hasVoices, speechTagWarnings, loadDraft, NARRATOR, parseDraft, teluguHash, template } from "./lib/draft.mjs";
+import { askChecks, spendProblem, toMake, unchecked } from "./lib/guard.mjs";
 import { animate, ANIMATE_MODEL, calls, IMAGE_MODEL, money, paint, PRICES, speak, speakLines, STT_BATCH, transcribe, TTS_MODEL } from "./lib/services.mjs";
 import { budgetPence, clipPlan, COST_NOTE, finishGraph, hasSpeech, motionPrompt, pence, pounds, sceneGraph, TOKENS_PER_CLIP } from "./lib/animation.mjs";
 import { capPieces, compareCues, piecesFromSilences, sentences, timeStory, unLatin } from "./lib/timing.mjs";
@@ -162,6 +164,38 @@ async function savePicture(img, path) {
   say(`  ${path}`);
 }
 
+/** Stops before a paid step the owner's budget doesn't cover whole. @param {string} what @param {number} cost pence */
+function spend(what, cost) {
+  if (cost > 0) say(`${what}: about ${pounds(cost)} by the tool's count (bills run about a fifth more); ${pounds(money.spent)} spent on this story so far.`);
+  const problem = spendProblem({ cost, spent: money.spent, limit: money.limit });
+  if (problem) throw new Error(problem);
+}
+
+/** Stops unless each of these pictures was checked against the words, in checks.md. @param {import("./lib/guard.mjs").Brief[]} briefs */
+function needChecks(briefs) {
+  const path = `${work(id)}checks.md`;
+  const text = existsSync(path) ? readFileSync(path, "utf8") : "";
+  const names = unchecked(text, briefs);
+  if (!names.length) return;
+  mkdirSync(work(id), { recursive: true });
+  writeFileSync(path, askChecks(text, briefs, names));
+  throw new Error(`Nothing was painted: not yet checked against the words: ${names.join(", ")}.\nRead each one in ${path}, fill in its "checked:" line, and run this again ("Check before painting" in docs/kathalu/making-a-story.md).`);
+}
+
+/** What these scenes' pictures must show, for checks.md. @param {Draft} d @param {number[]} ns from 1 */
+const sceneBriefs = (d, ns) => ns.map((n) => {
+  const s = d.scenes[n - 1];
+  if (!s) throw new Error(`There is no scene ${n}`);
+  return { name: `s${n}`, words: s.te, brief: s.paint };
+});
+
+/** The sheets and scenes not painted yet. @param {Draft} d */
+function unpainted(d) {
+  const sheets = [...new Set(d.scenes.flatMap((s) => s.who))].filter((who) => !character(d, who).sheet);
+  const scenes = toMake(d.scenes.map((_, i) => existsSync(`${work(id)}paint/s${i + 1}.jpg`))).map((i) => i + 1);
+  return { sheets, scenes };
+}
+
 /** @param {string[]} args */
 async function cmdPaint(args) {
   const d = loadDraft(draftPath(id));
@@ -201,16 +235,23 @@ async function cmdPaint(args) {
   };
 
   if (args[0] === "sheet") {
-    for (const who of args.slice(1).length ? args.slice(1) : whoAll) await paintSheet(who);
+    const who = args.slice(1).length ? args.slice(1) : whoAll;
+    spend(`${who.length} character sheet(s)`, who.length * PRICES[IMAGE_MODEL]);
+    for (const w of who) await paintSheet(w);
     return;
   }
   if (args.length) {
+    needChecks(sceneBriefs(d, args.map(Number)));
+    spend(`${args.length} picture(s)`, args.length * PRICES[IMAGE_MODEL]);
     for (const n of args.map(Number)) await paintScene(n);
     return;
   }
   // Everything not yet painted: sheets first, then scenes.
-  for (const who of whoAll) if (!character(d, who).sheet) await paintSheet(who);
-  for (let n = 1; n <= d.scenes.length; n++) if (!existsSync(`${dir}s${n}.jpg`)) await paintScene(n);
+  const { sheets, scenes } = unpainted(d);
+  needChecks(sceneBriefs(d, scenes));
+  spend(`${sheets.length} character sheet(s) and ${scenes.length} picture(s)`, (sheets.length + scenes.length) * PRICES[IMAGE_MODEL]);
+  for (const who of sheets) await paintSheet(who);
+  for (const n of scenes) await paintScene(n);
   say(`\nLook through ${dir} (${IMAGE_MODEL}). Repaint a scene with: pnpm story paint ${id} <n>; older takes go to takes/.`);
 }
 
@@ -225,7 +266,7 @@ async function cmdKeep() {
   say(`Kept characters/${who}.jpg and .json. A later draft can name "- ${who}" under Characters with no look.`);
 }
 
-/** Set by make: record only the scenes with no take yet. */
+/** Set by make: never pay again for what is already recorded, even with --again. */
 let resume = false;
 
 async function cmdRecord() {
@@ -244,6 +285,11 @@ async function cmdRecord() {
     groups[groups.length - 1].push(s.te);
     sum += s.te.length;
   }
+  if (existsSync(`${dir}narration.mp3`) && !rest.includes("--again")) {
+    if (resume) return say(`Already recorded: ${dir}narration.mp3`);
+    throw new Error(`Already recorded: ${dir}narration.mp3. Add --again to pay for it again.`);
+  }
+  spend(`The narration, ${groups.length} request(s)`, groups.length * PRICES[TTS_MODEL]);
   const prompt = (/** @type {string[]} */ paras) => [DIRECTION, ...d.direction, "Say only the story.", "", paras.join("\n\n")].join("\n");
   const wavs = [];
   for (let i = 0; i < groups.length; i++) {
@@ -277,14 +323,13 @@ async function recordVoices(d) {
   mkdirSync(dir, { recursive: true });
   const only = rest.find((a) => a.startsWith("--scene="))?.split("=")[1];
   const wavs = d.scenes.map((_, i) => `${dir}narration-s${i + 1}.wav`);
-  for (const [i, scene] of d.scenes.entries()) {
-    if (only && Number(only) !== i + 1) continue;
-    // A scene that already has a take is not paid for again, unless asked:
-    // --scene=3 for one scene, --again for them all.
-    if (!only && (resume || !rest.includes("--again")) && existsSync(wavs[i])) {
-      say(`Scene ${i + 1}: already recorded (${wavs[i]})`);
-      continue;
-    }
+  // A scene that already has a take is not paid for again, unless asked:
+  // --scene=3 for one scene, --again for them all.
+  const todo = toMake(wavs.map((w) => existsSync(w)), { only: only === undefined ? undefined : Number(only), again: rest.includes("--again") && !resume });
+  say(todo.length ? `To record: scene ${todo.map((i) => i + 1).join(", ")}.` : "Every scene is already recorded.");
+  spend(`${todo.length} scene(s)`, todo.length * PRICES[TTS_MODEL]);
+  for (const i of todo) {
+    const scene = d.scenes[i];
     const { lines, voices } = castFor(d, scene);
     const limit = scene.te.length * 0.15 + 2;
     const cast = Object.entries(voices).filter(([w]) => w === NARRATOR || scene.speakers.includes(w)).map(([w, v]) => `${w} ${v}`).join(", ");
@@ -660,6 +705,7 @@ async function paintShots(d, list) {
   if (money.limit === Infinity) return say(`Nothing is painted without the owner's budget for the whole story: pnpm story shots ${id} --paint --budget=<pounds>`);
   // All or nothing: a half-painted story is no use, so ask before starting.
   if (money.spent + cost > money.limit) throw new Error(`That would pass the budget of ${pounds(money.limit)}: nothing painted. Ask the owner, or cut some pictures.`);
+  needChecks(todo.filter((p) => p.kind !== "clip").map((p) => ({ name: p.name, words: d.scenes[p.scene - 1]?.te ?? "", brief: p.brief })));
   mkdirSync(`${work(id)}shots/`, { recursive: true });
   const own = (/** @type {string} */ name) => [`${work(id)}paint/${name}.jpg`, `${work(id)}shots/${name}.jpg`, `${storyDir(id)}img/${pictureFile(name)}`].find((f) => existsSync(f));
   /** @type {string[]} */
@@ -1080,6 +1126,11 @@ async function cmdMake() {
   const d = loadDraft(draftPath(id));
   needApproval(d);
   const t0 = new Date();
+  // The pictures and the voices together, before the first is paid for.
+  const { sheets, scenes } = unpainted(d);
+  const takes = hasVoices(d) ? toMake(d.scenes.map((_, i) => existsSync(`${work(id)}narration-s${i + 1}.wav`))).length : existsSync(`${work(id)}narration.mp3`) ? 0 : 1;
+  needChecks(sceneBriefs(d, scenes));
+  spend(`${sheets.length + scenes.length} picture(s) and ${takes} recording(s)`, (sheets.length + scenes.length) * PRICES[IMAGE_MODEL] + takes * PRICES[TTS_MODEL]);
   await cmdPaint([]);
   resume = true;
   await cmdRecord();
