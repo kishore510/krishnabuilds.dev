@@ -182,7 +182,7 @@ Telugu people ate 500 years ago, showed 481,000 views in a day.
 
 **Approved by the owner (2027-01-01) and being made, limit £5 (raised from £4 by the owner for quality):**
 `apps/kathalu/stories/fridge-leni-kaalam/` (27 scenes, about 1,100 words, about
-11 minutes). It is cut, rendered and on YouTube as private (1 January
+12 minutes). Its corrected cut is on YouTube as private (2 January
 2027, Seenu-at-the-fridge cover); the site puts
 it live the same day. First aimed at 19 January, then moved by
 the owner to 26 January; Tathacharya's Tricks stays on 19 January. The

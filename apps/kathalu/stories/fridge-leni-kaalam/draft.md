@@ -5,7 +5,7 @@ title: ఫ్రిజ్ లేని కాలం
 titleEn: Before the Fridge
 number: 35
 published: 2027-01-26
-youtube: https://youtu.be/ZiZKsT8KJ-8
+youtube: https://youtu.be/Yt1v20T3Yuw
 themes: clever, together
 summary: No fridge, no way to the shop, forty hungry guests, and a secret buried in the yard.
 description: The power goes, and Seenu is sure all the food in the fridge will spoil. So Ammamma tells him about the storm that left forty wedding guests at her door when she was eight, and what her grandmother had buried in the yard. A long Telugu village tale about how food was kept before fridges, with painted pictures and voices that tell it.
