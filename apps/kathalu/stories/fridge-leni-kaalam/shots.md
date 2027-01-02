@@ -19,7 +19,8 @@
 - 13a: 13: Close: white vadiyalu, small sun-dried rice-batter crisps, puff open like flowers in hot bubbling oil in a round black iron pan on a wood fire, a slotted ladle lifting out a heap of crisp ones. No faces.
 - 13b: 13 chitti: A funny memory in blazing golden summer sun: the girl sits cross-legged on a string cot in a yard, very fierce, holding up a long stick like a guard. Beside her on a white cloth spread on the cot are neat rows of little white dabs of batter drying. Two black crows on the thatch eye them. Only her. {old}
 - 14a: 14: Close by lantern light: an open cane basket of milk sweets gone bad, yellowed and slumping, sour liquid at the bottom, a busy line of black ants streaming up over the rim and all over them. A plump man's hand with a gold wristwatch has just pulled the cloth off and jerks back. No face.
-- 15a: 15 baburao: Midnight under a low thatched lean-to roof, almost dark, one thin blue light: the plump town man crouches on tiptoe beside the low rectangular mound of dried mud, tongue between his lips, scraping it with one big kitchen ladle and looking guiltily over his shoulder. On the wall beam just above him a striped cat crouches, ready to jump. Only him and the cat.
+- 15b: 15 baburao chitti: The instant the orange and white cat lands on his shoulder: the plump town man jerks up half risen, eyes huge, mouth wide open, both hands thrown up and the one ladle flying through the air. The girl hides behind the wooden verandah post, half her face showing. Flat bare earth with one small scratch. Nobody else, no lantern.
+- 15a: 15 baburao: Midnight under a low thatched lean-to roof, almost dark, one thin blue light: the plump town man crouches on tiptoe beside the flat bare earth floor, tongue between his lips, scraping it with one big kitchen ladle and looking guiltily over his shoulder. On the wall beam just above him an orange and white cat crouches, ready to jump. Only him and the cat.
 - 16a: 16 nayanamma: Low angle, by one lamp in a dark mud-walled kitchen: the grandmother stands very upright and grips one tall, straight, heavy iron digging bar, a smooth dark grey metal rod with a flattened chisel tip, cold light glinting along it. Her face is calm and decided, half in shadow. One bar only, clearly metal, not wood. Only her.
 - 18a: 18: Looking straight down into a deep dark rectangular pit from its edge: a lantern on a rope hangs halfway down, its light just touching clay-and-straw walls, and far below in the blackness a faint glint of yellow, too dim to tell what it is. No people.
 - 19a: 19 nayanamma: Close, head and shoulders, by warm lantern light: the grandmother exactly as on her sheet, bare head, white hair in a tight bun, no cloth over her head, no red in her parting. Her two open palms are cupped together in front of her face, heaped with loose {paddy}, and she bows her forehead and closed eyes down to touch the grain, as one does with something sacred; a tear on her cheek, a few loose grains falling. No stalks, no ears of grain. Only her.
@@ -181,12 +182,14 @@
 - #3 15a 1.3 50 42 > 1.4 52 42
 - #5 15a 2.3 36 80 > 2.5 36 80
 - #6 15a 1.9 50 20 > 2 50 24
-- #7 s15 1.9 33 46 > 2.1 32 44 | light flash 0.1
+- 13.6 15b 1.5 58 30 > 1.3 56 36 | light flash 0.1
+- #7 15b 1.05 50 50 > 1.15 52 46
+- #8 15b 1.9 54 24 > 2.1 53 22
 - #9 s15 1.6 66 34 > 1.85 70 26 | light glow 62 36
 - #10 s15 1.9 36 48 > 2.1 35 46 | light glow 62 36
 - #11 s15 1.8 70 30 > 2 71 24 | light glow 62 36
 - 27 s15 1.15 50 50 > 1.05 50 50 | light glow 62 36
-- #12 s15 2 48 44 > 2.2 47 40 | light glow 62 36
+- #12 s15 2 47 46 > 2.2 47 42 | light glow 62 36
 
 ## Scene 16
 

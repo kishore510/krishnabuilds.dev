@@ -256,6 +256,35 @@ Without a new budget from the owner, keep the total to £4.
   Erramattipalle (Chillu Kunda), and for the Panchatantra Vishnusharma, the
   three princes, and the crows Sthirajivi and Meghavarna (Paamu Veepu), and the owl Arimardana (Kaaki Gudlagooba); for the Tenali stories Tenali, King Krishnadevaraya and the royal priest Tathacharya (Rayala Sabhalo Ramakrishna); and the village children Chinni and Bujji (Sankranti Gaalipataalu); and for the Panchatantra the lion Bhasuraka and the silver-grey hare (Simham, Kundelu); and for the Tenali stories his wife Kamala and the pair of thieves (Totaku Neellu Posina Dongalu), and his ginger tabby cat (Paalu Taagani Pilli); and the boatman Rangayya and his daughter Kanakam (Revu Deyyam); and for the Panchatantra the dove king Chitragriva and Hiranyaka the mouse (Egirina Vala); and Ammamma and her grandson Seenu of Erramattipalle (Ugadi Pachadi).
 
+### Check before painting, and again after
+
+The owner's words after Before the Fridge (2 January 2027), where 17 pictures
+were painted again: "You need to be more careful in future". Each picture had
+been checked against its own brief, not against the words and its neighbours.
+So, **before any paid picture**, write one line a scene in the work folder and
+settle every "no" in the brief first:
+
+1. **The moment.** Read the sentence spoken while the picture is on screen. Does
+   it show that instant? A scare, then shame, is two pictures, not one. Anyone
+   the words hide must be hidden.
+2. **Who and how many.** The people the words name, and no others; a number in
+   the words matches the crowd ("about thirty faces in three rows" for forty).
+3. **The same thing looks the same.** List everything seen in more than one
+   scene (a basket, a pit, a cat, a kitchen, someone's clothes that day) and
+   write one fixed description; use the same words in every brief, and the first
+   good painting as a reference for the rest.
+4. **Time and weather.** Day, night, rain, and what the last scene left behind
+   (a stream just after a flood is brown).
+5. **Would they really?** Where do the guests sleep, would a bride wade in silk,
+   does a hidden thing look hidden? Ask it of the plot while the Telugu can still
+   change, before the owner reads it.
+6. **The facts.** When a story teaches how something was done, look up its size,
+   shape and use first, and put them in the brief.
+
+**After painting, and before recording or video**, put all the pictures on one
+sheet and go through the six again with the script open, zooming in on hands,
+things held and walls. Show the owner that sheet, with what was found, once.
+
 ### The Panchatantra series
 
 Every Panchatantra story is told by the teacher Vishnusharma to three
