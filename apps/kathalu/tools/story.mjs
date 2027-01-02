@@ -268,7 +268,8 @@ async function cmdRecord() {
  * A story with character voices: each scene in one request, every line read
  * by its speaker, then the scenes joined with a second of quiet. A take much
  * longer than its words is taken again (the voice sometimes runs on).
- * --scene=3 records scene 3 again and joins it with the others' last takes.
+ * Only scenes with no take yet are recorded. --scene=3 records scene 3 again
+ * and joins it with the others' last takes; --again records every scene.
  * @param {Draft} d
  */
 async function recordVoices(d) {
@@ -278,8 +279,9 @@ async function recordVoices(d) {
   const wavs = d.scenes.map((_, i) => `${dir}narration-s${i + 1}.wav`);
   for (const [i, scene] of d.scenes.entries()) {
     if (only && Number(only) !== i + 1) continue;
-    // From make: a scene that already has a take is not paid for again.
-    if (resume && existsSync(wavs[i])) {
+    // A scene that already has a take is not paid for again, unless asked:
+    // --scene=3 for one scene, --again for them all.
+    if (!only && (resume || !rest.includes("--again")) && existsSync(wavs[i])) {
       say(`Scene ${i + 1}: already recorded (${wavs[i]})`);
       continue;
     }
@@ -1635,9 +1637,11 @@ if (PAID.includes(cmd)) {
   const paid = existsSync(path) ? readJson(path) : {};
   money.spent = Object.entries(paid).reduce((n, [model, count]) => n + (PRICES[model] ?? 0) * count, 0);
   money.save = (model) => {
-    paid[model] = (paid[model] ?? 0) + 1;
+    // Read again each time: paint and record may be running side by side.
+    const now = existsSync(path) ? readJson(path) : {};
+    now[model] = (now[model] ?? 0) + 1;
     mkdirSync(work(id), { recursive: true });
-    writeFileSync(path, `${JSON.stringify(paid)}\n`);
+    writeFileSync(path, `${JSON.stringify(now)}\n`);
   };
   // animate keeps its own budget, for its clips alone.
   if (cmd !== "animate") money.limit = budgetPence(rest) ?? Infinity;

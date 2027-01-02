@@ -69,6 +69,9 @@ Telugu.
   (`stories/kaaki-gudlagooba/img/s1.jpg` and `s15.jpg`) to the work
   folder's `paint/s1.jpg` and `paint/s<last>.jpg`, so they are not painted
   again. For Tenali, reuse his kept regulars rather than new sheets.
+- **Before any paid picture**, do the six checks in "Check before painting,
+  and again after" in `docs/kathalu/making-a-story.md`, and do them again on
+  one sheet of all the pictures before recording or video.
 - `pnpm story make <id>`: paints what is missing, records every scene not yet
   recorded (it waits out Gemini's per-minute limit by itself), times the
   captions, writes a contact sheet (`paint/contact.jpg`) and prints the

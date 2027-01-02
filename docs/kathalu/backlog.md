@@ -84,10 +84,9 @@ once the video is uploaded and scheduled, so its link is there from the start.
 | 29 December | The Well Is Yours, the Water Is Mine! (collection), scheduled |
 | 1 January (Friday extra) | The thieves who watered the garden (Tenali, one short story), scheduled |
 | 5 January | L1, Mother-in-Law's Pickle (https://youtu.be/jfPjthBDvBU), scheduled; moved up from 26 January |
-| 8 January (Friday extra) | The Guard's Share (Tenali, one short story), scheduled |
 | 12 January | L6, A Tiny Sankranti Stall (`sankranti-chinna-kottu`): made (0.46.0, PR #385), scheduled |
-| 19 January | Set B, Tathacharya's Tricks (Tenali), scheduled |
-| 26 January | W1, Before the Fridge (`fridge-leni-kaalam`, story 35): made (0.47.0), scheduled |
+| 19 January | **The Ten-Day Bet** (`padi-rojula-pandem`, Tenali, 50 scenes, about 12 minutes): The Guard's Share and Set B, Tathacharya's Tricks, told again as one story with a bet running through it (the owner's call, 2027-01-01, so every video is a Tuesday one). Story 37, made (0.49.0), uploaded private: https://youtu.be/J_ZaSewbVpg. The two old videos stay private |
+| 26 January | W1, Before the Fridge (`fridge-leni-kaalam`, story 35): made (0.47.0), put right (0.48.1): https://youtu.be/Yt1v20T3Yuw replaces the first upload |
 | 2 February | Brains or Brawn? (`balama-teliva`): the five old Panchatantra tales told again by Ammamma; story 36, made (0.48.0), uploaded private: https://youtu.be/c-OInRCk404 |
 | 9 February | Open: the Panchatantra finale (Set D) moves later, so two Panchatantra videos don't run back to back |
 | 16 February | Long: T1, The 17 horses (Tenali), moved up from 9 March |
@@ -183,7 +182,7 @@ Telugu people ate 500 years ago, showed 481,000 views in a day.
 
 **Approved by the owner (2027-01-01) and being made, limit £5 (raised from £4 by the owner for quality):**
 `apps/kathalu/stories/fridge-leni-kaalam/` (27 scenes, about 1,100 words, about
-11 minutes). It is cut, rendered and on YouTube as private (1 January
+12 minutes). Its corrected cut is on YouTube as private (2 January
 2027, Seenu-at-the-fridge cover); the site puts
 it live the same day. First aimed at 19 January, then moved by
 the owner to 26 January; Tathacharya's Tricks stays on 19 January. The
@@ -203,6 +202,11 @@ and fridge at "గుర్ర్ర్" before Seenu's line, then cuts to 27. I
 Facts checked, from what a search quoted of each page (the sites themselves
 can't be opened from the cloud session):
 
+- **The pit, as the corrected video has it** (2 January 2027): flat to the
+  ground and out of sight until dug, rectangular, as deep as a man, walls of
+  clay and straw, straw on top, a clay-and-dung lid. Pits are usually in front
+  of the house; hers is under the eaves because she hid it. They wait for the
+  air inside to clear before leaning in.
 - **The pit (paathara, khoni)**: Uddanam; rectangular, plastered with straw
   and clay, straw against the soil's damp, sealed airtight with clay and cow
   dung (gktoday.in, vajiramandravi.com). Paddy kept "nearly six months" in one,
