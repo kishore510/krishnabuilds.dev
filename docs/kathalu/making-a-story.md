@@ -357,9 +357,10 @@ the same all through the story.
 - A 429 (Gemini's per-minute limit, not charged) is waited out and asked
   again, in every Gemini request, so a whole story records in one command.
   Still 429 after eight tries means the day's quota or the credit is used up.
-- `pnpm story record <id> --scene=3` records scene 3 again and joins it
-  with the other scenes' last takes (`narration-s<n>.wav` in the work
-  folder).
+- `pnpm story record <id>` records only the scenes with no take yet.
+  `--scene=3` records scene 3 again and joins it with the other scenes' last
+  takes (`narration-s<n>.wav` in the work folder). `--again` records every
+  scene again, and pays for every scene again.
 - Phase 5 tried one voice a line, joined with ffmpeg, as well. It was
   dropped: short lines came back with the English direction read aloud, a
   line read twice, or a one-word line ("అన్నాడు") turned into a story of its

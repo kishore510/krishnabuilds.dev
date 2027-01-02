@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.48.1 (2027-01-02): Before the Fridge, put right
+
+- Before the Fridge: the crowd is about forty people in every picture, the grain pit is flat to the ground and hidden until it is dug, the weather and the people match from scene to scene, and the bride crosses the stream in a palanquin.
+- Five scenes are recorded again: where forty guests slept and washed, how the pit is opened safely, how it is built, and why hers is under the eaves. It now runs 12 minutes 8 seconds, in 217 camera shots.
+- `pnpm story record <id>` records only the scenes with no take yet, so a second run can't pay for the whole story again; `--again` records them all.
+
 ## 0.48.0 (2027-01-01): Brains or Brawn?
 
 - Balama Teliva (Brains or Brawn?), story 36: a bigger boy takes Seenu's top, and Ammamma answers with five old Panchatantra tales in which the small one wins. 39 scenes, 9 minutes 53 seconds, live on 2 February 2027.

@@ -202,6 +202,11 @@ and fridge at "గుర్ర్ర్" before Seenu's line, then cuts to 27. I
 Facts checked, from what a search quoted of each page (the sites themselves
 can't be opened from the cloud session):
 
+- **The pit, as the corrected video has it** (2 January 2027): flat to the
+  ground and out of sight until dug, rectangular, as deep as a man, walls of
+  clay and straw, straw on top, a clay-and-dung lid. Pits are usually in front
+  of the house; hers is under the eaves because she hid it. They wait for the
+  air inside to clear before leaning in.
 - **The pit (paathara, khoni)**: Uddanam; rectangular, plastered with straw
   and clay, straw against the soil's damp, sealed airtight with clay and cow
   dung (gktoday.in, vajiramandravi.com). Paddy kept "nearly six months" in one,

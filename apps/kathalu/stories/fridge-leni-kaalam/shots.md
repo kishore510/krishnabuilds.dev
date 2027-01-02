@@ -22,7 +22,6 @@
 - 15b: 15 baburao chitti: The instant the orange and white cat lands on his shoulder: the plump town man jerks up half risen, eyes huge, mouth wide open, both hands thrown up and the one ladle flying through the air. The girl hides behind the wooden verandah post, half her face showing. Flat bare earth with one small scratch. Nobody else, no lantern.
 - 15a: 15 baburao: Midnight under a low thatched lean-to roof, almost dark, one thin blue light: the plump town man crouches on tiptoe beside the flat bare earth floor, tongue between his lips, scraping it with one big kitchen ladle and looking guiltily over his shoulder. On the wall beam just above him an orange and white cat crouches, ready to jump. Only him and the cat.
 - 16a: 16 nayanamma: Low angle, by one lamp in a dark mud-walled kitchen: the grandmother stands very upright and grips one tall, straight, heavy iron digging bar, a smooth dark grey metal rod with a flattened chisel tip, cold light glinting along it. Her face is calm and decided, half in shadow. One bar only, clearly metal, not wood. Only her.
-- 18a: 18: Looking straight down into a deep dark rectangular pit from its edge: a lantern on a rope hangs halfway down, its light just touching clay-and-straw walls, and far below in the blackness a faint glint of yellow, too dim to tell what it is. No people.
 - 19a: 19 nayanamma: Close, head and shoulders, by warm lantern light: the grandmother exactly as on her sheet, bare head, white hair in a tight bun, no cloth over her head, no red in her parting. Her two open palms are cupped together in front of her face, heaped with loose {paddy}, and she bows her forehead and closed eyes down to touch the grain, as one does with something sacred; a tear on her cheek, a few loose grains falling. No stalks, no ears of grain. Only her.
 - 22a: 22 nayanamma: Midnight by firelight, close: the grandmother lifts the lid off a big clay pot heaped full of fluffy steaming white rice, a great cloud of golden-lit steam rising round her face, and she smiles with wet eyes. Only her.
 - 25a: 25 baburao nayanamma: Golden evening light in front of a thatched house: the plump town man kneels and touches the grandmother's feet with both hands, his head bowed low; she bends forward, moved, one hand reaching down to bless his head. Only these two. {old}
@@ -58,7 +57,7 @@
 - 12 s2 1.5 28 60 > 1.3 32 58 | rain | light flash 1
 - 15 s3 1.9 84 40 > 2 84 36 | light glow 75 42
 - #4 s3 1.8 48 46 > 2 47 42 | light glow 50 14
-- #5 3a 1.04 50 50 > 1.25 50 35 | rain
+- #5 3a 1.7 48 34 > 1.9 48 31 | rain
 - #6 s3 1.75 82 42 > 1.95 84 36 | light glow 75 42
 - 28.6 s3 1.4 30 60 > 1.5 24 64 | light glow 50 14
 
@@ -103,22 +102,25 @@
 
 ## Scene 8
 
-- 0 s8 1.9 84 54 > 1.7 78 54 | black | light glow 56 50
-- #2 s8 1.35 38 52 > 1.5 38 48 | light glow 56 50
-- #3 s8 1.9 32 62 > 2.1 32 68 | light glow 56 50
-- #4 s8 1.9 64 46 > 2.05 64 42 | light glow 56 50
-- #5 s8 1.8 42 34 > 2 41 28 | light glow 56 50
-- 18.2 s8 1.15 46 50 > 1.05 50 50 | light glow 56 50
+- 0 s8 1.25 52 50 > 1.05 50 50 | black | light glow 57 50
+- #2 s8 1.85 84 58 > 2.05 85 62 | light glow 57 50
+- #3 s8 1.9 22 28 > 1.75 26 34 | light glow 57 50
+- #4 s8 1.8 24 76 > 1.8 32 76 | light glow 57 50
+- #5 s8 1.9 40 34 > 2.05 40 31 | light glow 57 50
+- #6 s8 2 32 58 > 2.15 31 66 | light glow 57 50
+- #7 s8 1.9 65 50 > 2.05 65 47 | light glow 57 50
+- #8 s8 1.8 42 34 > 2 41 29 | light glow 57 50
 
 ## Scene 9
 
-- 0 s9 1.05 50 50 > 1.15 42 56 | fade
-- #2 9a 1.25 50 48 > 1.04 50 50
-- #3 9a 1.3 45 50 > 1.5 48 52
-- #4 s9 2 90 68 > 2.1 90 66
-- #5 s9 1.9 62 54 > 2.05 63 50
-- #6 s9 2 72 62 > 2.15 72 60
-- #7 s9 1.7 56 34 > 1.9 55 28
+- 0 s9 1.7 74 34 > 1.5 66 40 | fade
+- #2 s9 1.05 50 50 > 1.15 44 54
+- #3 9a 1.25 50 48 > 1.04 50 50
+- #4 9a 1.3 45 50 > 1.5 48 52
+- #5 s9 2 90 68 > 2.1 90 66
+- #6 s9 1.9 62 54 > 2.05 63 50
+- #7 s9 2 72 62 > 2.15 72 60
+- #8 s9 1.7 54 36 > 1.9 53 30
 
 ## Scene 10
 
@@ -166,7 +168,7 @@
 
 ## Scene 14
 
-- 0 s14 1.35 32 58 > 1.55 30 62 | black | light glow 58 20
+- 0 s14 1.5 30 66 > 1.75 26 76 | black | light glow 58 20
 - #2 14a 1.04 50 50 > 1.2 50 52
 - #4 14a 1.5 52 50 > 1.75 50 56
 - #5 s14 1.9 35 46 > 2.1 35 42 | light glow 58 20
@@ -211,48 +213,51 @@
 - #3 s17 1.9 79 62 > 2.1 79 58 | light glow 49 60
 - #5 s17 1.02 50 50 > 1.12 50 52 | light glow 49 60
 - #6 s17 1.9 82 32 > 2.1 84 33 | light glow 49 60
-- 19 s17 1.8 24 40 > 1.8 32 42 | light glow 49 60
+- 19 s17 2.15 79 38 > 2.3 79 36 | light glow 49 60
 - #7 s17 1.9 62 30 > 2.15 62 22 | light glow 49 60
 - 24.4 s17 1.9 50 76 > 2.1 50 80 | light glow 49 60
 
 ## Scene 18
 
-- 0 s17 2.1 48 80 > 2.2 48 82 | light glow 49 60
-- #3 s18 1.9 30 50 > 1.8 26 58 | light glow 50 50
-- #5 s18 1.7 47 78 > 2 47 82 | light glow 50 50
-- #7 s18 1.9 70 58 > 2.05 70 56 | light glow 50 50
-- #8 s18 1.15 52 50 > 1.05 50 50 | light glow 50 50
-- #9 s18 1.8 58 34 > 1.8 52 52 | light glow 50 50
-- #10 18a 1.04 50 50 > 1.35 50 56 | sparkle
-- #12 s18 1.9 62 34 > 2 62 30 | light glow 50 50
+- 0 s17 2.1 48 82 > 2.2 48 84 | light glow 49 60
+- #3 s18 2.4 24 84 > 2.5 26 86 | light glow 50 18
+- #4 s18 2.6 74 88 > 2.75 73 90 | light glow 50 18
+- #5 s18 1.9 62 40 > 2.05 62 36 | light glow 50 18
+- 11.5 s18 1.6 60 34 > 1.5 60 33 | light glow 50 18
+- #6 s18 1.9 72 54 > 2 72 52 | light glow 50 18
+- #7 s18 2 40 50 > 2.1 41 53 | light glow 50 18
+- #8 s18 2.3 50 86 > 2.6 50 86 | sparkle
+- #9 s18 1.7 62 50 > 1.55 58 54 | light glow 50 18
 
 ## Scene 19
 
-- 0 s19 1.8 48 74 > 1.3 48 52 | fade | light glow 49 20
-- #2 s19 1.9 48 40 > 2 49 58 | light glow 49 20
-- #3 s19 1.9 41 48 > 2.05 41 44 | light glow 49 20
-- #5 s19 1.3 50 56 > 1.03 50 50 | sparkle | light glow 49 20
-- #6 s19 2.4 47 84 > 2.5 47 84 | light glow 49 20
-- #7 s19 1.9 42 46 > 2 42 44 | light glow 49 20
+- 0 s19 1.9 42 60 > 1.95 48 62 | fade | light glow 50 18
+- #2 s19 2 51 60 > 2.1 51 74 | light glow 50 18
+- #3 s19 1.9 72 54 > 2.05 72 51 | light glow 50 18
+- #5 s19 1.4 50 76 > 1.03 50 50 | sparkle | light glow 50 18
+- #6 s19 2.3 50 88 > 2.45 50 88 | light glow 50 18
+- #7 s19 1.9 41 54 > 2 41 52 | light glow 50 18
 - #8 19a 1.04 50 50 > 1.14 50 46
 - 23.2 19a 1.35 50 44 > 1.5 50 42
 
 ## Scene 20
 
-- 0 s20 1.05 50 50 > 1.25 54 44 | light glow 39 58
-- 3.6 s20 1.9 60 46 > 1.9 64 28 | light glow 39 58
-- #2 s20 1.9 52 30 > 2.05 52 26 | light glow 39 58
-- 10 s20 2.2 46 74 > 2.2 56 74 | light glow 39 58
-- #3 s20 2 65 28 > 2.1 65 25 | light glow 39 58
-- #4 s20 2.1 52 28 > 2.15 52 27 | light glow 39 58
-- #5 s20 2.15 65 26 > 2.2 65 25 | light glow 39 58
-- #6 s20 2.2 52 27 > 2.25 52 26 | light glow 39 58
-- #7 s20 1.9 41 28 > 2.05 41 25 | light glow 39 58
-- #8 s20 2 52 28 > 2.15 52 26 | light glow 39 58
+- 0 s20 1.05 50 50 > 1.25 42 60 | light glow 50 18
+- 3.6 s20 1.95 36 54 > 2.05 35 50 | light glow 50 18
+- #2 s20 2 60 42 > 2.1 60 39 | light glow 50 18
+- 9.6 s20 2 44 86 > 2 56 86 | light glow 50 18
+- 12.6 s20 1.5 50 78 > 1.3 50 66 | light glow 50 18
+- #3 s20 2.1 35 50 > 2.2 35 48 | light glow 50 18
+- #4 s20 2.15 60 40 > 2.2 60 39 | light glow 50 18
+- #5 s20 2.2 35 49 > 2.25 35 48 | light glow 50 18
+- #6 s20 2.2 60 39 > 2.3 60 38 | light glow 50 18
+- #7 s20 1.9 69 40 > 2.05 69 36 | light glow 50 18
+- #8 s20 1.9 61 40 > 2.05 60 38 | light glow 50 18
+- 29.2 s20 1.7 65 44 > 1.85 65 40 | light glow 50 18
 
 ## Scene 21
 
-- 0 s19 1.9 42 46 > 2 42 44 | light glow 49 20
+- 0 s19 1.9 41 54 > 2 41 52 | light glow 50 18
 - #2 19a 1.5 50 44 > 1.6 50 42
 - 5.2 s21 1.02 50 50 > 1.12 48 50 | black | dust
 - 10.4 s21 1.8 34 48 > 1.95 42 58 | dust
@@ -264,6 +269,7 @@
 
 - 0 16a 1.35 50 40 > 1.5 50 36
 - 4.6 19a 1.3 50 45 > 1.15 50 47 | fade
+- 7.4 s19 2.2 50 88 > 1.9 50 82 | fade | light glow 50 18
 - #2 s17 1.9 79 36 > 2.1 79 33 | light glow 49 60
 - #4 s22 1.9 52 42 > 2 52 40 | light glow 14 24
 - #5 s22 1.5 54 46 > 1.3 54 50 | light glow 14 24
@@ -276,23 +282,24 @@
 
 ## Scene 23
 
-- 0 s23 3.3 80 8 > 3.3 70 8 | black | sun
-- #3 s23 2.9 88 70 > 3.05 88 69
-- #4 s23 2 86 42 > 2.1 86 40
-- 17.2 s23 1.7 50 52 > 1.9 49 50 | sun
-- 21 s23 1.6 24 50 > 1.6 42 50 | sun
-- 25 s23 1.25 46 52 > 1.03 50 50 | sun | area water 15 66 55 22
-- #5 s24 1.9 18 44 > 2 18 40 | fade
+- 0 s23 3.3 60 8 > 3.3 50 8 | black | sun
+- #2 s23 3 24 80 > 3 34 80 | area water 8 60 40 22
+- #3 s23 2.4 85 72 > 2.55 85 70
+- #4 s23 2.8 86 26 > 3 87 25
+- 17.2 s23 1.9 52 42 > 2.05 52 38 | sun
+- 21 s23 1.7 20 50 > 1.7 36 50 | sun
+- 25 s23 1.25 46 52 > 1.03 50 50 | sun | area water 8 60 40 22
+- #5 s24 1.9 14 44 > 2 14 40 | fade
 
 ## Scene 24
 
 - 0 s24 1.3 50 20 > 1.03 50 50 | petals
-- #2 s24 1.9 24 50 > 2.05 24 50
-- #3 s19 2.4 47 84 > 2.3 47 84 | sparkle | light glow 49 20
-- #4 s24 1.5 34 46 > 1.75 30 48 | sparkle
-- #5 s24 1.7 51 36 > 1.9 51 30 | petals
-- #6 s24 1.8 24 54 > 1.95 24 50 | petals
-- #7 s24 1.6 80 46 > 1.1 54 50 | petals
+- #2 s24 2 26 64 > 2.15 27 66
+- #3 s19 2.3 50 88 > 2.2 50 86 | sparkle | light glow 50 18
+- #4 s24 1.9 52 30 > 2.05 52 26 | sparkle
+- #5 s24 1.6 52 48 > 1.8 52 40 | petals
+- #6 s24 1.9 24 60 > 2.05 24 56 | petals
+- #7 s24 1.5 64 52 > 1.05 50 50 | petals
 
 ## Scene 25
 
@@ -310,8 +317,8 @@
 - #2 s27 2.1 38 60 > 2.2 38 60 | light glow 67 78
 - #3 26a 1.3 50 50 > 1.1 50 50
 - #4 26a 1.5 50 52 > 1.8 50 54
-- #5 s26 1.6 50 54 > 1.75 51 53
-- #6 s26 2.4 79 22 > 2.5 79 22 | light glow 54 12
+- #5 s26 1.8 60 50 > 1.95 61 47 | light glow 54 12
+- #6 s26 2 80 34 > 2.15 80 30 | light glow 54 12
 - #8 s26 1.35 56 42 > 1.05 50 50 | light glow 54 12
 
 ## Scene 27
