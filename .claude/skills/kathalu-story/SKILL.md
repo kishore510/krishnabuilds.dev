@@ -72,6 +72,11 @@ Telugu.
 - **Before any paid picture**, do the six checks in "Check before painting,
   and again after" in `docs/kathalu/making-a-story.md`, and do them again on
   one sheet of all the pictures before recording or video.
+  The tool enforces the first: it writes `checks.md` and paints nothing until
+  each `checked:` line is filled in. Fill one in only after reading both.
+- **Every paid step needs `--budget=<pounds>`**, the limit the owner agreed for
+  the whole story. Never raise it yourself. Read the "To record" or "To make"
+  line it prints: if it lists more than you meant, stop.
 - `pnpm story make <id>`: paints what is missing, records every scene not yet
   recorded (it waits out Gemini's per-minute limit by itself), times the
   captions, writes a contact sheet (`paint/contact.jpg`) and prints the

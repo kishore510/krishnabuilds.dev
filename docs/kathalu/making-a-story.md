@@ -261,8 +261,10 @@ Without a new budget from the owner, keep the total to £4.
 The owner's words after Before the Fridge (2 January 2027), where 17 pictures
 were painted again: "You need to be more careful in future". Each picture had
 been checked against its own brief, not against the words and its neighbours.
-So, **before any paid picture**, write one line a scene in the work folder and
-settle every "no" in the brief first:
+So, **before any paid picture**, the tool stops and writes `checks.md` in the
+work folder: each picture's words beside its brief, with a `checked:` line to
+fill in. Settle every "no" in the brief first. It asks again for any picture
+whose words or brief change. Never fill them in without reading both:
 
 1. **The moment.** Read the sentence spoken while the picture is on screen. Does
    it show that instant? A scare, then shame, is two pictures, not one. Anyone
@@ -357,6 +359,11 @@ the same all through the story.
 - A 429 (Gemini's per-minute limit, not charged) is waited out and asked
   again, in every Gemini request, so a whole story records in one command.
   Still 429 after eight tries means the day's quota or the credit is used up.
+- **Nothing is paid for without a limit** (the owner's ask, 2 January 2027,
+  after The Ten-Day Bet's voices were paid for twice): `paint`, `record`, `make`
+  and `shots --paint` need `--budget=<pounds>`, the limit the owner agreed for
+  the whole story. Each says what it will make and what that costs, and doesn't
+  start unless the limit covers all of it. Read that line before going on.
 - `pnpm story record <id>` records only the scenes with no take yet.
   `--scene=3` records scene 3 again and joins it with the other scenes' last
   takes (`narration-s<n>.wav` in the work folder). `--again` records every
