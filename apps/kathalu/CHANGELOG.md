@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.49.0 (2027-01-02): The Ten-Day Bet
+
+- Padi Rojula Pandem (The Ten-Day Bet), story 37: Tathacharya bets that he can get Tenali Ramakrishna out of court in ten days, or he will cook for everyone. Four old Tenali tales (the brinjals, the greedy guard, the half-faced paintings and the pandit with a cart of books) told again as one story. 50 scenes, 11 minutes 31 seconds, live on 19 January 2027.
+- Most of the paintings are the ones the site already had, corrected by hand where they didn't match the words; 18 are new.
+- Cut like a film: 246 camera shots. Its YouTube video opens with a 13-second teaser.
+
 ## 0.48.1 (2027-01-02): Before the Fridge, put right
 
 - Before the Fridge: the crowd is about forty people in every picture, the grain pit is flat to the ground and hidden until it is dug, the weather and the people match from scene to scene, and the bride crosses the stream in a palanquin.
